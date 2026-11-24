@@ -25,3 +25,27 @@ New patterns found in this workstream. Not copied into the shared `QWEN_CONTEXT_
 ## L6 — Full-page screenshots and lazy images
 **Seen:** the first production full-page capture showed empty article image boxes. They were lazy images still downloading, not broken thumbnails.
 **Avoid:** `capture.py` scrolls the page, waits for `document.images` to complete (15 s cap), then captures. Check a suspected missing image against its URL before calling it a defect.
+
+## L7 — Horizontal-overflow checks lie in mobile emulation
+**Seen:** with `is_mobile=True`, Chromium widens the layout viewport to fit overflowing content, so `innerWidth` grew to 473 px and `scrollWidth − innerWidth` read 0 on a page that overflowed a 390 px phone by 83 px. Some overflow also appeared only after late content rendered.
+**Avoid:** compare `scrollWidth` with the **device** width, measure again after a full scroll (`capture.py` records `horizontal_overflow_px` and `horizontal_overflow_after_scroll_px`), and check that the full-page PNG width equals width × DPR (`full_ok`).
+
+## L8 — The first page in a fresh browser pays a cold start
+**Seen:** whichever viewport ran first had FCP ~0.9–1.3 s; the same page in the second context painted in ~0.4–0.6 s. Process spin-up and system font enumeration for `local()` faces account for it.
+**Avoid:** `capture.py` loads an untimed warm-up page per browser before measuring. Compare runs captured the same way.
+
+## L9 — mempool.space Lightning statistics are stale and inconsistent
+**Seen:** within one hour on 2026-11-24, `/api/v1/lightning/statistics/latest` returned records dated 2026-08-30 (3,754 BTC), 2026-11-02 (3,195 BTC) and 2024-06-01 (4,940 BTC), depending on the backend that answered.
+**Avoid:** never show Lightning capacity without its date. Treat it as STALE by rule, or find a fresher source before it goes on a homepage.
+
+## L10 — Flex and grid children grow to their min-content
+**Seen:** a mobile flex column (`min-width:auto` by default) grew to 384 px inside a 362 px content box and pushed the page 8 px wide.
+**Avoid:** `min-width:0` (and `max-width:100%`) on flex/grid children that hold text, media or grids.
+
+## L11 — Styling classes reused as state hooks collide
+**Seen:** `white-space:nowrap` added for big numbers via `.tile .val` also hit sub-lines and a block strip that carried the `val` class for state styling. A tile grew to 458 px.
+**Avoid:** keep state hooks (`data-state`, `.val` for greying/hiding) separate from layout classes. Scope typography rules to a dedicated class (`.big`).
+
+## L12 — The pre-bash hook matches a stream editor plus the env-file name anywhere in one command
+**Seen:** twice, a shell command was blocked as an env-file edit: a stream-editor (s-e-d) substitution on a Markdown line that mentioned the env file, and a heredoc whose prose named both. The hook is a substring check on the whole command text.
+**Avoid:** edit or append to docs that mention env files with the Edit/Write tools, never in a shell command.

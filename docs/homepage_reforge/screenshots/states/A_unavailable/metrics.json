@@ -1,0 +1,164 @@
+{
+  "runs": {
+    "mobile": {
+      "target": "A_unavailable",
+      "url": "http://127.0.0.1:5078/A/?demo=unavailable",
+      "viewport": "mobile",
+      "label": "iPhone 390x844 @3x",
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "touch": true,
+      "throttle": null,
+      "captured_at_et": "2026-11-24 15:55:36 EST",
+      "wall_s": 13.3,
+      "settle_ms": 4000,
+      "nav_error": null,
+      "dcl_ms": 208,
+      "load_ms": 567,
+      "ttfb_ms": 18,
+      "html_transfer_bytes": 72237,
+      "fcp_ms": 928,
+      "lcp_ms": 928,
+      "lcp_element": "h1",
+      "cls": 0,
+      "layout_shifts": 0,
+      "inner_width": 390,
+      "scroll_width": 390,
+      "doc_height": 4192,
+      "dom_nodes": 498,
+      "h1": [
+        "Bitcoin intelligence. Without the noise."
+      ],
+      "heading_sequence": "H4 H4 H4 H4 H4 H1 H2 H2 H2 H3 H3 H3 H3 H2 H2 H2",
+      "title": "A \u00b7 Intelligence Terminal \u2014 Protocol Pulse homepage prototype",
+      "horizontal_overflow_px": 0,
+      "layout_viewport_width": 390,
+      "horizontal_overflow_after_scroll_px": 0,
+      "requests": 13,
+      "transfer_bytes": 319211,
+      "transfer_by_type": {
+        "image": 140622,
+        "font": 80451,
+        "document": 72126,
+        "fetch": 24609,
+        "stylesheet": 1403
+      },
+      "hosts": {
+        "i.ytimg.com": 4,
+        "127.0.0.1:5078": 3,
+        "images.pexels.com": 3,
+        "fonts.gstatic.com": 2,
+        "fonts.googleapis.com": 1
+      },
+      "heaviest_requests": [
+        {
+          "url": "http://127.0.0.1:5078/A/?demo=unavailable",
+          "type": "document",
+          "bytes": 72126
+        },
+        {
+          "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+          "type": "font",
+          "bytes": 48983
+        },
+        {
+          "url": "https://images.pexels.com/photos/32442906/pexels-photo-32442906.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=640&h=400&dpr=1",
+          "type": "image",
+          "bytes": 40383
+        },
+        {
+          "url": "https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwgknk-4.woff2",
+          "type": "font",
+          "bytes": 31468
+        },
+        {
+          "url": "https://images.pexels.com/photos/6686134/pexels-photo-6686134.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=640&h=400&dpr=1",
+          "type": "image",
+          "bytes": 28235
+        },
+        {
+          "url": "https://images.pexels.com/photos/35461885/pexels-photo-35461885.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=640&h=400&dpr=1",
+          "type": "image",
+          "bytes": 25691
+        },
+        {
+          "url": "http://127.0.0.1:5078/_data/snapshot.json",
+          "type": "fetch",
+          "bytes": 23069
+        },
+        {
+          "url": "https://i.ytimg.com/vi/svVsoaqLD1s/mqdefault.jpg",
+          "type": "image",
+          "bytes": 12564
+        },
+        {
+          "url": "https://i.ytimg.com/vi/-1S096mbL7c/mqdefault.jpg",
+          "type": "image",
+          "bytes": 12533
+        },
+        {
+          "url": "https://i.ytimg.com/vi/bzCENpB8esc/mqdefault.jpg",
+          "type": "image",
+          "bytes": 12298
+        },
+        {
+          "url": "https://i.ytimg.com/vi/TmiE245d0z8/mqdefault.jpg",
+          "type": "image",
+          "bytes": 8918
+        },
+        {
+          "url": "http://127.0.0.1:5078/_data/books_placeholder.json",
+          "type": "fetch",
+          "bytes": 1540
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap",
+          "type": "stylesheet",
+          "bytes": 1403
+        }
+      ],
+      "failed_requests": [],
+      "http_errors": [],
+      "console_errors": [],
+      "console_warnings_count": 0,
+      "console_warnings_sample": [],
+      "page_errors": [],
+      "stubbed_requests": [],
+      "small_tap_targets": 0,
+      "small_tap_samples": [],
+      "screens": {
+        "viewport": {
+          "path": "mobile_viewport.png",
+          "size": [
+            1170,
+            2532
+          ],
+          "stddev": 28.9,
+          "nonblank": true,
+          "size_ok": true,
+          "expected": [
+            1170,
+            2532
+          ]
+        },
+        "full": {
+          "path": "mobile_full.png",
+          "scale": "device",
+          "size": [
+            1170,
+            12576
+          ],
+          "stddev": 44.27,
+          "nonblank": true,
+          "size_ok": true,
+          "expected": [
+            1170,
+            null
+          ]
+        }
+      }
+    }
+  },
+  "updated_at_et": "2026-11-24 15:55:36 EST"
+}

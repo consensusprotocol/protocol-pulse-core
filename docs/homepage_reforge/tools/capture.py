@@ -184,6 +184,22 @@ def slow_scroll(page, step_px, pause_ms=180, max_steps=80):
     page.wait_for_timeout(700)
 
 
+WARMUP_HTML = ("data:text/html,<html><head><style>@font-face{font-family:W;src:local('Arial'),local('Liberation Sans')}"
+               "body{font-family:W,sans-serif}</style></head><body><p>warm</p><p style='font-family:monospace'>warm</p>"
+               "<p style='font-family:serif'>warm</p></body></html>")
+
+
+def warm_up(browser):
+    """Untimed throwaway page: pays the browser's cold-start cost (process spin-up, system font
+    enumeration for local() faces) so the FIRST measured viewport is not penalised. Network caches
+    are per-context, so measured pages still load every resource cold."""
+    ctx = browser.new_context()
+    pg = ctx.new_page()
+    pg.goto(WARMUP_HTML)
+    pg.wait_for_timeout(300)
+    ctx.close()
+
+
 def shoot_one(pw, browser, name, url, vkey, out_dir, settle_ms, throttle=None):
     v = VIEWPORTS[vkey]
     ctx_kwargs = dict(viewport={"width": v["width"], "height": v["height"]},
@@ -234,6 +250,7 @@ def shoot_one(pw, browser, name, url, vkey, out_dir, settle_ms, throttle=None):
     page.screenshot(path=str(vp_path), full_page=False)
 
     slow_scroll(page, step_px=int(v["height"] * 0.85))
+    post_scroll_sw = page.evaluate("() => document.documentElement.scrollWidth")
     doc_h = page.evaluate("() => Math.max(document.documentElement.scrollHeight, document.body ? document.body.scrollHeight : 0)")
     # Chromium cannot rasterise one surface taller than ~16k device pixels; fall back to CSS scale.
     scale = "device" if doc_h * v["dpr"] <= 16000 else "css"
@@ -262,7 +279,11 @@ def shoot_one(pw, browser, name, url, vkey, out_dir, settle_ms, throttle=None):
         "throttle": throttle, "captured_at_et": now_et(), "wall_s": round(time.time() - t0, 1),
         "settle_ms": settle_ms, "nav_error": nav_error,
         **state,
-        "horizontal_overflow_px": max(0, state["scroll_width"] - state["inner_width"]),
+        # Compare with the DEVICE width: in mobile emulation Chromium widens the layout viewport
+        # (innerWidth) to fit overflowing content, so scrollWidth - innerWidth would read 0.
+        "horizontal_overflow_px": max(0, state["scroll_width"] - v["width"]),
+        "layout_viewport_width": state["inner_width"],
+        "horizontal_overflow_after_scroll_px": max(0, post_scroll_sw - v["width"]),
         "requests": len(requests), "transfer_bytes": total_bytes,
         "transfer_by_type": dict(sorted(by_type.items(), key=lambda kv: -kv[1])),
         "hosts": dict(sorted(hosts.items(), key=lambda kv: -kv[1])),
@@ -291,6 +312,7 @@ def cmd_shoot(a):
     existing = json.loads(mpath.read_text()) if mpath.exists() else {"runs": {}}
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
+        warm_up(browser)
         for k in vkeys:
             rec = shoot_one(pw, browser, a.name, a.url, k, out_dir, a.settle_ms, a.throttle)
             key = k + ("_" + a.throttle if a.throttle else "")
@@ -299,9 +321,9 @@ def cmd_shoot(a):
                   f"lcp={rec['lcp_ms']}ms cls={rec['cls']} req={rec['requests']} "
                   f"bytes={rec['transfer_bytes']:,} console_errors={len(rec['console_errors'])} "
                   f"page_errors={len(rec['page_errors'])} overflow={rec['horizontal_overflow_px']}px "
-                  f"taps<44={rec['small_tap_targets']} vp={rec['screens']['viewport']['size']} "
+                  f"overflow_after_scroll={rec['horizontal_overflow_after_scroll_px']}px taps<44={rec['small_tap_targets']} vp={rec['screens']['viewport']['size']} "
                   f"vp_ok={rec['screens']['viewport'].get('size_ok')} nonblank={rec['screens']['viewport']['nonblank']} "
-                  f"full={rec['screens']['full']['size']}({rec['screens']['full']['scale']})")
+                  f"full={rec['screens']['full']['size']}({rec['screens']['full']['scale']}) full_ok={rec['screens']['full'].get('size_ok')}")
         browser.close()
     existing["updated_at_et"] = now_et()
     mpath.write_text(json.dumps(existing, indent=2))
@@ -364,7 +386,7 @@ def cmd_sheets(a):
 
 def cmd_verify(a):
     bad = 0
-    for mpath in sorted(SHOTS.glob("*/metrics.json")):
+    for mpath in sorted(SHOTS.rglob("metrics.json")):
         data = json.loads(mpath.read_text())
         for key, rec in data["runs"].items():
             for kind in ("viewport", "full"):
@@ -375,7 +397,7 @@ def cmd_verify(a):
                 chk = image_check(p, *(s.get("expected") or [None, None]))
                 ok = chk["nonblank"] and chk.get("size_ok", True)
                 bad += 0 if ok else 1
-                print(f"{'OK ' if ok else 'BAD'} {mpath.parent.name}/{s['path']} {chk['size']} sd={chk['stddev']}"
+                print(f"{'OK ' if ok else 'BAD'} {mpath.parent.relative_to(SHOTS)}/{s['path']} {chk['size']} sd={chk['stddev']}"
                       f" console_errors={len(rec['console_errors'])} page_errors={len(rec['page_errors'])}")
     print("verify:", "PASS" if bad == 0 else f"{bad} problem(s)")
     return 0 if bad == 0 else 1

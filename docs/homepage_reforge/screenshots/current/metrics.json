@@ -10,18 +10,18 @@
       "dpr": 3,
       "touch": true,
       "throttle": null,
-      "captured_at_et": "2026-11-24 14:55:39 EST",
-      "wall_s": 22.8,
+      "captured_at_et": "2026-11-24 15:48:13 EST",
+      "wall_s": 24.8,
       "settle_ms": 4000,
       "nav_error": null,
-      "dcl_ms": 3074,
-      "load_ms": 3222,
-      "ttfb_ms": 757,
-      "html_transfer_bytes": 27994,
-      "fcp_ms": 2280,
-      "lcp_ms": 3216,
+      "dcl_ms": 4024,
+      "load_ms": 4211,
+      "ttfb_ms": 1633,
+      "html_transfer_bytes": 27970,
+      "fcp_ms": 3172,
+      "lcp_ms": 3748,
       "lcp_element": "p.pp-hero__subtitle.pp-animate-in",
-      "cls": 0.0009,
+      "cls": 0.0008,
       "layout_shifts": 1,
       "inner_width": 390,
       "scroll_width": 390,
@@ -33,15 +33,17 @@
       "heading_sequence": "H1 H2 H2 H2 H3 H3 H3 H3 H3 H3 H3 H3 H3 H3 H3 H3 H2 H2 H3 H3 H3 H3 H3 H3 H3 H3 H2 H2 H6 H6 H6",
       "title": "Protocol Pulse | Bitcoin Intelligence Hub",
       "horizontal_overflow_px": 0,
+      "layout_viewport_width": 390,
+      "horizontal_overflow_after_scroll_px": 0,
       "requests": 62,
-      "transfer_bytes": 3648710,
+      "transfer_bytes": 3506863,
       "transfer_by_type": {
-        "image": 1955483,
-        "script": 940679,
-        "font": 460132,
-        "stylesheet": 184472,
-        "document": 99872,
-        "fetch": 7569,
+        "image": 1813525,
+        "script": 940898,
+        "font": 460128,
+        "stylesheet": 184179,
+        "document": 100055,
+        "fetch": 7575,
         "xhr": 503
       },
       "hosts": {
@@ -71,22 +73,17 @@
         {
           "url": "https://images.pexels.com/photos/32442906/pexels-photo-32442906.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "type": "image",
-          "bytes": 272558
-        },
-        {
-          "url": "https://images.pexels.com/photos/6863278/pexels-photo-6863278.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-          "type": "image",
-          "bytes": 261205
+          "bytes": 272503
         },
         {
           "url": "https://images.pexels.com/photos/17504471/pexels-photo-17504471.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "type": "image",
-          "bytes": 245497
+          "bytes": 245495
         },
         {
           "url": "https://images.pexels.com/photos/10410019/pexels-photo-10410019.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "type": "image",
-          "bytes": 183816
+          "bytes": 183815
         },
         {
           "url": "https://images.pexels.com/photos/34166619/pexels-photo-34166619.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
@@ -96,22 +93,22 @@
         {
           "url": "https://images.pexels.com/photos/6686134/pexels-photo-6686134.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "type": "image",
-          "bytes": 161114
+          "bytes": 160547
         },
         {
           "url": "https://images.pexels.com/photos/29464866/pexels-photo-29464866.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "type": "image",
-          "bytes": 152875
+          "bytes": 152960
         },
         {
           "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/webfonts/fa-solid-900.woff2",
           "type": "font",
-          "bytes": 150811
+          "bytes": 150810
         },
         {
           "url": "https://images.pexels.com/photos/8617727/pexels-photo-8617727.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "type": "image",
-          "bytes": 131411
+          "bytes": 131410
         },
         {
           "url": "https://images.pexels.com/photos/18068462/pexels-photo-18068462.png?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
@@ -119,19 +116,24 @@
           "bytes": 128937
         },
         {
+          "url": "https://images.pexels.com/photos/35461885/pexels-photo-35461885.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+          "type": "image",
+          "bytes": 119708
+        },
+        {
           "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/webfonts/fa-brands-400.woff2",
           "type": "font",
-          "bytes": 108660
+          "bytes": 108657
         },
         {
           "url": "https://protocolpulse.io/static/img/brand/pp_pulse_line_500.png",
           "type": "image",
-          "bytes": 95429
+          "bytes": 95543
         },
         {
           "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7W0Q5n-wU.woff2",
           "type": "font",
-          "bytes": 85435
+          "bytes": 85406
         }
       ],
       "failed_requests": [
@@ -152,7 +154,7 @@
           "failure": "net::ERR_ABORTED"
         },
         {
-          "url": "https://www.youtube-nocookie.com/api/stats/qoe?cpn=_fJZQnA2kchCOno4&el=embedded&ns=yt&fexp=v1%2C100673025%2C1884%2C364%2C-76670629%2C494889%2C26564110%2C34656%2C124674%2C34971%2C91970%2C16509%2C23206%",
+          "url": "https://www.youtube-nocookie.com/api/stats/qoe?cpn=HDGOj3cXVhun9GiW&el=embedded&ns=yt&fexp=v1%2C100673025%2C1884%2C224%2C140%2C-76670629%2C27058999%2C34656%2C124674%2C126941%2C16509%2C23206%2C100702%2",
           "failure": "net::ERR_ABORTED"
         },
         {
@@ -243,7 +245,7 @@
         },
         {
           "tag": "a",
-          "text": "UniCredit's Bitcoin Bond: A Game of Pati",
+          "text": "Coldcard's Weak Seeds Led to $242M Bitco",
           "w": 328,
           "h": 44
         },
@@ -306,7 +308,7 @@
             390,
             11394
           ],
-          "stddev": 46.27,
+          "stddev": 46.69,
           "nonblank": true,
           "size_ok": true,
           "expected": [
@@ -326,78 +328,61 @@
       "dpr": 2,
       "touch": true,
       "throttle": null,
-      "captured_at_et": "2026-11-24 14:55:58 EST",
-      "wall_s": 19.6,
+      "captured_at_et": "2026-11-24 15:48:38 EST",
+      "wall_s": 24.5,
       "settle_ms": 4000,
       "nav_error": null,
-      "dcl_ms": 1923,
-      "load_ms": 2002,
-      "ttfb_ms": 383,
-      "html_transfer_bytes": 27994,
-      "fcp_ms": 1088,
-      "lcp_ms": 1664,
+      "dcl_ms": 6366,
+      "load_ms": 6410,
+      "ttfb_ms": 4799,
+      "html_transfer_bytes": 27995,
+      "fcp_ms": 5600,
+      "lcp_ms": 6476,
       "lcp_element": "p.pp-hero__subtitle.pp-animate-in",
       "cls": 0,
       "layout_shifts": 0,
       "inner_width": 375,
       "scroll_width": 375,
-      "doc_height": 11498,
-      "dom_nodes": 699,
+      "doc_height": 11478,
+      "dom_nodes": 700,
       "h1": [
         "The network doesn't lie.\nThe chain never sleeps."
       ],
       "heading_sequence": "H1 H2 H2 H2 H3 H3 H3 H3 H3 H3 H3 H3 H3 H3 H3 H3 H2 H2 H3 H3 H3 H3 H3 H3 H3 H3 H2 H2 H6 H6 H6",
       "title": "Protocol Pulse | Bitcoin Intelligence Hub",
       "horizontal_overflow_px": 0,
-      "requests": 61,
-      "transfer_bytes": 3648949,
+      "layout_viewport_width": 375,
+      "horizontal_overflow_after_scroll_px": 0,
+      "requests": 49,
+      "transfer_bytes": 2418325,
       "transfer_by_type": {
-        "image": 1955505,
-        "script": 940878,
-        "font": 460146,
-        "stylesheet": 184248,
-        "document": 100133,
-        "fetch": 7536,
-        "xhr": 503
+        "image": 1813502,
+        "font": 425321,
+        "stylesheet": 89257,
+        "script": 58419,
+        "document": 28330,
+        "fetch": 3496
       },
       "hosts": {
         "protocolpulse.io": 25,
         "images.pexels.com": 12,
-        "www.youtube-nocookie.com": 9,
-        "fonts.gstatic.com": 4,
         "cdnjs.cloudflare.com": 3,
+        "fonts.gstatic.com": 3,
         "cdn.jsdelivr.net": 2,
         "challenges.cloudflare.com": 2,
         "fonts.googleapis.com": 1,
-        "api.alternative.me": 1,
-        "www.google.com": 1,
-        "jnn-pa.googleapis.com": 1
+        "api.alternative.me": 1
       },
       "heaviest_requests": [
         {
-          "url": "https://www.youtube-nocookie.com/s/player/b485e332/player_embed_es6.vflset/en_US/base.js",
-          "type": "script",
-          "bytes": 498853
-        },
-        {
-          "url": "https://www.youtube-nocookie.com/s/_/ytembeds/_/js/k=ytembeds.base.en_US.ePISCACLtdk.2021.O/am=AAAAAAAAABwAAAE/d=1/excm=base,root/br=1/rs=AGKMywHC8BkB0hZpZE9s5M",
-          "type": "script",
-          "bytes": 352422
-        },
-        {
           "url": "https://images.pexels.com/photos/32442906/pexels-photo-32442906.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "type": "image",
-          "bytes": 272512
-        },
-        {
-          "url": "https://images.pexels.com/photos/6863278/pexels-photo-6863278.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-          "type": "image",
-          "bytes": 261208
+          "bytes": 272567
         },
         {
           "url": "https://images.pexels.com/photos/17504471/pexels-photo-17504471.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "type": "image",
-          "bytes": 245496
+          "bytes": 245498
         },
         {
           "url": "https://images.pexels.com/photos/10410019/pexels-photo-10410019.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
@@ -407,47 +392,62 @@
         {
           "url": "https://images.pexels.com/photos/34166619/pexels-photo-34166619.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "type": "image",
-          "bytes": 175964
+          "bytes": 175962
         },
         {
           "url": "https://images.pexels.com/photos/6686134/pexels-photo-6686134.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "type": "image",
-          "bytes": 161115
+          "bytes": 160505
         },
         {
           "url": "https://images.pexels.com/photos/29464866/pexels-photo-29464866.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "type": "image",
-          "bytes": 152884
+          "bytes": 152961
         },
         {
           "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/webfonts/fa-solid-900.woff2",
           "type": "font",
-          "bytes": 150825
+          "bytes": 150806
         },
         {
           "url": "https://images.pexels.com/photos/8617727/pexels-photo-8617727.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "type": "image",
-          "bytes": 131414
+          "bytes": 131413
         },
         {
           "url": "https://images.pexels.com/photos/18068462/pexels-photo-18068462.png?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "type": "image",
-          "bytes": 128939
+          "bytes": 128938
+        },
+        {
+          "url": "https://images.pexels.com/photos/35461885/pexels-photo-35461885.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+          "type": "image",
+          "bytes": 119715
         },
         {
           "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/webfonts/fa-brands-400.woff2",
           "type": "font",
-          "bytes": 108661
+          "bytes": 108659
         },
         {
           "url": "https://protocolpulse.io/static/img/brand/pp_pulse_line_500.png",
           "type": "image",
-          "bytes": 95469
+          "bytes": 95484
         },
         {
           "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7W0Q5n-wU.woff2",
           "type": "font",
           "bytes": 85406
+        },
+        {
+          "url": "https://images.pexels.com/photos/38654746/pexels-photo-38654746.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+          "type": "image",
+          "bytes": 57801
+        },
+        {
+          "url": "https://images.pexels.com/photos/7267532/pexels-photo-7267532.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+          "type": "image",
+          "bytes": 56395
         }
       ],
       "failed_requests": [
@@ -456,7 +456,27 @@
           "failure": "net::ERR_ABORTED"
         },
         {
+          "url": "https://protocolpulse.io/api/btc-price",
+          "failure": "net::ERR_ABORTED"
+        },
+        {
+          "url": "https://protocolpulse.io/api/btc-price",
+          "failure": "net::ERR_ABORTED"
+        },
+        {
           "url": "https://protocolpulse.io/api/sentiment",
+          "failure": "net::ERR_ABORTED"
+        },
+        {
+          "url": "https://protocolpulse.io/api/btc-price",
+          "failure": "net::ERR_ABORTED"
+        },
+        {
+          "url": "https://protocolpulse.io/api/articles?limit=1",
+          "failure": "net::ERR_ABORTED"
+        },
+        {
+          "url": "https://protocolpulse.io/api/articles/count",
           "failure": "net::ERR_ABORTED"
         },
         {
@@ -464,55 +484,43 @@
           "failure": "net::ERR_ABORTED"
         },
         {
+          "url": "https://protocolpulse.io/api/media/telemetry",
+          "failure": "net::ERR_ABORTED"
+        },
+        {
           "url": "https://protocolpulse.io/api/market-dashboard/history?days=1",
           "failure": "net::ERR_ABORTED"
         },
         {
-          "url": "https://www.youtube-nocookie.com/api/stats/qoe?cpn=50z_C2aD8NjKhqGw&el=embedded&ns=yt&fexp=v1%2C100673025%2C1884%2C364%2C-76670629%2C27058999%2C34656%2C124674%2C34969%2C91972%2C16509%2C23206%2C100702%",
+          "url": "https://protocolpulse.io/api/btc-price",
           "failure": "net::ERR_ABORTED"
         }
       ],
       "http_errors": [
         {
-          "url": "https://protocolpulse.io/api/sentiment",
-          "status": 404
-        },
-        {
           "url": "https://protocolpulse.io/api/market-dashboard/history?days=1",
           "status": 404
         },
         {
-          "url": "https://protocolpulse.io/api/intelligence/signal",
-          "status": 402
+          "url": "https://protocolpulse.io/api/sentiment",
+          "status": 404
         }
       ],
       "console_errors": [
         {
           "text": "Failed to load resource: the server responded with a status of 404 ()",
-          "location": "https://protocolpulse.io/api/sentiment"
-        },
-        {
-          "text": "Failed to load resource: the server responded with a status of 404 ()",
           "location": "https://protocolpulse.io/api/market-dashboard/history?days=1"
         },
         {
-          "text": "Failed to load resource: the server responded with a status of 402 ()",
-          "location": "https://protocolpulse.io/api/intelligence/signal"
+          "text": "Failed to load resource: the server responded with a status of 404 ()",
+          "location": "https://protocolpulse.io/api/sentiment"
         }
       ],
-      "console_warnings_count": 4,
+      "console_warnings_count": 2,
       "console_warnings_sample": [
         {
           "text": "Error with Feature-Policy header: Some features are specified in both Feature-Policy and Permissions-Policy header: microphone, camera. Values defined in Permissions-Policy header will be used.",
           "location": ""
-        },
-        {
-          "text": "The resource https://protocolpulse.io/static/css/pp-main.css?v=9.0 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
-          "location": "https://protocolpulse.io/"
-        },
-        {
-          "text": "No available adapters.",
-          "location": "https://www.youtube-nocookie.com/embed/videoseries?list=PLQ4MjCv9OedqD_wCzKxCakoRPNUrEu2wq&index=0&rel=0&modestbranding=1&playsinline=1"
         },
         {
           "text": "The resource https://protocolpulse.io/static/css/pp-main.css?v=9.0 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
@@ -559,7 +567,7 @@
         },
         {
           "tag": "a",
-          "text": "UniCredit's Bitcoin Bond: A Game of Pati",
+          "text": "Coldcard's Weak Seeds Led to $242M Bitco",
           "w": 313,
           "h": 44
         },
@@ -620,9 +628,9 @@
           "scale": "css",
           "size": [
             375,
-            11505
+            11464
           ],
-          "stddev": 44.35,
+          "stddev": 49.61,
           "nonblank": true,
           "size_ok": true,
           "expected": [
@@ -642,19 +650,19 @@
       "dpr": 2,
       "touch": true,
       "throttle": null,
-      "captured_at_et": "2026-11-24 14:56:16 EST",
-      "wall_s": 17.7,
+      "captured_at_et": "2026-11-24 15:49:01 EST",
+      "wall_s": 23.5,
       "settle_ms": 4000,
       "nav_error": null,
-      "dcl_ms": 2315,
-      "load_ms": 2591,
-      "ttfb_ms": 405,
-      "html_transfer_bytes": 27994,
-      "fcp_ms": 1460,
-      "lcp_ms": 2444,
+      "dcl_ms": 8190,
+      "load_ms": 8197,
+      "ttfb_ms": 2208,
+      "html_transfer_bytes": 27995,
+      "fcp_ms": 7276,
+      "lcp_ms": 8608,
       "lcp_element": "h1.pp-hero__title.pp-animate-in",
-      "cls": 0.0298,
-      "layout_shifts": 50,
+      "cls": 0.011,
+      "layout_shifts": 49,
       "inner_width": 820,
       "scroll_width": 820,
       "doc_height": 8535,
@@ -665,21 +673,23 @@
       "heading_sequence": "H1 H2 H2 H2 H3 H3 H3 H3 H3 H3 H3 H3 H3 H3 H3 H3 H2 H2 H3 H3 H3 H3 H3 H3 H3 H3 H2 H2 H6 H6 H6",
       "title": "Protocol Pulse | Bitcoin Intelligence Hub",
       "horizontal_overflow_px": 0,
-      "requests": 60,
-      "transfer_bytes": 3649074,
+      "layout_viewport_width": 820,
+      "horizontal_overflow_after_scroll_px": 0,
+      "requests": 61,
+      "transfer_bytes": 3506745,
       "transfer_by_type": {
-        "image": 1955279,
-        "script": 940642,
-        "font": 460162,
-        "stylesheet": 184201,
-        "document": 100805,
-        "fetch": 7532,
-        "xhr": 453
+        "image": 1813085,
+        "script": 940553,
+        "font": 460137,
+        "stylesheet": 184512,
+        "document": 100385,
+        "fetch": 7570,
+        "xhr": 503
       },
       "hosts": {
         "protocolpulse.io": 25,
         "images.pexels.com": 12,
-        "www.youtube-nocookie.com": 8,
+        "www.youtube-nocookie.com": 9,
         "fonts.gstatic.com": 4,
         "cdnjs.cloudflare.com": 3,
         "cdn.jsdelivr.net": 2,
@@ -706,39 +716,34 @@
           "bytes": 272549
         },
         {
-          "url": "https://images.pexels.com/photos/6863278/pexels-photo-6863278.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-          "type": "image",
-          "bytes": 261331
-        },
-        {
           "url": "https://images.pexels.com/photos/17504471/pexels-photo-17504471.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "type": "image",
-          "bytes": 245578
+          "bytes": 245500
         },
         {
           "url": "https://images.pexels.com/photos/10410019/pexels-photo-10410019.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "type": "image",
-          "bytes": 183952
+          "bytes": 183858
         },
         {
           "url": "https://images.pexels.com/photos/34166619/pexels-photo-34166619.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "type": "image",
-          "bytes": 175940
+          "bytes": 175949
         },
         {
           "url": "https://images.pexels.com/photos/6686134/pexels-photo-6686134.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "type": "image",
-          "bytes": 161116
+          "bytes": 160505
         },
         {
           "url": "https://images.pexels.com/photos/29464866/pexels-photo-29464866.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "type": "image",
-          "bytes": 152883
+          "bytes": 152875
         },
         {
           "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/webfonts/fa-solid-900.woff2",
           "type": "font",
-          "bytes": 150812
+          "bytes": 150818
         },
         {
           "url": "https://images.pexels.com/photos/8617727/pexels-photo-8617727.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
@@ -748,17 +753,22 @@
         {
           "url": "https://images.pexels.com/photos/18068462/pexels-photo-18068462.png?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "type": "image",
-          "bytes": 128909
+          "bytes": 128973
+        },
+        {
+          "url": "https://images.pexels.com/photos/35461885/pexels-photo-35461885.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+          "type": "image",
+          "bytes": 119721
         },
         {
           "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/webfonts/fa-brands-400.woff2",
           "type": "font",
-          "bytes": 108659
+          "bytes": 108660
         },
         {
           "url": "https://protocolpulse.io/static/img/brand/pp_pulse_line_500.png",
           "type": "image",
-          "bytes": 95486
+          "bytes": 95446
         },
         {
           "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7W0Q5n-wU.woff2",
@@ -784,7 +794,7 @@
           "failure": "net::ERR_ABORTED"
         },
         {
-          "url": "https://www.youtube-nocookie.com/api/stats/qoe?cpn=MYQ_derEhVqj-bno&el=embedded&ns=yt&fexp=v1%2C100673025%2C1884%2C225%2C139%2C-76670629%2C494889%2C26564110%2C34656%2C124674%2C126941%2C16509%2C23206%2",
+          "url": "https://www.youtube-nocookie.com/api/stats/qoe?cpn=KDp9OU2nRHu-gEXR&el=embedded&ns=yt&fexp=v1%2C100673025%2C1884%2C224%2C140%2C-76670629%2C27058999%2C34656%2C124674%2C126941%2C16509%2C23206%2C35403%2C",
           "failure": "net::ERR_ABORTED"
         }
       ],
@@ -875,7 +885,7 @@
         },
         {
           "tag": "a",
-          "text": "UniCredit's Bitcoin Bond: A Game of Pati",
+          "text": "Coldcard's Weak Seeds Led to $242M Bitco",
           "w": 680,
           "h": 26
         },
@@ -923,7 +933,7 @@
             1640,
             2360
           ],
-          "stddev": 25.34,
+          "stddev": 25.53,
           "nonblank": true,
           "size_ok": true,
           "expected": [
@@ -938,7 +948,7 @@
             820,
             8535
           ],
-          "stddev": 33.59,
+          "stddev": 39.92,
           "nonblank": true,
           "size_ok": true,
           "expected": [
@@ -958,19 +968,19 @@
       "dpr": 1,
       "touch": false,
       "throttle": null,
-      "captured_at_et": "2026-11-24 14:56:34 EST",
-      "wall_s": 17.3,
+      "captured_at_et": "2026-11-24 15:49:20 EST",
+      "wall_s": 18.6,
       "settle_ms": 4000,
       "nav_error": null,
-      "dcl_ms": 3688,
-      "load_ms": 4918,
-      "ttfb_ms": 1135,
-      "html_transfer_bytes": 27994,
-      "fcp_ms": 2364,
-      "lcp_ms": 3444,
+      "dcl_ms": 4945,
+      "load_ms": 5396,
+      "ttfb_ms": 3145,
+      "html_transfer_bytes": 28006,
+      "fcp_ms": 4576,
+      "lcp_ms": 6088,
       "lcp_element": "h1.pp-hero__title.pp-animate-in",
-      "cls": 0.0038,
-      "layout_shifts": 52,
+      "cls": 0.0214,
+      "layout_shifts": 34,
       "inner_width": 1440,
       "scroll_width": 1440,
       "doc_height": 7346,
@@ -981,15 +991,17 @@
       "heading_sequence": "H1 H2 H2 H2 H3 H3 H3 H3 H3 H3 H3 H3 H3 H3 H3 H3 H2 H2 H3 H3 H3 H3 H3 H3 H3 H3 H2 H2 H6 H6 H6",
       "title": "Protocol Pulse | Bitcoin Intelligence Hub",
       "horizontal_overflow_px": 0,
+      "layout_viewport_width": 1440,
+      "horizontal_overflow_after_scroll_px": 0,
       "requests": 62,
-      "transfer_bytes": 3741460,
+      "transfer_bytes": 3565725,
       "transfer_by_type": {
-        "image": 1955597,
-        "script": 1028985,
-        "font": 465331,
-        "stylesheet": 184187,
-        "document": 99244,
-        "fetch": 7571,
+        "image": 1813045,
+        "script": 1028527,
+        "font": 432481,
+        "stylesheet": 184869,
+        "document": 98706,
+        "fetch": 7552,
         "xhr": 545
       },
       "hosts": {
@@ -1014,72 +1026,72 @@
         {
           "url": "https://www.youtube-nocookie.com/s/_/ytembeds/_/js/k=ytembeds.base.en_US.iJyJKzDQME0.es5.O/am=AAAAAAAAABwAAAE/d=1/excm=base,root/br=1/rs=AGKMywFcL6S03cMZ1nzDSfY",
           "type": "script",
-          "bytes": 393638
+          "bytes": 393637
         },
         {
           "url": "https://images.pexels.com/photos/32442906/pexels-photo-32442906.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "type": "image",
-          "bytes": 272557
-        },
-        {
-          "url": "https://images.pexels.com/photos/6863278/pexels-photo-6863278.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-          "type": "image",
-          "bytes": 261231
+          "bytes": 272558
         },
         {
           "url": "https://images.pexels.com/photos/17504471/pexels-photo-17504471.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "type": "image",
-          "bytes": 245509
+          "bytes": 245603
         },
         {
           "url": "https://images.pexels.com/photos/10410019/pexels-photo-10410019.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "type": "image",
-          "bytes": 183847
+          "bytes": 183813
         },
         {
           "url": "https://images.pexels.com/photos/34166619/pexels-photo-34166619.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "type": "image",
-          "bytes": 176010
+          "bytes": 175957
         },
         {
           "url": "https://images.pexels.com/photos/6686134/pexels-photo-6686134.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "type": "image",
-          "bytes": 161108
+          "bytes": 160505
         },
         {
           "url": "https://images.pexels.com/photos/29464866/pexels-photo-29464866.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "type": "image",
-          "bytes": 152875
+          "bytes": 152884
         },
         {
           "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/webfonts/fa-solid-900.woff2",
           "type": "font",
-          "bytes": 150807
+          "bytes": 150805
         },
         {
           "url": "https://images.pexels.com/photos/8617727/pexels-photo-8617727.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "type": "image",
-          "bytes": 131421
+          "bytes": 131356
         },
         {
           "url": "https://images.pexels.com/photos/18068462/pexels-photo-18068462.png?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "type": "image",
-          "bytes": 128955
+          "bytes": 128872
+        },
+        {
+          "url": "https://images.pexels.com/photos/35461885/pexels-photo-35461885.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+          "type": "image",
+          "bytes": 119716
         },
         {
           "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/webfonts/fa-brands-400.woff2",
           "type": "font",
-          "bytes": 108661
+          "bytes": 108664
         },
         {
           "url": "https://protocolpulse.io/static/img/brand/pp_pulse_line_500.png",
           "type": "image",
-          "bytes": 95390
+          "bytes": 95437
         },
         {
-          "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7SUc.woff2",
-          "type": "font",
-          "bytes": 85232
+          "url": "https://www.youtube-nocookie.com/embed/videoseries?list=PLQ4MjCv9OedqD_wCzKxCakoRPNUrEu2wq&index=0&rel=0&modestbranding=1&playsinline=1",
+          "type": "document",
+          "bytes": 70206
         }
       ],
       "failed_requests": [
@@ -1088,7 +1100,7 @@
           "failure": "net::ERR_ABORTED"
         },
         {
-          "url": "https://www.youtube-nocookie.com/api/stats/qoe?cpn=KPO0PiCt1GAZY2p9&el=embedded&ns=yt&fexp=v1%2C100673025%2C1884%2C225%2C139%2C-76670629%2C27058999%2C34656%2C124674%2C126941%2C16509%2C6258%2C16948%2C3",
+          "url": "https://www.youtube-nocookie.com/api/stats/qoe?cpn=EVshWARL1qjY0UDq&el=embedded&ns=yt&fexp=v1%2C100673025%2C1884%2C364%2C-76670629%2C27058999%2C34656%2C124674%2C126941%2C16509%2C6257%2C16949%2C100702%",
           "failure": "net::ERR_ABORTED"
         },
         {
@@ -1106,23 +1118,19 @@
       ],
       "http_errors": [
         {
-          "url": "https://protocolpulse.io/api/market-dashboard/history?days=1",
-          "status": 404
-        },
-        {
           "url": "https://protocolpulse.io/api/sentiment",
           "status": 404
         },
         {
           "url": "https://protocolpulse.io/api/intelligence/signal",
           "status": 402
+        },
+        {
+          "url": "https://protocolpulse.io/api/market-dashboard/history?days=1",
+          "status": 404
         }
       ],
       "console_errors": [
-        {
-          "text": "Failed to load resource: the server responded with a status of 404 ()",
-          "location": "https://protocolpulse.io/api/market-dashboard/history?days=1"
-        },
         {
           "text": "Failed to load resource: the server responded with a status of 404 ()",
           "location": "https://protocolpulse.io/api/sentiment"
@@ -1130,9 +1138,13 @@
         {
           "text": "Failed to load resource: the server responded with a status of 402 ()",
           "location": "https://protocolpulse.io/api/intelligence/signal"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 ()",
+          "location": "https://protocolpulse.io/api/market-dashboard/history?days=1"
         }
       ],
-      "console_warnings_count": 3,
+      "console_warnings_count": 4,
       "console_warnings_sample": [
         {
           "text": "Error with Feature-Policy header: Some features are specified in both Feature-Policy and Permissions-Policy header: microphone, camera. Values defined in Permissions-Policy header will be used.",
@@ -1141,6 +1153,10 @@
         {
           "text": "No available adapters.",
           "location": "https://www.youtube-nocookie.com/embed/videoseries?list=PLQ4MjCv9OedqD_wCzKxCakoRPNUrEu2wq&index=0&rel=0&modestbranding=1&playsinline=1"
+        },
+        {
+          "text": "The resource https://protocolpulse.io/static/css/pp-main.css?v=9.0 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+          "location": "https://protocolpulse.io/"
         },
         {
           "text": "The resource https://protocolpulse.io/static/css/pp-main.css?v=9.0 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
@@ -1162,7 +1178,7 @@
             1440,
             900
           ],
-          "stddev": 24.03,
+          "stddev": 24.02,
           "nonblank": true,
           "size_ok": true,
           "expected": [
@@ -1177,7 +1193,7 @@
             1440,
             7346
           ],
-          "stddev": 38.33,
+          "stddev": 30.59,
           "nonblank": true,
           "size_ok": true,
           "expected": [
@@ -1197,39 +1213,41 @@
       "dpr": 1,
       "touch": false,
       "throttle": null,
-      "captured_at_et": "2026-11-24 14:56:51 EST",
-      "wall_s": 16.9,
+      "captured_at_et": "2026-11-24 15:49:52 EST",
+      "wall_s": 31.6,
       "settle_ms": 4000,
       "nav_error": null,
-      "dcl_ms": 2527,
-      "load_ms": 3782,
-      "ttfb_ms": 104,
-      "html_transfer_bytes": 27994,
-      "fcp_ms": 1344,
-      "lcp_ms": 2356,
+      "dcl_ms": 6782,
+      "load_ms": 6883,
+      "ttfb_ms": 4567,
+      "html_transfer_bytes": 27995,
+      "fcp_ms": 5868,
+      "lcp_ms": 7104,
       "lcp_element": "h1.pp-hero__title.pp-animate-in",
-      "cls": 0.0424,
-      "layout_shifts": 43,
+      "cls": 0.0009,
+      "layout_shifts": 28,
       "inner_width": 1920,
       "scroll_width": 1920,
       "doc_height": 7436,
-      "dom_nodes": 699,
+      "dom_nodes": 700,
       "h1": [
         "The network doesn't lie.\nThe chain never sleeps."
       ],
       "heading_sequence": "H1 H2 H2 H2 H3 H3 H3 H3 H3 H3 H3 H3 H3 H3 H3 H3 H2 H2 H3 H3 H3 H3 H3 H3 H3 H3 H2 H2 H6 H6 H6",
       "title": "Protocol Pulse | Bitcoin Intelligence Hub",
       "horizontal_overflow_px": 0,
+      "layout_viewport_width": 1920,
+      "horizontal_overflow_after_scroll_px": 0,
       "requests": 62,
-      "transfer_bytes": 3742422,
+      "transfer_bytes": 3596947,
       "transfer_by_type": {
-        "image": 1955699,
-        "script": 1029109,
-        "font": 465346,
-        "stylesheet": 184558,
-        "document": 99624,
-        "fetch": 7540,
-        "xhr": 546
+        "image": 1813024,
+        "script": 1028404,
+        "font": 465343,
+        "stylesheet": 184218,
+        "document": 99817,
+        "fetch": 5596,
+        "xhr": 545
       },
       "hosts": {
         "protocolpulse.io": 25,
@@ -1258,67 +1276,67 @@
         {
           "url": "https://images.pexels.com/photos/32442906/pexels-photo-32442906.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "type": "image",
-          "bytes": 272560
-        },
-        {
-          "url": "https://images.pexels.com/photos/6863278/pexels-photo-6863278.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-          "type": "image",
-          "bytes": 261242
+          "bytes": 272558
         },
         {
           "url": "https://images.pexels.com/photos/17504471/pexels-photo-17504471.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "type": "image",
-          "bytes": 245537
+          "bytes": 245556
         },
         {
           "url": "https://images.pexels.com/photos/10410019/pexels-photo-10410019.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "type": "image",
-          "bytes": 183836
+          "bytes": 183960
         },
         {
           "url": "https://images.pexels.com/photos/34166619/pexels-photo-34166619.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "type": "image",
-          "bytes": 175987
+          "bytes": 175958
         },
         {
           "url": "https://images.pexels.com/photos/6686134/pexels-photo-6686134.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "type": "image",
-          "bytes": 161109
+          "bytes": 160505
         },
         {
           "url": "https://images.pexels.com/photos/29464866/pexels-photo-29464866.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "type": "image",
-          "bytes": 152875
+          "bytes": 152884
         },
         {
           "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/webfonts/fa-solid-900.woff2",
           "type": "font",
-          "bytes": 150820
+          "bytes": 150816
         },
         {
           "url": "https://images.pexels.com/photos/8617727/pexels-photo-8617727.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "type": "image",
-          "bytes": 131439
+          "bytes": 131356
         },
         {
           "url": "https://images.pexels.com/photos/18068462/pexels-photo-18068462.png?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "type": "image",
-          "bytes": 128953
+          "bytes": 128880
+        },
+        {
+          "url": "https://images.pexels.com/photos/35461885/pexels-photo-35461885.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+          "type": "image",
+          "bytes": 119712
         },
         {
           "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/webfonts/fa-brands-400.woff2",
           "type": "font",
-          "bytes": 108663
+          "bytes": 108666
         },
         {
           "url": "https://protocolpulse.io/static/img/brand/pp_pulse_line_500.png",
           "type": "image",
-          "bytes": 95474
+          "bytes": 95421
         },
         {
           "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7SUc.woff2",
           "type": "font",
-          "bytes": 85646
+          "bytes": 85230
         }
       ],
       "failed_requests": [
@@ -1327,11 +1345,19 @@
           "failure": "net::ERR_ABORTED"
         },
         {
-          "url": "https://www.youtube-nocookie.com/api/stats/qoe?cpn=CBUPq2B4lhfRjEEr&el=embedded&ns=yt&fexp=v1%2C100673025%2C1884%2C225%2C139%2C-76670629%2C27058999%2C34656%2C124674%2C126941%2C16509%2C23206%2C100702%2",
+          "url": "https://www.youtube-nocookie.com/api/stats/qoe?cpn=LFFoYHfy1wATMhUs&el=embedded&ns=yt&fexp=v1%2C100673025%2C1884%2C225%2C139%2C-76670629%2C494890%2C26564109%2C34656%2C124674%2C126941%2C16509%2C23206%2",
+          "failure": "net::ERR_ABORTED"
+        },
+        {
+          "url": "https://protocolpulse.io/api/btc-price",
           "failure": "net::ERR_ABORTED"
         },
         {
           "url": "https://protocolpulse.io/api/sentiment",
+          "failure": "net::ERR_ABORTED"
+        },
+        {
+          "url": "https://protocolpulse.io/api/articles?limit=1",
           "failure": "net::ERR_ABORTED"
         },
         {
@@ -1340,35 +1366,31 @@
         },
         {
           "url": "https://protocolpulse.io/api/market-dashboard/history?days=1",
+          "failure": "net::ERR_ABORTED"
+        },
+        {
+          "url": "https://protocolpulse.io/api/proxy/bitnodes/snapshot",
           "failure": "net::ERR_ABORTED"
         }
       ],
       "http_errors": [
         {
-          "url": "https://protocolpulse.io/api/sentiment",
-          "status": 404
-        },
-        {
           "url": "https://protocolpulse.io/api/market-dashboard/history?days=1",
           "status": 404
         },
         {
-          "url": "https://protocolpulse.io/api/intelligence/signal",
-          "status": 402
+          "url": "https://protocolpulse.io/api/sentiment",
+          "status": 404
         }
       ],
       "console_errors": [
         {
           "text": "Failed to load resource: the server responded with a status of 404 ()",
-          "location": "https://protocolpulse.io/api/sentiment"
-        },
-        {
-          "text": "Failed to load resource: the server responded with a status of 404 ()",
           "location": "https://protocolpulse.io/api/market-dashboard/history?days=1"
         },
         {
-          "text": "Failed to load resource: the server responded with a status of 402 ()",
-          "location": "https://protocolpulse.io/api/intelligence/signal"
+          "text": "Failed to load resource: the server responded with a status of 404 ()",
+          "location": "https://protocolpulse.io/api/sentiment"
         }
       ],
       "console_warnings_count": 4,
@@ -1405,7 +1427,7 @@
             1920,
             1080
           ],
-          "stddev": 20.2,
+          "stddev": 18.86,
           "nonblank": true,
           "size_ok": true,
           "expected": [
@@ -1420,7 +1442,7 @@
             1920,
             7436
           ],
-          "stddev": 33.01,
+          "stddev": 31.48,
           "nonblank": true,
           "size_ok": true,
           "expected": [
@@ -1440,18 +1462,18 @@
       "dpr": 3,
       "touch": true,
       "throttle": "4g",
-      "captured_at_et": "2026-11-24 14:57:20 EST",
-      "wall_s": 27.1,
+      "captured_at_et": "2026-11-24 15:50:19 EST",
+      "wall_s": 24.1,
       "settle_ms": 4000,
       "nav_error": null,
-      "dcl_ms": 3686,
-      "load_ms": 4110,
-      "ttfb_ms": 284,
-      "html_transfer_bytes": 27994,
-      "fcp_ms": 2024,
-      "lcp_ms": 2960,
+      "dcl_ms": 3533,
+      "load_ms": 3862,
+      "ttfb_ms": 310,
+      "html_transfer_bytes": 27995,
+      "fcp_ms": 1988,
+      "lcp_ms": 3048,
       "lcp_element": "p.pp-hero__subtitle.pp-animate-in",
-      "cls": 0.0009,
+      "cls": 0,
       "layout_shifts": 1,
       "inner_width": 390,
       "scroll_width": 390,
@@ -1463,16 +1485,18 @@
       "heading_sequence": "H1 H2 H2 H2 H3 H3 H3 H3 H3 H3 H3 H3 H3 H3 H3 H3 H2 H2 H3 H3 H3 H3 H3 H3 H3 H3 H2 H2 H6 H6 H6",
       "title": "Protocol Pulse | Bitcoin Intelligence Hub",
       "horizontal_overflow_px": 0,
-      "requests": 62,
-      "transfer_bytes": 3802312,
+      "layout_viewport_width": 390,
+      "horizontal_overflow_after_scroll_px": 0,
+      "requests": 61,
+      "transfer_bytes": 3667208,
       "transfer_by_type": {
-        "image": 2108378,
-        "script": 941032,
-        "font": 460168,
-        "stylesheet": 184609,
-        "document": 100067,
-        "fetch": 7555,
-        "xhr": 503
+        "image": 1974159,
+        "script": 940313,
+        "font": 460131,
+        "stylesheet": 184289,
+        "document": 100714,
+        "fetch": 7552,
+        "xhr": 50
       },
       "hosts": {
         "protocolpulse.io": 25,
@@ -1484,8 +1508,7 @@
         "challenges.cloudflare.com": 2,
         "fonts.googleapis.com": 1,
         "api.alternative.me": 1,
-        "www.google.com": 1,
-        "jnn-pa.googleapis.com": 1
+        "www.google.com": 1
       },
       "heaviest_requests": [
         {
@@ -1501,47 +1524,42 @@
         {
           "url": "https://images.pexels.com/photos/32442906/pexels-photo-32442906.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "type": "image",
-          "bytes": 272549
-        },
-        {
-          "url": "https://images.pexels.com/photos/6863278/pexels-photo-6863278.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-          "type": "image",
-          "bytes": 261206
+          "bytes": 272512
         },
         {
           "url": "https://images.pexels.com/photos/17504471/pexels-photo-17504471.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "type": "image",
-          "bytes": 245505
+          "bytes": 245548
         },
         {
           "url": "https://images.pexels.com/photos/10410019/pexels-photo-10410019.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "type": "image",
-          "bytes": 183815
+          "bytes": 183862
         },
         {
           "url": "https://images.pexels.com/photos/34166619/pexels-photo-34166619.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "type": "image",
-          "bytes": 175963
+          "bytes": 175986
         },
         {
           "url": "https://images.pexels.com/photos/6686134/pexels-photo-6686134.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "type": "image",
-          "bytes": 161107
+          "bytes": 160558
+        },
+        {
+          "url": "https://images.pexels.com/photos/6686134/pexels-photo-6686134.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+          "type": "image",
+          "bytes": 160542
         },
         {
           "url": "https://images.pexels.com/photos/29464866/pexels-photo-29464866.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "type": "image",
-          "bytes": 152971
-        },
-        {
-          "url": "https://images.pexels.com/photos/29464866/pexels-photo-29464866.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-          "type": "image",
-          "bytes": 152875
+          "bytes": 152978
         },
         {
           "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/webfonts/fa-solid-900.woff2",
           "type": "font",
-          "bytes": 150814
+          "bytes": 150809
         },
         {
           "url": "https://images.pexels.com/photos/8617727/pexels-photo-8617727.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
@@ -1551,7 +1569,12 @@
         {
           "url": "https://images.pexels.com/photos/18068462/pexels-photo-18068462.png?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
           "type": "image",
-          "bytes": 128938
+          "bytes": 128937
+        },
+        {
+          "url": "https://images.pexels.com/photos/35461885/pexels-photo-35461885.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+          "type": "image",
+          "bytes": 119722
         },
         {
           "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/webfonts/fa-brands-400.woff2",
@@ -1561,7 +1584,7 @@
         {
           "url": "https://protocolpulse.io/static/img/brand/pp_pulse_line_500.png",
           "type": "image",
-          "bytes": 95388
+          "bytes": 95423
         }
       ],
       "failed_requests": [
@@ -1582,17 +1605,17 @@
           "failure": "net::ERR_ABORTED"
         },
         {
-          "url": "https://www.youtube-nocookie.com/api/stats/qoe?cpn=4SiPX389N33vZS4a&el=embedded&ns=yt&fexp=v1%2C100673025%2C1884%2C225%2C139%2C-76670629%2C27058999%2C34656%2C124674%2C126941%2C16509%2C6258%2C16948%2C3",
+          "url": "https://www.youtube-nocookie.com/api/stats/qoe?cpn=0i-WMj-r3B-NDBh3&el=embedded&ns=yt&fexp=v1%2C100673025%2C1884%2C364%2C-76670629%2C27058999%2C34656%2C124674%2C34971%2C91970%2C16509%2C23206%2C69795%2",
           "failure": "net::ERR_ABORTED"
         }
       ],
       "http_errors": [
         {
-          "url": "https://protocolpulse.io/api/market-dashboard/history?days=1",
+          "url": "https://protocolpulse.io/api/sentiment",
           "status": 404
         },
         {
-          "url": "https://protocolpulse.io/api/sentiment",
+          "url": "https://protocolpulse.io/api/market-dashboard/history?days=1",
           "status": 404
         },
         {
@@ -1603,18 +1626,18 @@
       "console_errors": [
         {
           "text": "Failed to load resource: the server responded with a status of 404 ()",
-          "location": "https://protocolpulse.io/api/market-dashboard/history?days=1"
+          "location": "https://protocolpulse.io/api/sentiment"
         },
         {
           "text": "Failed to load resource: the server responded with a status of 404 ()",
-          "location": "https://protocolpulse.io/api/sentiment"
+          "location": "https://protocolpulse.io/api/market-dashboard/history?days=1"
         },
         {
           "text": "Failed to load resource: the server responded with a status of 402 ()",
           "location": "https://protocolpulse.io/api/intelligence/signal"
         }
       ],
-      "console_warnings_count": 5,
+      "console_warnings_count": 3,
       "console_warnings_sample": [
         {
           "text": "Error with Feature-Policy header: Some features are specified in both Feature-Policy and Permissions-Policy header: microphone, camera. Values defined in Permissions-Policy header will be used.",
@@ -1623,14 +1646,6 @@
         {
           "text": "The resource https://protocolpulse.io/static/css/pp-main.css?v=9.0 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
           "location": "https://protocolpulse.io/"
-        },
-        {
-          "text": "The resource https://protocolpulse.io/static/css/pp-main.css?v=9.0 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
-          "location": "https://protocolpulse.io/"
-        },
-        {
-          "text": "No available adapters.",
-          "location": "https://www.youtube-nocookie.com/embed/videoseries?list=PLQ4MjCv9OedqD_wCzKxCakoRPNUrEu2wq&index=0&rel=0&modestbranding=1&playsinline=1"
         },
         {
           "text": "The resource https://protocolpulse.io/static/css/pp-main.css?v=9.0 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
@@ -1677,7 +1692,7 @@
         },
         {
           "tag": "a",
-          "text": "DOJ Cracks Down on $1.1B Stolen USDC",
+          "text": "Coldcard's Weak Seeds Led to $242M Bitco",
           "w": 328,
           "h": 44
         },
@@ -1740,7 +1755,7 @@
             390,
             11394
           ],
-          "stddev": 47.71,
+          "stddev": 30.1,
           "nonblank": true,
           "size_ok": true,
           "expected": [
@@ -1751,5 +1766,5 @@
       }
     }
   },
-  "updated_at_et": "2026-11-24 14:57:21 EST"
+  "updated_at_et": "2026-11-24 15:50:20 EST"
 }

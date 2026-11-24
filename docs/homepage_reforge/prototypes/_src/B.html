@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="robots" content="noindex">
+<title>B · Cinematic Newsroom — Protocol Pulse homepage prototype</title>
+<meta name="description" content="Prototype B: Pulse Check leads as a cinematic story; the instrument rail is a thin strip.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://mempool.space" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+<style>
+/*@CORE_CSS@*/
+/* ================= B · CINEMATIC NEWSROOM ================= */
+.page{max-width:1320px;margin:0 auto;padding:0 40px}
+/* thin instrument strip */
+.strip{border-bottom:1px solid var(--line);background:#050505}
+.strip__in{max-width:1320px;margin:0 auto;padding:0 40px;display:flex;align-items:center;gap:0;min-height:40px;flex-wrap:wrap}
+.si{display:inline-flex;align-items:center;gap:8px;padding:8px 14px 8px 0;margin-right:14px;border-right:1px solid var(--line);font:500 12.5px/1.2 var(--mono);color:var(--text-3);white-space:nowrap}
+.si:last-of-type{border-right:0}
+.si .k{letter-spacing:.08em;text-transform:uppercase;font-size:11px}
+.si .val{color:#fff;font-weight:600;font-variant-numeric:tabular-nums}
+.si .chg{font-weight:700}
+.si .chg.up{color:var(--up)} .si .chg.down{color:var(--down)}
+.si .unav{font-size:11px}
+.strip__age{margin-left:auto;font:500 11px/1 var(--mono);color:var(--text-3);white-space:nowrap}
+/* masthead */
+.mast{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:44px 0 28px;border-bottom:1px solid var(--line)}
+.mast__date{font:600 12px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--text-3);margin-bottom:16px}
+.mast__date b{color:var(--red-text);font-weight:700}
+.mast h1{font:800 clamp(40px,4.6vw,64px)/1.0 var(--font);letter-spacing:-.04em}
+.mast h1 span{color:var(--red-text);display:block}
+.mast__cta{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+/* section heads: editorial rule */
+.sh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-top:2px solid var(--red);padding-top:12px;margin-bottom:18px}
+.sh h2{font:700 13px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase}
+.sh .r{display:flex;align-items:center;gap:12px}
+.sh a.more{font:600 13px/1 var(--font);color:var(--red-text);display:inline-flex;align-items:center;gap:6px;min-height:44px;white-space:nowrap}
+/* lead */
+.lead{display:grid;grid-template-columns:8fr 4fr;gap:40px;padding:36px 0 8px}
+.pcl{position:relative}
+.pcl .poster{aspect-ratio:16/9;border-radius:6px;display:flex;flex-direction:column;justify-content:space-between;padding:26px 28px}
+.pcl .poster>*:not(.poster__horizon){position:relative;z-index:1}
+.pcl__top{display:flex;justify-content:space-between;align-items:center}
+.pcl__mid{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;flex:1}
+.pcl .poster__word{font-size:clamp(40px,6.4vw,92px)}
+.pcl .play{width:84px;height:84px}
+.pcl .play svg{width:32px;height:32px}
+.pcl__cap{margin-top:18px;display:grid;grid-template-columns:1fr auto;gap:8px 24px;align-items:start}
+.pcl__eyebrow{font:700 11.5px/1 var(--mono);letter-spacing:.18em;color:var(--red-text);text-transform:uppercase}
+.pcl__title{font:800 32px/1.12 var(--font);letter-spacing:-.025em;margin-top:8px}
+.pcl__title .muted{font-weight:600}
+.pcl__meta{font:500 13px/1.5 var(--mono);color:var(--text-2);text-align:right;white-space:nowrap}
+.pcl__note{grid-column:1/-1;font-size:13.5px;color:var(--text-3);max-width:70ch}
+.absent-pc{aspect-ratio:16/9;border-radius:6px;border:1px solid var(--line-2);display:flex;flex-direction:column;justify-content:center;gap:12px;padding:40px}
+.absent-pc h3{font:800 34px/1.1 var(--font);letter-spacing:-.02em}
+.absent-pc p{color:var(--text-2);max-width:56ch}
+/* brief: numbered */
+.brief{display:flex;flex-direction:column}
+.brief a{display:grid;grid-template-columns:56px 1fr;gap:4px 14px;padding:18px 0;border-top:1px solid var(--line);min-height:44px}
+.brief a:first-child{border-top:0;padding-top:0}
+.brief .n{font:800 40px/0.9 var(--font);color:var(--red-text);letter-spacing:-.04em;grid-row:span 3}
+.brief .cat{font:600 10.5px/1 var(--mono);letter-spacing:.14em;color:var(--text-3);text-transform:uppercase}
+.brief h3{font:700 21px/1.22 var(--font);letter-spacing:-.015em}
+.brief p{font-size:14.5px;line-height:1.5;color:var(--text-2)}
+.brief .tm{font:500 11.5px/1 var(--mono);color:var(--text-3)}
+.brief a:hover h3,.river a:hover h3,.clipc:hover .ti{color:var(--red-text)}
+.foot-note{font:500 11.5px/1.45 var(--mono);color:var(--text-3);margin-top:12px}
+/* river + side */
+.two{display:grid;grid-template-columns:8fr 4fr;gap:40px;padding:44px 0 0}
+.river a{display:grid;grid-template-columns:260px 1fr;gap:24px;padding:22px 0;border-top:1px solid var(--line);align-items:start}
+.river a:first-child{border-top:0;padding-top:0}
+.river img,.river .ph{width:260px;height:162px;object-fit:cover;border-radius:4px;background:#141414}
+.river h3{font:700 23px/1.22 var(--font);letter-spacing:-.02em}
+.river p{font-size:15px;line-height:1.55;color:var(--text-2);margin-top:8px}
+.river .tm{font:500 12px/1 var(--mono);color:var(--text-3);margin-top:10px}
+.side{display:flex;flex-direction:column;gap:28px}
+.mkt{border:1px solid var(--line);border-radius:12px;padding:20px;background:linear-gradient(180deg,#0b0505,#060606)}
+.mkt__p{font:600 38px/1.05 var(--mono);letter-spacing:-.02em}
+.mkt__row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line);font:500 13px/1.3 var(--mono);color:var(--text-3)}
+.mkt__row:first-of-type{margin-top:14px}
+.mkt__row .val{color:#fff;font-weight:600}
+.nlbox{border:1px solid var(--line);border-radius:12px;padding:20px}
+.nlbox h3{font:800 22px/1.15 var(--font);letter-spacing:-.02em}
+.nlbox p{color:var(--text-2);font-size:14px;margin:8px 0 14px}
+.nl{display:flex;flex-direction:column;gap:10px}
+.nl input{height:46px;border-radius:10px;border:1px solid var(--line-2);background:#0c0c0c;color:#fff;padding:0 14px;font:500 15px var(--font)}
+/* amplified */
+.amp{padding:52px 0 0}
+.clips{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.clipc{display:block;min-height:44px}
+.clipc .im{position:relative;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:#141414}
+.clipc img{width:100%;height:100%;object-fit:cover}
+.clipc .tag{position:absolute;left:8px;bottom:8px;font:700 10px/1 var(--mono);letter-spacing:.08em;background:rgba(0,0,0,.75);padding:4px 6px;border-radius:4px}
+.clipc .ti{font:700 16px/1.3 var(--font);margin-top:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.clipc .ch{font:500 12px/1.3 var(--mono);color:var(--text-3);margin-top:6px}
+.podrow{display:flex;align-items:center;gap:14px;margin-top:22px;padding:14px 16px;border:1px solid var(--line);border-radius:10px}
+.podrow .ti{font:600 15px/1.35 var(--font)}
+.podrow .ch{font:500 12px/1.3 var(--mono);color:var(--text-3)}
+/* books */
+.books{padding:52px 0 0}
+.shelf{display:grid;grid-template-columns:repeat(6,1fr);gap:22px}
+.shelf a{display:block;min-height:44px}
+.shelf .cap{font:600 13px/1.3 var(--font);margin-top:10px}
+.shelf .cap span{display:block;font:500 11.5px/1.3 var(--mono);color:var(--text-3);margin-top:3px}
+@media (min-width:901px){ [data-brief]{min-height:560px} [data-river]{min-height:1150px} [data-clips]{min-height:250px} }
+@media (max-width:1100px){
+  .page,.strip__in{padding:0 24px}
+  .river a{grid-template-columns:200px 1fr}.river img,.river .ph{width:200px;height:125px}
+  .clips{grid-template-columns:repeat(2,1fr)} .shelf{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:900px){
+  .page{padding:0 16px}
+  .strip__in{display:grid;grid-template-columns:1fr 1fr;gap:2px 14px;padding:8px 16px 10px;min-height:0}
+  .si{padding:6px 0;margin:0;border-right:0;font-size:12.5px;min-height:28px}
+  .si .k{font-size:10.5px}
+  .si[data-state="diff"]{grid-column:1/-1}
+  .strip__age{grid-column:1/-1;margin:2px 0 0;font-size:10.5px}
+  .mast{flex-direction:column;align-items:flex-start;padding:26px 0 20px;gap:16px}
+  .mast__date{margin-bottom:10px;font-size:11px;letter-spacing:.1em}
+  .d-long{display:none} .d-short{display:inline!important}
+  .sh{flex-wrap:wrap;row-gap:4px} .sh .r{flex-wrap:wrap;gap:8px}
+  .mast h1{font-size:34px;letter-spacing:-.035em}
+  .mast__cta{display:none}
+  .lead,.two{grid-template-columns:1fr;gap:28px}
+  .lead{padding-top:20px}
+  .pcl{margin:0 -16px}
+  .pcl .poster{border-radius:0;padding:16px}
+  .pcl .play{width:64px;height:64px}
+  .pcl__cap{padding:0 16px;grid-template-columns:1fr;margin-top:14px}
+  .pcl__title{font-size:23px}
+  .pcl__meta{text-align:left}
+  .absent-pc{border-radius:0;padding:24px}
+  .absent-pc h3{font-size:24px}
+  .brief .n{font-size:30px}
+  .brief a{grid-template-columns:40px 1fr}
+  .brief h3{font-size:18px}
+  .river a{grid-template-columns:1fr 104px;gap:14px;padding:16px 0}
+  .river a .im{order:2}
+  .river img,.river .ph{width:104px;height:72px}
+  .river h3{font-size:17px}
+  .river p{display:none}
+  .two{padding-top:32px}
+  .amp,.books{padding-top:36px}
+  .clips{grid-template-columns:1fr 1fr;gap:14px}
+  .clipc .ti{font-size:14px}
+  .shelf{grid-template-columns:repeat(3,1fr);gap:12px}
+  .shelf .cap{font-size:12px}
+}
+</style>
+</head>
+<body>
+<!--@ICONS@-->
+<!--@CHROME_TOP name="B · CINEMATIC NEWSROOM"@-->
+<div class="strip" aria-label="Live instrument strip">
+  <div class="strip__in">
+    <span class="si" data-state="price"><i class="st-dot"></i><span class="k">BTC</span> <span class="val sk" data-v-price>$00,000</span> <span class="chg val" data-v-chg></span><span class="unav">unavailable</span></span>
+    <span class="si" data-state="blocks"><i class="st-dot"></i><span class="k">Block</span> <span class="val sk" data-v-block>000,000</span><span class="unav">unavailable</span></span>
+    <span class="si" data-state="fees"><i class="st-dot"></i><span class="k">Next-block fee</span> <span class="val sk" data-v-fee>0 sat/vB</span><span class="unav">unavailable</span></span>
+    <span class="si" data-state="hash"><i class="st-dot"></i><span class="k">Hashrate</span> <span class="val sk" data-v-hash>0,000 EH/s</span><span class="unav">unavailable</span></span>
+    <span class="si" data-state="diff"><i class="st-dot"></i><span class="k">Next adjustment</span> <span class="val sk" data-v-diff>+0.00%</span><span class="unav">unavailable</span></span>
+    <span class="strip__age" data-strip-age>loading…</span>
+  </div>
+</div>
+<main id="main" class="page">
+  <section class="mast" aria-label="Edition">
+    <div>
+      <div class="mast__date"><b>●</b> <span data-edition>Edition</span></div>
+      <h1>Bitcoin intelligence.<span>Without the noise.</span></h1>
+    </div>
+    <div class="mast__cta">
+      <a class="btn btn--red" href="#pulse"><svg class="svg-i" aria-hidden="true" style="fill:#fff;stroke:none"><use href="#i-play"/></svg>Watch Pulse Check</a>
+      <a class="btn btn--ghost" href="https://protocolpulse.io/terminal">Open the terminal</a>
+    </div>
+  </section>
+
+  <div class="lead">
+    <section class="pcl" id="pulse" aria-labelledby="pc-title">
+      <div class="poster" data-pc>
+        <div class="poster__horizon" aria-hidden="true"></div>
+        <div class="pcl__top"><div class="poster__brand"><svg aria-hidden="true"><use href="#i-logo"/></svg>Protocol Pulse</div><span class="badge-latest">LATEST</span></div>
+        <div class="pcl__mid"><div class="poster__word">Pulse <span>Check</span></div><button class="play" type="button" aria-label="Play Pulse Check" data-play><svg aria-hidden="true"><use href="#i-play"/></svg></button><div class="poster__kicker">Daily Bitcoin Briefing</div></div>
+        <div></div>
+      </div>
+      <div class="pcl__cap" data-pc-cap>
+        <div><div class="pcl__eyebrow">Pulse Check · Latest edition</div><h2 class="pcl__title" id="pc-title"><span class="sk">Episode title placeholder</span></h2></div>
+        <div class="pcl__meta sk">&nbsp;<br>&nbsp;</div>
+        <p class="pcl__note sk">&nbsp;</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="br-h">
+      <div class="sh"><h2 id="br-h">The Intelligence Brief</h2><div class="r"><span class="snap-badge" data-snap-badge>snapshot</span></div></div>
+      <div class="brief" data-brief><div class="sk" style="height:480px"></div></div>
+      <p class="foot-note">Ranked newest first: PLACEHOLDER until editorial ranking exists in the API. No category taxonomy is available yet; category lines read "Bitcoin" because every recent story is filed there.</p>
+    </section>
+  </div>
+
+  <div class="two">
+    <section aria-labelledby="lt-h">
+      <div class="sh"><h2 id="lt-h">Latest</h2><div class="r"><span class="snap-badge" data-snap-badge>snapshot</span><a class="more" href="https://protocolpulse.io/articles">All briefs <svg class="svg-i" style="width:16px;height:16px" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></div>
+      <div class="river" data-river><div class="sk" style="height:900px"></div></div>
+    </section>
+    <aside class="side" aria-label="Markets and newsletter">
+      <section class="mkt" aria-labelledby="mk-h">
+        <div class="sh" style="border-top:0;padding-top:0;margin-bottom:10px"><h2 id="mk-h">Markets &amp; Network</h2></div>
+        <div data-state="price"><div class="mkt__p"><span class="val sk" data-m-price>$00,000</span><span class="unav">BTC price unavailable</span></div><div style="margin-top:6px"><span class="chg val" data-m-chg style="font:700 13px var(--mono)"></span> <span data-age="price"></span></div></div>
+        <div class="mkt__row" data-state="blocks"><span>Last block</span><span class="val" data-m-block>—</span><span class="unav">unavailable</span></div>
+        <div class="mkt__row" data-state="fees"><span>Fees 30m / 1h / eco</span><span class="val" data-m-fees>—</span><span class="unav">unavailable</span></div>
+        <div class="mkt__row" data-state="diff"><span>Epoch progress</span><span class="val" data-m-epoch>—</span><span class="unav">unavailable</span></div>
+        <div class="mkt__row" data-state="mempool"><span>Mempool</span><span class="val" data-m-mem>—</span><span class="unav">unavailable</span></div>
+        <a class="btn btn--ghost" style="width:100%;margin-top:14px" href="https://protocolpulse.io/terminal">Full terminal</a>
+      </section>
+      <section class="nlbox" aria-labelledby="nl-h">
+        <div class="pcl__eyebrow" style="margin-bottom:10px">The daily brief</div>
+        <h3 id="nl-h">The morning read for Bitcoin.</h3>
+        <p>One email each morning. Signal, sources and the day's Pulse Check.</p>
+        <form class="nl" data-newsletter><label class="sr-only" for="nl-b">Email address</label><input id="nl-b" type="email" placeholder="you@domain.com" autocomplete="email" required><button class="btn btn--red" type="submit">Subscribe</button></form>
+      </section>
+    </aside>
+  </div>
+
+  <section class="amp" aria-labelledby="am-h">
+    <div class="sh"><h2 id="am-h">Amplified</h2><div class="r"><span class="snap-badge" data-snap-badge>snapshot</span><a class="more" href="https://protocolpulse.io/media">Media hub <svg class="svg-i" style="width:16px;height:16px" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></div>
+    <div class="clips" data-clips><div class="sk" style="height:220px;grid-column:1/-1"></div></div>
+    <div data-pod></div>
+  </section>
+
+  <section class="books" aria-labelledby="bk-h">
+    <div class="sh"><h2 id="bk-h">The Book Terminal</h2><div class="r"><span class="ill-badge">placeholder shelf</span><a class="more" href="https://protocolpulse.io/media#books">Explore the library <svg class="svg-i" style="width:16px;height:16px" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></div>
+    <div class="shelf" data-books></div>
+    <p class="foot-note">Registry-driven: renders {title, author, cover_url, href} from the Book Terminal feed. All entries shown are placeholders.</p>
+  </section>
+</main>
+<!--@CHROME_BOTTOM@-->
+<script>
+/*@CORE_JS@*/
+(function () {
+  'use strict';
+  var P = PP, f = P.fmt, esc = P.esc;
+  function q(s, r) { return (r || document).querySelector(s); }
+  function qa(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function set(sel, html) { qa(sel).forEach(function (el) { el.innerHTML = html; el.classList.remove('sk'); }); }
+
+  var ed = q('[data-edition]');
+  if (ed) { var now = Date.now(); ed.innerHTML = '<span class="d-long">' + P.etDay(now) + '</span><span class="d-short" style="display:none">' + new Intl.DateTimeFormat('en-US', {timeZone: 'America/New_York', weekday: 'short', month: 'short', day: 'numeric'}).format(now) + '</span> · edition ' + P.etTime(now); }
+
+  function chg() {
+    var r = P.rec('price'), r24 = P.rec('price24');
+    var p0 = r24 && r24.data && r24.data.prices && r24.data.prices[0];
+    if (!r || !p0) return null;
+    return (r.data.USD - p0.USD) / p0.USD * 100;
+  }
+  function renderPrice() {
+    var r = P.rec('price'); if (!r) return;
+    set('[data-v-price],[data-m-price]', f.usd(r.data.USD));
+    var c = chg();
+    qa('[data-v-chg],[data-m-chg]').forEach(function (el) {
+      if (c == null) { el.textContent = '24h n/a'; el.className = el.className.replace(/\b(up|down)\b/g, ''); return; }
+      el.textContent = f.pct(c) + (el.hasAttribute('data-m-chg') ? ' 24h' : '');
+      el.classList.remove('up', 'down'); el.classList.add(c >= 0 ? 'up' : 'down'); el.style.color = c >= 0 ? 'var(--up)' : 'var(--down)';
+    });
+  }
+  P.on('price', renderPrice); P.on('price24', renderPrice);
+  P.on('blocks', function (st, d) { if (!d || !d.length) return; set('[data-v-block]', f.int(d[0].height)); set('[data-m-block]', f.int(d[0].height) + ' · <span data-bk-age>' + P.ago(d[0].t) + '</span>'); });
+  P.tick(function () { var r = P.rec('blocks'), el = q('[data-bk-age]'); if (r && el) el.textContent = P.ago(r.data[0].t); });
+  P.on('fees', function (st, d) { if (!d) return; set('[data-v-fee]', f.fee(d.fastestFee) + ' sat/vB'); set('[data-m-fees]', f.fee(d.halfHourFee) + ' / ' + f.fee(d.hourFee) + ' / ' + f.fee(d.economyFee) + ' sat/vB'); });
+  P.on('hash', function (st, d) { if (!d) return; set('[data-v-hash]', f.eh(d.currentHashrate) + ' EH/s'); });
+  P.on('diff', function (st, d) { if (!d) return; set('[data-v-diff]', f.pct(d.difficultyChange, 2) + ' <span style="color:var(--text-3);font-weight:500">in ' + f.int(d.remainingBlocks) + ' blocks</span>'); set('[data-m-epoch]', d.progressPercent.toFixed(1) + '% · ' + f.pct(d.difficultyChange, 2) + ' est.'); });
+  P.on('mempool', function (st, d) { if (!d) return; set('[data-m-mem]', f.int(d.count) + ' tx · ' + f.vmb(d.vsize) + ' vMB'); });
+  P.tick(function () {
+    var ids = ['price', 'blocks', 'fees', 'hash', 'diff'], k = {live: 0, stale: 0, unavailable: 0, loading: 0}, newest = 0;
+    ids.forEach(function (id) { k[P.state(id)]++; var t = P.dataTime(id); if (P.state(id) === 'live' && isFinite(t)) newest = Math.max(newest, t); });
+    var el = q('[data-strip-age]'); if (!el) return;
+    el.textContent = k.loading ? 'loading…' : (k.live + ' live · ' + k.stale + ' stale · ' + k.unavailable + ' unavailable' + (newest ? ' · as of ' + P.etTime(Date.now()).replace(' ET', ':' + String(new Date().getSeconds()).padStart(2, '0') + ' ET') : ''));
+  });
+
+  function img(a, cls, w, h) { return a.image ? '<img src="' + esc(a.image) + '" alt="" width="' + w + '" height="' + h + '" loading="lazy" decoding="async">' : '<div class="ph" aria-hidden="true"></div>'; }
+  P.site().then(function (S) {
+    qa('[data-snap-badge]').forEach(function (b) { b.textContent = 'snapshot ' + P.etTime(S.capturedAt); b.title = 'Captured ' + S.capturedEt + ' by tools/snapshot_feeds.py; protocolpulse.io sends no CORS headers to the preview host.'; });
+    q('[data-brief]').innerHTML = S.articles.slice(0, 3).map(function (a, i) {
+      return '<a href="' + esc(a.url) + '"><span class="n">0' + (i + 1) + '</span><span class="cat">' + esc(a.category || 'Uncategorised') + ' · ' + P.etStamp(a.t) + '</span><h3>' + esc(a.title) + '</h3>' + (a.excerpt ? '<p>' + esc(a.excerpt) + '</p>' : '') + '</a>';
+    }).join('');
+    q('[data-river]').innerHTML = S.articles.slice(3, 9).map(function (a) {
+      return '<a href="' + esc(a.url) + '"><div class="im">' + img(a, '', 260, 162) + '</div><div><h3>' + esc(a.title) + '</h3>' + (a.excerpt ? '<p>' + esc(a.excerpt) + '</p>' : '') + '<div class="tm">' + P.etStamp(a.t) + '</div></div></a>';
+    }).join('');
+    q('[data-clips]').innerHTML = S.clips.slice(0, 4).map(function (c) {
+      return '<a class="clipc" href="' + esc(c.url) + '" rel="noopener"><div class="im">' + (c.image ? '<img src="' + esc(c.image) + '" alt="" width="320" height="180" loading="lazy" decoding="async">' : '') + '<span class="tag">' + (c.short ? 'SHORT' : 'VIDEO') + '</span></div><div class="ti">' + esc(c.title) + '</div><div class="ch">' + esc(c.channel) + ' · ' + P.etDate(c.t) + '</div></a>';
+    }).join('');
+    var p = S.podcast[0];
+    if (p) q('[data-pod]').innerHTML = '<div class="podrow"><svg class="svg-i" aria-hidden="true"><use href="#i-media"/></svg><div><div class="ti">' + esc(p.show) + ' — ' + esc(p.title) + '</div><div class="ch">Most recent podcast episode in the feed · ' + P.etDate(p.t) + ', ' + new Date(p.t).getFullYear() + ' · ' + esc(p.duration) + '</div></div></div>';
+    renderPulse(P.pulse(S));
+  }).catch(function () { qa('[data-brief],[data-river],[data-clips]').forEach(function (el) { el.innerHTML = '<p class="muted">Unavailable: snapshot could not be read.</p>'; }); });
+
+  function gates() { return '<div class="gates" style="grid-column:1/-1">' + ['Editorial approval', 'Review-channel approval', 'Public authorization'].map(function (g) { return '<span class="gate"><i></i>' + g + ': none</span>'; }).join('') + '</div>'; }
+  function renderPulse(p) {
+    var cap = q('[data-pc-cap]');
+    if (p.mode === 'absent') {
+      q('[data-pc]').outerHTML = '<div class="absent-pc"><div class="pcl__eyebrow">Pulse Check</div><h3>No approved episode yet.</h3><p>An episode appears here only after editorial approval, review-channel approval and the owner’s public-publication authorization. Until then this space says so; it never shows a stand-in.</p></div>';
+      cap.innerHTML = '<p class="pcl__note">Production today reads static/data/pulse_check.json (video_id: null) and falls back to a playlist that no longer exists.</p>' + gates();
+      return;
+    }
+    cap.innerHTML = '<div><div class="pcl__eyebrow">Pulse Check · Latest edition</div><h2 class="pcl__title" id="pc-title">Episode title appears here <span class="muted">(illustrative)</span></h2></div>' +
+      '<div class="pcl__meta">MMM DD, YYYY · HH:MM ET<br>Duration MM:SS</div>' +
+      '<p class="pcl__note">ILLUSTRATIVE: no episode has passed all three publication gates, so there is no real title, date or duration to show. The poster is the designed fallback title card.</p>' + gates();
+    q('[data-play]').addEventListener('click', function () { P.toast('Illustrative card: there is no approved Pulse Check episode to play yet.'); });
+  }
+
+  P.books().then(function (b) {
+    q('[data-books]').innerHTML = b.slice(0, 6).map(function (x) {
+      return '<a href="' + esc(x.href) + '" aria-label="' + esc(x.title) + ' by ' + esc(x.author) + ' (placeholder)"><div class="cover-ph"><span class="ph">PLACEHOLDER</span><span class="t">' + esc(x.title) + '</span><span class="a">' + esc(x.author) + '</span></div><div class="cap">' + esc(x.title) + '<span>' + esc(x.author) + '</span></div></a>';
+    }).join('');
+  }).catch(function () { q('[data-books]').innerHTML = '<p class="muted">Unavailable: shelf feed could not be read.</p>'; });
+
+  P.start(['price', 'price24', 'blocks', 'fees', 'hash', 'diff', 'mempool']);
+})();
+</script>
+</body>
+</html>

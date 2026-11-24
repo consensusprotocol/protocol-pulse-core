@@ -1,0 +1,18 @@
+{
+  "schema": "pp-book-shelf/1 (proposed homepage contract)",
+  "source": "PLACEHOLDER: the Book Terminal workstream supplies the real feed (registry-driven). No real titles are hardcoded here.",
+  "contract": {
+    "title": "string, required",
+    "author": "string, required",
+    "cover_url": "string or null (null -> designed placeholder cover)",
+    "href": "string, a Book Terminal route only"
+  },
+  "books": [
+    {"title": "Placeholder Title One", "author": "Author Name", "cover_url": null, "href": "https://protocolpulse.io/media#books", "placeholder": true},
+    {"title": "Placeholder Title Two", "author": "Author Name", "cover_url": null, "href": "https://protocolpulse.io/media#books", "placeholder": true},
+    {"title": "Placeholder Title Three", "author": "Author Name", "cover_url": null, "href": "https://protocolpulse.io/media#books", "placeholder": true},
+    {"title": "Placeholder Title Four", "author": "Author Name", "cover_url": null, "href": "https://protocolpulse.io/media#books", "placeholder": true},
+    {"title": "Placeholder Title Five", "author": "Author Name", "cover_url": null, "href": "https://protocolpulse.io/media#books", "placeholder": true},
+    {"title": "Placeholder Title Six", "author": "Author Name", "cover_url": null, "href": "https://protocolpulse.io/media#books", "placeholder": true}
+  ]
+}

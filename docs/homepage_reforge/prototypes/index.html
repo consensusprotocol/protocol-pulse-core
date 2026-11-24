@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Protocol Pulse — Homepage Reforge v2 prototypes (localhost preview)</title>
+<style>
+body{margin:0;background:#000;color:#eee;font:15px/1.55 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;padding:40px 24px}
+main{max-width:760px;margin:0 auto}
+h1{font-size:24px;margin:0 0 6px}
+p{color:#aaa}
+a{color:#ff4d4d}
+ul{padding-left:18px}
+li{margin:6px 0}
+code{background:#151515;padding:1px 5px;border-radius:4px;color:#ddd}
+.card{border:1px solid #222;border-radius:12px;padding:16px 18px;margin:14px 0}
+.card h2{margin:0 0 4px;font-size:18px}
+</style>
+</head>
+<body>
+<main>
+<h1>Homepage Reforge v2: three directions</h1>
+<p>Prototype preview for owner and design-director review. Not production. Bound to 127.0.0.1 only. Network data is live from mempool.space; site content is a labelled read-only snapshot.</p>
+<div class="card"><h2><a href="A/">A · Intelligence Terminal</a></h2><p>Bloomberg Terminal / mempool.space DNA. The instrument rail is the hero; ranked editorial beneath.</p></div>
+<div class="card"><h2><a href="B/">B · Cinematic Newsroom</a></h2><p>Bloomberg.com / FT DNA. Pulse Check leads as a cinematic story; the rail is a thin instrument strip.</p></div>
+<div class="card"><h2><a href="C/">C · Sovereign Superapp</a></h2><p>Designed from 390 px outward. Cards, tab bar, pull-to-refresh, saved items, device-local "since you were here".</p></div>
+<div class="card"><h2>QA states (append to any direction)</h2>
+<ul>
+<li><code>?demo=stale</code>: every metric STALE (real values with their real capture time)</li>
+<li><code>?demo=unavailable</code>: every metric UNAVAILABLE (no numbers)</li>
+<li><code>?demo=mixed</code>: LIVE, STALE and UNAVAILABLE side by side</li>
+<li><code>?pulse=absent</code>: Pulse Check with no approved episode (the true state today)</li>
+<li><code>?demo=returning</code> (C): seeds a previous visit from the snapshot to show the "since you were here" ledger</li>
+</ul></div>
+<p>Docs: <code>docs/homepage_reforge/04_CONCEPTS.md</code>, <code>06_VISUAL_QA.md</code>, <code>REPORT.md</code>.</p>
+</main>
+</body>
+</html>
