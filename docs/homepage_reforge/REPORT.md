@@ -1,6 +1,15 @@
 # REPORT — Homepage Reforge v2 (discovery + three concepts)
 
-**Branch** `homepage-reforge` (worktree `/home/ultron/worktrees/homepage-reforge`), forked from production `aff5e601b`. **Local commits only, nothing pushed.** Report written {{REPORT_TIME}}.
+**Branch** `homepage-reforge` (worktree `/home/ultron/worktrees/homepage-reforge`), forked from production `aff5e601b`. **Local commits only, nothing pushed.** Report written 2026-11-24 17:07 EST.
+
+**Session interruption.** The first session in this worktree was terminated at about 16:00 ET, while its capture batch was writing contact sheets. The operator preserved its work in local WIP commit `46c0efbaa` (16:22 ET). A resumed session completed the rest:
+- restarted the preview;
+- re-verified A/B/C;
+- finished the contact sheets and verify;
+- filled the empty sections of `04`–`07`;
+- wrote this report, `08` and `SECURITY_FLAG_TURNSTILE.md`.
+
+The termination is recorded as facts and timing only, with no attribution: `LESSONS.md` L16, evidence in `evidence/incident_2026-11-24_1600/`.
 
 ## P0 / P1 findings (full evidence in `01_AUDIT.md`)
 
@@ -33,12 +42,40 @@
 |---|---|
 | Audit, isolation, product-audit packet | `01_AUDIT.md`, `02_ISOLATION.md`, `03_PRODUCT_AUDIT.md` (cross-LLM run **NOT RUN**: spend needs approval) |
 | Three prototypes (self-contained, no dependencies) | `prototypes/A/index.html` (Intelligence Terminal), `prototypes/B/index.html` (Cinematic Newsroom), `prototypes/C/index.html` (Sovereign Superapp); sources in `prototypes/_src/` |
-| Concepts (fair, no recommendation) | `04_CONCEPTS.md` |
-| Components and contract | `05_REUSABLE_COMPONENTS.md`, `07_PULSE_CHECK_CONTRACT.md` (three gates, Amendment 1) |
-| Visual QA | `06_VISUAL_QA.md`, `tools/capture.py`, `tools/check_brand.py`, `tools/snapshot_feeds.py`, `tools/build_prototypes.py`, `tools/prod_state_diff.py` |
-| Lessons | `LESSONS.md` (L1–L12) |
+| Concepts (fair, no recommendation) and GPT's recorded verdicts | `04_CONCEPTS.md` (performance table filled from the records) |
+| Components and contract | `05_REUSABLE_COMPONENTS.md` (§2, the site-wide inventory, is **not completed**: the session was killed before its research task reported); `07_PULSE_CHECK_CONTRACT.md` (three gates; §2 "where approvals live today", §3 gate mapping and §7 open questions now filled, with re-verified rows marked) |
+| **D · The Living Newsroom: build specification (NOT BUILT)** | `08_D_LIVING_NEWSROOM_BRIEF.md` (Amendments 2 and 3). It goes to GPT for independent review before any build. |
+| **Security flag (separate from the redesign)** | `SECURITY_FLAG_TURNSTILE.md`: P0 pending independent verification (see "Security items" below) |
+| Visual QA | `06_VISUAL_QA.md`<br>Tools: `capture.py` (now also records every request), `cls_probe.py` (new), `qa_tables.py`, `run_captures.sh` (recovered from the interrupted session), `check_brand.py`, `snapshot_feeds.py`, `build_prototypes.py`<br>Logs: `screenshots/run_captures_log.txt`, `screenshots/run_captures_resume_log.txt` |
+| Production proof | `tools/prod_state_diff.py` (now prints when each new path was created); `evidence/PROD_STATE_DIFF.md`; `evidence/prod_git_{baseline,final}/` |
+| Ownership boundaries | `02_ISOLATION.md` §7 (proposal: sessions, ports, processes, naming, a check before any kill) |
+| Lessons and incident record | `LESSONS.md` (L1–L16; L16 is the 16:00 incident) |
 
-{{RESULTS}}
+## Results (every number below is read from a recorded file)
+
+**Visual QA batch, 15:48–15:57 ET** (`06_VISUAL_QA.md` §6; criteria Q1–Q8 applied by `qa_tables.py`):
+- Production passes 0 of 6 runs.
+- A, B and C pass 18 of 18 runs.
+
+| Mobile 390 × 844 | Requests | Transferred | FCP | LCP proxy | CLS proxy | Console errors | Page errors | HTTP ≥ 400 | Taps < 44 |
+|---|---|---|---|---|---|---|---|---|---|
+| Production (current) | 62 | 3,507 KB | 3172 ms | 3748 ms | 0.0008 | 3 | 1 | 3 | 29 |
+| A · Terminal | 21 | 336 KB | 532 ms | 532 ms | 0.0592 | 0 | 0 | 0 | 0 |
+| B · Newsroom | 23 | 360 KB | 728 ms | 900 ms | 0 | 0 | 0 | 0 | 0 |
+| C · Superapp | 21 | 422 KB | 616 ms | 1088 ms | 0.0005 | 0 | 0 | 0 | 0 |
+
+**Resumed session, 16:29–16:32 ET** (A, B, C at all 5 viewports; `06` §6, `evidence/resume_render_check/`):
+- 15 runs in total.
+- Errors: 0 console, 0 page, 0 HTTP ≥ 400.
+- Layout: 0 px of horizontal overflow, 0 touch targets under 44 px.
+- CLS of 0.10 or more: A ipad 0.2838. `cls_probe.py` then loaded A at iPad size 15 more times: worst CLS 0.0489.
+- Contact sheets: 20 built. `verify`: PASS (70 screenshot checks). Brand check: PASS.
+
+**Measured findings added by the resumed session:**
+- the Pulse Check approval landscape (`07` §2–3);
+- the article verification fields (`08` §6.1);
+- production's dependency bytes (`08` §8);
+- the Turnstile fail-open (`SECURITY_FLAG_TURNSTILE.md`).
 
 ## Preview
 
@@ -46,42 +83,98 @@ Server: tmux `homepage_preview`, `python3 -m http.server 5078 --bind 127.0.0.1` 
 - `http://127.0.0.1:5078/` (index with QA links) · `http://127.0.0.1:5078/A/` · `http://127.0.0.1:5078/B/` · `http://127.0.0.1:5078/C/`
 - QA states: `?demo=mixed`, `?demo=stale`, `?demo=unavailable`, `?pulse=absent`, `?demo=returning` (C)
 
-`hostname -I` → `{{HOSTNAME_I}}`. These addresses do **not** serve the preview, because the server is bound to 127.0.0.1. External viewing needs an owner-authorised secure mechanism (e.g. an SSH tunnel the owner opens: `ssh -L 5078:127.0.0.1:5078 <host>`). None was set up.
+`hostname -I` → `192.168.1.152 192.168.1.175 169.254.3.1 172.17.0.1`. These addresses do **not** serve the preview, because the server is bound to 127.0.0.1. External viewing needs an owner-authorised secure mechanism (e.g. an SSH tunnel the owner opens: `ssh -L 5078:127.0.0.1:5078 <host>`). None was set up.
+
+**Preview restarted 16:28 ET.** The resumed session started it in tmux `homepage_preview` with the exact command from the resume instructions. Checks:
+- it listens on `127.0.0.1:5078` only;
+- the index, A, B and C pages answer HTTP 200;
+- the four LAN addresses above refuse connections.
+
+**Risk.** The cron job `scripts/tmux_cleanup.sh` (every even hour; next run 18:00 ET) kills any session whose name is not on its keep-list, unless the pane's last three lines contain one of six words (`LESSONS.md` L16). The preview pane shows only request logs, so the 18:00 run is likely to remove it. This branch does not edit the job; owner options are in `02_ISOLATION.md` §7.
 
 ## Screenshots and contact sheets
 
 - Production baseline: `screenshots/current/` (5 viewports + throttled mobile, `metrics.json`, `evidence/`)
 - Prototypes: `screenshots/A/`, `screenshots/B/`, `screenshots/C/` (same set)
 - Forced states: `screenshots/states/{A_mixed,A_stale,A_unavailable,B_mixed,B_pulse_absent,C_returning,C_unavailable_absent}/`
-- Contact sheets: `screenshots/contact/<viewport>_<viewport|full>__A_B_C.png` and `…__current_A_B_C.png` (viewports: mobile, se, ipad, desktop, desktop_xl)
+- Contact sheets: `screenshots/contact/<viewport>_<viewport|full>__A_B_C.png` and `…__current_A_B_C.png` (viewports: mobile, se, ipad, desktop, desktop_xl). All 20 now exist; the 3 the interruption cut off were built by the resumed session.
+- Resumed render check (metrics only, PNGs not committed): `evidence/resume_render_check/`. Production request list, every request: `evidence/prod_requests_mobile.json`.
 
 ## Local commits (unpushed)
 
-{{COMMITS}}
+```
+46c0efbaa homepage-reforge steps 4-7 (WIP, session ended before final commit): prototypes A/B/C, concepts, components, visual QA, Pulse Check contract, report, screenshots
+eafe5c033 homepage-reforge step 3: product-audit review packet for chat-based GPT/Grok/Gemini review
+f6ea42149 homepage-reforge step 2: isolation, ownership boundary, shared-file list (served tree), landing and rollback plan
+4dba4283f homepage-reforge step 1: read-only audit of the served homepage, capture tool, production baseline
+```
+
+The commit that adds this report, `08`, `SECURITY_FLAG_TURNSTILE.md` and the resumed-session evidence comes next. Its hash is quoted from git's own output in the session's final status.
 
 ## Open questions (owner / GPT)
 
-1. **Direction:** A, B or C, or a named hybrid? (`04_CONCEPTS.md` neutral comparison; review checklist in `06_VISUAL_QA.md` §8.)
+1. **Direction:** answered by GPT's review (Amendment 2, recorded in `04_CONCEPTS.md`): B's editorial identity, A's compact instruments, C's retention features, combined as D. **Open:** GPT's independent review of `08_D_LIVING_NEWSROOM_BRIEF.md`, then the owner's approval to build. Its build questions B1–B6 have defaults; I1–I8 can wait for integration.
 2. **Pulse Check producer:** will the pipeline team own `data/publications/pulse_check/latest.json`, and who records each gate (`07` §3, §7)?
 3. **Taxonomy and ranking:** who defines MARKETS / NETWORK / POLICY categories and the editorial rank behind the Intelligence Brief? Neither exists in the data today.
 4. **Lightning capacity:** drop it from the rail, or fund a fresher source? (mempool.space stats are stale and inconsistent, `LESSONS.md` L9.)
 5. **Content relevance:** general AI/tech stories are published under "Bitcoin" (5 of the 12 newest). Is that an editorial or a pipeline decision?
 6. **Book shelf feed:** can Book Terminal expose `{title, author, cover_url, href}` (their registry v2 lacks `cover_url`/`href`)?
-7. **Security items noticed in passing** (`01` §10):
-   - a relay token in plaintext in `CONSTITUTION.md:71` (rotate?);
-   - the Turnstile fail-open;
-   - JWT/SESSION fallback secrets.
+7. **Article verification:** today no article carries any verification signal (`evidence/editorial_fields.txt`: 0 of the last 200). D features verified articles only (`08` §6), so its featured band starts as "Latest reporting" until editorial verification exists.
+8. **Site-wide component inventory** (`05` §2): not completed; needed before integration, not to build D.
+
+## Security items (separate from the redesign)
+
+| Item | Severity | Where | Status |
+|---|---|---|---|
+| **Turnstile CAPTCHA fails open.** The shared check passes an empty token, a missing secret or any exception. It guards `POST /login` and `POST /api/newsletter/subscribe`, which sends a welcome email to any address it is given. | **P0, pending independent verification** | `SECURITY_FLAG_TURNSTILE.md` (evidence by file:line, attack surface, a verification procedure that never touches production, fix direction) | flagged; no security code changed; no production submissions |
+| pp_publisher's Telegram approval gate accepts any member of the chat when `TELEGRAM_OWNER_ID` is unset, and never checks the nonce in the reply | to be rated by the owner | `07_PULSE_CHECK_CONTRACT.md` §2, row 9 | flagged; whether the owner id is configured is unverified (the env file was not opened) |
+| A relay token in plaintext in `CONSTITUTION.md:71` (rotate?), and JWT/SESSION fallback secrets | to be rated by the owner | `01_AUDIT.md` §10 | flagged in the first session; not copied anywhere |
 
 ## Approvals awaited
 
 | Approval | Why |
 |---|---|
-| **Push** of `homepage-reforge` (incl. ~{{SHOT_MB}} MB of PNG screenshots) | experimental commits stay local until approved |
-| **Design selection** | GPT review + owner choice among A/B/C |
-| **Shared-file changes** | `templates/base.html`, `static/css/pp-*.css`, `static/js/main.js`, `core/routes_pages.py` (conflicts with Book Terminal), `core/routes_helpers.py`: written proposals in `02` §3, `05` |
-| **Cross-LLM spend** | `03_PRODUCT_AUDIT.md`: automated run NOT RUN; chat-based packet ready |
+| **Push** of `homepage-reforge` (incl. ~111.3 MB of PNG screenshots) | experimental commits stay local until approved |
+| **GPT review of the D specification** | Amendment 3: `08` goes to GPT for an independent review before any build |
+| **Prototype D build** | owner approval after that review (`08` §0). D is not built. |
+| **Shared-file changes** | `templates/base.html`, `static/css/pp-*.css`, `static/js/main.js`, `core/routes_pages.py` (conflicts with Book Terminal), `core/routes_helpers.py`: written proposals in `02` §3, `05`, `08` §8 (Bootstrap, the duplicate `pp-main.css`) |
+| **Cross-LLM spend** | `03_PRODUCT_AUDIT.md`: the automated run was NOT RUN; the chat-based packet is ready. Also required before any merge (`CROSS_LLM_AUDIT_LAW.md`). |
+| **Security fix and verification** | `SECURITY_FLAG_TURNSTILE.md` §3–4: an independent verification, then a fix by the owner or a security reviewer |
+| **Cleanup-job and ownership decisions** | `02_ISOLATION.md` §7 (a)–(d); the 18:00 ET run applies the same rules to this workstream's sessions |
+| **The two SQLite sidecar files in production** | see Proof below: remove, or leave for the database's next writer. This is the owner's decision. |
 | **External preview access** | an SSH tunnel or other secure mechanism, opened by the owner |
 
-## Proof: production untouched, nothing installed, production up
+## Proof: production state, nothing installed, production up
 
-{{PROOF}}
+Output of `python3 tools/prod_state_diff.py`, run as this report was written. It compares production unfiltered against the 15:03 ET baseline, read-only:
+
+```
+# Production state diff (read-only proof)
+
+Baseline: 2026-11-24 15:03:29 EST · Final: 2026-11-24 17:07:46 EST
+
+- Branch: baseline `combo-letterbox-quoteonly-v2` → final `combo-letterbox-quoteonly-v2`
+- HEAD: baseline `aff5e601b8a2` → final `aff5e601b8a2`
+- `git status --short` lines: baseline 3756 → final 3758 (+2 / −0)
+- `git stash list`: unchanged
+- `git worktree list`: changed (see below)
+- tmux sessions added: ['book_terminal_r2', 'homepage_preview'] · removed: ['book_terminal']
+- pip packages: baseline 554 → final 554; added none; removed none
+- https://protocolpulse.io/ → HTTP 200
+- New paths created after the baseline capture: 2 (each needs a named writer before claiming production untouched; a path prefix alone does not attribute it)
+(a) runtime=2  (b) other=0  removed=0  -> /home/ultron/worktrees/homepage-reforge/docs/homepage_reforge/evidence/PROD_STATE_DIFF.md
+```
+
+- Full classified diff: `evidence/PROD_STATE_DIFF.md`.
+- Raw unfiltered status, before and after: `evidence/prod_git_baseline/status_short.txt`, `evidence/prod_git_final/status_short.txt`.
+- The tmux sessions added are `book_terminal_r2`, made by another workstream, and `homepage_preview`, restarted here per instructions. The `book_terminal` session listed at the 14:41 ET baseline no longer exists. tmux records no end time for it; `LESSONS.md` L16 lists a pane that ended at 15:54 ET but does not map it to any session.
+
+**One production side effect of this workstream, attributed:**
+- **What:** `data/video_engine/pipeline_state.db-wal` (0 bytes) and `pipeline_state.db-shm` (32 KB).
+- **When:** created at 15:52:37 ET.
+- **How:** 1.2 s after the interrupted session's read-only research task opened that WAL-mode database with `?mode=ro`. SQLite creates both sidecars when they are missing (`LESSONS.md` L13).
+- **Unchanged:** the database file itself (mtime 2026-03-01).
+- **Not removed:** deleting the files would be another write to production, so the decision is the owner's.
+- **If removing them:** first confirm that no process holds the database open (e.g. `fuser data/video_engine/pipeline_state.db`). The `-wal` is empty, so no data is lost.
+
+Any other new path in production appears in the diff above with its creation time. The resumed session read SQLite only with `immutable=1`, which creates no files, and compared the folder listing before and after.

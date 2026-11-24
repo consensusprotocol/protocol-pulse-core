@@ -1,0 +1,51 @@
+START 2026-11-24 15:47:45 EST
+[current:mobile] dcl=4024ms load=4211ms fcp=3172ms lcp=3748ms cls=0.0008 req=62 bytes=3,506,863 console_errors=3 page_errors=1 overflow=0px overflow_after_scroll=0px taps<44=29 vp=[1170, 2532] vp_ok=True nonblank=True full=[390, 11394](css) full_ok=True
+[current:se] dcl=6366ms load=6410ms fcp=5600ms lcp=6476ms cls=0 req=49 bytes=2,418,325 console_errors=2 page_errors=1 overflow=0px overflow_after_scroll=0px taps<44=29 vp=[750, 1334] vp_ok=True nonblank=True full=[375, 11464](css) full_ok=True
+[current:ipad] dcl=8190ms load=8197ms fcp=7276ms lcp=8608ms cls=0.011 req=61 bytes=3,506,745 console_errors=3 page_errors=1 overflow=0px overflow_after_scroll=0px taps<44=30 vp=[1640, 2360] vp_ok=True nonblank=True full=[820, 8535](css) full_ok=True
+[current:desktop] dcl=4945ms load=5396ms fcp=4576ms lcp=6088ms cls=0.0214 req=62 bytes=3,565,725 console_errors=3 page_errors=1 overflow=0px overflow_after_scroll=0px taps<44=0 vp=[1440, 900] vp_ok=True nonblank=True full=[1440, 7346](device) full_ok=True
+[current:desktop_xl] dcl=6782ms load=6883ms fcp=5868ms lcp=7104ms cls=0.0009 req=62 bytes=3,596,947 console_errors=2 page_errors=1 overflow=0px overflow_after_scroll=0px taps<44=0 vp=[1920, 1080] vp_ok=True nonblank=True full=[1920, 7436](device) full_ok=True
+metrics -> /home/ultron/worktrees/homepage-reforge/docs/homepage_reforge/screenshots/current/metrics.json
+[current:mobile_4g] dcl=3533ms load=3862ms fcp=1988ms lcp=3048ms cls=0 req=61 bytes=3,667,208 console_errors=3 page_errors=1 overflow=0px overflow_after_scroll=0px taps<44=29 vp=[1170, 2532] vp_ok=True nonblank=True full=[390, 11394](css) full_ok=True
+metrics -> /home/ultron/worktrees/homepage-reforge/docs/homepage_reforge/screenshots/current/metrics.json
+[A:mobile] dcl=226ms load=991ms fcp=532ms lcp=532ms cls=0.0592 req=21 bytes=336,066 console_errors=0 page_errors=0 overflow=0px overflow_after_scroll=0px taps<44=0 vp=[1170, 2532] vp_ok=True nonblank=True full=[1170, 12750](device) full_ok=True
+[A:se] dcl=219ms load=567ms fcp=332ms lcp=332ms cls=0 req=21 bytes=336,053 console_errors=0 page_errors=0 overflow=0px overflow_after_scroll=0px taps<44=0 vp=[750, 1334] vp_ok=True nonblank=True full=[750, 8634](device) full_ok=True
+[A:ipad] dcl=241ms load=410ms fcp=508ms lcp=508ms cls=0.0043 req=21 bytes=336,056 console_errors=0 page_errors=0 overflow=0px overflow_after_scroll=0px taps<44=0 vp=[1640, 2360] vp_ok=True nonblank=True full=[1640, 8190](device) full_ok=True
+[A:desktop] dcl=321ms load=571ms fcp=580ms lcp=580ms cls=0.0223 req=21 bytes=336,061 console_errors=0 page_errors=0 overflow=0px overflow_after_scroll=0px taps<44=0 vp=[1440, 900] vp_ok=True nonblank=True full=[1440, 1744](device) full_ok=True
+[A:desktop_xl] dcl=260ms load=571ms fcp=580ms lcp=580ms cls=0.0146 req=21 bytes=336,060 console_errors=0 page_errors=0 overflow=0px overflow_after_scroll=0px taps<44=0 vp=[1920, 1080] vp_ok=True nonblank=True full=[1920, 1744](device) full_ok=True
+metrics -> /home/ultron/worktrees/homepage-reforge/docs/homepage_reforge/screenshots/A/metrics.json
+[A:mobile_4g] dcl=1300ms load=1785ms fcp=520ms lcp=520ms cls=0.0288 req=21 bytes=336,049 console_errors=0 page_errors=0 overflow=0px overflow_after_scroll=0px taps<44=0 vp=[1170, 2532] vp_ok=True nonblank=True full=[1170, 12750](device) full_ok=True
+metrics -> /home/ultron/worktrees/homepage-reforge/docs/homepage_reforge/screenshots/A/metrics.json
+[B:mobile] dcl=121ms load=768ms fcp=728ms lcp=900ms cls=0 req=23 bytes=360,322 console_errors=0 page_errors=0 overflow=0px overflow_after_scroll=0px taps<44=0 vp=[1170, 2532] vp_ok=True nonblank=True full=[1170, 14472](device) full_ok=True
+[B:se] dcl=444ms load=855ms fcp=368ms lcp=1236ms cls=0 req=23 bytes=360,306 console_errors=0 page_errors=0 overflow=0px overflow_after_scroll=0px taps<44=0 vp=[750, 1334] vp_ok=True nonblank=True full=[750, 9708](device) full_ok=True
+[B:ipad] dcl=323ms load=560ms fcp=580ms lcp=1076ms cls=0 req=23 bytes=360,332 console_errors=0 page_errors=0 overflow=0px overflow_after_scroll=0px taps<44=0 vp=[1640, 2360] vp_ok=True nonblank=True full=[1640, 9862](device) full_ok=True
+[B:desktop] dcl=388ms load=702ms fcp=524ms lcp=524ms cls=0.0114 req=23 bytes=360,337 console_errors=0 page_errors=0 overflow=0px overflow_after_scroll=0px taps<44=0 vp=[1440, 900] vp_ok=True nonblank=True full=[1440, 3636](device) full_ok=True
+[B:desktop_xl] dcl=259ms load=633ms fcp=500ms lcp=500ms cls=0.0066 req=23 bytes=360,342 console_errors=0 page_errors=0 overflow=0px overflow_after_scroll=0px taps<44=0 vp=[1920, 1080] vp_ok=True nonblank=True full=[1920, 3636](device) full_ok=True
+metrics -> /home/ultron/worktrees/homepage-reforge/docs/homepage_reforge/screenshots/B/metrics.json
+[B:mobile_4g] dcl=901ms load=1437ms fcp=600ms lcp=2028ms cls=0 req=23 bytes=359,043 console_errors=0 page_errors=0 overflow=0px overflow_after_scroll=0px taps<44=0 vp=[1170, 2532] vp_ok=True nonblank=True full=[1170, 14472](device) full_ok=True
+metrics -> /home/ultron/worktrees/homepage-reforge/docs/homepage_reforge/screenshots/B/metrics.json
+[C:mobile] dcl=147ms load=647ms fcp=616ms lcp=1088ms cls=0.0005 req=21 bytes=422,190 console_errors=0 page_errors=0 overflow=0px overflow_after_scroll=0px taps<44=0 vp=[1170, 2532] vp_ok=True nonblank=True full=[1170, 11544](device) full_ok=True
+[C:se] dcl=348ms load=707ms fcp=288ms lcp=764ms cls=0.0002 req=21 bytes=422,179 console_errors=0 page_errors=0 overflow=0px overflow_after_scroll=0px taps<44=0 vp=[750, 1334] vp_ok=True nonblank=True full=[750, 7744](device) full_ok=True
+[C:ipad] dcl=498ms load=810ms fcp=600ms lcp=600ms cls=0.008 req=21 bytes=422,207 console_errors=0 page_errors=0 overflow=0px overflow_after_scroll=0px taps<44=0 vp=[1640, 2360] vp_ok=True nonblank=True full=[1640, 8102](device) full_ok=True
+[C:desktop] dcl=284ms load=672ms fcp=196ms lcp=1044ms cls=0.029 req=21 bytes=422,012 console_errors=0 page_errors=0 overflow=0px overflow_after_scroll=0px taps<44=0 vp=[1440, 900] vp_ok=True nonblank=True full=[1440, 2405](device) full_ok=True
+[C:desktop_xl] dcl=461ms load=1067ms fcp=284ms lcp=1336ms cls=0.03 req=21 bytes=422,019 console_errors=0 page_errors=0 overflow=0px overflow_after_scroll=0px taps<44=0 vp=[1920, 1080] vp_ok=True nonblank=True full=[1920, 2405](device) full_ok=True
+metrics -> /home/ultron/worktrees/homepage-reforge/docs/homepage_reforge/screenshots/C/metrics.json
+[C:mobile_4g] dcl=581ms load=2124ms fcp=1172ms lcp=1912ms cls=0.0167 req=21 bytes=422,227 console_errors=0 page_errors=0 overflow=0px overflow_after_scroll=0px taps<44=0 vp=[1170, 2532] vp_ok=True nonblank=True full=[1170, 11544](device) full_ok=True
+metrics -> /home/ultron/worktrees/homepage-reforge/docs/homepage_reforge/screenshots/C/metrics.json
+[A_mixed:mobile] dcl=167ms load=1122ms fcp=916ms lcp=916ms cls=0.0245 req=18 bytes=332,309 console_errors=0 page_errors=0 overflow=0px overflow_after_scroll=0px taps<44=0 vp=[1170, 2532] vp_ok=True nonblank=True full=[1170, 12750](device) full_ok=True
+[A_mixed:desktop] dcl=361ms load=871ms fcp=412ms lcp=412ms cls=0.073 req=18 bytes=332,360 console_errors=0 page_errors=0 overflow=0px overflow_after_scroll=0px taps<44=0 vp=[1440, 900] vp_ok=True nonblank=True full=[1440, 1754](device) full_ok=True
+metrics -> ../screenshots/states/A_mixed/metrics.json
+[A_stale:mobile] dcl=176ms load=1179ms fcp=896ms lcp=896ms cls=0.0235 req=13 bytes=319,169 console_errors=0 page_errors=0 overflow=0px overflow_after_scroll=0px taps<44=0 vp=[1170, 2532] vp_ok=True nonblank=True full=[1170, 12774](device) full_ok=True
+metrics -> ../screenshots/states/A_stale/metrics.json
+[A_unavailable:mobile] dcl=208ms load=567ms fcp=928ms lcp=928ms cls=0 req=13 bytes=319,211 console_errors=0 page_errors=0 overflow=0px overflow_after_scroll=0px taps<44=0 vp=[1170, 2532] vp_ok=True nonblank=True full=[1170, 12576](device) full_ok=True
+metrics -> ../screenshots/states/A_unavailable/metrics.json
+[B_mixed:mobile] dcl=206ms load=1328ms fcp=1364ms lcp=1364ms cls=0 req=20 bytes=356,595 console_errors=0 page_errors=0 overflow=0px overflow_after_scroll=0px taps<44=0 vp=[1170, 2532] vp_ok=True nonblank=True full=[1170, 14472](device) full_ok=True
+[B_mixed:desktop] dcl=401ms load=1058ms fcp=684ms lcp=684ms cls=0.0093 req=20 bytes=356,605 console_errors=0 page_errors=0 overflow=0px overflow_after_scroll=0px taps<44=0 vp=[1440, 900] vp_ok=True nonblank=True full=[1440, 3636](device) full_ok=True
+metrics -> ../screenshots/states/B_mixed/metrics.json
+[B_pulse_absent:mobile] dcl=105ms load=1156ms fcp=872ms lcp=872ms cls=0 req=23 bytes=360,330 console_errors=0 page_errors=0 overflow=0px overflow_after_scroll=0px taps<44=0 vp=[1170, 2532] vp_ok=True nonblank=True full=[1170, 14070](device) full_ok=True
+[B_pulse_absent:desktop] dcl=349ms load=863ms fcp=192ms lcp=192ms cls=0.0102 req=23 bytes=360,330 console_errors=0 page_errors=0 overflow=0px overflow_after_scroll=0px taps<44=0 vp=[1440, 900] vp_ok=True nonblank=True full=[1440, 3636](device) full_ok=True
+metrics -> ../screenshots/states/B_pulse_absent/metrics.json
+[C_returning:mobile] dcl=156ms load=732ms fcp=1104ms lcp=1120ms cls=0.0001 req=21 bytes=422,174 console_errors=0 page_errors=0 overflow=0px overflow_after_scroll=0px taps<44=0 vp=[1170, 2532] vp_ok=True nonblank=True full=[1170, 12150](device) full_ok=True
+[C_returning:desktop] dcl=334ms load=939ms fcp=680ms lcp=680ms cls=0.074 req=21 bytes=422,013 console_errors=0 page_errors=0 overflow=0px overflow_after_scroll=0px taps<44=0 vp=[1440, 900] vp_ok=True nonblank=True full=[1440, 2595](device) full_ok=True
+metrics -> ../screenshots/states/C_returning/metrics.json
+[C_unavailable_absent:mobile] dcl=139ms load=882ms fcp=748ms lcp=748ms cls=0 req=14 bytes=406,270 console_errors=0 page_errors=0 overflow=0px overflow_after_scroll=0px taps<44=0 vp=[1170, 2532] vp_ok=True nonblank=True full=[1170, 11025](device) full_ok=True
+metrics -> ../screenshots/states/C_unavailable_absent/metrics.json

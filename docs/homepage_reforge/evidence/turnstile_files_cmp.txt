@@ -1,0 +1,8 @@
+# cmp of the files cited in SECURITY_FLAG_TURNSTILE.md: worktree (= production HEAD aff5e601b) vs production working tree, read-only
+# checked 2026-11-24 17:02:18 EST; production HEAD: aff5e601b
+identical  core/routes_helpers.py
+identical  core/routes_auth.py
+identical  core/routes_api.py
+identical  core/blueprints/newsletter.py
+identical  core/routes_pages.py
+identical  core/app.py

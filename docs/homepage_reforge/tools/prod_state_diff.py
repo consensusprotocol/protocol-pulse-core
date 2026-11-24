@@ -38,6 +38,18 @@ def git(*args):
     return sh(["git", "--no-optional-locks", "-C", PROD, *args])
 
 
+def born(path):
+    """Creation (birth) time of a production path as epoch seconds, from `stat -c %W`; None when the filesystem
+    does not record it. Added 2026-11-24 after two SQLite WAL sidecars created by this workstream's own read-only
+    research (mode=ro open of a WAL-mode database) were bucketed as "runtime data, writer not found"."""
+    out = sh(["stat", "-c", "%W", f"{PROD}/{path.rstrip('/')}"]).strip()
+    return int(out) if out.isdigit() and out != "0" else None
+
+
+def et(epoch):
+    return dt.datetime.fromtimestamp(epoch, ET).strftime("%Y-%m-%d %H:%M:%S %Z") if epoch else "unknown"
+
+
 def writer_hint(path):
     """Best effort: code files under the production tree that mention the path's tail."""
     tail = "/".join(path.rstrip("/").split("/")[-2:])
@@ -79,6 +91,10 @@ def main():
     pip_b = set((BASE / "pip_freeze_1441ET.txt").read_text().splitlines())
     pip_f = set(pip.splitlines())
     code = sh(["curl", "-s", "-o", "/dev/null", "-w", "%{http_code}", "-A", "Mozilla/5.0", "https://protocolpulse.io/"])
+    base_epoch = dt.datetime.strptime(base_meta.splitlines()[0].replace("captured_at_et: ", "")[:19],
+                                      "%Y-%m-%d %H:%M:%S").replace(tzinfo=ET).timestamp()
+    created = {p: born(p) for _, p in a_rows + b_rows}
+    after_base = sorted(p for p, b in created.items() if b and b >= base_epoch)
 
     out = [f"# Production state diff (read-only proof)", "",
            f"Baseline: {base_meta.splitlines()[0].replace('captured_at_et: ', '')} · Final: {now}", "",
@@ -89,20 +105,22 @@ def main():
            f"- `git worktree list`: {'unchanged' if wt_b == wt_f else 'changed (see below)'}",
            f"- tmux sessions added: {sorted(tmux_f - tmux_b) or 'none'} · removed: {sorted(tmux_b - tmux_f) or 'none'}",
            f"- pip packages: baseline {len(pip_b)} → final {len(pip_f)}; added {sorted(pip_f - pip_b) or 'none'}; removed {sorted(pip_b - pip_f) or 'none'}",
-           f"- https://protocolpulse.io/ → HTTP {code}", "",
+           f"- https://protocolpulse.io/ → HTTP {code}",
+           f"- New paths created after the baseline capture: {len(after_base)} (each needs a named writer before "
+           f"claiming production untouched; a path prefix alone does not attribute it)", "",
            f"## (a) Expected runtime data writes by live pipelines: {len(a_rows)}", "",
-           "| status | path | likely writer (code that references the path) |", "|---|---|---|"]
+           "| status | path | created (ET) | likely writer (code that references the path) |", "|---|---|---|---|"]
     for line, path in a_rows:
-        out.append(f"| `{line[:2]}` | `{path}` | {writer_hint(path)} |")
+        out.append(f"| `{line[:2]}` | `{path}` | {et(created[path])} | {writer_hint(path)} |")
     out += ["", f"## (b) Anything else: {len(b_rows)} (must be 0)", ""]
-    out += [f"- `{l}`" for l, _ in b_rows] or ["(none)"]
+    out += [f"- `{l}` (created {et(created[p])})" for l, p in b_rows] or ["(none)"]
     out += ["", f"## Lines present at baseline and gone at the end: {len(removed)}", ""]
     out += [f"- `{l}`" for l in removed] or ["(none)"]
     if wt_b != wt_f:
         out += ["", "## Worktree list changes (other sessions)", ""]
         out += [f"- added: `{l}`" for l in sorted(wt_f - wt_b)] + [f"- removed: `{l}`" for l in sorted(wt_b - wt_f)]
     (EVD / "PROD_STATE_DIFF.md").write_text("\n".join(out) + "\n")
-    print("\n".join(out[:12]))
+    print("\n".join(out[:13]))
     print(f"(a) runtime={len(a_rows)}  (b) other={len(b_rows)}  removed={len(removed)}  -> {EVD / 'PROD_STATE_DIFF.md'}")
 
 

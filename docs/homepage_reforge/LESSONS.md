@@ -49,3 +49,71 @@ New patterns found in this workstream. Not copied into the shared `QWEN_CONTEXT_
 ## L12 — The pre-bash hook matches a stream editor plus the env-file name anywhere in one command
 **Seen:** twice, a shell command was blocked as an env-file edit: a stream-editor (s-e-d) substitution on a Markdown line that mentioned the env file, and a heredoc whose prose named both. The hook is a substring check on the whole command text.
 **Avoid:** edit or append to docs that mention env files with the Edit/Write tools, never in a shell command.
+
+## L13 — A read-only SQLite open can still create files in production
+**Seen:** at 15:52:36 ET a read-only research task opened `data/video_engine/pipeline_state.db` with `?mode=ro`. That database is in WAL mode and had no sidecars, so SQLite created `pipeline_state.db-wal` (0 bytes) and `pipeline_state.db-shm` (32 KB) in the production tree 1.2 s later (`stat %W` 15:52:37 ET). `prod_state_diff.py` then listed both as "runtime data, writer not found": the path prefix looked like a live pipeline's.
+**Avoid:**
+- Inspect production SQLite with `?mode=ro&immutable=1`. It reads only the main file: no locks, no shared memory, no sidecars, but it does not see un-checkpointed WAL pages; say so when quoting numbers. Alternatively, copy the file to the scratchpad first.
+- Attribute every new production path by its creation time; `prod_state_diff.py` now prints it.
+- Removing the two sidecars is the owner's decision, not this branch's (`REPORT.md`, Proof).
+
+## L14 — A killed session loses everything that lived only in memory, buffers or the scratchpad
+**Seen:** the session was killed at 16:00 ET while waiting on a capture batch. Lost or stranded:
+- a background research report, delivered but never written to a doc; it was recovered from the transcript;
+- a second research task that never reported;
+- the batch script and log that `06_VISUAL_QA.md` cited, which sat in the scratchpad;
+- the batch's last steps: 3 of 20 contact sheets and `verify` never ran, and the buffered log stopped at the last capture.
+
+**Avoid:**
+- Write each agent report into the worktree as soon as it arrives.
+- Keep batch scripts in `tools/`, never only in the scratchpad.
+- Run long batches with `python3 -u` so the log is line-buffered.
+- Commit WIP after every step.
+
+## L15 — `*.log` is git-ignored repo-wide
+**Seen:** `.gitignore:14` ignores `*.log`, so an evidence log named `run_captures.log` would stay out of every commit without a word.
+**Avoid:** name evidence logs `*_log.txt`. Check new evidence paths with `git check-ignore -v` before committing.
+
+## L16 — INCIDENT RECORD: tmux sessions `homepage_reforge` and `homepage_preview` ended at ~16:00 ET on 2026-11-24 (facts and timing only)
+**Status: unexplained.** This entry records facts and timing; it attributes the termination to no person, session or workstream. All evidence was captured read-only at 16:55–16:58 ET, with token-like strings redacted, in `evidence/incident_2026-11-24_1600/`:
+- `last_x.txt`, `journal_user_*.txt`, `kernel_oom_1540_1610.txt`
+- `history_watchdog_grep.txt`, `watchdog_logs_1540_1610.txt`, `crontab_kill_tmux.txt`
+- `tmux_cleanup_job.txt`, `tmux_times.txt`, `timeline_facts.txt`
+
+**Timeline (ET)**
+
+| Time | Fact | Source |
+|---|---|---|
+| 14:40 | tmux pane `%174` opened on pts/22. The interrupted session's transcript begins at 14:40:05. | `last_x.txt`, `timeline_facts.txt` |
+| 15:20 | Pane `%176` opened on pts/24. The interrupted session ran `tmux new-session -d -s homepage_preview` at 15:20:25, and again at 15:51:36. | same |
+| 15:54 | Pane `%175` (pts/23, opened 14:40) ended; pane `%177` opened on pts/23. Session `book_terminal_r2` was created at 15:54:28. | `last_x.txt`, `tmux_times.txt` |
+| 15:57:24 | Last line of the capture-batch log (the batch then built contact sheets). | `timeline_facts.txt` |
+| 15:58:53 | The interrupted session's last tool call started: "Wait for capture batch to end". | same |
+| 16:00 | Panes `%174` and `%176` ended (`last -x`: "14:40 - 16:00", "15:20 - 16:00"). 17 of 20 contact sheets existed. | `last_x.txt` |
+| 16:00 | Cron line `0 */2 * * * /bin/bash ~/protocol_pulse/scripts/tmux_cleanup.sh` ran. Its log, written at 16:00:02: `[2026-11-24 16:00] Tmux cleanup: removed 2 idle sessions. Active: 21`. | `crontab_kill_tmux.txt`, `tmux_cleanup_job.txt` |
+| 16:00:02.115 | The interrupted session recorded its last tool result, `Exit code 137` (128 + 9 = SIGKILL; the sender is not recorded). No transcript records follow. | `timeline_facts.txt` |
+| 16:00:03 | The staleness watchdog run started (routine; it only reports data ages). | `watchdog_logs_1540_1610.txt` |
+| 16:22:30 | The operator's WIP commit `46c0efbaa` preserved the work. | `timeline_facts.txt` |
+| 16:23:17 / 16:28:43 | `homepage_reforge` was recreated by the operator; `homepage_preview` by the resumed session. | `tmux_times.txt` |
+
+**Facts about the environment**
+- **The tmux server did not restart.** It is pid 6334, started 2026-11-06 15:26:37, and sessions from 2026-11-06 still exist.
+- **No kernel OOM kill.** The kernel journal for 15:40–16:10 has 15 lines, none matching oom / killed process / out of memory.
+- **Nothing in the user journal.** Between 15:59:50 and 16:00:19 it holds only two unrelated systemd restart loops (`boomers-gdrive-mount`, `pulse_intel`), dashboard errors and HTTP GET lines: no tmux or session entries.
+- **The session watchdog took no action.** It logged "14 sessions, 0 findings, 0 lines sent" at 15:56:28 and again at 16:01:29.
+- **What `tmux_cleanup.sh` does** (`scripts/tmux_cleanup.sh`, last commit `d77380df9`, 2026-11-01):
+  - it runs `tmux kill-session` on every session whose name does not match `KEEP_SESSIONS`, unless that session's last three pane lines contain "Running", "running", "bypass permissions", "Rendering", "Encoding" or "Auditing";
+  - neither `homepage_reforge` nor `homepage_preview` matches `KEEP_SESSIONS`;
+  - its header says "idle sessions older than 2 hours", but the code has no age check (flagged per K2, not edited).
+- **Dated lines only.** The `[15:52:55] … AUTO-RESTART` lines in `history_watchdog_grep.txt` and `watchdog_logs_1540_1610.txt` come from `watchdog_pulse.log`, last modified 2026-03-22. They carry no date and are **not** from 2026-11-24.
+
+**Not established**
+- Which two sessions the 16:00 cleanup run removed: its log does not name them.
+- Which session each ended pane belonged to: no record maps pane ids to session names. The match above is by time only.
+- What sent the SIGKILL behind `Exit code 137`.
+
+**Risk while this is open.** The same job runs again at 18:00, 20:00 and every even hour, with the same rules, against the recreated `homepage_reforge` and `homepage_preview` sessions.
+
+**Avoid**
+- Commit after every step (L14). Owner decisions are proposed in `02_ISOLATION.md` §7.
+- This workstream does not edit the cleanup job, the crontab or any watchdog.

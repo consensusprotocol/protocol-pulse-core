@@ -122,7 +122,34 @@ Honesty labels visible on every page: a slim **PROTOTYPE** ribbon at the top, a 
 
 ## Measured on this machine (Playwright, Chromium 145, localhost preview, cold caches)
 
-{{PERF_ABC}}
+| Target | Viewport | Requests | Transferred | FCP | LCP proxy | CLS proxy | Console errors | Page errors | Overflow (settle / after scroll) | Taps < 44 px |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Production (current) | mobile | 62 | 3,507 KB | 3172 ms | 3748 ms | 0.0008 | 3 | 1 | 0 / 0 px | 29 |
+| Production (current) | se | 49 | 2,418 KB | 5600 ms | 6476 ms | 0 | 2 | 1 | 0 / 0 px | 29 |
+| Production (current) | ipad | 61 | 3,507 KB | 7276 ms | 8608 ms | 0.011 | 3 | 1 | 0 / 0 px | 30 |
+| Production (current) | desktop | 62 | 3,566 KB | 4576 ms | 6088 ms | 0.0214 | 3 | 1 | 0 / 0 px | n/a |
+| Production (current) | desktop_xl | 62 | 3,597 KB | 5868 ms | 7104 ms | 0.0009 | 2 | 1 | 0 / 0 px | n/a |
+| Production (current) | mobile_4g | 61 | 3,667 KB | 1988 ms | 3048 ms | 0 | 3 | 1 | 0 / 0 px | 29 |
+| A · Terminal | mobile | 21 | 336 KB | 532 ms | 532 ms | 0.0592 | 0 | 0 | 0 / 0 px | 0 |
+| A · Terminal | se | 21 | 336 KB | 332 ms | 332 ms | 0 | 0 | 0 | 0 / 0 px | 0 |
+| A · Terminal | ipad | 21 | 336 KB | 508 ms | 508 ms | 0.0043 | 0 | 0 | 0 / 0 px | 0 |
+| A · Terminal | desktop | 21 | 336 KB | 580 ms | 580 ms | 0.0223 | 0 | 0 | 0 / 0 px | n/a |
+| A · Terminal | desktop_xl | 21 | 336 KB | 580 ms | 580 ms | 0.0146 | 0 | 0 | 0 / 0 px | n/a |
+| A · Terminal | mobile_4g | 21 | 336 KB | 520 ms | 520 ms | 0.0288 | 0 | 0 | 0 / 0 px | 0 |
+| B · Newsroom | mobile | 23 | 360 KB | 728 ms | 900 ms | 0 | 0 | 0 | 0 / 0 px | 0 |
+| B · Newsroom | se | 23 | 360 KB | 368 ms | 1236 ms | 0 | 0 | 0 | 0 / 0 px | 0 |
+| B · Newsroom | ipad | 23 | 360 KB | 580 ms | 1076 ms | 0 | 0 | 0 | 0 / 0 px | 0 |
+| B · Newsroom | desktop | 23 | 360 KB | 524 ms | 524 ms | 0.0114 | 0 | 0 | 0 / 0 px | n/a |
+| B · Newsroom | desktop_xl | 23 | 360 KB | 500 ms | 500 ms | 0.0066 | 0 | 0 | 0 / 0 px | n/a |
+| B · Newsroom | mobile_4g | 23 | 359 KB | 600 ms | 2028 ms | 0 | 0 | 0 | 0 / 0 px | 0 |
+| C · Superapp | mobile | 21 | 422 KB | 616 ms | 1088 ms | 0.0005 | 0 | 0 | 0 / 0 px | 0 |
+| C · Superapp | se | 21 | 422 KB | 288 ms | 764 ms | 0.0002 | 0 | 0 | 0 / 0 px | 0 |
+| C · Superapp | ipad | 21 | 422 KB | 600 ms | 600 ms | 0.008 | 0 | 0 | 0 / 0 px | 0 |
+| C · Superapp | desktop | 21 | 422 KB | 196 ms | 1044 ms | 0.029 | 0 | 0 | 0 / 0 px | n/a |
+| C · Superapp | desktop_xl | 21 | 422 KB | 284 ms | 1336 ms | 0.03 | 0 | 0 | 0 / 0 px | n/a |
+| C · Superapp | mobile_4g | 21 | 422 KB | 1172 ms | 1912 ms | 0.0167 | 0 | 0 | 0 / 0 px | 0 |
+
+Runs captured 2026-11-24 15:48:13 EST – 2026-11-24 15:54:33 EST by `tools/run_captures.sh` (one run per row; lab numbers, ±1 s for timings).
 
 Budgets set for all three: ≤ 25 requests (excluding lazily loaded thumbnails beyond the first screen), ≤ 500 KB transferred on mobile, FCP ≤ 1.0 s (skeleton), CLS < 0.1, 0 console errors, 0 horizontal overflow, 0 touch targets under 44 px. Production today: 61–62 requests, ~3.65 MB, 3 console errors + 1 page error on every viewport (`01_AUDIT.md` §7).
 

@@ -51,7 +51,18 @@ This is a document of interfaces, not a multi-tenant platform.
 
 ## 2. Site-wide building blocks (served tree)
 
-{{SITEWIDE}}
+**NOT COMPLETED.** This inventory was being gathered by a read-only background research task when the session was killed at 16:00 ET on 2026-11-24. The task delivered no report, and the resumed session did not redo it.
+
+What is covered elsewhere:
+- §1 lists every `templates/base.html` component the homepage itself uses.
+- §3 lists every prototype part.
+
+What is still missing: the reusable blocks of the rest of the served site:
+- the card, button and badge patterns in `static/css/pp-*.css`;
+- the `static/js/main.js` modules;
+- partials shared by other templates.
+
+Not needed to authorise prototype D, which draws only on §1 and §3 (`08_D_LIVING_NEWSROOM_BRIEF.md` §3). Needed before integration, so that the D stylesheet reuses rather than duplicates site patterns. Listed as an open item in `REPORT.md`.
 
 ## 3. New parts from the prototypes worth keeping (`prototypes/_src/`)
 
@@ -66,7 +77,7 @@ This is a document of interfaces, not a multi-tenant platform.
 | Mobile shell | `.tabbar` (5 destinations), `.sheet` (dialog with focus return and Esc), `.toast` (`aria-live`) | new | GEN |
 | Device-local memory | `PP.saved` (`all/has/toggle`), `PP.lsGet/lsSet` (`pp.hp.v1.*` keys) | new (C only) | GEN |
 | "Since you were here" ledger | `current()` snapshot `{t, price, height, fee, epoch, articles}` → deltas | new (C only) | BTC fields over a GEN mechanism |
-| Inline SVG sprite | `#i-*` symbols (17 icons) | new | GEN (replaces Font Awesome, −258 KB) |
+| Inline SVG sprite | `#i-*` symbols (21 icons; corrected from 17 on 2026-11-24 by `grep -c "<symbol" prototypes/_src/icons.svg`) | new | GEN (replaces Font Awesome, −258 KB) |
 | QA tools | `capture.py`, `check_brand.py`, `snapshot_feeds.py`, `build_prototypes.py`, `prod_state_diff.py` | new | GEN |
 
 ## 4. Remove at integration (evidence above)

@@ -1,0 +1,41 @@
+# grep -h "kill\|tmux" ~/.bash_history ~/protocol_pulse/logs/*watchdog* 2>/dev/null | tail -40   — captured 2026-11-24 16:55:54 EST by the resumed homepage-reforge session (read-only; token-like strings redacted)
+[01:45:35] AUTO-RESTART: killing stale processes
+[01:45:40] AUTO-RESTART: relaunching loop in avatar tmux session
+[01:55:48] AUTO-RESTART: killing stale processes
+[01:55:52] AUTO-RESTART: relaunching loop in avatar tmux session
+[02:06:00] AUTO-RESTART: killing stale processes
+[02:06:05] AUTO-RESTART: relaunching loop in avatar tmux session
+[02:16:13] AUTO-RESTART: killing stale processes
+[02:16:18] AUTO-RESTART: relaunching loop in avatar tmux session
+[02:26:26] AUTO-RESTART: killing stale processes
+[02:26:31] AUTO-RESTART: relaunching loop in avatar tmux session
+[02:36:39] AUTO-RESTART: killing stale processes
+[02:36:44] AUTO-RESTART: relaunching loop in avatar tmux session
+[02:46:52] AUTO-RESTART: killing stale processes
+[02:46:57] AUTO-RESTART: relaunching loop in avatar tmux session
+[02:57:05] AUTO-RESTART: killing stale processes
+[02:57:10] AUTO-RESTART: relaunching loop in avatar tmux session
+[03:07:18] AUTO-RESTART: killing stale processes
+[03:07:23] AUTO-RESTART: relaunching loop in avatar tmux session
+[03:17:31] AUTO-RESTART: killing stale processes
+[03:17:36] AUTO-RESTART: relaunching loop in avatar tmux session
+[03:27:44] AUTO-RESTART: killing stale processes
+[03:27:49] AUTO-RESTART: relaunching loop in avatar tmux session
+[03:37:57] AUTO-RESTART: killing stale processes
+[03:38:02] AUTO-RESTART: relaunching loop in avatar tmux session
+[03:48:10] AUTO-RESTART: killing stale processes
+[03:48:14] AUTO-RESTART: relaunching loop in avatar tmux session
+[03:58:22] AUTO-RESTART: killing stale processes
+[03:58:27] AUTO-RESTART: relaunching loop in avatar tmux session
+[04:08:35] AUTO-RESTART: killing stale processes
+[04:08:40] AUTO-RESTART: relaunching loop in avatar tmux session
+[04:18:48] AUTO-RESTART: killing stale processes
+[04:18:53] AUTO-RESTART: relaunching loop in avatar tmux session
+[img_watchdog] 2026-05-23 09:49:00,105 Generating Grok image for: 3 Wacky Hermes Skills You Should Try
+[img_watchdog] 2026-05-23 09:49:11,985 Saved header image: /static/images/headers/<redacted-long-token>.jpg (95KB)
+[img_watchdog] 2026-05-23 09:49:12,261   FIXED: 3 Wacky Hermes Skills You Should Try -> /static/images/headers/<redacted-long-token>.jpg
+[img_watchdog] 2026-06-10 05:04:10,529 Generating Grok image for: Anthropic AI Cuts Exploit Discovery to Zero Skill
+[img_watchdog] 2026-06-10 05:04:22,349 Saved header image: /static/images/headers/<redacted-long-token>.jpg (98KB)
+[img_watchdog] 2026-06-10 05:04:22,644   FIXED: Anthropic AI Cuts Exploit Discovery to Zero Skill -> /static/images/headers/<redacted-long-token>.jpg
+[img_watchdog] 2026-08-20 09:04:04,540 Saved header image: /static/images/headers/<redacted-long-token>.jpg (110KB)
+[img_watchdog] 2026-08-20 09:04:04,860   FIXED: OpenLedger’s Ram Kumar sees agentic payments as cr -> /static/images/headers/<redacted-long-token>.jpg

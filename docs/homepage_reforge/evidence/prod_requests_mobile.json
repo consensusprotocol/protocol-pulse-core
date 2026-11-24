@@ -1,0 +1,635 @@
+{
+  "runs": {
+    "mobile": {
+      "target": "current",
+      "url": "https://protocolpulse.io/",
+      "viewport": "mobile",
+      "label": "iPhone 390x844 @3x",
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "touch": true,
+      "throttle": null,
+      "captured_at_et": "2026-11-24 16:58:52 EST",
+      "wall_s": 22.8,
+      "settle_ms": 4000,
+      "nav_error": null,
+      "dcl_ms": 3171,
+      "load_ms": 3183,
+      "ttfb_ms": 1078,
+      "html_transfer_bytes": 27957,
+      "fcp_ms": 2340,
+      "lcp_ms": 3108,
+      "lcp_element": "p.pp-hero__subtitle.pp-animate-in",
+      "cls": 0.0008,
+      "layout_shifts": 1,
+      "inner_width": 390,
+      "scroll_width": 390,
+      "doc_height": 11387,
+      "dom_nodes": 699,
+      "h1": [
+        "The network doesn't lie.\nThe chain never sleeps."
+      ],
+      "heading_sequence": "H1 H2 H2 H2 H3 H3 H3 H3 H3 H3 H3 H3 H3 H3 H3 H3 H2 H2 H3 H3 H3 H3 H3 H3 H3 H3 H2 H2 H6 H6 H6",
+      "title": "Protocol Pulse | Bitcoin Intelligence Hub",
+      "horizontal_overflow_px": 0,
+      "layout_viewport_width": 390,
+      "horizontal_overflow_after_scroll_px": 0,
+      "requests": 62,
+      "transfer_bytes": 3507345,
+      "transfer_by_type": {
+        "image": 1813442,
+        "script": 940863,
+        "font": 460174,
+        "stylesheet": 184344,
+        "document": 100512,
+        "fetch": 7507,
+        "xhr": 503
+      },
+      "hosts": {
+        "protocolpulse.io": 25,
+        "images.pexels.com": 12,
+        "www.youtube-nocookie.com": 10,
+        "fonts.gstatic.com": 4,
+        "cdnjs.cloudflare.com": 3,
+        "cdn.jsdelivr.net": 2,
+        "challenges.cloudflare.com": 2,
+        "fonts.googleapis.com": 1,
+        "api.alternative.me": 1,
+        "www.google.com": 1,
+        "jnn-pa.googleapis.com": 1
+      },
+      "heaviest_requests": [
+        {
+          "url": "https://www.youtube-nocookie.com/s/player/b485e332/player_embed_es6.vflset/en_US/base.js",
+          "type": "script",
+          "bytes": 498880
+        },
+        {
+          "url": "https://www.youtube-nocookie.com/s/_/ytembeds/_/js/k=ytembeds.base.en_US.ePISCACLtdk.2021.O/am=AAAAAAAAABwAAAE/d=1/excm=base,root/br=1/rs=AGKMywHC8BkB0hZpZE9s5M",
+          "type": "script",
+          "bytes": 352450
+        },
+        {
+          "url": "https://images.pexels.com/photos/32442906/pexels-photo-32442906.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+          "type": "image",
+          "bytes": 272503
+        },
+        {
+          "url": "https://images.pexels.com/photos/17504471/pexels-photo-17504471.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+          "type": "image",
+          "bytes": 245501
+        },
+        {
+          "url": "https://images.pexels.com/photos/10410019/pexels-photo-10410019.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+          "type": "image",
+          "bytes": 183818
+        },
+        {
+          "url": "https://images.pexels.com/photos/34166619/pexels-photo-34166619.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+          "type": "image",
+          "bytes": 175968
+        },
+        {
+          "url": "https://images.pexels.com/photos/6686134/pexels-photo-6686134.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+          "type": "image",
+          "bytes": 160552
+        },
+        {
+          "url": "https://images.pexels.com/photos/29464866/pexels-photo-29464866.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+          "type": "image",
+          "bytes": 152968
+        },
+        {
+          "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/webfonts/fa-solid-900.woff2",
+          "type": "font",
+          "bytes": 150821
+        },
+        {
+          "url": "https://images.pexels.com/photos/8617727/pexels-photo-8617727.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+          "type": "image",
+          "bytes": 131414
+        },
+        {
+          "url": "https://images.pexels.com/photos/18068462/pexels-photo-18068462.png?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+          "type": "image",
+          "bytes": 128938
+        },
+        {
+          "url": "https://images.pexels.com/photos/35461885/pexels-photo-35461885.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+          "type": "image",
+          "bytes": 119715
+        },
+        {
+          "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/webfonts/fa-brands-400.woff2",
+          "type": "font",
+          "bytes": 108662
+        },
+        {
+          "url": "https://protocolpulse.io/static/img/brand/pp_pulse_line_500.png",
+          "type": "image",
+          "bytes": 95415
+        },
+        {
+          "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7W0Q5n-wU.woff2",
+          "type": "font",
+          "bytes": 85435
+        }
+      ],
+      "all_requests": [
+        {
+          "url": "https://www.youtube-nocookie.com/s/player/b485e332/player_embed_es6.vflset/en_US/base.js",
+          "type": "script",
+          "bytes": 498880
+        },
+        {
+          "url": "https://www.youtube-nocookie.com/s/_/ytembeds/_/js/k=ytembeds.base.en_US.ePISCACLtdk.2021.O/am=AAAAAAAAABwAAAE/d=1/excm=base,root/br=1/rs=AGKMywHC8BkB0hZpZE9s5M",
+          "type": "script",
+          "bytes": 352450
+        },
+        {
+          "url": "https://images.pexels.com/photos/32442906/pexels-photo-32442906.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+          "type": "image",
+          "bytes": 272503
+        },
+        {
+          "url": "https://images.pexels.com/photos/17504471/pexels-photo-17504471.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+          "type": "image",
+          "bytes": 245501
+        },
+        {
+          "url": "https://images.pexels.com/photos/10410019/pexels-photo-10410019.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+          "type": "image",
+          "bytes": 183818
+        },
+        {
+          "url": "https://images.pexels.com/photos/34166619/pexels-photo-34166619.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+          "type": "image",
+          "bytes": 175968
+        },
+        {
+          "url": "https://images.pexels.com/photos/6686134/pexels-photo-6686134.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+          "type": "image",
+          "bytes": 160552
+        },
+        {
+          "url": "https://images.pexels.com/photos/29464866/pexels-photo-29464866.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+          "type": "image",
+          "bytes": 152968
+        },
+        {
+          "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/webfonts/fa-solid-900.woff2",
+          "type": "font",
+          "bytes": 150821
+        },
+        {
+          "url": "https://images.pexels.com/photos/8617727/pexels-photo-8617727.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+          "type": "image",
+          "bytes": 131414
+        },
+        {
+          "url": "https://images.pexels.com/photos/18068462/pexels-photo-18068462.png?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+          "type": "image",
+          "bytes": 128938
+        },
+        {
+          "url": "https://images.pexels.com/photos/35461885/pexels-photo-35461885.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+          "type": "image",
+          "bytes": 119715
+        },
+        {
+          "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/webfonts/fa-brands-400.woff2",
+          "type": "font",
+          "bytes": 108662
+        },
+        {
+          "url": "https://protocolpulse.io/static/img/brand/pp_pulse_line_500.png",
+          "type": "image",
+          "bytes": 95415
+        },
+        {
+          "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7W0Q5n-wU.woff2",
+          "type": "font",
+          "bytes": 85435
+        },
+        {
+          "url": "https://www.youtube-nocookie.com/embed/videoseries?list=PLQ4MjCv9OedqD_wCzKxCakoRPNUrEu2wq&index=0&rel=0&modestbranding=1&playsinline=1",
+          "type": "document",
+          "bytes": 72063
+        },
+        {
+          "url": "https://www.youtube-nocookie.com/s/player/b485e332/www-player.css",
+          "type": "stylesheet",
+          "bytes": 60122
+        },
+        {
+          "url": "https://images.pexels.com/photos/38654746/pexels-photo-38654746.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+          "type": "image",
+          "bytes": 57802
+        },
+        {
+          "url": "https://images.pexels.com/photos/7267532/pexels-photo-7267532.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+          "type": "image",
+          "bytes": 56395
+        },
+        {
+          "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+          "type": "font",
+          "bytes": 48983
+        },
+        {
+          "url": "https://fonts.gstatic.com/s/roboto/v48/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3yUBHMdazQ.woff2",
+          "type": "font",
+          "bytes": 34805
+        },
+        {
+          "url": "https://www.youtube-nocookie.com/s/_/ytembeds/_/ss/k=ytembeds.base.9l90RLvBros.L.W.O/am=AAAAAAAAABwAAAE/d=1/br=1/rs=AGKMywEpBIlzlWcRzAwRVAmYP4qBA5Y0Ig/m=root,ba",
+          "type": "stylesheet",
+          "bytes": 34778
+        },
+        {
+          "url": "https://images.pexels.com/photos/29509486/pexels-photo-29509486.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+          "type": "image",
+          "bytes": 32443
+        },
+        {
+          "url": "https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwgknk-4.woff2",
+          "type": "font",
+          "bytes": 31468
+        },
+        {
+          "url": "https://protocolpulse.io/",
+          "type": "document",
+          "bytes": 28449
+        },
+        {
+          "url": "https://challenges.cloudflare.com/turnstile/v0/b/f8df4d4a0cd6/api.js",
+          "type": "script",
+          "bytes": 28269
+        },
+        {
+          "url": "https://www.google.com/js/th/eoE3lOlFwuEN1iOf7ASbEReSa0jBkDkxL9MLdKwZiks.js",
+          "type": "script",
+          "bytes": 25290
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css",
+          "type": "stylesheet",
+          "bytes": 23349
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js",
+          "type": "script",
+          "bytes": 20895
+        },
+        {
+          "url": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css",
+          "type": "stylesheet",
+          "bytes": 19423
+        },
+        {
+          "url": "https://protocolpulse.io/static/css/pp-style.css?v=7.0",
+          "type": "stylesheet",
+          "bytes": 17320
+        },
+        {
+          "url": "https://protocolpulse.io/static/css/pp-main.css?v=9.0",
+          "type": "stylesheet",
+          "bytes": 8861
+        },
+        {
+          "url": "https://protocolpulse.io/static/css/pp-main.css?v=10.0",
+          "type": "stylesheet",
+          "bytes": 8776
+        },
+        {
+          "url": "https://protocolpulse.io/static/js/sovereign_orb.js?v=1774939487",
+          "type": "script",
+          "bytes": 7407
+        },
+        {
+          "url": "https://www.youtube-nocookie.com/s/_/ytembeds/_/js/k=ytembeds.base.en_US.ePISCACLtdk.2021.O/ck=ytembeds.base.9l90RLvBros.L.W.O/am=AAAAAAAAABwAAAE/d=1/exm=base,r",
+          "type": "script",
+          "bytes": 5894
+        },
+        {
+          "url": "https://protocolpulse.io/static/css/pp-homepage.css?v=6.0",
+          "type": "stylesheet",
+          "bytes": 5522
+        },
+        {
+          "url": "https://protocolpulse.io/static/css/pp-coindesk.css?v=7.0",
+          "type": "stylesheet",
+          "bytes": 2529
+        },
+        {
+          "url": "https://protocolpulse.io/static/css/pp-fixes.css?v=10.0",
+          "type": "stylesheet",
+          "bytes": 2300
+        },
+        {
+          "url": "https://protocolpulse.io/static/js/main.js",
+          "type": "script",
+          "bytes": 1778
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap",
+          "type": "stylesheet",
+          "bytes": 1364
+        },
+        {
+          "url": "https://protocolpulse.io/api/intelligence/signal/public",
+          "type": "fetch",
+          "bytes": 1238
+        },
+        {
+          "url": "https://protocolpulse.io/api/articles?limit=1",
+          "type": "fetch",
+          "bytes": 752
+        },
+        {
+          "url": "https://protocolpulse.io/static/data/pulse_check.json?v=1795557512962",
+          "type": "fetch",
+          "bytes": 710
+        },
+        {
+          "url": "https://protocolpulse.io/api/media/telemetry",
+          "type": "fetch",
+          "bytes": 630
+        },
+        {
+          "url": "https://protocolpulse.io/api/proxy/bitnodes/snapshot",
+          "type": "fetch",
+          "bytes": 593
+        },
+        {
+          "url": "https://protocolpulse.io/api/proxy/bitnodes/snapshot",
+          "type": "fetch",
+          "bytes": 588
+        },
+        {
+          "url": "https://protocolpulse.io/api/btc-price",
+          "type": "fetch",
+          "bytes": 519
+        },
+        {
+          "url": "https://protocolpulse.io/api/btc-price",
+          "type": "fetch",
+          "bytes": 515
+        },
+        {
+          "url": "https://protocolpulse.io/api/btc-price",
+          "type": "fetch",
+          "bytes": 515
+        },
+        {
+          "url": "https://protocolpulse.io/api/btc-price",
+          "type": "fetch",
+          "bytes": 513
+        },
+        {
+          "url": "https://protocolpulse.io/api/articles/count",
+          "type": "fetch",
+          "bytes": 494
+        },
+        {
+          "url": "https://jnn-pa.googleapis.com/$rpc/google.internal.waa.v1.Waa/GenerateIT",
+          "type": "xhr",
+          "bytes": 453
+        },
+        {
+          "url": "https://api.alternative.me/fng/?limit=1",
+          "type": "fetch",
+          "bytes": 341
+        },
+        {
+          "url": "https://protocolpulse.io/api/intelligence/signal",
+          "type": "fetch",
+          "bytes": 72
+        },
+        {
+          "url": "https://www.youtube-nocookie.com/youtubei/v1/log_event?alt=json",
+          "type": "xhr",
+          "bytes": 50
+        },
+        {
+          "url": "https://protocolpulse.io/api/track/pageview",
+          "type": "fetch",
+          "bytes": 27
+        },
+        {
+          "url": "https://www.youtube-nocookie.com/generate_204?c1Vc4A",
+          "type": "image",
+          "bytes": 10
+        },
+        {
+          "url": "https://challenges.cloudflare.com/turnstile/v0/api.js",
+          "type": "script",
+          "bytes": 0
+        },
+        {
+          "url": "https://protocolpulse.io/api/sentiment",
+          "type": "fetch",
+          "bytes": 0
+        },
+        {
+          "url": "https://protocolpulse.io/api/market-dashboard/history?days=1",
+          "type": "fetch",
+          "bytes": 0
+        },
+        {
+          "url": "https://www.youtube-nocookie.com/api/stats/qoe?cpn=wpw_O0i1TozIvPg2&el=embedded&ns=yt&fexp=v1%2C100673025%2C1884%2C225%2C139%2C-76670629%2C27058999%2C34656%2C12",
+          "type": "fetch",
+          "bytes": 0
+        },
+        {
+          "url": "https://www.youtube-nocookie.com/embed/establish_zw",
+          "type": "fetch",
+          "bytes": 0
+        }
+      ],
+      "failed_requests": [
+        {
+          "url": "https://protocolpulse.io/api/track/pageview",
+          "failure": "net::ERR_ABORTED"
+        },
+        {
+          "url": "https://protocolpulse.io/api/sentiment",
+          "failure": "net::ERR_ABORTED"
+        },
+        {
+          "url": "https://protocolpulse.io/api/intelligence/signal",
+          "failure": "net::ERR_ABORTED"
+        },
+        {
+          "url": "https://protocolpulse.io/api/market-dashboard/history?days=1",
+          "failure": "net::ERR_ABORTED"
+        },
+        {
+          "url": "https://www.youtube-nocookie.com/api/stats/qoe?cpn=wpw_O0i1TozIvPg2&el=embedded&ns=yt&fexp=v1%2C100673025%2C1884%2C225%2C139%2C-76670629%2C27058999%2C34656%2C124674%2C126941%2C16509%2C23206%2C35405%2C",
+          "failure": "net::ERR_ABORTED"
+        },
+        {
+          "url": "https://www.youtube-nocookie.com/embed/establish_zw",
+          "failure": "net::ERR_ABORTED"
+        }
+      ],
+      "http_errors": [
+        {
+          "url": "https://protocolpulse.io/api/sentiment",
+          "status": 404
+        },
+        {
+          "url": "https://protocolpulse.io/api/market-dashboard/history?days=1",
+          "status": 404
+        },
+        {
+          "url": "https://protocolpulse.io/api/intelligence/signal",
+          "status": 402
+        }
+      ],
+      "console_errors": [
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 ()",
+          "location": "https://protocolpulse.io/api/sentiment"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 404 ()",
+          "location": "https://protocolpulse.io/api/market-dashboard/history?days=1"
+        },
+        {
+          "text": "Failed to load resource: the server responded with a status of 402 ()",
+          "location": "https://protocolpulse.io/api/intelligence/signal"
+        }
+      ],
+      "console_warnings_count": 3,
+      "console_warnings_sample": [
+        {
+          "text": "Error with Feature-Policy header: Some features are specified in both Feature-Policy and Permissions-Policy header: microphone, camera. Values defined in Permissions-Policy header will be used.",
+          "location": ""
+        },
+        {
+          "text": "No available adapters.",
+          "location": "https://www.youtube-nocookie.com/embed/videoseries?list=PLQ4MjCv9OedqD_wCzKxCakoRPNUrEu2wq&index=0&rel=0&modestbranding=1&playsinline=1"
+        },
+        {
+          "text": "The resource https://protocolpulse.io/static/css/pp-main.css?v=9.0 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+          "location": "https://protocolpulse.io/"
+        }
+      ],
+      "page_errors": [
+        "[Cloudflare Turnstile] Invalid input for parameter \"sitekey\", got \"\"."
+      ],
+      "stubbed_requests": [
+        "POST https://protocolpulse.io/api/track/pageview"
+      ],
+      "small_tap_targets": 29,
+      "small_tap_samples": [
+        {
+          "tag": "a",
+          "text": "Skip to main content",
+          "w": 32,
+          "h": 16
+        },
+        {
+          "tag": "a",
+          "text": "ProtocolPulse",
+          "w": 146,
+          "h": 36
+        },
+        {
+          "tag": "button",
+          "text": "Menu",
+          "w": 40,
+          "h": 40
+        },
+        {
+          "tag": "a",
+          "text": "\u25b6 VIEW FULL TERMINAL",
+          "w": 207,
+          "h": 40
+        },
+        {
+          "tag": "a",
+          "text": "FULL TERMINAL \u2197",
+          "w": 104,
+          "h": 15
+        },
+        {
+          "tag": "a",
+          "text": "Coldcard's Weak Seeds Led to $242M Bitco",
+          "w": 328,
+          "h": 44
+        },
+        {
+          "tag": "button",
+          "text": "Previous",
+          "w": 40,
+          "h": 40
+        },
+        {
+          "tag": "button",
+          "text": "Next",
+          "w": 40,
+          "h": 40
+        },
+        {
+          "tag": "button",
+          "text": "ALL",
+          "w": 58,
+          "h": 34
+        },
+        {
+          "tag": "button",
+          "text": "MARKETS",
+          "w": 89,
+          "h": 34
+        },
+        {
+          "tag": "button",
+          "text": "MINING",
+          "w": 81,
+          "h": 34
+        },
+        {
+          "tag": "button",
+          "text": "LAYER 2",
+          "w": 89,
+          "h": 34
+        }
+      ],
+      "screens": {
+        "viewport": {
+          "path": "mobile_viewport.png",
+          "size": [
+            1170,
+            2532
+          ],
+          "stddev": 32.18,
+          "nonblank": true,
+          "size_ok": true,
+          "expected": [
+            1170,
+            2532
+          ]
+        },
+        "full": {
+          "path": "mobile_full.png",
+          "scale": "css",
+          "size": [
+            390,
+            11394
+          ],
+          "stddev": 46.45,
+          "nonblank": true,
+          "size_ok": true,
+          "expected": [
+            390,
+            null
+          ]
+        }
+      }
+    }
+  },
+  "updated_at_et": "2026-11-24 16:58:53 EST"
+}

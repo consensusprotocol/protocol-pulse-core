@@ -1,0 +1,401 @@
+# journalctl --user --since "15:40" --until "16:10" (window variant, no -n cap, first 400 lines)   — captured 2026-11-24 16:55:54 EST by the resumed homepage-reforge session (read-only; token-like strings redacted)
+Nov 24 15:40:01 ultron python3[3467]: dashboard error: 'str' object has no attribute 'get'
+Nov 24 15:40:01 ultron python3[2897]: 127.0.0.1 - - [24/Nov/2026 15:40:01] "GET / HTTP/1.1" 200 -
+Nov 24 15:40:04 ultron systemd[3090]: boomers-gdrive-mount.service: Scheduled restart job, restart counter is at 147399.
+Nov 24 15:40:04 ultron systemd[3090]: Stopped Bitcoin Boomers raw media - Google Drive (READ-ONLY).
+Nov 24 15:40:04 ultron systemd[3090]: Starting Bitcoin Boomers raw media - Google Drive (READ-ONLY)...
+Nov 24 15:40:04 ultron python3[3467]: dashboard error: 'str' object has no attribute 'get'
+Nov 24 15:40:05 ultron systemd[3090]: boomers-gdrive-mount.service: Main process exited, code=exited, status=1/FAILURE
+Nov 24 15:40:05 ultron systemd[3090]: boomers-gdrive-mount.service: Failed with result 'exit-code'.
+Nov 24 15:40:05 ultron systemd[3090]: Failed to start Bitcoin Boomers raw media - Google Drive (READ-ONLY).
+Nov 24 15:40:06 ultron systemd[3090]: pulse_intel.service: Scheduled restart job, restart counter is at 152100.
+Nov 24 15:40:06 ultron systemd[3090]: Stopped Pulse Intelligence Loop (X-Sentry + WhaleWatcher).
+Nov 24 15:40:06 ultron systemd[3851064]: pulse_intel.service: Failed to set up standard output: Permission denied
+Nov 24 15:40:06 ultron systemd[3851064]: pulse_intel.service: Failed at step STDOUT spawning /home/ultron/protocol_pulse/venv/bin/python: Permission denied
+Nov 24 15:40:06 ultron systemd[3090]: Started Pulse Intelligence Loop (X-Sentry + WhaleWatcher).
+Nov 24 15:40:06 ultron systemd[3090]: pulse_intel.service: Main process exited, code=exited, status=209/STDOUT
+Nov 24 15:40:06 ultron systemd[3090]: pulse_intel.service: Failed with result 'exit-code'.
+Nov 24 15:40:07 ultron python3[3467]: dashboard error: 'str' object has no attribute 'get'
+Nov 24 15:40:09 ultron systemd[3090]: boomers-episodes-mount.service: Scheduled restart job, restart counter is at 147385.
+Nov 24 15:40:09 ultron systemd[3090]: Stopped Bitcoin Boomers media - Drive "Boomers Episodes " (READ-ONLY).
+Nov 24 15:40:09 ultron systemd[3090]: Starting Bitcoin Boomers media - Drive "Boomers Episodes " (READ-ONLY)...
+Nov 24 15:40:09 ultron systemd[3090]: boomers-episodes-mount.service: Main process exited, code=exited, status=1/FAILURE
+Nov 24 15:40:09 ultron systemd[3090]: boomers-episodes-mount.service: Failed with result 'exit-code'.
+Nov 24 15:40:09 ultron systemd[3090]: Failed to start Bitcoin Boomers media - Drive "Boomers Episodes " (READ-ONLY).
+Nov 24 15:40:09 ultron systemd[3090]: boomers-ep7-drafts.service: Scheduled restart job, restart counter is at 147413.
+Nov 24 15:40:09 ultron systemd[3090]: Stopped Bitcoin Boomers media - Drive "Boomers Ep 7 Intro drafts" (READ-ONLY).
+Nov 24 15:40:09 ultron systemd[3090]: Starting Bitcoin Boomers media - Drive "Boomers Ep 7 Intro drafts" (READ-ONLY)...
+Nov 24 15:40:10 ultron systemd[3090]: boomers-ep7-drafts.service: Main process exited, code=exited, status=1/FAILURE
+Nov 24 15:40:10 ultron systemd[3090]: boomers-ep7-drafts.service: Failed with result 'exit-code'.
+Nov 24 15:40:10 ultron systemd[3090]: Failed to start Bitcoin Boomers media - Drive "Boomers Ep 7 Intro drafts" (READ-ONLY).
+Nov 24 15:40:10 ultron python3[3467]: dashboard error: 'str' object has no attribute 'get'
+Nov 24 15:40:13 ultron python3[3467]: dashboard error: 'str' object has no attribute 'get'
+Nov 24 15:40:14 ultron systemd[3090]: Starting G'OLDS email lifecycle worker (one pass; sends nothing while LIFECYCLE_SEND is False)...
+Nov 24 15:40:14 ultron systemd[3090]: Starting G'OLDS public uptime check (one pass: / and /why through the public host; emails paul@ after 2 failed passes in a row, once, and once on recovery)...
+Nov 24 15:40:14 ultron systemd[3090]: Finished G'OLDS email lifecycle worker (one pass; sends nothing while LIFECYCLE_SEND is False).
+Nov 24 15:40:15 ultron systemd[3090]: boomers-gdrive-mount.service: Scheduled restart job, restart counter is at 147400.
+Nov 24 15:40:15 ultron systemd[3090]: Stopped Bitcoin Boomers raw media - Google Drive (READ-ONLY).
+Nov 24 15:40:15 ultron systemd[3090]: Starting Bitcoin Boomers raw media - Google Drive (READ-ONLY)...
+Nov 24 15:40:15 ultron python[3851496]: OK
+Nov 24 15:40:15 ultron systemd[3090]: Finished G'OLDS public uptime check (one pass: / and /why through the public host; emails paul@ after 2 failed passes in a row, once, and once on recovery).
+Nov 24 15:40:15 ultron systemd[3090]: boomers-gdrive-mount.service: Main process exited, code=exited, status=1/FAILURE
+Nov 24 15:40:15 ultron systemd[3090]: boomers-gdrive-mount.service: Failed with result 'exit-code'.
+Nov 24 15:40:15 ultron systemd[3090]: Failed to start Bitcoin Boomers raw media - Google Drive (READ-ONLY).
+Nov 24 15:40:16 ultron systemd[3090]: pulse_intel.service: Scheduled restart job, restart counter is at 152101.
+Nov 24 15:40:16 ultron systemd[3090]: Stopped Pulse Intelligence Loop (X-Sentry + WhaleWatcher).
+Nov 24 15:40:16 ultron systemd[3851658]: pulse_intel.service: Failed to set up standard output: Permission denied
+Nov 24 15:40:16 ultron systemd[3851658]: pulse_intel.service: Failed at step STDOUT spawning /home/ultron/protocol_pulse/venv/bin/python: Permission denied
+Nov 24 15:40:16 ultron systemd[3090]: Started Pulse Intelligence Loop (X-Sentry + WhaleWatcher).
+Nov 24 15:40:16 ultron systemd[3090]: pulse_intel.service: Main process exited, code=exited, status=209/STDOUT
+Nov 24 15:40:16 ultron systemd[3090]: pulse_intel.service: Failed with result 'exit-code'.
+Nov 24 15:40:16 ultron python3[2897]: 127.0.0.1 - - [24/Nov/2026 15:40:16] "GET / HTTP/1.1" 200 -
+Nov 24 15:40:17 ultron python3[3467]: dashboard error: 'str' object has no attribute 'get'
+Nov 24 15:40:19 ultron systemd[3090]: boomers-episodes-mount.service: Scheduled restart job, restart counter is at 147386.
+Nov 24 15:40:19 ultron systemd[3090]: Stopped Bitcoin Boomers media - Drive "Boomers Episodes " (READ-ONLY).
+Nov 24 15:40:19 ultron systemd[3090]: Starting Bitcoin Boomers media - Drive "Boomers Episodes " (READ-ONLY)...
+Nov 24 15:40:20 ultron python3[3467]: dashboard error: 'str' object has no attribute 'get'
+Nov 24 15:40:20 ultron systemd[3090]: boomers-ep7-drafts.service: Scheduled restart job, restart counter is at 147414.
+Nov 24 15:40:20 ultron systemd[3090]: Stopped Bitcoin Boomers media - Drive "Boomers Ep 7 Intro drafts" (READ-ONLY).
+Nov 24 15:40:20 ultron systemd[3090]: Starting Bitcoin Boomers media - Drive "Boomers Ep 7 Intro drafts" (READ-ONLY)...
+Nov 24 15:40:20 ultron systemd[3090]: boomers-episodes-mount.service: Main process exited, code=exited, status=1/FAILURE
+Nov 24 15:40:20 ultron systemd[3090]: boomers-episodes-mount.service: Failed with result 'exit-code'.
+Nov 24 15:40:20 ultron systemd[3090]: Failed to start Bitcoin Boomers media - Drive "Boomers Episodes " (READ-ONLY).
+Nov 24 15:40:20 ultron systemd[3090]: boomers-ep7-drafts.service: Main process exited, code=exited, status=1/FAILURE
+Nov 24 15:40:20 ultron systemd[3090]: boomers-ep7-drafts.service: Failed with result 'exit-code'.
+Nov 24 15:40:20 ultron systemd[3090]: Failed to start Bitcoin Boomers media - Drive "Boomers Ep 7 Intro drafts" (READ-ONLY).
+Nov 24 15:40:23 ultron python3[3467]: dashboard error: 'str' object has no attribute 'get'
+Nov 24 15:40:25 ultron systemd[3090]: boomers-gdrive-mount.service: Scheduled restart job, restart counter is at 147401.
+Nov 24 15:40:25 ultron systemd[3090]: Stopped Bitcoin Boomers raw media - Google Drive (READ-ONLY).
+Nov 24 15:40:25 ultron systemd[3090]: Starting Bitcoin Boomers raw media - Google Drive (READ-ONLY)...
+Nov 24 15:40:26 ultron systemd[3090]: boomers-gdrive-mount.service: Main process exited, code=exited, status=1/FAILURE
+Nov 24 15:40:26 ultron systemd[3090]: boomers-gdrive-mount.service: Failed with result 'exit-code'.
+Nov 24 15:40:26 ultron systemd[3090]: Failed to start Bitcoin Boomers raw media - Google Drive (READ-ONLY).
+Nov 24 15:40:26 ultron python3[3467]: dashboard error: 'str' object has no attribute 'get'
+Nov 24 15:40:26 ultron systemd[3090]: pulse_intel.service: Scheduled restart job, restart counter is at 152102.
+Nov 24 15:40:26 ultron systemd[3090]: Stopped Pulse Intelligence Loop (X-Sentry + WhaleWatcher).
+Nov 24 15:40:26 ultron systemd[3852377]: pulse_intel.service: Failed to set up standard output: Permission denied
+Nov 24 15:40:26 ultron systemd[3852377]: pulse_intel.service: Failed at step STDOUT spawning /home/ultron/protocol_pulse/venv/bin/python: Permission denied
+Nov 24 15:40:26 ultron systemd[3090]: Started Pulse Intelligence Loop (X-Sentry + WhaleWatcher).
+Nov 24 15:40:26 ultron systemd[3090]: pulse_intel.service: Main process exited, code=exited, status=209/STDOUT
+Nov 24 15:40:26 ultron systemd[3090]: pulse_intel.service: Failed with result 'exit-code'.
+Nov 24 15:40:29 ultron python3[3467]: dashboard error: 'str' object has no attribute 'get'
+Nov 24 15:40:30 ultron systemd[3090]: boomers-episodes-mount.service: Scheduled restart job, restart counter is at 147387.
+Nov 24 15:40:30 ultron systemd[3090]: Stopped Bitcoin Boomers media - Drive "Boomers Episodes " (READ-ONLY).
+Nov 24 15:40:30 ultron systemd[3090]: Starting Bitcoin Boomers media - Drive "Boomers Episodes " (READ-ONLY)...
+Nov 24 15:40:30 ultron systemd[3090]: boomers-ep7-drafts.service: Scheduled restart job, restart counter is at 147415.
+Nov 24 15:40:30 ultron systemd[3090]: Stopped Bitcoin Boomers media - Drive "Boomers Ep 7 Intro drafts" (READ-ONLY).
+Nov 24 15:40:30 ultron systemd[3090]: Starting Bitcoin Boomers media - Drive "Boomers Ep 7 Intro drafts" (READ-ONLY)...
+Nov 24 15:40:31 ultron systemd[3090]: boomers-episodes-mount.service: Main process exited, code=exited, status=1/FAILURE
+Nov 24 15:40:31 ultron systemd[3090]: boomers-episodes-mount.service: Failed with result 'exit-code'.
+Nov 24 15:40:31 ultron systemd[3090]: Failed to start Bitcoin Boomers media - Drive "Boomers Episodes " (READ-ONLY).
+Nov 24 15:40:31 ultron systemd[3090]: boomers-ep7-drafts.service: Main process exited, code=exited, status=1/FAILURE
+Nov 24 15:40:31 ultron systemd[3090]: boomers-ep7-drafts.service: Failed with result 'exit-code'.
+Nov 24 15:40:31 ultron systemd[3090]: Failed to start Bitcoin Boomers media - Drive "Boomers Ep 7 Intro drafts" (READ-ONLY).
+Nov 24 15:40:31 ultron python3[2897]: 127.0.0.1 - - [24/Nov/2026 15:40:31] "GET / HTTP/1.1" 200 -
+Nov 24 15:40:32 ultron python3[3467]: dashboard error: 'str' object has no attribute 'get'
+Nov 24 15:40:35 ultron python3[3467]: dashboard error: 'str' object has no attribute 'get'
+Nov 24 15:40:36 ultron systemd[3090]: boomers-gdrive-mount.service: Scheduled restart job, restart counter is at 147402.
+Nov 24 15:40:36 ultron systemd[3090]: Stopped Bitcoin Boomers raw media - Google Drive (READ-ONLY).
+Nov 24 15:40:36 ultron systemd[3090]: Starting Bitcoin Boomers raw media - Google Drive (READ-ONLY)...
+Nov 24 15:40:36 ultron systemd[3090]: boomers-gdrive-mount.service: Main process exited, code=exited, status=1/FAILURE
+Nov 24 15:40:36 ultron systemd[3090]: boomers-gdrive-mount.service: Failed with result 'exit-code'.
+Nov 24 15:40:36 ultron systemd[3090]: Failed to start Bitcoin Boomers raw media - Google Drive (READ-ONLY).
+Nov 24 15:40:36 ultron systemd[3090]: pulse_intel.service: Scheduled restart job, restart counter is at 152103.
+Nov 24 15:40:36 ultron systemd[3090]: Stopped Pulse Intelligence Loop (X-Sentry + WhaleWatcher).
+Nov 24 15:40:36 ultron systemd[3090]: Started Pulse Intelligence Loop (X-Sentry + WhaleWatcher).
+Nov 24 15:40:36 ultron systemd[3852927]: pulse_intel.service: Failed to set up standard output: Permission denied
+Nov 24 15:40:36 ultron systemd[3852927]: pulse_intel.service: Failed at step STDOUT spawning /home/ultron/protocol_pulse/venv/bin/python: Permission denied
+Nov 24 15:40:36 ultron systemd[3090]: pulse_intel.service: Main process exited, code=exited, status=209/STDOUT
+Nov 24 15:40:36 ultron systemd[3090]: pulse_intel.service: Failed with result 'exit-code'.
+Nov 24 15:40:38 ultron python3[3467]: dashboard error: 'str' object has no attribute 'get'
+Nov 24 15:40:41 ultron systemd[3090]: boomers-episodes-mount.service: Scheduled restart job, restart counter is at 147388.
+Nov 24 15:40:41 ultron systemd[3090]: Stopped Bitcoin Boomers media - Drive "Boomers Episodes " (READ-ONLY).
+Nov 24 15:40:41 ultron systemd[3090]: Starting Bitcoin Boomers media - Drive "Boomers Episodes " (READ-ONLY)...
+Nov 24 15:40:41 ultron systemd[3090]: boomers-ep7-drafts.service: Scheduled restart job, restart counter is at 147416.
+Nov 24 15:40:41 ultron systemd[3090]: Stopped Bitcoin Boomers media - Drive "Boomers Ep 7 Intro drafts" (READ-ONLY).
+Nov 24 15:40:41 ultron systemd[3090]: Starting Bitcoin Boomers media - Drive "Boomers Ep 7 Intro drafts" (READ-ONLY)...
+Nov 24 15:40:41 ultron systemd[3090]: boomers-episodes-mount.service: Main process exited, code=exited, status=1/FAILURE
+Nov 24 15:40:41 ultron systemd[3090]: boomers-episodes-mount.service: Failed with result 'exit-code'.
+Nov 24 15:40:41 ultron systemd[3090]: Failed to start Bitcoin Boomers media - Drive "Boomers Episodes " (READ-ONLY).
+Nov 24 15:40:41 ultron systemd[3090]: boomers-ep7-drafts.service: Main process exited, code=exited, status=1/FAILURE
+Nov 24 15:40:41 ultron systemd[3090]: boomers-ep7-drafts.service: Failed with result 'exit-code'.
+Nov 24 15:40:41 ultron systemd[3090]: Failed to start Bitcoin Boomers media - Drive "Boomers Ep 7 Intro drafts" (READ-ONLY).
+Nov 24 15:40:41 ultron python3[3467]: dashboard error: 'str' object has no attribute 'get'
+Nov 24 15:40:45 ultron python3[3467]: dashboard error: 'str' object has no attribute 'get'
+Nov 24 15:40:46 ultron systemd[3090]: boomers-gdrive-mount.service: Scheduled restart job, restart counter is at 147403.
+Nov 24 15:40:46 ultron systemd[3090]: pulse_intel.service: Scheduled restart job, restart counter is at 152104.
+Nov 24 15:40:46 ultron systemd[3090]: Stopped Bitcoin Boomers raw media - Google Drive (READ-ONLY).
+Nov 24 15:40:46 ultron systemd[3090]: Starting Bitcoin Boomers raw media - Google Drive (READ-ONLY)...
+Nov 24 15:40:46 ultron systemd[3090]: Stopped Pulse Intelligence Loop (X-Sentry + WhaleWatcher).
+Nov 24 15:40:46 ultron systemd[3090]: Started Pulse Intelligence Loop (X-Sentry + WhaleWatcher).
+Nov 24 15:40:46 ultron systemd[3853367]: pulse_intel.service: Failed to set up standard output: Permission denied
+Nov 24 15:40:46 ultron systemd[3853367]: pulse_intel.service: Failed at step STDOUT spawning /home/ultron/protocol_pulse/venv/bin/python: Permission denied
+Nov 24 15:40:46 ultron systemd[3090]: pulse_intel.service: Main process exited, code=exited, status=209/STDOUT
+Nov 24 15:40:46 ultron systemd[3090]: pulse_intel.service: Failed with result 'exit-code'.
+Nov 24 15:40:47 ultron systemd[3090]: boomers-gdrive-mount.service: Main process exited, code=exited, status=1/FAILURE
+Nov 24 15:40:47 ultron systemd[3090]: boomers-gdrive-mount.service: Failed with result 'exit-code'.
+Nov 24 15:40:47 ultron systemd[3090]: Failed to start Bitcoin Boomers raw media - Google Drive (READ-ONLY).
+Nov 24 15:40:48 ultron python3[3467]: dashboard error: 'str' object has no attribute 'get'
+Nov 24 15:40:51 ultron python3[3467]: dashboard error: 'str' object has no attribute 'get'
+Nov 24 15:40:51 ultron systemd[3090]: boomers-episodes-mount.service: Scheduled restart job, restart counter is at 147389.
+Nov 24 15:40:51 ultron systemd[3090]: Stopped Bitcoin Boomers media - Drive "Boomers Episodes " (READ-ONLY).
+Nov 24 15:40:51 ultron systemd[3090]: Starting Bitcoin Boomers media - Drive "Boomers Episodes " (READ-ONLY)...
+Nov 24 15:40:51 ultron systemd[3090]: boomers-ep7-drafts.service: Scheduled restart job, restart counter is at 147417.
+Nov 24 15:40:51 ultron systemd[3090]: Stopped Bitcoin Boomers media - Drive "Boomers Ep 7 Intro drafts" (READ-ONLY).
+Nov 24 15:40:51 ultron systemd[3090]: Starting Bitcoin Boomers media - Drive "Boomers Ep 7 Intro drafts" (READ-ONLY)...
+Nov 24 15:40:52 ultron systemd[3090]: boomers-episodes-mount.service: Main process exited, code=exited, status=1/FAILURE
+Nov 24 15:40:52 ultron systemd[3090]: boomers-episodes-mount.service: Failed with result 'exit-code'.
+Nov 24 15:40:52 ultron systemd[3090]: Failed to start Bitcoin Boomers media - Drive "Boomers Episodes " (READ-ONLY).
+Nov 24 15:40:52 ultron systemd[3090]: boomers-ep7-drafts.service: Main process exited, code=exited, status=1/FAILURE
+Nov 24 15:40:52 ultron systemd[3090]: boomers-ep7-drafts.service: Failed with result 'exit-code'.
+Nov 24 15:40:52 ultron systemd[3090]: Failed to start Bitcoin Boomers media - Drive "Boomers Ep 7 Intro drafts" (READ-ONLY).
+Nov 24 15:40:54 ultron python3[3467]: dashboard error: 'str' object has no attribute 'get'
+Nov 24 15:40:57 ultron systemd[3090]: pulse_intel.service: Scheduled restart job, restart counter is at 152105.
+Nov 24 15:40:57 ultron systemd[3090]: Stopped Pulse Intelligence Loop (X-Sentry + WhaleWatcher).
+Nov 24 15:40:57 ultron systemd[3854081]: pulse_intel.service: Failed to set up standard output: Permission denied
+Nov 24 15:40:57 ultron systemd[3854081]: pulse_intel.service: Failed at step STDOUT spawning /home/ultron/protocol_pulse/venv/bin/python: Permission denied
+Nov 24 15:40:57 ultron systemd[3090]: Started Pulse Intelligence Loop (X-Sentry + WhaleWatcher).
+Nov 24 15:40:57 ultron systemd[3090]: pulse_intel.service: Main process exited, code=exited, status=209/STDOUT
+Nov 24 15:40:57 ultron systemd[3090]: pulse_intel.service: Failed with result 'exit-code'.
+Nov 24 15:40:57 ultron python3[3467]: dashboard error: 'str' object has no attribute 'get'
+Nov 24 15:40:57 ultron systemd[3090]: boomers-gdrive-mount.service: Scheduled restart job, restart counter is at 147404.
+Nov 24 15:40:57 ultron systemd[3090]: Stopped Bitcoin Boomers raw media - Google Drive (READ-ONLY).
+Nov 24 15:40:57 ultron systemd[3090]: Starting Bitcoin Boomers raw media - Google Drive (READ-ONLY)...
+Nov 24 15:40:58 ultron systemd[3090]: boomers-gdrive-mount.service: Main process exited, code=exited, status=1/FAILURE
+Nov 24 15:40:58 ultron systemd[3090]: boomers-gdrive-mount.service: Failed with result 'exit-code'.
+Nov 24 15:40:58 ultron systemd[3090]: Failed to start Bitcoin Boomers raw media - Google Drive (READ-ONLY).
+Nov 24 15:41:00 ultron python3[3467]: dashboard error: 'str' object has no attribute 'get'
+Nov 24 15:41:01 ultron python3[2897]: 127.0.0.1 - - [24/Nov/2026 15:41:01] "GET / HTTP/1.1" 200 -
+Nov 24 15:41:02 ultron systemd[3090]: boomers-episodes-mount.service: Scheduled restart job, restart counter is at 147390.
+Nov 24 15:41:02 ultron systemd[3090]: boomers-ep7-drafts.service: Scheduled restart job, restart counter is at 147418.
+Nov 24 15:41:02 ultron systemd[3090]: Stopped Bitcoin Boomers media - Drive "Boomers Ep 7 Intro drafts" (READ-ONLY).
+Nov 24 15:41:02 ultron systemd[3090]: Starting Bitcoin Boomers media - Drive "Boomers Ep 7 Intro drafts" (READ-ONLY)...
+Nov 24 15:41:02 ultron systemd[3090]: Stopped Bitcoin Boomers media - Drive "Boomers Episodes " (READ-ONLY).
+Nov 24 15:41:02 ultron systemd[3090]: Starting Bitcoin Boomers media - Drive "Boomers Episodes " (READ-ONLY)...
+Nov 24 15:41:02 ultron systemd[3090]: boomers-ep7-drafts.service: Main process exited, code=exited, status=1/FAILURE
+Nov 24 15:41:02 ultron systemd[3090]: boomers-ep7-drafts.service: Failed with result 'exit-code'.
+Nov 24 15:41:02 ultron systemd[3090]: Failed to start Bitcoin Boomers media - Drive "Boomers Ep 7 Intro drafts" (READ-ONLY).
+Nov 24 15:41:02 ultron systemd[3090]: boomers-episodes-mount.service: Main process exited, code=exited, status=1/FAILURE
+Nov 24 15:41:02 ultron systemd[3090]: boomers-episodes-mount.service: Failed with result 'exit-code'.
+Nov 24 15:41:02 ultron systemd[3090]: Failed to start Bitcoin Boomers media - Drive "Boomers Episodes " (READ-ONLY).
+Nov 24 15:41:03 ultron python3[3467]: dashboard error: 'str' object has no attribute 'get'
+Nov 24 15:41:06 ultron python3[3467]: dashboard error: 'str' object has no attribute 'get'
+Nov 24 15:41:07 ultron systemd[3090]: pulse_intel.service: Scheduled restart job, restart counter is at 152106.
+Nov 24 15:41:07 ultron systemd[3090]: Stopped Pulse Intelligence Loop (X-Sentry + WhaleWatcher).
+Nov 24 15:41:07 ultron systemd[3854792]: pulse_intel.service: Failed to set up standard output: Permission denied
+Nov 24 15:41:07 ultron systemd[3854792]: pulse_intel.service: Failed at step STDOUT spawning /home/ultron/protocol_pulse/venv/bin/python: Permission denied
+Nov 24 15:41:07 ultron systemd[3090]: Started Pulse Intelligence Loop (X-Sentry + WhaleWatcher).
+Nov 24 15:41:07 ultron systemd[3090]: pulse_intel.service: Main process exited, code=exited, status=209/STDOUT
+Nov 24 15:41:07 ultron systemd[3090]: pulse_intel.service: Failed with result 'exit-code'.
+Nov 24 15:41:08 ultron systemd[3090]: boomers-gdrive-mount.service: Scheduled restart job, restart counter is at 147405.
+Nov 24 15:41:08 ultron systemd[3090]: Stopped Bitcoin Boomers raw media - Google Drive (READ-ONLY).
+Nov 24 15:41:08 ultron systemd[3090]: Starting Bitcoin Boomers raw media - Google Drive (READ-ONLY)...
+Nov 24 15:41:08 ultron systemd[3090]: boomers-gdrive-mount.service: Main process exited, code=exited, status=1/FAILURE
+Nov 24 15:41:08 ultron systemd[3090]: boomers-gdrive-mount.service: Failed with result 'exit-code'.
+Nov 24 15:41:08 ultron systemd[3090]: Failed to start Bitcoin Boomers raw media - Google Drive (READ-ONLY).
+Nov 24 15:41:09 ultron python3[3467]: dashboard error: 'str' object has no attribute 'get'
+Nov 24 15:41:12 ultron python3[3467]: dashboard error: 'str' object has no attribute 'get'
+Nov 24 15:41:13 ultron systemd[3090]: boomers-ep7-drafts.service: Scheduled restart job, restart counter is at 147419.
+Nov 24 15:41:13 ultron systemd[3090]: boomers-episodes-mount.service: Scheduled restart job, restart counter is at 147391.
+Nov 24 15:41:13 ultron systemd[3090]: Stopped Bitcoin Boomers media - Drive "Boomers Ep 7 Intro drafts" (READ-ONLY).
+Nov 24 15:41:13 ultron systemd[3090]: Starting Bitcoin Boomers media - Drive "Boomers Ep 7 Intro drafts" (READ-ONLY)...
+Nov 24 15:41:13 ultron systemd[3090]: Stopped Bitcoin Boomers media - Drive "Boomers Episodes " (READ-ONLY).
+Nov 24 15:41:13 ultron systemd[3090]: Starting Bitcoin Boomers media - Drive "Boomers Episodes " (READ-ONLY)...
+Nov 24 15:41:13 ultron systemd[3090]: boomers-episodes-mount.service: Main process exited, code=exited, status=1/FAILURE
+Nov 24 15:41:13 ultron systemd[3090]: boomers-episodes-mount.service: Failed with result 'exit-code'.
+Nov 24 15:41:13 ultron systemd[3090]: Failed to start Bitcoin Boomers media - Drive "Boomers Episodes " (READ-ONLY).
+Nov 24 15:41:13 ultron systemd[3090]: boomers-ep7-drafts.service: Main process exited, code=exited, status=1/FAILURE
+Nov 24 15:41:13 ultron systemd[3090]: boomers-ep7-drafts.service: Failed with result 'exit-code'.
+Nov 24 15:41:13 ultron systemd[3090]: Failed to start Bitcoin Boomers media - Drive "Boomers Ep 7 Intro drafts" (READ-ONLY).
+Nov 24 15:41:16 ultron python3[3467]: dashboard error: 'str' object has no attribute 'get'
+Nov 24 15:41:17 ultron systemd[3090]: Starting G'OLDS email lifecycle worker (one pass; sends nothing while LIFECYCLE_SEND is False)...
+Nov 24 15:41:17 ultron systemd[3090]: Starting G'OLDS public uptime check (one pass: / and /why through the public host; emails paul@ after 2 failed passes in a row, once, and once on recovery)...
+Nov 24 15:41:17 ultron systemd[3090]: pulse_intel.service: Scheduled restart job, restart counter is at 152107.
+Nov 24 15:41:17 ultron systemd[3090]: Stopped Pulse Intelligence Loop (X-Sentry + WhaleWatcher).
+Nov 24 15:41:17 ultron systemd[3855326]: pulse_intel.service: Failed to set up standard output: Permission denied
+Nov 24 15:41:17 ultron systemd[3855326]: pulse_intel.service: Failed at step STDOUT spawning /home/ultron/protocol_pulse/venv/bin/python: Permission denied
+Nov 24 15:41:17 ultron systemd[3090]: Started Pulse Intelligence Loop (X-Sentry + WhaleWatcher).
+Nov 24 15:41:17 ultron systemd[3090]: pulse_intel.service: Main process exited, code=exited, status=209/STDOUT
+Nov 24 15:41:17 ultron systemd[3090]: pulse_intel.service: Failed with result 'exit-code'.
+Nov 24 15:41:17 ultron systemd[3090]: Finished G'OLDS email lifecycle worker (one pass; sends nothing while LIFECYCLE_SEND is False).
+Nov 24 15:41:18 ultron python[3855325]: OK
+Nov 24 15:41:18 ultron systemd[3090]: Finished G'OLDS public uptime check (one pass: / and /why through the public host; emails paul@ after 2 failed passes in a row, once, and once on recovery).
+Nov 24 15:41:18 ultron systemd[3090]: boomers-gdrive-mount.service: Scheduled restart job, restart counter is at 147406.
+Nov 24 15:41:18 ultron systemd[3090]: Stopped Bitcoin Boomers raw media - Google Drive (READ-ONLY).
+Nov 24 15:41:18 ultron systemd[3090]: Starting Bitcoin Boomers raw media - Google Drive (READ-ONLY)...
+Nov 24 15:41:19 ultron python3[3467]: dashboard error: 'str' object has no attribute 'get'
+Nov 24 15:41:19 ultron systemd[3090]: boomers-gdrive-mount.service: Main process exited, code=exited, status=1/FAILURE
+Nov 24 15:41:19 ultron systemd[3090]: boomers-gdrive-mount.service: Failed with result 'exit-code'.
+Nov 24 15:41:19 ultron systemd[3090]: Failed to start Bitcoin Boomers raw media - Google Drive (READ-ONLY).
+Nov 24 15:41:22 ultron python3[3467]: dashboard error: 'str' object has no attribute 'get'
+Nov 24 15:41:23 ultron systemd[3090]: boomers-episodes-mount.service: Scheduled restart job, restart counter is at 147392.
+Nov 24 15:41:23 ultron systemd[3090]: boomers-ep7-drafts.service: Scheduled restart job, restart counter is at 147420.
+Nov 24 15:41:23 ultron systemd[3090]: Stopped Bitcoin Boomers media - Drive "Boomers Ep 7 Intro drafts" (READ-ONLY).
+Nov 24 15:41:23 ultron systemd[3090]: Starting Bitcoin Boomers media - Drive "Boomers Ep 7 Intro drafts" (READ-ONLY)...
+Nov 24 15:41:23 ultron systemd[3090]: Stopped Bitcoin Boomers media - Drive "Boomers Episodes " (READ-ONLY).
+Nov 24 15:41:23 ultron systemd[3090]: Starting Bitcoin Boomers media - Drive "Boomers Episodes " (READ-ONLY)...
+Nov 24 15:41:24 ultron systemd[3090]: boomers-episodes-mount.service: Main process exited, code=exited, status=1/FAILURE
+Nov 24 15:41:24 ultron systemd[3090]: boomers-episodes-mount.service: Failed with result 'exit-code'.
+Nov 24 15:41:24 ultron systemd[3090]: Failed to start Bitcoin Boomers media - Drive "Boomers Episodes " (READ-ONLY).
+Nov 24 15:41:24 ultron systemd[3090]: boomers-ep7-drafts.service: Main process exited, code=exited, status=1/FAILURE
+Nov 24 15:41:24 ultron systemd[3090]: boomers-ep7-drafts.service: Failed with result 'exit-code'.
+Nov 24 15:41:24 ultron systemd[3090]: Failed to start Bitcoin Boomers media - Drive "Boomers Ep 7 Intro drafts" (READ-ONLY).
+Nov 24 15:41:25 ultron python3[3467]: dashboard error: 'str' object has no attribute 'get'
+Nov 24 15:41:27 ultron systemd[3090]: pulse_intel.service: Scheduled restart job, restart counter is at 152108.
+Nov 24 15:41:27 ultron systemd[3090]: Stopped Pulse Intelligence Loop (X-Sentry + WhaleWatcher).
+Nov 24 15:41:27 ultron systemd[3855961]: pulse_intel.service: Failed to set up standard output: Permission denied
+Nov 24 15:41:27 ultron systemd[3855961]: pulse_intel.service: Failed at step STDOUT spawning /home/ultron/protocol_pulse/venv/bin/python: Permission denied
+Nov 24 15:41:27 ultron systemd[3090]: Started Pulse Intelligence Loop (X-Sentry + WhaleWatcher).
+Nov 24 15:41:27 ultron systemd[3090]: pulse_intel.service: Main process exited, code=exited, status=209/STDOUT
+Nov 24 15:41:27 ultron systemd[3090]: pulse_intel.service: Failed with result 'exit-code'.
+Nov 24 15:41:28 ultron python3[3467]: dashboard error: 'str' object has no attribute 'get'
+Nov 24 15:41:29 ultron systemd[3090]: boomers-gdrive-mount.service: Scheduled restart job, restart counter is at 147407.
+Nov 24 15:41:29 ultron systemd[3090]: Stopped Bitcoin Boomers raw media - Google Drive (READ-ONLY).
+Nov 24 15:41:29 ultron systemd[3090]: Starting Bitcoin Boomers raw media - Google Drive (READ-ONLY)...
+Nov 24 15:41:30 ultron systemd[3090]: boomers-gdrive-mount.service: Main process exited, code=exited, status=1/FAILURE
+Nov 24 15:41:30 ultron systemd[3090]: boomers-gdrive-mount.service: Failed with result 'exit-code'.
+Nov 24 15:41:30 ultron systemd[3090]: Failed to start Bitcoin Boomers raw media - Google Drive (READ-ONLY).
+Nov 24 15:41:31 ultron python3[3467]: dashboard error: 'str' object has no attribute 'get'
+Nov 24 15:41:31 ultron python3[2897]: 127.0.0.1 - - [24/Nov/2026 15:41:31] "GET / HTTP/1.1" 200 -
+Nov 24 15:41:34 ultron systemd[3090]: boomers-episodes-mount.service: Scheduled restart job, restart counter is at 147393.
+Nov 24 15:41:34 ultron systemd[3090]: boomers-ep7-drafts.service: Scheduled restart job, restart counter is at 147421.
+Nov 24 15:41:34 ultron systemd[3090]: Stopped Bitcoin Boomers media - Drive "Boomers Ep 7 Intro drafts" (READ-ONLY).
+Nov 24 15:41:34 ultron systemd[3090]: Starting Bitcoin Boomers media - Drive "Boomers Ep 7 Intro drafts" (READ-ONLY)...
+Nov 24 15:41:34 ultron systemd[3090]: Stopped Bitcoin Boomers media - Drive "Boomers Episodes " (READ-ONLY).
+Nov 24 15:41:34 ultron systemd[3090]: Starting Bitcoin Boomers media - Drive "Boomers Episodes " (READ-ONLY)...
+Nov 24 15:41:34 ultron systemd[3090]: boomers-episodes-mount.service: Main process exited, code=exited, status=1/FAILURE
+Nov 24 15:41:34 ultron systemd[3090]: boomers-episodes-mount.service: Failed with result 'exit-code'.
+Nov 24 15:41:34 ultron systemd[3090]: Failed to start Bitcoin Boomers media - Drive "Boomers Episodes " (READ-ONLY).
+Nov 24 15:41:34 ultron python3[3467]: dashboard error: 'str' object has no attribute 'get'
+Nov 24 15:41:34 ultron systemd[3090]: boomers-ep7-drafts.service: Main process exited, code=exited, status=1/FAILURE
+Nov 24 15:41:34 ultron systemd[3090]: boomers-ep7-drafts.service: Failed with result 'exit-code'.
+Nov 24 15:41:34 ultron systemd[3090]: Failed to start Bitcoin Boomers media - Drive "Boomers Ep 7 Intro drafts" (READ-ONLY).
+Nov 24 15:41:37 ultron python3[3467]: dashboard error: 'str' object has no attribute 'get'
+Nov 24 15:41:37 ultron systemd[3090]: pulse_intel.service: Scheduled restart job, restart counter is at 152109.
+Nov 24 15:41:37 ultron systemd[3090]: Stopped Pulse Intelligence Loop (X-Sentry + WhaleWatcher).
+Nov 24 15:41:37 ultron systemd[3856452]: pulse_intel.service: Failed to set up standard output: Permission denied
+Nov 24 15:41:37 ultron systemd[3856452]: pulse_intel.service: Failed at step STDOUT spawning /home/ultron/protocol_pulse/venv/bin/python: Permission denied
+Nov 24 15:41:37 ultron systemd[3090]: Started Pulse Intelligence Loop (X-Sentry + WhaleWatcher).
+Nov 24 15:41:37 ultron systemd[3090]: pulse_intel.service: Main process exited, code=exited, status=209/STDOUT
+Nov 24 15:41:37 ultron systemd[3090]: pulse_intel.service: Failed with result 'exit-code'.
+Nov 24 15:41:40 ultron systemd[3090]: boomers-gdrive-mount.service: Scheduled restart job, restart counter is at 147408.
+Nov 24 15:41:40 ultron systemd[3090]: Stopped Bitcoin Boomers raw media - Google Drive (READ-ONLY).
+Nov 24 15:41:40 ultron systemd[3090]: Starting Bitcoin Boomers raw media - Google Drive (READ-ONLY)...
+Nov 24 15:41:40 ultron systemd[3090]: boomers-gdrive-mount.service: Main process exited, code=exited, status=1/FAILURE
+Nov 24 15:41:40 ultron systemd[3090]: boomers-gdrive-mount.service: Failed with result 'exit-code'.
+Nov 24 15:41:40 ultron systemd[3090]: Failed to start Bitcoin Boomers raw media - Google Drive (READ-ONLY).
+Nov 24 15:41:40 ultron python3[3467]: dashboard error: 'str' object has no attribute 'get'
+Nov 24 15:41:43 ultron python3[3467]: dashboard error: 'str' object has no attribute 'get'
+Nov 24 15:41:44 ultron systemd[3090]: boomers-episodes-mount.service: Scheduled restart job, restart counter is at 147394.
+Nov 24 15:41:44 ultron systemd[3090]: Stopped Bitcoin Boomers media - Drive "Boomers Episodes " (READ-ONLY).
+Nov 24 15:41:44 ultron systemd[3090]: Starting Bitcoin Boomers media - Drive "Boomers Episodes " (READ-ONLY)...
+Nov 24 15:41:44 ultron systemd[3090]: boomers-ep7-drafts.service: Scheduled restart job, restart counter is at 147422.
+Nov 24 15:41:44 ultron systemd[3090]: Stopped Bitcoin Boomers media - Drive "Boomers Ep 7 Intro drafts" (READ-ONLY).
+Nov 24 15:41:44 ultron systemd[3090]: Starting Bitcoin Boomers media - Drive "Boomers Ep 7 Intro drafts" (READ-ONLY)...
+Nov 24 15:41:45 ultron systemd[3090]: boomers-episodes-mount.service: Main process exited, code=exited, status=1/FAILURE
+Nov 24 15:41:45 ultron systemd[3090]: boomers-episodes-mount.service: Failed with result 'exit-code'.
+Nov 24 15:41:45 ultron systemd[3090]: Failed to start Bitcoin Boomers media - Drive "Boomers Episodes " (READ-ONLY).
+Nov 24 15:41:45 ultron systemd[3090]: boomers-ep7-drafts.service: Main process exited, code=exited, status=1/FAILURE
+Nov 24 15:41:45 ultron systemd[3090]: boomers-ep7-drafts.service: Failed with result 'exit-code'.
+Nov 24 15:41:45 ultron systemd[3090]: Failed to start Bitcoin Boomers media - Drive "Boomers Ep 7 Intro drafts" (READ-ONLY).
+Nov 24 15:41:47 ultron python3[3467]: dashboard error: 'str' object has no attribute 'get'
+Nov 24 15:41:48 ultron systemd[3090]: pulse_intel.service: Scheduled restart job, restart counter is at 152110.
+Nov 24 15:41:48 ultron systemd[3090]: Stopped Pulse Intelligence Loop (X-Sentry + WhaleWatcher).
+Nov 24 15:41:48 ultron systemd[3857059]: pulse_intel.service: Failed to set up standard output: Permission denied
+Nov 24 15:41:48 ultron systemd[3857059]: pulse_intel.service: Failed at step STDOUT spawning /home/ultron/protocol_pulse/venv/bin/python: Permission denied
+Nov 24 15:41:48 ultron systemd[3090]: Started Pulse Intelligence Loop (X-Sentry + WhaleWatcher).
+Nov 24 15:41:48 ultron systemd[3090]: pulse_intel.service: Main process exited, code=exited, status=209/STDOUT
+Nov 24 15:41:48 ultron systemd[3090]: pulse_intel.service: Failed with result 'exit-code'.
+Nov 24 15:41:50 ultron python3[3467]: dashboard error: 'str' object has no attribute 'get'
+Nov 24 15:41:50 ultron systemd[3090]: boomers-gdrive-mount.service: Scheduled restart job, restart counter is at 147409.
+Nov 24 15:41:50 ultron systemd[3090]: Stopped Bitcoin Boomers raw media - Google Drive (READ-ONLY).
+Nov 24 15:41:50 ultron systemd[3090]: Starting Bitcoin Boomers raw media - Google Drive (READ-ONLY)...
+Nov 24 15:41:51 ultron systemd[3090]: boomers-gdrive-mount.service: Main process exited, code=exited, status=1/FAILURE
+Nov 24 15:41:51 ultron systemd[3090]: boomers-gdrive-mount.service: Failed with result 'exit-code'.
+Nov 24 15:41:51 ultron systemd[3090]: Failed to start Bitcoin Boomers raw media - Google Drive (READ-ONLY).
+Nov 24 15:41:53 ultron python3[3467]: dashboard error: 'str' object has no attribute 'get'
+Nov 24 15:41:55 ultron systemd[3090]: boomers-episodes-mount.service: Scheduled restart job, restart counter is at 147395.
+Nov 24 15:41:55 ultron systemd[3090]: Stopped Bitcoin Boomers media - Drive "Boomers Episodes " (READ-ONLY).
+Nov 24 15:41:55 ultron systemd[3090]: Starting Bitcoin Boomers media - Drive "Boomers Episodes " (READ-ONLY)...
+Nov 24 15:41:55 ultron systemd[3090]: boomers-ep7-drafts.service: Scheduled restart job, restart counter is at 147423.
+Nov 24 15:41:55 ultron systemd[3090]: Stopped Bitcoin Boomers media - Drive "Boomers Ep 7 Intro drafts" (READ-ONLY).
+Nov 24 15:41:55 ultron systemd[3090]: Starting Bitcoin Boomers media - Drive "Boomers Ep 7 Intro drafts" (READ-ONLY)...
+Nov 24 15:41:55 ultron systemd[3090]: boomers-episodes-mount.service: Main process exited, code=exited, status=1/FAILURE
+Nov 24 15:41:55 ultron systemd[3090]: boomers-episodes-mount.service: Failed with result 'exit-code'.
+Nov 24 15:41:55 ultron systemd[3090]: Failed to start Bitcoin Boomers media - Drive "Boomers Episodes " (READ-ONLY).
+Nov 24 15:41:55 ultron systemd[3090]: boomers-ep7-drafts.service: Main process exited, code=exited, status=1/FAILURE
+Nov 24 15:41:55 ultron systemd[3090]: boomers-ep7-drafts.service: Failed with result 'exit-code'.
+Nov 24 15:41:55 ultron systemd[3090]: Failed to start Bitcoin Boomers media - Drive "Boomers Ep 7 Intro drafts" (READ-ONLY).
+Nov 24 15:41:56 ultron python3[3467]: dashboard error: 'str' object has no attribute 'get'
+Nov 24 15:41:58 ultron systemd[3090]: pulse_intel.service: Scheduled restart job, restart counter is at 152111.
+Nov 24 15:41:58 ultron systemd[3090]: Stopped Pulse Intelligence Loop (X-Sentry + WhaleWatcher).
+Nov 24 15:41:58 ultron systemd[3857587]: pulse_intel.service: Failed to set up standard output: Permission denied
+Nov 24 15:41:58 ultron systemd[3857587]: pulse_intel.service: Failed at step STDOUT spawning /home/ultron/protocol_pulse/venv/bin/python: Permission denied
+Nov 24 15:41:58 ultron systemd[3090]: Started Pulse Intelligence Loop (X-Sentry + WhaleWatcher).
+Nov 24 15:41:58 ultron systemd[3090]: pulse_intel.service: Main process exited, code=exited, status=209/STDOUT
+Nov 24 15:41:58 ultron systemd[3090]: pulse_intel.service: Failed with result 'exit-code'.
+Nov 24 15:41:59 ultron python3[3467]: dashboard error: 'str' object has no attribute 'get'
+Nov 24 15:42:01 ultron systemd[3090]: boomers-gdrive-mount.service: Scheduled restart job, restart counter is at 147410.
+Nov 24 15:42:01 ultron systemd[3090]: Stopped Bitcoin Boomers raw media - Google Drive (READ-ONLY).
+Nov 24 15:42:01 ultron systemd[3090]: Starting Bitcoin Boomers raw media - Google Drive (READ-ONLY)...
+Nov 24 15:42:01 ultron systemd[3090]: boomers-gdrive-mount.service: Main process exited, code=exited, status=1/FAILURE
+Nov 24 15:42:01 ultron systemd[3090]: boomers-gdrive-mount.service: Failed with result 'exit-code'.
+Nov 24 15:42:01 ultron systemd[3090]: Failed to start Bitcoin Boomers raw media - Google Drive (READ-ONLY).
+Nov 24 15:42:01 ultron python3[2897]: 127.0.0.1 - - [24/Nov/2026 15:42:01] "GET / HTTP/1.1" 200 -
+Nov 24 15:42:02 ultron python3[3467]: dashboard error: 'str' object has no attribute 'get'
+Nov 24 15:42:05 ultron python3[3467]: dashboard error: 'str' object has no attribute 'get'
+Nov 24 15:42:05 ultron systemd[3090]: boomers-episodes-mount.service: Scheduled restart job, restart counter is at 147396.
+Nov 24 15:42:05 ultron systemd[3090]: Stopped Bitcoin Boomers media - Drive "Boomers Episodes " (READ-ONLY).
+Nov 24 15:42:05 ultron systemd[3090]: Starting Bitcoin Boomers media - Drive "Boomers Episodes " (READ-ONLY)...
+Nov 24 15:42:06 ultron systemd[3090]: boomers-ep7-drafts.service: Scheduled restart job, restart counter is at 147424.
+Nov 24 15:42:06 ultron systemd[3090]: Stopped Bitcoin Boomers media - Drive "Boomers Ep 7 Intro drafts" (READ-ONLY).
+Nov 24 15:42:06 ultron systemd[3090]: Starting Bitcoin Boomers media - Drive "Boomers Ep 7 Intro drafts" (READ-ONLY)...
+Nov 24 15:42:06 ultron systemd[3090]: boomers-episodes-mount.service: Main process exited, code=exited, status=1/FAILURE
+Nov 24 15:42:06 ultron systemd[3090]: boomers-episodes-mount.service: Failed with result 'exit-code'.
+Nov 24 15:42:06 ultron systemd[3090]: Failed to start Bitcoin Boomers media - Drive "Boomers Episodes " (READ-ONLY).
+Nov 24 15:42:06 ultron systemd[3090]: boomers-ep7-drafts.service: Main process exited, code=exited, status=1/FAILURE
+Nov 24 15:42:06 ultron systemd[3090]: boomers-ep7-drafts.service: Failed with result 'exit-code'.
+Nov 24 15:42:06 ultron systemd[3090]: Failed to start Bitcoin Boomers media - Drive "Boomers Ep 7 Intro drafts" (READ-ONLY).
+Nov 24 15:42:08 ultron systemd[3090]: pulse_intel.service: Scheduled restart job, restart counter is at 152112.
+Nov 24 15:42:08 ultron systemd[3090]: Stopped Pulse Intelligence Loop (X-Sentry + WhaleWatcher).
+Nov 24 15:42:08 ultron systemd[3858075]: pulse_intel.service: Failed to set up standard output: Permission denied
+Nov 24 15:42:08 ultron systemd[3858075]: pulse_intel.service: Failed at step STDOUT spawning /home/ultron/protocol_pulse/venv/bin/python: Permission denied
+Nov 24 15:42:08 ultron systemd[3090]: Started Pulse Intelligence Loop (X-Sentry + WhaleWatcher).
+Nov 24 15:42:08 ultron systemd[3090]: pulse_intel.service: Main process exited, code=exited, status=209/STDOUT
+Nov 24 15:42:08 ultron systemd[3090]: pulse_intel.service: Failed with result 'exit-code'.
+Nov 24 15:42:08 ultron python3[3467]: dashboard error: 'str' object has no attribute 'get'
+Nov 24 15:42:11 ultron python3[3467]: dashboard error: 'str' object has no attribute 'get'
+Nov 24 15:42:11 ultron systemd[3090]: boomers-gdrive-mount.service: Scheduled restart job, restart counter is at 147411.
+Nov 24 15:42:11 ultron systemd[3090]: Stopped Bitcoin Boomers raw media - Google Drive (READ-ONLY).
+Nov 24 15:42:11 ultron systemd[3090]: Starting Bitcoin Boomers raw media - Google Drive (READ-ONLY)...
+Nov 24 15:42:12 ultron systemd[3090]: boomers-gdrive-mount.service: Main process exited, code=exited, status=1/FAILURE
+Nov 24 15:42:12 ultron systemd[3090]: boomers-gdrive-mount.service: Failed with result 'exit-code'.
+Nov 24 15:42:12 ultron systemd[3090]: Failed to start Bitcoin Boomers raw media - Google Drive (READ-ONLY).
+Nov 24 15:42:14 ultron python3[3467]: dashboard error: 'str' object has no attribute 'get'
+Nov 24 15:42:16 ultron systemd[3090]: boomers-episodes-mount.service: Scheduled restart job, restart counter is at 147397.
+Nov 24 15:42:16 ultron systemd[3090]: Stopped Bitcoin Boomers media - Drive "Boomers Episodes " (READ-ONLY).
+Nov 24 15:42:16 ultron systemd[3090]: Starting Bitcoin Boomers media - Drive "Boomers Episodes " (READ-ONLY)...
+Nov 24 15:42:16 ultron systemd[3090]: boomers-ep7-drafts.service: Scheduled restart job, restart counter is at 147425.
+Nov 24 15:42:16 ultron systemd[3090]: Stopped Bitcoin Boomers media - Drive "Boomers Ep 7 Intro drafts" (READ-ONLY).
+Nov 24 15:42:16 ultron systemd[3090]: Starting Bitcoin Boomers media - Drive "Boomers Ep 7 Intro drafts" (READ-ONLY)...
+Nov 24 15:42:16 ultron systemd[3090]: boomers-episodes-mount.service: Main process exited, code=exited, status=1/FAILURE
+Nov 24 15:42:16 ultron systemd[3090]: boomers-episodes-mount.service: Failed with result 'exit-code'.
+Nov 24 15:42:16 ultron systemd[3090]: Failed to start Bitcoin Boomers media - Drive "Boomers Episodes " (READ-ONLY).
+Nov 24 15:42:17 ultron systemd[3090]: boomers-ep7-drafts.service: Main process exited, code=exited, status=1/FAILURE
+Nov 24 15:42:17 ultron systemd[3090]: boomers-ep7-drafts.service: Failed with result 'exit-code'.
+Nov 24 15:42:17 ultron systemd[3090]: Failed to start Bitcoin Boomers media - Drive "Boomers Ep 7 Intro drafts" (READ-ONLY).
+Nov 24 15:42:18 ultron python3[3467]: dashboard error: 'str' object has no attribute 'get'
+Nov 24 15:42:18 ultron systemd[3090]: Starting G'OLDS email lifecycle worker (one pass; sends nothing while LIFECYCLE_SEND is False)...
+Nov 24 15:42:18 ultron systemd[3090]: Starting G'OLDS public uptime check (one pass: / and /why through the public host; emails paul@ after 2 failed passes in a row, once, and once on recovery)...
+Nov 24 15:42:18 ultron systemd[3090]: Finished G'OLDS email lifecycle worker (one pass; sends nothing while LIFECYCLE_SEND is False).
+Nov 24 15:42:18 ultron systemd[3090]: pulse_intel.service: Scheduled restart job, restart counter is at 152113.
+Nov 24 15:42:18 ultron systemd[3090]: Stopped Pulse Intelligence Loop (X-Sentry + WhaleWatcher).
+Nov 24 15:42:18 ultron systemd[3858616]: pulse_intel.service: Failed to set up standard output: Permission denied
+Nov 24 15:42:18 ultron systemd[3858616]: pulse_intel.service: Failed at step STDOUT spawning /home/ultron/protocol_pulse/venv/bin/python: Permission denied
+Nov 24 15:42:18 ultron systemd[3090]: Started Pulse Intelligence Loop (X-Sentry + WhaleWatcher).
+Nov 24 15:42:18 ultron systemd[3090]: pulse_intel.service: Main process exited, code=exited, status=209/STDOUT
+Nov 24 15:42:18 ultron systemd[3090]: pulse_intel.service: Failed with result 'exit-code'.
+Nov 24 15:42:21 ultron python3[3467]: dashboard error: 'str' object has no attribute 'get'
+Nov 24 15:42:22 ultron systemd[3090]: boomers-gdrive-mount.service: Scheduled restart job, restart counter is at 147412.
+Nov 24 15:42:22 ultron systemd[3090]: Stopped Bitcoin Boomers raw media - Google Drive (READ-ONLY).
+Nov 24 15:42:22 ultron systemd[3090]: Starting Bitcoin Boomers raw media - Google Drive (READ-ONLY)...

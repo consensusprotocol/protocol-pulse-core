@@ -74,3 +74,59 @@
   - Cloudflare does not cache the HTML (`cf-cache-status: DYNAMIC`, `cache-control: public, no-cache, must-revalidate`).
   - The service worker is pass-through and deletes its caches (`static/sw.js`), so there is no client-side HTML cache to purge.
 - **This discovery branch:** nothing to roll back in production. Deleting the branch and worktree removes everything this workstream created, apart from the `homepage_preview` tmux session (to be killed by its creator on owner request).
+
+## 7. Process ownership boundaries (Amendment 3; PROPOSAL ONLY: nothing here edits a watchdog, cron job or script)
+
+**Principle.** Each workstream owns exactly the tmux sessions, ports and processes it creates, and only that workstream stops them. Ownership is declared at creation, never inferred from a name fragment, idleness or what a pane happens to show.
+
+**Who owns what today.** These are the 23 sessions on the tmux server at 16:56 ET on 2026-11-24 (`evidence/incident_2026-11-24_1600/tmux_times.txt`).
+
+| Owner | tmux sessions | Ports | Processes it may stop |
+|---|---|---|---|
+| **Homepage Reforge** | `homepage_reforge` (its Claude Code session; created by the operator), `homepage_preview` | **5078**, bound to 127.0.0.1 | the `python3 -m http.server 5078` it started; the Chromium runs of `tools/capture.py` and `tools/cls_probe.py`, which end with their command |
+| Book Terminal | its own (today `book_terminal_r2`) | its own | its own |
+| Pipelines | `pipeline_pp_*` (backtest, dod, ingest, ingest_watch, judge, lean, lockcheck, scorer, selectid, sessionwatch, tests, wordpass), `pipeline_heimdall_agent`, `pipeline_pi_receipts` | their own | their own |
+| System / ops | `watchdog_llm` (cron `@reboot`), `yespbx_site` and `yespbx_tunnel` (cron-respawned every 5 min) | Waitress :5000 (respawned by `site_health.sh`) | the cron jobs, including `scripts/tmux_cleanup.sh` |
+| Not recorded | `favicon`, `golds_research`, `golds_site_pipeline` | — | — |
+
+**Rules (proposed)**
+1. **No global tmux cleanup.**
+   - No `tmux kill-server`.
+   - No `tmux kill-session` on a session you did not create.
+   - No cleanup decided by pane text or idleness on sessions you do not own.
+2. **No broad process termination.**
+   - No `pkill -f python`, `pkill -f claude`, `killall <name>`, or kill-by-port without an ownership check.
+   - Stop a process by the PID recorded when you started it. `pkill -f` patterns also match other sessions' commands, and the shell running the pkill itself.
+3. **No watchdog actions against other workstreams' sessions.** A watchdog acts only on sessions registered to it; anything else is reported, not touched.
+4. **Ports are registered** in the table above. Previews bind 127.0.0.1. No process is stopped "because it holds a port" until its owner is checked.
+
+**Naming convention (proposed)**
+- New sessions are named `<owner>__<purpose>`, with a short owner registry: `hr` Homepage Reforge, `bt` Book Terminal, `pp` pipelines, `ops` system. Examples: `hr__cc`, `hr__preview`, `bt__cc`, `pp__selectid`, `ops__watchdog_llm`.
+- Existing names keep working through a registry that maps them to owners (`homepage_* → hr`, `book_terminal* → bt`, `pipeline_* → pp`) until each owner renames its own sessions.
+- Each session also carries a machine-readable tag set at creation:
+  ```bash
+  tmux new-session -d -s hr__preview '…' \; set-option -t hr__preview @owner hr
+  ```
+
+**The one-line check before any kill (proposed)**
+
+```bash
+# list every session that is NOT mine (owner prefix hr__ or @owner=hr); anything printed must not be killed
+tmux ls -F '#{session_name} #{@owner}' | awk -v me=hr 'index($1, me"__")!=1 && $2!=me {print "NOT MINE, do not kill:", $1}'
+# guarded kill of one named session (exact target with "="):
+S=hr__preview; [ "$(tmux display-message -p -t "=$S" '#{@owner}')" = hr ] && tmux kill-session -t "=$S" || echo "refusing: $S is not owned by hr"
+```
+
+**Applied to the 16:00 incident** (facts in `LESSONS.md` L16; cause not established).
+
+`scripts/tmux_cleanup.sh`, run by cron at minute 0 of every even hour:
+- kills every session whose name misses its `KEEP_SESSIONS` pattern unless the last three pane lines contain one of six words;
+- logged "removed 2 idle sessions" at 16:00 without naming them.
+
+Its decisions do not follow ownership. **For the owner to decide; this branch does not edit the job or the crontab:**
+- **(a)** Limit the job to sessions that carry its own tag, or an explicit `@cleanup on` opt-in.
+- **(b)** As an interim measure, add every active workstream's prefix to `KEEP_SESSIONS`, starting with `homepage_` and `book_terminal`.
+- **(c)** Make the job log the name of every session it kills.
+- **(d)** Reconcile the header ("older than 2 hours") with the code, which has no age check.
+
+Until one of these lands, the job's next runs (18:00 ET onwards) apply the same rules to `homepage_reforge` and `homepage_preview`.

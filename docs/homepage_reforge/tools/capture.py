@@ -288,6 +288,8 @@ def shoot_one(pw, browser, name, url, vkey, out_dir, settle_ms, throttle=None):
         "transfer_by_type": dict(sorted(by_type.items(), key=lambda kv: -kv[1])),
         "hosts": dict(sorted(hosts.items(), key=lambda kv: -kv[1])),
         "heaviest_requests": sorted(per_req, key=lambda x: -x["bytes"])[:15],
+        # every request, heaviest first: lets a dependency (Bootstrap, Font Awesome, ...) be priced from the record
+        "all_requests": sorted(per_req, key=lambda x: -x["bytes"]),
         "failed_requests": failed, "http_errors": bad_status,
         "console_errors": console_errors, "console_warnings_count": len(console_warnings),
         "console_warnings_sample": console_warnings[:5],

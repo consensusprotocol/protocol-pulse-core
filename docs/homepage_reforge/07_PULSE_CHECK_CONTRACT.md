@@ -11,11 +11,42 @@
 
 ## 2. Where Pulse Check output and approvals live today (read-only investigation)
 
-{{TODAY}}
+**Provenance.**
+- Investigated read-only on 2026-11-24, 15:48–15:59 ET, by a background research task of the interrupted session. Its report was recovered from that session's transcript.
+- Rows marked **✓** were re-read by the resumed session at 16:34–16:53 ET. The other rows are as reported then and were not re-checked.
+- Nothing was modified, with one side effect: the read-only open of `data/video_engine/pipeline_state.db` created two SQLite sidecar files (`REPORT.md`, Proof).
+
+| # | What | Where (production tree unless stated) | State on 2026-11-24 | ✓ |
+|---|---|---|---|---|
+| 1 | Current episode runs | `runs/<pinned\|fresh>_<ts>/`, set by `pipeline/run_fresh.py:59` (`RUNS_DIR`) | Newest run `pinned_20261124_033952`, VERDICT `HOLD`. 93 run folders (as reported). | ✓ path, newest run, verdict |
+| 2 | Release state | `pipeline/run_fresh.py:89`: `RELEASE_STATE = "HOLD_FOR_HUMAN_APPROVAL"`. Docstring `:35`: "Publishing is not reachable from here." | Every run ends on hold. The pipeline has no upload code. | ✓ |
+| 3 | Review drops | `pipeline/telegram.py`: "the ONE path for review drops to the approval chat (never publishing)" (`:2`). Labels "HOLD FOR APPROVAL …" (`:28-29`) and "REVIEW ONLY - NOT A PASS - not for publishing" (`:648`). Records: `runs/<run>/TELEGRAM_DELIVERY.json`, `REVIEW_DROP.json`. | Sends only. No code in the tree reads replies: `getUpdates` occurs only as a setup-instruction string (`services/telegram_alerts.py:350`). | ✓ |
+| 4 | Editorial verdict | `runs/<run>/EDITORIAL_GATE.json` | Newest run: `reviewed_by: "gemma3:27b@ultron-local"`, `review_type: "model"`, `verdict: "READY_FOR_RENDER"`. A model verdict, not a person. | ✓ |
+| 5 | Story pin | `runs/<run>/PINNED_DECISION.json` | Newest run: `approved_by: "machine:pp-selectid moments-first (REVIEW ONLY, not approved by a human)"`. 13 of 16 pins in `data/moments_pins/` read the same (as reported). | ✓ newest run |
+| 6 | Release attestation | `runs/<run>/ATTESTATION.json`: `pulse.attestation.v1`, verdict ALL_PASS / PASS_WITH_FLAGS / HOLD, written by `release_auth.py:382-440` (as reported). Also `VERDICT.txt` and `status.json`. | `pinned_20261113_211048` reached "CANDIDATE FOR HUMAN REVIEW WITH FLAGS". It is the only one of the last 12 runs to do so (as reported). | ✓ that VERDICT |
+| 7 | Public uploads, made by hand | `runs/pinned_20261113_211048/YT_POST.json`: `9Sj7PpFNeCA`, public, "No CEO. No Compromise. No Committee." `runs/pinned_20261113_031328/YT_POST.json`: `Xz7KzHvuiuI`, public, "Bitcoin Doesn't Care Who's in the White House". A replay folder holds a copy of the second. | No code writes `YT_POST.json`; the orchestrator session wrote these files (as reported). **`pinned_20261113_031328` has VERDICT `HOLD` and was uploaded publicly anyway.** | ✓ files, ids, privacy, both VERDICTs |
+| 8 | Gated publisher, outside the repo | `/home/ultron/pp_publisher` (`publish.py`, `telegram_gate.py`, `youtube.py`). Its only target is `segment_v1`. | Last record `segment_v1/publish/posted.json`: v12 "Binance $6.4B Hack: Self-Custody Is the Only Way", `RLTgcj6dxN4`, slot 2026-11-05 04:23 UTC. There is no `approval_receipt.json`, `yt_state.json`, `tg_offset.json` or `queue.json`. | ✓ |
+| 9 | pp_publisher Telegram gate | `telegram_gate.py` sends the review with a nonce: "Reply to THIS message: ship / ship now / hold / redo caption" (`:154-161`). It writes `publish/approval_receipt.json` only for `ship` and `ship now` (`:246-256`). | **(a)** Without a configured `TELEGRAM_OWNER_ID`, `owner_id = None` ("accept from chat_id match only", `:195-198`), so anyone in the chat can approve. Whether it is configured is UNVERIFIED: the env file was not opened. **(b)** The docstring (`:188-189`) says the nonce must be in the reply, but no code checks it. **(c)** `hold`, `redo caption` and the 12 h timeout (treated as hold) are never recorded. | ✓ (a) code path, (b), (c) |
+| 10 | pp_publisher privacy | `publish.py:230`: `"public" if is_now else "private"`. `youtube.py:142-148`: a scheduled upload is `private` with `publishAt`, so it turns public on its own at the slot time. | One `ship` reply acts as review approval and public authorisation at once. | ✓ |
+| 11 | Writer of the homepage file | `/home/ultron/pp_publisher/publish.py:32,55,65` writes `~/protocol_pulse/static/data/pulse_check.json`. Nothing inside `protocol_pulse` writes it. | Content today is the committed placeholder (`406037633`, 2026-11-04): every field null except the generic title. | ✓ |
+| 12 | `data/intelligence/latest_pulse_check.json` | Only reader: `core/routes_pages.py:201`. No writer. | Absent. | ✓ |
+| 13 | v3 pipeline (dormant) | `video_pipeline_v3/config/feature_flags.json`: `youtube_auto_upload: false`, `telegram_alerts: false`, `test_mode: false`, `clip_engine: true` | As reported:<br>• `daily_producer.py:2093` uploads only when the flag is on and quality is ≥ 85, always `unlisted` (`:2113`), recorded in `manifest["upload_result"]`. Nothing schedules it.<br>• `clip_engine.py:234-246` imports a nonexistent `upload_video`; cron runs it with `--dry-run`. | ✓ flags only |
+| 14 | Older publishing paths (unused) | `services/video_engine/pulse_distributor.py` (env-flag gated; its `distributions` table has 0 rows). `services/youtube_service.py` (`DEFAULT_PRIVACY="public"`, no caller). `core/routes_admin.py:647-665` (`/admin/api/upload-short`). | As reported. | — |
+| 15 | Databases | `instance/protocol_pulse.db`: no table named for publish, youtube, upload, approval or review. | As reported. | — |
+
+**Summary:**
+- No record anywhere satisfies the three gates of §4 for any episode.
+- The two public uploads of 2026-11-13 were made by hand. The owner's approval of them exists only in prose: `references/pulse_fresh_2026-11-13/PBX_VERDICT.md` and `docs/audits/DEFINITION_OF_DONE_PULSE_CHECK.md` (as reported).
 
 ## 3. Gate mapping (Amendment 1): which existing stage corresponds to which gate
 
-{{GATES}}
+| Gate (§4.1) | Closest existing stage today (§2 rows) | What it records today | What must exist before the homepage can trust it |
+|---|---|---|---|
+| `editorial_approval` | New pipeline: `EDITORIAL_GATE.json` plus the `ATTESTATION.json` verdict (rows 4, 6). v3 equivalent: quality ≥ 85 / grade A (dormant, row 13). | A **model** verdict (`gemma3:27b@ultron-local`, `review_type: "model"`) and machine gate results. No human actor. | The owner rules whether a model verdict may grant this gate (open question 2). Either way, the producer copies `actor`, `at` and `ref` (the verdict file path) into the gate record. |
+| `telegram_review_approval` | `pipeline/telegram.py` review drops (row 3); `pp_publisher/telegram_gate.py` replies (row 9). | The new pipeline records that a drop was **sent**, never a reply. pp_publisher records `ship` replies only, under the weaknesses in row 9. | A reply reader for the pipeline's drops, or adoption of pp_publisher's, that: requires the owner id (no chat-wide fallback), checks the nonce in the reply, and records every decision, including `hold`, `redo` and timeouts. |
+| `public_publication_authorization` | **None.** | Nothing structured. pp_publisher's single `ship` / `ship now` reply doubles as gates 2 and 3 (row 10). The 2026-11-13 authorisations exist only as prose plus a hand-written `YT_POST.json` (row 7). | A separate, explicit owner action, recorded with `actor`, `at` and `ref`: for example an authorisation log line, or a command that writes the gate. It must never be implied by gate 2. |
+
+**Consequence for the homepage:** until these records exist, the consumer rules in §5 render the ABSENT card (§6, "Nothing approved, ever"). That is the true state on 2026-11-24, and the D brief builds on it (`08_D_LIVING_NEWSROOM_BRIEF.md` §5).
 
 ## 4. Proposed canonical artifact
 
@@ -161,7 +192,21 @@ The archive record and `index.json` are written the same way, **before** `latest
 
 ## 7. Open questions (for the pipeline team and owner)
 
-{{QUESTIONS}}
+1. **Producer ownership.** Which module writes `data/publications/pulse_check/latest.json` and its archive?
+   - `pipeline/` has no upload code (§2 row 2).
+   - `pp_publisher` lives outside the repo and writes the old `static/data/pulse_check.json` (row 11).
+2. **Gate 1.** May a model verdict (`EDITORIAL_GATE.json`, row 4) grant `editorial_approval`, or must a named human editor sign?
+3. **Gate 2.** Extend `pipeline/telegram.py` with a reply reader, or adopt pp_publisher's gate? Before either one's records count:
+   - require `TELEGRAM_OWNER_ID`, removing the chat-wide fallback (`telegram_gate.py:195-198`);
+   - check the nonce in the reply;
+   - record every decision.
+4. **Gate 3.** What is the owner's authorisation action, and where is it logged? Today one `ship` reply covers gates 2 and 3 (row 10).
+5. **Scheduled publishing.** pp_publisher uploads as `private` with `publishAt` (row 10). The record's `published_at` must be the time the video actually turned public. Who rewrites the record at that moment, or should the homepage wait for it?
+6. **Retroactive records.** Should `9Sj7PpFNeCA` and `Xz7KzHvuiuI`, public since 2026-11-13, get archive records?
+   - §8 proposes no retroactive approval; the owner may override.
+   - `pinned_20261113_031328` (`Xz7KzHvuiuI`) carries VERDICT `HOLD` (row 7).
+7. **Withdrawal.** Who may withdraw an episode? The consumer re-reads on mtime change, so the homepage reflects a withdrawal within one 60 s page-cache window.
+8. **Thumbnails.** The producer should record a thumbnail URL it has fetched successfully, with its size: `maxresdefault` does not exist for every video.
 
 ## 8. Explicitly not proposed
 
