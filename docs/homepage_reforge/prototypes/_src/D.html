@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="robots" content="noindex">
+<title>D · The Living Newsroom — Protocol Pulse homepage prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://mempool.space" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+/*@CORE_CSS@*/
+
+[hidden]{display:none!important}
+.page{max-width:1320px;margin:0 auto;padding:0 40px}
+
+.strip{position:relative;border-bottom:1px solid var(--line);background:#050505}
+.strip__in{max-width:1320px;margin:0 auto;padding:0 40px;display:flex;align-items:center;flex-wrap:wrap;min-height:44px}
+.si{display:inline-flex;align-items:center;gap:7px;padding:8px 12px 8px 0;margin-right:12px;border-right:1px solid var(--line);font:500 12px/1.2 var(--font);color:var(--text-3);white-space:nowrap;min-height:28px}
+.si:last-of-type{border-right:0}
+.si .k{letter-spacing:.06em;text-transform:uppercase;font-size:11px;font-weight:600}
+.si .val{color:#fff;font:600 13px/1.2 var(--mono);font-variant-numeric:tabular-nums}
+.si .chg{color:var(--text-2);font:600 12px/1.2 var(--mono)}
+.si .sub{display:none}
+.strip__status{margin-left:auto;display:flex;align-items:center;gap:12px;font:500 11.5px/1.2 var(--font);color:var(--text-3);font-variant-numeric:tabular-nums}
+[data-strip-count]{min-width:23ch}[data-strip-checked]{min-width:17ch}
+.srcs--rail{display:none}
+.srcs summary{cursor:pointer;min-height:44px;min-width:44px;display:inline-flex;align-items:center;gap:6px;color:var(--text-2);font:600 12px/1 var(--font);list-style:none;padding:0 4px}
+.srcs summary::-webkit-details-marker{display:none}
+.srcs__panel{position:absolute;right:16px;top:100%;z-index:70;width:min(620px,92vw);background:#0d0d0d;border:1px solid var(--line-2);border-radius:12px;padding:10px 14px;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.srcs__panel li{font:500 12px/1.5 var(--font);color:var(--text-2);padding:7px 0;border-top:1px solid var(--line)}
+.srcs__panel li:first-child{border-top:0}
+
+.hero{display:grid;grid-template-columns:5fr 7fr;gap:48px;align-items:center;padding:34px 0 32px;border-bottom:1px solid var(--line)}
+.ed{font:600 12px/1 var(--font);letter-spacing:.14em;text-transform:uppercase;color:var(--text-3);margin-bottom:16px}
+.ed b{color:var(--red-text)}
+.hero h1{font:800 clamp(30px,2.6vw,38px)/1.04 var(--font);letter-spacing:-.035em}
+.hero h1 span{display:block;color:var(--red-text)}
+.stand{font:400 18px/1.5 var(--font);color:var(--text-2);margin-top:18px;max-width:36ch}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.bookslink{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:6px;color:var(--text-2);font:600 14px/1 var(--font)}
+.bookslink:hover{color:#fff}
+.sywh{margin-top:16px;padding:10px 14px;border:1px solid var(--line-2);border-radius:10px;font:500 14px/1.5 var(--font);color:var(--text-2)}
+.sywh b{color:#fff;font-weight:600}
+.sywh .qa-note{display:block;font-size:12px;color:var(--gold);margin-top:4px}
+.pslot .poster{aspect-ratio:16/9;border-radius:8px;display:flex;flex-direction:column;justify-content:space-between;padding:22px 24px}
+.pslot .poster>*:not(.poster__horizon){position:relative;z-index:1}
+.ps__top{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:24px}
+.ps__mid{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;flex:1}
+.pslot .poster__word{font-size:clamp(36px,4.8vw,74px)}
+.ps__una{font:700 clamp(18px,1.8vw,24px)/1.3 var(--font);color:#fff;text-align:center;max-width:26ch}
+.ps__cap{margin-top:14px;min-height:78px}
+.ps__eyebrow{font:700 11.5px/1 var(--font);letter-spacing:.16em;color:var(--red-text);text-transform:uppercase}
+.ps__title{font:800 25px/1.18 var(--font);letter-spacing:-.02em;margin-top:8px}
+.ps__meta{font:500 13px/1.5 var(--font);color:var(--text-2);margin-top:6px;font-variant-numeric:tabular-nums}
+.ps__note{font:500 14px/1.5 var(--font);color:var(--text-2);margin-top:8px}
+.ps__note a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.fx{display:inline-flex;align-items:center;padding:3px 8px;border:1px dashed var(--gold);border-radius:999px;font:700 10.5px/1.2 var(--font);letter-spacing:.08em;color:var(--gold);text-transform:uppercase}
+
+.sh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-top:2px solid var(--red);padding-top:12px;margin-bottom:18px;flex-wrap:wrap}
+.sh h2{font:700 12.5px/1.2 var(--font);letter-spacing:.16em;text-transform:uppercase}
+.sh .r{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.sh a.more{font:600 13px/1 var(--font);color:var(--red-text);display:inline-flex;align-items:center;gap:6px;min-height:44px;white-space:nowrap}
+
+.dev{padding:36px 0 0}
+.devs{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.dv__n{font:800 40px/.9 var(--font);color:var(--red-text);letter-spacing:-.04em}
+.dv h3{font:700 22px/1.22 var(--font);letter-spacing:-.015em;margin-top:10px}
+.dv p{font:400 15px/1.55 var(--font);color:var(--text-2);margin-top:8px}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;font:500 12px/1.4 var(--font);color:var(--text-3);margin-top:10px;font-variant-numeric:tabular-nums}
+.vb{display:inline-flex;align-items:center;gap:6px;color:#fff;font-weight:600}
+.vb svg{width:14px;height:14px}
+.uv{color:var(--text-3)}
+.newdot{display:inline-flex;align-items:center;gap:6px;color:#fff;font-weight:600}
+.newdot::before{content:"";width:6px;height:6px;border-radius:50%;background:#fff}
+.note{font:500 13px/1.5 var(--font);color:var(--text-3);margin-top:14px;max-width:80ch}
+
+.rows .it{display:grid;grid-template-columns:220px 1fr auto;gap:20px;padding:20px 0;border-top:1px solid var(--line);align-items:start}
+.rows .it:first-child{border-top:0;padding-top:0}
+.rows img,.rows .ph{width:220px;height:138px;object-fit:cover;border-radius:6px;background:#141414}
+.rows h3{font:700 20px/1.25 var(--font);letter-spacing:-.015em}
+.rows h3 a:hover{color:var(--red-text)}
+.rows p{font:400 15px/1.55 var(--font);color:var(--text-2);margin-top:8px}
+.save{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:10px;color:var(--text-3)}
+.save:hover{color:#fff;background:rgba(255,255,255,.05)}
+.save svg{width:19px;height:19px}
+.save[aria-pressed="true"]{color:#fff}
+.save[aria-pressed="true"] svg{fill:currentColor}
+.two{display:grid;grid-template-columns:8fr 4fr;gap:40px;padding:44px 0 0}
+
+.rail{display:flex;flex-direction:column;gap:14px}
+.np{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#070707;min-height:112px;display:flex;flex-direction:column}
+.np__h{display:flex;align-items:center;gap:8px;font:600 11px/1.2 var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--text-3)}
+.np__h .st-dot{margin-left:auto}
+.np__v{font:600 24px/1.1 var(--mono);margin-top:8px;font-variant-numeric:tabular-nums}
+.np__v small{font:500 13px var(--font);color:var(--text-2);margin-left:4px}
+.np__s{font:500 12.5px/1.45 var(--font);color:var(--text-2);margin-top:6px}
+.np [data-age]{margin-top:auto;padding-top:8px}
+.blocks{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.blk{border:1px solid var(--line);border-radius:8px;padding:7px 8px;background:#0e0e0e;font:500 11px/1.4 var(--font);color:var(--text-3);min-width:0}
+.blk b{display:block;color:#fff;font:600 12.5px/1.2 var(--mono)}
+.blk span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ladder{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.ladder div{background:#0f0f0f;border:1px solid var(--line);border-radius:6px;padding:6px 8px;font:500 11px/1.3 var(--font);color:var(--text-3)}
+.ladder b{display:block;color:#fff;font:600 13px/1.2 var(--mono)}
+.bar{height:6px;border-radius:3px;background:#1d1d1d;overflow:hidden;margin:8px 0 4px}
+.bar i{display:block;height:100%;width:0;background:rgba(255,255,255,.75);border-radius:3px}
+.spk{width:100%;height:34px;display:block;margin-top:6px}
+.spk path{fill:none;stroke:rgba(255,255,255,.8);stroke-width:1.5}
+.nlbox{border:1px solid var(--line);border-radius:12px;padding:18px}
+.nlbox h3{font:800 20px/1.2 var(--font);letter-spacing:-.02em}
+.nlbox p{color:var(--text-2);font-size:14px;margin:8px 0 12px}
+.nl{display:flex;flex-direction:column;gap:10px}
+.nl label{font:600 13px/1.2 var(--font);color:var(--text-2)}
+.nl input{height:46px;border-radius:10px;border:1px solid var(--line-2);background:#0c0c0c;color:#fff;padding:0 14px;font:500 15px var(--font)}
+.nl input::placeholder{color:rgba(255,255,255,.6)}
+
+.amp,.books,.savedsec{padding:52px 0 0}
+.clips{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.clipc{display:block;min-height:44px}
+.clipc .im{position:relative;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:#141414}
+.clipc img{width:100%;height:100%;object-fit:cover}
+.clipc .tag{position:absolute;left:8px;bottom:8px;font:700 10px/1 var(--font);letter-spacing:.08em;background:rgba(0,0,0,.85);color:#fff;padding:4px 6px;border-radius:4px}
+.clipc .ti{font:700 15.5px/1.3 var(--font);margin-top:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.clipc:hover .ti{color:var(--red-text)}
+.clipc .ch{font:500 12px/1.3 var(--font);color:var(--text-3);margin-top:6px}
+.shelf{display:grid;grid-template-columns:repeat(6,1fr);gap:22px}
+.shelf a{display:block;min-height:44px}
+.shelf .cap{font:600 13px/1.3 var(--font);margin-top:10px}
+.shelf .cap span{display:block;font:500 12px/1.3 var(--font);color:var(--text-3);margin-top:3px}
+.srow{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line);min-height:56px}
+.srow:first-child{border-top:0}
+.srow a{font:600 15px/1.35 var(--font)}
+.srow .m{font:500 12px/1.3 var(--font);color:var(--text-3);margin-top:2px}
+
+.qa{margin-top:44px;border:1px dashed var(--gold);border-radius:12px;padding:16px;font:500 13px/1.5 var(--font);color:var(--text-2);overflow-x:auto}
+.qa h2{font:700 13px/1.2 var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.qa table{width:100%;border-collapse:collapse;min-width:560px}
+.qa th,.qa td{border-top:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+@media (min-width:901px){ [data-devs]{min-height:300px} [data-river]{min-height:980px} [data-clips]{min-height:236px} .hero__l{min-height:300px} }
+@media (max-width:1100px){
+  .page,.strip__in{padding:0 24px}
+  .rows .it{grid-template-columns:180px 1fr auto}.rows img,.rows .ph{width:180px;height:112px}
+  .clips{grid-template-columns:repeat(2,1fr)} .shelf{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:900px){
+  .page{padding:0 16px}
+  .strip__in{display:grid;grid-template-columns:1fr auto;gap:0 10px;padding:4px 16px 6px;min-height:0}
+  .srcs--strip,.chk{display:none}
+  .srcs--rail{display:block;grid-column:1/-1}
+  .srcs--rail .srcs__panel{position:static;width:auto;box-shadow:none;margin-top:4px}
+  [data-strip-count]{min-width:0}
+  .si{padding:4px 0;margin:0;border-right:0;font-size:12px}
+  .si.m-hide{display:none}
+  .si .sub{display:none}
+  .strip__status{margin:0;justify-content:flex-end;font-size:11px}
+  .srcs summary{min-height:44px}
+  .hero{grid-template-columns:1fr;gap:16px;padding:16px 0 4px;border-bottom:0}
+  .ed,.stand,.cta,.bookslink{display:none}
+  .hero h1{font-size:30px;letter-spacing:-.035em}
+  .pslot{margin:0 -16px}
+  .pslot .poster{border-radius:0;padding:14px 16px}
+  .ps__cap{padding:0 16px;margin-top:12px;min-height:96px}
+  .ps__title{font-size:20px}
+  .ps__una{font-size:17px}
+  .dev{padding-top:22px}
+  .devs{grid-template-columns:1fr;gap:18px}
+  .dv h3{font-size:19px}
+  .two{grid-template-columns:1fr;gap:28px;padding-top:32px}
+  .rows .it{grid-template-columns:1fr 92px;gap:6px 14px;padding:14px 0}
+  .rows .it .im{grid-column:2;grid-row:1}
+  .rows .it .tx{grid-column:1;grid-row:1}
+  .rows .it .save{grid-column:1;grid-row:2;justify-self:start;margin:-8px 0 -6px -12px}
+  .rows img,.rows .ph{width:92px;height:70px}
+  .rows h3{font-size:17px}
+  .rows p{display:none}
+  [data-devs]{min-height:300px} [data-river]{min-height:600px}
+  .rail{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .rail>.wide{grid-column:1/-1}
+  .np{min-height:120px}
+  .blocks{grid-template-columns:repeat(3,1fr)} .blk:nth-child(n+4){display:none}
+  .amp,.books,.savedsec{padding-top:36px}
+  .clips{grid-template-columns:1fr 1fr;gap:14px}
+  .clipc .ti{font-size:14px}
+  .shelf{grid-template-columns:repeat(3,1fr);gap:12px}
+  .shelf .cap{font-size:12px}
+}
+
+</style>
+</head>
+<body>
+<!--@ICONS@-->
+<!--@CHROME_TOP name="D · THE LIVING NEWSROOM"@-->
+<div class="strip" aria-label="Live market strip">
+  <div class="strip__in">
+    <span class="si" data-state="price"><i class="st-dot"></i><span class="k">BTC</span> <span class="val sk" data-v-price>$00,000</span> <span class="chg val sk" data-v-chg>▲ 0.0%</span><span class="unav">unavailable</span></span>
+    <span class="si" data-state="blocks"><i class="st-dot"></i><span class="k">Block</span> <span class="val sk" data-v-block>000,000</span> <span class="sub val sk" data-v-mined>mined 00 min ago</span><span class="unav">unavailable</span></span>
+    <span class="si" data-state="fees"><i class="st-dot"></i><span class="k">Fee</span> <span class="val sk" data-v-fee>0 sat/vB</span><span class="unav">unavailable</span></span>
+    <span class="si m-hide" data-state="hash"><i class="st-dot"></i><span class="k">Hashrate</span> <span class="val sk" data-v-hash>0,000 EH/s</span><span class="unav">unavailable</span></span>
+    <span class="si m-hide" data-state="diff"><i class="st-dot"></i><span class="k">Adjustment</span> <span class="val sk" data-v-diff>+0.00%</span><span class="unav">unavailable</span></span>
+    <div class="strip__status"><span data-strip-count>0 live · 0 stale · 0 unavailable</span><span class="chk" data-strip-checked>checked 00:00:00 ET</span>
+      <details class="srcs srcs--strip"><summary>Sources</summary>
+        <div class="srcs__panel"><ul>
+          <li data-detail="price">BTC / USD</li><li data-detail="price24">BTC price 24 h ago</li><li data-detail="blocks">Latest blocks</li>
+          <li data-detail="fees">Next-block fees</li><li data-detail="hash">Hashrate</li><li data-detail="diff">Difficulty epoch</li><li data-detail="mempool">Mempool backlog</li>
+        </ul></div>
+      </details>
+    </div>
+  </div>
+</div>
+<main id="main" class="page">
+  <section class="hero" aria-label="Today">
+    <div class="hero__l">
+      <p class="ed"><b>●</b> <span data-edition>Edition</span></p>
+      <h1>Bitcoin intelligence.<span>Without the noise.</span></h1>
+      <p class="stand">The day's Bitcoin reporting and the live network, with every number dated and every source named.</p>
+      <div class="cta"><a class="btn btn--red" href="#dev-h">Read today's brief</a><a class="btn btn--ghost" href="#pulse" data-watch-cta hidden>Watch Pulse Check</a></div>
+      <a class="bookslink" href="https://protocolpulse.io/media#books">Explore the Book Terminal <svg class="svg-i" style="width:16px;height:16px" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <div data-sywh></div>
+    </div>
+    <section class="pslot" id="pulse" aria-labelledby="ps-h">
+      <div class="poster" data-ps-poster>
+        <div class="poster__horizon" aria-hidden="true"></div>
+        <div class="ps__top"><div class="poster__brand"><svg aria-hidden="true"><use href="#i-logo"/></svg>Protocol Pulse</div><span data-ps-badge></span></div>
+        <div class="ps__mid" data-ps-mid><div class="poster__word">Pulse <span>Check</span></div></div>
+        <div></div>
+      </div>
+      <div class="ps__cap" data-ps-cap><h2 class="ps__eyebrow" id="ps-h">Pulse Check</h2><p class="ps__note sk">&nbsp;</p></div>
+    </section>
+  </section>
+
+  <section class="dev" aria-labelledby="dev-h">
+    <div class="sh"><h2 id="dev-h" data-dev-title>The Intelligence Brief</h2><div class="r"><span class="snap-badge" data-snap-badge>snapshot</span></div></div>
+    <div data-devs><div class="sk" style="height:260px"></div></div>
+  </section>
+
+  <div class="two">
+    <section aria-labelledby="lt-h">
+      <div class="sh"><h2 id="lt-h">Recent intelligence</h2><div class="r"><span class="snap-badge" data-snap-badge>snapshot</span><a class="more" href="https://protocolpulse.io/articles">All briefs <svg class="svg-i" style="width:16px;height:16px" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></div>
+      <div class="rows" data-river><div class="sk" style="height:560px"></div></div>
+    </section>
+    <aside class="rail" aria-labelledby="np-h">
+      <div class="sh wide" style="margin-bottom:0"><h2 id="np-h">Network Pulse</h2><div class="r"><a class="more" href="https://protocolpulse.io/terminal">Terminal <svg class="svg-i" style="width:16px;height:16px" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></div>
+      <details class="srcs srcs--rail wide"><summary>Sources &amp; times</summary><div class="srcs__panel"><ul data-rail-src></ul></div></details>
+      <div class="np wide" data-state="blocks"><div class="np__h">Latest blocks <i class="st-dot"></i></div><div class="blocks val" data-n-blocks><div class="blk sk">&nbsp;<br>&nbsp;</div><div class="blk sk">&nbsp;<br>&nbsp;</div><div class="blk sk">&nbsp;<br>&nbsp;</div><div class="blk sk">&nbsp;<br>&nbsp;</div></div><span class="unav">unavailable</span><span data-age="blocks">loading…</span></div>
+      <div class="np" data-state="fees"><div class="np__h">Next-block fee <i class="st-dot"></i></div><div class="np__v val sk" data-n-fee>00<small>sat/vB</small></div><div class="ladder val" data-n-ladder></div><span class="unav">unavailable</span><span data-age="fees">loading…</span></div>
+      <div class="np" data-state="diff"><div class="np__h">Difficulty epoch <i class="st-dot"></i></div><div class="np__v val sk" data-n-diff>+0.00%</div><div class="bar val"><i data-n-bar></i></div><div class="np__s val" data-n-diff-sub>&nbsp;</div><span class="unav">unavailable</span><span data-age="diff">loading…</span></div>
+      <div class="np" data-state="hash"><div class="np__h">Hashrate · estimate <i class="st-dot"></i></div><div class="np__v val sk" data-n-hash>0,000<small>EH/s</small></div><svg class="spk val" viewBox="0 0 200 34" preserveAspectRatio="none" aria-hidden="true" data-n-spark></svg><div class="np__s val" data-n-hash-sub>&nbsp;</div><span class="unav">unavailable</span><span data-age="hash">loading…</span></div>
+      <div class="np" data-state="mempool"><div class="np__h">Mempool backlog <i class="st-dot"></i></div><div class="np__v val sk" data-n-mem>00,000<small>tx</small></div><div class="np__s val" data-n-mem-sub>&nbsp;</div><span class="unav">unavailable</span><span data-age="mempool">loading…</span></div>
+      <section class="nlbox wide" aria-labelledby="nl-h">
+        <h3 id="nl-h">The morning read for Bitcoin.</h3>
+        <p>One email each morning: the brief and its sources.</p>
+        <form class="nl" data-newsletter><label for="nl-d">Email address</label><input id="nl-d" type="email" placeholder="you@domain.com" autocomplete="email" required><button class="btn btn--red" type="submit">Subscribe</button></form>
+      </section>
+    </aside>
+  </div>
+
+  <section class="amp" aria-labelledby="am-h">
+    <div class="sh"><h2 id="am-h">Amplified</h2><div class="r"><span class="snap-badge" data-snap-badge>snapshot</span><a class="more" href="https://protocolpulse.io/media">Media hub <svg class="svg-i" style="width:16px;height:16px" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></div>
+    <div class="clips" data-clips><div class="sk" style="height:220px;grid-column:1/-1"></div></div>
+    <div data-pod></div>
+  </section>
+
+  <section class="books" aria-labelledby="bk-h">
+    <div class="sh"><h2 id="bk-h">The Book Terminal</h2><div class="r"><span class="ill-badge">placeholder shelf</span><a class="more" href="https://protocolpulse.io/media#books">Explore the library <svg class="svg-i" style="width:16px;height:16px" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></div>
+    <div class="shelf" data-books></div>
+    <p class="note">Renders {title, author, cover_url, href} from the Book Terminal feed once it exists. Every entry shown is a placeholder.</p>
+  </section>
+
+  <section class="savedsec" aria-labelledby="sv-h" data-saved-sec hidden>
+    <div class="sh"><h2 id="sv-h">Saved on this device</h2><div class="r"><button class="btn btn--ghost btn--sm" type="button" data-clear-saved>Clear saved</button></div></div>
+    <div data-saved></div>
+    <p class="note">Stored in this browser only. Nothing is sent anywhere.</p>
+  </section>
+
+  <section class="qa" data-qa-panel hidden aria-labelledby="qa-h"><h2 id="qa-h">Internal QA diagnostics (forced state, not public)</h2><div data-qa-body></div></section>
+</main>
+<!--@CHROME_BOTTOM@-->
+<script>
+/*@CORE_JS@*/
+(function () {
+  'use strict';
+  var P = PP, f = P.fmt, esc = P.esc, Q = P.Q;
+  var PULSE = (Q.get('pulse') || '').toLowerCase(), VERIFY = (Q.get('verify') || '').toLowerCase(), QA = (Q.get('qa') || '').toLowerCase();
+  var H = 3600e3, SITE_DATA = null;
+  function q(s, r) { return (r || document).querySelector(s); }
+  function qa(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function set(sel, html) { qa(sel).forEach(function (el) { el.innerHTML = html; el.classList.remove('sk'); }); }
+  var ed = q('[data-edition]'); if (ed) ed.textContent = P.etDay(Date.now());
+  q('[data-rail-src]').innerHTML = q('.srcs--strip ul').innerHTML;
+
+  
+  function chg() { var r = P.rec('price'), r24 = P.rec('price24'); var p0 = r24 && r24.data && r24.data.prices && r24.data.prices[0]; return (r && p0 && P.state('price24') !== 'unavailable') ? {pct: (r.data.USD - p0.USD) / p0.USD * 100, ref: p0} : null; }
+  function renderPrice(st, d) {
+    if (!d) return; set('[data-v-price]', f.usd(d.USD));
+    var c = chg(), el = q('[data-v-chg]'); el.classList.remove('sk');
+    el.textContent = c ? f.arrow(c.pct) : '24 h n/a';
+    el.title = c ? 'vs ' + f.usd(c.ref.USD) + ' at ' + P.etStamp(c.ref.time * 1000) + ' (mempool.space historical price)' : '24 h change unavailable';
+  }
+  P.on('price', renderPrice); P.on('price24', function () { var r = P.rec('price'); if (r) renderPrice(null, r.data); });
+  P.on('blocks', function (st, d) {
+    if (!d || !d.length) return;
+    set('[data-v-block]', f.int(d[0].height)); set('[data-v-mined]', 'mined ' + P.ago(d[0].t));
+    set('[data-n-blocks]', d.slice(0, 4).map(function (b) { return '<div class="blk"><b>' + f.int(b.height) + '</b><span>mined ' + P.ago(b.t) + '</span><span>~' + (b.fee != null ? f.fee(b.fee) : '?') + ' sat/vB</span><span>' + esc(b.pool || 'pool unknown') + '</span></div>'; }).join(''));
+  });
+  P.tick(function () { var r = P.rec('blocks'); if (r && P.state('blocks') !== 'unavailable') { var el = q('[data-v-mined]'); if (el) el.textContent = 'mined ' + P.ago(r.data[0].t); } });
+  P.on('fees', function (st, d) { if (!d) return; set('[data-v-fee]', f.fee(d.fastestFee) + ' sat/vB'); set('[data-n-fee]', f.fee(d.fastestFee) + '<small>sat/vB</small>'); set('[data-n-ladder]', '<div>30 min<b>' + f.fee(d.halfHourFee) + '</b></div><div>1 h<b>' + f.fee(d.hourFee) + '</b></div><div>economy<b>' + f.fee(d.economyFee) + '</b></div>'); });
+  P.on('hash', function (st, d) {
+    if (!d) return; set('[data-v-hash]', f.eh(d.currentHashrate) + ' EH/s'); set('[data-n-hash]', f.eh(d.currentHashrate) + '<small>EH/s</small>');
+    var hs = d.hashrates || [], p = P.spark(hs.map(function (x) { return x.avgHashrate; }), 200, 34, 2); q('[data-n-spark]').innerHTML = p ? '<path d="' + p + '"/>' : '';
+    set('[data-n-hash-sub]', hs.length ? '30-day daily series through ' + P.etDate(hs[hs.length - 1].timestamp * 1000) : 'no series');
+  });
+  P.on('diff', function (st, d) {
+    if (!d) return; set('[data-v-diff]', f.pct(d.difficultyChange, 2)); set('[data-n-diff]', f.pct(d.difficultyChange, 2));
+    q('[data-n-bar]').style.width = Math.max(0, Math.min(100, d.progressPercent)).toFixed(1) + '%';
+    set('[data-n-diff-sub]', 'estimated change · ' + d.progressPercent.toFixed(1) + '% of epoch · ' + f.int(d.remainingBlocks) + ' blocks left · ~' + P.etDate(d.estimatedRetargetDate));
+  });
+  P.on('mempool', function (st, d) { if (!d) return; set('[data-n-mem]', f.int(d.count) + '<small>tx</small>'); set('[data-n-mem-sub]', f.vmb(d.vsize) + ' vMB waiting ≈ ' + f.int(Math.ceil(d.vsize / 1e6)) + ' blocks'); });
+  var STRIP = ['price', 'blocks', 'fees', 'hash', 'diff'];
+  P.tick(function () {
+    var c = P.counts(STRIP), el = q('[data-strip-count]'); if (!el) return;
+    el.textContent = c.live + ' live · ' + c.stale + ' stale · ' + c.unavailable + ' unavailable' + (c.loading ? ' · ' + c.loading + ' loading' : '');
+    var ck = q('[data-strip-checked]'); if (ck) ck.textContent = c.checked ? 'checked ' + P.etTimeS(c.checked) : 'not checked yet';
+  });
+
+  
+  function fixture(kind) {
+    var age = {approved: 2 * H, stale: 50 * H, old: 9 * 24 * H}[kind] || 2 * H, pub = Date.now() - age;
+    var all = kind === 'approved' || kind === 'stale' || kind === 'old' || kind === 'withdrawn' || kind === 'invalid';
+    function g(ok, actor) { return {granted: ok, actor: ok ? actor : null, at: ok ? new Date(pub - H).toISOString() : null, ref: ok ? 'FIXTURE' : null, note: null}; }
+    return {schema_version: kind === 'invalid' ? '0.9' : '1.0', episode_id: 'pc-fixture', fixture: true,
+      title: 'FIXTURE: episode title for layout review', summary: 'FIXTURE summary.', published_at: new Date(pub).toISOString(), duration_seconds: 1122,
+      youtube_video_id: 'FIXTURE0001', editorial_approval: g(true, 'fixture-editor'), telegram_review_approval: g(kind !== 'pending', 'fixture-reviewer'),
+      public_publication_authorization: g(all && kind !== 'rejected', 'fixture-owner'),
+      approval_status: {approved: 'approved', stale: 'approved', old: 'approved', pending: 'pending', rejected: 'rejected', withdrawn: 'withdrawn', invalid: 'approved'}[kind] || 'pending'};
+  }
+  function pulseRecord(S) {
+    if (['approved', 'stale', 'old', 'pending', 'rejected', 'withdrawn', 'invalid'].indexOf(PULSE) >= 0) return fixture(PULSE);
+    return S && S.pulseJson ? S.pulseJson : null;          
+  }
+  function verifiedFeature() { return VERIFY === 'fixture' ? fixtureDevs()[0] : null; }
+  function dur(sec) { var m = Math.floor(sec / 60), s = Math.round(sec % 60); return m + ':' + String(s).padStart(2, '0'); }
+  function renderPulse(S) {
+    var rec = pulseRecord(S), ok = P.publishable(rec), poster = q('[data-ps-poster]'), mid = q('[data-ps-mid]'), cap = q('[data-ps-cap]'), badge = q('[data-ps-badge]');
+    var age = ok ? Date.now() - Date.parse(rec.published_at) : Infinity, feat = verifiedFeature(), cta = q('[data-watch-cta]');
+    var fx = rec && rec.fixture ? ' <span class="fx">fixture · QA state</span>' : '';
+    if (ok && (age <= 7 * 24 * H || !feat)) {
+      var latest = age <= 36 * H;                                   
+      badge.innerHTML = latest ? '<span class="badge-latest">LATEST</span>' : '';
+      mid.innerHTML = '<div class="poster__word">Pulse <span>Check</span></div><button class="play" type="button" aria-label="Play Pulse Check: ' + esc(rec.title) + '" data-play><svg aria-hidden="true"><use href="#i-play"/></svg></button>';
+      cap.innerHTML = '<h2 class="ps__eyebrow" id="ps-h">' + (latest ? 'Pulse Check · latest edition' : 'Pulse Check · last authorised episode') + '</h2>' +
+        '<p class="ps__title">' + esc(rec.title) + fx + '</p><p class="ps__meta">' + P.etDate(Date.parse(rec.published_at)) + ', ' + P.etTime(Date.parse(rec.published_at)) + ' · ' + dur(rec.duration_seconds) + (latest ? '' : ' · not the latest edition') + '</p>';
+      q('[data-play]').addEventListener('click', function () { P.toast(rec.fixture ? 'FIXTURE record: there is no real episode to play.' : 'Loading the video…'); });
+      if (cta) cta.hidden = false;
+    } else if (feat) {
+      badge.innerHTML = '';
+      mid.innerHTML = '<div class="poster__word">Pulse <span>Check</span></div>';
+      cap.innerHTML = '<h2 class="ps__eyebrow" id="ps-h">Featured · sources checked</h2><p class="ps__title">' + esc(feat.title) + ' <span class="fx">fixture · QA state</span></p><p class="ps__meta">' + esc(feat.excerpt) + '</p>' +
+        (ok ? '<p class="ps__note">Last Pulse Check: ' + P.etDate(Date.parse(rec.published_at)) + fx + '</p>' : '');
+    } else {
+      badge.innerHTML = '';
+      mid.innerHTML = '<div class="poster__word">Pulse <span>Check</span></div><p class="ps__una">Our next Pulse Check is not yet available.</p>';
+      cap.innerHTML = '<h2 class="ps__eyebrow" id="ps-h">Pulse Check</h2><p class="ps__note">The daily briefing returns here when the next edition is published. Meanwhile, <a href="https://protocolpulse.io/media">browse the media hub</a>.</p>';
+    }
+    if (QA === 'gates') qaGates(rec, ok);
+  }
+  function qaGates(rec, ok) {
+    var rows = P.GATES.map(function (k) { var g = rec && rec[k]; return '<tr><td>' + k + '</td><td>' + (g ? (g.granted ? 'granted' : 'refused or pending') : 'none') + '</td><td>' + esc(g && g.actor || '—') + '</td><td>' + esc(g && g.at || '—') + '</td><td>' + esc(g && g.ref || '—') + '</td></tr>'; }).join('');
+    showQA('<p>Record: ' + (rec ? esc(rec.episode_id || 'static/data/pulse_check.json (placeholder, no schema_version)') : 'none') + ' · approval_status: ' + esc(rec && rec.approval_status || 'none') + ' · renders an episode: <b>' + (ok ? 'yes' : 'no') + '</b></p>' +
+      '<table><thead><tr><th>Gate</th><th>State</th><th>Actor</th><th>At</th><th>Ref</th></tr></thead><tbody>' + rows + '</tbody></table>');
+  }
+  function showQA(html) { var p = q('[data-qa-panel]'); p.hidden = false; q('[data-qa-body]').insertAdjacentHTML('beforeend', html); }
+
+  
+  function fixtureDevs() {
+    var t = Date.now() - 3 * H;
+    return [1, 2, 3].map(function (i) { return {id: 'fx' + i, fixture: true, title: 'FIXTURE: verified development ' + i + ' (layout review, not a real story)', excerpt: 'FIXTURE excerpt. A real item appears here only with a complete claim inventory checked against primary sources.', t: t - i * H, vAt: t}; });
+  }
+  function eligible(a) { return !!(a.elig && a.elig.eligible); }
+  function sized(u, w, h) { return u.replace(/([?&])w=\d+/, '$1w=' + w).replace(/([?&])h=\d+/, '$1h=' + h); }   
+  function thumb(a, w, h) { return a.image ? '<img src="' + esc(sized(a.image, 280, 176)) + '" srcset="' + esc(sized(a.image, 280, 176)) + ' 280w, ' + esc(sized(a.image, 440, 276)) + ' 440w" sizes="(max-width:900px) 92px, 220px" alt="" width="' + w + '" height="' + h + '" loading="lazy" decoding="async">' : '<div class="ph" aria-hidden="true"></div>'; }
+  function saveBtn(a) { return '<button class="save" type="button" aria-pressed="' + P.saved.has(a.id) + '" aria-label="Save this brief on this device" data-save="' + esc(a.id) + '"><svg class="svg-i" aria-hidden="true"><use href="#i-save"/></svg></button>'; }
+  function isNew(a) { var v = P.lsGet('visit', null); return v && a.t > v.t; }
+  function row(a) {
+    return '<article class="it"><div class="im">' + thumb(a, 220, 138) + '</div><div class="tx"><h3><a href="' + esc(a.url) + '">' + esc(a.title) + '</a></h3>' + (a.excerpt ? '<p>' + esc(a.excerpt) + '</p>' : '') +
+      '<div class="meta"><span>Filed ' + P.etStamp(a.t) + '</span><span class="uv">Not yet source-checked</span>' + (isNew(a) ? '<span class="newdot">New since your last visit</span>' : '') + '</div></div>' + saveBtn(a) + '</article>';
+  }
+  function renderArticles(S) {
+    var ok = S.articles.filter(eligible), devs = VERIFY === 'fixture' ? fixtureDevs() : [];
+    var box = q('[data-devs]');
+    if (devs.length) {
+      q('[data-dev-title]').textContent = 'The Intelligence Brief';
+      box.innerHTML = '<div class="devs">' + devs.slice(0, 3).map(function (d, i) {
+        return '<article class="dv"><span class="dv__n" aria-hidden="true">0' + (i + 1) + '</span><h3>' + esc(d.title) + '</h3><p>' + esc(d.excerpt) + '</p><div class="meta"><span>Filed ' + P.etStamp(d.t) + '</span><span class="vb"><svg class="svg-i" aria-hidden="true"><use href="#i-shield"/></svg>Sources checked · ' + P.etStamp(d.vAt) + '</span><span class="fx">fixture · QA state</span></div></article>';
+      }).join('') + '</div>';
+    } else {
+      q('[data-dev-title]').textContent = 'Latest reporting';
+      box.innerHTML = ok.length ? '<div class="rows">' + ok.slice(0, 3).map(row).join('') + '</div><p class="note">Featured developments appear here once their claims are checked against primary sources. These items passed the eligibility screen but are not yet source-checked.</p>'
+        : '<p class="note">Latest reporting is unavailable right now: no item has a recorded eligibility result. <a href="https://protocolpulse.io/articles">All briefs</a>.</p>';
+    }
+    var used = devs.length ? 0 : 3;
+    q('[data-river]').innerHTML = ok.length > used ? ok.slice(used, used + 6).map(row).join('') : '<p class="note">No further eligible reporting in this snapshot.</p>';
+    qa('[data-save]').forEach(function (b) { b.addEventListener('click', function () { var on = P.saved.toggle(b.getAttribute('data-save')); qa('[data-save="' + b.getAttribute('data-save') + '"]').forEach(function (x) { x.setAttribute('aria-pressed', String(on)); }); savedRender(); P.toast(on ? 'Saved on this device.' : 'Removed from saved.'); }); });
+    if (QA === 'eligibility') qaElig(S);
+  }
+  function qaElig(S) {
+    var E = S.eligibility;
+    showQA('<p>Eligibility results: ' + (E ? 'recorded ' + esc(E.generated_at_et) + ' by tools/eligibility_screen.py' : 'none recorded') + '. E1 working link · E2 Bitcoin relevance · E3 not disputed / withdrawn / blocked · E4 claim screen. An item shows only if all four pass.</p>' +
+      '<table><thead><tr><th>Article</th><th>E1</th><th>E2</th><th>E3</th><th>E4</th><th>Shown</th></tr></thead><tbody>' + S.articles.map(function (a) {
+        var e = a.elig, c = function (k) { return e && e[k] ? (e[k].ok ? 'pass' : 'FAIL') + (e[k].why ? ': ' + esc(e[k].why) : '') : 'no result'; };
+        return '<tr><td>' + esc(a.title) + '</td><td>' + c('e1') + '</td><td>' + c('e2') + '</td><td>' + c('e3') + '</td><td>' + c('e4') + '</td><td>' + (eligible(a) ? 'yes' : 'no') + '</td></tr>';
+      }).join('') + '</tbody></table>');
+  }
+  function savedRender() {
+    if (!SITE_DATA) return;
+    var ids = P.saved.all(), items = ids.map(function (id) { return SITE_DATA.articles.filter(function (a) { return String(a.id) === id; })[0]; }).filter(Boolean);
+    var sec = q('[data-saved-sec]'); sec.hidden = !items.length;
+    q('[data-saved]').innerHTML = items.map(function (a) { return '<div class="srow"><svg class="svg-i" aria-hidden="true"><use href="#i-save"/></svg><div><a href="' + esc(a.url) + '">' + esc(a.title) + '</a><div class="m">Filed ' + P.etStamp(a.t) + '</div></div></div>'; }).join('');
+  }
+  q('[data-clear-saved]').addEventListener('click', function () { P.saved.clear(); qa('[data-save]').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); }); savedRender(); P.toast('Saved items cleared from this device.'); });
+
+  
+  var seeded = false, shownAt = Date.now(), prev = P.lsGet('visit', null);
+  function qualifies() { return !!prev && Date.now() - prev.t >= 30 * 60e3 && Date.now() - prev.t <= 30 * 24 * H; }
+  var sywhDone = false;
+  function sywh() {
+    var box = q('[data-sywh]'); if (!box || sywhDone) return;
+    if (!qualifies()) { box.innerHTML = ''; return; }
+    var items = [];
+    if (SITE_DATA) { var n = SITE_DATA.articles.filter(function (a) { return eligible(a) && a.t > prev.t; }).length; if (n) items.push('<b>' + n + ' new brief' + (n > 1 ? 's' : '') + '</b>'); }
+    var b = P.rec('blocks'); if (b && P.state('blocks') === 'live' && prev.height) items.push('<b>' + f.int(b.data[0].height - prev.height) + '</b> blocks found');
+    var p = P.rec('price'); if (p && P.state('price') === 'live' && prev.price) items.push('BTC ' + f.arrow((p.data.USD - prev.price) / prev.price * 100));
+    if (items.length < 2) { if (!box.innerHTML) box.innerHTML = '<p class="sywh sk">&nbsp;</p>'; return; }
+    sywhDone = true;
+    box.innerHTML = '<p class="sywh">Since ' + P.etStamp(prev.t) + ' · ' + items.join(' · ') + (seeded ? '<span class="qa-note">QA seed: previous visit taken from the snapshot captured ' + P.etStamp(prev.t) + '.</span>' : '') + '</p>';
+  }
+  ['blocks', 'price'].forEach(function (id) { P.on(id, sywh); });
+  function saveVisit() {
+    if (P.DEMO || PULSE || VERIFY || QA) return;
+    if (Date.now() - shownAt < 10e3) return;
+    var last = P.lsGet('visit', null); if (last && Date.now() - last.t < 30 * 60e3) return;
+    var b = P.rec('blocks'), p = P.rec('price');
+    P.lsSet('visit', {t: Date.now(), height: b && P.state('blocks') === 'live' ? b.data[0].height : null, price: p && P.state('price') === 'live' ? p.data.USD : null});
+  }
+  window.addEventListener('pagehide', saveVisit);
+  if (qualifies()) { q('[data-sywh]').innerHTML = '<p class="sywh sk">&nbsp;</p>'; }
+  setTimeout(function () { var box = q('[data-sywh]'); if (!sywhDone && qualifies() && box) { sywhDone = true; box.innerHTML = '<p class="sywh">Since ' + P.etStamp(prev.t) + ' · nothing new to report yet' + (seeded ? '<span class="qa-note">QA seed: previous visit taken from the snapshot.</span>' : '') + '</p>'; } }, 6000);
+
+  P.site().then(function (S) {
+    SITE_DATA = S;
+    qa('[data-snap-badge]').forEach(function (b) { b.textContent = 'snapshot ' + P.etTime(S.capturedAt); b.title = 'Captured ' + S.capturedEt + ' by tools/snapshot_feeds.py; protocolpulse.io sends no CORS headers to the preview host.'; });
+    if (P.DEMO === 'returning') {
+      return P.snap().then(function (SN) { var m = SN.mempool; prev = {t: SN.captured_at_unix * 1000, height: m.blocks[0].height, price: m.prices.USD}; seeded = true; return S; });
+    }
+    return S;
+  }).then(function (S) {
+    renderPulse(S); renderArticles(S); savedRender(); sywh();
+    q('[data-clips]').innerHTML = S.clips.slice(0, 4).map(function (c) {
+      return '<a class="clipc" href="' + esc(c.url) + '" rel="noopener"><div class="im">' + (c.image ? '<img src="' + esc(c.image) + '" alt="" width="320" height="180" loading="lazy" decoding="async">' : '') + '<span class="tag">' + (c.short ? 'SHORT' : 'VIDEO') + '</span></div><div class="ti">' + esc(c.title) + '</div><div class="ch">' + esc(c.channel) + ' · published ' + P.etDate(c.t) + '</div></a>';
+    }).join('') + '<p class="note" style="grid-column:1/-1;margin-top:0">Feed checked ' + P.etStamp(S.clipsUpdated) + ' (snapshot).</p>';
+    var pod = S.podcast[0];                                    
+    if (pod && Date.now() - pod.t <= 30 * 24 * H) q('[data-pod]').innerHTML = '<p class="note">' + esc(pod.show) + ': ' + esc(pod.title) + ' · ' + P.etDate(pod.t) + '</p>';
+  }).catch(function () {
+    qa('[data-devs],[data-river],[data-clips]').forEach(function (el) { el.innerHTML = '<p class="note">Unavailable right now: the snapshot could not be read.</p>'; });
+    renderPulse(null);
+  });
+
+  P.books().then(function (b) {
+    q('[data-books]').innerHTML = b.slice(0, 6).map(function (x) {
+      return '<a href="' + esc(x.href) + '" aria-label="' + esc(x.title) + ' by ' + esc(x.author) + ' (placeholder)"><div class="cover-ph"><span class="ph">PLACEHOLDER</span><span class="t">' + esc(x.title) + '</span><span class="a">' + esc(x.author) + '</span></div><div class="cap">' + esc(x.title) + '<span>' + esc(x.author) + '</span></div></a>';
+    }).join('');
+  }).catch(function () { q('[data-books]').innerHTML = '<p class="note">Unavailable right now: the shelf feed could not be read.</p>'; });
+
+  P.start(['price', 'price24', 'blocks', 'fees', 'hash', 'diff', 'mempool']);
+})();
+</script>
+</body>
+</html>

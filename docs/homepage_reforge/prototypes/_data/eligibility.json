@@ -1,0 +1,293 @@
+{
+ "schema": "pp-homepage-eligibility/1",
+ "generated_at_et": "2026-11-24 17:43:35 EST",
+ "snapshot_captured_at_et": "2026-11-24 15:33:14 EST",
+ "rules": "eligibility_screen.py \u2014 record the minimum editorial eligibility checks (08 \u00a76.5, owner amendment A2) for the\narticles in the prototype snapshot, so prototype D shows only items with a stored passing result.\n\n  E1 working link    GET the article URL the homepage links to (read-only, redirects followed): HTTP 200.\n                     The cited source link needs `source_url` in the feed: checked at integration, not here.\n  E2 relevance       headline + excerpt match the Bitcoin relevance terms below.\n  E3 not unsafe      no disputed/withdrawn verification record (none exist) and not on the editorial block-list\n                     (prototypes/_data/editorial_blocklist.json; empty unless editorial adds ids).\n  E4 claim screen    headline + excerpt contain no extraordinary-claim term unless the excerpt names its source.\n\nNo paid inference: keyword screens only. GET only, no POST. Writes prototypes/_data/eligibility.json.",
+ "items": {
+  "3878": {
+   "e1": {
+    "ok": true,
+    "why": "HTTP 200"
+   },
+   "e2": {
+    "ok": true,
+    "why": "matched: Bitcoin"
+   },
+   "e3": {
+    "ok": true,
+    "why": "no dispute record; not blocked"
+   },
+   "e4": {
+    "ok": true,
+    "why": "terms: Thefts, thefts; attributed in excerpt"
+   },
+   "eligible": true
+  },
+  "3877": {
+   "e1": {
+    "ok": true,
+    "why": "HTTP 200"
+   },
+   "e2": {
+    "ok": true,
+    "why": "matched: Bitcoin"
+   },
+   "e3": {
+    "ok": true,
+    "why": "no dispute record; not blocked"
+   },
+   "e4": {
+    "ok": true,
+    "why": "no extraordinary-claim term"
+   },
+   "eligible": true
+  },
+  "3876": {
+   "e1": {
+    "ok": true,
+    "why": "HTTP 200"
+   },
+   "e2": {
+    "ok": false,
+    "why": "no Bitcoin term in headline or excerpt"
+   },
+   "e3": {
+    "ok": true,
+    "why": "no dispute record; not blocked"
+   },
+   "e4": {
+    "ok": false,
+    "why": "terms: Stolen, hack, stolen; NOT attributed"
+   },
+   "eligible": false
+  },
+  "3875": {
+   "e1": {
+    "ok": true,
+    "why": "HTTP 200"
+   },
+   "e2": {
+    "ok": false,
+    "why": "no Bitcoin term in headline or excerpt"
+   },
+   "e3": {
+    "ok": true,
+    "why": "no dispute record; not blocked"
+   },
+   "e4": {
+    "ok": true,
+    "why": "no extraordinary-claim term"
+   },
+   "eligible": false
+  },
+  "3874": {
+   "e1": {
+    "ok": true,
+    "why": "HTTP 200"
+   },
+   "e2": {
+    "ok": true,
+    "why": "matched: Bitcoin"
+   },
+   "e3": {
+    "ok": true,
+    "why": "no dispute record; not blocked"
+   },
+   "e4": {
+    "ok": true,
+    "why": "terms: hack; attributed in excerpt"
+   },
+   "eligible": true
+  },
+  "3873": {
+   "e1": {
+    "ok": true,
+    "why": "HTTP 200"
+   },
+   "e2": {
+    "ok": false,
+    "why": "no Bitcoin term in headline or excerpt"
+   },
+   "e3": {
+    "ok": true,
+    "why": "no dispute record; not blocked"
+   },
+   "e4": {
+    "ok": true,
+    "why": "no extraordinary-claim term"
+   },
+   "eligible": false
+  },
+  "3872": {
+   "e1": {
+    "ok": true,
+    "why": "HTTP 200"
+   },
+   "e2": {
+    "ok": false,
+    "why": "no Bitcoin term in headline or excerpt"
+   },
+   "e3": {
+    "ok": true,
+    "why": "no dispute record; not blocked"
+   },
+   "e4": {
+    "ok": true,
+    "why": "no extraordinary-claim term"
+   },
+   "eligible": false
+  },
+  "3871": {
+   "e1": {
+    "ok": true,
+    "why": "HTTP 200"
+   },
+   "e2": {
+    "ok": true,
+    "why": "matched: Bitcoin"
+   },
+   "e3": {
+    "ok": true,
+    "why": "no dispute record; not blocked"
+   },
+   "e4": {
+    "ok": false,
+    "why": "terms: Hack, Stolen, stolen; NOT attributed"
+   },
+   "eligible": false
+  },
+  "3870": {
+   "e1": {
+    "ok": true,
+    "why": "HTTP 200"
+   },
+   "e2": {
+    "ok": false,
+    "why": "no Bitcoin term in headline or excerpt"
+   },
+   "e3": {
+    "ok": true,
+    "why": "no dispute record; not blocked"
+   },
+   "e4": {
+    "ok": true,
+    "why": "no extraordinary-claim term"
+   },
+   "eligible": false
+  },
+  "3869": {
+   "e1": {
+    "ok": true,
+    "why": "HTTP 200"
+   },
+   "e2": {
+    "ok": false,
+    "why": "no Bitcoin term in headline or excerpt"
+   },
+   "e3": {
+    "ok": true,
+    "why": "no dispute record; not blocked"
+   },
+   "e4": {
+    "ok": true,
+    "why": "no extraordinary-claim term"
+   },
+   "eligible": false
+  },
+  "3868": {
+   "e1": {
+    "ok": true,
+    "why": "HTTP 200"
+   },
+   "e2": {
+    "ok": true,
+    "why": "matched: Bitcoin, Mining, mining"
+   },
+   "e3": {
+    "ok": true,
+    "why": "no dispute record; not blocked"
+   },
+   "e4": {
+    "ok": true,
+    "why": "no extraordinary-claim term"
+   },
+   "eligible": true
+  },
+  "3867": {
+   "e1": {
+    "ok": true,
+    "why": "HTTP 200"
+   },
+   "e2": {
+    "ok": false,
+    "why": "no Bitcoin term in headline or excerpt"
+   },
+   "e3": {
+    "ok": true,
+    "why": "no dispute record; not blocked"
+   },
+   "e4": {
+    "ok": true,
+    "why": "no extraordinary-claim term"
+   },
+   "eligible": false
+  },
+  "3866": {
+   "e1": {
+    "ok": true,
+    "why": "HTTP 200"
+   },
+   "e2": {
+    "ok": true,
+    "why": "matched: Bitcoin"
+   },
+   "e3": {
+    "ok": true,
+    "why": "no dispute record; not blocked"
+   },
+   "e4": {
+    "ok": true,
+    "why": "no extraordinary-claim term"
+   },
+   "eligible": true
+  },
+  "3865": {
+   "e1": {
+    "ok": true,
+    "why": "HTTP 200"
+   },
+   "e2": {
+    "ok": true,
+    "why": "matched: Bitcoin, bitcoin"
+   },
+   "e3": {
+    "ok": true,
+    "why": "no dispute record; not blocked"
+   },
+   "e4": {
+    "ok": true,
+    "why": "no extraordinary-claim term"
+   },
+   "eligible": true
+  },
+  "3864": {
+   "e1": {
+    "ok": true,
+    "why": "HTTP 200"
+   },
+   "e2": {
+    "ok": true,
+    "why": "matched: BTC, Bitcoin"
+   },
+   "e3": {
+    "ok": true,
+    "why": "no dispute record; not blocked"
+   },
+   "e4": {
+    "ok": true,
+    "why": "no extraordinary-claim term"
+   },
+   "eligible": true
+  }
+ }
+}
