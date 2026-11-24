@@ -114,9 +114,20 @@ These are read from the code. Nothing was attempted.
 
 ## 4. Fix direction (for the owner and a security reviewer; not implemented in this branch)
 
-- **Fail closed.** When a secret is configured, an empty token or a siteverify error rejects the request. A missing secret in production raises an alert, or stops start-up, instead of silently turning the check off.
+- **Fail closed, but coordinated so real users are not locked out** (owner amendment, 2026-11-24). Today real browsers send no token at all (§1.4). Making the backend strict on its own would therefore reject every legitimate sign-up and login. Ship the fail-closed change as one coordinated release:
+  1. **Sitekey.** Configure the real public sitekey and confirm the widget renders on every form that posts to these endpoints.
+  2. **Frontend.** The widget generates a token, and every form and JSON caller sends it as `cf-turnstile-response` (the homepage's JSON call included).
+  3. **Backend.** An empty token or a siteverify error rejects the request whenever a secret is configured. A missing secret in production raises an alert or stops start-up, instead of silently turning the check off.
+  4. **Staged rollout.** First log-only, recording what would have been rejected without rejecting it. Switch to enforcing only once the logs show legitimate traffic carrying valid tokens.
+  5. **Rollback.** A single configuration switch returns to log-only. The release notes state who may flip it and how fast.
+  - Credential values are never displayed or logged in any of these steps. Verification uses only the local harness (§3), with no live submissions.
 - **One implementation** for every endpoint (remove the duplicate in `blueprints/newsletter.py`), and **one registered handler per path**.
 - **A real sitekey.** Load the Turnstile script only when a visitor uses a form. Today the homepage downloads 28.3 KB of Turnstile for an empty sitekey (`evidence/prod_requests_mobile.json`).
 - **Rate limits.** Add one to `/newsletter/subscribe`. Key all limits on the real client address, behind a trusted-proxy setting.
-- **Double opt-in** for newsletter sign-ups, so no mail is sent before the address owner confirms.
+- **Double opt-in** for newsletter sign-ups (owner amendment, 2026-11-24):
+  - **What is sent.** The confirmation email itself is still sent: it is the opt-in mechanism.
+  - **What waits for confirmation.** Enrolment in the subscriber list, the welcome campaign and every marketing message.
+  - **Rate limits.** Confirmation sends are rate-limited separately from the sign-up endpoint: per address, so the same address cannot be re-sent within a cooldown, and globally, so a flood is capped. Limits are keyed on the real client address (see the rate-limit item above).
+  - **Content.** The confirmation email carries no marketing content.
+  - **Expiry.** An unconfirmed address expires without being enrolled.
 - **A cross-LLM code audit** per `CROSS_LLM_AUDIT_LAW.md` before any fix is merged.

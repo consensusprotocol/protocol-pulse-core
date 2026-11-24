@@ -1,11 +1,27 @@
 # 08 — D · The Living Newsroom: build specification (SPEC ONLY — NOT BUILT)
 
-**Status:** this is a specification. **Prototype D has not been built, and nothing here is implemented.** Written 2026-11-24 17:05 EST on branch `homepage-reforge` (local commits only, nothing pushed).
+**Status:** **approved for a prototype build** by the owner on 2026-11-24, after GPT's review, with the binding amendments listed in the changelog below.
+- D is built as a localhost prototype in `prototypes/D/`, and its QA is in `09_D_QA.md`.
+- Integration needs separate authorisation.
+- First written 2026-11-24 17:05 EST on branch `homepage-reforge` (local commits only, nothing pushed).
 
-**Next steps (Amendment 3):**
-1. GPT reviews this specification independently.
-2. The owner approves.
-3. Only then does the build start.
+## Changelog
+
+**2026-11-24 17:05 ET:** first version (Amendments 2 and 3); the whole document.
+
+**2026-11-24: owner authorisation following GPT review** (binding, applied before the build):
+
+| # | Change | Where |
+|---|---|---|
+| A1 | No editorial, Telegram or publication-gate chips anywhere in the public experience. They appear only in internal diagnostics and forced QA states (`?qa=gates`). The public fallback is a concise, polished unavailable-episode card ("Our next Pulse Check is not yet available.") or other previously authorised content. | §3, §5, §7 |
+| A2 | **Latest Reporting** shows only items that pass minimum editorial eligibility checks: a working source, Bitcoin relevance, no known false, disputed or misleading material, and basic claim screening. An "unverified" label is not permission to amplify an unsafe claim. Verification covers the headline and the excerpt, not only the body. | §6.4, new §6.5 |
+| A3 | Verification needs a **non-empty, sufficiently complete claim inventory**; an empty `claims` array fails. The verification hash covers the headline, the body and all displayed editorial text. | §6.2, §6.3 |
+| A4 | **D-Q1 corrected:** the LATEST badge appears only for an authorised episode inside the 36 h freshness window. Older authorised episodes may stay playable, but are never presented as the latest edition. | §5, §10 |
+| A5 | Keep the compact hero, the mobile-first editorial hierarchy, direct Books discovery and restrained Protocol Pulse branding. | §2 (already specified; unchanged) |
+| A6 | Keep the < 400 KB initial mobile transfer (measured, cold cache, video excluded) and zero paid inference per request. | §7, §8 (unchanged) |
+| B1–B6 | Accepted as recommended. | §11 |
+
+**Process:** this workstream owns only `homepage_reforge`, `homepage_preview` and port 5078.
 
 **Inputs:**
 - Amendment 2: GPT's design review, with the verdicts recorded in `04_CONCEPTS.md`.
@@ -19,7 +35,7 @@
 
 ## 0. The decision requested
 
-**Approve building prototype D as specified here, after GPT's review.** The rules are the same as for A, B and C:
+**Approve building prototype D as specified here, after GPT's review.** **Granted on 2026-11-24, with amendments A1–A6** (see the changelog). The rules are the same as for A, B and C:
 - the preview runs on localhost only (127.0.0.1:5078);
 - no new dependencies, no spending, no paid inference;
 - site content comes from the labelled snapshot;
@@ -140,8 +156,8 @@ Paths are in `docs/homepage_reforge/prototypes/_src/` at commit `46c0efbaa`. Lin
 | Live-state count | A | `A.html` CSS `26-31` · markup `169-173` · JS `299-303` | merged into the strip's right end |
 | **Masthead / thesis** | **B** | `B.html` CSS `30-36,122-127` · markup `169-178` · JS `248-249` | becomes the hero's left column; CTAs conditional (§5) |
 | Section head with red rule | B | `B.html` CSS `37-41` | heading set in Inter instead of mono (§4) |
-| **Pulse Check card** | **B** | `B.html` CSS `42-60,128-137` · markup `180-193` · JS `298-310`; poster `core.css:137-160` | moves to the hero's right column. LATEST, play and metadata appear only for an authorised episode (§5); the default is the true state |
-| ABSENT card, gate chips | B (A and C similar) | `B.html` CSS `58-60` · JS `298,301-304`; `core.css:157-159` | revised copy; the chips show each gate's real state from the record (none / pending / granted / refused) |
+| **Pulse Check card** | **B** | `B.html` CSS `42-60,128-137` · markup `180-193` · JS `298-310`; poster `core.css:137-160` | moves to the hero's right column. Play and metadata appear only for an authorised episode; LATEST only inside the 36 h window (§5, A4). The default view is the true state. |
+| Unavailable-episode card; gate chips for diagnostics only | B (A and C similar) | `B.html` CSS `58-60` · JS `298,301-304`; `core.css:157-159` | **Public:** "Our next Pulse Check is not yet available." with no gate chips (A1). **`?qa=gates` only:** each gate's real state from the record (none / pending / granted / refused). |
 | **Three developments** | **B** | `B.html` CSS `61-71,138-140` · markup `195-199` · JS `284-286` | three columns on desktop; verified only (§6); excerpts cut at a sentence end; category line hidden until a taxonomy exists (AC6) |
 | **Recent intelligence river** | **B** | `B.html` CSS `72-79,141-145` · markup `203-206` · JS `287-289` | Filed time; verification marker; "new" dot for catch-up |
 | **Network Pulse rail** | **A** | `A.html`:<br>• block strip: CSS `56-63` · markup `210-217` · JS `318-330`<br>• fee ladder: `48-50` · `190-195` · `332-336`<br>• epoch bar: `51-52` · `203-209` · `345-353`<br>• hashrate sparkline: `53-55` · `196-202` · `337-344`<br>• mempool: `218-223` · `354-358` | stacked rail; labels in Inter, values in mono; both times on every item (§7); heights reserved at every breakpoint (A shifts intermittently at 820 px: `06` §6, `A.html:146`) |
@@ -207,16 +223,19 @@ Paths are in `docs/homepage_reforge/prototypes/_src/` at commit `46c0efbaa`. Lin
 | Authorised episode older than 7 days, **and** a verified feature exists | the **alternate verified editorial feature** (§6): image, headline, standfirst, "Sources checked" badge; plus a one-line "Last Pulse Check: <date>" link | no | no | none |
 | Authorised episode older than 7 days, no verified feature | the old episode, with its date | no | yes | from the record |
 | No authorised episode (pending, rejected, withdrawn, invalid or absent), verified feature exists | the alternate verified editorial feature | no | no | none |
-| **No authorised episode and no verified feature: the true state on 2026-11-24** | the **ABSENT card**: the designed poster with no play button; "No publicly authorised episode yet"; one sentence on the three gates; gate chips showing each gate's real state | **no** | **no** | **none** |
+| **No authorised episode and no verified feature: the true state on 2026-11-24** | the **unavailable-episode card** (A1): the designed poster with no play button and "Our next Pulse Check is not yet available.", plus at most one quiet link to the media hub. **No gate chips and no workflow vocabulary** (editorial, Telegram, authorisation). | **no** | **no** | **none** |
 
 **Never, in any state:**
-- a LATEST badge, an active play button, or a title, date or duration token without an authorised record;
+- a LATEST badge outside the 36 h window, even for an authorised episode (A4);
+- an active play button, or a title, date or duration token, without an authorised record;
 - a playlist or channel fallback that has not been verified to exist;
 - A/B/C's ILLUSTRATIVE card. Illustrative records appear only in forced QA states, labelled FIXTURE (§10).
 
+**Gate diagnostics (A1)** appear only under `?qa=gates`, an internal QA state labelled as such. They show each gate's real state from the record and are never part of the public page.
+
 The hero's "Watch Pulse Check" CTA follows the play rule.
 
-**Today** (`07` §2–3): no record grants all three gates, and gates 2 and 3 have no structured record at all. D therefore opens on the ABSENT card, and stays there until a producer exists.
+**Today** (`07` §2–3): no record grants all three gates, and gates 2 and 3 have no structured record at all. D therefore opens on the unavailable-episode card, and stays there until a producer exists.
 
 ## 6. Verified and unverified articles
 
@@ -243,7 +262,7 @@ One record per article, stored in a new table `article_verification` or as `data
 {
   "schema_version": "1.0",
   "article_id": 3878,
-  "content_hash": "sha256 of the article body at verification time",
+  "content_hash": "sha256 of the canonical JSON {headline, excerpt, body, standfirst, image_alt, image_caption} exactly as displayed, at verification time (A3)",
   "status": "verified | disputed | withdrawn",
   "claims": [
     {"text": "the claim as published",
@@ -261,9 +280,10 @@ One record per article, stored in a new table `article_verification` or as `data
 
 An article is **VERIFIED** only if all of the following hold:
 - `status == "verified"`;
+- **`claims` is non-empty and complete** (A3). Every factual assertion in the displayed headline, excerpt and standfirst is in the inventory, plus every factual assertion in the body. An empty array fails, and so does an inventory that covers the body but not the headline;
 - every claim has the verdict `supported` and at least one primary source;
 - `verified_by` and `verified_at` are present;
-- the article's current `content_hash` equals the recorded one. An edit after verification sends it back to UNVERIFIED.
+- the current `content_hash`, computed over the headline, excerpt, body and all displayed editorial text, equals the recorded one. Any edit to displayed text after verification sends the article back to UNVERIFIED.
 
 **Everything else is UNVERIFIED.** `fact_check_passed` and the review-score columns are ignored.
 
@@ -285,6 +305,21 @@ An article is **VERIFIED** only if all of the following hold:
 - disputed or withdrawn: the article is removed from every homepage slot.
 
 **Times.** "Filed HH:MM ET" is Protocol Pulse's time. The source's own publication time is shown only once ingest records it (question I6).
+
+### 6.5 Latest Reporting eligibility (A2)
+
+An "unverified" marker is not permission to amplify an unsafe claim. An item is shown in Latest Reporting, or anywhere on the homepage, only if it passes **all** of these checks; otherwise it is left out:
+
+| Check | Rule | How it is decided |
+|---|---|---|
+| E1 Working source | its `source_url` answers HTTP 200 (redirects followed) on the last check, at most 24 h ago | the ingest pipeline or a scheduled checker writes `source_checked_at` and the status; the homepage reads the result |
+| E2 Bitcoin relevance | the headline and excerpt are about Bitcoin, its network, markets, policy or companies | an editorial relevance flag. Until one exists, a conservative keyword screen of headline plus excerpt, with the result recorded. Today 5 of the 12 newest "Bitcoin" stories were general AI/tech (`01_AUDIT.md` P1-7). |
+| E3 Not known false, disputed or misleading | no `disputed` or `withdrawn` verification record, and not on an editorial block-list | the verification record (§6.2) and a block-list file kept by editorial |
+| E4 Basic claim screening | the headline and excerpt carry no unattributed extraordinary claim (for example a hack, insolvency, arrest, ban or price-manipulation allegation) unless the excerpt names its source | a recorded screening pass upstream (local-first pipeline, no paid inference at request time), with the result stored next to the article |
+
+The checks run upstream. The homepage only reads their stored results, with their times. When a check has no stored result, the item is ineligible: no result, no display.
+
+**In the prototype:** the snapshot carries no such results. D therefore applies a recorded keyword screen for E2 and E4 to the snapshot's headlines and excerpts, and shows each item's eligibility in `?qa=eligibility`. E1 is checked by the QA run (AC3) rather than claimed.
 
 ## 7. Data adapters: polling time vs source freshness, and zero paid inference
 
@@ -340,7 +375,7 @@ For **block-based** metrics, staleness is judged on `polled_at`: a long gap betw
 | Developments and river | at integration: served from the server's last good read, with "as of HH:MM ET" once it is more than 10 min old | "Briefs are unavailable right now", with a link to `/articles`; no stand-in headlines |
 | Amplified | the "checked" time in amber | section hidden |
 | Podcast row | — | hidden |
-| Pulse Check slot | per §5 | ABSENT card |
+| Pulse Check slot | per §5 | unavailable-episode card (no gate chips) |
 | Books | — | hidden at integration when the feed is missing; PLACEHOLDER in the preview |
 | Since You Were Here | — | hidden |
 
@@ -435,7 +470,7 @@ Total: 62 requests, 3,507 KB (`evidence/prod_requests_mobile.json`, captured 202
 
 | ID | Check | Method | Pass |
 |---|---|---|---|
-| D-Q1 | Pulse Check states | `?pulse=` with `approved`, `stale`, `old`, `pending`, `rejected`, `withdrawn`, `invalid` and `absent`, each against a FIXTURE record (labelled), plus the default (the true state) | LATEST, play and metadata appear only for `approved`, `stale` and `old`; every other state shows the feature or the ABSENT card, with no play control; the FIXTURE label is visible |
+| D-Q1 | Pulse Check states | `?pulse=` with `approved`, `stale`, `old`, `pending`, `rejected`, `withdrawn`, `invalid` and `absent`, each against a FIXTURE record (labelled), plus the default (the true state) | **LATEST appears only for `approved`**, an authorised episode ≤ 36 h old (A4). Play and metadata appear for `approved`, `stale` and `old`, and `stale` and `old` are never presented as the latest edition. Every other state shows the feature or the unavailable-episode card, with no play control and no gate chips; gate chips appear only with `?qa=gates`. The FIXTURE label is visible. |
 | D-Q2 | Only verified items are featured | the default view (0 verified, the true state) and `?verify=fixture` | the featured slots hold fixture-verified items only; with 0, the band reads "Latest reporting" with a marker on each item |
 | D-Q3 | State colours | computed style of every state dot under `?demo=mixed` | live is green, stale amber, unavailable a grey ring; no red dot; still distinguishable in a greyscale render |
 | D-Q4 | Two times | DOM check: every `[data-state]` element has a detail naming the source time (or "no timestamp") and the checked time | 100 % |
@@ -446,6 +481,8 @@ Total: 62 requests, 3,507 KB (`evidence/prod_requests_mobile.json`, captured 202
 | D-Q9 | CLS | `cls_probe.py --runs 3` at every viewport | worst < 0.05 |
 | D-Q10 | Use of red | colour scan of state elements, plus a manual review of the contact sheets | red only on brand and warning elements |
 | D-Q11 | Navigation and books | every `href` | nav link set unchanged; books link only to Book Terminal routes |
+| D-Q12 | Eligibility (A2) | `?qa=eligibility` lists every candidate article with its E1–E4 results | items that fail any check, or have no recorded result, do not appear |
+| D-Q13 | No workflow vocabulary in public | text search of the default view and every non-`qa` state for "editorial approval", "Telegram", "authoriz" and "gate" | 0 hits outside `?qa=` states (A1) |
 
 **Deliverables once approved:**
 - `prototypes/D/index.html` and its sources;
@@ -460,14 +497,14 @@ Scale: about one session (an estimate).
 
 **Needed to build D.** Unanswered questions take the recommended default.
 
-| # | Question | Recommended default |
+| # | Question | Decision |
 |---|---|---|
-| B1 | Desktop order below the developments: the river with a Network Pulse rail (§2.1), or Network Pulse as a full-width band first? | river with rail |
-| B2 | Pulse Check thresholds: LATEST for ≤ 36 h; the feature takes the slot after 7 days | as stated |
-| B3 | 24 h price change: neutral arrows, or green / red? | neutral |
-| B4 | Signal Engine on the homepage? | no (terminal only) |
-| B5 | Lightning capacity? | no (L9) |
-| B6 | Since You Were Here: a 30 min to 30 day window; items are new briefs, new Pulse Check, blocks found, BTC change | as stated |
+| B1 | Desktop order below the developments: the river with a Network Pulse rail (§2.1), or Network Pulse as a full-width band first? | **river with rail** (accepted by the owner, 2026-11-24) |
+| B2 | Pulse Check thresholds: LATEST for ≤ 36 h; the feature takes the slot after 7 days | **as stated** (accepted) |
+| B3 | 24 h price change: neutral arrows, or green / red? | **neutral** (accepted) |
+| B4 | Signal Engine on the homepage? | **no**, terminal only (accepted) |
+| B5 | Lightning capacity? | **no** (accepted; L9) |
+| B6 | Since You Were Here: a 30 min to 30 day window; items are new briefs, new Pulse Check, blocks found, BTC change | **as stated** (accepted) |
 
 **Needed before integration** (these do not block the prototype):
 
