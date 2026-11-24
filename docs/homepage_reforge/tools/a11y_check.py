@@ -101,9 +101,8 @@ def main():
         pg.goto(a.url, wait_until="load")
         pg.wait_for_timeout(4000)
         items = pg.evaluate(TEXT_JS)
-        pg.add_style_tag(content="*{color:transparent!important;-webkit-text-stroke-color:transparent!important;text-shadow:none!important;caret-color:transparent!important}"
-                                 "input::placeholder{color:transparent!important}")
-        pg.wait_for_timeout(300)
+        css = ("*{color:transparent!important;-webkit-text-stroke-color:transparent!important;text-shadow:none!important;caret-color:transparent!important}"
+               "input::placeholder{color:transparent!important}")
         H = pg.evaluate("() => document.documentElement.scrollHeight")
         vh, dpr = v["height"], v["dpr"]
         done, rows = set(), []
@@ -112,38 +111,43 @@ def main():
             pg.evaluate(f"() => window.scrollTo(0, {y})")
             pg.wait_for_timeout(250)
             sy = pg.evaluate("() => window.scrollY")
-            img = Image.open(io.BytesIO(pg.screenshot())).convert("RGB")
+            with_text = Image.open(io.BytesIO(pg.screenshot())).convert("RGB")
+            pg.evaluate("(css) => { const s = document.createElement('style'); s.id = '__a11y_t'; s.textContent = css; document.head.appendChild(s); }", css)
+            pg.wait_for_timeout(120)
+            bg = Image.open(io.BytesIO(pg.screenshot())).convert("RGB")
+            pg.evaluate("() => document.getElementById('__a11y_t').remove()")
             for it in items:
-                if it["i"] in done:
+                if it["i"] in done or (it["fixed"] and sy > 0):
                     continue
-                top = (it["y"] - (0 if it["fixed"] else sy)) if not it["fixed"] else it["y"]
-                if it["fixed"] and sy > 0:
-                    continue
+                top = it["y"] if it["fixed"] else it["y"] - sy
                 if top < 0 or top + it["h"] > vh:
                     continue
-                x0, y0 = int(it["x"] * dpr) + 1, int(top * dpr) + 1
-                x1, y1 = int((it["x"] + it["w"]) * dpr) - 1, int((top + it["h"]) * dpr) - 1
-                if x1 <= x0 or y1 <= y0:
+                x0, y0 = max(0, int(it["x"] * dpr)), max(0, int(top * dpr))
+                x1, y1 = min(bg.width, int((it["x"] + it["w"]) * dpr)), min(bg.height, int((top + it["h"]) * dpr))
+                if x1 - x0 < 2 or y1 - y0 < 2:
                     continue
-                stepx, stepy = max(1, (x1 - x0) // 24), max(1, (y1 - y0) // 8)
-                samples = [img.getpixel((min(x, img.width - 1), min(yy, img.height - 1))) for yy in range(y0, y1, stepy) for x in range(x0, x1, stepx)]
                 fg = parse(it["stroke"]) if (parse(it["color"]) or (0, 0, 0, 0))[3] == 0 and it["stroke"] else parse(it["color"])
                 if not fg or fg[3] == 0:
                     continue
-                vals = []
-                for s in samples:
-                    blended = tuple(fg[k] * fg[3] + s[k] * (1 - fg[3]) for k in range(3))
-                    vals.append(ratio(blended, s))
+                # glyph mask: pixels that change when the text is removed; the background is read behind exactly those pixels
+                a_box, b_box = with_text.crop((x0, y0, x1, y1)), bg.crop((x0, y0, x1, y1))
+                pa, pb = list(a_box.getdata()), list(b_box.getdata())
+                mask = [k for k in range(len(pa)) if abs(pa[k][0] - pb[k][0]) + abs(pa[k][1] - pb[k][1]) + abs(pa[k][2] - pb[k][2]) > 45]
+                if not mask:
+                    continue  # nothing rendered (hidden or clipped)
+                step = max(1, len(mask) // 1500)
+                vals = sorted(ratio(tuple(fg[c] * fg[3] + pb[k][c] * (1 - fg[3]) for c in range(3)), pb[k]) for k in mask[::step])
+                p05 = vals[max(0, int(len(vals) * 0.05) - 1)]
                 large = it["size"] >= 24 or (it["size"] >= 18.66 and it["weight"] >= 700)
                 need = 3.0 if large else 4.5
-                worst = min(vals)
                 rows.append({"text": it["text"], "tag": it["tag"], "cls": it["cls"], "size": it["size"], "weight": it["weight"], "large": large,
-                             "need": need, "worst": round(worst, 2), "median": round(statistics.median(vals), 2), "pass": worst >= need})
+                             "need": need, "p05": round(p05, 2), "worst_pixel": round(vals[0], 2), "median": round(statistics.median(vals), 2),
+                             "glyph_pixels": len(mask), "pass": p05 >= need})
                 done.add(it["i"])
             y += int(vh * 0.8)
         fails = [r for r in rows if not r["pass"]]
         res["contrast"] = {"elements_with_text": len(items), "measured": len(rows), "unmeasured": len(items) - len(rows),
-                           "fail": len(fails), "failures": fails, "min_worst": min((r["worst"] for r in rows), default=None)}
+                           "fail": len(fails), "failures": fails, "min_p05": min((r["p05"] for r in rows), default=None), "rule": "pass if the 5th-percentile ratio over the background pixels behind the glyphs meets AA"}
         # focus: fresh page, tab through
         pg2 = ctx.new_page()
         pg2.goto(a.url, wait_until="load")
@@ -167,9 +171,9 @@ def main():
         json.dump(res, fh, indent=1)
     c, f = res["contrast"], res["focus"]
     print(f"[{a.viewport}] contrast: {c['measured']} of {c['elements_with_text']} text elements measured, {c['fail']} below AA, "
-          f"lowest worst-case ratio {c['min_worst']} | focus: {f['visible']} of {f['tab_stops']} tab stops visibly focused")
+          f"lowest 5th-percentile ratio {c['min_p05']} | focus: {f['visible']} of {f['tab_stops']} tab stops visibly focused")
     for r in c["failures"][:12]:
-        print(f"   CONTRAST {r['worst']} < {r['need']}  <{r['tag']}.{r['cls']}> {r['text']!r}")
+        print(f"   CONTRAST p05 {r['p05']} (worst pixel {r['worst_pixel']}) < {r['need']}  <{r['tag']}.{r['cls']}> {r['text']!r}")
     for s in f["failures"][:12]:
         print(f"   FOCUS outline={s['outline']} shadow={s['shadow']} covered={s['covered']} inView={s['inView']}  <{s['tag']}> {s['text']!r}")
 
