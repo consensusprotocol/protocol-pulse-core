@@ -1,0 +1,40 @@
+START 2026-11-24 17:44:08 EST
+[D:mobile] dcl=109ms load=256ms fcp=732ms lcp=732ms cls=0 req=25 bytes=314,463 console_errors=0 page_errors=0 overflow=0px overflow_after_scroll=0px taps<44=0 vp=[1170, 2532] vp_ok=True nonblank=True full=[1170, 13374](device) full_ok=True
+[D:se] dcl=336ms load=756ms fcp=440ms lcp=832ms cls=0.069 req=25 bytes=314,438 console_errors=0 page_errors=0 overflow=0px overflow_after_scroll=0px taps<44=0 vp=[750, 1334] vp_ok=True nonblank=True full=[750, 9138](device) full_ok=True
+[D:ipad] dcl=280ms load=601ms fcp=480ms lcp=708ms cls=0 req=25 bytes=314,060 console_errors=0 page_errors=0 overflow=0px overflow_after_scroll=0px taps<44=0 vp=[1640, 2360] vp_ok=True nonblank=True full=[1640, 9894](device) full_ok=True
+[D:desktop] dcl=253ms load=722ms fcp=456ms lcp=912ms cls=0.0048 req=25 bytes=314,462 console_errors=0 page_errors=0 overflow=0px overflow_after_scroll=0px taps<44=0 vp=[1440, 900] vp_ok=True nonblank=True full=[1440, 3615](device) full_ok=True
+[D:desktop_xl] dcl=529ms load=958ms fcp=960ms lcp=1436ms cls=0.0058 req=25 bytes=314,083 console_errors=0 page_errors=0 overflow=0px overflow_after_scroll=0px taps<44=0 vp=[1920, 1080] vp_ok=True nonblank=True full=[1920, 3615](device) full_ok=True
+metrics -> /home/ultron/worktrees/homepage-reforge/docs/homepage_reforge/screenshots/D/metrics.json
+[D:mobile_4g] dcl=506ms load=1583ms fcp=1004ms lcp=1712ms cls=0.0393 req=25 bytes=314,097 console_errors=0 page_errors=0 overflow=0px overflow_after_scroll=0px taps<44=0 vp=[1170, 2532] vp_ok=True nonblank=True full=[1170, 13374](device) full_ok=True
+metrics -> /home/ultron/worktrees/homepage-reforge/docs/homepage_reforge/screenshots/D/metrics.json
+[D_no_episode:mobile] dcl=164ms load=593ms fcp=672ms lcp=672ms cls=0 req=25 bytes=314,077 console_errors=0 page_errors=0 overflow=0px overflow_after_scroll=0px taps<44=0 vp=[1170, 2532] vp_ok=True nonblank=True full=[1170, 13374](device) full_ok=True
+[D_no_episode:desktop] dcl=274ms load=716ms fcp=516ms lcp=840ms cls=0.0041 req=25 bytes=314,518 console_errors=0 page_errors=0 overflow=0px overflow_after_scroll=0px taps<44=0 vp=[1440, 900] vp_ok=True nonblank=True full=[1440, 3615](device) full_ok=True
+metrics -> ../screenshots/states/D_no_episode/metrics.json
+[D_authorized_fresh:mobile] dcl=187ms load=585ms fcp=640ms lcp=968ms cls=0 req=25 bytes=314,093 console_errors=0 page_errors=0 overflow=0px overflow_after_scroll=0px taps<44=0 vp=[1170, 2532] vp_ok=True nonblank=True full=[1170, 13374](device) full_ok=True
+[D_authorized_fresh:desktop] dcl=396ms load=890ms fcp=652ms lcp=1344ms cls=0.0033 req=25 bytes=314,478 console_errors=0 page_errors=0 overflow=0px overflow_after_scroll=0px taps<44=0 vp=[1440, 900] vp_ok=True nonblank=True full=[1440, 3615](device) full_ok=True
+metrics -> ../screenshots/states/D_authorized_fresh/metrics.json
+[D_stale_episode:mobile] dcl=149ms load=277ms fcp=316ms lcp=556ms cls=0 req=25 bytes=314,098 console_errors=0 page_errors=0 overflow=0px overflow_after_scroll=0px taps<44=0 vp=[1170, 2532] vp_ok=True nonblank=True full=[1170, 13374](device) full_ok=True
+[D_stale_episode:desktop] dcl=251ms load=624ms fcp=512ms lcp=820ms cls=0.005 req=25 bytes=314,106 console_errors=0 page_errors=0 overflow=0px overflow_after_scroll=0px taps<44=0 vp=[1440, 900] vp_ok=True nonblank=True full=[1440, 3615](device) full_ok=True
+metrics -> ../screenshots/states/D_stale_episode/metrics.json
+[D_old_episode:mobile] dcl=158ms load=734ms fcp=772ms lcp=772ms cls=0 req=25 bytes=314,478 console_errors=0 page_errors=0 overflow=0px overflow_after_scroll=0px taps<44=0 vp=[1170, 2532] vp_ok=True nonblank=True full=[1170, 13374](device) full_ok=True
+[D_old_episode:desktop] dcl=236ms load=809ms fcp=472ms lcp=988ms cls=0.0049 req=25 bytes=314,124 console_errors=0 page_errors=0 overflow=0px overflow_after_scroll=0px taps<44=0 vp=[1440, 900] vp_ok=True nonblank=True full=[1440, 3615](device) full_ok=True
+metrics -> ../screenshots/states/D_old_episode/metrics.json
+[D_all_unavailable:mobile] dcl=147ms load=739ms fcp=712ms lcp=712ms cls=0 req=17 bytes=265,589 console_errors=0 page_errors=0 overflow=0px overflow_after_scroll=0px taps<44=0 vp=[1170, 2532] vp_ok=True nonblank=True full=[1170, 12831](device) full_ok=True
+[D_all_unavailable:desktop] dcl=269ms load=695ms fcp=492ms lcp=940ms cls=0.0042 req=17 bytes=265,537 console_errors=0 page_errors=0 overflow=0px overflow_after_scroll=0px taps<44=0 vp=[1440, 900] vp_ok=True nonblank=True full=[1440, 3544](device) full_ok=True
+metrics -> ../screenshots/states/D_all_unavailable/metrics.json
+[D_mixed_data:mobile] dcl=114ms load=252ms fcp=524ms lcp=524ms cls=0.0001 req=22 bytes=311,033 console_errors=0 page_errors=0 overflow=0px overflow_after_scroll=0px taps<44=0 vp=[1170, 2532] vp_ok=True nonblank=True full=[1170, 13191](device) full_ok=True
+[D_mixed_data:desktop] dcl=253ms load=659ms fcp=444ms lcp=844ms cls=0.0042 req=22 bytes=310,658 console_errors=0 page_errors=0 overflow=0px overflow_after_scroll=0px taps<44=0 vp=[1440, 900] vp_ok=True nonblank=True full=[1440, 3549](device) full_ok=True
+metrics -> ../screenshots/states/D_mixed_data/metrics.json
+[D_sywh_populated:mobile] dcl=167ms load=835ms fcp=464ms lcp=928ms cls=0 req=25 bytes=314,109 console_errors=0 page_errors=0 overflow=0px overflow_after_scroll=0px taps<44=0 vp=[1170, 2532] vp_ok=True nonblank=True full=[1170, 13671](device) full_ok=True
+[D_sywh_populated:desktop] dcl=331ms load=676ms fcp=224ms lcp=532ms cls=0.0089 req=25 bytes=314,450 console_errors=0 page_errors=0 overflow=0px overflow_after_scroll=0px taps<44=0 vp=[1440, 900] vp_ok=True nonblank=True full=[1440, 3615](device) full_ok=True
+metrics -> ../screenshots/states/D_sywh_populated/metrics.json
+[D_gates_diagnostics:mobile] dcl=161ms load=637ms fcp=656ms lcp=708ms cls=0 req=25 bytes=314,050 console_errors=0 page_errors=0 overflow=0px overflow_after_scroll=0px taps<44=0 vp=[1170, 2532] vp_ok=True nonblank=True full=[1170, 14295](device) full_ok=True
+[D_gates_diagnostics:desktop] dcl=294ms load=760ms fcp=504ms lcp=900ms cls=0.004 req=25 bytes=314,192 console_errors=0 page_errors=0 overflow=0px overflow_after_scroll=0px taps<44=0 vp=[1440, 900] vp_ok=True nonblank=True full=[1440, 3868](device) full_ok=True
+metrics -> ../screenshots/states/D_gates_diagnostics/metrics.json
+[D_verified_fixture:mobile] dcl=160ms load=769ms fcp=596ms lcp=596ms cls=0 req=24 bytes=301,951 console_errors=0 page_errors=0 overflow=0px overflow_after_scroll=0px taps<44=0 vp=[1170, 2532] vp_ok=True nonblank=True full=[1170, 15060](device) full_ok=True
+[D_verified_fixture:desktop] dcl=350ms load=1077ms fcp=604ms lcp=1200ms cls=0.0193 req=24 bytes=301,979 console_errors=0 page_errors=0 overflow=0px overflow_after_scroll=0px taps<44=0 vp=[1440, 900] vp_ok=True nonblank=True full=[1440, 3428](device) full_ok=True
+metrics -> ../screenshots/states/D_verified_fixture/metrics.json
+[D_eligibility:mobile] dcl=107ms load=600ms fcp=652ms lcp=652ms cls=0 req=25 bytes=313,813 console_errors=0 page_errors=0 overflow=0px overflow_after_scroll=0px taps<44=0 vp=[1170, 2532] vp_ok=True nonblank=True full=[390, 6364](css) full_ok=True
+[D_eligibility:desktop] dcl=355ms load=717ms fcp=292ms lcp=292ms cls=0.0036 req=25 bytes=313,835 console_errors=0 page_errors=0 overflow=0px overflow_after_scroll=0px taps<44=0 vp=[1440, 900] vp_ok=True nonblank=True full=[1440, 4570](device) full_ok=True
+metrics -> ../screenshots/states/D_eligibility/metrics.json
+END 2026-11-24 17:50:08 EST

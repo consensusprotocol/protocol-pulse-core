@@ -11,6 +11,16 @@
 
 The termination is recorded as facts and timing only, with no attribution: `LESSONS.md` L16, evidence in `evidence/incident_2026-11-24_1600/`.
 
+## Update: owner authorisation following GPT review (2026-11-24)
+
+| Step | Result | Commit |
+|---|---|---|
+| **0. tmux cleanup diff** (time-critical) | `OPS_TMUX_CLEANUP_DIFF.md` and `ops/tmux_cleanup_keep_authorized.patch`: a one-line `KEEP_SESSIONS` addition (`^homepage_reforge$`, `^homepage_preview$`, `^book_terminal`).<br>Dry run at 17:25 ET: unpatched, `homepage_reforge` and `homepage_preview` WOULD_KILL; patched, both kept, and no other decision changes.<br>`bash -n` and `git apply --check` OK. **Not applied to production**: the operator applies it after owner sign-off. | `18d3ce1c1` |
+| **Brief amendments** | `08` changelog: A1–A6 applied (no public gate chips; Latest Reporting eligibility; complete claim inventory and a hash over all displayed text; LATEST only ≤ 36 h; composition, budget and zero inference kept); B1–B6 accepted.<br>`SECURITY_FLAG_TURNSTILE.md` remediation amended (double opt-in withholds enrolment and marketing; separate confirmation rate limits; a coordinated fail-closed rollout with rollback).<br>`EVIDENCE_RETENTION.md` proposal written. | `043450001` |
+| **Prototype D build** | `prototypes/D/index.html`, built from `_src/D.html` with forked `core_d.*` and `icons_d.svg`; A/B/C byte-identical. Eligibility screen in `prototypes/_data/eligibility.json`. | `a6edaca3d` (WIP before QA) and the QA commit |
+
+{{D_STATUS}}
+
 ## P0 / P1 findings (full evidence in `01_AUDIT.md`)
 
 **First, a correction to the brief.** Production serves the **repo-root** `templates/` and `static/` (`core/app.py:43`, since `59be4cf44`, 2026-03-24). `core/templates` and `core/static` are retired copies. The homepage is `templates/index.html` (1,355 lines).
@@ -135,8 +145,10 @@ The commit that adds this report, `08`, `SECURITY_FLAG_TURNSTILE.md` and the res
 | Approval | Why |
 |---|---|
 | **Push** of `homepage-reforge` (incl. ~111.3 MB of PNG screenshots) | experimental commits stay local until approved |
-| **GPT review of the D specification** | Amendment 3: `08` goes to GPT for an independent review before any build |
-| **Prototype D build** | owner approval after that review (`08` §0). D is not built. |
+| ~~GPT review of the D specification~~ | done: owner authorisation following GPT review, 2026-11-24 |
+| ~~Prototype D build~~ | done: built and QA'd (`09_D_QA.md`). **Integration of D needs separate authorisation.** |
+| **Apply the tmux cleanup patch** | `OPS_TMUX_CLEANUP_DIFF.md`: the operator applies it after owner sign-off. Until then, every even-hour run applies the old rules to `homepage_reforge` and `homepage_preview`. |
+| **Evidence retention** | `EVIDENCE_RETENTION.md`: a proposal; nothing deleted, no history rewritten |
 | **Shared-file changes** | `templates/base.html`, `static/css/pp-*.css`, `static/js/main.js`, `core/routes_pages.py` (conflicts with Book Terminal), `core/routes_helpers.py`: written proposals in `02` §3, `05`, `08` §8 (Bootstrap, the duplicate `pp-main.css`) |
 | **Cross-LLM spend** | `03_PRODUCT_AUDIT.md`: the automated run was NOT RUN; the chat-based packet is ready. Also required before any merge (`CROSS_LLM_AUDIT_LAW.md`). |
 | **Security fix and verification** | `SECURITY_FLAG_TURNSTILE.md` §3–4: an independent verification, then a fix by the owner or a security reviewer |

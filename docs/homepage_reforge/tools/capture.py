@@ -366,7 +366,7 @@ def build_sheet(names, vkey, kind, out_path, col_w):
     for i, (n, im) in enumerate(cols):
         x = gutter + i * (col_w + gutter)
         label = {"current": "CURRENT (production)", "A": "A  INTELLIGENCE TERMINAL",
-                 "B": "B  CINEMATIC NEWSROOM", "C": "C  SOVEREIGN SUPERAPP"}.get(n, n)
+                 "B": "B  CINEMATIC NEWSROOM", "C": "C  SOVEREIGN SUPERAPP", "D": "D  LIVING NEWSROOM"}.get(n, n)
         d.text((x, 18), label, fill=(220, 38, 38) if n != "current" else (200, 200, 200), font=f)
         sheet.paste(im.crop((0, 0, im.width, min(im.height, max_h))), (x, head))
     out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -379,7 +379,7 @@ def cmd_sheets(a):
     for set_str in a.sets:
         names = [s.strip() for s in set_str.split(",") if s.strip()]
         tag = "_".join(names)
-        for vkey in VIEWPORTS:
+        for vkey in [k for k in VIEWPORTS if not a.viewports or k in a.viewports.split(",")]:
             for kind in ("viewport", "full"):
                 out = SHOTS / "contact" / f"{vkey}_{kind}__{tag}.png"
                 size = build_sheet(names, vkey, kind, out, col_w[vkey] if kind == "viewport" else min(col_w[vkey], 720))
@@ -417,6 +417,7 @@ def main():
     s.add_argument("--out", default=None)
     sh = sub.add_parser("sheets")
     sh.add_argument("--sets", nargs="+", default=["A,B,C", "current,A,B,C"])
+    sh.add_argument("--viewports", default=None, help="comma list; default every viewport")
     sub.add_parser("verify")
     a = ap.parse_args()
     if a.cmd == "shoot":

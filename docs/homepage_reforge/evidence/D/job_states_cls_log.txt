@@ -1,0 +1,26 @@
+default                            mobile  latest=False play=False cta=False gates=0 qa=False una=True  fixture=False dev='Latest reporting' v=0 u=3 vocab=0 mono_bad=0 notelig=0 sywh=''
+default                            desktop latest=False play=False cta=False gates=0 qa=False una=True  fixture=False dev='Latest reporting' v=0 u=3 vocab=0 mono_bad=0 notelig=0 sywh=''
+pulse=absent                       desktop latest=False play=False cta=False gates=0 qa=False una=True  fixture=False dev='Latest reporting' v=0 u=3 vocab=0 mono_bad=0 notelig=0 sywh=''
+pulse=approved                     desktop latest=True  play=True  cta=True  gates=0 qa=False una=False fixture=True  dev='Latest reporting' v=0 u=3 vocab=0 mono_bad=0 notelig=0 sywh=''
+pulse=stale                        desktop latest=False play=True  cta=True  gates=0 qa=False una=False fixture=True  dev='Latest reporting' v=0 u=3 vocab=1 mono_bad=0 notelig=0 sywh=''
+pulse=old                          desktop latest=False play=True  cta=True  gates=0 qa=False una=False fixture=True  dev='Latest reporting' v=0 u=3 vocab=1 mono_bad=0 notelig=0 sywh=''
+pulse=pending                      desktop latest=False play=False cta=False gates=0 qa=False una=True  fixture=False dev='Latest reporting' v=0 u=3 vocab=0 mono_bad=0 notelig=0 sywh=''
+pulse=rejected                     desktop latest=False play=False cta=False gates=0 qa=False una=True  fixture=False dev='Latest reporting' v=0 u=3 vocab=0 mono_bad=0 notelig=0 sywh=''
+pulse=withdrawn                    desktop latest=False play=False cta=False gates=0 qa=False una=True  fixture=False dev='Latest reporting' v=0 u=3 vocab=0 mono_bad=0 notelig=0 sywh=''
+pulse=invalid                      desktop latest=False play=False cta=False gates=0 qa=False una=True  fixture=False dev='Latest reporting' v=0 u=3 vocab=0 mono_bad=0 notelig=0 sywh=''
+pulse=old&verify=fixture           desktop latest=False play=False cta=False gates=0 qa=False una=False fixture=True  dev='The Intelligence Brief' v=3 u=0 vocab=0 mono_bad=0 notelig=0 sywh=''
+verify=fixture                     desktop latest=False play=False cta=False gates=0 qa=False una=False fixture=True  dev='The Intelligence Brief' v=3 u=0 vocab=0 mono_bad=0 notelig=0 sywh=''
+qa=gates                           desktop latest=False play=False cta=False gates=0 qa=True  una=True  fixture=False dev='Latest reporting' v=0 u=3 vocab=0 mono_bad=0 notelig=0 sywh=''
+qa=eligibility                     desktop latest=False play=False cta=False gates=0 qa=True  una=True  fixture=False dev='Latest reporting' v=0 u=3 vocab=0 mono_bad=0 notelig=0 sywh=''
+demo=mixed                         desktop latest=False play=False cta=False gates=0 qa=False una=True  fixture=False dev='Latest reporting' v=0 u=3 vocab=0 mono_bad=0 notelig=0 sywh=''
+demo=unavailable                   desktop latest=False play=False cta=False gates=0 qa=False una=True  fixture=False dev='Latest reporting' v=0 u=3 vocab=0 mono_bad=0 notelig=0 sywh=''
+sywh first visit                   mobile  latest=False play=False cta=False gates=0 qa=False una=True  fixture=False dev='Latest reporting' v=0 u=3 vocab=0 mono_bad=0 notelig=0 sywh=''
+sywh returning <30 min             mobile  latest=False play=False cta=False gates=0 qa=False una=True  fixture=False dev='Latest reporting' v=0 u=3 vocab=0 mono_bad=0 notelig=0 sywh=''
+sywh returning 2 h (live)          mobile  latest=False play=False cta=False gates=0 qa=False una=True  fixture=False dev='Latest reporting' v=0 u=3 vocab=0 mono_bad=0 notelig=0 sywh='Since 15:51 ET · 15 blocks found · BTC ▲ 0.8%'
+sywh seeded (?demo=returning)      mobile  latest=False play=False cta=False gates=0 qa=False una=True  fixture=False dev='Latest reporting' v=0 u=3 vocab=0 mono_bad=0 notelig=0 sywh='Since 15:33 ET · 15 blocks found · BTC ▲ 0.9%\nQA seed: previ'
+sywh 2 h, metrics forced STALE     mobile  latest=False play=False cta=False gates=0 qa=False una=True  fixture=False dev='Latest reporting' v=0 u=3 vocab=0 mono_bad=0 notelig=0 sywh='Since 15:52 ET · nothing new to report yet'
+mobile: worst CLS over 3 loads: 0.0
+se: worst CLS over 3 loads: 0.0
+ipad: worst CLS over 3 loads: 0.0032
+desktop: worst CLS over 3 loads: 0.0035
+desktop_xl: worst CLS over 3 loads: 0.0062

@@ -1,0 +1,12 @@
+built screenshots/contact/mobile_viewport__current_B_D.png (1851, 1354)
+built screenshots/contact/mobile_full__current_B_D.png (1851, 14088)
+built screenshots/contact/desktop_viewport__current_B_D.png (2976, 688)
+built screenshots/contact/desktop_full__current_B_D.png (2256, 3761)
+built screenshots/contact/mobile_viewport__A_B_C_D.png (2460, 1354)
+built screenshots/contact/mobile_full__A_B_C_D.png (2460, 7324)
+built screenshots/contact/desktop_viewport__A_B_C_D.png (3960, 688)
+built screenshots/contact/desktop_full__A_B_C_D.png (3000, 1906)
+OK  states/D_verified_fixture/desktop_viewport.png [1440, 900] sd=41.26 console_errors=0 page_errors=0
+OK  states/D_verified_fixture/desktop_full.png [1440, 3428] sd=40.01 console_errors=0 page_errors=0
+verify: PASS
+manifest: 52 files, 49.9 MB -> ../evidence/D/MANIFEST.json
