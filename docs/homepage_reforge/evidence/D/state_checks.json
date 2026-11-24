@@ -1,5 +1,5 @@
 {
- "checked_at_et": "2026-11-24 17:52:17 EST",
+ "checked_at_et": "2026-11-24 17:57:27 EST",
  "cases": [
   {
    "latest": false,
@@ -88,13 +88,13 @@
     }
    ],
    "details": [
-    "BTC / USD \u2014 https://mempool.space/api/v1/prices \u2014 source time 17:45 ET \u2014 checked 17:50 ET",
-    "BTC price 24 h ago \u2014 https://mempool.space/api/v1/historical-price \u2014 a reference price from 24 h ago; freshness judged on the check time \u2014 checked 17:50 ET",
-    "Latest blocks \u2014 https://mempool.space/api/v1/blocks \u2014 freshness judged on the check time (blocks arrive irregularly) \u2014 checked 17:50 ET",
-    "Next-block fees \u2014 https://mempool.space/api/v1/fees/recommended \u2014 the source gives no timestamp for this value \u2014 checked 17:50 ET",
-    "Hashrate (estimate) \u2014 https://mempool.space/api/v1/mining/hashrate/1m \u2014 the source gives no timestamp for this value \u2014 checked 17:50 ET",
-    "Difficulty epoch \u2014 https://mempool.space/api/v1/difficulty-adjustment \u2014 the source gives no timestamp for this value \u2014 checked 17:50 ET",
-    "Mempool backlog \u2014 https://mempool.space/api/mempool \u2014 the source gives no timestamp for this value \u2014 checked 17:50 ET"
+    "BTC / USD \u2014 https://mempool.space/api/v1/prices \u2014 source time 17:50 ET \u2014 checked 17:55 ET",
+    "BTC price 24 h ago \u2014 https://mempool.space/api/v1/historical-price \u2014 a reference price from 24 h ago; freshness judged on the check time \u2014 checked 17:55 ET",
+    "Latest blocks \u2014 https://mempool.space/api/v1/blocks \u2014 freshness judged on the check time (blocks arrive irregularly) \u2014 checked 17:55 ET",
+    "Next-block fees \u2014 https://mempool.space/api/v1/fees/recommended \u2014 the source gives no timestamp for this value \u2014 checked 17:55 ET",
+    "Hashrate (estimate) \u2014 https://mempool.space/api/v1/mining/hashrate/1m \u2014 the source gives no timestamp for this value \u2014 checked 17:55 ET",
+    "Difficulty epoch \u2014 https://mempool.space/api/v1/difficulty-adjustment \u2014 the source gives no timestamp for this value \u2014 checked 17:55 ET",
+    "Mempool backlog \u2014 https://mempool.space/api/mempool \u2014 the source gives no timestamp for this value \u2014 checked 17:55 ET"
    ],
    "mono": [],
    "vocab": [],
@@ -226,13 +226,13 @@
     }
    ],
    "details": [
-    "BTC / USD \u2014 https://mempool.space/api/v1/prices \u2014 source time 17:45 ET \u2014 checked 17:50 ET",
-    "BTC price 24 h ago \u2014 https://mempool.space/api/v1/historical-price \u2014 a reference price from 24 h ago; freshness judged on the check time \u2014 checked 17:50 ET",
-    "Latest blocks \u2014 https://mempool.space/api/v1/blocks \u2014 freshness judged on the check time (blocks arrive irregularly) \u2014 checked 17:50 ET",
-    "Next-block fees \u2014 https://mempool.space/api/v1/fees/recommended \u2014 the source gives no timestamp for this value \u2014 checked 17:50 ET",
-    "Hashrate (estimate) \u2014 https://mempool.space/api/v1/mining/hashrate/1m \u2014 the source gives no timestamp for this value \u2014 checked 17:50 ET",
-    "Difficulty epoch \u2014 https://mempool.space/api/v1/difficulty-adjustment \u2014 the source gives no timestamp for this value \u2014 checked 17:50 ET",
-    "Mempool backlog \u2014 https://mempool.space/api/mempool \u2014 the source gives no timestamp for this value \u2014 checked 17:50 ET"
+    "BTC / USD \u2014 https://mempool.space/api/v1/prices \u2014 source time 17:50 ET \u2014 checked 17:55 ET",
+    "BTC price 24 h ago \u2014 https://mempool.space/api/v1/historical-price \u2014 a reference price from 24 h ago; freshness judged on the check time \u2014 checked 17:55 ET",
+    "Latest blocks \u2014 https://mempool.space/api/v1/blocks \u2014 freshness judged on the check time (blocks arrive irregularly) \u2014 checked 17:55 ET",
+    "Next-block fees \u2014 https://mempool.space/api/v1/fees/recommended \u2014 the source gives no timestamp for this value \u2014 checked 17:55 ET",
+    "Hashrate (estimate) \u2014 https://mempool.space/api/v1/mining/hashrate/1m \u2014 the source gives no timestamp for this value \u2014 checked 17:55 ET",
+    "Difficulty epoch \u2014 https://mempool.space/api/v1/difficulty-adjustment \u2014 the source gives no timestamp for this value \u2014 checked 17:55 ET",
+    "Mempool backlog \u2014 https://mempool.space/api/mempool \u2014 the source gives no timestamp for this value \u2014 checked 17:55 ET"
    ],
    "mono": [],
    "vocab": [],
@@ -364,13 +364,13 @@
     }
    ],
    "details": [
-    "BTC / USD \u2014 https://mempool.space/api/v1/prices \u2014 source time 17:45 ET \u2014 checked 17:50 ET",
-    "BTC price 24 h ago \u2014 https://mempool.space/api/v1/historical-price \u2014 a reference price from 24 h ago; freshness judged on the check time \u2014 checked 17:50 ET",
-    "Latest blocks \u2014 https://mempool.space/api/v1/blocks \u2014 freshness judged on the check time (blocks arrive irregularly) \u2014 checked 17:50 ET",
-    "Next-block fees \u2014 https://mempool.space/api/v1/fees/recommended \u2014 the source gives no timestamp for this value \u2014 checked 17:50 ET",
-    "Hashrate (estimate) \u2014 https://mempool.space/api/v1/mining/hashrate/1m \u2014 the source gives no timestamp for this value \u2014 checked 17:50 ET",
-    "Difficulty epoch \u2014 https://mempool.space/api/v1/difficulty-adjustment \u2014 the source gives no timestamp for this value \u2014 checked 17:50 ET",
-    "Mempool backlog \u2014 https://mempool.space/api/mempool \u2014 the source gives no timestamp for this value \u2014 checked 17:50 ET"
+    "BTC / USD \u2014 https://mempool.space/api/v1/prices \u2014 source time 17:50 ET \u2014 checked 17:55 ET",
+    "BTC price 24 h ago \u2014 https://mempool.space/api/v1/historical-price \u2014 a reference price from 24 h ago; freshness judged on the check time \u2014 checked 17:55 ET",
+    "Latest blocks \u2014 https://mempool.space/api/v1/blocks \u2014 freshness judged on the check time (blocks arrive irregularly) \u2014 checked 17:55 ET",
+    "Next-block fees \u2014 https://mempool.space/api/v1/fees/recommended \u2014 the source gives no timestamp for this value \u2014 checked 17:55 ET",
+    "Hashrate (estimate) \u2014 https://mempool.space/api/v1/mining/hashrate/1m \u2014 the source gives no timestamp for this value \u2014 checked 17:55 ET",
+    "Difficulty epoch \u2014 https://mempool.space/api/v1/difficulty-adjustment \u2014 the source gives no timestamp for this value \u2014 checked 17:55 ET",
+    "Mempool backlog \u2014 https://mempool.space/api/mempool \u2014 the source gives no timestamp for this value \u2014 checked 17:55 ET"
    ],
    "mono": [],
    "vocab": [],
@@ -502,13 +502,13 @@
     }
    ],
    "details": [
-    "BTC / USD \u2014 https://mempool.space/api/v1/prices \u2014 source time 17:45 ET \u2014 checked 17:50 ET",
-    "BTC price 24 h ago \u2014 https://mempool.space/api/v1/historical-price \u2014 a reference price from 24 h ago; freshness judged on the check time \u2014 checked 17:50 ET",
-    "Latest blocks \u2014 https://mempool.space/api/v1/blocks \u2014 freshness judged on the check time (blocks arrive irregularly) \u2014 checked 17:50 ET",
-    "Next-block fees \u2014 https://mempool.space/api/v1/fees/recommended \u2014 the source gives no timestamp for this value \u2014 checked 17:50 ET",
-    "Hashrate (estimate) \u2014 https://mempool.space/api/v1/mining/hashrate/1m \u2014 the source gives no timestamp for this value \u2014 checked 17:50 ET",
-    "Difficulty epoch \u2014 https://mempool.space/api/v1/difficulty-adjustment \u2014 the source gives no timestamp for this value \u2014 checked 17:50 ET",
-    "Mempool backlog \u2014 https://mempool.space/api/mempool \u2014 the source gives no timestamp for this value \u2014 checked 17:50 ET"
+    "BTC / USD \u2014 https://mempool.space/api/v1/prices \u2014 source time 17:55 ET \u2014 checked 17:55 ET",
+    "BTC price 24 h ago \u2014 https://mempool.space/api/v1/historical-price \u2014 a reference price from 24 h ago; freshness judged on the check time \u2014 checked 17:55 ET",
+    "Latest blocks \u2014 https://mempool.space/api/v1/blocks \u2014 freshness judged on the check time (blocks arrive irregularly) \u2014 checked 17:55 ET",
+    "Next-block fees \u2014 https://mempool.space/api/v1/fees/recommended \u2014 the source gives no timestamp for this value \u2014 checked 17:55 ET",
+    "Hashrate (estimate) \u2014 https://mempool.space/api/v1/mining/hashrate/1m \u2014 the source gives no timestamp for this value \u2014 checked 17:55 ET",
+    "Difficulty epoch \u2014 https://mempool.space/api/v1/difficulty-adjustment \u2014 the source gives no timestamp for this value \u2014 checked 17:55 ET",
+    "Mempool backlog \u2014 https://mempool.space/api/mempool \u2014 the source gives no timestamp for this value \u2014 checked 17:55 ET"
    ],
    "mono": [],
    "vocab": [],
@@ -562,7 +562,7 @@
    "qaGatesTable": false,
    "fixtureLabel": true,
    "unavailableCard": false,
-   "psEyebrow": "Pulse Check \u00b7 last authorised episode",
+   "psEyebrow": "Pulse Check \u00b7 previous edition",
    "devTitle": "Latest reporting",
    "verifiedItems": 0,
    "verifiedFixtureItems": 0,
@@ -640,18 +640,16 @@
     }
    ],
    "details": [
-    "BTC / USD \u2014 https://mempool.space/api/v1/prices \u2014 source time 17:50 ET \u2014 checked 17:50 ET",
-    "BTC price 24 h ago \u2014 https://mempool.space/api/v1/historical-price \u2014 a reference price from 24 h ago; freshness judged on the check time \u2014 checked 17:50 ET",
-    "Latest blocks \u2014 https://mempool.space/api/v1/blocks \u2014 freshness judged on the check time (blocks arrive irregularly) \u2014 checked 17:50 ET",
-    "Next-block fees \u2014 https://mempool.space/api/v1/fees/recommended \u2014 the source gives no timestamp for this value \u2014 checked 17:50 ET",
-    "Hashrate (estimate) \u2014 https://mempool.space/api/v1/mining/hashrate/1m \u2014 the source gives no timestamp for this value \u2014 checked 17:50 ET",
-    "Difficulty epoch \u2014 https://mempool.space/api/v1/difficulty-adjustment \u2014 the source gives no timestamp for this value \u2014 checked 17:50 ET",
-    "Mempool backlog \u2014 https://mempool.space/api/mempool \u2014 the source gives no timestamp for this value \u2014 checked 17:50 ET"
+    "BTC / USD \u2014 https://mempool.space/api/v1/prices \u2014 source time 17:50 ET \u2014 checked 17:55 ET",
+    "BTC price 24 h ago \u2014 https://mempool.space/api/v1/historical-price \u2014 a reference price from 24 h ago; freshness judged on the check time \u2014 checked 17:55 ET",
+    "Latest blocks \u2014 https://mempool.space/api/v1/blocks \u2014 freshness judged on the check time (blocks arrive irregularly) \u2014 checked 17:55 ET",
+    "Next-block fees \u2014 https://mempool.space/api/v1/fees/recommended \u2014 the source gives no timestamp for this value \u2014 checked 17:55 ET",
+    "Hashrate (estimate) \u2014 https://mempool.space/api/v1/mining/hashrate/1m \u2014 the source gives no timestamp for this value \u2014 checked 17:55 ET",
+    "Difficulty epoch \u2014 https://mempool.space/api/v1/difficulty-adjustment \u2014 the source gives no timestamp for this value \u2014 checked 17:55 ET",
+    "Mempool backlog \u2014 https://mempool.space/api/mempool \u2014 the source gives no timestamp for this value \u2014 checked 17:55 ET"
    ],
    "mono": [],
-   "vocab": [
-    "authoris"
-   ],
+   "vocab": [],
    "sywh": "",
    "order": {
     "devBeforeRiver": true,
@@ -702,7 +700,7 @@
    "qaGatesTable": false,
    "fixtureLabel": true,
    "unavailableCard": false,
-   "psEyebrow": "Pulse Check \u00b7 last authorised episode",
+   "psEyebrow": "Pulse Check \u00b7 previous edition",
    "devTitle": "Latest reporting",
    "verifiedItems": 0,
    "verifiedFixtureItems": 0,
@@ -780,18 +778,16 @@
     }
    ],
    "details": [
-    "BTC / USD \u2014 https://mempool.space/api/v1/prices \u2014 source time 17:45 ET \u2014 checked 17:50 ET",
-    "BTC price 24 h ago \u2014 https://mempool.space/api/v1/historical-price \u2014 a reference price from 24 h ago; freshness judged on the check time \u2014 checked 17:50 ET",
-    "Latest blocks \u2014 https://mempool.space/api/v1/blocks \u2014 freshness judged on the check time (blocks arrive irregularly) \u2014 checked 17:50 ET",
-    "Next-block fees \u2014 https://mempool.space/api/v1/fees/recommended \u2014 the source gives no timestamp for this value \u2014 checked 17:50 ET",
-    "Hashrate (estimate) \u2014 https://mempool.space/api/v1/mining/hashrate/1m \u2014 the source gives no timestamp for this value \u2014 checked 17:50 ET",
-    "Difficulty epoch \u2014 https://mempool.space/api/v1/difficulty-adjustment \u2014 the source gives no timestamp for this value \u2014 checked 17:50 ET",
-    "Mempool backlog \u2014 https://mempool.space/api/mempool \u2014 the source gives no timestamp for this value \u2014 checked 17:50 ET"
+    "BTC / USD \u2014 https://mempool.space/api/v1/prices \u2014 source time 17:55 ET \u2014 checked 17:55 ET",
+    "BTC price 24 h ago \u2014 https://mempool.space/api/v1/historical-price \u2014 a reference price from 24 h ago; freshness judged on the check time \u2014 checked 17:55 ET",
+    "Latest blocks \u2014 https://mempool.space/api/v1/blocks \u2014 freshness judged on the check time (blocks arrive irregularly) \u2014 checked 17:55 ET",
+    "Next-block fees \u2014 https://mempool.space/api/v1/fees/recommended \u2014 the source gives no timestamp for this value \u2014 checked 17:55 ET",
+    "Hashrate (estimate) \u2014 https://mempool.space/api/v1/mining/hashrate/1m \u2014 the source gives no timestamp for this value \u2014 checked 17:55 ET",
+    "Difficulty epoch \u2014 https://mempool.space/api/v1/difficulty-adjustment \u2014 the source gives no timestamp for this value \u2014 checked 17:55 ET",
+    "Mempool backlog \u2014 https://mempool.space/api/mempool \u2014 the source gives no timestamp for this value \u2014 checked 17:55 ET"
    ],
    "mono": [],
-   "vocab": [
-    "authoris"
-   ],
+   "vocab": [],
    "sywh": "",
    "order": {
     "devBeforeRiver": true,
@@ -920,13 +916,13 @@
     }
    ],
    "details": [
-    "BTC / USD \u2014 https://mempool.space/api/v1/prices \u2014 source time 17:45 ET \u2014 checked 17:50 ET",
-    "BTC price 24 h ago \u2014 https://mempool.space/api/v1/historical-price \u2014 a reference price from 24 h ago; freshness judged on the check time \u2014 checked 17:50 ET",
-    "Latest blocks \u2014 https://mempool.space/api/v1/blocks \u2014 freshness judged on the check time (blocks arrive irregularly) \u2014 checked 17:50 ET",
-    "Next-block fees \u2014 https://mempool.space/api/v1/fees/recommended \u2014 the source gives no timestamp for this value \u2014 checked 17:50 ET",
-    "Hashrate (estimate) \u2014 https://mempool.space/api/v1/mining/hashrate/1m \u2014 the source gives no timestamp for this value \u2014 checked 17:50 ET",
-    "Difficulty epoch \u2014 https://mempool.space/api/v1/difficulty-adjustment \u2014 the source gives no timestamp for this value \u2014 checked 17:50 ET",
-    "Mempool backlog \u2014 https://mempool.space/api/mempool \u2014 the source gives no timestamp for this value \u2014 checked 17:50 ET"
+    "BTC / USD \u2014 https://mempool.space/api/v1/prices \u2014 source time 17:50 ET \u2014 checked 17:56 ET",
+    "BTC price 24 h ago \u2014 https://mempool.space/api/v1/historical-price \u2014 a reference price from 24 h ago; freshness judged on the check time \u2014 checked 17:56 ET",
+    "Latest blocks \u2014 https://mempool.space/api/v1/blocks \u2014 freshness judged on the check time (blocks arrive irregularly) \u2014 checked 17:56 ET",
+    "Next-block fees \u2014 https://mempool.space/api/v1/fees/recommended \u2014 the source gives no timestamp for this value \u2014 checked 17:56 ET",
+    "Hashrate (estimate) \u2014 https://mempool.space/api/v1/mining/hashrate/1m \u2014 the source gives no timestamp for this value \u2014 checked 17:56 ET",
+    "Difficulty epoch \u2014 https://mempool.space/api/v1/difficulty-adjustment \u2014 the source gives no timestamp for this value \u2014 checked 17:56 ET",
+    "Mempool backlog \u2014 https://mempool.space/api/mempool \u2014 the source gives no timestamp for this value \u2014 checked 17:56 ET"
    ],
    "mono": [],
    "vocab": [],
@@ -1058,13 +1054,13 @@
     }
    ],
    "details": [
-    "BTC / USD \u2014 https://mempool.space/api/v1/prices \u2014 source time 17:45 ET \u2014 checked 17:50 ET",
-    "BTC price 24 h ago \u2014 https://mempool.space/api/v1/historical-price \u2014 a reference price from 24 h ago; freshness judged on the check time \u2014 checked 17:50 ET",
-    "Latest blocks \u2014 https://mempool.space/api/v1/blocks \u2014 freshness judged on the check time (blocks arrive irregularly) \u2014 checked 17:50 ET",
-    "Next-block fees \u2014 https://mempool.space/api/v1/fees/recommended \u2014 the source gives no timestamp for this value \u2014 checked 17:50 ET",
-    "Hashrate (estimate) \u2014 https://mempool.space/api/v1/mining/hashrate/1m \u2014 the source gives no timestamp for this value \u2014 checked 17:50 ET",
-    "Difficulty epoch \u2014 https://mempool.space/api/v1/difficulty-adjustment \u2014 the source gives no timestamp for this value \u2014 checked 17:50 ET",
-    "Mempool backlog \u2014 https://mempool.space/api/mempool \u2014 the source gives no timestamp for this value \u2014 checked 17:50 ET"
+    "BTC / USD \u2014 https://mempool.space/api/v1/prices \u2014 source time 17:50 ET \u2014 checked 17:56 ET",
+    "BTC price 24 h ago \u2014 https://mempool.space/api/v1/historical-price \u2014 a reference price from 24 h ago; freshness judged on the check time \u2014 checked 17:56 ET",
+    "Latest blocks \u2014 https://mempool.space/api/v1/blocks \u2014 freshness judged on the check time (blocks arrive irregularly) \u2014 checked 17:56 ET",
+    "Next-block fees \u2014 https://mempool.space/api/v1/fees/recommended \u2014 the source gives no timestamp for this value \u2014 checked 17:56 ET",
+    "Hashrate (estimate) \u2014 https://mempool.space/api/v1/mining/hashrate/1m \u2014 the source gives no timestamp for this value \u2014 checked 17:56 ET",
+    "Difficulty epoch \u2014 https://mempool.space/api/v1/difficulty-adjustment \u2014 the source gives no timestamp for this value \u2014 checked 17:56 ET",
+    "Mempool backlog \u2014 https://mempool.space/api/mempool \u2014 the source gives no timestamp for this value \u2014 checked 17:56 ET"
    ],
    "mono": [],
    "vocab": [],
@@ -1196,13 +1192,13 @@
     }
    ],
    "details": [
-    "BTC / USD \u2014 https://mempool.space/api/v1/prices \u2014 source time 17:45 ET \u2014 checked 17:50 ET",
-    "BTC price 24 h ago \u2014 https://mempool.space/api/v1/historical-price \u2014 a reference price from 24 h ago; freshness judged on the check time \u2014 checked 17:51 ET",
-    "Latest blocks \u2014 https://mempool.space/api/v1/blocks \u2014 freshness judged on the check time (blocks arrive irregularly) \u2014 checked 17:50 ET",
-    "Next-block fees \u2014 https://mempool.space/api/v1/fees/recommended \u2014 the source gives no timestamp for this value \u2014 checked 17:50 ET",
-    "Hashrate (estimate) \u2014 https://mempool.space/api/v1/mining/hashrate/1m \u2014 the source gives no timestamp for this value \u2014 checked 17:50 ET",
-    "Difficulty epoch \u2014 https://mempool.space/api/v1/difficulty-adjustment \u2014 the source gives no timestamp for this value \u2014 checked 17:50 ET",
-    "Mempool backlog \u2014 https://mempool.space/api/mempool \u2014 the source gives no timestamp for this value \u2014 checked 17:50 ET"
+    "BTC / USD \u2014 https://mempool.space/api/v1/prices \u2014 source time 17:50 ET \u2014 checked 17:56 ET",
+    "BTC price 24 h ago \u2014 https://mempool.space/api/v1/historical-price \u2014 a reference price from 24 h ago; freshness judged on the check time \u2014 checked 17:56 ET",
+    "Latest blocks \u2014 https://mempool.space/api/v1/blocks \u2014 freshness judged on the check time (blocks arrive irregularly) \u2014 checked 17:56 ET",
+    "Next-block fees \u2014 https://mempool.space/api/v1/fees/recommended \u2014 the source gives no timestamp for this value \u2014 checked 17:56 ET",
+    "Hashrate (estimate) \u2014 https://mempool.space/api/v1/mining/hashrate/1m \u2014 the source gives no timestamp for this value \u2014 checked 17:56 ET",
+    "Difficulty epoch \u2014 https://mempool.space/api/v1/difficulty-adjustment \u2014 the source gives no timestamp for this value \u2014 checked 17:56 ET",
+    "Mempool backlog \u2014 https://mempool.space/api/mempool \u2014 the source gives no timestamp for this value \u2014 checked 17:56 ET"
    ],
    "mono": [],
    "vocab": [],
@@ -1334,13 +1330,13 @@
     }
    ],
    "details": [
-    "BTC / USD \u2014 https://mempool.space/api/v1/prices \u2014 source time 17:45 ET \u2014 checked 17:51 ET",
-    "BTC price 24 h ago \u2014 https://mempool.space/api/v1/historical-price \u2014 a reference price from 24 h ago; freshness judged on the check time \u2014 checked 17:51 ET",
-    "Latest blocks \u2014 https://mempool.space/api/v1/blocks \u2014 freshness judged on the check time (blocks arrive irregularly) \u2014 checked 17:51 ET",
-    "Next-block fees \u2014 https://mempool.space/api/v1/fees/recommended \u2014 the source gives no timestamp for this value \u2014 checked 17:51 ET",
-    "Hashrate (estimate) \u2014 https://mempool.space/api/v1/mining/hashrate/1m \u2014 the source gives no timestamp for this value \u2014 checked 17:51 ET",
-    "Difficulty epoch \u2014 https://mempool.space/api/v1/difficulty-adjustment \u2014 the source gives no timestamp for this value \u2014 checked 17:51 ET",
-    "Mempool backlog \u2014 https://mempool.space/api/mempool \u2014 the source gives no timestamp for this value \u2014 checked 17:51 ET"
+    "BTC / USD \u2014 https://mempool.space/api/v1/prices \u2014 source time 17:55 ET \u2014 checked 17:56 ET",
+    "BTC price 24 h ago \u2014 https://mempool.space/api/v1/historical-price \u2014 a reference price from 24 h ago; freshness judged on the check time \u2014 checked 17:56 ET",
+    "Latest blocks \u2014 https://mempool.space/api/v1/blocks \u2014 freshness judged on the check time (blocks arrive irregularly) \u2014 checked 17:56 ET",
+    "Next-block fees \u2014 https://mempool.space/api/v1/fees/recommended \u2014 the source gives no timestamp for this value \u2014 checked 17:56 ET",
+    "Hashrate (estimate) \u2014 https://mempool.space/api/v1/mining/hashrate/1m \u2014 the source gives no timestamp for this value \u2014 checked 17:56 ET",
+    "Difficulty epoch \u2014 https://mempool.space/api/v1/difficulty-adjustment \u2014 the source gives no timestamp for this value \u2014 checked 17:56 ET",
+    "Mempool backlog \u2014 https://mempool.space/api/mempool \u2014 the source gives no timestamp for this value \u2014 checked 17:56 ET"
    ],
    "mono": [],
    "vocab": [],
@@ -1471,13 +1467,13 @@
     }
    ],
    "details": [
-    "BTC / USD \u2014 https://mempool.space/api/v1/prices \u2014 source time 17:50 ET \u2014 checked 17:51 ET",
-    "BTC price 24 h ago \u2014 https://mempool.space/api/v1/historical-price \u2014 a reference price from 24 h ago; freshness judged on the check time \u2014 checked 17:51 ET",
-    "Latest blocks \u2014 https://mempool.space/api/v1/blocks \u2014 freshness judged on the check time (blocks arrive irregularly) \u2014 checked 17:51 ET",
-    "Next-block fees \u2014 https://mempool.space/api/v1/fees/recommended \u2014 the source gives no timestamp for this value \u2014 checked 17:51 ET",
-    "Hashrate (estimate) \u2014 https://mempool.space/api/v1/mining/hashrate/1m \u2014 the source gives no timestamp for this value \u2014 checked 17:51 ET",
-    "Difficulty epoch \u2014 https://mempool.space/api/v1/difficulty-adjustment \u2014 the source gives no timestamp for this value \u2014 checked 17:51 ET",
-    "Mempool backlog \u2014 https://mempool.space/api/mempool \u2014 the source gives no timestamp for this value \u2014 checked 17:51 ET"
+    "BTC / USD \u2014 https://mempool.space/api/v1/prices \u2014 source time 17:50 ET \u2014 checked 17:56 ET",
+    "BTC price 24 h ago \u2014 https://mempool.space/api/v1/historical-price \u2014 a reference price from 24 h ago; freshness judged on the check time \u2014 checked 17:56 ET",
+    "Latest blocks \u2014 https://mempool.space/api/v1/blocks \u2014 freshness judged on the check time (blocks arrive irregularly) \u2014 checked 17:56 ET",
+    "Next-block fees \u2014 https://mempool.space/api/v1/fees/recommended \u2014 the source gives no timestamp for this value \u2014 checked 17:56 ET",
+    "Hashrate (estimate) \u2014 https://mempool.space/api/v1/mining/hashrate/1m \u2014 the source gives no timestamp for this value \u2014 checked 17:56 ET",
+    "Difficulty epoch \u2014 https://mempool.space/api/v1/difficulty-adjustment \u2014 the source gives no timestamp for this value \u2014 checked 17:56 ET",
+    "Mempool backlog \u2014 https://mempool.space/api/mempool \u2014 the source gives no timestamp for this value \u2014 checked 17:56 ET"
    ],
    "mono": [],
    "vocab": [],
@@ -1608,13 +1604,13 @@
     }
    ],
    "details": [
-    "BTC / USD \u2014 https://mempool.space/api/v1/prices \u2014 source time 17:45 ET \u2014 checked 17:51 ET",
-    "BTC price 24 h ago \u2014 https://mempool.space/api/v1/historical-price \u2014 a reference price from 24 h ago; freshness judged on the check time \u2014 checked 17:51 ET",
-    "Latest blocks \u2014 https://mempool.space/api/v1/blocks \u2014 freshness judged on the check time (blocks arrive irregularly) \u2014 checked 17:51 ET",
-    "Next-block fees \u2014 https://mempool.space/api/v1/fees/recommended \u2014 the source gives no timestamp for this value \u2014 checked 17:51 ET",
-    "Hashrate (estimate) \u2014 https://mempool.space/api/v1/mining/hashrate/1m \u2014 the source gives no timestamp for this value \u2014 checked 17:51 ET",
-    "Difficulty epoch \u2014 https://mempool.space/api/v1/difficulty-adjustment \u2014 the source gives no timestamp for this value \u2014 checked 17:51 ET",
-    "Mempool backlog \u2014 https://mempool.space/api/mempool \u2014 the source gives no timestamp for this value \u2014 checked 17:51 ET"
+    "BTC / USD \u2014 https://mempool.space/api/v1/prices \u2014 source time 17:50 ET \u2014 checked 17:56 ET",
+    "BTC price 24 h ago \u2014 https://mempool.space/api/v1/historical-price \u2014 a reference price from 24 h ago; freshness judged on the check time \u2014 checked 17:56 ET",
+    "Latest blocks \u2014 https://mempool.space/api/v1/blocks \u2014 freshness judged on the check time (blocks arrive irregularly) \u2014 checked 17:56 ET",
+    "Next-block fees \u2014 https://mempool.space/api/v1/fees/recommended \u2014 the source gives no timestamp for this value \u2014 checked 17:56 ET",
+    "Hashrate (estimate) \u2014 https://mempool.space/api/v1/mining/hashrate/1m \u2014 the source gives no timestamp for this value \u2014 checked 17:56 ET",
+    "Difficulty epoch \u2014 https://mempool.space/api/v1/difficulty-adjustment \u2014 the source gives no timestamp for this value \u2014 checked 17:56 ET",
+    "Mempool backlog \u2014 https://mempool.space/api/mempool \u2014 the source gives no timestamp for this value \u2014 checked 17:56 ET"
    ],
    "mono": [],
    "vocab": [],
@@ -1746,13 +1742,13 @@
     }
    ],
    "details": [
-    "BTC / USD \u2014 https://mempool.space/api/v1/prices \u2014 source time 17:50 ET \u2014 checked 17:51 ET",
-    "BTC price 24 h ago \u2014 https://mempool.space/api/v1/historical-price \u2014 a reference price from 24 h ago; freshness judged on the check time \u2014 checked 17:51 ET",
-    "Latest blocks \u2014 https://mempool.space/api/v1/blocks \u2014 freshness judged on the check time (blocks arrive irregularly) \u2014 checked 17:51 ET",
-    "Next-block fees \u2014 https://mempool.space/api/v1/fees/recommended \u2014 the source gives no timestamp for this value \u2014 checked 17:51 ET",
-    "Hashrate (estimate) \u2014 https://mempool.space/api/v1/mining/hashrate/1m \u2014 the source gives no timestamp for this value \u2014 checked 17:51 ET",
-    "Difficulty epoch \u2014 https://mempool.space/api/v1/difficulty-adjustment \u2014 the source gives no timestamp for this value \u2014 checked 17:51 ET",
-    "Mempool backlog \u2014 https://mempool.space/api/mempool \u2014 the source gives no timestamp for this value \u2014 checked 17:51 ET"
+    "BTC / USD \u2014 https://mempool.space/api/v1/prices \u2014 source time 17:55 ET \u2014 checked 17:56 ET",
+    "BTC price 24 h ago \u2014 https://mempool.space/api/v1/historical-price \u2014 a reference price from 24 h ago; freshness judged on the check time \u2014 checked 17:56 ET",
+    "Latest blocks \u2014 https://mempool.space/api/v1/blocks \u2014 freshness judged on the check time (blocks arrive irregularly) \u2014 checked 17:56 ET",
+    "Next-block fees \u2014 https://mempool.space/api/v1/fees/recommended \u2014 the source gives no timestamp for this value \u2014 checked 17:56 ET",
+    "Hashrate (estimate) \u2014 https://mempool.space/api/v1/mining/hashrate/1m \u2014 the source gives no timestamp for this value \u2014 checked 17:56 ET",
+    "Difficulty epoch \u2014 https://mempool.space/api/v1/difficulty-adjustment \u2014 the source gives no timestamp for this value \u2014 checked 17:56 ET",
+    "Mempool backlog \u2014 https://mempool.space/api/mempool \u2014 the source gives no timestamp for this value \u2014 checked 17:56 ET"
    ],
    "mono": [],
    "vocab": [],
@@ -1884,13 +1880,13 @@
     }
    ],
    "details": [
-    "BTC / USD \u2014 https://mempool.space/api/v1/prices \u2014 source time 17:50 ET \u2014 checked 17:51 ET",
-    "BTC price 24 h ago \u2014 https://mempool.space/api/v1/historical-price \u2014 a reference price from 24 h ago; freshness judged on the check time \u2014 checked 17:51 ET",
-    "Latest blocks \u2014 https://mempool.space/api/v1/blocks \u2014 freshness judged on the check time (blocks arrive irregularly) \u2014 checked 17:51 ET",
-    "Next-block fees \u2014 https://mempool.space/api/v1/fees/recommended \u2014 the source gives no timestamp for this value \u2014 checked 17:51 ET",
-    "Hashrate (estimate) \u2014 https://mempool.space/api/v1/mining/hashrate/1m \u2014 the source gives no timestamp for this value \u2014 checked 17:51 ET",
-    "Difficulty epoch \u2014 https://mempool.space/api/v1/difficulty-adjustment \u2014 the source gives no timestamp for this value \u2014 checked 17:51 ET",
-    "Mempool backlog \u2014 https://mempool.space/api/mempool \u2014 the source gives no timestamp for this value \u2014 checked 17:51 ET"
+    "BTC / USD \u2014 https://mempool.space/api/v1/prices \u2014 source time 17:50 ET \u2014 checked 17:56 ET",
+    "BTC price 24 h ago \u2014 https://mempool.space/api/v1/historical-price \u2014 a reference price from 24 h ago; freshness judged on the check time \u2014 checked 17:56 ET",
+    "Latest blocks \u2014 https://mempool.space/api/v1/blocks \u2014 freshness judged on the check time (blocks arrive irregularly) \u2014 checked 17:56 ET",
+    "Next-block fees \u2014 https://mempool.space/api/v1/fees/recommended \u2014 the source gives no timestamp for this value \u2014 checked 17:56 ET",
+    "Hashrate (estimate) \u2014 https://mempool.space/api/v1/mining/hashrate/1m \u2014 the source gives no timestamp for this value \u2014 checked 17:56 ET",
+    "Difficulty epoch \u2014 https://mempool.space/api/v1/difficulty-adjustment \u2014 the source gives no timestamp for this value \u2014 checked 17:56 ET",
+    "Mempool backlog \u2014 https://mempool.space/api/mempool \u2014 the source gives no timestamp for this value \u2014 checked 17:56 ET"
    ],
    "mono": [],
    "vocab": [],
@@ -2022,10 +2018,10 @@
     }
    ],
    "details": [
-    "BTC / USD \u2014 https://mempool.space/api/v1/prices \u2014 source time 17:50 ET \u2014 checked 17:51 ET",
-    "BTC price 24 h ago \u2014 https://mempool.space/api/v1/historical-price \u2014 a reference price from 24 h ago; freshness judged on the check time \u2014 checked 17:51 ET",
-    "Latest blocks \u2014 https://mempool.space/api/v1/blocks \u2014 freshness judged on the check time (blocks arrive irregularly) \u2014 checked 17:51 ET",
-    "Next-block fees \u2014 https://mempool.space/api/v1/fees/recommended \u2014 the source gives no timestamp for this value \u2014 checked 17:51 ET",
+    "BTC / USD \u2014 https://mempool.space/api/v1/prices \u2014 source time 17:55 ET \u2014 checked 17:56 ET",
+    "BTC price 24 h ago \u2014 https://mempool.space/api/v1/historical-price \u2014 a reference price from 24 h ago; freshness judged on the check time \u2014 checked 17:56 ET",
+    "Latest blocks \u2014 https://mempool.space/api/v1/blocks \u2014 freshness judged on the check time (blocks arrive irregularly) \u2014 checked 17:56 ET",
+    "Next-block fees \u2014 https://mempool.space/api/v1/fees/recommended \u2014 the source gives no timestamp for this value \u2014 checked 17:56 ET",
     "Hashrate (estimate) \u2014 https://mempool.space/api/v1/mining/hashrate/1m \u2014 the source gives no timestamp for this value \u2014 not yet fetched",
     "Difficulty epoch \u2014 https://mempool.space/api/v1/difficulty-adjustment \u2014 the source gives no timestamp for this value \u2014 checked 15:33 ET (snapshot 2026-11-24 15:33:14 EST)",
     "Mempool backlog \u2014 https://mempool.space/api/mempool \u2014 the source gives no timestamp for this value \u2014 checked 15:33 ET (snapshot 2026-11-24 15:33:14 EST)"
@@ -2298,13 +2294,13 @@
     }
    ],
    "details": [
-    "BTC / USD \u2014 https://mempool.space/api/v1/prices \u2014 source time 17:45 ET \u2014 checked 17:51 ET",
-    "BTC price 24 h ago \u2014 https://mempool.space/api/v1/historical-price \u2014 a reference price from 24 h ago; freshness judged on the check time \u2014 checked 17:51 ET",
-    "Latest blocks \u2014 https://mempool.space/api/v1/blocks \u2014 freshness judged on the check time (blocks arrive irregularly) \u2014 checked 17:51 ET",
-    "Next-block fees \u2014 https://mempool.space/api/v1/fees/recommended \u2014 the source gives no timestamp for this value \u2014 checked 17:51 ET",
-    "Hashrate (estimate) \u2014 https://mempool.space/api/v1/mining/hashrate/1m \u2014 the source gives no timestamp for this value \u2014 checked 17:51 ET",
-    "Difficulty epoch \u2014 https://mempool.space/api/v1/difficulty-adjustment \u2014 the source gives no timestamp for this value \u2014 checked 17:51 ET",
-    "Mempool backlog \u2014 https://mempool.space/api/mempool \u2014 the source gives no timestamp for this value \u2014 checked 17:51 ET"
+    "BTC / USD \u2014 https://mempool.space/api/v1/prices \u2014 source time 17:55 ET \u2014 checked 17:56 ET",
+    "BTC price 24 h ago \u2014 https://mempool.space/api/v1/historical-price \u2014 a reference price from 24 h ago; freshness judged on the check time \u2014 checked 17:56 ET",
+    "Latest blocks \u2014 https://mempool.space/api/v1/blocks \u2014 freshness judged on the check time (blocks arrive irregularly) \u2014 checked 17:56 ET",
+    "Next-block fees \u2014 https://mempool.space/api/v1/fees/recommended \u2014 the source gives no timestamp for this value \u2014 checked 17:56 ET",
+    "Hashrate (estimate) \u2014 https://mempool.space/api/v1/mining/hashrate/1m \u2014 the source gives no timestamp for this value \u2014 checked 17:56 ET",
+    "Difficulty epoch \u2014 https://mempool.space/api/v1/difficulty-adjustment \u2014 the source gives no timestamp for this value \u2014 checked 17:56 ET",
+    "Mempool backlog \u2014 https://mempool.space/api/mempool \u2014 the source gives no timestamp for this value \u2014 checked 17:56 ET"
    ],
    "mono": [],
    "vocab": [],
@@ -2436,13 +2432,13 @@
     }
    ],
    "details": [
-    "BTC / USD \u2014 https://mempool.space/api/v1/prices \u2014 source time 17:50 ET \u2014 checked 17:51 ET",
-    "BTC price 24 h ago \u2014 https://mempool.space/api/v1/historical-price \u2014 a reference price from 24 h ago; freshness judged on the check time \u2014 checked 17:51 ET",
-    "Latest blocks \u2014 https://mempool.space/api/v1/blocks \u2014 freshness judged on the check time (blocks arrive irregularly) \u2014 checked 17:51 ET",
-    "Next-block fees \u2014 https://mempool.space/api/v1/fees/recommended \u2014 the source gives no timestamp for this value \u2014 checked 17:51 ET",
-    "Hashrate (estimate) \u2014 https://mempool.space/api/v1/mining/hashrate/1m \u2014 the source gives no timestamp for this value \u2014 checked 17:51 ET",
-    "Difficulty epoch \u2014 https://mempool.space/api/v1/difficulty-adjustment \u2014 the source gives no timestamp for this value \u2014 checked 17:51 ET",
-    "Mempool backlog \u2014 https://mempool.space/api/mempool \u2014 the source gives no timestamp for this value \u2014 checked 17:51 ET"
+    "BTC / USD \u2014 https://mempool.space/api/v1/prices \u2014 source time 17:50 ET \u2014 checked 17:56 ET",
+    "BTC price 24 h ago \u2014 https://mempool.space/api/v1/historical-price \u2014 a reference price from 24 h ago; freshness judged on the check time \u2014 checked 17:56 ET",
+    "Latest blocks \u2014 https://mempool.space/api/v1/blocks \u2014 freshness judged on the check time (blocks arrive irregularly) \u2014 checked 17:56 ET",
+    "Next-block fees \u2014 https://mempool.space/api/v1/fees/recommended \u2014 the source gives no timestamp for this value \u2014 checked 17:56 ET",
+    "Hashrate (estimate) \u2014 https://mempool.space/api/v1/mining/hashrate/1m \u2014 the source gives no timestamp for this value \u2014 checked 17:56 ET",
+    "Difficulty epoch \u2014 https://mempool.space/api/v1/difficulty-adjustment \u2014 the source gives no timestamp for this value \u2014 checked 17:56 ET",
+    "Mempool backlog \u2014 https://mempool.space/api/mempool \u2014 the source gives no timestamp for this value \u2014 checked 17:56 ET"
    ],
    "mono": [],
    "vocab": [],
@@ -2574,17 +2570,17 @@
     }
    ],
    "details": [
-    "BTC / USD \u2014 https://mempool.space/api/v1/prices \u2014 source time 17:50 ET \u2014 checked 17:51 ET",
-    "BTC price 24 h ago \u2014 https://mempool.space/api/v1/historical-price \u2014 a reference price from 24 h ago; freshness judged on the check time \u2014 checked 17:51 ET",
-    "Latest blocks \u2014 https://mempool.space/api/v1/blocks \u2014 freshness judged on the check time (blocks arrive irregularly) \u2014 checked 17:51 ET",
-    "Next-block fees \u2014 https://mempool.space/api/v1/fees/recommended \u2014 the source gives no timestamp for this value \u2014 checked 17:51 ET",
-    "Hashrate (estimate) \u2014 https://mempool.space/api/v1/mining/hashrate/1m \u2014 the source gives no timestamp for this value \u2014 checked 17:51 ET",
-    "Difficulty epoch \u2014 https://mempool.space/api/v1/difficulty-adjustment \u2014 the source gives no timestamp for this value \u2014 checked 17:51 ET",
-    "Mempool backlog \u2014 https://mempool.space/api/mempool \u2014 the source gives no timestamp for this value \u2014 checked 17:51 ET"
+    "BTC / USD \u2014 https://mempool.space/api/v1/prices \u2014 source time 17:50 ET \u2014 checked 17:57 ET",
+    "BTC price 24 h ago \u2014 https://mempool.space/api/v1/historical-price \u2014 a reference price from 24 h ago; freshness judged on the check time \u2014 checked 17:57 ET",
+    "Latest blocks \u2014 https://mempool.space/api/v1/blocks \u2014 freshness judged on the check time (blocks arrive irregularly) \u2014 checked 17:57 ET",
+    "Next-block fees \u2014 https://mempool.space/api/v1/fees/recommended \u2014 the source gives no timestamp for this value \u2014 checked 17:57 ET",
+    "Hashrate (estimate) \u2014 https://mempool.space/api/v1/mining/hashrate/1m \u2014 the source gives no timestamp for this value \u2014 checked 17:57 ET",
+    "Difficulty epoch \u2014 https://mempool.space/api/v1/difficulty-adjustment \u2014 the source gives no timestamp for this value \u2014 checked 17:57 ET",
+    "Mempool backlog \u2014 https://mempool.space/api/mempool \u2014 the source gives no timestamp for this value \u2014 checked 17:57 ET"
    ],
    "mono": [],
    "vocab": [],
-   "sywh": "Since 15:51 ET \u00b7 15 blocks found \u00b7 BTC \u25b2 0.8%",
+   "sywh": "Since 15:57 ET \u00b7 15 blocks found \u00b7 BTC \u25b2 0.8%",
    "order": {
     "devBeforeRiver": true,
     "riverBeforeRail": true
@@ -2712,17 +2708,17 @@
     }
    ],
    "details": [
-    "BTC / USD \u2014 https://mempool.space/api/v1/prices \u2014 source time 17:45 ET \u2014 checked 17:52 ET",
-    "BTC price 24 h ago \u2014 https://mempool.space/api/v1/historical-price \u2014 a reference price from 24 h ago; freshness judged on the check time \u2014 checked 17:52 ET",
-    "Latest blocks \u2014 https://mempool.space/api/v1/blocks \u2014 freshness judged on the check time (blocks arrive irregularly) \u2014 checked 17:52 ET",
-    "Next-block fees \u2014 https://mempool.space/api/v1/fees/recommended \u2014 the source gives no timestamp for this value \u2014 checked 17:52 ET",
-    "Hashrate (estimate) \u2014 https://mempool.space/api/v1/mining/hashrate/1m \u2014 the source gives no timestamp for this value \u2014 checked 17:52 ET",
-    "Difficulty epoch \u2014 https://mempool.space/api/v1/difficulty-adjustment \u2014 the source gives no timestamp for this value \u2014 checked 17:52 ET",
-    "Mempool backlog \u2014 https://mempool.space/api/mempool \u2014 the source gives no timestamp for this value \u2014 checked 17:52 ET"
+    "BTC / USD \u2014 https://mempool.space/api/v1/prices \u2014 source time 17:55 ET \u2014 checked 17:57 ET",
+    "BTC price 24 h ago \u2014 https://mempool.space/api/v1/historical-price \u2014 a reference price from 24 h ago; freshness judged on the check time \u2014 checked 17:57 ET",
+    "Latest blocks \u2014 https://mempool.space/api/v1/blocks \u2014 freshness judged on the check time (blocks arrive irregularly) \u2014 checked 17:57 ET",
+    "Next-block fees \u2014 https://mempool.space/api/v1/fees/recommended \u2014 the source gives no timestamp for this value \u2014 checked 17:57 ET",
+    "Hashrate (estimate) \u2014 https://mempool.space/api/v1/mining/hashrate/1m \u2014 the source gives no timestamp for this value \u2014 checked 17:57 ET",
+    "Difficulty epoch \u2014 https://mempool.space/api/v1/difficulty-adjustment \u2014 the source gives no timestamp for this value \u2014 checked 17:57 ET",
+    "Mempool backlog \u2014 https://mempool.space/api/mempool \u2014 the source gives no timestamp for this value \u2014 checked 17:57 ET"
    ],
    "mono": [],
    "vocab": [],
-   "sywh": "Since 15:33 ET \u00b7 15 blocks found \u00b7 BTC \u25b2 0.9%\nQA seed: previous visit taken from the snapshot captured 15:33 ET.",
+   "sywh": "Since 15:33 ET \u00b7 15 blocks found \u00b7 BTC \u25b2 0.8%\nQA seed: previous visit taken from the snapshot captured 15:33 ET.",
    "order": {
     "devBeforeRiver": true,
     "riverBeforeRail": true
@@ -2860,7 +2856,7 @@
    ],
    "mono": [],
    "vocab": [],
-   "sywh": "Since 15:52 ET \u00b7 nothing new to report yet",
+   "sywh": "Since 15:57 ET \u00b7 nothing new to report yet",
    "order": {
     "devBeforeRiver": true,
     "riverBeforeRail": true

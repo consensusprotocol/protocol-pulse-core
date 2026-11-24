@@ -1,0 +1,46 @@
+/home/ultron/worktrees/homepage-reforge/docs/homepage_reforge/tools/a11y_check.py:134: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pa, pb = list(a_box.getdata()), list(b_box.getdata())
+[mobile] contrast: 159 of 165 text elements measured, 7 below AA, lowest 5th-percentile ratio 1.3 | focus: 48 of 48 tab stops visibly focused
+   CONTRAST p05 4.37 (worst pixel 4.24) < 4.5  <p.ps__una> 'Our next Pulse Check is not yet available.'
+   CONTRAST p05 1.3 (worst pixel 1.3) < 4.5  <span.t> 'Placeholder Title One'
+   CONTRAST p05 1.3 (worst pixel 1.3) < 4.5  <span.t> 'Placeholder Title Two'
+   CONTRAST p05 1.3 (worst pixel 1.3) < 4.5  <span.t> 'Placeholder Title Three'
+   CONTRAST p05 1.3 (worst pixel 1.3) < 4.5  <span.t> 'Placeholder Title Four'
+   CONTRAST p05 1.3 (worst pixel 1.3) < 4.5  <span.t> 'Placeholder Title Five'
+   CONTRAST p05 1.3 (worst pixel 1.3) < 4.5  <span.t> 'Placeholder Title Six'
+/home/ultron/worktrees/homepage-reforge/docs/homepage_reforge/tools/a11y_check.py:134: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pa, pb = list(a_box.getdata()), list(b_box.getdata())
+[se] contrast: 159 of 165 text elements measured, 6 below AA, lowest 5th-percentile ratio 1.3 | focus: 48 of 48 tab stops visibly focused
+   CONTRAST p05 1.3 (worst pixel 1.3) < 4.5  <span.t> 'Placeholder Title One'
+   CONTRAST p05 1.3 (worst pixel 1.3) < 4.5  <span.t> 'Placeholder Title Two'
+   CONTRAST p05 1.3 (worst pixel 1.3) < 4.5  <span.t> 'Placeholder Title Three'
+   CONTRAST p05 1.3 (worst pixel 1.3) < 4.5  <span.t> 'Placeholder Title Four'
+   CONTRAST p05 1.3 (worst pixel 1.3) < 4.5  <span.t> 'Placeholder Title Five'
+   CONTRAST p05 1.3 (worst pixel 1.3) < 4.5  <span.t> 'Placeholder Title Six'
+/home/ultron/worktrees/homepage-reforge/docs/homepage_reforge/tools/a11y_check.py:134: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pa, pb = list(a_box.getdata()), list(b_box.getdata())
+[ipad] contrast: 159 of 165 text elements measured, 6 below AA, lowest 5th-percentile ratio 1.3 | focus: 48 of 48 tab stops visibly focused
+   CONTRAST p05 1.3 (worst pixel 1.3) < 4.5  <span.t> 'Placeholder Title One'
+   CONTRAST p05 1.3 (worst pixel 1.3) < 4.5  <span.t> 'Placeholder Title Two'
+   CONTRAST p05 1.3 (worst pixel 1.3) < 4.5  <span.t> 'Placeholder Title Three'
+   CONTRAST p05 1.3 (worst pixel 1.3) < 4.5  <span.t> 'Placeholder Title Four'
+   CONTRAST p05 1.3 (worst pixel 1.3) < 4.5  <span.t> 'Placeholder Title Five'
+   CONTRAST p05 1.3 (worst pixel 1.3) < 4.5  <span.t> 'Placeholder Title Six'
+/home/ultron/worktrees/homepage-reforge/docs/homepage_reforge/tools/a11y_check.py:134: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pa, pb = list(a_box.getdata()), list(b_box.getdata())
+[desktop] contrast: 187 of 190 text elements measured, 6 below AA, lowest 5th-percentile ratio 1.3 | focus: 51 of 51 tab stops visibly focused
+   CONTRAST p05 1.3 (worst pixel 1.3) < 4.5  <span.t> 'Placeholder Title One'
+   CONTRAST p05 1.3 (worst pixel 1.3) < 4.5  <span.t> 'Placeholder Title Two'
+   CONTRAST p05 1.3 (worst pixel 1.3) < 4.5  <span.t> 'Placeholder Title Three'
+   CONTRAST p05 1.3 (worst pixel 1.3) < 4.5  <span.t> 'Placeholder Title Four'
+   CONTRAST p05 1.3 (worst pixel 1.3) < 4.5  <span.t> 'Placeholder Title Five'
+   CONTRAST p05 1.3 (worst pixel 1.3) < 4.5  <span.t> 'Placeholder Title Six'
+/home/ultron/worktrees/homepage-reforge/docs/homepage_reforge/tools/a11y_check.py:134: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pa, pb = list(a_box.getdata()), list(b_box.getdata())
+[desktop_xl] contrast: 187 of 190 text elements measured, 6 below AA, lowest 5th-percentile ratio 1.3 | focus: 51 of 51 tab stops visibly focused
+   CONTRAST p05 1.3 (worst pixel 1.3) < 4.5  <span.t> 'Placeholder Title One'
+   CONTRAST p05 1.3 (worst pixel 1.3) < 4.5  <span.t> 'Placeholder Title Two'
+   CONTRAST p05 1.3 (worst pixel 1.3) < 4.5  <span.t> 'Placeholder Title Three'
+   CONTRAST p05 1.3 (worst pixel 1.3) < 4.5  <span.t> 'Placeholder Title Four'
+   CONTRAST p05 1.3 (worst pixel 1.3) < 4.5  <span.t> 'Placeholder Title Five'
+   CONTRAST p05 1.3 (worst pixel 1.3) < 4.5  <span.t> 'Placeholder Title Six'

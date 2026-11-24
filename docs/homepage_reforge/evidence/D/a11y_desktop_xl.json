@@ -3,106 +3,10 @@
  "viewport": "desktop_xl",
  "contrast": {
   "elements_with_text": 190,
-  "measured": 189,
-  "unmeasured": 1,
-  "fail": 17,
+  "measured": 187,
+  "unmeasured": 3,
+  "fail": 6,
   "failures": [
-   {
-    "text": "Difficulty epoch \u2014 https://mempool.space/api/v1/di",
-    "tag": "li",
-    "cls": "",
-    "size": 12,
-    "weight": 500,
-    "large": false,
-    "need": 4.5,
-    "worst": 3.05,
-    "median": 10.52,
-    "pass": false
-   },
-   {
-    "text": "Protocol Pulse",
-    "tag": "div",
-    "cls": "poster__brand",
-    "size": 11,
-    "weight": 600,
-    "large": false,
-    "need": 4.5,
-    "worst": 3.41,
-    "median": 12.82,
-    "pass": false
-   },
-   {
-    "text": "Latest blocks",
-    "tag": "div",
-    "cls": "np__h",
-    "size": 11,
-    "weight": 600,
-    "large": false,
-    "need": 4.5,
-    "worst": 1.59,
-    "median": 6.88,
-    "pass": false
-   },
-   {
-    "text": "Next-block fee",
-    "tag": "div",
-    "cls": "np__h",
-    "size": 11,
-    "weight": 600,
-    "large": false,
-    "need": 4.5,
-    "worst": 1.59,
-    "median": 6.88,
-    "pass": false
-   },
-   {
-    "text": "Difficulty epoch",
-    "tag": "div",
-    "cls": "np__h",
-    "size": 11,
-    "weight": 600,
-    "large": false,
-    "need": 4.5,
-    "worst": 1.59,
-    "median": 6.88,
-    "pass": false
-   },
-   {
-    "text": "Hashrate \u00b7 estimate",
-    "tag": "div",
-    "cls": "np__h",
-    "size": 11,
-    "weight": 600,
-    "large": false,
-    "need": 4.5,
-    "worst": 1.59,
-    "median": 6.88,
-    "pass": false
-   },
-   {
-    "text": "Mempool backlog",
-    "tag": "div",
-    "cls": "np__h",
-    "size": 11,
-    "weight": 600,
-    "large": false,
-    "need": 4.5,
-    "worst": 1.59,
-    "median": 6.88,
-    "pass": false
-   },
-   {
-    "text": "PLACEHOLDER",
-    "tag": "span",
-    "cls": "ph",
-    "size": 8.5,
-    "weight": 700,
-    "large": false,
-    "need": 4.5,
-    "worst": 1.3,
-    "median": 10.71,
-    "pass": false
-   },
    {
     "text": "Placeholder Title One",
     "tag": "span",
@@ -111,8 +15,10 @@
     "weight": 700,
     "large": false,
     "need": 4.5,
-    "worst": 1.3,
+    "p05": 1.3,
+    "worst_pixel": 1.3,
     "median": 12.81,
+    "glyph_pixels": 980,
     "pass": false
    },
    {
@@ -123,20 +29,10 @@
     "weight": 700,
     "large": false,
     "need": 4.5,
-    "worst": 1.3,
+    "p05": 1.3,
+    "worst_pixel": 1.3,
     "median": 12.81,
-    "pass": false
-   },
-   {
-    "text": "PLACEHOLDER",
-    "tag": "span",
-    "cls": "ph",
-    "size": 8.5,
-    "weight": 700,
-    "large": false,
-    "need": 4.5,
-    "worst": 1.3,
-    "median": 10.71,
+    "glyph_pixels": 967,
     "pass": false
    },
    {
@@ -147,20 +43,10 @@
     "weight": 700,
     "large": false,
     "need": 4.5,
-    "worst": 1.3,
-    "median": 12.94,
-    "pass": false
-   },
-   {
-    "text": "PLACEHOLDER",
-    "tag": "span",
-    "cls": "ph",
-    "size": 8.5,
-    "weight": 700,
-    "large": false,
-    "need": 4.5,
-    "worst": 1.3,
-    "median": 10.71,
+    "p05": 1.3,
+    "worst_pixel": 1.3,
+    "median": 12.81,
+    "glyph_pixels": 1016,
     "pass": false
    },
    {
@@ -171,8 +57,10 @@
     "weight": 700,
     "large": false,
     "need": 4.5,
-    "worst": 1.3,
-    "median": 12.94,
+    "p05": 1.3,
+    "worst_pixel": 1.3,
+    "median": 12.81,
+    "glyph_pixels": 985,
     "pass": false
    },
    {
@@ -183,20 +71,10 @@
     "weight": 700,
     "large": false,
     "need": 4.5,
-    "worst": 1.3,
+    "p05": 1.3,
+    "worst_pixel": 1.3,
     "median": 12.81,
-    "pass": false
-   },
-   {
-    "text": "PLACEHOLDER",
-    "tag": "span",
-    "cls": "ph",
-    "size": 8.5,
-    "weight": 700,
-    "large": false,
-    "need": 4.5,
-    "worst": 1.3,
-    "median": 10.71,
+    "glyph_pixels": 974,
     "pass": false
    },
    {
@@ -207,12 +85,15 @@
     "weight": 700,
     "large": false,
     "need": 4.5,
-    "worst": 1.3,
-    "median": 12.94,
+    "p05": 1.3,
+    "worst_pixel": 1.3,
+    "median": 12.81,
+    "glyph_pixels": 950,
     "pass": false
    }
   ],
-  "min_worst": 1.3
+  "min_p05": 1.3,
+  "rule": "pass if the 5th-percentile ratio over the background pixels behind the glyphs meets AA"
  },
  "focus": {
   "tab_stops": 51,

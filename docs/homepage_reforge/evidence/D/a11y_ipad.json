@@ -5,152 +5,8 @@
   "elements_with_text": 165,
   "measured": 159,
   "unmeasured": 6,
-  "fail": 23,
+  "fail": 6,
   "failures": [
-   {
-    "text": "Protocol Pulse",
-    "tag": "div",
-    "cls": "poster__brand",
-    "size": 11,
-    "weight": 600,
-    "large": false,
-    "need": 4.5,
-    "worst": 3.41,
-    "median": 12.82,
-    "pass": false
-   },
-   {
-    "text": "Our next Pulse Check is not yet available.",
-    "tag": "p",
-    "cls": "ps__una",
-    "size": 17,
-    "weight": 700,
-    "large": false,
-    "need": 4.5,
-    "worst": 4.37,
-    "median": 19.24,
-    "pass": false
-   },
-   {
-    "text": "Hashrate (estimate) \u2014 https://mempool.space/api/v1",
-    "tag": "li",
-    "cls": "",
-    "size": 12,
-    "weight": 500,
-    "large": false,
-    "need": 4.5,
-    "worst": 1.5,
-    "median": 10.9,
-    "pass": false
-   },
-   {
-    "text": "Difficulty epoch \u2014 https://mempool.space/api/v1/di",
-    "tag": "li",
-    "cls": "",
-    "size": 12,
-    "weight": 500,
-    "large": false,
-    "need": 4.5,
-    "worst": 1.5,
-    "median": 10.9,
-    "pass": false
-   },
-   {
-    "text": "Next-block fee",
-    "tag": "div",
-    "cls": "np__h",
-    "size": 11,
-    "weight": 600,
-    "large": false,
-    "need": 4.5,
-    "worst": 1.59,
-    "median": 6.88,
-    "pass": false
-   },
-   {
-    "text": "Difficulty epoch",
-    "tag": "div",
-    "cls": "np__h",
-    "size": 11,
-    "weight": 600,
-    "large": false,
-    "need": 4.5,
-    "worst": 1.59,
-    "median": 6.88,
-    "pass": false
-   },
-   {
-    "text": "Hashrate \u00b7 estimate",
-    "tag": "div",
-    "cls": "np__h",
-    "size": 11,
-    "weight": 600,
-    "large": false,
-    "need": 4.5,
-    "worst": 1.59,
-    "median": 6.88,
-    "pass": false
-   },
-   {
-    "text": "Mempool backlog",
-    "tag": "div",
-    "cls": "np__h",
-    "size": 11,
-    "weight": 600,
-    "large": false,
-    "need": 4.5,
-    "worst": 1.59,
-    "median": 6.88,
-    "pass": false
-   },
-   {
-    "text": "VIDEO",
-    "tag": "span",
-    "cls": "tag",
-    "size": 10,
-    "weight": 700,
-    "large": false,
-    "need": 4.5,
-    "worst": 1.18,
-    "median": 21.0,
-    "pass": false
-   },
-   {
-    "text": "VIDEO",
-    "tag": "span",
-    "cls": "tag",
-    "size": 10,
-    "weight": 700,
-    "large": false,
-    "need": 4.5,
-    "worst": 1.64,
-    "median": 19.14,
-    "pass": false
-   },
-   {
-    "text": "placeholder shelf",
-    "tag": "span",
-    "cls": "ill-badge",
-    "size": 10.5,
-    "weight": 600,
-    "large": false,
-    "need": 4.5,
-    "worst": 4.0,
-    "median": 11.14,
-    "pass": false
-   },
-   {
-    "text": "PLACEHOLDER",
-    "tag": "span",
-    "cls": "ph",
-    "size": 8.5,
-    "weight": 700,
-    "large": false,
-    "need": 4.5,
-    "worst": 1.37,
-    "median": 10.71,
-    "pass": false
-   },
    {
     "text": "Placeholder Title One",
     "tag": "span",
@@ -159,20 +15,10 @@
     "weight": 700,
     "large": false,
     "need": 4.5,
-    "worst": 1.3,
+    "p05": 1.3,
+    "worst_pixel": 1.3,
     "median": 12.81,
-    "pass": false
-   },
-   {
-    "text": "PLACEHOLDER",
-    "tag": "span",
-    "cls": "ph",
-    "size": 8.5,
-    "weight": 700,
-    "large": false,
-    "need": 4.5,
-    "worst": 1.07,
-    "median": 10.71,
+    "glyph_pixels": 3143,
     "pass": false
    },
    {
@@ -183,20 +29,10 @@
     "weight": 700,
     "large": false,
     "need": 4.5,
-    "worst": 1.3,
+    "p05": 1.3,
+    "worst_pixel": 1.3,
     "median": 12.81,
-    "pass": false
-   },
-   {
-    "text": "PLACEHOLDER",
-    "tag": "span",
-    "cls": "ph",
-    "size": 8.5,
-    "weight": 700,
-    "large": false,
-    "need": 4.5,
-    "worst": 1.07,
-    "median": 10.71,
+    "glyph_pixels": 3123,
     "pass": false
    },
    {
@@ -207,20 +43,10 @@
     "weight": 700,
     "large": false,
     "need": 4.5,
-    "worst": 1.3,
+    "p05": 1.3,
+    "worst_pixel": 1.3,
     "median": 12.81,
-    "pass": false
-   },
-   {
-    "text": "PLACEHOLDER",
-    "tag": "span",
-    "cls": "ph",
-    "size": 8.5,
-    "weight": 700,
-    "large": false,
-    "need": 4.5,
-    "worst": 1.37,
-    "median": 10.71,
+    "glyph_pixels": 3290,
     "pass": false
    },
    {
@@ -231,20 +57,10 @@
     "weight": 700,
     "large": false,
     "need": 4.5,
-    "worst": 1.3,
+    "p05": 1.3,
+    "worst_pixel": 1.3,
     "median": 12.81,
-    "pass": false
-   },
-   {
-    "text": "PLACEHOLDER",
-    "tag": "span",
-    "cls": "ph",
-    "size": 8.5,
-    "weight": 700,
-    "large": false,
-    "need": 4.5,
-    "worst": 1.07,
-    "median": 10.71,
+    "glyph_pixels": 3147,
     "pass": false
    },
    {
@@ -255,20 +71,10 @@
     "weight": 700,
     "large": false,
     "need": 4.5,
-    "worst": 1.3,
+    "p05": 1.3,
+    "worst_pixel": 1.3,
     "median": 12.81,
-    "pass": false
-   },
-   {
-    "text": "PLACEHOLDER",
-    "tag": "span",
-    "cls": "ph",
-    "size": 8.5,
-    "weight": 700,
-    "large": false,
-    "need": 4.5,
-    "worst": 1.07,
-    "median": 10.71,
+    "glyph_pixels": 3144,
     "pass": false
    },
    {
@@ -279,40 +85,20 @@
     "weight": 700,
     "large": false,
     "need": 4.5,
-    "worst": 1.3,
+    "p05": 1.3,
+    "worst_pixel": 1.3,
     "median": 12.81,
+    "glyph_pixels": 3043,
     "pass": false
    }
   ],
-  "min_worst": 1.07
+  "min_p05": 1.3,
+  "rule": "pass if the 5th-percentile ratio over the background pixels behind the glyphs meets AA"
  },
  "focus": {
   "tab_stops": 48,
-  "visible": 46,
-  "not_visible": 2,
-  "failures": [
-   {
-    "tag": "a",
-    "text": "North Korea's $247M Binance Heist Routed",
-    "href": "https://protocolpulse.io/articles/north-koreas-247m-binance-heist-routed-through-one-mixer",
-    "outline": true,
-    "shadow": false,
-    "covered": true,
-    "inView": true,
-    "key": "<a href=\"https://protocolpulse.io/articles/north-koreas-247m-binance-heist-routed-through-one-mixer\">North Korea's $247M",
-    "visible": false
-   },
-   {
-    "tag": "button",
-    "text": "Save this brief on this device",
-    "href": null,
-    "outline": true,
-    "shadow": false,
-    "covered": true,
-    "inView": true,
-    "key": "<button class=\"save\" type=\"button\" aria-pressed=\"false\" aria-label=\"Save this brief on this device\" data-save=\"3865\"><sv",
-    "visible": false
-   }
-  ]
+  "visible": 48,
+  "not_visible": 0,
+  "failures": []
  }
 }
