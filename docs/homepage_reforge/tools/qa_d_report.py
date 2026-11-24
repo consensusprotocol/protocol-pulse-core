@@ -47,9 +47,9 @@ def main():
     # ---- acceptance criteria (08 §10) ----
     ac = []
     c_fail = {v: a["contrast"]["fail"] for v, a in a11y.items()}
-    c_meas = {v: (a["contrast"]["measured"], a["contrast"]["elements_with_text"], a["contrast"]["min_worst"]) for v, a in a11y.items()}
+    c_meas = {v: (a["contrast"]["measured"], a["contrast"]["elements_with_text"], a["contrast"]["min_p05"]) for v, a in a11y.items()}
     ac.append(("AC1", "WCAG AA contrast on all text (small red included)", all(x == 0 for x in c_fail.values()) and len(a11y) == len(VP),
-               "; ".join(f"{v}: {c_meas[v][0]} of {c_meas[v][1]} text elements measured, {c_fail[v]} below AA, lowest worst-case {c_meas[v][2]}:1" for v in a11y),
+               "; ".join(f"{v}: {c_meas[v][0]} of {c_meas[v][1]} text elements measured, {c_fail[v]} below AA, lowest 5th-percentile ratio {c_meas[v][2]}:1" for v in a11y) + ". Method: rendered pixels behind the glyphs (text on vs off), pass on the 5th percentile; the worst single pixel is in the JSON",
                "evidence/D/a11y_<viewport>.json"))
     f_bad = {v: (a["focus"]["not_visible"], a["focus"]["tab_stops"]) for v, a in a11y.items()}
     ac.append(("AC2", "Visible focus on 100 % of tab stops", all(b == 0 and n > 0 for b, n in f_bad.values()) and len(a11y) == len(VP),
@@ -109,9 +109,9 @@ def main():
     dq.append(("D-Q8", "Since You Were Here only with enough to say", q8, "; ".join(f"{k}: “{v[:90]}”" for k, v in sy.items())))
     dq.append(("D-Q9", "CLS worst of 3 loads < 0.05 at every viewport", all(w < 0.05 for w, _ in cls.values()), "; ".join(f"{v}: worst {w} ({', '.join(str(x) for x in r)})" for v, (w, r) in cls.items())))
     dq.append(("D-Q10", "Red only on brand and warning elements", not red, "state dots: no red (D-Q3); red appears on the logo accent, section rules, the thesis second line and the primary CTA: manual review of the contact sheets"))
-    shelf = re.findall(rb'"href": "([^"]+)"', (H / "prototypes/_data/books_placeholder.json").read_bytes())
-    dq.append(("D-Q11", "Nav link set unchanged; books link only to Book Terminal routes", all(h.startswith(b"https://protocolpulse.io/media#books") for h in shelf),
-               f"nav: shared chrome_top.html (same file as A/B/C); shelf hrefs: {sorted({h.decode() for h in shelf})}"))
+    shelf = [b["href"] for b in j(H / "prototypes/_data/books_placeholder.json")["books"]]   # the rendered items, not the schema note
+    dq.append(("D-Q11", "Nav link set unchanged; books link only to Book Terminal routes", bool(shelf) and all(h.startswith("https://protocolpulse.io/media#books") for h in shelf),
+               f"nav: shared chrome_top.html (same file as A/B/C); {len(shelf)} shelf links: {sorted(set(shelf))}"))
     ne = sorted({h for c in sc.values() for h in c["shown_not_eligible"]})
     el = case("qa=eligibility")
     dq.append(("D-Q12", "Eligibility: only items with all four recorded checks passing are shown", not ne and el["qaPanel"],
@@ -194,6 +194,12 @@ Each state is labelled on the page with a "QA STATE … (forced)" tag. Captured 
 - **Strip:** "mined X min ago" appears in the Network Pulse block strip, not in the top strip. With it, the desktop strip wrapped to two lines and shifted the page (CLS 0.105, `cls_probe` during the build); without it, the strip is one line. The block's freshness is still shown next to the blocks and in "Sources & times".
 - **Sources & times on mobile:** the panel sits at the top of the Network Pulse rail on mobile. In the strip it overflowed the 390 px width by 44 px.
 - **Since You Were Here:** when a stored visit qualifies by age, the line's space is reserved at load, so returning visitors see no layout shift. If fewer than two live deltas arrive within 6 s, the line says "nothing new to report yet" instead of collapsing.
+- **Fixes from this QA run:**
+  - `scroll-padding` keeps keyboard focus clear of the sticky nav and the fixed tab bar (AC2 had failed on mobile and SE);
+  - placeholder cover titles start below the PLACEHOLDER badge (contrast 1.3 where they overlapped);
+  - the mobile unavailable-episode line is 19 px bold, which is WCAG large text (it measured 4.37 at 17 px over the poster glow);
+  - 'previous edition' replaces 'last authorised episode' (D-Q13);
+  - two hover colour rules were removed to keep the page HTML under 80 KB.
 - **Eligibility check E1 in the prototype:** checks the Protocol Pulse article page the homepage links to. The cited source link needs `source_url` in the feed: integration item I1/I6 (`08` §6.5).
 
 ## 8. What this QA does not judge

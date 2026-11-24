@@ -14,7 +14,7 @@
 /home/ultron/worktrees/g9tags                                                                                                  e65056de9 [g9-vert-colour-tags]
 /home/ultron/worktrees/gpu-lease                                                                                               ca0dab6db [gpu-lease]
 /home/ultron/worktrees/hardening                                                                                               c14510474 [hardening-redteam]
-/home/ultron/worktrees/homepage-reforge                                                                                        46c0efbaa [homepage-reforge]
+/home/ultron/worktrees/homepage-reforge                                                                                        770a90329 [homepage-reforge]
 /home/ultron/worktrees/hook-lead                                                                                               3e34c8309 [hook-lead]
 /home/ultron/worktrees/kit                                                                                                     df07bad82 [kit-sealed-copy]
 /home/ultron/worktrees/local-judge                                                                                             b24cb992c [local-judge]

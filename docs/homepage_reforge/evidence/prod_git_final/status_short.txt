@@ -24,6 +24,7 @@
  M docs/audits/AUDIT_REGISTRY.json
  M docs/audits/FIRST_VIDEO_RUN_2026-11-10.md
  M docs/audits/pulse-sentence-law/CURRENT.diff
+ M scripts/tmux_cleanup.sh
  M video_pipeline_v3/cache/active_signal.json
  M video_pipeline_v3/cache/intelligence_charts_cache.json
  M video_pipeline_v3/data/channel_archive/known_videos.json
@@ -2115,6 +2116,7 @@
 ?? render_watch.py
 ?? runs/
 ?? scripts/site_health.sh.bak_20261102_avatar
+?? scripts/tmux_cleanup.sh.bak.20261124
 ?? segment_v1/REPORT_v15.md
 ?? segment_v1/REPORT_v5.md
 ?? segment_v1/REPORT_v6.md

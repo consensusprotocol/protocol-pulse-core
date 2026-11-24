@@ -10,16 +10,16 @@
       "dpr": 3,
       "touch": true,
       "throttle": null,
-      "captured_at_et": "2026-11-24 17:49:32 EST",
-      "wall_s": 15.2,
+      "captured_at_et": "2026-11-24 18:05:47 EST",
+      "wall_s": 14.8,
       "settle_ms": 4000,
       "nav_error": null,
-      "dcl_ms": 160,
-      "load_ms": 769,
-      "ttfb_ms": 30,
-      "html_transfer_bytes": 80273,
-      "fcp_ms": 596,
-      "lcp_ms": 596,
+      "dcl_ms": 140,
+      "load_ms": 716,
+      "ttfb_ms": 29,
+      "html_transfer_bytes": 80288,
+      "fcp_ms": 640,
+      "lcp_ms": 816,
       "lcp_element": "p.ps__meta",
       "cls": 0,
       "layout_shifts": 0,
@@ -36,12 +36,12 @@
       "layout_viewport_width": 390,
       "horizontal_overflow_after_scroll_px": 0,
       "requests": 24,
-      "transfer_bytes": 301951,
+      "transfer_bytes": 301979,
       "transfer_by_type": {
-        "image": 92083,
+        "image": 92127,
         "font": 80451,
-        "document": 80162,
-        "fetch": 47928,
+        "document": 80177,
+        "fetch": 47897,
         "stylesheet": 1327
       },
       "hosts": {
@@ -56,7 +56,7 @@
         {
           "url": "http://127.0.0.1:5078/D/?verify=fixture",
           "type": "document",
-          "bytes": 80162
+          "bytes": 80177
         },
         {
           "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
@@ -76,47 +76,47 @@
         {
           "url": "https://i.ytimg.com/vi/svVsoaqLD1s/mqdefault.jpg",
           "type": "image",
-          "bytes": 12606
-        },
-        {
-          "url": "https://i.ytimg.com/vi/bzCENpB8esc/mqdefault.jpg",
-          "type": "image",
-          "bytes": 12604
+          "bytes": 12911
         },
         {
           "url": "https://i.ytimg.com/vi/-1S096mbL7c/mqdefault.jpg",
           "type": "image",
-          "bytes": 12506
+          "bytes": 12549
+        },
+        {
+          "url": "https://i.ytimg.com/vi/bzCENpB8esc/mqdefault.jpg",
+          "type": "image",
+          "bytes": 12282
         },
         {
           "url": "https://mempool.space/api/v1/blocks",
           "type": "fetch",
-          "bytes": 11499
+          "bytes": 11434
         },
         {
           "url": "https://images.pexels.com/photos/10410019/pexels-photo-10410019.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=280&h=176&dpr=1",
           "type": "image",
-          "bytes": 10092
-        },
-        {
-          "url": "https://images.pexels.com/photos/6686134/pexels-photo-6686134.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=280&h=176&dpr=1",
-          "type": "image",
-          "bytes": 9093
+          "bytes": 10298
         },
         {
           "url": "https://images.pexels.com/photos/7947707/pexels-photo-7947707.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=280&h=176&dpr=1",
           "type": "image",
-          "bytes": 8961
+          "bytes": 9189
+        },
+        {
+          "url": "https://images.pexels.com/photos/6686134/pexels-photo-6686134.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=280&h=176&dpr=1",
+          "type": "image",
+          "bytes": 8873
         },
         {
           "url": "https://i.ytimg.com/vi/TmiE245d0z8/mqdefault.jpg",
           "type": "image",
-          "bytes": 8597
+          "bytes": 8598
         },
         {
           "url": "https://images.pexels.com/photos/35461885/pexels-photo-35461885.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=280&h=176&dpr=1",
           "type": "image",
-          "bytes": 8343
+          "bytes": 8341
         },
         {
           "url": "http://127.0.0.1:5078/_data/eligibility.json",
@@ -126,14 +126,14 @@
         {
           "url": "https://images.pexels.com/photos/38654746/pexels-photo-38654746.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=280&h=176&dpr=1",
           "type": "image",
-          "bytes": 5693
+          "bytes": 5698
         }
       ],
       "all_requests": [
         {
           "url": "http://127.0.0.1:5078/D/?verify=fixture",
           "type": "document",
-          "bytes": 80162
+          "bytes": 80177
         },
         {
           "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
@@ -153,47 +153,47 @@
         {
           "url": "https://i.ytimg.com/vi/svVsoaqLD1s/mqdefault.jpg",
           "type": "image",
-          "bytes": 12606
-        },
-        {
-          "url": "https://i.ytimg.com/vi/bzCENpB8esc/mqdefault.jpg",
-          "type": "image",
-          "bytes": 12604
+          "bytes": 12911
         },
         {
           "url": "https://i.ytimg.com/vi/-1S096mbL7c/mqdefault.jpg",
           "type": "image",
-          "bytes": 12506
+          "bytes": 12549
+        },
+        {
+          "url": "https://i.ytimg.com/vi/bzCENpB8esc/mqdefault.jpg",
+          "type": "image",
+          "bytes": 12282
         },
         {
           "url": "https://mempool.space/api/v1/blocks",
           "type": "fetch",
-          "bytes": 11499
+          "bytes": 11434
         },
         {
           "url": "https://images.pexels.com/photos/10410019/pexels-photo-10410019.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=280&h=176&dpr=1",
           "type": "image",
-          "bytes": 10092
-        },
-        {
-          "url": "https://images.pexels.com/photos/6686134/pexels-photo-6686134.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=280&h=176&dpr=1",
-          "type": "image",
-          "bytes": 9093
+          "bytes": 10298
         },
         {
           "url": "https://images.pexels.com/photos/7947707/pexels-photo-7947707.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=280&h=176&dpr=1",
           "type": "image",
-          "bytes": 8961
+          "bytes": 9189
+        },
+        {
+          "url": "https://images.pexels.com/photos/6686134/pexels-photo-6686134.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=280&h=176&dpr=1",
+          "type": "image",
+          "bytes": 8873
         },
         {
           "url": "https://i.ytimg.com/vi/TmiE245d0z8/mqdefault.jpg",
           "type": "image",
-          "bytes": 8597
+          "bytes": 8598
         },
         {
           "url": "https://images.pexels.com/photos/35461885/pexels-photo-35461885.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=280&h=176&dpr=1",
           "type": "image",
-          "bytes": 8343
+          "bytes": 8341
         },
         {
           "url": "http://127.0.0.1:5078/_data/eligibility.json",
@@ -203,12 +203,12 @@
         {
           "url": "https://images.pexels.com/photos/38654746/pexels-photo-38654746.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=280&h=176&dpr=1",
           "type": "image",
-          "bytes": 5693
+          "bytes": 5698
         },
         {
           "url": "https://images.pexels.com/photos/6863278/pexels-photo-6863278.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=280&h=176&dpr=1",
           "type": "image",
-          "bytes": 3588
+          "bytes": 3388
         },
         {
           "url": "http://127.0.0.1:5078/_data/books_placeholder.json",
@@ -218,7 +218,7 @@
         {
           "url": "https://mempool.space/api/v1/mining/hashrate/1m",
           "type": "fetch",
-          "bytes": 1344
+          "bytes": 1345
         },
         {
           "url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap",
@@ -228,17 +228,17 @@
         {
           "url": "https://mempool.space/api/mempool",
           "type": "fetch",
-          "bytes": 1054
+          "bytes": 1089
         },
         {
           "url": "https://mempool.space/api/v1/difficulty-adjustment",
           "type": "fetch",
-          "bytes": 974
+          "bytes": 971
         },
         {
-          "url": "https://mempool.space/api/v1/historical-price?currency=USD&timestamp=1795474157",
+          "url": "https://mempool.space/api/v1/historical-price?currency=USD&timestamp=1795475132",
           "type": "fetch",
-          "bytes": 829
+          "bytes": 830
         },
         {
           "url": "https://mempool.space/api/v1/prices",
@@ -267,7 +267,7 @@
             1170,
             2532
           ],
-          "stddev": 51.77,
+          "stddev": 51.75,
           "nonblank": true,
           "size_ok": true,
           "expected": [
@@ -282,7 +282,7 @@
             1170,
             15060
           ],
-          "stddev": 49.31,
+          "stddev": 49.98,
           "nonblank": true,
           "size_ok": true,
           "expected": [
@@ -302,18 +302,18 @@
       "dpr": 1,
       "touch": false,
       "throttle": null,
-      "captured_at_et": "2026-11-24 17:49:43 EST",
-      "wall_s": 10.8,
+      "captured_at_et": "2026-11-24 18:05:58 EST",
+      "wall_s": 10.5,
       "settle_ms": 4000,
       "nav_error": null,
-      "dcl_ms": 350,
-      "load_ms": 1077,
-      "ttfb_ms": 15,
-      "html_transfer_bytes": 80273,
-      "fcp_ms": 604,
-      "lcp_ms": 1200,
+      "dcl_ms": 325,
+      "load_ms": 904,
+      "ttfb_ms": 13,
+      "html_transfer_bytes": 80288,
+      "fcp_ms": 576,
+      "lcp_ms": 1020,
       "lcp_element": "div.poster__word",
-      "cls": 0.0193,
+      "cls": 0.0187,
       "layout_shifts": 3,
       "inner_width": 1440,
       "scroll_width": 1440,
@@ -328,12 +328,12 @@
       "layout_viewport_width": 1440,
       "horizontal_overflow_after_scroll_px": 0,
       "requests": 24,
-      "transfer_bytes": 301979,
+      "transfer_bytes": 301974,
       "transfer_by_type": {
-        "image": 92104,
+        "image": 92093,
         "font": 80366,
-        "document": 80162,
-        "fetch": 47921,
+        "document": 80177,
+        "fetch": 47912,
         "stylesheet": 1426
       },
       "hosts": {
@@ -348,7 +348,7 @@
         {
           "url": "http://127.0.0.1:5078/D/?verify=fixture",
           "type": "document",
-          "bytes": 80162
+          "bytes": 80177
         },
         {
           "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2",
@@ -366,49 +366,49 @@
           "bytes": 23069
         },
         {
-          "url": "https://i.ytimg.com/vi/bzCENpB8esc/mqdefault.jpg",
+          "url": "https://i.ytimg.com/vi/-1S096mbL7c/mqdefault.jpg",
           "type": "image",
-          "bytes": 12603
+          "bytes": 12854
         },
         {
           "url": "https://i.ytimg.com/vi/svVsoaqLD1s/mqdefault.jpg",
           "type": "image",
-          "bytes": 12564
+          "bytes": 12604
         },
         {
-          "url": "https://i.ytimg.com/vi/-1S096mbL7c/mqdefault.jpg",
+          "url": "https://i.ytimg.com/vi/bzCENpB8esc/mqdefault.jpg",
           "type": "image",
-          "bytes": 12533
+          "bytes": 12282
         },
         {
           "url": "https://mempool.space/api/v1/blocks",
           "type": "fetch",
-          "bytes": 11498
+          "bytes": 11431
         },
         {
           "url": "https://images.pexels.com/photos/10410019/pexels-photo-10410019.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=280&h=176&dpr=1",
           "type": "image",
-          "bytes": 10297
-        },
-        {
-          "url": "https://images.pexels.com/photos/6686134/pexels-photo-6686134.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=280&h=176&dpr=1",
-          "type": "image",
-          "bytes": 9096
+          "bytes": 10089
         },
         {
           "url": "https://images.pexels.com/photos/7947707/pexels-photo-7947707.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=280&h=176&dpr=1",
           "type": "image",
-          "bytes": 8964
+          "bytes": 8968
+        },
+        {
+          "url": "https://images.pexels.com/photos/6686134/pexels-photo-6686134.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=280&h=176&dpr=1",
+          "type": "image",
+          "bytes": 8873
         },
         {
           "url": "https://i.ytimg.com/vi/TmiE245d0z8/mqdefault.jpg",
           "type": "image",
-          "bytes": 8613
+          "bytes": 8571
         },
         {
           "url": "https://images.pexels.com/photos/35461885/pexels-photo-35461885.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=280&h=176&dpr=1",
           "type": "image",
-          "bytes": 8339
+          "bytes": 8547
         },
         {
           "url": "http://127.0.0.1:5078/_data/eligibility.json",
@@ -418,14 +418,14 @@
         {
           "url": "https://images.pexels.com/photos/38654746/pexels-photo-38654746.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=280&h=176&dpr=1",
           "type": "image",
-          "bytes": 5703
+          "bytes": 5917
         }
       ],
       "all_requests": [
         {
           "url": "http://127.0.0.1:5078/D/?verify=fixture",
           "type": "document",
-          "bytes": 80162
+          "bytes": 80177
         },
         {
           "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2",
@@ -443,49 +443,49 @@
           "bytes": 23069
         },
         {
-          "url": "https://i.ytimg.com/vi/bzCENpB8esc/mqdefault.jpg",
+          "url": "https://i.ytimg.com/vi/-1S096mbL7c/mqdefault.jpg",
           "type": "image",
-          "bytes": 12603
+          "bytes": 12854
         },
         {
           "url": "https://i.ytimg.com/vi/svVsoaqLD1s/mqdefault.jpg",
           "type": "image",
-          "bytes": 12564
+          "bytes": 12604
         },
         {
-          "url": "https://i.ytimg.com/vi/-1S096mbL7c/mqdefault.jpg",
+          "url": "https://i.ytimg.com/vi/bzCENpB8esc/mqdefault.jpg",
           "type": "image",
-          "bytes": 12533
+          "bytes": 12282
         },
         {
           "url": "https://mempool.space/api/v1/blocks",
           "type": "fetch",
-          "bytes": 11498
+          "bytes": 11431
         },
         {
           "url": "https://images.pexels.com/photos/10410019/pexels-photo-10410019.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=280&h=176&dpr=1",
           "type": "image",
-          "bytes": 10297
-        },
-        {
-          "url": "https://images.pexels.com/photos/6686134/pexels-photo-6686134.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=280&h=176&dpr=1",
-          "type": "image",
-          "bytes": 9096
+          "bytes": 10089
         },
         {
           "url": "https://images.pexels.com/photos/7947707/pexels-photo-7947707.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=280&h=176&dpr=1",
           "type": "image",
-          "bytes": 8964
+          "bytes": 8968
+        },
+        {
+          "url": "https://images.pexels.com/photos/6686134/pexels-photo-6686134.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=280&h=176&dpr=1",
+          "type": "image",
+          "bytes": 8873
         },
         {
           "url": "https://i.ytimg.com/vi/TmiE245d0z8/mqdefault.jpg",
           "type": "image",
-          "bytes": 8613
+          "bytes": 8571
         },
         {
           "url": "https://images.pexels.com/photos/35461885/pexels-photo-35461885.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=280&h=176&dpr=1",
           "type": "image",
-          "bytes": 8339
+          "bytes": 8547
         },
         {
           "url": "http://127.0.0.1:5078/_data/eligibility.json",
@@ -495,12 +495,12 @@
         {
           "url": "https://images.pexels.com/photos/38654746/pexels-photo-38654746.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=280&h=176&dpr=1",
           "type": "image",
-          "bytes": 5703
+          "bytes": 5917
         },
         {
           "url": "https://images.pexels.com/photos/6863278/pexels-photo-6863278.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=280&h=176&dpr=1",
           "type": "image",
-          "bytes": 3392
+          "bytes": 3388
         },
         {
           "url": "http://127.0.0.1:5078/_data/books_placeholder.json",
@@ -515,32 +515,32 @@
         {
           "url": "https://mempool.space/api/v1/mining/hashrate/1m",
           "type": "fetch",
-          "bytes": 1344
+          "bytes": 1345
         },
         {
           "url": "https://mempool.space/api/mempool",
           "type": "fetch",
-          "bytes": 1051
+          "bytes": 1101
         },
         {
           "url": "https://mempool.space/api/v1/difficulty-adjustment",
           "type": "fetch",
-          "bytes": 971
+          "bytes": 974
         },
         {
-          "url": "https://mempool.space/api/v1/historical-price?currency=USD&timestamp=1795474172",
+          "url": "https://mempool.space/api/v1/historical-price?currency=USD&timestamp=1795475147",
           "type": "fetch",
-          "bytes": 828
+          "bytes": 831
         },
         {
           "url": "https://mempool.space/api/v1/prices",
           "type": "fetch",
-          "bytes": 745
+          "bytes": 747
         },
         {
           "url": "https://mempool.space/api/v1/fees/recommended",
           "type": "fetch",
-          "bytes": 709
+          "bytes": 708
         }
       ],
       "failed_requests": [],
@@ -559,7 +559,7 @@
             1440,
             900
           ],
-          "stddev": 41.26,
+          "stddev": 41.3,
           "nonblank": true,
           "size_ok": true,
           "expected": [
@@ -574,7 +574,7 @@
             1440,
             3428
           ],
-          "stddev": 40.01,
+          "stddev": 40.02,
           "nonblank": true,
           "size_ok": true,
           "expected": [
@@ -585,5 +585,5 @@
       }
     }
   },
-  "updated_at_et": "2026-11-24 17:49:43 EST"
+  "updated_at_et": "2026-11-24 18:05:58 EST"
 }

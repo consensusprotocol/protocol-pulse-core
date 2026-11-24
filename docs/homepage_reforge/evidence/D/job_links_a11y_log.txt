@@ -3,84 +3,18 @@ links: 46 unique, 0 failing -> ../evidence/D/links.json
    PASS target found in-page anchor: #main (Skip to main content)
    PASS target found in-page anchor: #pulse (Watch Pulse Check)
    PASS target found in-page anchor: #top (Home)
-[mobile] contrast: 159 of 165 text elements measured, 27 below AA, lowest worst-case ratio 1.05 | focus: 44 of 48 tab stops visibly focused
-   CONTRAST 3.41 < 4.5  <div.poster__brand> 'Protocol Pulse'
-   CONTRAST 4.26 < 4.5  <p.ps__una> 'Our next Pulse Check is not yet available.'
-   CONTRAST 1.82 < 4.5  <li.> 'BTC / USD — https://mempool.space/api/v1/prices — '
-   CONTRAST 1.59 < 4.5  <div.np__h> 'Latest blocks'
-   CONTRAST 1.82 < 4.5  <li.> 'Latest blocks — https://mempool.space/api/v1/block'
-   CONTRAST 1.5 < 4.5  <li.> 'Next-block fees — https://mempool.space/api/v1/fee'
-   CONTRAST 1.42 < 4.5  <li.> 'Difficulty epoch — https://mempool.space/api/v1/di'
-   CONTRAST 1.84 < 4.5  <li.> 'Mempool backlog — https://mempool.space/api/mempoo'
-   CONTRAST 1.59 < 4.5  <div.np__h> 'Next-block fee'
-   CONTRAST 1.59 < 4.5  <div.np__h> 'Difficulty epoch'
-   CONTRAST 1.59 < 4.5  <div.np__h> 'Hashrate · estimate'
-   CONTRAST 1.59 < 4.5  <div.np__h> 'Mempool backlog'
-   FOCUS outline=True shadow=False covered=True inView=True  <a> "UniCredit's Bitcoin Bond: A Game of Pati"
-   FOCUS outline=True shadow=False covered=True inView=True  <a> 'All briefs'
-   FOCUS outline=True shadow=False covered=True inView=True  <a> 'Mining Revenue Hits Record High'
-   FOCUS outline=True shadow=False covered=True inView=True  <a> 'Strive Buys No Bitcoin, Holdings Flat'
-[se] contrast: 159 of 165 text elements measured, 24 below AA, lowest worst-case ratio 1.1 | focus: 38 of 48 tab stops visibly focused
-   CONTRAST 3.41 < 4.5  <div.poster__brand> 'Protocol Pulse'
-   CONTRAST 4.26 < 4.5  <p.ps__una> 'Our next Pulse Check is not yet available.'
-   CONTRAST 1.5 < 4.5  <li.> 'Next-block fees — https://mempool.space/api/v1/fee'
-   CONTRAST 1.42 < 4.5  <li.> 'Mempool backlog — https://mempool.space/api/mempoo'
-   CONTRAST 1.59 < 4.5  <div.np__h> 'Next-block fee'
-   CONTRAST 1.59 < 4.5  <div.np__h> 'Difficulty epoch'
-   CONTRAST 1.59 < 4.5  <div.np__h> 'Hashrate · estimate'
-   CONTRAST 1.59 < 4.5  <div.np__h> 'Mempool backlog'
-   CONTRAST 2.61 < 4.5  <span.tag> 'VIDEO'
-   CONTRAST 3.37 < 4.5  <span.tag> 'VIDEO'
-   CONTRAST 2.55 < 4.5  <span.tag> 'VIDEO'
-   CONTRAST 4.0 < 4.5  <span.ill-badge> 'placeholder shelf'
-   FOCUS outline=True shadow=False covered=True inView=True  <a> "Coldcard's Weak Seeds Led to $242M Bitco"
-   FOCUS outline=True shadow=False covered=True inView=True  <button> 'Save this brief on this device'
-   FOCUS outline=True shadow=False covered=True inView=True  <button> 'Save this brief on this device'
-   FOCUS outline=True shadow=False covered=True inView=True  <a> 'Terminal'
-   FOCUS outline=True shadow=False covered=True inView=True  <a> 'ProtocolPulse'
-   FOCUS outline=True shadow=False covered=True inView=True  <a> 'About'
-   FOCUS outline=True shadow=False covered=True inView=True  <a> 'Contact'
-   FOCUS outline=True shadow=False covered=True inView=True  <a> 'Support Us'
-   FOCUS outline=True shadow=False covered=True inView=True  <a> 'Merch'
-   FOCUS outline=True shadow=False covered=True inView=True  <a> 'Privacy'
-[ipad] contrast: 159 of 165 text elements measured, 23 below AA, lowest worst-case ratio 1.07 | focus: 46 of 48 tab stops visibly focused
-   CONTRAST 3.41 < 4.5  <div.poster__brand> 'Protocol Pulse'
-   CONTRAST 4.37 < 4.5  <p.ps__una> 'Our next Pulse Check is not yet available.'
-   CONTRAST 1.5 < 4.5  <li.> 'Hashrate (estimate) — https://mempool.space/api/v1'
-   CONTRAST 1.5 < 4.5  <li.> 'Difficulty epoch — https://mempool.space/api/v1/di'
-   CONTRAST 1.59 < 4.5  <div.np__h> 'Next-block fee'
-   CONTRAST 1.59 < 4.5  <div.np__h> 'Difficulty epoch'
-   CONTRAST 1.59 < 4.5  <div.np__h> 'Hashrate · estimate'
-   CONTRAST 1.59 < 4.5  <div.np__h> 'Mempool backlog'
-   CONTRAST 1.18 < 4.5  <span.tag> 'VIDEO'
-   CONTRAST 1.64 < 4.5  <span.tag> 'VIDEO'
-   CONTRAST 4.0 < 4.5  <span.ill-badge> 'placeholder shelf'
-   CONTRAST 1.37 < 4.5  <span.ph> 'PLACEHOLDER'
-   FOCUS outline=True shadow=False covered=True inView=True  <a> "North Korea's $247M Binance Heist Routed"
-   FOCUS outline=True shadow=False covered=True inView=True  <button> 'Save this brief on this device'
-[desktop] contrast: 189 of 190 text elements measured, 17 below AA, lowest worst-case ratio 1.3 | focus: 51 of 51 tab stops visibly focused
-   CONTRAST 3.05 < 4.5  <li.> 'Difficulty epoch — https://mempool.space/api/v1/di'
-   CONTRAST 3.41 < 4.5  <div.poster__brand> 'Protocol Pulse'
-   CONTRAST 1.59 < 4.5  <div.np__h> 'Latest blocks'
-   CONTRAST 1.59 < 4.5  <div.np__h> 'Next-block fee'
-   CONTRAST 1.59 < 4.5  <div.np__h> 'Difficulty epoch'
-   CONTRAST 1.59 < 4.5  <div.np__h> 'Hashrate · estimate'
-   CONTRAST 1.59 < 4.5  <div.np__h> 'Mempool backlog'
-   CONTRAST 1.3 < 4.5  <span.ph> 'PLACEHOLDER'
-   CONTRAST 1.3 < 4.5  <span.t> 'Placeholder Title One'
-   CONTRAST 1.3 < 4.5  <span.t> 'Placeholder Title Two'
-   CONTRAST 1.3 < 4.5  <span.ph> 'PLACEHOLDER'
-   CONTRAST 1.3 < 4.5  <span.t> 'Placeholder Title Three'
-[desktop_xl] contrast: 189 of 190 text elements measured, 17 below AA, lowest worst-case ratio 1.3 | focus: 51 of 51 tab stops visibly focused
-   CONTRAST 3.05 < 4.5  <li.> 'Difficulty epoch — https://mempool.space/api/v1/di'
-   CONTRAST 3.41 < 4.5  <div.poster__brand> 'Protocol Pulse'
-   CONTRAST 1.59 < 4.5  <div.np__h> 'Latest blocks'
-   CONTRAST 1.59 < 4.5  <div.np__h> 'Next-block fee'
-   CONTRAST 1.59 < 4.5  <div.np__h> 'Difficulty epoch'
-   CONTRAST 1.59 < 4.5  <div.np__h> 'Hashrate · estimate'
-   CONTRAST 1.59 < 4.5  <div.np__h> 'Mempool backlog'
-   CONTRAST 1.3 < 4.5  <span.ph> 'PLACEHOLDER'
-   CONTRAST 1.3 < 4.5  <span.t> 'Placeholder Title One'
-   CONTRAST 1.3 < 4.5  <span.t> 'Placeholder Title Two'
-   CONTRAST 1.3 < 4.5  <span.ph> 'PLACEHOLDER'
-   CONTRAST 1.3 < 4.5  <span.t> 'Placeholder Title Three'
+/home/ultron/worktrees/homepage-reforge/docs/homepage_reforge/tools/a11y_check.py:134: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pa, pb = list(a_box.getdata()), list(b_box.getdata())
+[mobile] contrast: 159 of 165 text elements measured, 0 below AA, lowest 5th-percentile ratio 6.12 | focus: 48 of 48 tab stops visibly focused
+/home/ultron/worktrees/homepage-reforge/docs/homepage_reforge/tools/a11y_check.py:134: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pa, pb = list(a_box.getdata()), list(b_box.getdata())
+[se] contrast: 159 of 165 text elements measured, 0 below AA, lowest 5th-percentile ratio 5.89 | focus: 48 of 48 tab stops visibly focused
+/home/ultron/worktrees/homepage-reforge/docs/homepage_reforge/tools/a11y_check.py:134: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pa, pb = list(a_box.getdata()), list(b_box.getdata())
+[ipad] contrast: 159 of 165 text elements measured, 0 below AA, lowest 5th-percentile ratio 5.89 | focus: 48 of 48 tab stops visibly focused
+/home/ultron/worktrees/homepage-reforge/docs/homepage_reforge/tools/a11y_check.py:134: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pa, pb = list(a_box.getdata()), list(b_box.getdata())
+[desktop] contrast: 187 of 190 text elements measured, 0 below AA, lowest 5th-percentile ratio 5.89 | focus: 51 of 51 tab stops visibly focused
+/home/ultron/worktrees/homepage-reforge/docs/homepage_reforge/tools/a11y_check.py:134: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pa, pb = list(a_box.getdata()), list(b_box.getdata())
+[desktop_xl] contrast: 187 of 190 text elements measured, 0 below AA, lowest 5th-percentile ratio 5.89 | focus: 51 of 51 tab stops visibly focused

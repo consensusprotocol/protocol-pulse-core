@@ -1,8 +1,13 @@
-cls_probe 2026-11-24 17:53:23 EST url=http://127.0.0.1:5078/D/ viewport=desktop_xl runs=3
-run 0: CLS 0 (0 shifts)
-run 1: CLS 0.0058 (2 shifts)
-    t=624 ms value=0.0057: nav.topnav__links y 36→36, div.strip__status y 87→87, div.topnav__right y 34→34, div.two y 1071→0
-    t=724 ms value=0.0001: span.si m-hide is-live y 93→93, span.si m-hide is-live y 93→93, span.si is-live y 93→93, span.si is-live y 93→93
-run 2: CLS 0.0062 (1 shift)
-    t=675 ms value=0.0062: nav.topnav__links y 36→36, div.strip__status y 87→87, div.topnav__right y 34→34, div.two y 1071→0
-worst CLS over 3 loads: 0.0062
+cls_probe 2026-11-24 18:09:42 EST url=http://127.0.0.1:5078/D/ viewport=desktop_xl runs=3
+run 0: CLS 0.0001 (1 shift)
+    t=872 ms value=0.0001: span.si m-hide is-live y 93→93, span.si m-hide is-live y 93→93, span.si is-live y 93→93, span.si is-live y 93→93
+run 1: CLS 0.0034 (4 shifts)
+    t=709 ms value=0.0018: div.two y 1071→0, span. y 5→5, span. y 5→5, div.r y 732→732
+    t=834 ms value=0.0014: span. y 290→290, p.ps__una y 383→383, nav.topnav__links y 36→36, div.strip__status y 87→87
+    t=865 ms value=0.0001: span.si m-hide is-live y 93→93, span.si m-hide is-live y 93→93, span.si is-live y 93→93, span.si is-live y 93→93
+    t=948 ms value=0.0001: span.si m-hide is-live y 93→93, span.si m-hide is-live y 93→93, span.si is-live y 93→93, span.si is-live y 93→93
+run 2: CLS 0.0047 (3 shifts)
+    t=595 ms value=0.0032: div.two y 1071→0, span. y 5→5, span.si m-hide is-live y 93→93, span.si m-hide is-live y 93→93
+    t=748 ms value=0.0014: span. y 290→290, p.ps__una y 383→383, nav.topnav__links y 36→36, div.strip__status y 87→87
+    t=893 ms value=0.0001: span.si m-hide is-live y 93→93, span.si m-hide is-live y 93→93, span.si is-live y 93→93, span.si is-live y 93→93
+worst CLS over 3 loads: 0.0047

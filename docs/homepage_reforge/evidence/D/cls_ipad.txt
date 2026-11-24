@@ -1,7 +1,5 @@
-cls_probe 2026-11-24 17:52:50 EST url=http://127.0.0.1:5078/D/ viewport=ipad runs=3
+cls_probe 2026-11-24 18:09:09 EST url=http://127.0.0.1:5078/D/ viewport=ipad runs=3
 run 0: CLS 0 (0 shifts)
 run 1: CLS 0 (0 shifts)
-run 2: CLS 0.0032 (2 shifts)
-    t=725 ms value=0.0001: div.r y 850→850
-    t=907 ms value=0.0031: div.poster__word y 430→430, p.ps__una y 486→486, p.ps__note y 735→735, span.si is-live y 83→83
-worst CLS over 3 loads: 0.0032
+run 2: CLS 0 (0 shifts)
+worst CLS over 3 loads: 0.0

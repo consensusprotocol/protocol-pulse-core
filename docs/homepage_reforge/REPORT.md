@@ -19,7 +19,42 @@ The termination is recorded as facts and timing only, with no attribution: `LESS
 | **Brief amendments** | `08` changelog: A1–A6 applied (no public gate chips; Latest Reporting eligibility; complete claim inventory and a hash over all displayed text; LATEST only ≤ 36 h; composition, budget and zero inference kept); B1–B6 accepted.<br>`SECURITY_FLAG_TURNSTILE.md` remediation amended (double opt-in withholds enrolment and marketing; separate confirmation rate limits; a coordinated fail-closed rollout with rollback).<br>`EVIDENCE_RETENTION.md` proposal written. | `043450001` |
 | **Prototype D build** | `prototypes/D/index.html`, built from `_src/D.html` with forked `core_d.*` and `icons_d.svg`; A/B/C byte-identical. Eligibility screen in `prototypes/_data/eligibility.json`. | `a6edaca3d` (WIP before QA) and the QA commit |
 
-{{D_STATUS}}
+**D QA** (`09_D_QA.md`, generated 2026-11-24 18:10 EST): **21 of 21** acceptance criteria and D-checks pass.
+- **Mobile initial load:** 314.3 KB in 25 requests, cold (budget < 400 KB; production at 16:58 ET: 3,507 KB in 62 requests). Page HTML 79,988 bytes.
+- **Errors:** 0 console, page and HTTP errors in total across the 6 viewport runs.
+- **CLS, worst of 3 loads:** mobile 0.0, se 0.0, ipad 0.0, desktop 0.0039, desktop_xl 0.0047.
+- **Contrast** (rendered pixels behind glyphs, 5th percentile): mobile 0 below AA, se 0 below AA, ipad 0 below AA, desktop 0 below AA, desktop_xl 0 below AA.
+- **Keyboard focus:** mobile 48/48, se 48/48, ipad 48/48, desktop 51/51, desktop_xl 51/51 stops visibly focused.
+- **Links:** 46 unique, 0 failing.
+- **Forced states:** 10 captured at mobile and desktop (D_all_unavailable, D_authorized_fresh, D_eligibility, D_gates_diagnostics, D_mixed_data, D_no_episode, D_old_episode, D_stale_episode, D_sywh_populated, D_verified_fixture).
+- **Contact sheets:** `current | B | D` and `A | B | C | D`, mobile and desktop.
+- **Manifest:** 52 files with SHA-256.
+
+**Production state at the time of this update** (`python3 tools/prod_state_diff.py`, read-only, against the 15:03 ET baseline):
+
+```
+# Production state diff (read-only proof)
+
+Baseline: 2026-11-24 15:03:29 EST · Final: 2026-11-24 18:10:13 EST
+
+- Branch: baseline `combo-letterbox-quoteonly-v2` → final `combo-letterbox-quoteonly-v2`
+- HEAD: baseline `aff5e601b8a2` → final `aff5e601b8a2`
+- `git status --short` lines: baseline 3756 → final 3760 (+4 / −0)
+- `git stash list`: unchanged
+- `git worktree list`: changed (see below)
+- tmux sessions added: ['book_terminal_r2', 'homepage_preview'] · removed: ['book_terminal']
+- pip packages: baseline 554 → final 554; added none; removed none
+- https://protocolpulse.io/ → HTTP 200
+- New paths created after the baseline capture: 4 (each needs a named writer before claiming production untouched; a path prefix alone does not attribute it)
+(a) runtime=2  (b) other=2  removed=0  -> /home/ultron/worktrees/homepage-reforge/docs/homepage_reforge/evidence/PROD_STATE_DIFF.md
+```
+
+**Attribution of the new lines:**
+- **The two (b) lines** were both created at 17:38:08 ET: the operator's application of the proposed patch, plus its backup. This branch wrote neither.
+  - ` M scripts/tmux_cleanup.sh`: sha256 equals the patched version in `OPS_TMUX_CLEANUP_DIFF.md`.
+  - `?? scripts/tmux_cleanup.sh.bak.20261124`: byte-identical to the original script (sha256 `4af3989f…`).
+- **The (a) lines** are the two SQLite sidecars attributed in the Proof section below, and are unchanged.
+
 
 ## P0 / P1 findings (full evidence in `01_AUDIT.md`)
 
@@ -60,6 +95,8 @@ The termination is recorded as facts and timing only, with no attribution: `LESS
 | Production proof | `tools/prod_state_diff.py` (now prints when each new path was created); `evidence/PROD_STATE_DIFF.md`; `evidence/prod_git_{baseline,final}/` |
 | Ownership boundaries | `02_ISOLATION.md` §7 (proposal: sessions, ports, processes, naming, a check before any kill) |
 | Lessons and incident record | `LESSONS.md` (L1–L16; L16 is the 16:00 incident) |
+| **Prototype D and its QA** (owner build authorisation) | `prototypes/D/index.html`; `09_D_QA.md` (every `08` §10 criterion with PASS/FAIL and evidence); `screenshots/D/`, `screenshots/states/D_*/`; `evidence/D/` (metrics, a11y, links, state checks, CLS, `MANIFEST.json`)<br>New tools: `a11y_check.py`, `link_check.py`, `state_checks.py`, `cls_probe.py`, `eligibility_screen.py`, `evidence_manifest.py`, `qa_d_report.py`, `run_captures_d.sh` |
+| Ops and repository proposals | `OPS_TMUX_CLEANUP_DIFF.md` (since applied by the operator; see Proof); `EVIDENCE_RETENTION.md` |
 
 ## Results (every number below is read from a recorded file)
 
@@ -90,8 +127,13 @@ The termination is recorded as facts and timing only, with no attribution: `LESS
 ## Preview
 
 Server: tmux `homepage_preview`, `python3 -m http.server 5078 --bind 127.0.0.1` (Amendment 1). **Localhost only:**
-- `http://127.0.0.1:5078/` (index with QA links) · `http://127.0.0.1:5078/A/` · `http://127.0.0.1:5078/B/` · `http://127.0.0.1:5078/C/`
-- QA states: `?demo=mixed`, `?demo=stale`, `?demo=unavailable`, `?pulse=absent`, `?demo=returning` (C)
+- `http://127.0.0.1:5078/` (index with QA links) · `http://127.0.0.1:5078/A/` · `http://127.0.0.1:5078/B/` · `http://127.0.0.1:5078/C/` · **`http://127.0.0.1:5078/D/`**
+- QA states: `?demo=mixed`, `?demo=stale`, `?demo=unavailable`, `?pulse=absent`, `?demo=returning` (C and D)
+- D only:
+  - `?pulse=approved|stale|old|pending|rejected|withdrawn|invalid`
+  - `?verify=fixture`
+  - `?qa=gates`, `?qa=eligibility` (internal diagnostics)
+  - all documented in `09_D_QA.md` §4
 
 `hostname -I` → `192.168.1.152 192.168.1.175 169.254.3.1 172.17.0.1`. These addresses do **not** serve the preview, because the server is bound to 127.0.0.1. External viewing needs an owner-authorised secure mechanism (e.g. an SSH tunnel the owner opens: `ssh -L 5078:127.0.0.1:5078 <host>`). None was set up.
 
@@ -147,7 +189,7 @@ The commit that adds this report, `08`, `SECURITY_FLAG_TURNSTILE.md` and the res
 | **Push** of `homepage-reforge` (incl. ~111.3 MB of PNG screenshots) | experimental commits stay local until approved |
 | ~~GPT review of the D specification~~ | done: owner authorisation following GPT review, 2026-11-24 |
 | ~~Prototype D build~~ | done: built and QA'd (`09_D_QA.md`). **Integration of D needs separate authorisation.** |
-| **Apply the tmux cleanup patch** | `OPS_TMUX_CLEANUP_DIFF.md`: the operator applies it after owner sign-off. Until then, every even-hour run applies the old rules to `homepage_reforge` and `homepage_preview`. |
+| **Commit the tmux cleanup patch in production** | Applied by the operator before 18:00 ET: the production script's sha256 equals the patched version in `OPS_TMUX_CLEANUP_DIFF.md`, and the 18:00 run logged "removed 0 idle sessions". It is not yet committed in the production tree (`git status`: ` M scripts/tmux_cleanup.sh`), so the commit is the operator's or owner's. |
 | **Evidence retention** | `EVIDENCE_RETENTION.md`: a proposal; nothing deleted, no history rewritten |
 | **Shared-file changes** | `templates/base.html`, `static/css/pp-*.css`, `static/js/main.js`, `core/routes_pages.py` (conflicts with Book Terminal), `core/routes_helpers.py`: written proposals in `02` §3, `05`, `08` §8 (Bootstrap, the duplicate `pp-main.css`) |
 | **Cross-LLM spend** | `03_PRODUCT_AUDIT.md`: the automated run was NOT RUN; the chat-based packet is ready. Also required before any merge (`CROSS_LLM_AUDIT_LAW.md`). |
