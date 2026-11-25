@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 32" width="480" height="320">
+  <title>Protocol Pulse heartbeat: geometry master</title>
+  <!-- Copied verbatim, once, from prototypes/_src/icons.svg #i-logo (first committed in 46c0efbaa; identical in icons_d.svg).
+       Drawn freehand on 2026-11-24 as an approximation of the raster "pulse ribbon" logo; not traced, not an original vector.
+       Provenance and measured deviation: BRAND_GUIDELINES.md section 1. Every brand mark is derived from this path by
+       tools/export_brand.py. Do not edit the path or the stroke width; colour is applied at export. -->
+  <path id="heartbeat" d="M2 19h7c2.2 0 2.6-6.5 4.8-6.5s2.4 10.5 4.3 10.5S20.7 4 23.2 4s3 24 5 24 2.8-14.5 4.6-14.5S35 19 37.4 19H46" fill="none" stroke="#F7931A" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

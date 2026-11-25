@@ -1,0 +1,206 @@
+{
+  "fetched": "2026-11-25",
+  "method": "Official help and developer pages read on 2026-11-25 through the session's web-fetch agents (quotes are verbatim, at most 125 characters, as returned). A page that refused automated access or rendered no article text is marked UNVERIFIED; no number on such a line comes from that platform's page.",
+  "specs": [
+    {
+      "id": "x_header", "platform": "X", "asset": "Profile header",
+      "status": "UNVERIFIED",
+      "export_size": [1500, 500], "max_bytes": null, "formats": null,
+      "basis": "Working size at 3:1, not verified against X's current help page. Content is centred and kept clear of the lower-left corner.",
+      "sources": [
+        {"url": "https://help.x.com/en/managing-your-account/how-to-customize-your-profile", "fetched": "2026-11-25", "result": "HTTP 403 Forbidden"},
+        {"url": "https://help.x.com/en/managing-your-account/common-issues-when-uploading-profile-photo", "fetched": "2026-11-25", "result": "HTTP 403 Forbidden"}
+      ]
+    },
+    {
+      "id": "x_profile", "platform": "X", "asset": "Profile photo",
+      "status": "UNVERIFIED",
+      "export_size": [1024, 1024], "max_bytes": null, "formats": null,
+      "basis": "The kit's generic square avatar, composed to survive a circular crop. Size not verified against X's current help page.",
+      "sources": [
+        {"url": "https://help.x.com/en/managing-your-account/common-issues-when-uploading-profile-photo", "fetched": "2026-11-25", "result": "HTTP 403 Forbidden"}
+      ]
+    },
+    {
+      "id": "x_card", "platform": "X", "asset": "summary_large_image card image",
+      "status": "UNVERIFIED",
+      "export_size": null, "max_bytes": null, "formats": null,
+      "basis": "Served by the Open Graph image below. Its text stays inside a centred 2:1 band in case X crops to that shape; the crop shape itself is not verified.",
+      "sources": [
+        {"url": "https://developer.x.com/en/docs/x-for-websites/cards/overview/summary-card-with-large-image", "fetched": "2026-11-25", "result": "HTTP 402 Payment Required"}
+      ]
+    },
+    {
+      "id": "youtube_banner", "platform": "YouTube", "asset": "Channel banner",
+      "status": "VERIFIED",
+      "export_size": [2560, 1440], "min_size": [2048, 1152], "safe_area_at_min": [1235, 338], "max_bytes": 6000000, "formats": null,
+      "basis": "Recommended size; the safe area is scaled from the stated minimum (x1.25 gives 1544 x 423, centred).",
+      "sources": [
+        {"url": "https://support.google.com/youtube/answer/10456525?hl=en", "fetched": "2026-11-25", "quote": "Recommended dimension (especially for TV): 2560 x 1440 px."},
+        {"url": "https://support.google.com/youtube/answer/10456525?hl=en", "fetched": "2026-11-25", "quote": "Minimum dimension for upload: 2048 x 1152 px with an aspect ratio of 16:9."},
+        {"url": "https://support.google.com/youtube/answer/10456525?hl=en", "fetched": "2026-11-25", "quote": "At the minimum dimension, the safe area for text and logos: 1235 x 338 px."},
+        {"url": "https://support.google.com/youtube/answer/10456525?hl=en", "fetched": "2026-11-25", "quote": "File size: 6 MB or smaller."},
+        {"url": "https://support.google.com/youtube/answer/12950272", "fetched": "2026-11-25", "quote": "We recommend that your banner image be at least 2560x1440 px to achieve the best display on all devices."}
+      ]
+    },
+    {
+      "id": "youtube_profile", "platform": "YouTube", "asset": "Profile picture",
+      "status": "VERIFIED",
+      "export_size": [1024, 1024], "max_bytes": 15000000, "formats": ["JPG", "GIF", "BMP", "PNG"],
+      "basis": "YouTube states the rendered size (98 x 98) and limits, not an upload size; the kit's 1024 px square avatar is used.",
+      "sources": [
+        {"url": "https://support.google.com/youtube/answer/10456525?hl=en", "fetched": "2026-11-25", "quote": "Image that renders at 98 X 98 px."},
+        {"url": "https://support.google.com/youtube/answer/10456525?hl=en", "fetched": "2026-11-25", "quote": "Image size should not exceed 15 MB."},
+        {"url": "https://support.google.com/youtube/answer/10456525?hl=en", "fetched": "2026-11-25", "quote": "JPG, GIF, BMP, or PNG file (no animated GIFs)"},
+        {"url": "https://support.google.com/youtube/answer/12950272", "fetched": "2026-11-25", "quote": "It’s best to upload a square or round image."}
+      ]
+    },
+    {
+      "id": "youtube_watermark", "platform": "YouTube", "asset": "Video watermark",
+      "status": "VERIFIED",
+      "export_size": [512, 512], "min_size": [150, 150], "max_bytes": 1000000, "formats": null, "square": true,
+      "basis": "Above the stated minimum, square, under 1 MB. Formats and transparency are not stated; the export is a transparent PNG.",
+      "sources": [
+        {"url": "https://support.google.com/youtube/answer/10456525?hl=en", "fetched": "2026-11-25", "quote": "Minimum 150x150 pixels."},
+        {"url": "https://support.google.com/youtube/answer/10456525?hl=en", "fetched": "2026-11-25", "quote": "Square image less than 1 MB in size."}
+      ]
+    },
+    {
+      "id": "facebook_cover", "platform": "Facebook", "asset": "Page cover photo",
+      "status": "VERIFIED",
+      "export_size": [1920, 1080], "min_size": [400, 150], "max_bytes": null, "formats": null,
+      "basis": "16:9 for computers; all text sits inside the centred 2.4:1 band that smartphones show (1920 x 800). The page also says covers load fastest as an 851 x 315 sRGB JPG under 100 KB; that 2.7:1 shape conflicts with the 16:9 display it states, so the export follows the display ratios.",
+      "sources": [
+        {"url": "https://www.facebook.com/help/125379114252045", "fetched": "2026-11-25", "quote": "Left aligns with a full bleed and a 16:9 aspect ratio."},
+        {"url": "https://www.facebook.com/help/125379114252045", "fetched": "2026-11-25", "quote": "Left aligns with a full bleed and a 2.4:1 aspect ratio."},
+        {"url": "https://www.facebook.com/help/125379114252045", "fetched": "2026-11-25", "quote": "Must be at least 400 pixels wide and 150 pixels tall."},
+        {"url": "https://www.facebook.com/help/125379114252045", "fetched": "2026-11-25", "quote": "Loads fastest as an sRGB JPG file that's 851 pixels wide, 315 pixels tall and less than 100 kilobytes."},
+        {"url": "https://www.facebook.com/help/125379114252045", "fetched": "2026-11-25", "quote": "For profile pictures and cover photos with your logo or text, you may get a better result by using a PNG file."}
+      ]
+    },
+    {
+      "id": "facebook_profile", "platform": "Facebook", "asset": "Page profile picture",
+      "status": "VERIFIED",
+      "export_size": [320, 320], "max_bytes": null, "formats": null, "circle": true,
+      "basis": "The stated best-quality size; cropped to a circle, so the avatar is circle-safe.",
+      "sources": [
+        {"url": "https://www.facebook.com/help/125379114252045", "fetched": "2026-11-25", "quote": "Displays at 176x176 pixels on your Page on computers, 196x196 pixels on smartphones and 36x36 pixels on most feature phones."},
+        {"url": "https://www.facebook.com/help/125379114252045", "fetched": "2026-11-25", "quote": "Should be 320 pixels wide and 320 pixels tall for best quality."},
+        {"url": "https://www.facebook.com/help/125379114252045", "fetched": "2026-11-25", "quote": "Is cropped to a circle."}
+      ]
+    },
+    {
+      "id": "open_graph", "platform": "Open Graph (Facebook sharing; also used by other link previews)", "asset": "og:image",
+      "status": "VERIFIED",
+      "export_size": [1200, 630], "min_size": [600, 315], "max_bytes": 8000000, "formats": null,
+      "basis": "1200 x 630 at 1.91:1; text kept inside a centred 2:1 band for crops (see x_card).",
+      "sources": [
+        {"url": "https://developers.facebook.com/docs/sharing/webmasters/images", "fetched": "2026-11-25", "quote": "Use images that are at least 1200 x 630 pixels for the best display on high resolution devices."},
+        {"url": "https://developers.facebook.com/docs/sharing/webmasters/images", "fetched": "2026-11-25", "quote": "At the minimum, you should use images that are 600 x 315 pixels to display link page posts with larger images."},
+        {"url": "https://developers.facebook.com/docs/sharing/webmasters/images", "fetched": "2026-11-25", "quote": "Try to keep your images as close to 1.91:1 aspect ratio as possible to display the full image in Feed without any cropping."},
+        {"url": "https://developers.facebook.com/docs/sharing/webmasters/images", "fetched": "2026-11-25", "quote": "The size of the image file must not exceed 8 MB."}
+      ]
+    },
+    {
+      "id": "linkedin_cover", "platform": "LinkedIn", "asset": "Page cover image",
+      "status": "VERIFIED",
+      "export_size": [1512, 256], "min_size": [1512, 256], "max_bytes": 3000000, "formats": ["PNG", "JPEG"],
+      "basis": "Stated recommended size.",
+      "sources": [
+        {"url": "https://www.linkedin.com/help/linkedin/answer/a563309", "fetched": "2026-11-25", "quote": "Cover image | 1512 (w) x 256 (h) pixels | 1512 (w) x 256 (h) pixels"},
+        {"url": "https://www.linkedin.com/help/linkedin/answer/a563309", "fetched": "2026-11-25", "quote": "All images must be PNG or JPEG files and have a maximum size of 3MB."}
+      ]
+    },
+    {
+      "id": "linkedin_logo", "platform": "LinkedIn", "asset": "Page logo",
+      "status": "VERIFIED",
+      "export_size": [400, 400], "min_size": [268, 268], "max_bytes": 3000000, "formats": ["PNG", "JPEG"],
+      "basis": "Stated recommended size.",
+      "sources": [
+        {"url": "https://www.linkedin.com/help/linkedin/answer/a563309", "fetched": "2026-11-25", "quote": "Logo image | 268 (w) x 268 (h) pixels | 400 (w) x 400 (h) pixels"},
+        {"url": "https://www.linkedin.com/help/linkedin/answer/a563309", "fetched": "2026-11-25", "quote": "All images must be PNG or JPEG files and have a maximum size of 3MB."}
+      ]
+    },
+    {
+      "id": "instagram_profile", "platform": "Instagram", "asset": "Profile photo",
+      "status": "UNVERIFIED",
+      "export_size": [1024, 1024], "max_bytes": null, "formats": null,
+      "basis": "The kit's generic square avatar, circle-safe. Instagram's Help Center returned no article text.",
+      "sources": [
+        {"url": "https://help.instagram.com/", "fetched": "2026-11-25", "result": "HTTP 200 with no article content (23 characters)"}
+      ]
+    },
+    {
+      "id": "tiktok_profile", "platform": "TikTok", "asset": "Profile photo",
+      "status": "UNVERIFIED",
+      "export_size": [1024, 1024], "max_bytes": null, "formats": null,
+      "basis": "The kit's generic square avatar, circle-safe. TikTok's support pages returned navigation text only.",
+      "sources": [
+        {"url": "https://support.tiktok.com/en/getting-started/setting-up-your-profile/editing-your-profile", "fetched": "2026-11-25", "result": "HTTP 200, navigation and footer only"},
+        {"url": "https://www.tiktok.com/support/faq_detail?id=7581821549855038008", "fetched": "2026-11-25", "result": "HTTP 200, 14 characters"}
+      ]
+    },
+    {
+      "id": "telegram_profile", "platform": "Telegram", "asset": "Channel / profile photo",
+      "status": "PARTIAL",
+      "export_size": [1280, 1280], "max_bytes": null, "formats": null, "circle": true,
+      "basis": "1280 x 1280 is the largest server-side cropped size Telegram lists; the Bot API's big chat photo is 640 x 640. Which size types apply to profile photos, and any upload limit, are not stated.",
+      "sources": [
+        {"url": "https://core.telegram.org/api/files", "fetched": "2026-11-25", "quote": "`d` - Server-side cropped image, 1280x1280 pixels."},
+        {"url": "https://core.telegram.org/api/files", "fetched": "2026-11-25", "quote": "`c` - Server-side cropped image, 640x640 pixels."},
+        {"url": "https://core.telegram.org/bots/api#chatphoto", "fetched": "2026-11-25", "quote": "File identifier of big (640x640) chat photo."},
+        {"url": "https://core.telegram.org/bots/api#chatphoto", "fetched": "2026-11-25", "quote": "File identifier of small (160x160) chat photo."}
+      ]
+    },
+    {
+      "id": "nostr_banner", "platform": "Nostr (NIP-24)", "asset": "Profile banner (kind 0 \"banner\")",
+      "status": "PARTIAL",
+      "export_size": [1024, 768], "max_bytes": null, "formats": null,
+      "basis": "The NIP's suggested size. Clients crop banners differently and none publishes a spec, so all text sits inside a centred 3:1 band (1024 x 341). Client crops: UNVERIFIED.",
+      "sources": [
+        {"url": "https://github.com/nostr-protocol/nips/blob/master/24.md", "fetched": "2026-11-25", "quote": "an URL to a wide (~1024x768) picture to be optionally displayed in the background of a profile screen."}
+      ]
+    },
+    {
+      "id": "nostr_picture", "platform": "Nostr (NIP-01)", "asset": "Profile picture (kind 0 \"picture\")",
+      "status": "PARTIAL",
+      "export_size": [1024, 1024], "max_bytes": null, "formats": null,
+      "basis": "NIP-01 defines the field as an image URL with no size; the kit's generic square avatar is used.",
+      "sources": [
+        {"url": "https://github.com/nostr-protocol/nips/blob/master/01.md", "fetched": "2026-11-25", "quote": "picture: <url of the image>"}
+      ]
+    },
+    {
+      "id": "apple_touch_icon", "platform": "Apple (Safari web apps)", "asset": "apple-touch-icon",
+      "status": "PARTIAL",
+      "export_size": [180, 180], "max_bytes": null, "formats": ["PNG"],
+      "basis": "180 x 180 appears in Apple's example markup for iPhone retina. The page is in Apple's documentation archive (updated 2016-12-12) and defers current sizes to the Human Interface Guidelines, which did not render (FETCH FAILED). Transparency and corner rules: not stated; the export has an opaque Forest Charcoal background.",
+      "sources": [
+        {"url": "https://developer.apple.com/library/archive/documentation/AppleApplications/Reference/SafariWebContent/ConfiguringWebApplications/ConfiguringWebApplications.html", "fetched": "2026-11-25", "quote": "<link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"touch-icon-iphone-retina.png\">"},
+        {"url": "https://developer.apple.com/library/archive/documentation/AppleApplications/Reference/SafariWebContent/ConfiguringWebApplications/ConfiguringWebApplications.html", "fetched": "2026-11-25", "quote": "place an icon file in PNG format in the root document folder called `apple-touch-icon.png`"},
+        {"url": "https://developer.apple.com/design/human-interface-guidelines/app-icons", "fetched": "2026-11-25", "result": "FETCH FAILED (page body did not render)"}
+      ]
+    },
+    {
+      "id": "pwa_icons", "platform": "Web app manifest (PWA)", "asset": "Manifest icons (any, maskable)",
+      "status": "VERIFIED",
+      "export_size": [512, 512], "also": [[192, 192]], "max_bytes": null, "formats": ["PNG"],
+      "basis": "192 and 512 px for Chrome's install prompt. Maskable icons keep the mark inside a centred circle of 80 % diameter on an opaque background; 'any' icons keep transparent regions.",
+      "sources": [
+        {"url": "https://web.dev/articles/install-criteria", "fetched": "2026-11-25", "quote": "must include a 192px and a 512px icon"},
+        {"url": "https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/How_to/Define_app_icons", "fetched": "2026-11-25", "quote": "is defined as a circle which diameter is 80% of the icon's minimum dimension."},
+        {"url": "https://web.dev/articles/maskable-icon", "fetched": "2026-11-25", "quote": "with a radius equal to 40% of the icon width"},
+        {"url": "https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/How_to/Define_app_icons", "fetched": "2026-11-25", "quote": "give your maskable icon an opaque background color to fill the entire icon area."},
+        {"url": "https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/How_to/Define_app_icons", "fetched": "2026-11-25", "quote": "The image should have a transparent background so it can be displayed on a variety of backgrounds."},
+        {"url": "https://web.dev/articles/maskable-icon", "fetched": "2026-11-25", "quote": "In Android, these icons are resized on a white background."}
+      ]
+    },
+    {
+      "id": "favicon", "platform": "Browsers", "asset": "favicon (ICO, PNG, SVG)",
+      "status": "OWNER SPEC",
+      "export_size": [48, 48], "also": [[32, 32], [16, 16]], "max_bytes": null, "formats": ["ICO", "PNG", "SVG"],
+      "basis": "Sizes from the owner's directive (ICO with standard favicon sizes; 16, 32 and 48 px PNG). No browser help page was fetched for these.",
+      "sources": []
+    }
+  ]
+}

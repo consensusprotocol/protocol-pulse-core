@@ -1,0 +1,2 @@
+# Full-resolution exports and the kit archive stay local (EVIDENCE_RETENTION.md); MANIFEST.sha256 records their hashes.
+export/

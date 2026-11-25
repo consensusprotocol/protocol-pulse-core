@@ -1,0 +1,878 @@
+{
+ "master": {
+  "path": "master/heartbeat.svg",
+  "sha256": "22bdcf1d5596b279719b76b354b9f729ebd0936bff95980577c627f597703d6e",
+  "path_d": "M2 19h7c2.2 0 2.6-6.5 4.8-6.5s2.4 10.5 4.3 10.5S20.7 4 23.2 4s3 24 5 24 2.8-14.5 4.6-14.5S35 19 37.4 19H46",
+  "stroke_width": 3.4,
+  "stroked_bounds": [
+   0.3,
+   2.3,
+   47.7,
+   29.7
+  ],
+  "source": "prototypes/_src/icons.svg #i-logo (first committed 46c0efbaa); identical in icons_d.svg",
+  "source_check": {
+   "icons.svg": true,
+   "icons_d.svg": true
+  }
+ },
+ "font": {
+  "file": "~/.fonts/Fraunces.ttf",
+  "sha256": "177ff6c0f14e5550a3c624247cd1189611d4eb65d000b14944c63d967958abbb",
+  "version": "Version 1.000;[b76b70a41]",
+  "license": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: ht",
+  "axes": {
+   "wght": 600,
+   "opsz": 36,
+   "SOFT": 0,
+   "WONK": 0
+  }
+ },
+ "renderers": {
+  "cairosvg": "2.8.2",
+  "Pillow": "12.2.0",
+  "fontTools": "4.61.1",
+  "numpy": "1.25.2"
+ },
+ "small_size": {
+  "favicon_stroke_width": 4.6,
+  "compact_form_at_or_below_px": 24,
+  "compact_d": "M11.795 19L19.548 19C20.571 13.426 21.439 4 23.2 4C25.7 4 26.2 28 28.2 28C29.362 28 30.119 23.102 30.903 19L38.655 19"
+ },
+ "provenance": {
+  "measured": true,
+  "inputs": {
+   "/home/ultron/protocol_pulse/static/img/brand/pp_pulse_line_500.png": "d1ce4f0c792bb846a148284100222a66ea7a2ec874db9a87950cbbdf85f46feb",
+   "/home/ultron/protocol_pulse/static/favicon.ico": "a2433e9bf8dba22d15b779ecadeafadbdff91867f7487d2f496ddf62d44d5e5e"
+  },
+  "ribbon": {
+   "method": "ends and baseline aligned, ribbon stroke thickness",
+   "iou": 0.391,
+   "peak_to_trough_master_over_ribbon": 0.812,
+   "stroked_aspect_master": 1.73
+  },
+  "favicon": {
+   "16": 0.66,
+   "32": 0.567,
+   "48": 0.539
+  }
+ },
+ "contrast": {
+  "pairs": 79,
+  "pass": 79
+ },
+ "exports": [
+  {
+   "path": "export/heartbeat/heartbeat-orange-512w.png",
+   "bytes": 12631,
+   "spec": null,
+   "size": [
+    512,
+    296
+   ],
+   "format": "PNG",
+   "transparent_px": 111451,
+   "status": "kit",
+   "ok": true,
+   "why": []
+  },
+  {
+   "path": "export/heartbeat/heartbeat-orange-1024w.png",
+   "bytes": 28040,
+   "spec": null,
+   "size": [
+    1024,
+    592
+   ],
+   "format": "PNG",
+   "transparent_px": 442879,
+   "status": "kit",
+   "ok": true,
+   "why": []
+  },
+  {
+   "path": "export/heartbeat/heartbeat-orange-2048w.png",
+   "bytes": 63323,
+   "spec": null,
+   "size": [
+    2048,
+    1184
+   ],
+   "format": "PNG",
+   "transparent_px": 1765692,
+   "status": "kit",
+   "ok": true,
+   "why": []
+  },
+  {
+   "path": "export/heartbeat/heartbeat-orange.svg",
+   "bytes": 344,
+   "spec": null,
+   "status": "kit",
+   "ok": true,
+   "why": []
+  },
+  {
+   "path": "export/heartbeat/heartbeat-orange-600-for-light-surfaces-512w.png",
+   "bytes": 12613,
+   "spec": null,
+   "size": [
+    512,
+    296
+   ],
+   "format": "PNG",
+   "transparent_px": 111451,
+   "status": "kit",
+   "ok": true,
+   "why": []
+  },
+  {
+   "path": "export/heartbeat/heartbeat-orange-600-for-light-surfaces-1024w.png",
+   "bytes": 27991,
+   "spec": null,
+   "size": [
+    1024,
+    592
+   ],
+   "format": "PNG",
+   "transparent_px": 442879,
+   "status": "kit",
+   "ok": true,
+   "why": []
+  },
+  {
+   "path": "export/heartbeat/heartbeat-orange-600-for-light-surfaces-2048w.png",
+   "bytes": 63155,
+   "spec": null,
+   "size": [
+    2048,
+    1184
+   ],
+   "format": "PNG",
+   "transparent_px": 1765692,
+   "status": "kit",
+   "ok": true,
+   "why": []
+  },
+  {
+   "path": "export/heartbeat/heartbeat-orange-600-for-light-surfaces.svg",
+   "bytes": 344,
+   "spec": null,
+   "status": "kit",
+   "ok": true,
+   "why": []
+  },
+  {
+   "path": "export/heartbeat/heartbeat-charcoal.svg",
+   "bytes": 344,
+   "spec": null,
+   "status": "kit",
+   "ok": true,
+   "why": []
+  },
+  {
+   "path": "export/heartbeat/heartbeat-ivory.svg",
+   "bytes": 344,
+   "spec": null,
+   "status": "kit",
+   "ok": true,
+   "why": []
+  },
+  {
+   "path": "export/heartbeat/heartbeat-orange-luminous-4096w.png",
+   "bytes": 857282,
+   "spec": null,
+   "size": [
+    4096,
+    2621
+   ],
+   "format": "PNG",
+   "transparent_px": 9061641,
+   "status": "kit",
+   "ok": true,
+   "why": []
+  },
+  {
+   "path": "export/wordmark/lockup-dark-surface.svg",
+   "bytes": 11350,
+   "spec": null,
+   "status": "kit",
+   "ok": true,
+   "why": []
+  },
+  {
+   "path": "export/wordmark/lockup-dark-surface-1200w.png",
+   "bytes": 27655,
+   "spec": null,
+   "size": [
+    1200,
+    150
+   ],
+   "format": "PNG",
+   "transparent_px": 144608,
+   "status": "kit",
+   "ok": true,
+   "why": []
+  },
+  {
+   "path": "export/wordmark/lockup-dark-surface-2400w.png",
+   "bytes": 58420,
+   "spec": null,
+   "size": [
+    2400,
+    300
+   ],
+   "format": "PNG",
+   "transparent_px": 571837,
+   "status": "kit",
+   "ok": true,
+   "why": []
+  },
+  {
+   "path": "export/wordmark/lockup-stacked-dark-surface.svg",
+   "bytes": 12083,
+   "spec": null,
+   "status": "kit",
+   "ok": true,
+   "why": []
+  },
+  {
+   "path": "export/wordmark/lockup-stacked-dark-surface-1200w.png",
+   "bytes": 50365,
+   "spec": null,
+   "size": [
+    1200,
+    670
+   ],
+   "format": "PNG",
+   "transparent_px": 671231,
+   "status": "kit",
+   "ok": true,
+   "why": []
+  },
+  {
+   "path": "export/wordmark/lockup-stacked-dark-surface-2400w.png",
+   "bytes": 109226,
+   "spec": null,
+   "size": [
+    2400,
+    1340
+   ],
+   "format": "PNG",
+   "transparent_px": 2674593,
+   "status": "kit",
+   "ok": true,
+   "why": []
+  },
+  {
+   "path": "export/wordmark/wordmark-dark-surface.svg",
+   "bytes": 10766,
+   "spec": null,
+   "status": "kit",
+   "ok": true,
+   "why": []
+  },
+  {
+   "path": "export/wordmark/wordmark-dark-surface-1200w.png",
+   "bytes": 28197,
+   "spec": null,
+   "size": [
+    1200,
+    167
+   ],
+   "format": "PNG",
+   "transparent_px": 153421,
+   "status": "kit",
+   "ok": true,
+   "why": []
+  },
+  {
+   "path": "export/wordmark/wordmark-dark-surface-2400w.png",
+   "bytes": 59984,
+   "spec": null,
+   "size": [
+    2400,
+    333
+   ],
+   "format": "PNG",
+   "transparent_px": 605262,
+   "status": "kit",
+   "ok": true,
+   "why": []
+  },
+  {
+   "path": "export/wordmark/lockup-light-surface.svg",
+   "bytes": 11350,
+   "spec": null,
+   "status": "kit",
+   "ok": true,
+   "why": []
+  },
+  {
+   "path": "export/wordmark/lockup-light-surface-1200w.png",
+   "bytes": 27681,
+   "spec": null,
+   "size": [
+    1200,
+    150
+   ],
+   "format": "PNG",
+   "transparent_px": 144608,
+   "status": "kit",
+   "ok": true,
+   "why": []
+  },
+  {
+   "path": "export/wordmark/lockup-light-surface-2400w.png",
+   "bytes": 58539,
+   "spec": null,
+   "size": [
+    2400,
+    300
+   ],
+   "format": "PNG",
+   "transparent_px": 571837,
+   "status": "kit",
+   "ok": true,
+   "why": []
+  },
+  {
+   "path": "export/wordmark/lockup-stacked-light-surface.svg",
+   "bytes": 12083,
+   "spec": null,
+   "status": "kit",
+   "ok": true,
+   "why": []
+  },
+  {
+   "path": "export/wordmark/lockup-stacked-light-surface-1200w.png",
+   "bytes": 50427,
+   "spec": null,
+   "size": [
+    1200,
+    670
+   ],
+   "format": "PNG",
+   "transparent_px": 671231,
+   "status": "kit",
+   "ok": true,
+   "why": []
+  },
+  {
+   "path": "export/wordmark/lockup-stacked-light-surface-2400w.png",
+   "bytes": 108799,
+   "spec": null,
+   "size": [
+    2400,
+    1340
+   ],
+   "format": "PNG",
+   "transparent_px": 2674593,
+   "status": "kit",
+   "ok": true,
+   "why": []
+  },
+  {
+   "path": "export/wordmark/wordmark-light-surface.svg",
+   "bytes": 10766,
+   "spec": null,
+   "status": "kit",
+   "ok": true,
+   "why": []
+  },
+  {
+   "path": "export/wordmark/wordmark-light-surface-1200w.png",
+   "bytes": 28120,
+   "spec": null,
+   "size": [
+    1200,
+    167
+   ],
+   "format": "PNG",
+   "transparent_px": 153421,
+   "status": "kit",
+   "ok": true,
+   "why": []
+  },
+  {
+   "path": "export/wordmark/wordmark-light-surface-2400w.png",
+   "bytes": 59813,
+   "spec": null,
+   "size": [
+    2400,
+    333
+   ],
+   "format": "PNG",
+   "transparent_px": 605262,
+   "status": "kit",
+   "ok": true,
+   "why": []
+  },
+  {
+   "path": "export/avatar/avatar-2048.png",
+   "bytes": 56247,
+   "spec": null,
+   "size": [
+    2048,
+    2048
+   ],
+   "format": "PNG",
+   "transparent_px": 0,
+   "status": "kit",
+   "ok": true,
+   "why": []
+  },
+  {
+   "path": "export/avatar/avatar-1024.png",
+   "bytes": 22346,
+   "spec": null,
+   "size": [
+    1024,
+    1024
+   ],
+   "format": "PNG",
+   "transparent_px": 0,
+   "status": "kit",
+   "ok": true,
+   "why": []
+  },
+  {
+   "path": "export/avatar/avatar-400.png",
+   "bytes": 7510,
+   "spec": null,
+   "size": [
+    400,
+    400
+   ],
+   "format": "PNG",
+   "transparent_px": 0,
+   "status": "kit",
+   "ok": true,
+   "why": []
+  },
+  {
+   "path": "export/social/x-profile-1024.png",
+   "bytes": 22346,
+   "spec": "x_profile",
+   "size": [
+    1024,
+    1024
+   ],
+   "format": "PNG",
+   "transparent_px": 0,
+   "status": "UNVERIFIED",
+   "ok": true,
+   "why": []
+  },
+  {
+   "path": "export/social/instagram-profile-1024.png",
+   "bytes": 22346,
+   "spec": "instagram_profile",
+   "size": [
+    1024,
+    1024
+   ],
+   "format": "PNG",
+   "transparent_px": 0,
+   "status": "UNVERIFIED",
+   "ok": true,
+   "why": []
+  },
+  {
+   "path": "export/social/tiktok-profile-1024.png",
+   "bytes": 22346,
+   "spec": "tiktok_profile",
+   "size": [
+    1024,
+    1024
+   ],
+   "format": "PNG",
+   "transparent_px": 0,
+   "status": "UNVERIFIED",
+   "ok": true,
+   "why": []
+  },
+  {
+   "path": "export/social/telegram-profile-1280.png",
+   "bytes": 30754,
+   "spec": "telegram_profile",
+   "size": [
+    1280,
+    1280
+   ],
+   "format": "PNG",
+   "transparent_px": 0,
+   "status": "PARTIAL",
+   "ok": true,
+   "why": []
+  },
+  {
+   "path": "export/social/facebook-profile-320.png",
+   "bytes": 5876,
+   "spec": "facebook_profile",
+   "size": [
+    320,
+    320
+   ],
+   "format": "PNG",
+   "transparent_px": 0,
+   "status": "VERIFIED",
+   "ok": true,
+   "why": []
+  },
+  {
+   "path": "export/social/linkedin-page-logo-400.png",
+   "bytes": 7510,
+   "spec": "linkedin_logo",
+   "size": [
+    400,
+    400
+   ],
+   "format": "PNG",
+   "transparent_px": 0,
+   "status": "VERIFIED",
+   "ok": true,
+   "why": []
+  },
+  {
+   "path": "export/social/youtube-profile-1024.png",
+   "bytes": 22346,
+   "spec": "youtube_profile",
+   "size": [
+    1024,
+    1024
+   ],
+   "format": "PNG",
+   "transparent_px": 0,
+   "status": "VERIFIED",
+   "ok": true,
+   "why": []
+  },
+  {
+   "path": "export/social/nostr-picture-1024.png",
+   "bytes": 22346,
+   "spec": "nostr_picture",
+   "size": [
+    1024,
+    1024
+   ],
+   "format": "PNG",
+   "transparent_px": 0,
+   "status": "PARTIAL",
+   "ok": true,
+   "why": []
+  },
+  {
+   "path": "export/favicon/favicon-16.png",
+   "bytes": 375,
+   "spec": "favicon",
+   "size": [
+    16,
+    16
+   ],
+   "format": "PNG",
+   "transparent_px": 218,
+   "status": "OWNER SPEC",
+   "ok": true,
+   "why": []
+  },
+  {
+   "path": "export/favicon/favicon-32.png",
+   "bytes": 708,
+   "spec": "favicon",
+   "size": [
+    32,
+    32
+   ],
+   "format": "PNG",
+   "transparent_px": 906,
+   "status": "OWNER SPEC",
+   "ok": true,
+   "why": []
+  },
+  {
+   "path": "export/favicon/favicon-48.png",
+   "bytes": 998,
+   "spec": "favicon",
+   "size": [
+    48,
+    48
+   ],
+   "format": "PNG",
+   "transparent_px": 1975,
+   "status": "OWNER SPEC",
+   "ok": true,
+   "why": []
+  },
+  {
+   "path": "export/favicon/favicon.ico",
+   "bytes": 2211,
+   "spec": "favicon",
+   "size": [
+    48,
+    48
+   ],
+   "format": "ICO",
+   "ico_sizes": [
+    [
+     16,
+     16
+    ],
+    [
+     32,
+     32
+    ],
+    [
+     48,
+     48
+    ]
+   ],
+   "transparent_px": 1975,
+   "status": "OWNER SPEC",
+   "ok": true,
+   "why": []
+  },
+  {
+   "path": "export/favicon/favicon.svg",
+   "bytes": 298,
+   "spec": "favicon",
+   "status": "OWNER SPEC",
+   "ok": true,
+   "why": []
+  },
+  {
+   "path": "export/app-icons/apple-touch-icon-180.png",
+   "bytes": 3101,
+   "spec": "apple_touch_icon",
+   "size": [
+    180,
+    180
+   ],
+   "format": "PNG",
+   "transparent_px": 0,
+   "status": "PARTIAL",
+   "ok": true,
+   "why": []
+  },
+  {
+   "path": "export/app-icons/icon-any-192.png",
+   "bytes": 5064,
+   "spec": "pwa_icons",
+   "size": [
+    192,
+    192
+   ],
+   "format": "PNG",
+   "transparent_px": 1894,
+   "status": "VERIFIED",
+   "ok": true,
+   "why": []
+  },
+  {
+   "path": "export/app-icons/icon-maskable-192.png",
+   "bytes": 3194,
+   "spec": "pwa_icons",
+   "size": [
+    192,
+    192
+   ],
+   "format": "PNG",
+   "transparent_px": 0,
+   "status": "VERIFIED",
+   "ok": true,
+   "why": []
+  },
+  {
+   "path": "export/app-icons/icon-any-512.png",
+   "bytes": 14749,
+   "spec": "pwa_icons",
+   "size": [
+    512,
+    512
+   ],
+   "format": "PNG",
+   "transparent_px": 11924,
+   "status": "VERIFIED",
+   "ok": true,
+   "why": []
+  },
+  {
+   "path": "export/app-icons/icon-maskable-512.png",
+   "bytes": 9389,
+   "spec": "pwa_icons",
+   "size": [
+    512,
+    512
+   ],
+   "format": "PNG",
+   "transparent_px": 0,
+   "status": "VERIFIED",
+   "ok": true,
+   "why": []
+  },
+  {
+   "path": "export/app-icons/site.webmanifest.example.json",
+   "bytes": 679,
+   "spec": null,
+   "status": "kit",
+   "ok": true,
+   "why": []
+  },
+  {
+   "path": "export/social/x-header-1500x500.png",
+   "bytes": 44838,
+   "spec": "x_header",
+   "size": [
+    1500,
+    500
+   ],
+   "format": "PNG",
+   "transparent_px": 0,
+   "status": "UNVERIFIED",
+   "ok": true,
+   "why": []
+  },
+  {
+   "path": "export/social/youtube-banner-2560x1440.png",
+   "bytes": 85139,
+   "spec": "youtube_banner",
+   "size": [
+    2560,
+    1440
+   ],
+   "format": "PNG",
+   "transparent_px": 0,
+   "status": "VERIFIED",
+   "ok": true,
+   "why": []
+  },
+  {
+   "path": "export/social/facebook-cover-1920x1080.jpg",
+   "bytes": 79185,
+   "spec": "facebook_cover",
+   "size": [
+    1920,
+    1080
+   ],
+   "format": "JPEG",
+   "transparent_px": 0,
+   "status": "VERIFIED",
+   "ok": true,
+   "why": []
+  },
+  {
+   "path": "export/social/linkedin-page-cover-1512x256.png",
+   "bytes": 35584,
+   "spec": "linkedin_cover",
+   "size": [
+    1512,
+    256
+   ],
+   "format": "PNG",
+   "transparent_px": 0,
+   "status": "VERIFIED",
+   "ok": true,
+   "why": []
+  },
+  {
+   "path": "export/social/nostr-banner-1024x768.png",
+   "bytes": 40100,
+   "spec": "nostr_banner",
+   "size": [
+    1024,
+    768
+   ],
+   "format": "PNG",
+   "transparent_px": 0,
+   "status": "PARTIAL",
+   "ok": true,
+   "why": []
+  },
+  {
+   "path": "export/og/og-default-1200x630.png",
+   "bytes": 44942,
+   "spec": "open_graph",
+   "size": [
+    1200,
+    630
+   ],
+   "format": "PNG",
+   "transparent_px": 0,
+   "status": "VERIFIED",
+   "ok": true,
+   "why": []
+  },
+  {
+   "path": "export/video/watermark-512.png",
+   "bytes": 22900,
+   "spec": "youtube_watermark",
+   "size": [
+    512,
+    512
+   ],
+   "format": "PNG",
+   "transparent_px": 231162,
+   "status": "VERIFIED",
+   "ok": true,
+   "why": []
+  },
+  {
+   "path": "export/templates/post-square-1080-sample.png",
+   "bytes": 95933,
+   "spec": null,
+   "size": [
+    1080,
+    1080
+   ],
+   "format": "PNG",
+   "transparent_px": 0,
+   "status": "kit",
+   "ok": true,
+   "why": []
+  },
+  {
+   "path": "export/templates/post-portrait-1080x1350-sample.png",
+   "bytes": 130998,
+   "spec": null,
+   "size": [
+    1080,
+    1350
+   ],
+   "format": "PNG",
+   "transparent_px": 0,
+   "status": "kit",
+   "ok": true,
+   "why": []
+  },
+  {
+   "path": "export/templates/story-1080x1920-sample.png",
+   "bytes": 150186,
+   "spec": null,
+   "size": [
+    1080,
+    1920
+   ],
+   "format": "PNG",
+   "transparent_px": 0,
+   "status": "kit",
+   "ok": true,
+   "why": []
+  },
+  {
+   "path": "export/templates/link-card-1200x675-sample.png",
+   "bytes": 79977,
+   "spec": null,
+   "size": [
+    1200,
+    675
+   ],
+   "format": "PNG",
+   "transparent_px": 0,
+   "status": "kit",
+   "ok": true,
+   "why": []
+  }
+ ],
+ "exports_ok": 62,
+ "exports_total": 62
+}
