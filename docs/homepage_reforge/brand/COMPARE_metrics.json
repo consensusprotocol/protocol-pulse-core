@@ -1,0 +1,56 @@
+{
+ "method": "centre lines: the raster ribbon's skeleton (skimage), the two vector paths sampled; heights relative to the flat baseline as a fraction of the centre-line width",
+ "candidates": {
+  "orig": {
+   "centreline_width": 409.0,
+   "stroke": 26.0,
+   "stroke_over_width": 0.0636,
+   "stroke_over_span": 0.1004,
+   "peak": 0.413,
+   "trough": 0.22,
+   "left_hump": 0.125,
+   "left_dip": 0.098,
+   "right_hump": 0.125,
+   "peak_x": 0.502,
+   "trough_x": 0.658,
+   "flat_left": 0.112,
+   "flat_right": 0.113,
+   "span_over_width": 0.633,
+   "stroked_aspect": 1.526
+  },
+  "mine": {
+   "centreline_width": 44.0,
+   "stroke": 3.4,
+   "stroke_over_width": 0.0773,
+   "stroke_over_span": 0.1417,
+   "peak": 0.341,
+   "trough": 0.205,
+   "left_hump": 0.148,
+   "left_dip": 0.091,
+   "right_hump": 0.125,
+   "peak_x": 0.482,
+   "trough_x": 0.598,
+   "flat_left": 0.183,
+   "flat_right": 0.222,
+   "span_over_width": 0.545,
+   "stroked_aspect": 1.73
+  },
+  "gpt": {
+   "centreline_width": 430.0,
+   "stroke": 20.0,
+   "stroke_over_width": 0.0465,
+   "stroke_over_span": 0.0672,
+   "peak": 0.432,
+   "trough": 0.26,
+   "left_hump": 0.155,
+   "left_dip": 0.145,
+   "right_hump": 0.155,
+   "peak_x": 0.502,
+   "trough_x": 0.652,
+   "flat_left": 0.107,
+   "flat_right": 0.098,
+   "span_over_width": 0.693,
+   "stroked_aspect": 1.416
+  }
+ }
+}

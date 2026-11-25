@@ -29,6 +29,12 @@ Owner-approved directive relayed 2026-11-25 (brand evolution, Protocol Pulse bey
 - **Preview:** `http://127.0.0.1:5078/E/` (theme follows the OS; `?theme=light|dark`; forced states as in `10_E_QA.md` §6).
 - **Contact sheets** (compact JPEG, committed): `screenshots/contact_jpg/D_vs_E__desktop_full.jpg`, `screenshots/contact_jpg/D_vs_E__desktop_viewport.jpg`, `screenshots/contact_jpg/D_vs_E__mobile_full.jpg`, `screenshots/contact_jpg/D_vs_E__mobile_viewport.jpg`, `screenshots/contact_jpg/E_states__desktop_dark.jpg`, `screenshots/contact_jpg/E_states__desktop_light.jpg`, `screenshots/contact_jpg/E_states__mobile_dark.jpg`, `screenshots/contact_jpg/E_states__mobile_light.jpg`, `screenshots/contact_jpg/E_viewports__dark.jpg`, `screenshots/contact_jpg/E_viewports__light.jpg`. Full-resolution captures stay local; `evidence/E/MANIFEST.json` lists 112 PNGs with SHA-256.
 
+**Three-way heartbeat comparison** (owner decision, after the E commits): `brand/COMPARISON_RECOMMENDATION.md`, sheets `brand/previews/COMPARE_01_heartbeat_3way.jpg`, `COMPARE_02_wordmarks.jpg` and `COMPARE_03_banners.jpg`.
+- **Candidates:** the production ribbon, this kit's v1 path, and GPT's V2 kit (copied byte-identical to `brand/candidates/gpt_v2/`; its manifest verifies 102 of 102).
+- **Scores:** original 25, this kit 24, GPT V2 34 (of 40).
+- **Recommendation:** adopt GPT V2's waveform as the canonical flat mark, with this kit's deterministic pipeline, functional colour pair and platform specs. The asset pick-list is in the recommendation.
+- **Nothing was regenerated.**
+
 **Owner decisions and open items:**
 1. **Heartbeat geometry.**
    - **What this kit uses.** The prototypes' path, drawn by eye, as instructed. It differs measurably from the production ribbon (`BRAND_GUIDELINES.md` §1, `brand/previews/00_provenance_ribbon.jpg`).

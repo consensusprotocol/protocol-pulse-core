@@ -777,9 +777,11 @@ def save_svg(text, p):
 
 def run(out):
     master, export, prev = out / "master", out / "export", out / "previews"
-    for d in (export, prev, master / "social"):
-        if d.exists() and d != master:
+    for d in (export, master / "social"):
+        if d.exists():
             shutil.rmtree(d)
+    for p in prev.glob("0[0-7]_*.jpg"):      # only this script's own sheets: the COMPARE_* sheets are not its outputs
+        p.unlink()
     for p in master.glob("*.svg"):
         if p.name != "heartbeat.svg":
             p.unlink()
@@ -1049,13 +1051,15 @@ def run(out):
     (out / "kit.json").write_text(json.dumps(kit, indent=1) + "\n")
     def listed(p):   # every generated file plus the geometry master; not the docs, the tools, the manifest or the archive
         rel = p.relative_to(out)
-        return (p.is_file() and p.suffix != ".zip" and p.name not in ("MANIFEST.sha256", ".gitignore") and rel.parts[0] != "tools"
+        return (p.is_file() and p.suffix != ".zip" and p.name not in ("MANIFEST.sha256", ".gitignore")
+                and rel.parts[0] not in ("tools", "references", "candidates") and not p.name.startswith(("COMPARE", "COMPARISON"))
                 and (p.suffix != ".md" or p.name == "contrast.md"))
     files = sorted(p for p in out.rglob("*") if listed(p))
     lines = [f"{sha(p)}  {p.relative_to(out).as_posix()}" for p in files]
     (out / "MANIFEST.sha256").write_text("\n".join(lines) + "\n")
     z = export / "protocol-pulse-brand-kit.zip"
-    members = sorted(p for p in out.rglob("*") if p.is_file() and p != z and p.name != ".gitignore" and "previews" not in p.relative_to(out).parts)
+    members = sorted(p for p in out.rglob("*") if p.is_file() and p != z and p.name != ".gitignore"
+                     and not {"previews", "candidates", "references"} & set(p.relative_to(out).parts) and not p.name.startswith(("COMPARE", "COMPARISON")))
     with zipfile.ZipFile(z, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
         for p in members:
             zi = zipfile.ZipInfo(p.relative_to(out).as_posix(), date_time=(1980, 1, 1, 0, 0, 0))
