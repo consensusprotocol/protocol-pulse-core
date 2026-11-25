@@ -1069,16 +1069,16 @@ def run(out):
         if rel.parts[0] == "motion":
             return p.is_file() and rel.as_posix() in motion_paths
         return (p.is_file() and p.suffix != ".zip" and p.name not in ("MANIFEST.sha256", ".gitignore")
-                and rel.parts[0] not in ("tools", "references", "candidates", "fonts", "motion")
-                and not p.name.startswith(("COMPARE", "COMPARISON", "TYPE_", "TYPOGRAPHY_", "IDENTITY_", "MOTION_", "FINAL_"))
+                and rel.parts[0] not in ("tools", "references", "candidates", "fonts", "motion", "canonical")
+                and not p.name.startswith(("COMPARE", "COMPARISON", "TYPE_", "TYPOGRAPHY_", "IDENTITY_", "MOTION_", "FINAL_", "CONSOLIDATION_"))
                 and (p.suffix != ".md" or p.name == "contrast.md"))
     files = sorted(p for p in out.rglob("*") if listed(p))
     lines = [f"{sha(p)}  {p.relative_to(out).as_posix()}" for p in files]
     (out / "MANIFEST.sha256").write_text("\n".join(lines) + "\n")
     z = export / "protocol-pulse-brand-kit.zip"
     members = sorted(p for p in out.rglob("*") if p.is_file() and p != z and p.name != ".gitignore"
-                     and not {"previews", "candidates", "references", "fonts", "motion"} & set(p.relative_to(out).parts)
-                     and not p.name.startswith(("COMPARE", "COMPARISON", "TYPE_", "TYPOGRAPHY_", "IDENTITY_", "MOTION_", "FINAL_")))
+                     and not {"previews", "candidates", "references", "fonts", "motion", "canonical"} & set(p.relative_to(out).parts)
+                     and not p.name.startswith(("COMPARE", "COMPARISON", "TYPE_", "TYPOGRAPHY_", "IDENTITY_", "MOTION_", "FINAL_", "CONSOLIDATION_")))
     with zipfile.ZipFile(z, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
         for p in members:
             zi = zipfile.ZipInfo(p.relative_to(out).as_posix(), date_time=(1980, 1, 1, 0, 0, 0))

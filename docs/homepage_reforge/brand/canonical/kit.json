@@ -1,0 +1,1090 @@
+{
+ "ruling": "owner ruling 4, 2026-11-25 16:10 ET; FINAL_ASSET_MANIFEST.md section 7",
+ "sources": {
+  "gpt_v2_master": {
+   "path": "candidates/gpt_v2/master/heartbeat-orange.svg",
+   "sha256": "091021b30cadc1653ac282f933aa1a5ef1e01ea15a6252e8013cb5d81dc23cc6"
+  },
+  "gpt_v2_script": {
+   "path": "candidates/gpt_v2/export_brand.py",
+   "sha256": "f8b692e5e86b825c0ea23ee98ccce13a1507f9e4f847f67d106ea1a90d8cb550"
+  },
+  "space_grotesk": {
+   "path": "fonts/space-grotesk/SpaceGrotesk[wght].ttf",
+   "sha256": "acad6de1fc93436f5c0f1f4137751ef04f1aea3063e7036535970ffcfbd79f72",
+   "version": "Version 2.000"
+  },
+  "inter": {
+   "path": "fonts/inter/Inter-latin-gstatic-v20.woff2",
+   "sha256": "c940764593d0fe5d596be327ca7558855e018039fb78509aa21921fd3644c3e4",
+   "version": "Version 4.001;git-66647c0bb",
+   "served_by": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2"
+  },
+  "tokens": {
+   "path": "tokens.json",
+   "sha256": "4833e868cd7b8c23d4d5c54826aaa8a24bc427722769e4ecb900bc6a914af8cb"
+  }
+ },
+ "geometry": {
+  "path_d": "M35 288 H60 C91 288 102 267 116 239 C126 217 139 215 149 236 C158 254 169 323 178 343 C184 357 192 351 199 326 L240 120 C245 94 258 98 264 122 L306 377 C311 407 320 408 328 378 L355 245 C361 216 374 215 385 236 C400 264 412 288 443 288 H465",
+  "viewBox": "22 88 456 332",
+  "stroke": 20,
+  "small_stroke_up_to_px": 48,
+  "small_stroke": 29,
+  "compact_px": 16,
+  "compact_stroke_of_size": 0.095
+ },
+ "changes_from_gpt_v2": [
+  "light-surface orange #A95808 -> #C17003 (decision 5)",
+  "ivory banners: 16 % radial tint removed (ruling 1)"
+ ],
+ "renderers": {
+  "cairosvg": "2.8.2",
+  "Pillow": "12.2.0",
+  "numpy": "1.25.2"
+ },
+ "checks": {
+  "fidelity": [
+   {
+    "file": "avatars/avatar-flat-1024.png",
+    "changed_by_ruling": false,
+    "identical_pixels": false,
+    "max_abs_diff": 24,
+    "mean_abs_diff": 0.0001,
+    "ink_iou": 1.0,
+    "pixels_over_8_share": 9e-06
+   },
+   {
+    "file": "avatars/avatar-flat-2048.png",
+    "changed_by_ruling": false,
+    "identical_pixels": false,
+    "max_abs_diff": 53,
+    "mean_abs_diff": 0.0002,
+    "ink_iou": 1.0,
+    "pixels_over_8_share": 1.8e-05
+   },
+   {
+    "file": "avatars/avatar-flat-400.png",
+    "changed_by_ruling": false,
+    "identical_pixels": false,
+    "max_abs_diff": 17,
+    "mean_abs_diff": 0.0005,
+    "ink_iou": 0.9999,
+    "pixels_over_8_share": 5e-05
+   },
+   {
+    "file": "avatars/avatar-flat-800.png",
+    "changed_by_ruling": false,
+    "identical_pixels": false,
+    "max_abs_diff": 16,
+    "mean_abs_diff": 0.0,
+    "ink_iou": 1.0,
+    "pixels_over_8_share": 5e-06
+   },
+   {
+    "file": "avatars/facebook-profile-1024.png",
+    "changed_by_ruling": false,
+    "identical_pixels": false,
+    "max_abs_diff": 24,
+    "mean_abs_diff": 0.0001,
+    "ink_iou": 1.0,
+    "pixels_over_8_share": 9e-06
+   },
+   {
+    "file": "avatars/instagram-profile-1024.png",
+    "changed_by_ruling": false,
+    "identical_pixels": false,
+    "max_abs_diff": 24,
+    "mean_abs_diff": 0.0001,
+    "ink_iou": 1.0,
+    "pixels_over_8_share": 9e-06
+   },
+   {
+    "file": "avatars/linkedin-profile-400.png",
+    "changed_by_ruling": false,
+    "identical_pixels": false,
+    "max_abs_diff": 17,
+    "mean_abs_diff": 0.0005,
+    "ink_iou": 0.9999,
+    "pixels_over_8_share": 5e-05
+   },
+   {
+    "file": "avatars/nostr-profile-1024.png",
+    "changed_by_ruling": false,
+    "identical_pixels": false,
+    "max_abs_diff": 24,
+    "mean_abs_diff": 0.0001,
+    "ink_iou": 1.0,
+    "pixels_over_8_share": 9e-06
+   },
+   {
+    "file": "avatars/telegram-profile-1024.png",
+    "changed_by_ruling": false,
+    "identical_pixels": false,
+    "max_abs_diff": 24,
+    "mean_abs_diff": 0.0001,
+    "ink_iou": 1.0,
+    "pixels_over_8_share": 9e-06
+   },
+   {
+    "file": "avatars/tiktok-profile-1024.png",
+    "changed_by_ruling": false,
+    "identical_pixels": false,
+    "max_abs_diff": 24,
+    "mean_abs_diff": 0.0001,
+    "ink_iou": 1.0,
+    "pixels_over_8_share": 9e-06
+   },
+   {
+    "file": "avatars/x-profile-400.png",
+    "changed_by_ruling": false,
+    "identical_pixels": false,
+    "max_abs_diff": 17,
+    "mean_abs_diff": 0.0005,
+    "ink_iou": 0.9999,
+    "pixels_over_8_share": 5e-05
+   },
+   {
+    "file": "avatars/youtube-profile-800.png",
+    "changed_by_ruling": false,
+    "identical_pixels": false,
+    "max_abs_diff": 16,
+    "mean_abs_diff": 0.0,
+    "ink_iou": 1.0,
+    "pixels_over_8_share": 5e-06
+   },
+   {
+    "file": "banners/facebook-cover-1920x1080.png",
+    "changed_by_ruling": false,
+    "identical_pixels": false,
+    "max_abs_diff": 11,
+    "mean_abs_diff": 0.0,
+    "ink_iou": 1.0,
+    "pixels_over_8_share": 1e-06
+   },
+   {
+    "file": "banners/linkedin-company-cover-1512x256.png",
+    "changed_by_ruling": false,
+    "identical_pixels": false,
+    "max_abs_diff": 13,
+    "mean_abs_diff": 0.0002,
+    "ink_iou": 1.0,
+    "pixels_over_8_share": 3e-06
+   },
+   {
+    "file": "banners/nostr-banner-1500x500.png",
+    "changed_by_ruling": false,
+    "identical_pixels": false,
+    "max_abs_diff": 14,
+    "mean_abs_diff": 0.0001,
+    "ink_iou": 1.0,
+    "pixels_over_8_share": 1e-06
+   },
+   {
+    "file": "banners/open-graph-1200x630.png",
+    "changed_by_ruling": false,
+    "identical_pixels": false,
+    "max_abs_diff": 13,
+    "mean_abs_diff": 0.0001,
+    "ink_iou": 1.0,
+    "pixels_over_8_share": 4e-06
+   },
+   {
+    "file": "banners/open-graph-ivory-1200x630.png",
+    "changed_by_ruling": true,
+    "identical_pixels": false,
+    "max_abs_diff": 32,
+    "mean_abs_diff": 3.1169,
+    "ink_iou": 0.2243,
+    "pixels_over_8_share": 0.397819
+   },
+   {
+    "file": "banners/universal-header-3000x1000.png",
+    "changed_by_ruling": false,
+    "identical_pixels": false,
+    "max_abs_diff": 9,
+    "mean_abs_diff": 0.0,
+    "ink_iou": 1.0,
+    "pixels_over_8_share": 0.0
+   },
+   {
+    "file": "banners/x-header-1500x500.png",
+    "changed_by_ruling": false,
+    "identical_pixels": false,
+    "max_abs_diff": 14,
+    "mean_abs_diff": 0.0001,
+    "ink_iou": 1.0,
+    "pixels_over_8_share": 1e-06
+   },
+   {
+    "file": "banners/x-header-ivory-1500x500.png",
+    "changed_by_ruling": true,
+    "identical_pixels": false,
+    "max_abs_diff": 32,
+    "mean_abs_diff": 3.0999,
+    "ink_iou": 0.2318,
+    "pixels_over_8_share": 0.394672
+   },
+   {
+    "file": "banners/youtube-banner-2560x1440.png",
+    "changed_by_ruling": false,
+    "identical_pixels": false,
+    "max_abs_diff": 15,
+    "mean_abs_diff": 0.0,
+    "ink_iou": 1.0,
+    "pixels_over_8_share": 1e-06
+   },
+   {
+    "file": "banners/youtube-banner-ivory-2560x1440.png",
+    "changed_by_ruling": true,
+    "identical_pixels": false,
+    "max_abs_diff": 32,
+    "mean_abs_diff": 3.1102,
+    "ink_iou": 0.1065,
+    "pixels_over_8_share": 0.400665
+   },
+   {
+    "file": "logos/heartbeat-charcoal-1024.png",
+    "changed_by_ruling": false,
+    "identical_pixels": false,
+    "max_abs_diff": 51,
+    "mean_abs_diff": 0.0002,
+    "ink_iou": 1.0,
+    "pixels_over_8_share": 2.2e-05
+   },
+   {
+    "file": "logos/heartbeat-charcoal-2048.png",
+    "changed_by_ruling": false,
+    "identical_pixels": false,
+    "max_abs_diff": 51,
+    "mean_abs_diff": 0.0001,
+    "ink_iou": 1.0,
+    "pixels_over_8_share": 1.5e-05
+   },
+   {
+    "file": "logos/heartbeat-charcoal-4096.png",
+    "changed_by_ruling": false,
+    "identical_pixels": false,
+    "max_abs_diff": 51,
+    "mean_abs_diff": 0.0001,
+    "ink_iou": 1.0,
+    "pixels_over_8_share": 8e-06
+   },
+   {
+    "file": "logos/heartbeat-charcoal-512.png",
+    "changed_by_ruling": false,
+    "identical_pixels": false,
+    "max_abs_diff": 5,
+    "mean_abs_diff": 0.0001,
+    "ink_iou": 1.0,
+    "pixels_over_8_share": 0.0
+   },
+   {
+    "file": "logos/heartbeat-ivory-1024.png",
+    "changed_by_ruling": false,
+    "identical_pixels": false,
+    "max_abs_diff": 255,
+    "mean_abs_diff": 0.0007,
+    "ink_iou": 1.0,
+    "pixels_over_8_share": 2.5e-05
+   },
+   {
+    "file": "logos/heartbeat-ivory-2048.png",
+    "changed_by_ruling": false,
+    "identical_pixels": false,
+    "max_abs_diff": 255,
+    "mean_abs_diff": 0.0006,
+    "ink_iou": 1.0,
+    "pixels_over_8_share": 1.7e-05
+   },
+   {
+    "file": "logos/heartbeat-ivory-4096.png",
+    "changed_by_ruling": false,
+    "identical_pixels": false,
+    "max_abs_diff": 255,
+    "mean_abs_diff": 0.0004,
+    "ink_iou": 1.0,
+    "pixels_over_8_share": 8e-06
+   },
+   {
+    "file": "logos/heartbeat-ivory-512.png",
+    "changed_by_ruling": false,
+    "identical_pixels": false,
+    "max_abs_diff": 5,
+    "mean_abs_diff": 0.0,
+    "ink_iou": 1.0,
+    "pixels_over_8_share": 0.0
+   },
+   {
+    "file": "logos/heartbeat-light-surface-1024.png",
+    "changed_by_ruling": true,
+    "identical_pixels": false,
+    "max_abs_diff": 153,
+    "mean_abs_diff": 2.1117,
+    "ink_iou": 1.0,
+    "pixels_over_8_share": 0.159168
+   },
+   {
+    "file": "logos/heartbeat-light-surface-2048.png",
+    "changed_by_ruling": true,
+    "identical_pixels": false,
+    "max_abs_diff": 255,
+    "mean_abs_diff": 2.0868,
+    "ink_iou": 1.0,
+    "pixels_over_8_share": 0.157392
+   },
+   {
+    "file": "logos/heartbeat-light-surface-4096.png",
+    "changed_by_ruling": true,
+    "identical_pixels": false,
+    "max_abs_diff": 255,
+    "mean_abs_diff": 2.0739,
+    "ink_iou": 1.0,
+    "pixels_over_8_share": 0.156465
+   },
+   {
+    "file": "logos/heartbeat-light-surface-512.png",
+    "changed_by_ruling": true,
+    "identical_pixels": false,
+    "max_abs_diff": 127,
+    "mean_abs_diff": 2.1607,
+    "ink_iou": 1.0,
+    "pixels_over_8_share": 0.162685
+   },
+   {
+    "file": "logos/heartbeat-orange-1024.png",
+    "changed_by_ruling": false,
+    "identical_pixels": false,
+    "max_abs_diff": 255,
+    "mean_abs_diff": 0.0005,
+    "ink_iou": 1.0,
+    "pixels_over_8_share": 2.4e-05
+   },
+   {
+    "file": "logos/heartbeat-orange-2048.png",
+    "changed_by_ruling": false,
+    "identical_pixels": false,
+    "max_abs_diff": 255,
+    "mean_abs_diff": 0.0004,
+    "ink_iou": 1.0,
+    "pixels_over_8_share": 1.7e-05
+   },
+   {
+    "file": "logos/heartbeat-orange-4096.png",
+    "changed_by_ruling": false,
+    "identical_pixels": false,
+    "max_abs_diff": 255,
+    "mean_abs_diff": 0.0002,
+    "ink_iou": 1.0,
+    "pixels_over_8_share": 8e-06
+   },
+   {
+    "file": "logos/heartbeat-orange-512.png",
+    "changed_by_ruling": false,
+    "identical_pixels": false,
+    "max_abs_diff": 13,
+    "mean_abs_diff": 0.0001,
+    "ink_iou": 1.0,
+    "pixels_over_8_share": 5e-06
+   },
+   {
+    "file": "master/lockup-horizontal-dark-surface.png",
+    "changed_by_ruling": false,
+    "identical_pixels": false,
+    "max_abs_diff": 51,
+    "mean_abs_diff": 0.0002,
+    "ink_iou": 1.0,
+    "pixels_over_8_share": 1.9e-05
+   },
+   {
+    "file": "master/lockup-horizontal-light-surface.png",
+    "changed_by_ruling": true,
+    "identical_pixels": false,
+    "max_abs_diff": 127,
+    "mean_abs_diff": 0.7693,
+    "ink_iou": 1.0,
+    "pixels_over_8_share": 0.057957
+   },
+   {
+    "file": "master/lockup-stacked-dark-surface.png",
+    "changed_by_ruling": false,
+    "identical_pixels": false,
+    "max_abs_diff": 255,
+    "mean_abs_diff": 0.0002,
+    "ink_iou": 1.0,
+    "pixels_over_8_share": 8e-06
+   },
+   {
+    "file": "master/lockup-stacked-light-surface.png",
+    "changed_by_ruling": true,
+    "identical_pixels": false,
+    "max_abs_diff": 255,
+    "mean_abs_diff": 0.5374,
+    "ink_iou": 1.0,
+    "pixels_over_8_share": 0.040496
+   },
+   {
+    "file": "master/wordmark-dark-surface.png",
+    "changed_by_ruling": false,
+    "identical_pixels": true,
+    "max_abs_diff": 0,
+    "mean_abs_diff": 0.0,
+    "ink_iou": 1.0,
+    "pixels_over_8_share": 0.0
+   },
+   {
+    "file": "master/wordmark-light-surface.png",
+    "changed_by_ruling": true,
+    "identical_pixels": false,
+    "max_abs_diff": 127,
+    "mean_abs_diff": 0.8982,
+    "ink_iou": 1.0,
+    "pixels_over_8_share": 0.0677
+   },
+   {
+    "file": "web/favicon-128.png",
+    "changed_by_ruling": false,
+    "identical_pixels": false,
+    "max_abs_diff": 255,
+    "mean_abs_diff": 0.0246,
+    "ink_iou": 1.0,
+    "pixels_over_8_share": 0.000854
+   },
+   {
+    "file": "web/favicon-16.png",
+    "changed_by_ruling": false,
+    "identical_pixels": true,
+    "max_abs_diff": 0,
+    "mean_abs_diff": 0.0,
+    "ink_iou": 1.0,
+    "pixels_over_8_share": 0.0
+   },
+   {
+    "file": "web/favicon-180.png",
+    "changed_by_ruling": false,
+    "identical_pixels": false,
+    "max_abs_diff": 127,
+    "mean_abs_diff": 0.0032,
+    "ink_iou": 1.0,
+    "pixels_over_8_share": 0.000154
+   },
+   {
+    "file": "web/favicon-192.png",
+    "changed_by_ruling": false,
+    "identical_pixels": false,
+    "max_abs_diff": 127,
+    "mean_abs_diff": 0.0032,
+    "ink_iou": 1.0,
+    "pixels_over_8_share": 0.000163
+   },
+   {
+    "file": "web/favicon-256.png",
+    "changed_by_ruling": false,
+    "identical_pixels": false,
+    "max_abs_diff": 85,
+    "mean_abs_diff": 0.0012,
+    "ink_iou": 0.9998,
+    "pixels_over_8_share": 9.2e-05
+   },
+   {
+    "file": "web/favicon-32.png",
+    "changed_by_ruling": false,
+    "identical_pixels": false,
+    "max_abs_diff": 42,
+    "mean_abs_diff": 0.0476,
+    "ink_iou": 0.9928,
+    "pixels_over_8_share": 0.00293
+   },
+   {
+    "file": "web/favicon-48.png",
+    "changed_by_ruling": false,
+    "identical_pixels": false,
+    "max_abs_diff": 51,
+    "mean_abs_diff": 0.0355,
+    "ink_iou": 0.9967,
+    "pixels_over_8_share": 0.00217
+   },
+   {
+    "file": "web/favicon-512.png",
+    "changed_by_ruling": false,
+    "identical_pixels": false,
+    "max_abs_diff": 4,
+    "mean_abs_diff": 0.0,
+    "ink_iou": 1.0,
+    "pixels_over_8_share": 0.0
+   },
+   {
+    "file": "web/favicon-64.png",
+    "changed_by_ruling": false,
+    "identical_pixels": false,
+    "max_abs_diff": 51,
+    "mean_abs_diff": 0.0121,
+    "ink_iou": 1.0,
+    "pixels_over_8_share": 0.000732
+   },
+   {
+    "file": "web/favicon-96.png",
+    "changed_by_ruling": false,
+    "identical_pixels": false,
+    "max_abs_diff": 19,
+    "mean_abs_diff": 0.0049,
+    "ink_iou": 0.9988,
+    "pixels_over_8_share": 0.000434
+   },
+   {
+    "file": "web/icon-180.png",
+    "changed_by_ruling": false,
+    "identical_pixels": false,
+    "max_abs_diff": 12,
+    "mean_abs_diff": 0.0016,
+    "ink_iou": 1.0,
+    "pixels_over_8_share": 6.2e-05
+   },
+   {
+    "file": "web/icon-192.png",
+    "changed_by_ruling": false,
+    "identical_pixels": false,
+    "max_abs_diff": 11,
+    "mean_abs_diff": 0.0012,
+    "ink_iou": 0.9992,
+    "pixels_over_8_share": 2.7e-05
+   },
+   {
+    "file": "web/icon-512.png",
+    "changed_by_ruling": false,
+    "identical_pixels": false,
+    "max_abs_diff": 16,
+    "mean_abs_diff": 0.0002,
+    "ink_iou": 1.0,
+    "pixels_over_8_share": 1.9e-05
+   },
+   {
+    "file": "web/icon-maskable-180.png",
+    "changed_by_ruling": false,
+    "identical_pixels": false,
+    "max_abs_diff": 7,
+    "mean_abs_diff": 0.0013,
+    "ink_iou": 1.0,
+    "pixels_over_8_share": 0.0
+   },
+   {
+    "file": "web/icon-maskable-192.png",
+    "changed_by_ruling": false,
+    "identical_pixels": false,
+    "max_abs_diff": 8,
+    "mean_abs_diff": 0.0012,
+    "ink_iou": 1.0,
+    "pixels_over_8_share": 0.0
+   },
+   {
+    "file": "web/icon-maskable-512.png",
+    "changed_by_ruling": false,
+    "identical_pixels": false,
+    "max_abs_diff": 17,
+    "mean_abs_diff": 0.0002,
+    "ink_iou": 0.9999,
+    "pixels_over_8_share": 1.5e-05
+   },
+   {
+    "file": "web/watermark-charcoal.png",
+    "changed_by_ruling": false,
+    "identical_pixels": false,
+    "max_abs_diff": 51,
+    "mean_abs_diff": 0.0002,
+    "ink_iou": 1.0,
+    "pixels_over_8_share": 2.2e-05
+   },
+   {
+    "file": "web/watermark-ivory.png",
+    "changed_by_ruling": false,
+    "identical_pixels": false,
+    "max_abs_diff": 255,
+    "mean_abs_diff": 0.0007,
+    "ink_iou": 1.0,
+    "pixels_over_8_share": 2.5e-05
+   },
+   {
+    "file": "web/watermark-orange.png",
+    "changed_by_ruling": false,
+    "identical_pixels": false,
+    "max_abs_diff": 255,
+    "mean_abs_diff": 0.0005,
+    "ink_iou": 1.0,
+    "pixels_over_8_share": 2.4e-05
+   }
+  ],
+  "svg_change_proof": [
+   {
+    "file": "banners/facebook-cover-1920x1080.svg",
+    "equals_gpt_with_documented_changes_only": true
+   },
+   {
+    "file": "banners/linkedin-company-cover-1512x256.svg",
+    "equals_gpt_with_documented_changes_only": true
+   },
+   {
+    "file": "banners/nostr-banner-1500x500.svg",
+    "equals_gpt_with_documented_changes_only": true
+   },
+   {
+    "file": "banners/open-graph-1200x630.svg",
+    "equals_gpt_with_documented_changes_only": true
+   },
+   {
+    "file": "banners/open-graph-ivory-1200x630.svg",
+    "equals_gpt_with_documented_changes_only": true
+   },
+   {
+    "file": "banners/universal-header-3000x1000.svg",
+    "equals_gpt_with_documented_changes_only": true
+   },
+   {
+    "file": "banners/x-header-1500x500.svg",
+    "equals_gpt_with_documented_changes_only": true
+   },
+   {
+    "file": "banners/x-header-ivory-1500x500.svg",
+    "equals_gpt_with_documented_changes_only": true
+   },
+   {
+    "file": "banners/youtube-banner-2560x1440.svg",
+    "equals_gpt_with_documented_changes_only": true
+   },
+   {
+    "file": "banners/youtube-banner-ivory-2560x1440.svg",
+    "equals_gpt_with_documented_changes_only": true
+   },
+   {
+    "file": "master/lockup-horizontal-dark-surface.svg",
+    "equals_gpt_with_documented_changes_only": true
+   },
+   {
+    "file": "master/lockup-horizontal-light-surface.svg",
+    "equals_gpt_with_documented_changes_only": true
+   },
+   {
+    "file": "master/lockup-stacked-dark-surface.svg",
+    "equals_gpt_with_documented_changes_only": true
+   },
+   {
+    "file": "master/lockup-stacked-light-surface.svg",
+    "equals_gpt_with_documented_changes_only": true
+   },
+   {
+    "file": "master/wordmark-dark-surface.svg",
+    "equals_gpt_with_documented_changes_only": true
+   },
+   {
+    "file": "master/wordmark-light-surface.svg",
+    "equals_gpt_with_documented_changes_only": true
+   }
+  ],
+  "banner_mark_contrast": [
+   {
+    "file": "banners/facebook-cover-1920x1080.svg",
+    "colour": "#F7931A",
+    "min": 4.86,
+    "median": 5.22,
+    "need": 3.0,
+    "pass": true,
+    "pixels": 20587,
+    "tint": true
+   },
+   {
+    "file": "banners/linkedin-company-cover-1512x256.svg",
+    "colour": "#F7931A",
+    "min": 4.53,
+    "median": 4.98,
+    "need": 3.0,
+    "pass": true,
+    "pixels": 5453,
+    "tint": true
+   },
+   {
+    "file": "banners/nostr-banner-1500x500.svg",
+    "colour": "#F7931A",
+    "min": 4.84,
+    "median": 5.27,
+    "need": 3.0,
+    "pass": true,
+    "pixels": 7341,
+    "tint": true
+   },
+   {
+    "file": "banners/open-graph-1200x630.svg",
+    "colour": "#F7931A",
+    "min": 4.78,
+    "median": 5.17,
+    "need": 3.0,
+    "pass": true,
+    "pixels": 7672,
+    "tint": true
+   },
+   {
+    "file": "banners/open-graph-ivory-1200x630.svg",
+    "colour": "#C17003",
+    "min": 3.14,
+    "median": 3.17,
+    "need": 3.0,
+    "pass": true,
+    "pixels": 7708,
+    "tint": false
+   },
+   {
+    "file": "banners/universal-header-3000x1000.svg",
+    "colour": "#F7931A",
+    "min": 4.84,
+    "median": 5.27,
+    "need": 3.0,
+    "pass": true,
+    "pixels": 31508,
+    "tint": true
+   },
+   {
+    "file": "banners/x-header-1500x500.svg",
+    "colour": "#F7931A",
+    "min": 4.84,
+    "median": 5.27,
+    "need": 3.0,
+    "pass": true,
+    "pixels": 7341,
+    "tint": true
+   },
+   {
+    "file": "banners/x-header-ivory-1500x500.svg",
+    "colour": "#C17003",
+    "min": 3.14,
+    "median": 3.17,
+    "need": 3.0,
+    "pass": true,
+    "pixels": 7388,
+    "tint": false
+   },
+   {
+    "file": "banners/youtube-banner-2560x1440.svg",
+    "colour": "#F7931A",
+    "min": 5.06,
+    "median": 5.37,
+    "need": 3.0,
+    "pass": true,
+    "pixels": 17363,
+    "tint": true
+   },
+   {
+    "file": "banners/youtube-banner-ivory-2560x1440.svg",
+    "colour": "#C17003",
+    "min": 3.17,
+    "median": 3.18,
+    "need": 3.0,
+    "pass": true,
+    "pixels": 17448,
+    "tint": false
+   }
+  ],
+  "banner_rule_elements": [
+   {
+    "file": "banners/facebook-cover-1920x1080.svg",
+    "line_elements": 0,
+    "thin_rects": 0
+   },
+   {
+    "file": "banners/linkedin-company-cover-1512x256.svg",
+    "line_elements": 0,
+    "thin_rects": 0
+   },
+   {
+    "file": "banners/nostr-banner-1500x500.svg",
+    "line_elements": 0,
+    "thin_rects": 0
+   },
+   {
+    "file": "banners/open-graph-1200x630.svg",
+    "line_elements": 0,
+    "thin_rects": 0
+   },
+   {
+    "file": "banners/open-graph-ivory-1200x630.svg",
+    "line_elements": 0,
+    "thin_rects": 0
+   },
+   {
+    "file": "banners/universal-header-3000x1000.svg",
+    "line_elements": 0,
+    "thin_rects": 0
+   },
+   {
+    "file": "banners/x-header-1500x500.svg",
+    "line_elements": 0,
+    "thin_rects": 0
+   },
+   {
+    "file": "banners/x-header-ivory-1500x500.svg",
+    "line_elements": 0,
+    "thin_rects": 0
+   },
+   {
+    "file": "banners/youtube-banner-2560x1440.svg",
+    "line_elements": 0,
+    "thin_rects": 0
+   },
+   {
+    "file": "banners/youtube-banner-ivory-2560x1440.svg",
+    "line_elements": 0,
+    "thin_rects": 0
+   }
+  ],
+  "site_pairs": [
+   {
+    "theme": "dark",
+    "token": "accent",
+    "colour": "#F7931A",
+    "role": "orange text: links, kickers, any size",
+    "surface": "bg #141C18",
+    "ratio": 7.56,
+    "need": 4.5,
+    "pass": true
+   },
+   {
+    "theme": "dark",
+    "token": "accent",
+    "colour": "#F7931A",
+    "role": "orange text: links, kickers, any size",
+    "surface": "surface #1E2621",
+    "ratio": 6.75,
+    "need": 4.5,
+    "pass": true
+   },
+   {
+    "theme": "dark",
+    "token": "accent",
+    "colour": "#F7931A",
+    "role": "orange text: links, kickers, any size",
+    "surface": "surface-2 #282F2B",
+    "ratio": 5.97,
+    "need": 4.5,
+    "pass": true
+   },
+   {
+    "theme": "dark",
+    "token": "mark",
+    "colour": "#F7931A",
+    "role": "heartbeat, rules, logotype accent",
+    "surface": "bg #141C18",
+    "ratio": 7.56,
+    "need": 3.0,
+    "pass": true
+   },
+   {
+    "theme": "dark",
+    "token": "mark",
+    "colour": "#F7931A",
+    "role": "heartbeat, rules, logotype accent",
+    "surface": "surface #1E2621",
+    "ratio": 6.75,
+    "need": 3.0,
+    "pass": true
+   },
+   {
+    "theme": "dark",
+    "token": "mark",
+    "colour": "#F7931A",
+    "role": "heartbeat, rules, logotype accent",
+    "surface": "surface-2 #282F2B",
+    "ratio": 5.97,
+    "need": 3.0,
+    "pass": true
+   },
+   {
+    "theme": "dark",
+    "token": "focus",
+    "colour": "#F7931A",
+    "role": "focus ring",
+    "surface": "bg #141C18",
+    "ratio": 7.56,
+    "need": 3.0,
+    "pass": true
+   },
+   {
+    "theme": "dark",
+    "token": "focus",
+    "colour": "#F7931A",
+    "role": "focus ring",
+    "surface": "surface #1E2621",
+    "ratio": 6.75,
+    "need": 3.0,
+    "pass": true
+   },
+   {
+    "theme": "dark",
+    "token": "focus",
+    "colour": "#F7931A",
+    "role": "focus ring",
+    "surface": "surface-2 #282F2B",
+    "ratio": 5.97,
+    "need": 3.0,
+    "pass": true
+   },
+   {
+    "theme": "dark",
+    "token": "on-accent on button",
+    "colour": "#141C18",
+    "role": "button label",
+    "surface": "button #F7931A",
+    "ratio": 7.56,
+    "need": 4.5,
+    "pass": true
+   },
+   {
+    "theme": "dark",
+    "token": "on-accent on button-hover",
+    "colour": "#141C18",
+    "role": "button label",
+    "surface": "button-hover #F7A440",
+    "ratio": 8.55,
+    "need": 4.5,
+    "pass": true
+   },
+   {
+    "theme": "light",
+    "token": "accent",
+    "colour": "#995802",
+    "role": "orange text: links, kickers, any size",
+    "surface": "bg #F6F3EB",
+    "ratio": 5.05,
+    "need": 4.5,
+    "pass": true
+   },
+   {
+    "theme": "light",
+    "token": "accent",
+    "colour": "#995802",
+    "role": "orange text: links, kickers, any size",
+    "surface": "surface #FBFAF7",
+    "ratio": 5.36,
+    "need": 4.5,
+    "pass": true
+   },
+   {
+    "theme": "light",
+    "token": "accent",
+    "colour": "#995802",
+    "role": "orange text: links, kickers, any size",
+    "surface": "surface-2 #ECE9E2",
+    "ratio": 4.62,
+    "need": 4.5,
+    "pass": true
+   },
+   {
+    "theme": "light",
+    "token": "mark",
+    "colour": "#C17003",
+    "role": "heartbeat, rules, logotype accent",
+    "surface": "bg #F6F3EB",
+    "ratio": 3.39,
+    "need": 3.0,
+    "pass": true
+   },
+   {
+    "theme": "light",
+    "token": "mark",
+    "colour": "#C17003",
+    "role": "heartbeat, rules, logotype accent",
+    "surface": "surface #FBFAF7",
+    "ratio": 3.6,
+    "need": 3.0,
+    "pass": true
+   },
+   {
+    "theme": "light",
+    "token": "mark",
+    "colour": "#C17003",
+    "role": "heartbeat, rules, logotype accent",
+    "surface": "surface-2 #ECE9E2",
+    "ratio": 3.1,
+    "need": 3.0,
+    "pass": true
+   },
+   {
+    "theme": "light",
+    "token": "focus",
+    "colour": "#995802",
+    "role": "focus ring",
+    "surface": "bg #F6F3EB",
+    "ratio": 5.05,
+    "need": 3.0,
+    "pass": true
+   },
+   {
+    "theme": "light",
+    "token": "focus",
+    "colour": "#995802",
+    "role": "focus ring",
+    "surface": "surface #FBFAF7",
+    "ratio": 5.36,
+    "need": 3.0,
+    "pass": true
+   },
+   {
+    "theme": "light",
+    "token": "focus",
+    "colour": "#995802",
+    "role": "focus ring",
+    "surface": "surface-2 #ECE9E2",
+    "ratio": 4.62,
+    "need": 3.0,
+    "pass": true
+   },
+   {
+    "theme": "light",
+    "token": "on-accent on button",
+    "colour": "#141C18",
+    "role": "button label",
+    "surface": "button #F7931A",
+    "ratio": 7.56,
+    "need": 4.5,
+    "pass": true
+   },
+   {
+    "theme": "light",
+    "token": "on-accent on button-hover",
+    "colour": "#141C18",
+    "role": "button label",
+    "surface": "button-hover #E98C1A",
+    "ratio": 6.81,
+    "need": 4.5,
+    "pass": true
+   },
+   {
+    "theme": "light",
+    "token": "(not permitted)",
+    "colour": "#F7931A",
+    "role": "canonical orange as mark on light",
+    "surface": "bg #F6F3EB",
+    "ratio": 2.07,
+    "need": 3.0,
+    "pass": false
+   },
+   {
+    "theme": "light",
+    "token": "(not permitted)",
+    "colour": "#F7931A",
+    "role": "canonical orange as mark on light",
+    "surface": "surface #FBFAF7",
+    "ratio": 2.2,
+    "need": 3.0,
+    "pass": false
+   },
+   {
+    "theme": "light",
+    "token": "(not permitted)",
+    "colour": "#F7931A",
+    "role": "canonical orange as mark on light",
+    "surface": "surface-2 #ECE9E2",
+    "ratio": 1.89,
+    "need": 3.0,
+    "pass": false
+   }
+  ],
+  "webfont_bytes": 12700
+ }
+}
