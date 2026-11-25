@@ -11,6 +11,59 @@
 
 The termination is recorded as facts and timing only, with no attribution: `LESSONS.md` L16, evidence in `evidence/incident_2026-11-24_1600/`.
 
+## Update 3: canonical brand kit and prototype F (2026-11-25)
+
+**Authority and scope.**
+- **Authorised by** the owner at 16:10 ET: the discovery and brand-selection phase is closed, and the consolidation and a bounded implementation are approved.
+- **Same rules:** nothing pushed or deployed; no production, Book Terminal, Pulse Check, security, cron or tmux change.
+- **Generated** 2026-11-25 18:08 EST from the recorded files.
+
+| Step | Result | Commit |
+|---|---|---|
+| **Rulings recorded first** | Ivory-banner tint removed. Lower-third provenance: GPT creative session (owner), 12:58 ET, verified by hash. Outro provenance: Hailuo/MiniMax animation from the owner's GPT creative reference. Rulings 4–9 are in `brand/FINAL_ASSET_MANIFEST.md` §0. | `ca96eca21` |
+| **Canonical kit** | `brand/canonical/` (115 files in its own manifest) from GPT V2's geometry and locked lockup, with this kit's templates and tooling (`brand/tools/consolidate.py`). Determinism checked twice: 115 files rendered, 115 in the manifest, 0 differ / 115 files rendered, 115 in the manifest, 0 differ. The v1 and GPT V2 files are unchanged. `#C17003` on the tint-free ivory banners measures 3.14, 3.14, 3.17:1. Report: `brand/CONSOLIDATION_REPORT.md`. | `dc673efdc` |
+| **Prototype F** | `prototypes/F/`, derived from E (E untouched). Canonical heartbeat, lockup and favicon set; Space Grotesk 600 (ss02 + ss03, approved tracking, self-hosted); Signal Marker; Evidence Strip; Network Instrument; motion slot reserved. | `b85806fa0` |
+| **F QA** | `13_F_QA.md`: **44 of 44 checks pass**. That is E's 36 checks re-run on F, plus F's own 8. | `719400179` |
+| **Prerequisites and notes** | `14_INTEGRATION_PREREQUISITES.md` (every shared file, Book Terminal points, the Pulse Check contract, zero-inference verification, a dedicated serving tree, rollback); `brand/motion/lower_thirds/IMPLEMENTATION_NOTES.md` (documentation only); this update. | the commit that adds this section |
+
+**F at a glance.**
+- **Mobile transfer:** dark 311.5 KB in 24 requests, light 311.6 KB in 24. That includes the self-hosted Space Grotesk (12.9 KB transferred), against the 400 KB budget; E was 291.0 KB.
+- **Verification badges** appear only with a record of checked claims and link to it. Here they exist only as labelled fixtures (`?verify=fixture`, `?verify=updated`). `?verify=url-only` shows that a source URL alone gives none.
+- **Network Instrument:** minutes between the last 12 blocks against the 10-minute target, from live mempool.space. Block time and polling time are shown apart, with LIVE, STALE and UNAVAILABLE.
+- **Preview:** `http://127.0.0.1:5078/F/` (forced states as in `13_F_QA.md` §7).
+- **Contact sheets** (compact JPEG, committed): `screenshots/contact_jpg/D_E_F__desktop_full.jpg`, `screenshots/contact_jpg/D_E_F__desktop_viewport.jpg`, `screenshots/contact_jpg/D_E_F__mobile_full.jpg`, `screenshots/contact_jpg/D_E_F__mobile_viewport.jpg`, `screenshots/contact_jpg/F_states__desktop_dark.jpg`, `screenshots/contact_jpg/F_states__desktop_light.jpg`, `screenshots/contact_jpg/F_states__mobile_dark.jpg`, `screenshots/contact_jpg/F_states__mobile_light.jpg`, `screenshots/contact_jpg/F_viewports__dark.jpg`, `screenshots/contact_jpg/F_viewports__light.jpg`. Full-resolution captures stay local; `evidence/F/MANIFEST.json` lists 128 PNGs with SHA-256.
+
+**Open items for the owner:**
+- the 4:3 Nostr banner (no GPT V2 layout exists);
+- the mobile Commander banner against the tab bar;
+- verified 9:16 video safe areas, before any lower-third production;
+- self-hosting Inter, Fraunces and JetBrains Mono at integration.
+
+**Production state at this update** (`python3 tools/prod_state_diff.py --out evidence/F/prod_diff_20261125_1808`, read-only):
+
+```
+# Production state diff (read-only proof)
+
+Baseline: 2026-11-24 15:03:29 EST · Final: 2026-11-25 18:08:19 EST
+
+- Branch: baseline `combo-letterbox-quoteonly-v2` → final `combo-letterbox-quoteonly-v2`
+- HEAD: baseline `aff5e601b8a2` → final `aff5e601b8a2`
+- `git status --short` lines: baseline 3756 → final 3768 (+13 / −1)
+- `git stash list`: unchanged
+- `git worktree list`: changed (see below)
+- tmux sessions added: ['homepage_preview'] · removed: ['book_terminal']
+- pip packages: baseline 554 → final 554; added none; removed none
+- https://protocolpulse.io/ → HTTP 200
+- New paths created after the baseline capture: 12 (each needs a named writer before claiming production untouched; a path prefix alone does not attribute it)
+(a) runtime=11  (b) other=2  removed=1  -> /home/ultron/worktrees/homepage-reforge/docs/homepage_reforge/evidence/F/prod_diff_20261125_1808/PROD_STATE_DIFF.md
+```
+
+**Attribution.**
+- **Nothing written to the live tree.** This session wrote nothing under `/home/ultron/protocol_pulse`; it only read files there for the proof above.
+- **No new paths since Update 2.** The 12 new paths are the same ones recorded and attributed in Update 2, all created before 09:00 ET on 2026-11-25. None has appeared since.
+- **tmux.** The `book_terminal` tmux session ended outside this session, which did not touch tmux.
+- **Worktrees.** The worktree list changed only by `book-terminal`'s own HEAD and this branch's commits.
+
 ## Update 2: brand evolution and prototype E (2026-11-25)
 
 Owner-approved directive relayed 2026-11-25 (brand evolution, Protocol Pulse beyond Bitcoin-only; prototype E). Same worktree and rules; nothing pushed, nothing deployed, no production, Book Terminal, Pulse Check, security, cron or tmux change. This section was generated 2026-11-25 11:54 EST from the recorded files.

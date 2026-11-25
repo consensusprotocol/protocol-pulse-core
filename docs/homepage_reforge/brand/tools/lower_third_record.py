@@ -98,13 +98,18 @@ def record_one(key, fname, expect_sha, prod):
     v1 = eb.HB_D, eb.HB_SW
     v1p = np.array(eb.sample(v1[0], 4000))
     v1_aspect = round(float((v1p[:, 0].max() - v1p[:, 0].min() + v1[1]) / (v1p[:, 1].max() - v1p[:, 1].min() + v1[1])), 3)
+    mid_y, mid_x = (y0 + y1) // 2, (x0 + x1) // 2
+    ramp = lambda v: int(((v > 2) & (v < 250)).sum())        # anti-aliased edge pixels along one line through the panel
+    inbox = al[y0:y1 + 1, x0:x1 + 1]
+    edges = {"edge_ramp_px_row_through_middle": ramp(al[mid_y]), "edge_ramp_px_column_through_middle": ramp(al[:, mid_x]),
+             "semi_transparent_share_in_panel_box": round(float(((inbox > 2) & (inbox < 250)).mean()), 4)}
     rec = {"file": f"motion/lower_thirds/{fname}", "sha256": hashlib.sha256(data).hexdigest(), "sha256_matches_owner_record":
            hashlib.sha256(data).hexdigest() == expect_sha, "bytes": len(data), "pixels": [W, H], "mode": im.mode, "frames": getattr(im, "n_frames", 1),
            "production_resolution": {"pipeline_size": list(prod), "is_production_size": [W, H] == list(prod), "scale_needed": round(prod[0] / W, 3)},
            "transparency": {"has_alpha": im.mode in ("RGBA", "LA") or "transparency" in im.info,
                             "fully_transparent_share": round(float((al == 0).mean()), 4),
                             "panel_alpha_median": int(np.median(al[panel])), "panel_alpha_min_inner": int(al[inner].min()),
-                            "stray_alpha_pixels_outside_panel": int(stray.sum()), "stray_alpha_max": int(al[outside].max())},
+                            "stray_alpha_pixels_outside_panel": int(stray.sum()), "stray_alpha_max": int(al[outside].max()), **edges},
            "panel_box_pct": {"left": round(100 * x0 / W, 1), "right": round(100 * (W - 1 - x1) / W, 1), "top": round(100 * y0 / H, 1),
                              "bottom_margin": round(100 * (H - 1 - y1) / H, 1), "height_share": round(100 * (y1 - y0 + 1) / H, 1),
                              "width_share": round(100 * (x1 - x0 + 1) / W, 1), "panel_spans_height_pct": [round(100 * y0 / H, 1), round(100 * (y1 + 1) / H, 1)]},

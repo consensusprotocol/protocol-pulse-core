@@ -24,7 +24,10 @@
    "panel_alpha_median": 253,
    "panel_alpha_min_inner": 251,
    "stray_alpha_pixels_outside_panel": 52275,
-   "stray_alpha_max": 3
+   "stray_alpha_max": 3,
+   "edge_ramp_px_row_through_middle": 10,
+   "edge_ramp_px_column_through_middle": 10,
+   "semi_transparent_share_in_panel_box": 0.0268
   },
   "panel_box_pct": {
    "left": 2.8,
@@ -111,7 +114,10 @@
    "panel_alpha_median": 253,
    "panel_alpha_min_inner": 252,
    "stray_alpha_pixels_outside_panel": 1447,
-   "stray_alpha_max": 1
+   "stray_alpha_max": 1,
+   "edge_ramp_px_row_through_middle": 6,
+   "edge_ramp_px_column_through_middle": 6,
+   "semi_transparent_share_in_panel_box": 0.0269
   },
   "panel_box_pct": {
    "left": 4.0,
