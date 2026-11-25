@@ -15,6 +15,16 @@
 | 5 | **Bounded implementation approved:** `prototypes/F/`, derived from E, with E and its evidence untouched. | `13_F_QA.md`; `REPORT.md` |
 | 6–9 | F QA, integration prerequisites and lower-third implementation notes (documents only), `REPORT.md`. No production change, push, deployment or Pulse Check change. | `13_F_QA.md`; `14_INTEGRATION_PREREQUISITES.md`; `motion/lower_thirds/IMPLEMENTATION_NOTES.md` |
 
+### 0.1 Motion identity asset #2 (owner, 17:47 ET; amended by the owner and GPT, 17:49 ET)
+
+| # | Ruling | Applied in |
+|---|---|---|
+| A | **16:9 outro intake.** Preserve the horizontal master byte for byte, record it via ffprobe and ebur128, and measure its consistency with the vertical. Then write the production normalisation spec without modifying either master. | §3.5; `motion/outro/METADATA.md`; `MOTION_INTAKE.md` |
+| B | **Both outro masters preserved unchanged.** | §3.5 (sha256 re-checked) |
+| C | **Sole tagline.** "The future is happening." is the preferred sole tagline for future cinematic outro derivatives. | decision 13; `BRAND_GUIDELINES.md` §14 |
+| D | **Named motion-identity exceptions:** the stacked cinematic wordmark, the italic tagline and the restrained luminous treatment. They are not replaced with website typography, and earlier wording that read as a correction is amended. | decision 13; `BRAND_GUIDELINES.md` §3, §7, §12, §14; `motion/outro/METADATA.md`; `12_INTEGRATION_PROPOSAL.md` §3 |
+| E | **Migration spec additions:** a full-duration cinematic version, and an evaluation of a tighter ~2-second derivative for short-form retention. Spec only: no regeneration, normalisation or pipeline integration now. | `motion/outro/METADATA.md`, "Production normalisation spec" |
+
 ## 1. Decisions recorded (owner and GPT, 2026-11-25)
 
 | # | Decision |
@@ -29,8 +39,9 @@
 | 8 | **Preserved:** prototype E, its QA evidence and every prior asset version. |
 | 9 | **Typography (approved at 12:47 ET):** Space Grotesk 600 with ss02 + ss03; tracking from −0.025 em at 56 px to 0 at 17 px; Inter 600 for headings below 17 px; the locked hierarchy in §4. |
 | 10 | **Signatures:** the Signal Marker, Evidence Strip and Network Instrument are approved as design directions, subject to real supporting data. A verification badge requires a verification record with checked claims, not merely a source URL. |
-| 11 | **Motion identity** (12:54 and 13:05 ET): the cinematic outro is an **approved secondary cinematic motion identity**. Its glow is an intentional exception for that animated asset only, and the flat corporate identity is unchanged. It is archived and not integrated. |
+| 11 | **Motion identity** (12:54 and 13:05 ET): the cinematic outro is an **approved secondary cinematic motion identity**. Its glow is an intentional exception for that animated asset only, and the flat corporate identity is unchanged. It is archived and not integrated. Extended by decision 13. |
 | 12 | **Lower thirds** (13:05 ET): the two lower thirds are **creative references, not production-approved overlays**. All their text is to be rendered by the pipeline, and they are not integrated. |
+| 13 | **Cinematic outros** (17:47 and 17:49 ET). The 16:9 outro is the vertical's approved counterpart, and both masters are preserved unchanged. The stacked cinematic wordmark, the italic tagline and the restrained luminous treatment are **named motion-identity exceptions**, never replaced with website typography. "The future is happening." is the preferred **sole tagline** for future cinematic outro derivatives. |
 
 ## 2. The canonical identity
 
@@ -107,28 +118,45 @@ Anti-aliasing inflates the measured ratio at the smallest sizes. The script valu
 | Generation and verification tools | `tools/export_brand.py` (deterministic, `--check`), `tools/identity_checks.py`, `tools/type_compare.py` | **this kit** (decision 7) | n/a | all | `--check` |
 | Previews | `previews/00–07` (kit sheets, regenerated); `COMPARE_01–03` and `TYPE_01–02` (evidence, kept unchanged) | this kit | n/a | G11 | review |
 
-### 3.5 Motion identity library (owner, 12:54 and 13:05 ET; `motion/REGISTRY.json`)
+### 3.5 Motion identity library (owner, 12:54, 13:05 and 17:47 ET; `motion/REGISTRY.json`)
 
-**Common to all three.**
-- **Copies.** Byte-for-byte copies of the owner's originals in `/home/ultron/brand_library/protocol_pulse/motion_identity/`, each verified by sha256.
-- **Listing.** Listed in `MANIFEST.sha256` and `kit.json`. `export_brand.py --check` verifies them in place (93 files rendered, 93 in the manifest, 0 differ).
+**Common to all four.**
+- **Copies.** Byte-for-byte copies of the owner's originals in `/home/ultron/brand_library/protocol_pulse/motion_identity/`, each verified by sha256. The 16:9 outro was copied from the operator's staged file. It is `cmp`-identical to the library's `pp_cinematic_outro_16x9_2560x1440_master.mp4`.
+- **Listing.** Listed in `MANIFEST.sha256` and `kit.json`. `export_brand.py --check` verifies them in place (94 files rendered, 94 in the manifest, 0 differ; 2026-11-25 18:40 EST).
 - **Not integrated.** Pulse Check integration is separately authorised, after pipeline acceptance.
 - **The flat corporate identity is unchanged.**
 
 | Asset | File and sha256 | Classification | Status | Record |
 |---|---|---|---|---|
-| Cinematic branded outro (vertical) | `motion/outro/Protocol_Pulse_cinematic_branded_outro_vertical.mp4`, `2357fe052d0b49ac5198cb16fe98d9be0d3a7a9fa19569d09453e3de589c6d3c`, 1,557,621 bytes, 1440 × 2560, 24 fps, 4.458 s. **Local only** (gitignored); tracked by sha256. Embedded metadata kept, including the AI-content label naming MiniMax. **Provenance (ruling 3): animated with Hailuo/MiniMax from the owner's GPT creative reference.** | **APPROVED SECONDARY CINEMATIC MOTION IDENTITY.** Its glow is an **intentional exception for this animated asset only** (`BRAND_GUIDELINES.md` §12). | archived, not integrated | `motion/outro/METADATA.md`, `.json`, library record; `MOTION_01`, `MOTION_02` |
+| Cinematic branded outro (vertical) | `motion/outro/Protocol_Pulse_cinematic_branded_outro_vertical.mp4`, `2357fe052d0b49ac5198cb16fe98d9be0d3a7a9fa19569d09453e3de589c6d3c`, 1,557,621 bytes, 1440 × 2560, 24 fps, 4.458 s. **Local only** (gitignored); tracked by sha256. Embedded metadata kept, including the AI-content label naming MiniMax. **Provenance (ruling 3): animated with Hailuo/MiniMax from the owner's GPT creative reference.** | **APPROVED SECONDARY CINEMATIC MOTION IDENTITY.** Its glow is an **intentional exception for this animated asset only** (`BRAND_GUIDELINES.md` §12). Named exceptions since 17:49 ET: the stacked cinematic wordmark, the italic tagline and the restrained luminous treatment (decision 13). | archived, not integrated | `motion/outro/METADATA.md`, `.json`, library record; `MOTION_01`, `MOTION_02` |
+| Cinematic branded outro (horizontal 16:9) | `motion/outro/Protocol_Pulse_Branded_Animated_Outro_Horizontal.mp4`, `b244adda2fd1c20aff73bac79954a6674a461dd5500e58f9b7edf1f47dd3ed17`, 1,123,405 bytes, 2560 × 1440, 24 fps, 4.458 s. **Local only** (gitignored); tracked by sha256. The embedded AI-content label naming MiniMax is kept. **Provenance: Hailuo/MiniMax from the owner's GPT creative reference** (owner, 17:47 ET). | **APPROVED SECONDARY CINEMATIC MOTION IDENTITY**, the vertical's counterpart; creative direction approved (owner + GPT, 17:49 ET). Named exceptions: the stacked cinematic wordmark, the italic tagline and the restrained luminous treatment. | archived; not normalised, regenerated or integrated | `motion/outro/METADATA.md` (16:9, pair comparison, spec), `METADATA_16x9.json`, this kit's and the library's records; `MOTION_04`, `MOTION_05` |
 | Lower third, horizontal | `motion/lower_thirds/pp_lower_third_reference_16x9_1672x941.png`, `ab55d9a1c0d29daef19fd8635f5a2c64d08b886a40acf6ed48b313ab1f3099cc` (committed). **Provenance (ruling 2): GPT creative session (owner), 2026-11-25 12:58 ET, verified by hash.** | **CREATIVE REFERENCE, NOT A PRODUCTION-APPROVED OVERLAY** | preserved, not integrated | `motion/lower_thirds/METADATA.md`, `.json`, library record; `MOTION_03` |
 | Lower third, vertical | `motion/lower_thirds/pp_lower_third_reference_9x16_941x1672.png`, `61cf4e2ccb106315016b3c8e2e783946feee4ed8d4be78c99ea41e6317f1c7b3` (committed). **Provenance (ruling 2): the same session, verified by hash.** | **CREATIVE REFERENCE, NOT A PRODUCTION-APPROVED OVERLAY** | preserved, not integrated | the same |
 
 **Outro: requirements for the future video brand migration.** These are the owner's list, recorded and not acted on:
-- no horizontal (16:9) version;
+- ~~no horizontal (16:9) version;~~ superseded 17:47 ET: the 16:9 master is in the table above;
 - no silent version;
 - audio −11.3 LUFS integrated with a −0.1 dBFS peak (−0.1 dBTP true peak): needs levelling against programme audio;
 - no colour tags written;
 - no layered or alpha source.
 
 The waveform is recognisably canonical: 92.8 % of GPT V2's centre line lies inside the tube (IoU 0.71). Its right trough is shallower (0.195 against 0.26). The owner approved the asset as is.
+
+**The 16:9 master against the vertical** (`motion/outro/METADATA.md`, "The two masters compared"):
+- **Duration and frame rate.** Identical: 107 frames at 24 fps.
+- **Waveform.** The same: IoU 0.947 between the two final frames. Against GPT V2: IoU 0.687, with 92.1 % of its centre line inside the tube and the peak at 0.505 of the width (GPT V2 0.502).
+- **Timing.**
+  - Heartbeat complete: f34 · 1.42 s (16:9) against f37 · 1.54 s (9:16).
+  - Wordmark fully visible: f58 · 2.42 s against f48 · 2.00 s.
+- **End card.** The stacked wordmark and only "The future is happening."; "Money. Technology. Freedom." is absent. It is the same design at the same scale as the vertical's.
+- **Palette.** Within ΔE76 2.0 of the vertical, except the glow ring at 3.5.
+- **Loudness.** −12.0 LUFS with a true peak of −0.5 dBTP, against the vertical's −11.3 / −0.1.
+
+**Production normalisation spec** (spec only; `motion/outro/METADATA.md`):
+- **Loudness.** A static gain of −2.0 dB (16:9) and −2.7 dB (9:16) reaches −14 LUFS with true peak ≤ −1.5 dBTP.
+- **Format.** The pipeline's 1080p/1920p, 30 fps CFR, 48 kHz, BT.709-tagged format, with each master's own timing.
+- **End card.** The named exceptions are kept, and "The future is happening." is the sole tagline.
+- **Versions.** A full-duration cinematic version; and a ~2-second derivative evaluated by rule. The 16:9 can yield one; the 9:16 only with its second line, or after a regenerated sole-tagline end card. Regeneration is not authorised now.
 
 **Lower thirds: intended implementation (owner).** "a reusable animated background with programmatically rendered speaker names, source attribution and optional editorial metadata. All text must remain editable and dynamically generated by our pipeline."
 

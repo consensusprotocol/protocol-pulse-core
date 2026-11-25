@@ -66,7 +66,7 @@ These come from `12_INTEGRATION_PROPOSAL.md` §2 and the Book Terminal branch's 
   - the three gates, each with actor and time;
   - `approval_status` and `youtube_video_id`.
 - **When an episode shows.** Hero for an authorised episode up to 7 days old; LATEST up to 36 hours. Otherwise the compact card, or "Our next Pulse Check is not yet available."
-- **Pulse Check stays frozen.** The video brand migration is separately authorised after the pipeline acceptance milestone. It covers the archived outro (`brand/motion/outro/`) and the lower-third references (`brand/motion/lower_thirds/IMPLEMENTATION_NOTES.md`).
+- **Pulse Check stays frozen.** The video brand migration is separately authorised after the pipeline acceptance milestone. It covers the two archived outro masters (`brand/motion/outro/`; normalisation spec in its `METADATA.md`, spec only) and the lower-third references (`brand/motion/lower_thirds/IMPLEMENTATION_NOTES.md`).
 
 ## 5. Server-side zero-inference verification
 

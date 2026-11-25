@@ -120,9 +120,9 @@ This section records decisions. Nothing in it has been applied. Details: `brand/
 - **A later, separately authorised video brand migration** could use:
   - GPT V2's watermark;
   - the dimensional signature;
-  - the archived cinematic outro (`brand/motion/outro/`);
+  - the archived cinematic outros (`brand/motion/outro/`): the 9:16 and 16:9 masters, with the normalisation spec in its `METADATA.md`;
   - the banner and avatar files.
-- **When.** That migration comes **after the current pipeline acceptance milestone**. Until then the outro stays archived, not integrated.
+- **When.** That migration comes **after the current pipeline acceptance milestone**. Until then both outro masters stay archived, not integrated.
 - **Lower thirds.** The two creative references (`brand/motion/lower_thirds/`) follow the same milestone and a separate authorisation. Before production:
   - production resolution;
   - a placement clear of mobile interface zones and of captions;
@@ -130,8 +130,8 @@ This section records decisions. Nothing in it has been applied. Details: `brand/
   - pipeline-rendered live text (`METADATA.md` there).
 - **No change to the active Pulse Check pipeline.**
 - **Observations for it** (`brand/motion/outro/METADATA.md`). They are recorded only; the asset is not altered:
-  - true peak -0.1 dBTP, against the pipeline's −1.5 dBTP target;
-  - an end card that differs from the locked lockup and typography;
+  - true peak −0.1 dBTP (9:16) and −0.5 dBTP (16:9), against the pipeline's −1.5 dBTP target;
+  - ~~an end card that differs from the locked lockup and typography;~~ **amended 17:49 ET (owner + GPT):** the end card's stacked cinematic wordmark and italic tagline are named motion-identity exceptions. Keep them, and do not composite the web lockup or Space Grotesk over the end card. "The future is happening." is the preferred sole tagline for future cinematic outro derivatives;
   - an embedded generator label to confirm.
 
 ## 4. Suggested order (each step separately authorised and reversible)

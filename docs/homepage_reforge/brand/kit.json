@@ -889,6 +889,19 @@
    ]
   },
   {
+   "path": "motion/outro/Protocol_Pulse_Branded_Animated_Outro_Horizontal.mp4",
+   "sha256": "b244adda2fd1c20aff73bac79954a6674a461dd5500e58f9b7edf1f47dd3ed17",
+   "bytes": 1123405,
+   "classification": "APPROVED SECONDARY CINEMATIC MOTION IDENTITY (the 16:9 counterpart of the vertical outro; creative direction approved, owner + GPT, 2026-11-25 17:49 ET)",
+   "status": "archived; NOT integrated into Pulse Check (separately authorised video brand migration); not normalised, not regenerated",
+   "records": [
+    "motion/outro/METADATA.md",
+    "motion/outro/METADATA_16x9.json",
+    "motion/outro/Protocol_Pulse_Branded_Animated_Outro_Horizontal.mp4.manifest.json",
+    "motion/outro/pp_cinematic_outro_16x9_2560x1440_master.mp4.manifest.json"
+   ]
+  },
+  {
    "path": "motion/lower_thirds/pp_lower_third_reference_16x9_1672x941.png",
    "sha256": "ab55d9a1c0d29daef19fd8635f5a2c64d08b886a40acf6ed48b313ab1f3099cc",
    "bytes": 503273,

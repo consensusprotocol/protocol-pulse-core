@@ -1,0 +1,54 @@
+{
+ "asset": "Protocol Pulse cinematic branded outro (horizontal)",
+ "category": "motion identity",
+ "role": "approved secondary cinematic motion identity, 16:9 counterpart of pp_cinematic_outro_9x16_1440x2560_master.mp4; NOT a replacement for the flat corporate identity; the glow is an intentional exception for this animated asset only",
+ "status": "preserved original master; staged for the separately authorized video brand migration; NOT integrated into the Pulse Check pipeline; not yet pulled into the homepage brand kit (the kit session was not interrupted, by instruction)",
+ "file": "pp_cinematic_outro_16x9_2560x1440_master.mp4",
+ "original_filename": "Protocol_Pulse_Branded_Animated_Outro_Horizontal.mp4",
+ "received": "2026-11-25 17:48 ET, from PBX",
+ "sha256": "b244adda2fd1c20aff73bac79954a6674a461dd5500e58f9b7edf1f47dd3ed17",
+ "bytes": 1123405,
+ "preservation": "byte-for-byte copy of the file as received; no transcode, no remux, metadata untouched",
+ "container": "MP4 (isom), encoder tag Lavf58.76.100",
+ "video": {
+  "codec": "H.264 High, level 5.0",
+  "pixel_format": "yuv420p, 8-bit, progressive",
+  "resolution": "2560x1440",
+  "aspect_ratio": "16:9 horizontal",
+  "frame_rate": "24 fps constant",
+  "frames": 107,
+  "duration_s": 4.458,
+  "bitrate_kbps": 1871,
+  "colour_tags": "none written (range, matrix, transfer and primaries all unspecified)"
+ },
+ "audio": {
+  "codec": "AAC-LC",
+  "sample_rate_hz": 32000,
+  "channels": "stereo",
+  "bitrate_kbps": 132,
+  "duration_s": 4.458,
+  "integrated_loudness_lufs": -12.0,
+  "loudness_range_lu": 0.8,
+  "sample_peak_dbfs": -0.5,
+  "rms_dbfs": -14.0,
+  "note": "a different sound from the vertical master's (which is -11.3 LUFS, peak -0.1, RMS -11.4); ends in 0.19 s of silence"
+ },
+ "embedded_metadata": "AIGC label present: ContentProducer MiniMax, ProduceID 3267fa12bd167b1612b7ee24fe5fa507",
+ "animation": "mark lights up in place from dark, left to right (0 to ~1.5 s), bright point at the peak ~1.0 s; PROTOCOL / PULSE / tagline fade in ~1.5 to 2.0 s; the picture keeps drifting slightly to the last frame (no fully still hold)",
+ "differs_from_vertical": [
+  "end card has one line, 'The future is happening.', with a short orange rule under it; the vertical ends on two lines ('The future is happening.' and, in sage, 'Money. Technology. Freedom.') and its rule fades out",
+  "vertical draws the line in from the left edge with a flash at ~1.75 s; horizontal lights up in place with no flash",
+  "vertical is still from ~3.6 s; horizontal never fully settles",
+  "different audio and 0.7 LU quieter"
+ ],
+ "normalization_required_before_use": [
+  "loudness: level both to the programme target at assembly (both sit near -11 to -12 LUFS, far louder than a -14 to -16 LUFS programme), true peak at or below -1 dBTP",
+  "audio 32 kHz: resample to 48 kHz at assembly",
+  "colour: tag BT.709 limited range at assembly (none written)",
+  "frame rate 24 fps: conform to the programme rate at assembly",
+  "scale 2560x1440 to the programme frame at assembly",
+  "AIGC metadata: decide keep or strip at export",
+  "decide whether the 16:9 end card needs the 'Money. Technology. Freedom.' line to match the vertical and the tagline in the brand guidelines"
+ ],
+ "not_supplied": "no version without audio; no alpha or layered source"
+}

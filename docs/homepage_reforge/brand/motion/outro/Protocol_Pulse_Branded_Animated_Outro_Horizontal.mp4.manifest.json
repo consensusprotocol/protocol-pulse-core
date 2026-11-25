@@ -1,0 +1,36 @@
+{
+ "asset": "Protocol Pulse branded animated outro (horizontal 16:9)",
+ "category": "motion identity",
+ "classification": "APPROVED SECONDARY CINEMATIC MOTION IDENTITY: the 16:9 counterpart of the vertical outro; creative direction approved (owner + GPT review, 2026-11-25 17:49 ET)",
+ "named_motion_identity_exceptions": [
+  "stacked cinematic wordmark",
+  "italic tagline",
+  "restrained luminous treatment"
+ ],
+ "preferred_sole_tagline_for_future_derivatives": "The future is happening.",
+ "status": "archived and preserved unchanged; not normalised, not regenerated, not integrated into Pulse Check (the video brand migration is separately authorised)",
+ "provenance": "Hailuo/MiniMax animation from the owner's GPT creative reference (owner, 2026-11-25 17:47 ET); the file's embedded AIGC label names ContentProducer MiniMax, ProduceID 3267fa12bd167b1612b7ee24fe5fa507",
+ "file": "motion/outro/Protocol_Pulse_Branded_Animated_Outro_Horizontal.mp4",
+ "received": "2026-11-25 17:47 ET, staged read-only at /tmp/homepage_reforge_refs/motion/",
+ "sha256": "b244adda2fd1c20aff73bac79954a6674a461dd5500e58f9b7edf1f47dd3ed17",
+ "bytes": 1123405,
+ "preservation": "cp, then sha256 verified; no transcode, no remux, metadata untouched; local only (gitignored)",
+ "video": {
+  "codec": "h264 High",
+  "pixel_format": "yuv420p",
+  "resolution": "2560x1440",
+  "frame_rate": "24/1",
+  "frames": 107,
+  "duration_s": 4.458,
+  "bitrate_kbps": 1871
+ },
+ "audio": {
+  "codec": "aac LC",
+  "sample_rate_hz": 32000,
+  "channels": "stereo",
+  "bitrate_kbps": 132,
+  "integrated_loudness_lufs": -12.0,
+  "true_peak_dbtp": -0.5
+ },
+ "record": "motion/outro/METADATA_16x9.json; METADATA.md, section 16:9"
+}

@@ -1,7 +1,7 @@
 {
  "library": "motion identity",
  "source_library": "/home/ultron/brand_library/protocol_pulse/motion_identity/",
- "intake": "2026-11-25, owner via the Pulse Check orchestrator session (13:05 ET)",
+ "intake": "2026-11-25: owner via the Pulse Check orchestrator session (13:05 ET); the 16:9 outro, owner (17:47 ET, amended with GPT 17:49 ET)",
  "assets": [
   {
    "path": "motion/outro/Protocol_Pulse_cinematic_branded_outro_vertical.mp4",
@@ -12,6 +12,13 @@
    "classification": "APPROVED SECONDARY CINEMATIC MOTION IDENTITY",
    "provenance": "animated with Hailuo/MiniMax from the owner's GPT creative reference (owner ruling 3, 2026-11-25 16:10 ET)",
    "glow": "INTENTIONAL EXCEPTION FOR THIS ANIMATED ASSET ONLY (BRAND_GUIDELINES.md §12); the no-glow rule stands for every other asset",
+   "named_motion_identity_exceptions": [
+    "stacked cinematic wordmark",
+    "italic tagline",
+    "restrained luminous treatment"
+   ],
+   "preferred_sole_tagline_for_future_derivatives": "The future is happening.",
+   "end_card": "stacked PROTOCOL / PULSE; 'The future is happening.' and, in sage, 'Money. Technology. Freedom.' (italic serif)",
    "status": "archived; NOT integrated into Pulse Check (separately authorised after pipeline acceptance)",
    "tracked": "local only (brand/.gitignore motion/**/*.mp4); identity tracked by sha256 here, in MANIFEST.sha256 and kit.json",
    "records": [
@@ -25,13 +32,48 @@
     "kept": "untouched: no transcode, remux, re-save or metadata stripping"
    },
    "migration_requirements": [
-    "no horizontal (16:9) version exists",
+    "no horizontal (16:9) version exists [superseded 2026-11-25 17:47 ET: the owner supplied a 16:9 master, motion/outro/Protocol_Pulse_Branded_Animated_Outro_Horizontal.mp4]",
     "no silent (audio-free) version exists",
     "audio -11.3 LUFS integrated with a -0.1 dBFS peak (true peak -0.1 dBTP): needs levelling against programme audio",
     "no colour tags are written in the file (range, matrix, transfer and primaries unspecified)",
     "no layered or alpha source exists"
    ],
-   "owner_words": "Have the homepage session pull the archived master into the canonical brand asset manifest. Classify it as an approved secondary cinematic motion identity. The glow is an intentional exception for this animated asset only. Our flat corporate identity remains unchanged. Preserve the original file, checksum, embedded metadata and technical record. Record the missing horizontal version, silent version and audio levelling requirements for the future video brand migration. No Pulse Check integration yet. That remains separately authorized after pipeline acceptance."
+   "migration_spec": "motion/outro/METADATA.md, 'Production normalisation spec' (both masters; spec only)",
+   "owner_words": "Have the homepage session pull the archived master into the canonical brand asset manifest. Classify it as an approved secondary cinematic motion identity. The glow is an intentional exception for this animated asset only. Our flat corporate identity remains unchanged. Preserve the original file, checksum, embedded metadata and technical record. Record the missing horizontal version, silent version and audio levelling requirements for the future video brand migration. No Pulse Check integration yet. That remains separately authorized after pipeline acceptance.",
+   "owner_words_17_49": "Preserve both original outro masters (unchanged). Record \"The future is happening.\" as the preferred SOLE tagline for future cinematic outro derivatives. Record the stacked cinematic wordmark, the italic tagline and the restrained luminous treatment as NAMED MOTION-IDENTITY EXCEPTIONS in BRAND_GUIDELINES.md and the manifest. Do not recommend replacing them with website typography; strike or amend any earlier recommendation that said to composite the web lockup/Space Grotesk over the end card. For the separately authorized video migration, the normalization spec should also list: a full-duration cinematic version, and an evaluation of a tighter ~2-second derivative for short-form retention. Spec only. No regeneration, normalization or pipeline integration now."
+  },
+  {
+   "path": "motion/outro/Protocol_Pulse_Branded_Animated_Outro_Horizontal.mp4",
+   "sha256": "b244adda2fd1c20aff73bac79954a6674a461dd5500e58f9b7edf1f47dd3ed17",
+   "bytes": 1123405,
+   "library_original": "/home/ultron/brand_library/protocol_pulse/motion_identity/pp_cinematic_outro_16x9_2560x1440_master.mp4",
+   "staged_original": "/tmp/homepage_reforge_refs/motion/Protocol_Pulse_Branded_Animated_Outro_Horizontal.mp4 (the copy source; cmp-identical to the library original)",
+   "category": "motion identity",
+   "classification": "APPROVED SECONDARY CINEMATIC MOTION IDENTITY (the 16:9 counterpart of the vertical outro; creative direction approved, owner + GPT, 2026-11-25 17:49 ET)",
+   "provenance": "Hailuo/MiniMax animation from the owner's GPT creative reference (owner, 2026-11-25 17:47 ET); the embedded AIGC label names MiniMax",
+   "named_motion_identity_exceptions": [
+    "stacked cinematic wordmark",
+    "italic tagline",
+    "restrained luminous treatment"
+   ],
+   "preferred_sole_tagline_for_future_derivatives": "The future is happening.",
+   "end_card": "stacked PROTOCOL / PULSE; 'The future is happening.' only (italic serif), with a short orange rule under it",
+   "status": "archived; NOT integrated into Pulse Check (separately authorised video brand migration); not normalised, not regenerated",
+   "tracked": "local only (brand/.gitignore motion/**/*.mp4); identity tracked by sha256 here, in MANIFEST.sha256 and kit.json",
+   "records": [
+    "motion/outro/METADATA.md",
+    "motion/outro/METADATA_16x9.json",
+    "motion/outro/Protocol_Pulse_Branded_Animated_Outro_Horizontal.mp4.manifest.json",
+    "motion/outro/pp_cinematic_outro_16x9_2560x1440_master.mp4.manifest.json"
+   ],
+   "embedded_metadata": {
+    "aigc_content_producer": "MiniMax",
+    "aigc_produce_id": "3267fa12bd167b1612b7ee24fe5fa507",
+    "kept": "untouched: no transcode, remux, re-save or metadata stripping"
+   },
+   "migration_spec": "motion/outro/METADATA.md, 'Production normalisation spec' (both masters; spec only)",
+   "owner_words": "Same provenance as the vertical master (Hailuo/MiniMax from the owner's GPT creative reference) unless the embedded metadata says otherwise; record what the file says.",
+   "owner_words_17_49": "Preserve both original outro masters (unchanged). Record \"The future is happening.\" as the preferred SOLE tagline for future cinematic outro derivatives. Record the stacked cinematic wordmark, the italic tagline and the restrained luminous treatment as NAMED MOTION-IDENTITY EXCEPTIONS in BRAND_GUIDELINES.md and the manifest. Do not recommend replacing them with website typography; strike or amend any earlier recommendation that said to composite the web lockup/Space Grotesk over the end card. For the separately authorized video migration, the normalization spec should also list: a full-duration cinematic version, and an evaluation of a tighter ~2-second derivative for short-form retention. Spec only. No regeneration, normalization or pipeline integration now."
   },
   {
    "path": "motion/lower_thirds/pp_lower_third_reference_16x9_1672x941.png",
@@ -72,7 +114,10 @@
      "panel_alpha_median": 253,
      "panel_alpha_min_inner": 251,
      "stray_alpha_pixels_outside_panel": 52275,
-     "stray_alpha_max": 3
+     "stray_alpha_max": 3,
+     "edge_ramp_px_row_through_middle": 10,
+     "edge_ramp_px_column_through_middle": 10,
+     "semi_transparent_share_in_panel_box": 0.0268
     },
     "icon_vs_gpt_v2": {
      "stroked_aspect": 1.43,
@@ -123,7 +168,10 @@
      "panel_alpha_median": 253,
      "panel_alpha_min_inner": 252,
      "stray_alpha_pixels_outside_panel": 1447,
-     "stray_alpha_max": 1
+     "stray_alpha_max": 1,
+     "edge_ramp_px_row_through_middle": 6,
+     "edge_ramp_px_column_through_middle": 6,
+     "semi_transparent_share_in_panel_box": 0.0269
     },
     "icon_vs_gpt_v2": {
      "stroked_aspect": 1.545,

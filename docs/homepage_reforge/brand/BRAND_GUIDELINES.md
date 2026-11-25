@@ -33,7 +33,9 @@ Files: masters in `brand/master/` (committed), exports in `brand/export/` (local
 **3. Hierarchy.**
 - **Primary: the flat heartbeat.**
 - **Secondary: the dimensional signature**, for motion, video and promotional work. It is never the default favicon or avatar.
-- **The cinematic outro** (`motion/outro/`) is an **approved secondary cinematic motion identity** (owner, 2026-11-25). It is archived and not integrated; its glow is a named exception (§12, §14).
+- **The cinematic outros** (`motion/outro/`) are an **approved secondary cinematic motion identity** (owner, 2026-11-25): the 9:16 master and, since 17:47 ET, its 16:9 counterpart. They are archived and not integrated.
+  - **Named motion-identity exceptions** (owner + GPT, 17:49 ET): the stacked cinematic wordmark, the italic tagline and the restrained luminous treatment, glow included (§12, §14).
+  - **Sole tagline.** "The future is happening." is the preferred sole tagline for future cinematic outro derivatives.
 
 **4. Adopted from GPT V2.**
 - The flat avatars, app icons and watermark.
@@ -65,6 +67,8 @@ The ratios are measured on every site surface of the theme (`FINAL_ASSET_MANIFES
 | Selective editorial features, the Sovereign Library | Fraunces |
 | Interface, metadata, body | Inter |
 | Numerical intelligence | JetBrains Mono |
+
+- **Cinematic outro end cards are outside this table** (owner + GPT, 17:49 ET). Their stacked all-caps wordmark and italic serif tagline are named motion-identity exceptions (§12). They are not reset in Space Grotesk, Inter or the web lockup.
 
 **8. Signatures.** The Signal Marker, Evidence Strip and Network Instrument are approved as design directions, subject to real supporting data and the editorial integrity requirements.
 - **A verification badge needs a verification record with checked claims.** A source URL alone gets attribution, never a badge.
@@ -232,12 +236,15 @@ Files: `master/{lockup,lockup-stacked,wordmark,heartbeat}-{dark,light}-surface.s
   - Do not recolour it red, teal, blue or purple, or fill it with a gradient.
   - Do not put the master orange heartbeat on ivory or white; use orange-600.
   - Do not add bevels, outer glows or drop shadows beyond the approved dimensional signature (secondary use only), and no neon effects.
-  - **Named exception: the cinematic outro.** The approved cinematic outro (`motion/outro/`, §14) carries an intentional glow. The owner approved it as an exception for that animated asset only. It does not extend to the flat mark, lockups, favicons, avatars, banners, lower thirds or any other asset, so the no-glow and no-neon rule stays true everywhere else.
+  - **Named exception: the cinematic outros' restrained luminous treatment.** The approved cinematic outros (`motion/outro/`: the 9:16 and 16:9 masters, §14) carry an intentional glow, part of their restrained luminous treatment. The owner approved it as an exception for those animated assets only (relayed 13:05 ET); the owner and GPT named the treatment a motion-identity exception at 17:49 ET. It does not extend to the flat mark, lockups, favicons, avatars, banners, lower thirds or any other asset, so the no-glow and no-neon rule stays true everywhere else.
   - Do not place it on a busy photograph without the watermark halo.
 - **Colour.**
   - Do not use orange for small text on light surfaces (use orange-700), green as the brand accent, or red for anything that is not an error or a negative state.
 - **The wordmark.**
   - Do not reset it in another font, track it out, outline it, or separate "Protocol" and "Pulse" onto different baselines.
+  - **Named exception: the cinematic outro end card** (owner + GPT, 17:49 ET). The outros' stacked, wide-tracked all-caps PROTOCOL / PULSE and their italic serif tagline are named motion-identity exceptions. They apply to the cinematic outros and their future derivatives only.
+    - Do not replace them with website typography: no web lockup or Space Grotesk is composited over the end card.
+    - Everywhere else the rule above stands.
 - **Copy and imagery.**
   - Do not imply coverage areas that are not operational: name only what the newsroom covers today.
   - Do not use crypto clichés: coins, rockets, lambos, candlestick crashes, glowing grids.
@@ -290,8 +297,27 @@ The owner's refinement brief and final clarification set the design intent below
 - **Glow.** A named exception (§12): intentional, for this animated asset only.
 - **Owner, verbatim:** "Have the homepage session pull the archived master into the canonical brand asset manifest. Classify it as an approved secondary cinematic motion identity. The glow is an intentional exception for this animated asset only. Our flat corporate identity remains unchanged. Preserve the original file, checksum, embedded metadata and technical record. Record the missing horizontal version, silent version and audio levelling requirements for the future video brand migration. No Pulse Check integration yet. That remains separately authorized after pipeline acceptance."
 
+**The cinematic outro (horizontal 16:9): an APPROVED SECONDARY CINEMATIC MOTION IDENTITY, the vertical's counterpart** (owner, 17:47 ET). GPT reviewed the file and approves its creative direction (owner + GPT, 17:49 ET).
+- **File.** `motion/outro/Protocol_Pulse_Branded_Animated_Outro_Horizontal.mp4`, sha256 `b244adda2fd1c20aff73bac79954a6674a461dd5500e58f9b7edf1f47dd3ed17`, 1,123,405 bytes, 2560 × 1440, 24 fps, 4.458 s.
+  - The owner's library holds the same bytes as `pp_cinematic_outro_16x9_2560x1440_master.mp4` (`cmp`: identical).
+- **Tracking.** Local only, like the vertical. It is tracked by sha256 in the registry, `MANIFEST.sha256` and `kit.json`.
+- **Provenance.** Hailuo/MiniMax animation from the owner's GPT creative reference. The embedded AI-content label names MiniMax, with its own generation ID.
+- **End card.** The stacked PROTOCOL / PULSE and only "The future is happening."; the vertical's "Money. Technology. Freedom." line is absent.
+- **Record.** `motion/outro/METADATA.md`: the 16:9 master, the two masters compared, and the production normalisation spec (spec only). Data in `METADATA_16x9.json`; previews `MOTION_04` and `MOTION_05`.
+
+**Named motion-identity exceptions** (owner + GPT, 17:49 ET). They apply to both outros and to future cinematic outro derivatives:
+- the stacked cinematic wordmark;
+- the italic tagline;
+- the restrained luminous treatment, glow included.
+
+Rules that go with them:
+- **No website typography.** They are not replaced with website typography, and no web lockup or Space Grotesk is composited over the end card (§12).
+- **Sole tagline.** "The future is happening." is the preferred sole tagline for future cinematic outro derivatives. The homepage's locked copy, which shows both lines, is unchanged.
+- **Masters.** Both outro masters are preserved unchanged. Nothing is regenerated, normalised or integrated now.
+
 **For the future video brand migration**, recorded and not acted on:
-- no horizontal (16:9) version exists;
+- ~~no horizontal (16:9) version exists;~~ superseded 17:47 ET: the 16:9 master above;
+- the normalisation spec for both masters (loudness, format, timing, end card, colour, a full-duration version and the ~2-second evaluation) is in `motion/outro/METADATA.md`, as a spec only;
 - no silent (audio-free) version exists;
 - the audio is -11.3 LUFS integrated, with a -0.1 dBFS peak (-0.1 dBTP true peak), and needs levelling against programme audio;
 - no colour tags are written in the file;
