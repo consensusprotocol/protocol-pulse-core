@@ -1,10 +1,15 @@
-# Typography recommendation: Intelligent Optimism (2026-11-25)
+# Typography: Intelligent Optimism (approved 2026-11-25)
 
-**Status.** This is a comparison and recommendation only.
-- Prototype E is preserved as-is.
-- No font has been added to any page.
-- The owner and GPT select the final treatment before any bounded implementation pass.
-- The corporate wordmark is not in question: the owner locked GPT V2's sans wordmark and lockups on 2026-11-25. This document covers the website's display and editorial typography.
+**Status: APPROVED by the owner at 12:47 ET on 2026-11-25.** What was approved:
+- Space Grotesk 600 with ss02 + ss03 enabled;
+- the responsive tracking, from −0.025 em at 56 px tapering to 0 at 17 px;
+- Inter 600 for headings below 17 px.
+
+**What stays as it is.**
+- Nothing is implemented: prototype E and all of its QA evidence are preserved, and no font has been added to any page.
+- The bounded implementation and integration assignment will be authorised separately.
+- There will be no further font exploration, logo redesign or Prototype F.
+- The corporate wordmark is not part of this decision: GPT V2's outlined sans wordmark and lockups were locked earlier the same day.
 
 **Evidence**, all rendered and measured by `brand/tools/type_compare.py`:
 - Sheets: `previews/TYPE_01_comparison_dark.jpg` and `previews/TYPE_02_comparison_light.jpg`, 2000 px wide.
@@ -27,16 +32,16 @@
 - **Content.** Headlines, filing times and figures come from E's development snapshot (captured 2026-11-24 15:33 ET), labelled as a snapshot.
 - **Faces.** Every face reported `loaded` in Chromium; no look-alike was substituted. All four downloads succeeded, so no candidate is marked NOT RENDERED.
 
-## The direction
-
-**Space Grotesk 600, tuned, for the hero and editorial headlines.** The rest of the system stays as briefed:
+## The locked hierarchy (owner, 12:47 ET)
 
 | Role | Typeface |
 |---|---|
-| Corporate wordmark | GPT V2's outlined lockup (locked) |
-| Interface, navigation, metadata and reading text | Inter |
-| Features, essays and the Sovereign Library | Fraunces 600 |
-| Quantitative data | JetBrains Mono |
+| Corporate wordmark | the existing approved GPT V2 outlined lockup, unchanged |
+| Hero, major section headings and news headlines | **Space Grotesk 600** (ss02 + ss03, the tracking below; nothing smaller than 17 px) |
+| Headings below 17 px | Inter 600 |
+| Selective editorial features and the Sovereign Library | Fraunces |
+| Interface, metadata and body | Inter |
+| Numerical intelligence | JetBrains Mono |
 
 The tuning is part of the recommendation:
 
@@ -146,6 +151,7 @@ The owner's instruction is not to touch E's prototype files, so none of this is 
 | `.dv h3`, `.rows h3`, `.nlbox h3`, `.ps__title`, `.pcc h3` | Fraunces 600, 17–26 px | `--display` 600, tracking from the table above |
 | `.dv__n` (ordinals 02, 03…) | Fraunces 600, 40 px, mark colour | `--display` 600, tabular figures. Ordinals are not data, so not JetBrains Mono. |
 | `.poster__word` (Pulse Check poster) | Fraunces 600, 28–46 px | `--display` 600 |
+| `.sh h2` (section headings: "Recent reporting", "The Sovereign Library" and the rest) | Inter 700, 12.5 px, capitals, +0.16 em | Space Grotesk 600 at 17 px or more (the locked hierarchy names major section headings; at 12.5 px the floor would make them Inter). Proposed: 20 px desktop, 18 px mobile, sentence case, keeping the 2 px mark-colour rule. The lettered-capitals style stays for kickers, in Inter. |
 | `.clipc .ti` (video titles) | Fraunces 600, 16 / 14.5 px | Inter 600: below the 17 px floor, and these are third-party titles |
 | `.shelf .cap`, `.cover-ph .t` (Sovereign Library) | Fraunces | **unchanged** |
 | Fonts | Google Fonts Fraunces, Inter, JetBrains Mono | unchanged. Add `/static/fonts/space-grotesk-600-latin.woff2` (12.7 KB) and its `OFL.txt` |
@@ -157,6 +163,8 @@ The owner's instruction is not to touch E's prototype files, so none of this is 
 **Copy.** One phrase found while drafting the Evidence Strip (below) breaks the "no internal workflow language" rule. E's text reads "these items passed the eligibility screen and are not yet source-checked"; the reader-facing version would be "not yet source-checked" alone.
 
 ## Signatures (text and wireframe only; nothing built)
+
+**Approved by the owner as design directions,** subject to real supporting data and the established editorial integrity requirements.
 
 ### A. The Signal Marker
 
@@ -190,7 +198,7 @@ The owner's instruction is not to touch E's prototype files, so none of this is 
  UniCredit's Bitcoin Bond: A Game of Patience in Italy                 ← Space Grotesk 600
  PROTOCOL PULSE · Filed Nov 24, 11:14 ET · ◌ Not yet source-checked · Bitcoin    ← Inter 500, 12.5 px
                                                        │
-            only with a record: ✓ Source-checked · 3 sources ↗   (green; the link opens the source list)
+    only with a verification record: ✓ Source-checked · 3 claims checked ↗   (green; the link opens the record)
 
  Amplified item:  VIA <PUBLISHER> · Published Nov 24 · Bitcoin
 ```
@@ -202,8 +210,12 @@ The owner's instruction is not to touch E's prototype files, so none of this is 
   - topic.
 
   Recognisable consistency is the trust signal, and a recognisable brand element.
+- **The verification rule (owner, 2026-11-25).** A verification badge requires actual supporting verification evidence: a verification record with checked claims.
+  - The record lists each claim checked, the source it was checked against, and who checked it and when.
+  - The badge links to that record.
+  - **A source URL alone is not verification.** It earns attribution ("Source: …"), never a badge.
+  - With no record, the strip says "Not yet source-checked".
 - **Rules.**
-  - A green "source-checked" mark appears only when a source record exists, and it links to that record.
   - Absence is stated neutrally ("Not yet source-checked", text-3 grey), never as an alarm.
   - Amber is reserved for genuinely stale or updated-after-filing states that a record supports.
   - Times use Inter with tabular figures. JetBrains Mono stays for quantities.

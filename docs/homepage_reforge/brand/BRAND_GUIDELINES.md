@@ -1,14 +1,77 @@
-# Protocol Pulse brand guidelines (v1, staged for owner approval)
+# Protocol Pulse brand guidelines (identity locked 2026-11-25; v1 files pending consolidation)
 
 **The future is happening.** Money. Technology. Freedom.
 
 Protocol Pulse is an independent intelligence and media network. Bitcoin is its foundation and its first active editorial vertical; the brand's territory is broader (money, technology, AI, energy, sovereignty, freedom, entrepreneurship), and the products say only what is operational today. Pulse Check stays Bitcoin-first until its mechanics are proven.
 
-Everything here is a proposal. Nothing has been uploaded, published or changed on a live site or account. The kit is rebuilt by one command, `python3 brand/tools/export_brand.py`; `--check` proves every file re-renders byte for byte (`brand/MANIFEST.sha256`).
+Nothing has been uploaded, published or changed on a live site or account. The canonical identity was locked by the owner on 2026-11-25 (next section). Sections 1, 2 and 4 describe the v1 files as built: they are superseded where the locked identity differs and are kept as the record of v1. The kit is rebuilt by one command, `python3 brand/tools/export_brand.py`; `--check` proves every file re-renders byte for byte (`brand/MANIFEST.sha256`).
 
 Files: masters in `brand/master/` (committed), exports in `brand/export/` (local, git-ignored, archived in `brand/export/protocol-pulse-brand-kit.zip`), previews in `brand/previews/`, tokens in `brand/tokens.json`, contrast in `brand/contrast.md`, platform sizes in `brand/PLATFORM_SPECS.md`.
 
-## 1. The heartbeat: geometry, provenance, clear space
+## Locked canonical identity (owner and GPT, 2026-11-25)
+
+**Approval.** The owner approved this identity on 2026-11-25, after the three-way comparison (`COMPARISON_RECOMMENDATION.md`). The typography was approved at 12:47 ET.
+- **Where it governs.** It governs wherever the v1 sections below differ.
+- **Where the files are.** Until a separately authorised consolidation pass regenerates `brand/master/` and `brand/export/`, the approved source files are GPT V2's, in `brand/candidates/gpt_v2/`. `FINAL_ASSET_MANIFEST.md` gives every asset's source, its optical variants, its generation step and its contrast evidence.
+
+**1. Heartbeat (the primary identity, flat).**
+- **Geometry.** GPT V2's optical reconstruction of the waveform: viewBox `22 88 456 332`, stroke 20, round caps and joins. The path, verbatim: `M35 288 H60 C91 288 102 267 116 239 C126 217 139 215 149 236 C158 254 169 323 178 343 C184 357 192 351 199 326 L240 120 C245 94 258 98 264 122 L306 377 C311 407 320 408 328 378 L355 245 C361 216 374 215 385 236 C400 264 412 288 443 288 H465`.
+- **Small sizes.** The values come from GPT V2's export script:
+
+  | Size | Form | Stroke |
+  |---|---|---|
+  | 16 px | the compact one-spike form | 0.095 × size |
+  | 32 and 48 px | the full waveform | 29, a modest reinforcement of 1.45 × |
+  | everything larger | the full waveform | the canonical 20 |
+
+**2. Wordmark and lockups.**
+- **Wordmark.** GPT V2's sans wordmark "ProtocolPulse": outlined Inter Display, semibold.
+- **Lockups.** Horizontal and stacked, unchanged.
+- **Colours.** On dark surfaces: mark `#F7931A`, "Protocol" `#F6F3EB`, "Pulse" `#F7931A`. On light surfaces: mark and "Pulse" `#C17003`, "Protocol" `#141C18`. GPT V2 delivered `#A95808` for light surfaces; it is retired.
+- **Clear space.** At least one stroke width around the mark (GPT V2's rule).
+
+**3. Hierarchy.**
+- **Primary: the flat heartbeat.**
+- **Secondary: the dimensional signature**, for motion, video and promotional work. It is never the default favicon or avatar.
+- **The cinematic outro** (`motion/outro/`) is an archived secondary motion asset. It is not integrated (`motion/outro/METADATA.md`).
+
+**4. Adopted from GPT V2.**
+- The flat avatars, app icons and watermark.
+- The corrected banner and Open Graph exports. Exports with a horizontal line through the waveform are rejected; V2 is verified clean (`FINAL_ASSET_MANIFEST.md` §6).
+
+**5. Functional oranges.** These are variants of one identity, not separate identities:
+
+| Colour | Role | Lowest measured ratio | Needs |
+|---|---|---|---|
+| `#F7931A` | canonical Protocol Orange (marks, accents, buttons on dark) | 5.97:1 | 4.5:1 (text) |
+| `#C17003` | light-surface graphic mark | 3.10:1 | 3:1 |
+| `#995802` | small text, links and focus on light surfaces | 4.62:1 | 4.5:1 |
+
+The ratios are measured on every site surface of the theme (`FINAL_ASSET_MANIFEST.md` §5).
+- **Open item.** On GPT V2's ivory banners, `#C17003` measures 2.86:1 under the 16 % radial tint and 3.14:1 without it. The proposal removes the tint from the three ivory layouts; the owner confirms.
+
+**6. Retained from this kit.**
+- the editable social layout masters (`master/social/`), with GPT V2's identity substituted at consolidation;
+- the deterministic generation (`tools/export_brand.py --check`);
+- the tokens (`tokens.json`, 79 of 79 pairings);
+- `PLATFORM_SPECS.md`.
+
+**7. Typography (approved 12:47 ET; `TYPOGRAPHY_RECOMMENDATION.md`).**
+
+| Role | Face |
+|---|---|
+| Corporate wordmark | the GPT V2 outlined lockup above, unchanged |
+| Hero, major section headings, news headlines | **Space Grotesk 600** with ss02 + ss03. Tracking from −0.025 em at 56 px tapering to 0 at 17 px. Never smaller than 17 px; Inter 600 below that. |
+| Selective editorial features, the Sovereign Library | Fraunces |
+| Interface, metadata, body | Inter |
+| Numerical intelligence | JetBrains Mono |
+
+**8. Signatures.** The Signal Marker, Evidence Strip and Network Instrument are approved as design directions, subject to real supporting data and the editorial integrity requirements.
+- **A verification badge needs a verification record with checked claims.** A source URL alone gets attribution, never a badge.
+
+---
+
+## 1. The heartbeat (v1 as built; superseded by the locked identity above): geometry, provenance, clear space
 
 **Master.** `brand/master/heartbeat.svg`: one open path in a 48 × 32 box, round caps and joins, stroke width 3.4. Its stroked bounds are 47.4 × 27.4 units (aspect 1.73), with the flat baseline at y = 19. Every mark in the kit is generated from this file; nothing is redrawn.
 
@@ -33,7 +96,7 @@ Files: masters in `brand/master/` (committed), exports in `brand/export/` (local
 | Heartbeat, full form | 32 px wide | use the compact form |
 | Horizontal lockup | 20 px tall | the nav uses 22 px (phone) and 24 px (desktop) |
 
-## 2. Wordmark and lockups
+## 2. Wordmark and lockups (v1 as built; superseded: the locked wordmark is GPT V2's sans)
 
 - **Wordmark.** "Protocol Pulse" in Fraunces SemiBold (Version 1.000 [b76b70a41]), set at `wght 600, opsz 36, SOFT 0, WONK 0`. Tracking is −0.004 em, with GPOS kerning applied from the font. It is outlined to paths, so it renders the same everywhere.
 - **Horizontal lockup.** The heartbeat's height is 1.65 × the wordmark's cap height, and its centre sits on the cap-height midline.
@@ -84,7 +147,7 @@ Files: `master/{lockup,lockup-stacked,wordmark,heartbeat}-{dark,light}-surface.s
 - No blue, cyan or purple (CONSTITUTION §4 / §11.7; `tools/check_brand.py`).
 - Master pairs that fail (`contrast.md` §1) are not used for text. Examples: orange on ivory 2.07:1, sage on ivory 1.89:1, red on charcoal 4.15:1.
 
-## 4. Typography (v1, as built in prototype E)
+## 4. Typography (v1 as built in prototype E; superseded by the approved hierarchy above)
 
 | Role | Face | Where |
 |---|---|---|
@@ -152,7 +215,7 @@ Files: `master/{lockup,lockup-stacked,wordmark,heartbeat}-{dark,light}-surface.s
 ## 10. Social graphics
 
 - **Banners.** X, YouTube, Facebook, LinkedIn, Nostr and Open Graph each carry the lockup and the locked copy on Forest Charcoal. Text stays inside the safe areas in `PLATFORM_SPECS.md`.
-- **Layout masters.** `master/social/*.svg`: a square post, a portrait post (ivory), a story and a link card. They are editable SVG with live Fraunces text placeholders, `data-wrap-width` and `data-max-lines` hints, and a hidden guides layer.
+- **Layout masters.** `master/social/*.svg`: a square post, a portrait post (ivory), a story and a link card. They are editable SVG with live Fraunces text placeholders, `data-wrap-width` and `data-max-lines` hints, and a hidden guides layer (v1). At consolidation, news headlines move to Space Grotesk 600 and features keep Fraunces, as in the approved hierarchy.
 - **Copy.** Headlines in sentence case, kickers in letter-spaced capitals, the URL in the footer.
 - **Avatars.** Forest Charcoal with the orange heartbeat. The heartbeat's farthest point sits at 74 % of the radius, so circular crops never touch it.
 
@@ -168,7 +231,7 @@ Files: `master/{lockup,lockup-stacked,wordmark,heartbeat}-{dark,light}-surface.s
   - Do not redraw, stretch, skew, rotate, mirror or re-proportion it, or change its stroke width (except the documented small-size forms).
   - Do not recolour it red, teal, blue or purple, or fill it with a gradient.
   - Do not put the master orange heartbeat on ivory or white; use orange-600.
-  - Do not add bevels, outer glows or drop shadows beyond the approved luminous asset, and no neon effects.
+  - Do not add bevels, outer glows or drop shadows beyond the approved dimensional signature (secondary use only), and no neon effects.
   - Do not place it on a busy photograph without the watermark halo.
 - **Colour.**
   - Do not use orange for small text on light surfaces (use orange-700), green as the brand accent, or red for anything that is not an error or a negative state.
@@ -180,7 +243,7 @@ Files: `master/{lockup,lockup-stacked,wordmark,heartbeat}-{dark,light}-surface.s
 
 ---
 
-## 13. Owner direction after v1 (2026-11-25): recorded, pending the comparison
+## 13. Owner direction after v1 (2026-11-25): recorded; resolved by the locked identity at the top
 
 The owner's refinement brief and final clarification set the design intent below. On the owner's later decision, **no asset was regenerated** and no new master was traced. The three-way comparison (original, this kit, GPT's independent V2 kit) comes first: `brand/COMPARISON_RECOMMENDATION.md`.
 
@@ -193,7 +256,7 @@ The owner's refinement brief and final clarification set the design intent below
 
 "The flat mark is the identity. The dimensional mark is the experience."
 
-**Proposed typography hierarchy (pending owner approval)**
+**Proposed typography hierarchy (superseded by the approval at 12:47 ET, at the top)**
 | Role | Face |
 |---|---|
 | Corporate wordmark | a modern sans "ProtocolPulse" (preferred). GPT V2 sets it in Inter Display, outlined; Inter is not installed on this machine, and Plus Jakarta Sans 2.071 is the installed OFL alternative. |

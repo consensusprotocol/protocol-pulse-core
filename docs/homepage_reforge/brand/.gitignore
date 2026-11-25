@@ -6,3 +6,6 @@ candidates/**/*.png
 candidates/**/*.jpg
 # Display-font candidates downloaded for evaluation only (fonts/CANDIDATES.md records URL, version, licence and sha256): binaries stay local.
 fonts/candidates/**/*.ttf
+# Motion masters (owner-supplied video): local only per EVIDENCE_RETENTION.md; sha256, size and metadata are committed in motion/**/METADATA.*
+motion/**/*.mp4
+motion/**/*.mov
