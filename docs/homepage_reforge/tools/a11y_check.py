@@ -162,7 +162,8 @@ def main():
                 p05 = vals[max(0, int(len(vals) * 0.05) - 1)]
                 large = it["size"] >= 24 or (it["size"] >= 18.66 and it["weight"] >= 700)
                 need = 3.0 if large else 4.5
-                rows.append({"text": it["text"], "tag": it["tag"], "cls": it["cls"], "size": it["size"], "weight": it["weight"], "large": large,
+                rows.append({"text": it["text"], "tag": it["tag"], "cls": it["cls"], "box": [round(it["x"]), round(top), round(it["w"]), round(it["h"])], "scroll_y": sy,
+                             "size": it["size"], "weight": it["weight"], "large": large,
                              "need": need, "p05": round(p05, 2), "worst_pixel": round(vals[0], 2), "median": round(statistics.median(vals), 2),
                              "glyph_pixels": len(mask), "pass": p05 >= need})
                 done.add(it["i"])

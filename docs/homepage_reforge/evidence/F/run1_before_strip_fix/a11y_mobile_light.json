@@ -1,0 +1,49 @@
+{
+ "url": "http://127.0.0.1:5078/F/",
+ "viewport": "mobile",
+ "color_scheme": "light",
+ "contrast": {
+  "elements_with_text": 190,
+  "measured": 174,
+  "unmeasured": 16,
+  "fail": 2,
+  "failures": [
+   {
+    "text": "Not yet source-checked",
+    "tag": "span",
+    "cls": "ev__v",
+    "size": 12,
+    "weight": 500,
+    "large": false,
+    "need": 4.5,
+    "p05": 2.15,
+    "worst_pixel": 2.15,
+    "median": 2.15,
+    "glyph_pixels": 57,
+    "pass": false
+   },
+   {
+    "text": "BTC price 24 h ago \u2014 https://mempool.space/api/v1/",
+    "tag": "li",
+    "cls": "",
+    "size": 12,
+    "weight": 500,
+    "large": false,
+    "need": 4.5,
+    "p05": 3.3,
+    "worst_pixel": 3.3,
+    "median": 3.3,
+    "glyph_pixels": 57,
+    "pass": false
+   }
+  ],
+  "min_p05": 2.15,
+  "rule": "pass if the 5th-percentile ratio over the background pixels behind the glyphs meets AA"
+ },
+ "focus": {
+  "tab_stops": 46,
+  "visible": 46,
+  "not_visible": 0,
+  "failures": []
+ }
+}

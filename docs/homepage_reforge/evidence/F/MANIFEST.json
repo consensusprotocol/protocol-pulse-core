@@ -1,0 +1,2183 @@
+{
+ "schema": "pp-evidence-manifest/1",
+ "generated_at_et": "2026-11-25 18:02:24 EST",
+ "tool": "tools/capture.py@6cf53c739",
+ "entries": [
+  {
+   "path": "screenshots/F_dark/mobile_viewport.png",
+   "bytes": 359645,
+   "pixels": [
+    1170,
+    2532
+   ],
+   "sha256": "f35d6ec8b6935d050842d0b12fd4cae89024aecd6743516b734821c3b6149fd8",
+   "kind": "viewport",
+   "run": "mobile",
+   "url": "http://127.0.0.1:5078/F/",
+   "viewport": "mobile",
+   "dpr": 3,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:24:00 EST",
+   "metrics": "screenshots/F_dark/metrics.json"
+  },
+  {
+   "path": "screenshots/F_dark/mobile_full.png",
+   "bytes": 1861533,
+   "pixels": [
+    1170,
+    13863
+   ],
+   "sha256": "270609f5d0df2c1c09b10faea4d1951bbc63bd09d2fe1da4a4625ada49a751e5",
+   "kind": "full",
+   "run": "mobile",
+   "url": "http://127.0.0.1:5078/F/",
+   "viewport": "mobile",
+   "dpr": 3,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:24:00 EST",
+   "metrics": "screenshots/F_dark/metrics.json"
+  },
+  {
+   "path": "screenshots/F_dark/se_viewport.png",
+   "bytes": 169350,
+   "pixels": [
+    750,
+    1334
+   ],
+   "sha256": "05d5782cb4d353d2b1397acb27bf643407b36ff3769b329ac63effe6167f0ac9",
+   "kind": "viewport",
+   "run": "se",
+   "url": "http://127.0.0.1:5078/F/",
+   "viewport": "se",
+   "dpr": 2,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:24:26 EST",
+   "metrics": "screenshots/F_dark/metrics.json"
+  },
+  {
+   "path": "screenshots/F_dark/se_full.png",
+   "bytes": 1084872,
+   "pixels": [
+    750,
+    9264
+   ],
+   "sha256": "a1bb87ab3b43a133995f1b57e6e9164a6ad5455e65fbb1761df5eccab7fcd9d5",
+   "kind": "full",
+   "run": "se",
+   "url": "http://127.0.0.1:5078/F/",
+   "viewport": "se",
+   "dpr": 2,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:24:26 EST",
+   "metrics": "screenshots/F_dark/metrics.json"
+  },
+  {
+   "path": "screenshots/F_dark/ipad_viewport.png",
+   "bytes": 326299,
+   "pixels": [
+    1640,
+    2360
+   ],
+   "sha256": "4ef3854ed0b898b3c65828ce2c2d1ec5ef820fb77683c6015000081620749577",
+   "kind": "viewport",
+   "run": "ipad",
+   "url": "http://127.0.0.1:5078/F/",
+   "viewport": "ipad",
+   "dpr": 2,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:24:55 EST",
+   "metrics": "screenshots/F_dark/metrics.json"
+  },
+  {
+   "path": "screenshots/F_dark/ipad_full.png",
+   "bytes": 2009601,
+   "pixels": [
+    1640,
+    9184
+   ],
+   "sha256": "030254d0dffcc85026585a52bd0ce5ff672ef488620c2364047aeea10ea0f686",
+   "kind": "full",
+   "run": "ipad",
+   "url": "http://127.0.0.1:5078/F/",
+   "viewport": "ipad",
+   "dpr": 2,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:24:55 EST",
+   "metrics": "screenshots/F_dark/metrics.json"
+  },
+  {
+   "path": "screenshots/F_dark/desktop_viewport.png",
+   "bytes": 237828,
+   "pixels": [
+    1440,
+    900
+   ],
+   "sha256": "0559d11876117b20096511ce322809a61348c901e4d9eb025c15d2b0ee142dc9",
+   "kind": "viewport",
+   "run": "desktop",
+   "url": "http://127.0.0.1:5078/F/",
+   "viewport": "desktop",
+   "dpr": 1,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:25:06 EST",
+   "metrics": "screenshots/F_dark/metrics.json"
+  },
+  {
+   "path": "screenshots/F_dark/desktop_full.png",
+   "bytes": 842858,
+   "pixels": [
+    1440,
+    4002
+   ],
+   "sha256": "90d9a430b2750ecd33d03ec001f1293357a4a9b7b9cff7367a90bd5068c81a7e",
+   "kind": "full",
+   "run": "desktop",
+   "url": "http://127.0.0.1:5078/F/",
+   "viewport": "desktop",
+   "dpr": 1,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:25:06 EST",
+   "metrics": "screenshots/F_dark/metrics.json"
+  },
+  {
+   "path": "screenshots/F_dark/desktop_xl_viewport.png",
+   "bytes": 278387,
+   "pixels": [
+    1920,
+    1080
+   ],
+   "sha256": "415164b9e6645237ebf026e0cf7fdcfdd0a1ef013438c8a96e475276f664e8e6",
+   "kind": "viewport",
+   "run": "desktop_xl",
+   "url": "http://127.0.0.1:5078/F/",
+   "viewport": "desktop_xl",
+   "dpr": 1,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:25:17 EST",
+   "metrics": "screenshots/F_dark/metrics.json"
+  },
+  {
+   "path": "screenshots/F_dark/desktop_xl_full.png",
+   "bytes": 856318,
+   "pixels": [
+    1920,
+    4008
+   ],
+   "sha256": "ee413a6617016894428be773f1940e0efcea255a6bd1af81ae307b2fe20be386",
+   "kind": "full",
+   "run": "desktop_xl",
+   "url": "http://127.0.0.1:5078/F/",
+   "viewport": "desktop_xl",
+   "dpr": 1,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:25:17 EST",
+   "metrics": "screenshots/F_dark/metrics.json"
+  },
+  {
+   "path": "screenshots/F_dark/mobile_4g_viewport.png",
+   "bytes": 359147,
+   "pixels": [
+    1170,
+    2532
+   ],
+   "sha256": "3935cb0d9c04e7641fed16cdfe770ecce21af995f69d47e6cfcdb4dc20335699",
+   "kind": "viewport",
+   "run": "mobile_4g",
+   "url": "http://127.0.0.1:5078/F/",
+   "viewport": "mobile",
+   "dpr": 3,
+   "throttle": "4g",
+   "captured_at_et": "2026-11-25 17:25:50 EST",
+   "metrics": "screenshots/F_dark/metrics.json"
+  },
+  {
+   "path": "screenshots/F_dark/mobile_4g_full.png",
+   "bytes": 1861329,
+   "pixels": [
+    1170,
+    13863
+   ],
+   "sha256": "dc6edd9032ddf93ced2ed6401794693d522c3285bbe8e62b1764b64e827b8276",
+   "kind": "full",
+   "run": "mobile_4g",
+   "url": "http://127.0.0.1:5078/F/",
+   "viewport": "mobile",
+   "dpr": 3,
+   "throttle": "4g",
+   "captured_at_et": "2026-11-25 17:25:50 EST",
+   "metrics": "screenshots/F_dark/metrics.json"
+  },
+  {
+   "path": "screenshots/F_light/mobile_viewport.png",
+   "bytes": 363113,
+   "pixels": [
+    1170,
+    2532
+   ],
+   "sha256": "c467f82b38d7a52400de9bc0fd0190cc934aeba83a26797ac8fd15f008d5c2ab",
+   "kind": "viewport",
+   "run": "mobile",
+   "url": "http://127.0.0.1:5078/F/",
+   "viewport": "mobile",
+   "dpr": 3,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:26:21 EST",
+   "metrics": "screenshots/F_light/metrics.json"
+  },
+  {
+   "path": "screenshots/F_light/mobile_full.png",
+   "bytes": 1873631,
+   "pixels": [
+    1170,
+    13863
+   ],
+   "sha256": "1b9ffb66cf8a487757a5849e9ee0f0b43231e66759ac02c2b4e81ab626ec4628",
+   "kind": "full",
+   "run": "mobile",
+   "url": "http://127.0.0.1:5078/F/",
+   "viewport": "mobile",
+   "dpr": 3,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:26:21 EST",
+   "metrics": "screenshots/F_light/metrics.json"
+  },
+  {
+   "path": "screenshots/F_light/se_viewport.png",
+   "bytes": 174364,
+   "pixels": [
+    750,
+    1334
+   ],
+   "sha256": "cf171cbc570edab12a8e4f5d0bfca18578755e289d6bb798cdbe658568d181e2",
+   "kind": "viewport",
+   "run": "se",
+   "url": "http://127.0.0.1:5078/F/",
+   "viewport": "se",
+   "dpr": 2,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:26:47 EST",
+   "metrics": "screenshots/F_light/metrics.json"
+  },
+  {
+   "path": "screenshots/F_light/se_full.png",
+   "bytes": 1095551,
+   "pixels": [
+    750,
+    9264
+   ],
+   "sha256": "ffd75c282105f386b645f33e3a7e9ee73193f9f52969fce586a31978ab4f0f5b",
+   "kind": "full",
+   "run": "se",
+   "url": "http://127.0.0.1:5078/F/",
+   "viewport": "se",
+   "dpr": 2,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:26:47 EST",
+   "metrics": "screenshots/F_light/metrics.json"
+  },
+  {
+   "path": "screenshots/F_light/ipad_viewport.png",
+   "bytes": 329634,
+   "pixels": [
+    1640,
+    2360
+   ],
+   "sha256": "bb2b945e1e0f99764c46837d29e9bcd45da3d4d88a09380e3987df2977ca299f",
+   "kind": "viewport",
+   "run": "ipad",
+   "url": "http://127.0.0.1:5078/F/",
+   "viewport": "ipad",
+   "dpr": 2,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:27:16 EST",
+   "metrics": "screenshots/F_light/metrics.json"
+  },
+  {
+   "path": "screenshots/F_light/ipad_full.png",
+   "bytes": 2019964,
+   "pixels": [
+    1640,
+    9184
+   ],
+   "sha256": "0611fb48ed672e83bd6cebe7e3764eb9e5bcae666c0b8cfb8d6eae5548f4c7a6",
+   "kind": "full",
+   "run": "ipad",
+   "url": "http://127.0.0.1:5078/F/",
+   "viewport": "ipad",
+   "dpr": 2,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:27:16 EST",
+   "metrics": "screenshots/F_light/metrics.json"
+  },
+  {
+   "path": "screenshots/F_light/desktop_viewport.png",
+   "bytes": 239405,
+   "pixels": [
+    1440,
+    900
+   ],
+   "sha256": "ca82e42aaaf58ba221739f746bad22646d36bbaba563b9c27983e9b9ac4bdd1b",
+   "kind": "viewport",
+   "run": "desktop",
+   "url": "http://127.0.0.1:5078/F/",
+   "viewport": "desktop",
+   "dpr": 1,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:27:26 EST",
+   "metrics": "screenshots/F_light/metrics.json"
+  },
+  {
+   "path": "screenshots/F_light/desktop_full.png",
+   "bytes": 844868,
+   "pixels": [
+    1440,
+    4002
+   ],
+   "sha256": "c7917abbc2786d1f0ab4db4b7a059da781114da93cd76e019bb7b07708de3f44",
+   "kind": "full",
+   "run": "desktop",
+   "url": "http://127.0.0.1:5078/F/",
+   "viewport": "desktop",
+   "dpr": 1,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:27:26 EST",
+   "metrics": "screenshots/F_light/metrics.json"
+  },
+  {
+   "path": "screenshots/F_light/desktop_xl_viewport.png",
+   "bytes": 280040,
+   "pixels": [
+    1920,
+    1080
+   ],
+   "sha256": "70307946b83e17ad8b484254cbd1a1d8df603f661ecdad966d5534ad8eab6602",
+   "kind": "viewport",
+   "run": "desktop_xl",
+   "url": "http://127.0.0.1:5078/F/",
+   "viewport": "desktop_xl",
+   "dpr": 1,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:27:36 EST",
+   "metrics": "screenshots/F_light/metrics.json"
+  },
+  {
+   "path": "screenshots/F_light/desktop_xl_full.png",
+   "bytes": 857831,
+   "pixels": [
+    1920,
+    4008
+   ],
+   "sha256": "d408e1b92fc31d25350e190221cc33c8da6630dbff47098a0e190b00dccee9a3",
+   "kind": "full",
+   "run": "desktop_xl",
+   "url": "http://127.0.0.1:5078/F/",
+   "viewport": "desktop_xl",
+   "dpr": 1,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:27:36 EST",
+   "metrics": "screenshots/F_light/metrics.json"
+  },
+  {
+   "path": "screenshots/F_light/mobile_4g_viewport.png",
+   "bytes": 361420,
+   "pixels": [
+    1170,
+    2532
+   ],
+   "sha256": "361adec6804dd5e726952fe61e3869c46b432abeff06e521c6610482bffe93e6",
+   "kind": "viewport",
+   "run": "mobile_4g",
+   "url": "http://127.0.0.1:5078/F/",
+   "viewport": "mobile",
+   "dpr": 3,
+   "throttle": "4g",
+   "captured_at_et": "2026-11-25 17:28:10 EST",
+   "metrics": "screenshots/F_light/metrics.json"
+  },
+  {
+   "path": "screenshots/F_light/mobile_4g_full.png",
+   "bytes": 1866175,
+   "pixels": [
+    1170,
+    13863
+   ],
+   "sha256": "eb24d4b50cb481dc5eb6fd4608da46bee2413a2b0e33600782231b0ab01b903f",
+   "kind": "full",
+   "run": "mobile_4g",
+   "url": "http://127.0.0.1:5078/F/",
+   "viewport": "mobile",
+   "dpr": 3,
+   "throttle": "4g",
+   "captured_at_et": "2026-11-25 17:28:10 EST",
+   "metrics": "screenshots/F_light/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_all_unavailable_dark/mobile_viewport.png",
+   "bytes": 358220,
+   "pixels": [
+    1170,
+    2532
+   ],
+   "sha256": "efb5de68fd9b200c0b6913a386dc15d2e8da5b3ed1350cc7774f8475127bd4cf",
+   "kind": "viewport",
+   "run": "mobile",
+   "url": "http://127.0.0.1:5078/F/?demo=unavailable",
+   "viewport": "mobile",
+   "dpr": 3,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:34:13 EST",
+   "metrics": "screenshots/states/F_all_unavailable_dark/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_all_unavailable_dark/mobile_full.png",
+   "bytes": 1739248,
+   "pixels": [
+    1170,
+    12705
+   ],
+   "sha256": "fe91017cad658d2909b9a8f68d266c932245ba18aadbc54c56582337df39fd7a",
+   "kind": "full",
+   "run": "mobile",
+   "url": "http://127.0.0.1:5078/F/?demo=unavailable",
+   "viewport": "mobile",
+   "dpr": 3,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:34:13 EST",
+   "metrics": "screenshots/states/F_all_unavailable_dark/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_all_unavailable_dark/desktop_viewport.png",
+   "bytes": 237375,
+   "pixels": [
+    1440,
+    900
+   ],
+   "sha256": "e796a0e9330460729f85ff14a3d829e1f8067d8a4b6e3950b19146b77eb2b740",
+   "kind": "viewport",
+   "run": "desktop",
+   "url": "http://127.0.0.1:5078/F/?demo=unavailable",
+   "viewport": "desktop",
+   "dpr": 1,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:34:23 EST",
+   "metrics": "screenshots/states/F_all_unavailable_dark/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_all_unavailable_dark/desktop_full.png",
+   "bytes": 798896,
+   "pixels": [
+    1440,
+    3629
+   ],
+   "sha256": "3f4aa1ab209ddeb8951efb289da5ede4a4b3a953f46b66e0f994ec646657f67a",
+   "kind": "full",
+   "run": "desktop",
+   "url": "http://127.0.0.1:5078/F/?demo=unavailable",
+   "viewport": "desktop",
+   "dpr": 1,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:34:23 EST",
+   "metrics": "screenshots/states/F_all_unavailable_dark/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_all_unavailable_light/mobile_viewport.png",
+   "bytes": 362302,
+   "pixels": [
+    1170,
+    2532
+   ],
+   "sha256": "dd2d82b803ebbee55ece0c938d8dab05a270786eedb394ddb6743a99090f465b",
+   "kind": "viewport",
+   "run": "mobile",
+   "url": "http://127.0.0.1:5078/F/?demo=unavailable",
+   "viewport": "mobile",
+   "dpr": 3,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:34:53 EST",
+   "metrics": "screenshots/states/F_all_unavailable_light/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_all_unavailable_light/mobile_full.png",
+   "bytes": 1746506,
+   "pixels": [
+    1170,
+    12705
+   ],
+   "sha256": "7454c9a7081000aa60afa4d00e5ebd8e7a9ea9fcdc7bf1a57a3a3593fd19005e",
+   "kind": "full",
+   "run": "mobile",
+   "url": "http://127.0.0.1:5078/F/?demo=unavailable",
+   "viewport": "mobile",
+   "dpr": 3,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:34:53 EST",
+   "metrics": "screenshots/states/F_all_unavailable_light/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_all_unavailable_light/desktop_viewport.png",
+   "bytes": 238967,
+   "pixels": [
+    1440,
+    900
+   ],
+   "sha256": "b41c8771c1935231434ab9c0d03143595ed753d00731677569c0b638c6ef8e4d",
+   "kind": "viewport",
+   "run": "desktop",
+   "url": "http://127.0.0.1:5078/F/?demo=unavailable",
+   "viewport": "desktop",
+   "dpr": 1,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:35:04 EST",
+   "metrics": "screenshots/states/F_all_unavailable_light/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_all_unavailable_light/desktop_full.png",
+   "bytes": 803677,
+   "pixels": [
+    1440,
+    3629
+   ],
+   "sha256": "a18060783f644201fd3886e54e067a56c72e8653a17810830d98bde16cc04b1c",
+   "kind": "full",
+   "run": "desktop",
+   "url": "http://127.0.0.1:5078/F/?demo=unavailable",
+   "viewport": "desktop",
+   "dpr": 1,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:35:04 EST",
+   "metrics": "screenshots/states/F_all_unavailable_light/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_authorized_fresh_dark/mobile_viewport.png",
+   "bytes": 311849,
+   "pixels": [
+    1170,
+    2532
+   ],
+   "sha256": "34a6827d7dcee58b45b433f078d91d36a73491c726f9e2deb12edb95965bf7f0",
+   "kind": "viewport",
+   "run": "mobile",
+   "url": "http://127.0.0.1:5078/F/?pulse=approved",
+   "viewport": "mobile",
+   "dpr": 3,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:29:50 EST",
+   "metrics": "screenshots/states/F_authorized_fresh_dark/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_authorized_fresh_dark/mobile_full.png",
+   "bytes": 1923031,
+   "pixels": [
+    1170,
+    14331
+   ],
+   "sha256": "240d461f3e337970ea0f70bb5554413980c228ad00db3add1eef3d8ed5efc1a9",
+   "kind": "full",
+   "run": "mobile",
+   "url": "http://127.0.0.1:5078/F/?pulse=approved",
+   "viewport": "mobile",
+   "dpr": 3,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:29:50 EST",
+   "metrics": "screenshots/states/F_authorized_fresh_dark/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_authorized_fresh_dark/desktop_viewport.png",
+   "bytes": 171446,
+   "pixels": [
+    1440,
+    900
+   ],
+   "sha256": "e174c0897cc645853f5cb18056dfd114d03b80cef380a625c41ff0f20018322a",
+   "kind": "viewport",
+   "run": "desktop",
+   "url": "http://127.0.0.1:5078/F/?pulse=approved",
+   "viewport": "desktop",
+   "dpr": 1,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:30:00 EST",
+   "metrics": "screenshots/states/F_authorized_fresh_dark/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_authorized_fresh_dark/desktop_full.png",
+   "bytes": 774893,
+   "pixels": [
+    1440,
+    3899
+   ],
+   "sha256": "d5d3805b7236bd8d3a16077952ff84610ad48e6d1b3dbab879cdda38ba68c5e1",
+   "kind": "full",
+   "run": "desktop",
+   "url": "http://127.0.0.1:5078/F/?pulse=approved",
+   "viewport": "desktop",
+   "dpr": 1,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:30:00 EST",
+   "metrics": "screenshots/states/F_authorized_fresh_dark/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_authorized_fresh_light/mobile_viewport.png",
+   "bytes": 314234,
+   "pixels": [
+    1170,
+    2532
+   ],
+   "sha256": "455c918a0186c1f7d04e80dee1c4dd9ad7b419c7543c6e7f1a90b06d41159ea3",
+   "kind": "viewport",
+   "run": "mobile",
+   "url": "http://127.0.0.1:5078/F/?pulse=approved",
+   "viewport": "mobile",
+   "dpr": 3,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:30:19 EST",
+   "metrics": "screenshots/states/F_authorized_fresh_light/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_authorized_fresh_light/mobile_full.png",
+   "bytes": 1931496,
+   "pixels": [
+    1170,
+    14331
+   ],
+   "sha256": "24d8d335299ef26f9093eb04cd7420d3551466d43d284f8a2f670b965371b553",
+   "kind": "full",
+   "run": "mobile",
+   "url": "http://127.0.0.1:5078/F/?pulse=approved",
+   "viewport": "mobile",
+   "dpr": 3,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:30:19 EST",
+   "metrics": "screenshots/states/F_authorized_fresh_light/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_authorized_fresh_light/desktop_viewport.png",
+   "bytes": 172728,
+   "pixels": [
+    1440,
+    900
+   ],
+   "sha256": "45be29962c05f94ce814ad60a9c8b77e77f66306ab8d33b27a88f6abf30cacbe",
+   "kind": "viewport",
+   "run": "desktop",
+   "url": "http://127.0.0.1:5078/F/?pulse=approved",
+   "viewport": "desktop",
+   "dpr": 1,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:30:30 EST",
+   "metrics": "screenshots/states/F_authorized_fresh_light/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_authorized_fresh_light/desktop_full.png",
+   "bytes": 779509,
+   "pixels": [
+    1440,
+    3899
+   ],
+   "sha256": "833e83f3e211678c6b37931ed90dbd2f43c92d62824461815faea4c5290773c8",
+   "kind": "full",
+   "run": "desktop",
+   "url": "http://127.0.0.1:5078/F/?pulse=approved",
+   "viewport": "desktop",
+   "dpr": 1,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:30:30 EST",
+   "metrics": "screenshots/states/F_authorized_fresh_light/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_eligibility_dark/mobile_viewport.png",
+   "bytes": 363518,
+   "pixels": [
+    1170,
+    2532
+   ],
+   "sha256": "791beb978687bc8ca86a82977923afad82b35a0d9911561a09808331fab96107",
+   "kind": "viewport",
+   "run": "mobile",
+   "url": "http://127.0.0.1:5078/F/?qa=eligibility",
+   "viewport": "mobile",
+   "dpr": 3,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:42:38 EST",
+   "metrics": "screenshots/states/F_eligibility_dark/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_eligibility_dark/mobile_full.png",
+   "bytes": 537218,
+   "pixels": [
+    390,
+    6918
+   ],
+   "sha256": "9fbaf569cfba65c3ecab8ac8da9e3ae94545282ea42bdde2caeb2328d6017f24",
+   "kind": "full",
+   "run": "mobile",
+   "url": "http://127.0.0.1:5078/F/?qa=eligibility",
+   "viewport": "mobile",
+   "dpr": 3,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:42:38 EST",
+   "metrics": "screenshots/states/F_eligibility_dark/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_eligibility_dark/desktop_viewport.png",
+   "bytes": 241311,
+   "pixels": [
+    1440,
+    900
+   ],
+   "sha256": "c40cbd0ec738a57846eebfcf6ed8f88b40f8ac5a534334e4ede852d763887555",
+   "kind": "viewport",
+   "run": "desktop",
+   "url": "http://127.0.0.1:5078/F/?qa=eligibility",
+   "viewport": "desktop",
+   "dpr": 1,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:42:49 EST",
+   "metrics": "screenshots/states/F_eligibility_dark/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_eligibility_dark/desktop_full.png",
+   "bytes": 1026134,
+   "pixels": [
+    1440,
+    5249
+   ],
+   "sha256": "a0a7b3700a01b8aa34974566bf64efe87f2e4c61f55062ba0d5f330c32469a99",
+   "kind": "full",
+   "run": "desktop",
+   "url": "http://127.0.0.1:5078/F/?qa=eligibility",
+   "viewport": "desktop",
+   "dpr": 1,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:42:49 EST",
+   "metrics": "screenshots/states/F_eligibility_dark/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_eligibility_light/mobile_viewport.png",
+   "bytes": 367339,
+   "pixels": [
+    1170,
+    2532
+   ],
+   "sha256": "e129541d3449971e69b97dddab5a1d8172ceede21eacdb304f152a33995038fe",
+   "kind": "viewport",
+   "run": "mobile",
+   "url": "http://127.0.0.1:5078/F/?qa=eligibility",
+   "viewport": "mobile",
+   "dpr": 3,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:43:17 EST",
+   "metrics": "screenshots/states/F_eligibility_light/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_eligibility_light/mobile_full.png",
+   "bytes": 540494,
+   "pixels": [
+    390,
+    6918
+   ],
+   "sha256": "75a0e618782a655f7077381b42c1b6fac83fcc0af0c16d6318588f1ca77c9aa4",
+   "kind": "full",
+   "run": "mobile",
+   "url": "http://127.0.0.1:5078/F/?qa=eligibility",
+   "viewport": "mobile",
+   "dpr": 3,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:43:17 EST",
+   "metrics": "screenshots/states/F_eligibility_light/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_eligibility_light/desktop_viewport.png",
+   "bytes": 242871,
+   "pixels": [
+    1440,
+    900
+   ],
+   "sha256": "ee35d8b8da545447a24796636995b772d2e268689693ed37fd52cb2cbbd410c6",
+   "kind": "viewport",
+   "run": "desktop",
+   "url": "http://127.0.0.1:5078/F/?qa=eligibility",
+   "viewport": "desktop",
+   "dpr": 1,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:43:28 EST",
+   "metrics": "screenshots/states/F_eligibility_light/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_eligibility_light/desktop_full.png",
+   "bytes": 1031133,
+   "pixels": [
+    1440,
+    5249
+   ],
+   "sha256": "3d9877ac2957261ac68777e15c9d71b99c93d0c4513380efef28afb1950cb347",
+   "kind": "full",
+   "run": "desktop",
+   "url": "http://127.0.0.1:5078/F/?qa=eligibility",
+   "viewport": "desktop",
+   "dpr": 1,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:43:28 EST",
+   "metrics": "screenshots/states/F_eligibility_light/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_gates_diagnostics_dark/mobile_viewport.png",
+   "bytes": 363735,
+   "pixels": [
+    1170,
+    2532
+   ],
+   "sha256": "1497dc26c0667b43780de7836db409e49b68502a14974ea3a8c98d220164623c",
+   "kind": "viewport",
+   "run": "mobile",
+   "url": "http://127.0.0.1:5078/F/?qa=gates",
+   "viewport": "mobile",
+   "dpr": 3,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:38:21 EST",
+   "metrics": "screenshots/states/F_gates_diagnostics_dark/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_gates_diagnostics_dark/mobile_full.png",
+   "bytes": 1938839,
+   "pixels": [
+    1170,
+    14787
+   ],
+   "sha256": "508aa7433590db7626c5992a76be1cf532189ce547d3f02c1dc1f4330fc5372d",
+   "kind": "full",
+   "run": "mobile",
+   "url": "http://127.0.0.1:5078/F/?qa=gates",
+   "viewport": "mobile",
+   "dpr": 3,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:38:21 EST",
+   "metrics": "screenshots/states/F_gates_diagnostics_dark/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_gates_diagnostics_dark/desktop_viewport.png",
+   "bytes": 240841,
+   "pixels": [
+    1440,
+    900
+   ],
+   "sha256": "659d2a1e682957a352b7157ca28bed33bf595f9dc7d76402a5bda49d267a6dd2",
+   "kind": "viewport",
+   "run": "desktop",
+   "url": "http://127.0.0.1:5078/F/?qa=gates",
+   "viewport": "desktop",
+   "dpr": 1,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:38:32 EST",
+   "metrics": "screenshots/states/F_gates_diagnostics_dark/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_gates_diagnostics_dark/desktop_full.png",
+   "bytes": 869018,
+   "pixels": [
+    1440,
+    4255
+   ],
+   "sha256": "1192b6d77b335a10b03a72fda62ee2d81fd003052bd66d7cf3520e7e516058e6",
+   "kind": "full",
+   "run": "desktop",
+   "url": "http://127.0.0.1:5078/F/?qa=gates",
+   "viewport": "desktop",
+   "dpr": 1,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:38:32 EST",
+   "metrics": "screenshots/states/F_gates_diagnostics_dark/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_gates_diagnostics_light/mobile_viewport.png",
+   "bytes": 367474,
+   "pixels": [
+    1170,
+    2532
+   ],
+   "sha256": "47f4e8eaf92949457b2b7b2bb9fe44a9e66cca680f7c351b28c78b62f167bedd",
+   "kind": "viewport",
+   "run": "mobile",
+   "url": "http://127.0.0.1:5078/F/?qa=gates",
+   "viewport": "mobile",
+   "dpr": 3,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:39:04 EST",
+   "metrics": "screenshots/states/F_gates_diagnostics_light/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_gates_diagnostics_light/mobile_full.png",
+   "bytes": 1951090,
+   "pixels": [
+    1170,
+    14787
+   ],
+   "sha256": "c059434e37b46774af3044fe6201b9166d2bcbd45ebd088e29e58626e29a1579",
+   "kind": "full",
+   "run": "mobile",
+   "url": "http://127.0.0.1:5078/F/?qa=gates",
+   "viewport": "mobile",
+   "dpr": 3,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:39:04 EST",
+   "metrics": "screenshots/states/F_gates_diagnostics_light/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_gates_diagnostics_light/desktop_viewport.png",
+   "bytes": 242431,
+   "pixels": [
+    1440,
+    900
+   ],
+   "sha256": "f2d34442cdf005d3227b261ee50edb335d865fa721ec92fc012f094c8ca8669f",
+   "kind": "viewport",
+   "run": "desktop",
+   "url": "http://127.0.0.1:5078/F/?qa=gates",
+   "viewport": "desktop",
+   "dpr": 1,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:39:14 EST",
+   "metrics": "screenshots/states/F_gates_diagnostics_light/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_gates_diagnostics_light/desktop_full.png",
+   "bytes": 874436,
+   "pixels": [
+    1440,
+    4255
+   ],
+   "sha256": "0c153e9f1796be700177a182bdc2dc13e4b2f8f6dac0277f94af960ae8480782",
+   "kind": "full",
+   "run": "desktop",
+   "url": "http://127.0.0.1:5078/F/?qa=gates",
+   "viewport": "desktop",
+   "dpr": 1,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:39:14 EST",
+   "metrics": "screenshots/states/F_gates_diagnostics_light/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_mixed_data_dark/mobile_viewport.png",
+   "bytes": 363106,
+   "pixels": [
+    1170,
+    2532
+   ],
+   "sha256": "ca38f0fcb578117a7c2af59d247300ee009fb985786d1d7421ee1b5f1e5f3525",
+   "kind": "viewport",
+   "run": "mobile",
+   "url": "http://127.0.0.1:5078/F/?demo=mixed",
+   "viewport": "mobile",
+   "dpr": 3,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:35:35 EST",
+   "metrics": "screenshots/states/F_mixed_data_dark/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_mixed_data_dark/mobile_full.png",
+   "bytes": 1808772,
+   "pixels": [
+    1170,
+    13557
+   ],
+   "sha256": "e6a4e00540360684c583a941f25967e1a73a3d2366ec42a4cd8f2afecc9299ca",
+   "kind": "full",
+   "run": "mobile",
+   "url": "http://127.0.0.1:5078/F/?demo=mixed",
+   "viewport": "mobile",
+   "dpr": 3,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:35:35 EST",
+   "metrics": "screenshots/states/F_mixed_data_dark/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_mixed_data_dark/desktop_viewport.png",
+   "bytes": 240560,
+   "pixels": [
+    1440,
+    900
+   ],
+   "sha256": "1a62880a4c0caad7da30864c76e33661b3a658e87b125c2edc6afcd1625a7d6c",
+   "kind": "viewport",
+   "run": "desktop",
+   "url": "http://127.0.0.1:5078/F/?demo=mixed",
+   "viewport": "desktop",
+   "dpr": 1,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:35:45 EST",
+   "metrics": "screenshots/states/F_mixed_data_dark/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_mixed_data_dark/desktop_full.png",
+   "bytes": 822524,
+   "pixels": [
+    1440,
+    3904
+   ],
+   "sha256": "2c4555a037a398b97752b4a7497b679c5388cd5755eb13c57cd5fff2a0add425",
+   "kind": "full",
+   "run": "desktop",
+   "url": "http://127.0.0.1:5078/F/?demo=mixed",
+   "viewport": "desktop",
+   "dpr": 1,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:35:45 EST",
+   "metrics": "screenshots/states/F_mixed_data_dark/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_mixed_data_light/mobile_viewport.png",
+   "bytes": 366900,
+   "pixels": [
+    1170,
+    2532
+   ],
+   "sha256": "1a873f4b6b4c4fda12c337c9d07f415ae7e6913523e69e3de58bcf2420b634e5",
+   "kind": "viewport",
+   "run": "mobile",
+   "url": "http://127.0.0.1:5078/F/?demo=mixed",
+   "viewport": "mobile",
+   "dpr": 3,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:36:16 EST",
+   "metrics": "screenshots/states/F_mixed_data_light/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_mixed_data_light/mobile_full.png",
+   "bytes": 1819272,
+   "pixels": [
+    1170,
+    13557
+   ],
+   "sha256": "92cfb412aa1455762df0db502ba21db35c90fe2fcd2ea110a6cc8aca66e98da7",
+   "kind": "full",
+   "run": "mobile",
+   "url": "http://127.0.0.1:5078/F/?demo=mixed",
+   "viewport": "mobile",
+   "dpr": 3,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:36:16 EST",
+   "metrics": "screenshots/states/F_mixed_data_light/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_mixed_data_light/desktop_viewport.png",
+   "bytes": 241960,
+   "pixels": [
+    1440,
+    900
+   ],
+   "sha256": "183b1e54f0b8fac5d22c6c077733e6f76bfec7e014fe5c84e9f203c3e0b33507",
+   "kind": "viewport",
+   "run": "desktop",
+   "url": "http://127.0.0.1:5078/F/?demo=mixed",
+   "viewport": "desktop",
+   "dpr": 1,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:36:27 EST",
+   "metrics": "screenshots/states/F_mixed_data_light/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_mixed_data_light/desktop_full.png",
+   "bytes": 826493,
+   "pixels": [
+    1440,
+    3904
+   ],
+   "sha256": "811198175e45a14678a54ce5fd79e076756787582a704c93035fcd8c10ba28df",
+   "kind": "full",
+   "run": "desktop",
+   "url": "http://127.0.0.1:5078/F/?demo=mixed",
+   "viewport": "desktop",
+   "dpr": 1,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:36:27 EST",
+   "metrics": "screenshots/states/F_mixed_data_light/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_no_episode_dark/mobile_viewport.png",
+   "bytes": 362170,
+   "pixels": [
+    1170,
+    2532
+   ],
+   "sha256": "6099d67b6ed231e939b794465c9039c81199be0658d161f265eb28c70742ed21",
+   "kind": "viewport",
+   "run": "mobile",
+   "url": "http://127.0.0.1:5078/F/?pulse=absent",
+   "viewport": "mobile",
+   "dpr": 3,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:28:41 EST",
+   "metrics": "screenshots/states/F_no_episode_dark/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_no_episode_dark/mobile_full.png",
+   "bytes": 1865745,
+   "pixels": [
+    1170,
+    13863
+   ],
+   "sha256": "ada22a8bf0134ed565f96d78cddd5a3cba315ce428a7a6bba10158d91fb5d0ef",
+   "kind": "full",
+   "run": "mobile",
+   "url": "http://127.0.0.1:5078/F/?pulse=absent",
+   "viewport": "mobile",
+   "dpr": 3,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:28:41 EST",
+   "metrics": "screenshots/states/F_no_episode_dark/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_no_episode_dark/desktop_viewport.png",
+   "bytes": 240989,
+   "pixels": [
+    1440,
+    900
+   ],
+   "sha256": "2c9f1db3bbf0a4e9608652d245dadd76de6ce6fb2f0d9f3c85229d90c5087dae",
+   "kind": "viewport",
+   "run": "desktop",
+   "url": "http://127.0.0.1:5078/F/?pulse=absent",
+   "viewport": "desktop",
+   "dpr": 1,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:28:52 EST",
+   "metrics": "screenshots/states/F_no_episode_dark/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_no_episode_dark/desktop_full.png",
+   "bytes": 844901,
+   "pixels": [
+    1440,
+    4002
+   ],
+   "sha256": "289ac04f9689a99548a4ced79b0dfd5a64663bf317336336050ff47bf75e5368",
+   "kind": "full",
+   "run": "desktop",
+   "url": "http://127.0.0.1:5078/F/?pulse=absent",
+   "viewport": "desktop",
+   "dpr": 1,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:28:52 EST",
+   "metrics": "screenshots/states/F_no_episode_dark/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_no_episode_light/mobile_viewport.png",
+   "bytes": 367647,
+   "pixels": [
+    1170,
+    2532
+   ],
+   "sha256": "2046b881d26295b34e15f0fd6cab376a3bd45b8bf41f6c20490eff4733eb1be8",
+   "kind": "viewport",
+   "run": "mobile",
+   "url": "http://127.0.0.1:5078/F/?pulse=absent",
+   "viewport": "mobile",
+   "dpr": 3,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:29:23 EST",
+   "metrics": "screenshots/states/F_no_episode_light/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_no_episode_light/mobile_full.png",
+   "bytes": 1877242,
+   "pixels": [
+    1170,
+    13863
+   ],
+   "sha256": "f38f2b32efe3b7ee134e89de2b3b023ac3dba338b421307ddbc414ee53e7ef56",
+   "kind": "full",
+   "run": "mobile",
+   "url": "http://127.0.0.1:5078/F/?pulse=absent",
+   "viewport": "mobile",
+   "dpr": 3,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:29:23 EST",
+   "metrics": "screenshots/states/F_no_episode_light/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_no_episode_light/desktop_viewport.png",
+   "bytes": 242325,
+   "pixels": [
+    1440,
+    900
+   ],
+   "sha256": "c63cd9d5733e55b145eacc614efc6c10580fa32d9379a3d66c5718b3584958e9",
+   "kind": "viewport",
+   "run": "desktop",
+   "url": "http://127.0.0.1:5078/F/?pulse=absent",
+   "viewport": "desktop",
+   "dpr": 1,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:29:33 EST",
+   "metrics": "screenshots/states/F_no_episode_light/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_no_episode_light/desktop_full.png",
+   "bytes": 849006,
+   "pixels": [
+    1440,
+    4002
+   ],
+   "sha256": "d3145b7f502ef4246bb987012c2e68a6171d692efb888c9d2f534566f51b90a7",
+   "kind": "full",
+   "run": "desktop",
+   "url": "http://127.0.0.1:5078/F/?pulse=absent",
+   "viewport": "desktop",
+   "dpr": 1,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:29:33 EST",
+   "metrics": "screenshots/states/F_no_episode_light/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_no_lead_dark/mobile_viewport.png",
+   "bytes": 333346,
+   "pixels": [
+    1170,
+    2532
+   ],
+   "sha256": "08d053dc441642c625998108ffb1e3b238d468760006843cc3320e9a8401bb9e",
+   "kind": "viewport",
+   "run": "mobile",
+   "url": "http://127.0.0.1:5078/F/?lead=none",
+   "viewport": "mobile",
+   "dpr": 3,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:33:05 EST",
+   "metrics": "screenshots/states/F_no_lead_dark/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_no_lead_dark/mobile_full.png",
+   "bytes": 1917122,
+   "pixels": [
+    1170,
+    14775
+   ],
+   "sha256": "648ed812001310dc9f98812c67f5d9611ef0f30959664a4b190b253be2627b03",
+   "kind": "full",
+   "run": "mobile",
+   "url": "http://127.0.0.1:5078/F/?lead=none",
+   "viewport": "mobile",
+   "dpr": 3,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:33:05 EST",
+   "metrics": "screenshots/states/F_no_lead_dark/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_no_lead_dark/desktop_viewport.png",
+   "bytes": 155187,
+   "pixels": [
+    1440,
+    900
+   ],
+   "sha256": "e5fede3c2f091d1471ea07daa6b6c8e7baf6d6ace1351728ba835208d60b77f1",
+   "kind": "viewport",
+   "run": "desktop",
+   "url": "http://127.0.0.1:5078/F/?lead=none",
+   "viewport": "desktop",
+   "dpr": 1,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:33:15 EST",
+   "metrics": "screenshots/states/F_no_lead_dark/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_no_lead_dark/desktop_full.png",
+   "bytes": 769973,
+   "pixels": [
+    1440,
+    4002
+   ],
+   "sha256": "4721940679fe00736fc5f7b56d12ea362af0cbfe90650357a36d88ddaca15f03",
+   "kind": "full",
+   "run": "desktop",
+   "url": "http://127.0.0.1:5078/F/?lead=none",
+   "viewport": "desktop",
+   "dpr": 1,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:33:15 EST",
+   "metrics": "screenshots/states/F_no_lead_dark/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_no_lead_light/mobile_viewport.png",
+   "bytes": 329901,
+   "pixels": [
+    1170,
+    2532
+   ],
+   "sha256": "c0344a7cf85dedace8e69aa806a4f53658e26685549a58af53bdc879d11a867b",
+   "kind": "viewport",
+   "run": "mobile",
+   "url": "http://127.0.0.1:5078/F/?lead=none",
+   "viewport": "mobile",
+   "dpr": 3,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:33:32 EST",
+   "metrics": "screenshots/states/F_no_lead_light/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_no_lead_light/mobile_full.png",
+   "bytes": 1918456,
+   "pixels": [
+    1170,
+    14775
+   ],
+   "sha256": "0663da88d72371dc54fd4e0e5c9857e10cf4af8c8f9c374c2ee42ce55a7626ee",
+   "kind": "full",
+   "run": "mobile",
+   "url": "http://127.0.0.1:5078/F/?lead=none",
+   "viewport": "mobile",
+   "dpr": 3,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:33:32 EST",
+   "metrics": "screenshots/states/F_no_lead_light/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_no_lead_light/desktop_viewport.png",
+   "bytes": 155885,
+   "pixels": [
+    1440,
+    900
+   ],
+   "sha256": "24867cfbcfbbc8a6b82467b842c57fcc6fdaa3c99ec0dc9a92c859123bf2befc",
+   "kind": "viewport",
+   "run": "desktop",
+   "url": "http://127.0.0.1:5078/F/?lead=none",
+   "viewport": "desktop",
+   "dpr": 1,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:33:42 EST",
+   "metrics": "screenshots/states/F_no_lead_light/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_no_lead_light/desktop_full.png",
+   "bytes": 773183,
+   "pixels": [
+    1440,
+    4002
+   ],
+   "sha256": "705e9da68f98286130c71623a6b326089af49686af170eea77a78341a1807bed",
+   "kind": "full",
+   "run": "desktop",
+   "url": "http://127.0.0.1:5078/F/?lead=none",
+   "viewport": "desktop",
+   "dpr": 1,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:33:42 EST",
+   "metrics": "screenshots/states/F_no_lead_light/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_old_episode_dark/mobile_viewport.png",
+   "bytes": 362280,
+   "pixels": [
+    1170,
+    2532
+   ],
+   "sha256": "b1e297ae8e13df4e7cb1355b35fbc855291f0676174d181052052da996839136",
+   "kind": "viewport",
+   "run": "mobile",
+   "url": "http://127.0.0.1:5078/F/?pulse=old",
+   "viewport": "mobile",
+   "dpr": 3,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:31:56 EST",
+   "metrics": "screenshots/states/F_old_episode_dark/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_old_episode_dark/mobile_full.png",
+   "bytes": 1905127,
+   "pixels": [
+    1170,
+    14220
+   ],
+   "sha256": "990f611946112ce8b4146558e762e9bdf56de796ca17504d0872152ee33ffc8c",
+   "kind": "full",
+   "run": "mobile",
+   "url": "http://127.0.0.1:5078/F/?pulse=old",
+   "viewport": "mobile",
+   "dpr": 3,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:31:56 EST",
+   "metrics": "screenshots/states/F_old_episode_dark/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_old_episode_dark/desktop_viewport.png",
+   "bytes": 240324,
+   "pixels": [
+    1440,
+    900
+   ],
+   "sha256": "1d8f98b3dfc3a8aa5efb0761a658b3778d5a454ad17aa6c64b1736c1d1bb9b49",
+   "kind": "viewport",
+   "run": "desktop",
+   "url": "http://127.0.0.1:5078/F/?pulse=old",
+   "viewport": "desktop",
+   "dpr": 1,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:32:06 EST",
+   "metrics": "screenshots/states/F_old_episode_dark/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_old_episode_dark/desktop_full.png",
+   "bytes": 853383,
+   "pixels": [
+    1440,
+    4030
+   ],
+   "sha256": "c7f8c8cabb1324a214530bd725d7e492209ebdf67762549e2b3ae77b8fd00610",
+   "kind": "full",
+   "run": "desktop",
+   "url": "http://127.0.0.1:5078/F/?pulse=old",
+   "viewport": "desktop",
+   "dpr": 1,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:32:06 EST",
+   "metrics": "screenshots/states/F_old_episode_dark/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_old_episode_light/mobile_viewport.png",
+   "bytes": 366620,
+   "pixels": [
+    1170,
+    2532
+   ],
+   "sha256": "4d4a8af0b2c5907b5ec470c8c6d1fd8152884c5de99dd3bcb9e335f378bd86e3",
+   "kind": "viewport",
+   "run": "mobile",
+   "url": "http://127.0.0.1:5078/F/?pulse=old",
+   "viewport": "mobile",
+   "dpr": 3,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:32:38 EST",
+   "metrics": "screenshots/states/F_old_episode_light/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_old_episode_light/mobile_full.png",
+   "bytes": 1915548,
+   "pixels": [
+    1170,
+    14220
+   ],
+   "sha256": "464557447279d8ee01c2e46d6fd6fa67a99be3f41b152d803a9b8b9172632d8e",
+   "kind": "full",
+   "run": "mobile",
+   "url": "http://127.0.0.1:5078/F/?pulse=old",
+   "viewport": "mobile",
+   "dpr": 3,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:32:38 EST",
+   "metrics": "screenshots/states/F_old_episode_light/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_old_episode_light/desktop_viewport.png",
+   "bytes": 242333,
+   "pixels": [
+    1440,
+    900
+   ],
+   "sha256": "1dc3019e1c8d17c250e171873a966edfd8d92253a5f115a5be695720f527c622",
+   "kind": "viewport",
+   "run": "desktop",
+   "url": "http://127.0.0.1:5078/F/?pulse=old",
+   "viewport": "desktop",
+   "dpr": 1,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:32:49 EST",
+   "metrics": "screenshots/states/F_old_episode_light/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_old_episode_light/desktop_full.png",
+   "bytes": 859193,
+   "pixels": [
+    1440,
+    4030
+   ],
+   "sha256": "5de67cec32471d488f630136dc34c8706dc880289c2521c1dddf0ceec55379ed",
+   "kind": "full",
+   "run": "desktop",
+   "url": "http://127.0.0.1:5078/F/?pulse=old",
+   "viewport": "desktop",
+   "dpr": 1,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:32:49 EST",
+   "metrics": "screenshots/states/F_old_episode_light/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_stale_episode_dark/mobile_viewport.png",
+   "bytes": 304638,
+   "pixels": [
+    1170,
+    2532
+   ],
+   "sha256": "a4b91bcb0af545ebfccf6044fc1467ffb710479b44847f6aeae1bb644a60c451",
+   "kind": "viewport",
+   "run": "mobile",
+   "url": "http://127.0.0.1:5078/F/?pulse=stale",
+   "viewport": "mobile",
+   "dpr": 3,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:30:47 EST",
+   "metrics": "screenshots/states/F_stale_episode_dark/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_stale_episode_dark/mobile_full.png",
+   "bytes": 1930126,
+   "pixels": [
+    1170,
+    14397
+   ],
+   "sha256": "3c66fb600fac7922e69995cfc41007ed2a235f1b879787de232db13609e4d5c3",
+   "kind": "full",
+   "run": "mobile",
+   "url": "http://127.0.0.1:5078/F/?pulse=stale",
+   "viewport": "mobile",
+   "dpr": 3,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:30:47 EST",
+   "metrics": "screenshots/states/F_stale_episode_dark/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_stale_episode_dark/desktop_viewport.png",
+   "bytes": 171408,
+   "pixels": [
+    1440,
+    900
+   ],
+   "sha256": "32002c6607429048ce6cdd6947bd2d43d91cc63a11fb7a9bbd0f9a5dee7ab270",
+   "kind": "viewport",
+   "run": "desktop",
+   "url": "http://127.0.0.1:5078/F/?pulse=stale",
+   "viewport": "desktop",
+   "dpr": 1,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:30:57 EST",
+   "metrics": "screenshots/states/F_stale_episode_dark/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_stale_episode_dark/desktop_full.png",
+   "bytes": 776026,
+   "pixels": [
+    1440,
+    3899
+   ],
+   "sha256": "c3f297481c4b3f98ad84eb2c56937fca118cbe02e5472a93350a053a27a69431",
+   "kind": "full",
+   "run": "desktop",
+   "url": "http://127.0.0.1:5078/F/?pulse=stale",
+   "viewport": "desktop",
+   "dpr": 1,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:30:57 EST",
+   "metrics": "screenshots/states/F_stale_episode_dark/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_stale_episode_light/mobile_viewport.png",
+   "bytes": 307008,
+   "pixels": [
+    1170,
+    2532
+   ],
+   "sha256": "849589cf86178e68370adcd3aef3a6fc189284adda8b75a8dd4976d62e04ea81",
+   "kind": "viewport",
+   "run": "mobile",
+   "url": "http://127.0.0.1:5078/F/?pulse=stale",
+   "viewport": "mobile",
+   "dpr": 3,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:31:14 EST",
+   "metrics": "screenshots/states/F_stale_episode_light/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_stale_episode_light/mobile_full.png",
+   "bytes": 1937278,
+   "pixels": [
+    1170,
+    14397
+   ],
+   "sha256": "483731e93dd00129d2690654d4dad6e2a8161dbd6ff7f431f3b91badc63f5b42",
+   "kind": "full",
+   "run": "mobile",
+   "url": "http://127.0.0.1:5078/F/?pulse=stale",
+   "viewport": "mobile",
+   "dpr": 3,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:31:14 EST",
+   "metrics": "screenshots/states/F_stale_episode_light/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_stale_episode_light/desktop_viewport.png",
+   "bytes": 172003,
+   "pixels": [
+    1440,
+    900
+   ],
+   "sha256": "e2dbba2c24519a393f2d75ae2ad9d0bb398f81419deaa77cfeb84ad13738b73d",
+   "kind": "viewport",
+   "run": "desktop",
+   "url": "http://127.0.0.1:5078/F/?pulse=stale",
+   "viewport": "desktop",
+   "dpr": 1,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:31:25 EST",
+   "metrics": "screenshots/states/F_stale_episode_light/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_stale_episode_light/desktop_full.png",
+   "bytes": 777988,
+   "pixels": [
+    1440,
+    3899
+   ],
+   "sha256": "1ff044ed15b7bea44e5de9836209c9980ed97850a7d7fa3e4748c1f8b31a67c8",
+   "kind": "full",
+   "run": "desktop",
+   "url": "http://127.0.0.1:5078/F/?pulse=stale",
+   "viewport": "desktop",
+   "dpr": 1,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:31:25 EST",
+   "metrics": "screenshots/states/F_stale_episode_light/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_sywh_populated_dark/mobile_viewport.png",
+   "bytes": 339656,
+   "pixels": [
+    1170,
+    2532
+   ],
+   "sha256": "f4f5c17992972d974b27cff93ee29e116f0fb2ee0cf71b84a27cc7673a5a249e",
+   "kind": "viewport",
+   "run": "mobile",
+   "url": "http://127.0.0.1:5078/F/?demo=returning",
+   "viewport": "mobile",
+   "dpr": 3,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:36:58 EST",
+   "metrics": "screenshots/states/F_sywh_populated_dark/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_sywh_populated_dark/mobile_full.png",
+   "bytes": 1905393,
+   "pixels": [
+    1170,
+    14229
+   ],
+   "sha256": "81c485f3a46b209613d4712b8b9c5bc2686dc6e4ddedfacf3ed1885a0300878c",
+   "kind": "full",
+   "run": "mobile",
+   "url": "http://127.0.0.1:5078/F/?demo=returning",
+   "viewport": "mobile",
+   "dpr": 3,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:36:58 EST",
+   "metrics": "screenshots/states/F_sywh_populated_dark/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_sywh_populated_dark/desktop_viewport.png",
+   "bytes": 206489,
+   "pixels": [
+    1440,
+    900
+   ],
+   "sha256": "c9345e97a3644e34ec9c6169fb5538c2e2090ce0f78faf4d792a64c976740964",
+   "kind": "viewport",
+   "run": "desktop",
+   "url": "http://127.0.0.1:5078/F/?demo=returning",
+   "viewport": "desktop",
+   "dpr": 1,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:37:08 EST",
+   "metrics": "screenshots/states/F_sywh_populated_dark/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_sywh_populated_dark/desktop_full.png",
+   "bytes": 858220,
+   "pixels": [
+    1440,
+    4085
+   ],
+   "sha256": "018e3c10418dc4cd9a32ddf37dde168dfca15a903c93127e61e22479bfbc2368",
+   "kind": "full",
+   "run": "desktop",
+   "url": "http://127.0.0.1:5078/F/?demo=returning",
+   "viewport": "desktop",
+   "dpr": 1,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:37:08 EST",
+   "metrics": "screenshots/states/F_sywh_populated_dark/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_sywh_populated_light/mobile_viewport.png",
+   "bytes": 348233,
+   "pixels": [
+    1170,
+    2532
+   ],
+   "sha256": "58bfec2d8aa6acf51567625cf25658de36cdc2eeb711b22b88f40a3ff27e412e",
+   "kind": "viewport",
+   "run": "mobile",
+   "url": "http://127.0.0.1:5078/F/?demo=returning",
+   "viewport": "mobile",
+   "dpr": 3,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:37:40 EST",
+   "metrics": "screenshots/states/F_sywh_populated_light/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_sywh_populated_light/mobile_full.png",
+   "bytes": 1917984,
+   "pixels": [
+    1170,
+    14229
+   ],
+   "sha256": "fc02728223d2dba2386b6ea06fda3e03a51e06f241977b4a0e049881aa4d4a46",
+   "kind": "full",
+   "run": "mobile",
+   "url": "http://127.0.0.1:5078/F/?demo=returning",
+   "viewport": "mobile",
+   "dpr": 3,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:37:40 EST",
+   "metrics": "screenshots/states/F_sywh_populated_light/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_sywh_populated_light/desktop_viewport.png",
+   "bytes": 207809,
+   "pixels": [
+    1440,
+    900
+   ],
+   "sha256": "9734f4de857b152f07882d91a0c00d5ca06b1d1b430cf749818dceb08035ff7b",
+   "kind": "viewport",
+   "run": "desktop",
+   "url": "http://127.0.0.1:5078/F/?demo=returning",
+   "viewport": "desktop",
+   "dpr": 1,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:37:50 EST",
+   "metrics": "screenshots/states/F_sywh_populated_light/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_sywh_populated_light/desktop_full.png",
+   "bytes": 862400,
+   "pixels": [
+    1440,
+    4085
+   ],
+   "sha256": "14eafdf23c7388bf02f96e8baef16ef6cba1727af3e7138447f529f604a543a5",
+   "kind": "full",
+   "run": "desktop",
+   "url": "http://127.0.0.1:5078/F/?demo=returning",
+   "viewport": "desktop",
+   "dpr": 1,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:37:50 EST",
+   "metrics": "screenshots/states/F_sywh_populated_light/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_verified_fixture_dark/mobile_viewport.png",
+   "bytes": 232851,
+   "pixels": [
+    1170,
+    2532
+   ],
+   "sha256": "5db80bbd39957cb9b821e91fcc9c00a56bc3a30eef4028b155f995870b4b7444",
+   "kind": "viewport",
+   "run": "mobile",
+   "url": "http://127.0.0.1:5078/F/?verify=fixture",
+   "viewport": "mobile",
+   "dpr": 3,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:39:28 EST",
+   "metrics": "screenshots/states/F_verified_fixture_dark/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_verified_fixture_dark/mobile_full.png",
+   "bytes": 539531,
+   "pixels": [
+    413,
+    6870
+   ],
+   "sha256": "2e5d913a6e622edd78de18eebc2afa7e60a62ed24fed7bfba975622163e616c6",
+   "kind": "full",
+   "run": "mobile",
+   "url": "http://127.0.0.1:5078/F/?verify=fixture",
+   "viewport": "mobile",
+   "dpr": 3,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:39:28 EST",
+   "metrics": "screenshots/states/F_verified_fixture_dark/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_verified_fixture_dark/desktop_viewport.png",
+   "bytes": 114091,
+   "pixels": [
+    1440,
+    900
+   ],
+   "sha256": "579c8a670e78cd8bcb69d95ba1a019dfc9d82524b692914ef6e0f82a10d3115f",
+   "kind": "viewport",
+   "run": "desktop",
+   "url": "http://127.0.0.1:5078/F/?verify=fixture",
+   "viewport": "desktop",
+   "dpr": 1,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:39:39 EST",
+   "metrics": "screenshots/states/F_verified_fixture_dark/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_verified_fixture_dark/desktop_full.png",
+   "bytes": 775129,
+   "pixels": [
+    1440,
+    4854
+   ],
+   "sha256": "05d63b2d19b85755ee71f11dd415f1608b426cb708ed2aef69638054abd9103d",
+   "kind": "full",
+   "run": "desktop",
+   "url": "http://127.0.0.1:5078/F/?verify=fixture",
+   "viewport": "desktop",
+   "dpr": 1,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:39:39 EST",
+   "metrics": "screenshots/states/F_verified_fixture_dark/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_verified_fixture_light/mobile_viewport.png",
+   "bytes": 232983,
+   "pixels": [
+    1170,
+    2532
+   ],
+   "sha256": "e8a430483c70789a45fddd55490e599f62497d435ee93deb796322bf9c579bb5",
+   "kind": "viewport",
+   "run": "mobile",
+   "url": "http://127.0.0.1:5078/F/?verify=fixture",
+   "viewport": "mobile",
+   "dpr": 3,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:39:52 EST",
+   "metrics": "screenshots/states/F_verified_fixture_light/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_verified_fixture_light/mobile_full.png",
+   "bytes": 541192,
+   "pixels": [
+    413,
+    6870
+   ],
+   "sha256": "825a46450064c7c766ec1dedce7c480a0a97fdbe0744cb06f2fa370be6a86c79",
+   "kind": "full",
+   "run": "mobile",
+   "url": "http://127.0.0.1:5078/F/?verify=fixture",
+   "viewport": "mobile",
+   "dpr": 3,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:39:52 EST",
+   "metrics": "screenshots/states/F_verified_fixture_light/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_verified_fixture_light/desktop_viewport.png",
+   "bytes": 115026,
+   "pixels": [
+    1440,
+    900
+   ],
+   "sha256": "6ecb9bc29960929d445156544c019bbfb9f4b774f490bed31b669e34e719fcb5",
+   "kind": "viewport",
+   "run": "desktop",
+   "url": "http://127.0.0.1:5078/F/?verify=fixture",
+   "viewport": "desktop",
+   "dpr": 1,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:40:03 EST",
+   "metrics": "screenshots/states/F_verified_fixture_light/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_verified_fixture_light/desktop_full.png",
+   "bytes": 778349,
+   "pixels": [
+    1440,
+    4854
+   ],
+   "sha256": "14c8aa1207e31bbadca9d7a6776e4d63290fab432351b23845597c4605d53e4e",
+   "kind": "full",
+   "run": "desktop",
+   "url": "http://127.0.0.1:5078/F/?verify=fixture",
+   "viewport": "desktop",
+   "dpr": 1,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:40:03 EST",
+   "metrics": "screenshots/states/F_verified_fixture_light/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_verify_updated_dark/mobile_viewport.png",
+   "bytes": 238545,
+   "pixels": [
+    1170,
+    2532
+   ],
+   "sha256": "01b10ba22389c0b703bc638ca784efdda153debf52559b0f5eb708ab063f5610",
+   "kind": "viewport",
+   "run": "mobile",
+   "url": "http://127.0.0.1:5078/F/?verify=updated",
+   "viewport": "mobile",
+   "dpr": 3,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:40:17 EST",
+   "metrics": "screenshots/states/F_verify_updated_dark/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_verify_updated_dark/mobile_full.png",
+   "bytes": 543804,
+   "pixels": [
+    413,
+    6915
+   ],
+   "sha256": "6494dd8525bcffd11b7474c20dc905a01197116d6ceba3c80f373bfac657467c",
+   "kind": "full",
+   "run": "mobile",
+   "url": "http://127.0.0.1:5078/F/?verify=updated",
+   "viewport": "mobile",
+   "dpr": 3,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:40:17 EST",
+   "metrics": "screenshots/states/F_verify_updated_dark/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_verify_updated_dark/desktop_viewport.png",
+   "bytes": 115724,
+   "pixels": [
+    1440,
+    900
+   ],
+   "sha256": "86e58352c068c87a97d17f0d215b12ee7a4e766793c36735cf658eb76ebf6407",
+   "kind": "viewport",
+   "run": "desktop",
+   "url": "http://127.0.0.1:5078/F/?verify=updated",
+   "viewport": "desktop",
+   "dpr": 1,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:40:27 EST",
+   "metrics": "screenshots/states/F_verify_updated_dark/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_verify_updated_dark/desktop_full.png",
+   "bytes": 778168,
+   "pixels": [
+    1440,
+    4880
+   ],
+   "sha256": "d315d41571ba3e74bc3bba1ebd6b6c276bbcaad8829fba29a3e502bbe5513a60",
+   "kind": "full",
+   "run": "desktop",
+   "url": "http://127.0.0.1:5078/F/?verify=updated",
+   "viewport": "desktop",
+   "dpr": 1,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:40:27 EST",
+   "metrics": "screenshots/states/F_verify_updated_dark/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_verify_updated_light/mobile_viewport.png",
+   "bytes": 238844,
+   "pixels": [
+    1170,
+    2532
+   ],
+   "sha256": "8f5db82ab7d6415fa12a66d43563902205ef39873c3897dd23d0ac07be87872d",
+   "kind": "viewport",
+   "run": "mobile",
+   "url": "http://127.0.0.1:5078/F/?verify=updated",
+   "viewport": "mobile",
+   "dpr": 3,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:40:41 EST",
+   "metrics": "screenshots/states/F_verify_updated_light/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_verify_updated_light/mobile_full.png",
+   "bytes": 546606,
+   "pixels": [
+    413,
+    6915
+   ],
+   "sha256": "1fa6e2effcfc5af15819f34550fdd61758f3be73fba0c5e5cbd84e0731b0bf30",
+   "kind": "full",
+   "run": "mobile",
+   "url": "http://127.0.0.1:5078/F/?verify=updated",
+   "viewport": "mobile",
+   "dpr": 3,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:40:41 EST",
+   "metrics": "screenshots/states/F_verify_updated_light/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_verify_updated_light/desktop_viewport.png",
+   "bytes": 116968,
+   "pixels": [
+    1440,
+    900
+   ],
+   "sha256": "0ca87bdf2f507b2b2ae6f799b035b0cc4f39fe62c15f1e92a679b7f384c272c1",
+   "kind": "viewport",
+   "run": "desktop",
+   "url": "http://127.0.0.1:5078/F/?verify=updated",
+   "viewport": "desktop",
+   "dpr": 1,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:40:51 EST",
+   "metrics": "screenshots/states/F_verify_updated_light/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_verify_updated_light/desktop_full.png",
+   "bytes": 782314,
+   "pixels": [
+    1440,
+    4880
+   ],
+   "sha256": "b17d5935660668250cf9c3f93106fdb02fceffa4f592e6b45513c8c137e01f6d",
+   "kind": "full",
+   "run": "desktop",
+   "url": "http://127.0.0.1:5078/F/?verify=updated",
+   "viewport": "desktop",
+   "dpr": 1,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:40:51 EST",
+   "metrics": "screenshots/states/F_verify_updated_light/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_verify_url_only_dark/mobile_viewport.png",
+   "bytes": 361974,
+   "pixels": [
+    1170,
+    2532
+   ],
+   "sha256": "f69293098e28710a410f33b9c76b0f9edb756ba817f1e30b4ed743dbb26a9e79",
+   "kind": "viewport",
+   "run": "mobile",
+   "url": "http://127.0.0.1:5078/F/?verify=url-only",
+   "viewport": "mobile",
+   "dpr": 3,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:41:20 EST",
+   "metrics": "screenshots/states/F_verify_url_only_dark/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_verify_url_only_dark/mobile_full.png",
+   "bytes": 475438,
+   "pixels": [
+    390,
+    5666
+   ],
+   "sha256": "d0fa3ca1b72660e066c822a6348b2758cfb3b7ae9c10f37af7f8cc262bfa8476",
+   "kind": "full",
+   "run": "mobile",
+   "url": "http://127.0.0.1:5078/F/?verify=url-only",
+   "viewport": "mobile",
+   "dpr": 3,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:41:20 EST",
+   "metrics": "screenshots/states/F_verify_url_only_dark/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_verify_url_only_dark/desktop_viewport.png",
+   "bytes": 240783,
+   "pixels": [
+    1440,
+    900
+   ],
+   "sha256": "30ec8bd2da2abbc6ce6191a9a8a9063fb9128c46164a71c731b820860711ab22",
+   "kind": "viewport",
+   "run": "desktop",
+   "url": "http://127.0.0.1:5078/F/?verify=url-only",
+   "viewport": "desktop",
+   "dpr": 1,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:41:31 EST",
+   "metrics": "screenshots/states/F_verify_url_only_dark/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_verify_url_only_dark/desktop_full.png",
+   "bytes": 929528,
+   "pixels": [
+    1440,
+    4697
+   ],
+   "sha256": "5a0da6c4a2a606b2cb63ed82a360cf997a5700ede0ebb47bfb8af084c459843f",
+   "kind": "full",
+   "run": "desktop",
+   "url": "http://127.0.0.1:5078/F/?verify=url-only",
+   "viewport": "desktop",
+   "dpr": 1,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:41:31 EST",
+   "metrics": "screenshots/states/F_verify_url_only_dark/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_verify_url_only_light/mobile_viewport.png",
+   "bytes": 366060,
+   "pixels": [
+    1170,
+    2532
+   ],
+   "sha256": "092b410850b7d7a24c1c052af3ebefcac88a3acc057793d8f7746c19d121e33a",
+   "kind": "viewport",
+   "run": "mobile",
+   "url": "http://127.0.0.1:5078/F/?verify=url-only",
+   "viewport": "mobile",
+   "dpr": 3,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:41:58 EST",
+   "metrics": "screenshots/states/F_verify_url_only_light/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_verify_url_only_light/mobile_full.png",
+   "bytes": 478209,
+   "pixels": [
+    390,
+    5666
+   ],
+   "sha256": "eab052c844b1f089e87b3818ca083ebce742a9296f0a42b18e30ab91308de7b9",
+   "kind": "full",
+   "run": "mobile",
+   "url": "http://127.0.0.1:5078/F/?verify=url-only",
+   "viewport": "mobile",
+   "dpr": 3,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:41:58 EST",
+   "metrics": "screenshots/states/F_verify_url_only_light/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_verify_url_only_light/desktop_viewport.png",
+   "bytes": 242568,
+   "pixels": [
+    1440,
+    900
+   ],
+   "sha256": "4744ef86002d04aec03d00531fb01e519f121b6d18f16695aa88d2c88ce99f63",
+   "kind": "viewport",
+   "run": "desktop",
+   "url": "http://127.0.0.1:5078/F/?verify=url-only",
+   "viewport": "desktop",
+   "dpr": 1,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:42:09 EST",
+   "metrics": "screenshots/states/F_verify_url_only_light/metrics.json"
+  },
+  {
+   "path": "screenshots/states/F_verify_url_only_light/desktop_full.png",
+   "bytes": 935039,
+   "pixels": [
+    1440,
+    4697
+   ],
+   "sha256": "7e77f2d2a7f82c178caecfc7d98f090a53a4529bbf66b4d8dc9f5dc3e2338642",
+   "kind": "full",
+   "run": "desktop",
+   "url": "http://127.0.0.1:5078/F/?verify=url-only",
+   "viewport": "desktop",
+   "dpr": 1,
+   "throttle": null,
+   "captured_at_et": "2026-11-25 17:42:09 EST",
+   "metrics": "screenshots/states/F_verify_url_only_light/metrics.json"
+  }
+ ]
+}

@@ -4,3 +4,7 @@ E_dark/*.png
 E_light/*.png
 states/E_*/*.png
 contact/*E_*.png
+# Prototype F: the same rule (evidence/F/MANIFEST.json records each PNG's sha256)
+F_dark/*.png
+F_light/*.png
+states/F_*/*.png
