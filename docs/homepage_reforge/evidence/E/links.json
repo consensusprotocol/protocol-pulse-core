@@ -1,0 +1,372 @@
+{
+ "url": "http://127.0.0.1:5078/E/",
+ "checked_at_et": "2026-11-25 11:27:22 EST",
+ "unique_links": 46,
+ "fail": 0,
+ "links": [
+  {
+   "href": "#latest-h",
+   "text": "Read the latest",
+   "kind": "in-page anchor",
+   "status": "target found",
+   "pass": true
+  },
+  {
+   "href": "#lead",
+   "text": "Watch Pulse Check",
+   "kind": "in-page anchor",
+   "status": "target found",
+   "pass": true
+  },
+  {
+   "href": "#main",
+   "text": "Skip to main content",
+   "kind": "in-page anchor",
+   "status": "target found",
+   "pass": true
+  },
+  {
+   "href": "#top",
+   "text": "Home",
+   "kind": "in-page anchor",
+   "status": "target found",
+   "pass": true
+  },
+  {
+   "href": "https://protocolpulse.io/",
+   "final": null,
+   "text": "Protocol Pulse home",
+   "kind": "link",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "href": "https://protocolpulse.io/about",
+   "final": null,
+   "text": "About",
+   "kind": "link",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "href": "https://protocolpulse.io/affiliates",
+   "final": null,
+   "text": "Affiliates",
+   "kind": "link",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "href": "https://protocolpulse.io/articles",
+   "final": null,
+   "text": "Briefs",
+   "kind": "link",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "href": "https://protocolpulse.io/articles/bitcoin-price-dips-amid-market-volatility",
+   "final": null,
+   "text": "Bitcoin Price Dips Amid Market Volatility",
+   "kind": "link",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "href": "https://protocolpulse.io/articles/bitcoins-long-term-case-strengthened-by-market-entry",
+   "final": null,
+   "text": "Bitcoin's Long-Term Case Strengthened by Market En",
+   "kind": "link",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "href": "https://protocolpulse.io/articles/coldcards-weak-seeds-led-to-242m-bitcoin-thefts",
+   "final": null,
+   "text": "",
+   "kind": "link",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "href": "https://protocolpulse.io/articles/mining-revenue-hits-record-high",
+   "final": null,
+   "text": "Mining Revenue Hits Record High",
+   "kind": "link",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "href": "https://protocolpulse.io/articles/north-koreas-247m-binance-heist-routed-through-one-mixer",
+   "final": null,
+   "text": "",
+   "kind": "link",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "href": "https://protocolpulse.io/articles/strive-buys-no-bitcoin-holdings-flat",
+   "final": null,
+   "text": "Strive Buys No Bitcoin, Holdings Flat",
+   "kind": "link",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "href": "https://protocolpulse.io/articles/unicredits-bitcoin-bond-a-game-of-patience-in-italy",
+   "final": null,
+   "text": "UniCredit's Bitcoin Bond: A Game of Patience in It",
+   "kind": "link",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "href": "https://protocolpulse.io/bitcoin-artists",
+   "final": null,
+   "text": "Artists",
+   "kind": "link",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "href": "https://protocolpulse.io/bitcoin-boomers",
+   "final": null,
+   "text": "Bitcoin Boomers",
+   "kind": "link",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "href": "https://protocolpulse.io/bitcoin-music",
+   "final": null,
+   "text": "Bitcoin Music",
+   "kind": "link",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "href": "https://protocolpulse.io/charts",
+   "final": null,
+   "text": "Charts",
+   "kind": "link",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "href": "https://protocolpulse.io/contact",
+   "final": null,
+   "text": "Contact",
+   "kind": "link",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "href": "https://protocolpulse.io/curated-mining",
+   "final": null,
+   "text": "Curated Mining",
+   "kind": "link",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "href": "https://protocolpulse.io/cypherpunks",
+   "final": null,
+   "text": "Cypherpunks",
+   "kind": "link",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "href": "https://protocolpulse.io/donate",
+   "final": null,
+   "text": "Support Us",
+   "kind": "link",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "href": "https://protocolpulse.io/dossier",
+   "final": null,
+   "text": "Dossier",
+   "kind": "link",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "href": "https://protocolpulse.io/events",
+   "final": null,
+   "text": "Events",
+   "kind": "link",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "href": "https://protocolpulse.io/freedom-tech",
+   "final": null,
+   "text": "Freedom Tech",
+   "kind": "link",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "href": "https://protocolpulse.io/join",
+   "final": null,
+   "text": "Join Commander",
+   "kind": "link",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "href": "https://protocolpulse.io/login",
+   "final": null,
+   "text": "Login",
+   "kind": "link",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "href": "https://protocolpulse.io/map",
+   "final": null,
+   "text": "Bitcoin Maps",
+   "kind": "link",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "href": "https://protocolpulse.io/media",
+   "final": null,
+   "text": "Media",
+   "kind": "link",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "href": "https://protocolpulse.io/media#books",
+   "final": null,
+   "text": "Book Series",
+   "kind": "link",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "href": "https://protocolpulse.io/merch",
+   "final": null,
+   "text": "Merch",
+   "kind": "link",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "href": "https://protocolpulse.io/nostr",
+   "final": null,
+   "text": "Nostr",
+   "kind": "link",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "href": "https://protocolpulse.io/panopticon",
+   "final": null,
+   "text": "Panopticon",
+   "kind": "link",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "href": "https://protocolpulse.io/podcasts",
+   "final": null,
+   "text": "Podcasts",
+   "kind": "link",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "href": "https://protocolpulse.io/privacy",
+   "final": null,
+   "text": "Privacy",
+   "kind": "link",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "href": "https://protocolpulse.io/search",
+   "final": null,
+   "text": "Search",
+   "kind": "link",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "href": "https://protocolpulse.io/sentiment",
+   "final": null,
+   "text": "Sentiment",
+   "kind": "link",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "href": "https://protocolpulse.io/sovereign-money",
+   "final": null,
+   "text": "Sovereign Money",
+   "kind": "link",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "href": "https://protocolpulse.io/sponsors",
+   "final": null,
+   "text": "Sponsor Us",
+   "kind": "link",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "href": "https://protocolpulse.io/terminal",
+   "final": null,
+   "text": "Intelligence",
+   "kind": "link",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "href": "https://twitter.com/ProtocolPulse",
+   "final": "https://x.com/ProtocolPulse",
+   "text": "X / Twitter",
+   "kind": "link",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "href": "https://www.youtube.com/shorts/TmiE245d0z8",
+   "final": null,
+   "text": "SHORT How One $100 Million Phone Call Changed Bitc",
+   "kind": "link",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "href": "https://www.youtube.com/watch?v=-1S096mbL7c",
+   "final": null,
+   "text": "VIDEO The AI Bubble Is About to Force the Biggest ",
+   "kind": "link",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "href": "https://www.youtube.com/watch?v=bzCENpB8esc",
+   "final": null,
+   "text": "VIDEO Bitcoin Should Be Easier Than Banking w/Ben ",
+   "kind": "link",
+   "status": 200,
+   "pass": true
+  },
+  {
+   "href": "https://www.youtube.com/watch?v=svVsoaqLD1s",
+   "final": null,
+   "text": "VIDEO Will Bitcoiners Even Survive $250K? [Clip] B",
+   "kind": "link",
+   "status": 200,
+   "pass": true
+  }
+ ]
+}

@@ -189,7 +189,7 @@ html{scroll-padding-top:76px;scroll-padding-bottom:calc(var(--tab-h) + 28px + va
 .lc__g{display:grid;grid-template-columns:minmax(0,1fr) 36%;gap:0 28px;align-items:start}
 .lc__im{aspect-ratio:16/10;border-radius:8px;overflow:hidden;background:var(--surface-2);margin-top:8px}
 .lc__im img{width:100%;height:100%;object-fit:cover}
-.lc .row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.lc .row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}
 .lc h3{font:600 clamp(28px,2.5vw,38px)/1.12 var(--serif);letter-spacing:-.014em;margin-top:4px}
 .lc h3 a:hover,.rows h3 a:hover{text-decoration:underline;text-decoration-color:var(--mark);text-underline-offset:4px}
 .lc p.x{font:400 17px/1.55 var(--font);color:var(--text-2);margin-top:12px;max-width:60ch}
@@ -231,6 +231,12 @@ html{scroll-padding-top:76px;scroll-padding-bottom:calc(var(--tab-h) + 28px + va
 .rows p{font:400 15px/1.55 var(--font);color:var(--text-2);margin-top:8px}
 .rows.text .it{grid-template-columns:1fr auto;padding:16px 0}
 .rows.text h3{font-size:18px}
+.hold{border-top:1px solid var(--line)}
+.hold summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;min-height:48px;font:600 13.5px/1.3 var(--font);color:var(--text-2)}
+.hold summary::-webkit-details-marker{display:none}
+.hold summary::before{content:"+";display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border:1px solid var(--line-strong);border-radius:6px;font:600 14px/1 var(--font);color:var(--text-2)}
+.hold[open] summary::before{content:"−"}
+.hold .it:first-of-type{border-top:1px solid var(--line);padding-top:16px}
 .save{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:10px;color:var(--text-3);flex:none}
 .save:hover{color:var(--text);background:var(--hover)}
 .save svg{width:19px;height:19px}
@@ -277,6 +283,7 @@ html{scroll-padding-top:76px;scroll-padding-bottom:calc(var(--tab-h) + 28px + va
 .pcc p{font:500 13.5px/1.45 var(--font);color:var(--text-2);margin-top:2px}
 .pcc .play{width:48px;height:48px;box-shadow:none}
 .pcc .play svg{width:20px;height:20px}
+.pcc .btn{min-height:44px}
 .subh{font:600 12px/1.2 var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--text-2);margin:0 0 14px}
 .clips{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
 .clipc{display:block;min-height:44px}
@@ -298,7 +305,7 @@ html{scroll-padding-top:76px;scroll-padding-bottom:calc(var(--tab-h) + 28px + va
 .qa h2{font:700 13px/1.2 var(--font);letter-spacing:.12em;text-transform:uppercase;color:var(--caution);margin-bottom:10px}
 .qa table{width:100%;border-collapse:collapse}
 .qa th,.qa td{border-top:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
-@media (min-width:901px){ [data-lead]{min-height:300px} [data-devs]{min-height:300px} [data-river]{min-height:600px} [data-clips]{min-height:236px} }
+@media (min-width:901px){ [data-lead]{min-height:335px} [data-devs]{min-height:520px} [data-river]{min-height:130px} [data-clips]{min-height:236px} }
 @media (max-width:1100px){
   .page,.strip__in{padding:0 24px}
   .hero{gap:36px}
@@ -345,7 +352,7 @@ html{scroll-padding-top:76px;scroll-padding-bottom:calc(var(--tab-h) + 28px + va
   .rows h3{font-size:17px}
   .rows p{display:none}
   .rows.text .it{grid-template-columns:1fr}
-  [data-devs]{min-height:300px} [data-river]{min-height:480px}
+  [data-devs]{min-height:550px} [data-river]{min-height:190px}
   .rail{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   .rail>.wide{grid-column:1/-1}
   .np{min-height:120px}
@@ -358,6 +365,7 @@ html{scroll-padding-top:76px;scroll-padding-bottom:calc(var(--tab-h) + 28px + va
   .shelf{grid-template-columns:repeat(3,1fr);gap:12px}
   .shelf .cap{font-size:12.5px}
 }
+@media (min-width:600px) and (max-width:900px){ [data-devs]{min-height:430px} }
 </style>
 </head>
 <body>
@@ -479,7 +487,7 @@ html{scroll-padding-top:76px;scroll-padding-bottom:calc(var(--tab-h) + 28px + va
       <div data-sywh></div>
     </div>
     <section class="lead" id="lead" aria-labelledby="lead-h" data-lead>
-      <div class="lc" aria-hidden="true"><p class="kick sk" style="width:40%">&nbsp;</p><div class="sk" style="height:96px;margin-top:10px"></div><div class="sk" style="height:40px;margin-top:12px;width:70%"></div></div>
+      <div class="lc" aria-hidden="true"><div class="row"><p class="kick sk" style="width:40%">&nbsp;</p></div><div class="sk" style="height:52px;margin-top:4px"></div><div class="sk" style="height:17px;margin-top:10px;width:60%"></div></div>
       <h2 class="sr-only" id="lead-h">Lead</h2>
     </section>
   </section>
@@ -492,7 +500,7 @@ html{scroll-padding-top:76px;scroll-padding-bottom:calc(var(--tab-h) + 28px + va
   <div class="two">
     <section aria-labelledby="more-h">
       <div class="sh"><h2 id="more-h">More reporting</h2><div class="r"><span class="snap-badge" data-snap-badge>snapshot</span><a class="more" href="https://protocolpulse.io/articles">All briefs <svg class="svg-i" style="width:16px;height:16px" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></div>
-      <div class="rows text" data-river><div class="sk" style="height:460px"></div></div>
+      <div class="rows text" data-river><div class="sk" style="height:130px"></div></div>
     </section>
     <aside class="rail" aria-labelledby="np-h">
       <div class="sh wide" style="margin-bottom:0"><h2 id="np-h">Network Pulse</h2><div class="r"><a class="more" href="https://protocolpulse.io/terminal">Terminal <svg class="svg-i" style="width:16px;height:16px" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></div>
@@ -999,8 +1007,12 @@ window.PP = (function () {
         : '<p class="note">No further reporting has cleared the eligibility and prominence screens. <a href="https://protocolpulse.io/articles">All briefs</a>.</p>';
     }
     var rest = ok.filter(function (a) { return !PLACED[String(a.id)]; }).slice(0, 8);
-    rest.forEach(function (a) { PLACED[String(a.id)] = 'more reporting'; });
-    q('[data-river]').innerHTML = rest.length ? rest.map(rowText).join('') : '<p class="note">No further eligible reporting in this snapshot.</p>';
+    var clear = rest.filter(function (a) { return p1(a).ok; }), held = rest.filter(function (a) { return !p1(a).ok; });
+    clear.forEach(function (a) { PLACED[String(a.id)] = 'more reporting'; });
+    held.forEach(function (a) { PLACED[String(a.id)] = 'more reporting, collapsed'; });
+    /* P1-failing items stay eligible and reachable, but never in a first screen: collapsed, and labelled for what they are */
+    q('[data-river]').innerHTML = rest.length ? clear.map(rowText).join('') + (held.length ? '<details class="hold"><summary>Show ' + held.length + ' report' + (held.length > 1 ? 's' : '') +
+      ' with serious claims we have not yet checked</summary>' + held.map(rowText).join('') + '</details>' : '') : '<p class="note">No further eligible reporting in this snapshot.</p>';
     bindSaves();
     if (QA === 'eligibility') qaElig(S);
   }

@@ -30,8 +30,9 @@ PROBE = r"""
   const mono = qa('body *').filter(e => [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()) && vis(e) && /JetBrains|JBM/.test(getComputedStyle(e).fontFamily))
     .map(e => [...e.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join('').trim()).filter(t => !UNIT.test(t));
   const pub = (() => { const m = q('main').cloneNode(true); m.querySelectorAll('[data-qa-panel]').forEach(x => x.remove()); return m.innerText + ' ' + q('.strip').innerText; })();
-  const arts = sel => qa(sel).map(a => ({href: a.getAttribute('href'), title: a.innerText.trim(), top: Math.round(a.getBoundingClientRect().top), vis: vis(a),
-    unverified: !!a.closest('article') && !!a.closest('article').querySelector('.uv'), verified: !!a.closest('article') && !!a.closest('article').querySelector('.vb')}));
+  const arts = sel => qa(sel).map(a => ({href: a.getAttribute('href'), title: (a.textContent || '').trim(),   /* textContent: collapsed rows render no innerText */ top: Math.round(a.getBoundingClientRect().top), vis: vis(a),
+    unverified: !!a.closest('article') && !!a.closest('article').querySelector('.uv'), verified: !!a.closest('article') && !!a.closest('article').querySelector('.vb'),
+    collapsed: !!a.closest('details:not([open])')}));
   const lead = arts('[data-lead] article h3 a'), band = arts('[data-devs] .it h3 a'), river = arts('[data-river] .it h3 a');
   const allArticleTitles = qa('main article h3, main .dv h3').filter(vis).map(h => ({title: h.innerText.trim(), top: Math.round(h.getBoundingClientRect().top)}));
   const pcc = q('[data-pcc] .pcc');

@@ -1,0 +1,3 @@
+/home/ultron/worktrees/homepage-reforge/docs/homepage_reforge/tools/a11y_check.py:156: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pa, pb = list(a_box.getdata()), list(b_box.getdata())
+[se] contrast: 149 of 162 text elements measured, 0 below AA, lowest 5th-percentile ratio 5.25 | focus: 46 of 46 tab stops visibly focused

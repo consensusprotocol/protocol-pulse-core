@@ -11,6 +11,7 @@ Diffs them against the baseline in evidence/prod_git_baseline/ and classifies ev
   (b) anything else, which must be empty for this workstream to pass.
 
 Usage:  python3 prod_state_diff.py            # writes evidence/prod_git_final/ and evidence/PROD_STATE_DIFF.md
+        python3 prod_state_diff.py --out DIR  # writes DIR/prod_git_final/ and DIR/PROD_STATE_DIFF.md (keeps the committed proof intact)
 """
 import datetime as dt
 import re
@@ -62,6 +63,12 @@ def writer_hint(path):
 
 
 def main():
+    import argparse
+    global FINAL
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default=None)
+    outdir = Path(ap.parse_args().out).resolve() if ap.parse_args().out else EVD
+    FINAL = outdir / "prod_git_final"
     FINAL.mkdir(parents=True, exist_ok=True)
     now = dt.datetime.now(ET).strftime("%Y-%m-%d %H:%M:%S %Z")
     status = git("status", "--short")
@@ -119,9 +126,9 @@ def main():
     if wt_b != wt_f:
         out += ["", "## Worktree list changes (other sessions)", ""]
         out += [f"- added: `{l}`" for l in sorted(wt_f - wt_b)] + [f"- removed: `{l}`" for l in sorted(wt_b - wt_f)]
-    (EVD / "PROD_STATE_DIFF.md").write_text("\n".join(out) + "\n")
+    (outdir / "PROD_STATE_DIFF.md").write_text("\n".join(out) + "\n")
     print("\n".join(out[:13]))
-    print(f"(a) runtime={len(a_rows)}  (b) other={len(b_rows)}  removed={len(removed)}  -> {EVD / 'PROD_STATE_DIFF.md'}")
+    print(f"(a) runtime={len(a_rows)}  (b) other={len(b_rows)}  removed={len(removed)}  -> {outdir / 'PROD_STATE_DIFF.md'}")
 
 
 if __name__ == "__main__":

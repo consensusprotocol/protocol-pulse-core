@@ -1,0 +1,6 @@
+cls_probe 2026-11-25 11:20:26 EST url=http://127.0.0.1:5078/E/ viewport=ipad runs=3 color_scheme=dark
+run 0: CLS 0 (0 shifts)
+run 1: CLS 0 (0 shifts)
+run 2: CLS 0.0001 (1 shift)
+    t=835 ms value=0.0001: span.si is-live y 83→83, a.more y 952→952, div.strip__status y 117→117, span. y 4→4
+worst CLS over 3 loads: 0.0001

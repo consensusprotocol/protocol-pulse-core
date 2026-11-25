@@ -85,6 +85,7 @@ def main():
     ap.add_argument("--viewport", default="mobile", choices=sorted(VIEWPORTS))
     ap.add_argument("--out", required=True)
     ap.add_argument("--max-tabs", type=int, default=250)
+    ap.add_argument("--rows", action="store_true", help="also record every measured element (debugging coverage)")
     ap.add_argument("--color-scheme", choices=["light", "dark"], default=None, help="emulate prefers-color-scheme (prototype E themes)")
     a = ap.parse_args()
     from PIL import Image
@@ -113,17 +114,35 @@ def main():
         while y < H:
             pg.evaluate(f"() => window.scrollTo(0, {y})")
             pg.wait_for_timeout(250)
+            # images entering the viewport (lazy) must finish before the two shots, or a late decode between them
+            # puts image pixels into the glyph mask (seen on E: a clip tag measured 1.12:1 over its own loading thumbnail)
+            try:
+                pg.wait_for_function("() => [...document.images].filter(i => { const r = i.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight && r.width > 0; })"
+                                     ".every(i => i.complete)", timeout=8000)
+            except Exception:
+                pass
+            pg.wait_for_timeout(150)
             sy = pg.evaluate("() => window.scrollY")
+            # positions now, not at load: lazy content reflows the page while it is scrolled (E: a clip tag's recorded
+            # position had drifted onto its thumbnail by the time it was measured)
+            fresh = {it["i"]: it for it in pg.evaluate(TEXT_JS)}
+            H = pg.evaluate("() => document.documentElement.scrollHeight")
+            # fixed and sticky bars (nav, tab bar) cover part of the viewport; an element under one is measured at another
+            # scroll step instead (E light: the translucent ivory tab bar's own labels fell inside a clip tag's box)
+            bars = pg.evaluate("() => [...document.querySelectorAll('body *')].filter(e => { const cs = getComputedStyle(e); return (cs.position === 'fixed' || cs.position === 'sticky') && cs.display !== 'none' && e.getBoundingClientRect().height > 0; }).map(e => { const r = e.getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom]; })")
             with_text = Image.open(io.BytesIO(pg.screenshot())).convert("RGB")
             pg.evaluate("(css) => { const s = document.createElement('style'); s.id = '__a11y_t'; s.textContent = css; document.head.appendChild(s); }", css)
             pg.wait_for_timeout(120)
             bg = Image.open(io.BytesIO(pg.screenshot())).convert("RGB")
             pg.evaluate("() => document.getElementById('__a11y_t').remove()")
-            for it in items:
-                if it["i"] in done or (it["fixed"] and sy > 0):
+            for it0 in items:
+                it = fresh.get(it0["i"])
+                if it is None or it["i"] in done or (it["fixed"] and sy > 0):
                     continue
                 top = it["y"] if it["fixed"] else it["y"] - sy
                 if top < 0 or top + it["h"] > vh:
+                    continue
+                if not it["fixed"] and any(it["x"] < bx1 and it["x"] + it["w"] > bx0 and top < by1 and top + it["h"] > by0 for bx0, by0, bx1, by1 in bars):
                     continue
                 x0, y0 = max(0, int(it["x"] * dpr)), max(0, int(top * dpr))
                 x1, y1 = min(bg.width, int((it["x"] + it["w"]) * dpr)), min(bg.height, int((top + it["h"]) * dpr))
@@ -150,7 +169,7 @@ def main():
             y += int(vh * 0.8)
         fails = [r for r in rows if not r["pass"]]
         res["contrast"] = {"elements_with_text": len(items), "measured": len(rows), "unmeasured": len(items) - len(rows),
-                           "fail": len(fails), "failures": fails, "min_p05": min((r["p05"] for r in rows), default=None), "rule": "pass if the 5th-percentile ratio over the background pixels behind the glyphs meets AA"}
+                           "fail": len(fails), "failures": fails, **({"rows": rows} if a.rows else {}), "min_p05": min((r["p05"] for r in rows), default=None), "rule": "pass if the 5th-percentile ratio over the background pixels behind the glyphs meets AA"}
         # focus: fresh page, tab through
         pg2 = ctx.new_page()
         pg2.goto(a.url, wait_until="load")
