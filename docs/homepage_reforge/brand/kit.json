@@ -874,5 +874,43 @@
   }
  ],
  "exports_ok": 62,
- "exports_total": 62
+ "exports_total": 62,
+ "motion_identity": [
+  {
+   "path": "motion/outro/Protocol_Pulse_cinematic_branded_outro_vertical.mp4",
+   "sha256": "2357fe052d0b49ac5198cb16fe98d9be0d3a7a9fa19569d09453e3de589c6d3c",
+   "bytes": 1557621,
+   "classification": "APPROVED SECONDARY CINEMATIC MOTION IDENTITY",
+   "status": "archived; NOT integrated into Pulse Check (separately authorised after pipeline acceptance)",
+   "records": [
+    "motion/outro/METADATA.md",
+    "motion/outro/METADATA.json",
+    "motion/outro/pp_cinematic_outro_9x16_1440x2560_master.mp4.manifest.json"
+   ]
+  },
+  {
+   "path": "motion/lower_thirds/pp_lower_third_reference_16x9_1672x941.png",
+   "sha256": "ab55d9a1c0d29daef19fd8635f5a2c64d08b886a40acf6ed48b313ab1f3099cc",
+   "bytes": 503273,
+   "classification": "CREATIVE REFERENCE, NOT A PRODUCTION-APPROVED OVERLAY",
+   "status": "preserved; NOT integrated into Pulse Check (follows the acceptance milestone and separate authorisation)",
+   "records": [
+    "motion/lower_thirds/METADATA.md",
+    "motion/lower_thirds/METADATA.json",
+    "motion/lower_thirds/pp_lower_third_reference_16x9_1672x941.png.manifest.json"
+   ]
+  },
+  {
+   "path": "motion/lower_thirds/pp_lower_third_reference_9x16_941x1672.png",
+   "sha256": "61cf4e2ccb106315016b3c8e2e783946feee4ed8d4be78c99ea41e6317f1c7b3",
+   "bytes": 239312,
+   "classification": "CREATIVE REFERENCE, NOT A PRODUCTION-APPROVED OVERLAY",
+   "status": "preserved; NOT integrated into Pulse Check (follows the acceptance milestone and separate authorisation)",
+   "records": [
+    "motion/lower_thirds/METADATA.md",
+    "motion/lower_thirds/METADATA.json",
+    "motion/lower_thirds/pp_lower_third_reference_9x16_941x1672.png.manifest.json"
+   ]
+  }
+ ]
 }

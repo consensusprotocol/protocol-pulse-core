@@ -41,7 +41,8 @@ def run(args):
 def lab(rgb):
     c = np.asarray(rgb, float) / 255.0
     c = np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
-    x, y, z = (c @ np.array([[0.4124, 0.3576, 0.1805], [0.2126, 0.7152, 0.0722], [0.0193, 0.1192, 0.9505]]).T / np.array([0.95047, 1.0, 1.08883])).T
+    xyz = c @ np.array([[0.4124, 0.3576, 0.1805], [0.2126, 0.7152, 0.0722], [0.0193, 0.1192, 0.9505]]).T / np.array([0.95047, 1.0, 1.08883])
+    x, y, z = np.moveaxis(xyz, -1, 0)                                     # keeps an image's (H, W) layout
     f = lambda t: np.where(t > 0.008856, np.cbrt(t), 7.787 * t + 16 / 116)
     L, a, b = 116 * f(y) - 16, 500 * (f(x) - f(y)), 200 * (f(y) - f(z))
     return np.stack([L, a, b], -1)

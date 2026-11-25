@@ -33,7 +33,7 @@ Files: masters in `brand/master/` (committed), exports in `brand/export/` (local
 **3. Hierarchy.**
 - **Primary: the flat heartbeat.**
 - **Secondary: the dimensional signature**, for motion, video and promotional work. It is never the default favicon or avatar.
-- **The cinematic outro** (`motion/outro/`) is an archived secondary motion asset. It is not integrated (`motion/outro/METADATA.md`).
+- **The cinematic outro** (`motion/outro/`) is an **approved secondary cinematic motion identity** (owner, 2026-11-25). It is archived and not integrated; its glow is a named exception (§12, §14).
 
 **4. Adopted from GPT V2.**
 - The flat avatars, app icons and watermark.
@@ -232,6 +232,7 @@ Files: `master/{lockup,lockup-stacked,wordmark,heartbeat}-{dark,light}-surface.s
   - Do not recolour it red, teal, blue or purple, or fill it with a gradient.
   - Do not put the master orange heartbeat on ivory or white; use orange-600.
   - Do not add bevels, outer glows or drop shadows beyond the approved dimensional signature (secondary use only), and no neon effects.
+  - **Named exception: the cinematic outro.** The approved cinematic outro (`motion/outro/`, §14) carries an intentional glow. The owner approved it as an exception for that animated asset only. It does not extend to the flat mark, lockups, favicons, avatars, banners, lower thirds or any other asset, so the no-glow and no-neon rule stays true everywhere else.
   - Do not place it on a busy photograph without the watermark halo.
 - **Colour.**
   - Do not use orange for small text on light surfaces (use orange-700), green as the brand accent, or red for anything that is not an error or a negative state.
@@ -252,7 +253,7 @@ The owner's refinement brief and final clarification set the design intent below
 |---|---|---|
 | Primary | **the flat heartbeat**: solid Protocol Orange (a darker functional orange on light surfaces), with no gradients, bevels, shadows or glow | website navigation, favicon (transparent), social profile pictures, app icons, corporate lockups, video watermark, merchandise |
 | Official lockup | the corporate wordmark plus the flat heartbeat | headers, documents, partner material |
-| Secondary | **the dimensional signature**: the same geometry with sculpted depth, restrained highlights and a soft shadow; no glow, no plastic look | animated intros and outros, motion graphics, promotional and campaign art, cinematic branding. Never the default avatar; dimensional avatars only as labelled options |
+| Secondary | **the dimensional signature**: the same geometry with sculpted depth, restrained highlights and a soft shadow; no glow, no plastic look (named exception: the approved cinematic outro's glow, that asset only; §12) | animated intros and outros, motion graphics, promotional and campaign art, cinematic branding. Never the default avatar; dimensional avatars only as labelled options |
 
 "The flat mark is the identity. The dimensional mark is the experience."
 
@@ -270,3 +271,50 @@ The owner's refinement brief and final clarification set the design intent below
 - Red is for errors and negative states.
 
 **Scope.** The brand is broader than Bitcoin, while the product, Pulse Check, stays Bitcoin-first. A, B, C and D are preserved; E uses the new palette, the flat primary mark and the transparent orange favicon.
+
+---
+
+## 14. Motion identity library (owner, 2026-11-25)
+
+**Where it lives.** `brand/motion/`, registered in `motion/REGISTRY.json` and listed with its sha256 values in `MANIFEST.sha256` and `kit.json`.
+- Every file is a byte-for-byte copy of the owner's original in `/home/ultron/brand_library/protocol_pulse/motion_identity/`.
+- No file was transcoded, re-muxed or re-saved, and no metadata was stripped.
+- **Nothing here changes the flat corporate identity:** the flat mark, the lockups, the tokens and the favicon are unchanged.
+- **Nothing here is integrated into Pulse Check.** Integration is separately authorised, after pipeline acceptance.
+
+**The cinematic outro (vertical): an APPROVED SECONDARY CINEMATIC MOTION IDENTITY.**
+- **File.** `motion/outro/Protocol_Pulse_cinematic_branded_outro_vertical.mp4`, sha256 `2357fe052d0b49ac5198cb16fe98d9be0d3a7a9fa19569d09453e3de589c6d3c`, 1,557,621 bytes, 1440 × 2560, 24 fps, 4.458 s.
+- **Tracking.** Local only: `.gitignore` excludes `motion/**/*.mp4`. The master is tracked by its sha256 in the registry, `MANIFEST.sha256` and `kit.json`, and `export_brand.py --check` verifies it in place.
+- **Embedded metadata.** Kept, including the AI-content label naming MiniMax.
+- **Glow.** A named exception (§12): intentional, for this animated asset only.
+- **Owner, verbatim:** "Have the homepage session pull the archived master into the canonical brand asset manifest. Classify it as an approved secondary cinematic motion identity. The glow is an intentional exception for this animated asset only. Our flat corporate identity remains unchanged. Preserve the original file, checksum, embedded metadata and technical record. Record the missing horizontal version, silent version and audio levelling requirements for the future video brand migration. No Pulse Check integration yet. That remains separately authorized after pipeline acceptance."
+
+**For the future video brand migration**, recorded and not acted on:
+- no horizontal (16:9) version exists;
+- no silent (audio-free) version exists;
+- the audio is -11.3 LUFS integrated, with a -0.1 dBFS peak (-0.1 dBTP true peak), and needs levelling against programme audio;
+- no colour tags are written in the file;
+- no layered or alpha source exists;
+- it is not integrated into Pulse Check, which is separately authorised after pipeline acceptance.
+
+**The lower thirds (horizontal and vertical): CREATIVE REFERENCES, NOT PRODUCTION-APPROVED OVERLAYS.**
+
+| File | Size | sha256 |
+|---|---|---|
+| `motion/lower_thirds/pp_lower_third_reference_16x9_1672x941.png` | 503,273 bytes | `ab55d9a1c0d29daef19fd8635f5a2c64d08b886a40acf6ed48b313ab1f3099cc` |
+| `motion/lower_thirds/pp_lower_third_reference_9x16_941x1672.png` | 239,312 bytes | `61cf4e2ccb106315016b3c8e2e783946feee4ed8d4be78c99ea41e6317f1c7b3` |
+
+Both are committed. Details are in `motion/lower_thirds/METADATA.md`, with the preview `previews/MOTION_03_lower_thirds.jpg`.
+
+**Intended implementation (owner):** "The intended implementation uses a reusable animated background with programmatically rendered speaker names, source attribution and optional editorial metadata. All text must remain editable and dynamically generated by our pipeline."
+
+**Findings to resolve before any production overlay:**
+
+| Area | Finding |
+|---|---|
+| **Resolution** | Not production resolution: 1672 × 941 and 941 × 1672, against the pipeline's 1920 × 1080 and 1080 × 1920. |
+| **Transparency** | A real alpha channel with a fully transparent background. The panels are not fully opaque (median alpha 253 of 255). Faint stray alpha sits outside the panels (at most 3 of 255) and should be cleaned. |
+| **Placement** | The vertical panel spans 88.5–98.3 % of the frame height: the bottom 11.5 %, where mobile platforms draw their interface. It must move up before production; the platforms' own zones were not re-verified in this session. The horizontal panel spans 70.1–94.3 %, where bottom-centre captions go. |
+| **Heartbeat icon** | Measured against the **locked GPT V2 master**, the horizontal icon matches: stroked aspect 1.43 against 1.416, stroke 1.02 × the canonical, IoU 0.89. The vertical icon is close: IoU 0.769, measured from 102 px. A production overlay must still render the canonical vector, not this raster. |
+| **Animation** | None was supplied: still references only. |
+| **Text** | No text is baked in (0 text-like pixels). That is right, because all text is to be rendered by the pipeline. |

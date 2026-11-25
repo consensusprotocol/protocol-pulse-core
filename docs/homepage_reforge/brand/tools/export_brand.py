@@ -1038,6 +1038,20 @@ def run(out):
     contact("Colour: master tokens and derived functional variants (contrast in brand/contrast.md)", sw_cells, 1, 1500).save(
         prev / "07_colour.jpg", quality=82, optimize=True)
 
+    # --- motion identity library: owner-supplied originals, never generated. Copied byte for byte into a check folder,
+    # verified against motion/REGISTRY.json, and listed in kit.json and MANIFEST.sha256. A master that is missing locally (the .mp4
+    # is gitignored) shows up as a difference in --check rather than being skipped silently.
+    reg_file = BRAND / "motion" / "REGISTRY.json"
+    motion = json.loads(reg_file.read_text())["assets"] if reg_file.exists() else []
+    for m in motion:
+        src = BRAND / m["path"]
+        if src.exists():
+            assert sha(src) == m["sha256"], f"motion original changed: {m['path']}"
+            if out != BRAND:
+                (out / m["path"]).parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(src, out / m["path"])
+    motion_paths = {m["path"] for m in motion}
+
     # --- kit record, manifest, archive
     kit = {"master": {"path": "master/heartbeat.svg", "sha256": HB_SHA, "path_d": HB_D, "stroke_width": HB_SW,
                       "stroked_bounds": [round(v, 3) for v in (SX0, SY0, SX1, SY1)],
@@ -1047,10 +1061,13 @@ def run(out):
            "renderers": {"cairosvg": cairosvg.__version__, "Pillow": PIL.__version__, "fontTools": fontTools.version, "numpy": np.__version__},
            "small_size": {"favicon_stroke_width": 4.6, "compact_form_at_or_below_px": 24, "compact_d": compact_d(4.6)},
            "provenance": prov, "contrast": {"pairs": len(crow), "pass": sum(r["ok"] for r in crow)},
-           "exports": checks, "exports_ok": sum(c["ok"] for c in checks), "exports_total": len(checks)}
+           "exports": checks, "exports_ok": sum(c["ok"] for c in checks), "exports_total": len(checks),
+           "motion_identity": [{k: m[k] for k in ("path", "sha256", "bytes", "classification", "status", "records")} for m in motion]}
     (out / "kit.json").write_text(json.dumps(kit, indent=1) + "\n")
-    def listed(p):   # every generated file plus the geometry master; not the docs, the tools, the manifest or the archive
+    def listed(p):   # every generated file, the geometry master and the registered motion originals; not docs, tools, manifest or archive
         rel = p.relative_to(out)
+        if rel.parts[0] == "motion":
+            return p.is_file() and rel.as_posix() in motion_paths
         return (p.is_file() and p.suffix != ".zip" and p.name not in ("MANIFEST.sha256", ".gitignore")
                 and rel.parts[0] not in ("tools", "references", "candidates", "fonts", "motion")
                 and not p.name.startswith(("COMPARE", "COMPARISON", "TYPE_", "TYPOGRAPHY_", "IDENTITY_", "MOTION_", "FINAL_"))

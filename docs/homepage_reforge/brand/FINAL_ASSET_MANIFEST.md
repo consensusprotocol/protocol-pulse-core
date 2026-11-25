@@ -22,6 +22,8 @@
 | 8 | **Preserved:** prototype E, its QA evidence and every prior asset version. |
 | 9 | **Typography (approved at 12:47 ET):** Space Grotesk 600 with ss02 + ss03; tracking from −0.025 em at 56 px to 0 at 17 px; Inter 600 for headings below 17 px; the locked hierarchy in §4. |
 | 10 | **Signatures:** the Signal Marker, Evidence Strip and Network Instrument are approved as design directions, subject to real supporting data. A verification badge requires a verification record with checked claims, not merely a source URL. |
+| 11 | **Motion identity** (12:54 and 13:05 ET): the cinematic outro is an **approved secondary cinematic motion identity**. Its glow is an intentional exception for that animated asset only, and the flat corporate identity is unchanged. It is archived and not integrated. |
+| 12 | **Lower thirds** (13:05 ET): the two lower thirds are **creative references, not production-approved overlays**. All their text is to be rendered by the pipeline, and they are not integrated. |
 
 ## 2. The canonical identity
 
@@ -98,20 +100,42 @@ Anti-aliasing inflates the measured ratio at the smallest sizes. The script valu
 | Generation and verification tools | `tools/export_brand.py` (deterministic, `--check`), `tools/identity_checks.py`, `tools/type_compare.py` | **this kit** (decision 7) | n/a | all | `--check` |
 | Previews | `previews/00–07` (kit sheets, regenerated); `COMPARE_01–03` and `TYPE_01–02` (evidence, kept unchanged) | this kit | n/a | G11 | review |
 
-### 3.5 Motion identity (owner instruction, 12:54 ET)
+### 3.5 Motion identity library (owner, 12:54 and 13:05 ET; `motion/REGISTRY.json`)
 
-| Asset | File | Source | Role | Status | Record |
-|---|---|---|---|---|---|
-| Cinematic branded outro (vertical) | `motion/outro/Protocol_Pulse_cinematic_branded_outro_vertical.mp4`: the original master, byte for byte. sha256 `2357fe052d0b49ac5198cb16fe98d9be0d3a7a9fa19569d09453e3de589c6d3c`, 1,557,621 bytes, 1440 × 2560 (9:16), 24 fps, 4.458 s. Local only (gitignored). | owner-supplied master, GPT-generated per the owner. The file's embedded AI-content label names "MiniMax" as content producer: the owner to confirm. | **secondary cinematic brand asset. NOT a replacement for the flat corporate identity.** | **archived, not integrated** | `motion/outro/METADATA.md` and `METADATA.json`; `previews/MOTION_01_outro_frames.jpg`; `previews/MOTION_02_outro_waveform_vs_gpt_v2.jpg` |
+**Common to all three.**
+- **Copies.** Byte-for-byte copies of the owner's originals in `/home/ultron/brand_library/protocol_pulse/motion_identity/`, each verified by sha256.
+- **Listing.** Listed in `MANIFEST.sha256` and `kit.json`. `export_brand.py --check` verifies them in place (93 files rendered, 93 in the manifest, 0 differ).
+- **Not integrated.** Pulse Check integration is separately authorised, after pipeline acceptance.
+- **The flat corporate identity is unchanged.**
 
-**Not integrated.** Pulse Check pipeline integration is explicitly deferred to the separately authorised video brand migration, after the current pipeline acceptance milestone. The consolidation pass does not regenerate, transcode or re-mux this file; G0 and G8 record its sha256 only.
+| Asset | File and sha256 | Classification | Status | Record |
+|---|---|---|---|---|
+| Cinematic branded outro (vertical) | `motion/outro/Protocol_Pulse_cinematic_branded_outro_vertical.mp4`, `2357fe052d0b49ac5198cb16fe98d9be0d3a7a9fa19569d09453e3de589c6d3c`, 1,557,621 bytes, 1440 × 2560, 24 fps, 4.458 s. **Local only** (gitignored); tracked by sha256. Embedded metadata kept, including the AI-content label naming MiniMax. | **APPROVED SECONDARY CINEMATIC MOTION IDENTITY.** Its glow is an **intentional exception for this animated asset only** (`BRAND_GUIDELINES.md` §12). | archived, not integrated | `motion/outro/METADATA.md`, `.json`, library record; `MOTION_01`, `MOTION_02` |
+| Lower third, horizontal | `motion/lower_thirds/pp_lower_third_reference_16x9_1672x941.png`, `ab55d9a1c0d29daef19fd8635f5a2c64d08b886a40acf6ed48b313ab1f3099cc` (committed) | **CREATIVE REFERENCE, NOT A PRODUCTION-APPROVED OVERLAY** | preserved, not integrated | `motion/lower_thirds/METADATA.md`, `.json`, library record; `MOTION_03` |
+| Lower third, vertical | `motion/lower_thirds/pp_lower_third_reference_9x16_941x1672.png`, `61cf4e2ccb106315016b3c8e2e783946feee4ed8d4be78c99ea41e6317f1c7b3` (committed) | **CREATIVE REFERENCE, NOT A PRODUCTION-APPROVED OVERLAY** | preserved, not integrated | the same |
 
-**Observations carried to that migration** (`METADATA.md`):
-- **True peak** −0.1 dBTP, above the pipeline's −1.5 dBTP target; integrated −11.3 LUFS.
-- **Palette** not token-exact: a deeper, redder orange on a near-black ground.
-- **Waveform** recognisably canonical: 92.8 % of GPT V2's centre line lies inside the tube (IoU 0.71). Its right trough is shallower (0.195 against 0.26 of the width).
-- **Wordmark and tagline.** The stacked-caps wordmark and the italic serif tagline differ from the locked lockup and type hierarchy.
-- **Generator label** to resolve before public use.
+**Outro: requirements for the future video brand migration.** These are the owner's list, recorded and not acted on:
+- no horizontal (16:9) version;
+- no silent version;
+- audio −11.3 LUFS integrated with a −0.1 dBFS peak (−0.1 dBTP true peak): needs levelling against programme audio;
+- no colour tags written;
+- no layered or alpha source.
+
+The waveform is recognisably canonical: 92.8 % of GPT V2's centre line lies inside the tube (IoU 0.71). Its right trough is shallower (0.195 against 0.26). The owner approved the asset as is.
+
+**Lower thirds: intended implementation (owner).** "a reusable animated background with programmatically rendered speaker names, source attribution and optional editorial metadata. All text must remain editable and dynamically generated by our pipeline."
+
+**Lower thirds: findings.**
+
+| Area | Finding |
+|---|---|
+| Resolution | Not production resolution. |
+| Transparency | Real alpha, but the panels are not fully opaque (alpha 253 of 255), with faint stray alpha. |
+| Vertical placement | The panel sits in the bottom 11.5 % (mobile interface zones); it must move up. |
+| Horizontal placement | The panel sits in the caption band. |
+| Heartbeat icon | Against the **locked GPT V2 master**, the horizontal icon matches: IoU 0.89, aspect 1.43 against 1.416, stroke 1.02 × the canonical. The relayed "1.73" was the superseded v1 path. Production must still render the canonical vector. |
+| Animation | None supplied. |
+| Text | None baked in, which is correct. |
 
 **Superseded and kept, never deleted (decision 8):**
 - **This kit's v1 heartbeat.** The eye-drawn path (`master/heartbeat.svg`, sha256 `22bdcf1d5596b279719b76b354b9f729ebd0936bff95980577c627f597703d6e`) and every v1 export built from it: the local `export/` folder and zip, and the v1 previews in git history (commit `1d5639b77`).
@@ -225,7 +249,7 @@ Anti-aliasing inflates the measured ratio at the smallest sizes. The script valu
 
 | Step | What | How it is verified |
 |---|---|---|
-| G0 | **Before.** Record the HEAD. Run `export_brand.py --check` (today: 90 files, 0 differ) and `identity_checks.py`. Confirm `git diff -- prototypes` is empty. Check the motion master against its recorded sha256. | logged output |
+| G0 | **Before.** Record the HEAD. Run `export_brand.py --check` (today: 93 files rendered, 93 in the manifest, 0 differ) and `identity_checks.py`. Confirm `git diff -- prototypes` is empty. Check the motion master against its recorded sha256. | logged output |
 | G1 | **Master.** Write GPT V2's path verbatim into `brand/master/heartbeat.svg` (viewBox `22 88 456 332`, stroke 20). Add `heartbeat-compact.svg` from GPT's compact path. Record the source sha256 in `kit.json` → `provenance`. | path string equals V2's; the sha256 is recorded |
 | G2 | **Wordmark.** Import GPT V2's outlined glyph paths from its `wordmark-*` / `lockup-*` masters; no font is needed. `export_brand.py` composes the lockups with GPT's spacing (1.52 / 0.33 × size). | G9 |
 | G3 | **Colour map.** Dark surfaces: `#F7931A`. Light surfaces: mark and "Pulse" `#C17003`. `#995802` is for site text only. | G10 |

@@ -32,7 +32,9 @@ This section records decisions. Nothing in it has been applied. Details: `brand/
 - **Without a record,** the item says "Not yet source-checked".
 - **The other signatures** (Signal Marker, Network Instrument) are approved as design directions, subject to real supporting data.
 
-**Motion identity.** The owner-supplied cinematic outro is archived byte for byte (`brand/motion/outro/`, sha256 `2357fe052d0b49ac…`). It is a secondary cinematic asset and not integrated; see §3.
+**Motion identity** (`brand/motion/`, `brand/BRAND_GUIDELINES.md` §14). Nothing here is integrated; see §3.
+- **The cinematic outro** (sha256 `2357fe052d0b49ac…`) is an **approved secondary cinematic motion identity**. Its glow is an intentional exception for that animated asset only; the flat corporate identity is unchanged.
+- **The two lower thirds** are **creative references, not production-approved overlays**. All their text is to be rendered dynamically by the pipeline.
 
 ## 1. Shared components affected
 
@@ -121,6 +123,12 @@ This section records decisions. Nothing in it has been applied. Details: `brand/
   - the archived cinematic outro (`brand/motion/outro/`);
   - the banner and avatar files.
 - **When.** That migration comes **after the current pipeline acceptance milestone**. Until then the outro stays archived, not integrated.
+- **Lower thirds.** The two creative references (`brand/motion/lower_thirds/`) follow the same milestone and a separate authorisation. Before production:
+  - production resolution;
+  - a placement clear of mobile interface zones and of captions;
+  - the canonical vector heartbeat;
+  - pipeline-rendered live text (`METADATA.md` there).
+- **No change to the active Pulse Check pipeline.**
 - **Observations for it** (`brand/motion/outro/METADATA.md`). They are recorded only; the asset is not altered:
   - true peak -0.1 dBTP, against the pipeline's −1.5 dBTP target;
   - an end card that differs from the locked lockup and typography;

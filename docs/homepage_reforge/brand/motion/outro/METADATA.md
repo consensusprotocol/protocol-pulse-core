@@ -2,8 +2,10 @@
 
 | | |
 |---|---|
-| **Category** | motion identity: a secondary cinematic brand asset, not a replacement for the flat corporate identity |
-| **Source** | owner-supplied master, described by the owner as GPT-generated; staged read-only at `/tmp/homepage_reforge_refs/motion/` on 2026-11-25 at 12:54 ET |
+| **Category** | motion identity |
+| **Classification** | **APPROVED SECONDARY CINEMATIC MOTION IDENTITY.** The owner approved it on 2026-11-25 (relayed by the Pulse Check orchestrator session, 13:05 ET). It is not a replacement for the flat corporate identity, which is unchanged. |
+| **Glow** | **An intentional exception for this animated asset only** (`BRAND_GUIDELINES.md` §12, named exception). The no-glow rule stands for every other asset. |
+| **Source** | owner-supplied master, described by the owner as GPT-generated. It was staged read-only at `/tmp/homepage_reforge_refs/motion/` at 12:54 ET, and the canonical library copy is `/home/ultron/brand_library/protocol_pulse/motion_identity/pp_cinematic_outro_9x16_1440x2560_master.mp4` (`cmp`: identical). That library's technical record is kept verbatim beside this file as `pp_cinematic_outro_9x16_1440x2560_master.mp4.manifest.json`. |
 | **Status** | archived, not integrated. Pulse Check pipeline integration is deferred to the separately authorised video brand migration, after the current pipeline acceptance milestone. |
 
 **Where the numbers come from.** Every value below was read by `brand/tools/motion_record.py` and is recorded in `METADATA.json`.
@@ -32,7 +34,15 @@
 | Overall bit rate | 2,794.6 kb/s | — |
 | Loudness | mean −11.4 dB, max −0.1 dB (volumedetect). Integrated −11.3 LUFS, loudness range 0.7 LU, **true peak −0.1 dBTP** (ebur128). | mean −11.4 / max −0.1 dB: **confirmed** |
 
-**Observations for the later video migration.** The asset itself is not altered.
+**Requirements for the future video brand migration** (owner, 2026-11-25). They are recorded here and not acted on:
+- no horizontal (16:9) version exists;
+- no silent (audio-free) version exists;
+- the audio is −11.3 LUFS integrated, with a −0.1 dBFS peak (−0.1 dBTP true peak), and needs levelling against programme audio;
+- no colour tags are written in the file;
+- no layered or alpha source exists;
+- it is **not integrated into Pulse Check**, which is separately authorised after pipeline acceptance.
+
+**Observations.** The asset itself is not altered.
 - **True peak.** −0.1 dBTP is above the pipeline's −1.5 dBTP target.
 - **Loudness.** Integrated −11.3 LUFS is a loud master. A migration would bring it into line with the pipeline's own loudness targets when the outro is mixed into an episode.
 - **Generator label.** The container carries an embedded AI-generated-content label: `AIGC` with `ContentProducer` "MiniMax", `ProduceID` `c27f2521b8e97b86e86d8ae8a1bb8d46`, and signed TC260 security data. The owner describes the master as GPT-generated, so the embedded label and that description differ. Before any public use, the owner should confirm which service produced it and its usage terms. This record does not judge either.
@@ -47,7 +57,7 @@
 | Ivory type | **PASS** | text median `#FAF0E0` against Warm Ivory `#F6F3EB`: ΔE76 4.9 |
 | No cyan, blue or purple | **PASS** | 13 pixels of 3,686,400 in the CIELAB band (chroma > 12, hue 200–330°) |
 | **Waveform geometry** | Recognisably the canonical waveform. The right trough is shallower and the tube heavier. | GPT V2's centre line lies **92.8 %** inside the outro's tube; IoU 0.71 at the outro's own stroke (MOTION_02). Details in the table below. |
-| **Dimensional treatment** | Appropriate in role: a motion outro is exactly the secondary expression's intended use (brand hierarchy, decision 3). | Glossy tube with highlights and a pronounced orange glow. The owner's own definition of the dimensional signature (`BRAND_GUIDELINES.md` §13) reads "restrained highlights and a soft shadow; **no glow**, no plastic look". The glow here goes beyond that wording: an observation for the migration, not a defect in this asset's role. |
+| **Dimensional treatment** | **Approved as is.** The glow is an intentional exception for this animated asset only (owner, 2026-11-25). | Glossy tube with highlights and a pronounced orange glow. The general definition of the dimensional signature ("restrained highlights and a soft shadow; no glow", `BRAND_GUIDELINES.md` §13) still governs every other asset. The exception is written beside that rule (§12). |
 | **Typography** | **Differs** from the locked identity | **Wordmark:** stacked all caps, a wide-tracked "PROTOCOL" over a heavy "PULSE", both ivory. The locked GPT V2 outlined lockup is "ProtocolPulse" in mixed case, with "Pulse" in orange (horizontal or stacked). **Tagline:** "The future is happening." and "Money. Technology. Freedom." in an italic serif. The locked hierarchy sets the brand line in Space Grotesk 600 (or Inter in interface), Fraunces only for features and the Library, and nothing in italic serif. |
 
 **Waveform features.** Values are fractions of the centre-line width, both normalised to the same ends and flat baseline:
@@ -65,11 +75,8 @@
 | flat end, right | 0.076 | 0.098 |
 | stroke ÷ width | 0.0626 | 0.0465 |
 
-**Recommendation for the separately authorised video brand migration.** None of this is done now; the asset is not edited.
-1. **Keep this master as the archived source of the cinematic heartbeat.** The animated draw-on and the dimensional tube suit intros and outros.
-2. **End card.** Composite the locked GPT V2 lockup (outlined, stacked) and the brand line in the approved typography (Space Grotesk 600) over the final frames, instead of the generated stacked caps and italic serif. If the owner prefers a regenerated outro, brief it with:
-   - the canonical path (§2 of `FINAL_ASSET_MANIFEST.md`), including the deeper right trough;
-   - Protocol Orange `#F7931A` on Forest Charcoal `#141C18`;
-   - restrained glow, as in the dimensional-signature definition.
-3. **Audio.** Master the audio to the pipeline's targets (true peak ≤ −1.5 dBTP) during the migration. Transcode only from this archived original, never from a derived copy.
-4. **Provenance.** Resolve the generator question (MiniMax label or GPT) and the usage terms before publication.
+**Notes for the separately authorised video brand migration.** None of this is done now; the asset is not edited.
+1. **Approved as is.** The owner approved this outro as the secondary cinematic motion identity, glow included.
+2. **Information only.** The palette and typography differences above (stacked caps, italic serif, a deeper, redder orange, and a shallower right trough) are recorded for awareness. The owner did not ask for a change.
+3. **Derived versions.** A 16:9 version, a silent version and a levelled mix are all to be derived from this archived original, never from a copy. The levelling is against programme audio, with true peak ≤ −1.5 dBTP to match the pipeline.
+4. **Provenance.** The embedded AI-content label travels with the file. The owner may want to confirm the generating service's usage terms before publication.

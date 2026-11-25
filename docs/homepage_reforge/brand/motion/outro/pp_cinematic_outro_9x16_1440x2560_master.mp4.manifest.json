@@ -1,0 +1,35 @@
+{
+ "asset": "Protocol Pulse cinematic branded outro (vertical)",
+ "category": "motion identity",
+ "role": "secondary cinematic brand asset; NOT a replacement for the flat corporate identity",
+ "status": "preserved original master; NOT integrated into the Pulse Check pipeline (video brand migration is a separately authorized assignment after the pipeline acceptance milestone)",
+ "file": "pp_cinematic_outro_9x16_1440x2560_master.mp4",
+ "original_filename": "Protocol_Pulse_cinematic_branded_outro_vertical.mp4",
+ "received": "2026-11-25 12:53 ET, from PBX",
+ "sha256": "2357fe052d0b49ac5198cb16fe98d9be0d3a7a9fa19569d09453e3de589c6d3c",
+ "bytes": 1557621,
+ "preservation": "byte-for-byte copy of the file as received; no transcode, no remux, metadata untouched",
+ "container": "MP4 (isom), encoder tag Lavf58.76.100",
+ "video": {
+  "codec": "H.264 High, level 5.0",
+  "pixel_format": "yuv420p, 8-bit, progressive",
+  "resolution": "1440x2560",
+  "aspect_ratio": "9:16 vertical",
+  "frame_rate": "24 fps constant",
+  "frames": 107,
+  "duration_s": 4.458,
+  "bitrate_kbps": 2651,
+  "colour_tags": "none written (range, matrix, transfer and primaries all unspecified)"
+ },
+ "audio": {
+  "codec": "AAC-LC",
+  "sample_rate_hz": 32000,
+  "channels": "stereo",
+  "bitrate_kbps": 131,
+  "duration_s": 4.458,
+  "integrated_loudness_lufs": -11.3,
+  "sample_peak_dbfs": -0.1
+ },
+ "embedded_metadata": "AIGC label present: ContentProducer MiniMax, ProduceID c27f2521b8e97b86e86d8ae8a1bb8d46 (an AI-generated-content tag with signatures; it travels with the file)",
+ "not_supplied": "no 16:9 version; no version without audio; no alpha or layered source"
+}
