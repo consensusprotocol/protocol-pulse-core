@@ -3,7 +3,8 @@
 build_prototypes.py — inline the shared prototype parts into three self-contained pages.
 
 Sources (edit these):   prototypes/_src/{core.css, core.js, icons.svg, chrome_top.html, chrome_bottom.html, A.html, B.html, C.html}
-Outputs (do not edit):  prototypes/{A,B,C}/index.html — one file each, inline CSS + JS, no external CSS/JS
+                        A page may fork any shared part as <part>_<page>.<ext> (D: core_d.*, icons_d.svg; E: also chrome_*_e.html).
+Outputs (do not edit):  prototypes/{A,B,C,D,E}/index.html — one file each, inline CSS + JS, no external CSS/JS
                         (Google Fonts Inter + JetBrains Mono, as already loaded by the live site, is the only stylesheet link).
 Markers replaced:       /*@CORE_CSS@*/  /*@CORE_JS@*/  <!--@ICONS@-->  <!--@CHROME_TOP name="..."@-->  <!--@CHROME_BOTTOM@-->
 """
@@ -22,8 +23,11 @@ def build(name):
     css = f"core_{name.lower()}.css" if (SRC / f"core_{name.lower()}.css").exists() else "core.css"
     js = f"core_{name.lower()}.js" if (SRC / f"core_{name.lower()}.js").exists() else "core.js"
     icons = f"icons_{name.lower()}.svg" if (SRC / f"icons_{name.lower()}.svg").exists() else "icons.svg"
+    # E forks the chrome too (its own lockup and theme toggle); A-D keep the shared chrome files unchanged.
+    top = f"chrome_top_{name.lower()}.html" if (SRC / f"chrome_top_{name.lower()}.html").exists() else "chrome_top.html"
+    bottom = f"chrome_bottom_{name.lower()}.html" if (SRC / f"chrome_bottom_{name.lower()}.html").exists() else "chrome_bottom.html"
     parts = {k: (SRC / f).read_text() for k, f in
-             {"css": css, "js": js, "icons": icons, "top": "chrome_top.html", "bottom": "chrome_bottom.html"}.items()}
+             {"css": css, "js": js, "icons": icons, "top": top, "bottom": bottom}.items()}
     page = page.replace("/*@CORE_CSS@*/", parts["css"]).replace("/*@CORE_JS@*/", parts["js"])
     page = page.replace("<!--@ICONS@-->", parts["icons"]).replace("<!--@CHROME_BOTTOM@-->", parts["bottom"])
     page = re.sub(r'<!--@CHROME_TOP name="([^"]+)"@-->', lambda m: parts["top"].replace("@@NAME@@", m.group(1)), page)
@@ -38,7 +42,7 @@ def build(name):
 
 
 def main():
-    names = sys.argv[1:] or ["A", "B", "C", "D"]
+    names = sys.argv[1:] or ["A", "B", "C", "D", "E"]
     for n in names:
         if not (SRC / f"{n}.html").exists():
             print(f"skip {n}: no source yet")

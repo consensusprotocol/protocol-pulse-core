@@ -85,6 +85,7 @@ def main():
     ap.add_argument("--viewport", default="mobile", choices=sorted(VIEWPORTS))
     ap.add_argument("--out", required=True)
     ap.add_argument("--max-tabs", type=int, default=250)
+    ap.add_argument("--color-scheme", choices=["light", "dark"], default=None, help="emulate prefers-color-scheme (prototype E themes)")
     a = ap.parse_args()
     from PIL import Image
     from playwright.sync_api import sync_playwright
@@ -93,7 +94,9 @@ def main():
               has_touch=v["touch"], locale="en-US", timezone_id="America/New_York")
     if v["ua"]:
         kw["user_agent"] = v["ua"]
-    res = {"url": a.url, "viewport": a.viewport}
+    if a.color_scheme:
+        kw["color_scheme"] = a.color_scheme
+    res = {"url": a.url, "viewport": a.viewport, "color_scheme": a.color_scheme}
     with sync_playwright() as pw:
         b = pw.chromium.launch()
         ctx = b.new_context(**kw)

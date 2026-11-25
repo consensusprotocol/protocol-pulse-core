@@ -27,6 +27,7 @@ def main():
     ap.add_argument("--viewport", default="mobile", choices=sorted(VIEWPORTS))
     ap.add_argument("--runs", type=int, default=3)
     ap.add_argument("--settle-ms", type=int, default=4000)
+    ap.add_argument("--color-scheme", choices=["light", "dark"], default=None, help="emulate prefers-color-scheme (prototype E themes)")
     a = ap.parse_args()
     from playwright.sync_api import sync_playwright
     v = VIEWPORTS[a.viewport]
@@ -34,7 +35,9 @@ def main():
               has_touch=v["touch"], locale="en-US", timezone_id="America/New_York")
     if v["ua"]:
         kw["user_agent"] = v["ua"]
-    print(f"cls_probe {dt.datetime.now(ZoneInfo('America/New_York')):%Y-%m-%d %H:%M:%S %Z} url={a.url} viewport={a.viewport} runs={a.runs}")
+    if a.color_scheme:
+        kw["color_scheme"] = a.color_scheme
+    print(f"cls_probe {dt.datetime.now(ZoneInfo('America/New_York')):%Y-%m-%d %H:%M:%S %Z} url={a.url} viewport={a.viewport} runs={a.runs}" + (f" color_scheme={a.color_scheme}" if a.color_scheme else ""))
     worst = 0.0
     with sync_playwright() as pw:
         b = pw.chromium.launch()

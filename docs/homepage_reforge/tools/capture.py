@@ -200,13 +200,15 @@ def warm_up(browser):
     ctx.close()
 
 
-def shoot_one(pw, browser, name, url, vkey, out_dir, settle_ms, throttle=None):
+def shoot_one(pw, browser, name, url, vkey, out_dir, settle_ms, throttle=None, color_scheme=None):
     v = VIEWPORTS[vkey]
     ctx_kwargs = dict(viewport={"width": v["width"], "height": v["height"]},
                       device_scale_factor=v["dpr"], is_mobile=v["mobile"], has_touch=v["touch"],
                       locale="en-US", timezone_id="America/New_York")
     if v["ua"]:
         ctx_kwargs["user_agent"] = v["ua"]
+    if color_scheme:                      # prototype E: emulate the OS light/dark preference
+        ctx_kwargs["color_scheme"] = color_scheme
     context = browser.new_context(**ctx_kwargs)
     stubbed = []
 
@@ -316,7 +318,8 @@ def cmd_shoot(a):
         browser = pw.chromium.launch()
         warm_up(browser)
         for k in vkeys:
-            rec = shoot_one(pw, browser, a.name, a.url, k, out_dir, a.settle_ms, a.throttle)
+            rec = shoot_one(pw, browser, a.name, a.url, k, out_dir, a.settle_ms, a.throttle, a.color_scheme)
+            rec["color_scheme"] = a.color_scheme
             key = k + ("_" + a.throttle if a.throttle else "")
             existing["runs"][key] = rec
             print(f"[{a.name}:{key}] dcl={rec['dcl_ms']}ms load={rec['load_ms']}ms fcp={rec['fcp_ms']}ms "
@@ -366,7 +369,8 @@ def build_sheet(names, vkey, kind, out_path, col_w):
     for i, (n, im) in enumerate(cols):
         x = gutter + i * (col_w + gutter)
         label = {"current": "CURRENT (production)", "A": "A  INTELLIGENCE TERMINAL",
-                 "B": "B  CINEMATIC NEWSROOM", "C": "C  SOVEREIGN SUPERAPP", "D": "D  LIVING NEWSROOM"}.get(n, n)
+                 "B": "B  CINEMATIC NEWSROOM", "C": "C  SOVEREIGN SUPERAPP", "D": "D  LIVING NEWSROOM",
+                 "E_dark": "E  THE FUTURE IS HAPPENING · dark", "E_light": "E  THE FUTURE IS HAPPENING · light"}.get(n, n)
         d.text((x, 18), label, fill=(220, 38, 38) if n != "current" else (200, 200, 200), font=f)
         sheet.paste(im.crop((0, 0, im.width, min(im.height, max_h))), (x, head))
     out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -415,6 +419,7 @@ def main():
     s.add_argument("--settle-ms", type=int, default=4000)
     s.add_argument("--throttle", choices=sorted(THROTTLE), default=None)
     s.add_argument("--out", default=None)
+    s.add_argument("--color-scheme", choices=["light", "dark"], default=None)
     sh = sub.add_parser("sheets")
     sh.add_argument("--sets", nargs="+", default=["A,B,C", "current,A,B,C"])
     sh.add_argument("--viewports", default=None, help="comma list; default every viewport")
