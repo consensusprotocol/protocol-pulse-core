@@ -4,3 +4,5 @@ export/
 # README, tokens, script and MANIFEST.sha256 are committed, and that manifest verifies the local copy.
 candidates/**/*.png
 candidates/**/*.jpg
+# Display-font candidates downloaded for evaluation only (fonts/CANDIDATES.md records URL, version, licence and sha256): binaries stay local.
+fonts/candidates/**/*.ttf

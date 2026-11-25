@@ -1,0 +1,423 @@
+{
+ "candidates": {
+  "space-grotesk": {
+   "woff2_kb": {
+    "600": 12.7,
+    "700": 12.2,
+    "var_600_700": 19.6
+   },
+   "glyph": {
+    "x_height_em": 0.486,
+    "cap_height_em": 0.7,
+    "n_stem_em": 0.115,
+    "stem_per_x_height": 0.237,
+    "hhea_ascent_em": 0.984,
+    "hhea_descent_em": 0.292
+   },
+   "fallback": {
+    "size_adjust": "101.0%",
+    "ascent_override": "97.4%",
+    "descent_override": "28.9%",
+    "line_gap_override": "0%"
+   },
+   "google_one_weight": {
+    "query": "Space+Grotesk:wght@600",
+    "files": [
+     [
+      "https://fonts.gstatic.com/s/spacegrotesk/v22/V8mQoQDjQSkFtoMM3T6r8E7mF71Q-gOoraIAEj42VnskPMA.woff2",
+      13284
+     ]
+    ],
+    "kb": 13.3
+   },
+   "layout": {
+    "hero_d": {
+     "lines": 2,
+     "max_line_px": 326
+    },
+    "lead_d": {
+     "lines": 2,
+     "max_line_px": 788
+    },
+    "list_d": {
+     "lines": 1,
+     "max_line_px": 616
+    },
+    "hero_m": {
+     "lines": 1,
+     "max_line_px": 318
+    },
+    "brand_m": {
+     "lines": 1,
+     "max_line_px": 216
+    },
+    "lead_m": {
+     "lines": 2,
+     "max_line_px": 296
+    },
+    "list_m": {
+     "lines": 2,
+     "max_line_px": 322
+    }
+   }
+  },
+  "sora": {
+   "woff2_kb": {
+    "600": 14.1,
+    "700": 14.1,
+    "var_600_700": 22.1
+   },
+   "glyph": {
+    "x_height_em": 0.534,
+    "cap_height_em": 0.73,
+    "n_stem_em": 0.14,
+    "stem_per_x_height": 0.262,
+    "hhea_ascent_em": 0.97,
+    "hhea_descent_em": 0.29
+   },
+   "fallback": {
+    "size_adjust": "106.0%",
+    "ascent_override": "91.5%",
+    "descent_override": "27.4%",
+    "line_gap_override": "0%"
+   },
+   "google_one_weight": {
+    "query": "Sora:wght@600",
+    "files": [
+     [
+      "https://fonts.gstatic.com/s/sora/v17/xMQOuFFYT72X5wkB_18qmnndmSeMmU-NKQI.woff2",
+      15000
+     ]
+    ],
+    "kb": 15.0
+   },
+   "layout": {
+    "hero_d": {
+     "lines": 2,
+     "max_line_px": 328
+    },
+    "lead_d": {
+     "lines": 2,
+     "max_line_px": 795
+    },
+    "list_d": {
+     "lines": 1,
+     "max_line_px": 663
+    },
+    "hero_m": {
+     "lines": 1,
+     "max_line_px": 332
+    },
+    "brand_m": {
+     "lines": 1,
+     "max_line_px": 227
+    },
+    "lead_m": {
+     "lines": 2,
+     "max_line_px": 311
+    },
+    "list_m": {
+     "lines": 2,
+     "max_line_px": 349
+    }
+   }
+  },
+  "manrope": {
+   "woff2_kb": {
+    "600": 13.1,
+    "700": 13.2,
+    "var_600_700": 20.3
+   },
+   "glyph": {
+    "x_height_em": 0.54,
+    "cap_height_em": 0.72,
+    "n_stem_em": 0.122,
+    "stem_per_x_height": 0.227,
+    "hhea_ascent_em": 1.066,
+    "hhea_descent_em": 0.3
+   },
+   "fallback": {
+    "size_adjust": "100.4%",
+    "ascent_override": "106.2%",
+    "descent_override": "29.9%",
+    "line_gap_override": "0%"
+   },
+   "google_one_weight": {
+    "query": "Manrope:wght@700",
+    "files": [
+     [
+      "https://fonts.gstatic.com/s/manrope/v23/xn7_YHE41ni1AdIRqAuZuw1Bx9mbZk4aE9_C-bk.woff2",
+      14456
+     ]
+    ],
+    "kb": 14.5
+   },
+   "layout": {
+    "hero_d": {
+     "lines": 2,
+     "max_line_px": 319
+    },
+    "lead_d": {
+     "lines": 2,
+     "max_line_px": 786
+    },
+    "list_d": {
+     "lines": 1,
+     "max_line_px": 627
+    },
+    "hero_m": {
+     "lines": 1,
+     "max_line_px": 326
+    },
+    "brand_m": {
+     "lines": 1,
+     "max_line_px": 217
+    },
+    "lead_m": {
+     "lines": 2,
+     "max_line_px": 289
+    },
+    "list_m": {
+     "lines": 2,
+     "max_line_px": 329
+    }
+   }
+  },
+  "ibm-plex-sans": {
+   "woff2_kb": {
+    "600": 14.7,
+    "700": 14.0,
+    "var_600_700": 23.1
+   },
+   "glyph": {
+    "x_height_em": 0.522,
+    "cap_height_em": 0.698,
+    "n_stem_em": 0.128,
+    "stem_per_x_height": 0.244,
+    "hhea_ascent_em": 1.025,
+    "hhea_descent_em": 0.275
+   },
+   "fallback": {
+    "size_adjust": "96.6%",
+    "ascent_override": "106.1%",
+    "descent_override": "28.5%",
+    "line_gap_override": "0%"
+   },
+   "google_one_weight": {
+    "query": "IBM+Plex+Sans:wght@600",
+    "files": [
+     [
+      "https://fonts.gstatic.com/s/ibmplexsans/v23/zYXGKVElMYYaJe8bpLHnCwDKr932-G7dytD-Dmu1swZSAXcomDVmadSDNF5DB6g4.woff2",
+      24252
+     ]
+    ],
+    "kb": 24.3
+   },
+   "layout": {
+    "hero_d": {
+     "lines": 2,
+     "max_line_px": 310
+    },
+    "lead_d": {
+     "lines": 2,
+     "max_line_px": 773
+    },
+    "list_d": {
+     "lines": 1,
+     "max_line_px": 618
+    },
+    "hero_m": {
+     "lines": 1,
+     "max_line_px": 310
+    },
+    "brand_m": {
+     "lines": 1,
+     "max_line_px": 206
+    },
+    "lead_m": {
+     "lines": 2,
+     "max_line_px": 350
+    },
+    "list_m": {
+     "lines": 2,
+     "max_line_px": 324
+    }
+   }
+  },
+  "inter-tuned": {
+   "woff2_kb": {
+    "600": 18.1,
+    "700": 18.2
+   },
+   "glyph": {
+    "x_height_em": 0.516,
+    "cap_height_em": 0.728,
+    "n_stem_em": 0.125,
+    "stem_per_x_height": 0.242,
+    "hhea_ascent_em": 0.969,
+    "hhea_descent_em": 0.241
+   },
+   "fallback": {
+    "size_adjust": "94.1%",
+    "ascent_override": "102.9%",
+    "descent_override": "25.6%",
+    "line_gap_override": "0%"
+   },
+   "google_opsz_files": [
+    [
+     "https://fonts.gstatic.com/s/inter/v20/UcCo3FwrK3iLTcviYwY.woff2",
+     72920
+    ]
+   ],
+   "google_e_files": [
+    [
+     "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+     48432
+    ]
+   ],
+   "google_delta_kb": 24.5,
+   "layout": {
+    "hero_d": {
+     "lines": 2,
+     "max_line_px": 304
+    },
+    "lead_d": {
+     "lines": 2,
+     "max_line_px": 744
+    },
+    "list_d": {
+     "lines": 1,
+     "max_line_px": 612
+    },
+    "hero_m": {
+     "lines": 1,
+     "max_line_px": 304
+    },
+    "brand_m": {
+     "lines": 1,
+     "max_line_px": 224
+    },
+    "lead_m": {
+     "lines": 2,
+     "max_line_px": 351
+    },
+    "list_m": {
+     "lines": 2,
+     "max_line_px": 325
+    }
+   }
+  }
+ },
+ "e_mobile": {
+  "transfer_kb": 291.0,
+  "requests": 23,
+  "font_requests_kb": {
+   "s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2": 49.0,
+   "v0c2Wa0K7iN7hzFUPJH58njr1K03gg7S2nfgRYIcaRyTCf7Tp0hGNw.woff2": 18.6,
+   "https://fonts.gstatic.com/l/font": 4.9
+  }
+ },
+ "snapshot": {
+  "captured_et": "2026-11-24 15:33:14 EST",
+  "lead": [
+   "UniCredit's Bitcoin Bond: A Game of Patience in Italy",
+   "Nov 24, 11:14 ET"
+  ],
+  "list": [
+   "Swiss Central Bank, UBS and SIX Explore Tokenized Settlement",
+   "Nov 24, 09:08 ET"
+  ],
+  "price": "$59,470",
+  "change": "▼ 2.8%",
+  "block": "977,411",
+  "fee": "3 sat/vB",
+  "hash": "1,038 EH/s"
+ },
+ "faces_loaded": {
+  "dark": [
+   "Fraunces 600",
+   "Inter 400 700",
+   "JetBrains Mono 600",
+   "C space-grotesk 100 900",
+   "C sora 100 900",
+   "C manrope 100 900",
+   "C ibm-plex-sans 100 900"
+  ],
+  "dark_gstatic": [
+   "fraunces/v38",
+   "inter/v20",
+   "jetbrainsmono/v24"
+  ],
+  "light": [
+   "Fraunces 600",
+   "Inter 400 700",
+   "JetBrains Mono 600",
+   "C space-grotesk 100 900",
+   "C sora 100 900",
+   "C manrope 100 900",
+   "C ibm-plex-sans 100 900"
+  ],
+  "light_gstatic": [
+   "fraunces/v38",
+   "inter/v20",
+   "jetbrainsmono/v24"
+  ]
+ },
+ "sizes_px": {
+  "nav_d": 24,
+  "nav_m": 22,
+  "hero_d": 56,
+  "hero_m": 28,
+  "brand_d": 20,
+  "brand_m": 15,
+  "lead_d": 36,
+  "lead_m": 23,
+  "list_d": 21,
+  "list_m": 17,
+  "feature": 26,
+  "library": 14
+ },
+ "tracking_em": {
+  "space-grotesk": {
+   "17": 0.0,
+   "21": -0.0053,
+   "23": -0.008,
+   "28": -0.0111,
+   "36": -0.016,
+   "56": -0.025
+  },
+  "sora": {
+   "17": -0.005,
+   "21": -0.0117,
+   "23": -0.015,
+   "28": -0.0188,
+   "36": -0.025,
+   "56": -0.035
+  },
+  "manrope": {
+   "17": 0.0,
+   "21": -0.0067,
+   "23": -0.01,
+   "28": -0.0138,
+   "36": -0.02,
+   "56": -0.03
+  },
+  "ibm-plex-sans": {
+   "17": 0.0,
+   "21": -0.0033,
+   "23": -0.005,
+   "28": -0.0077,
+   "36": -0.012,
+   "56": -0.02
+  },
+  "inter-tuned": {
+   "17": -0.01,
+   "21": -0.0127,
+   "23": -0.014,
+   "28": -0.0155,
+   "36": -0.018,
+   "56": -0.022
+  }
+ },
+ "method": "WOFF2: google/fonts files (Inter: the file Google Fonts serves for Inter:opsz,wght@14..32,400..700, instanced at opsz 32) subset to Google's 'latin' range, unhinted, features kern,liga,calt,ccmp,locl,mark,mkmk,case,lnum,tnum plus each candidate's stylistic sets in use, then instanced. Google sizes: bytes Chromium received for the css2 request named. Glyph: OS/2 heights; n stem rasterised at 400 px. Layout: getClientRects() of each sample at E's sizes in the dark sheet. E's figures from screenshots/E_dark/metrics.json (mobile)."
+}
