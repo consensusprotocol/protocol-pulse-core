@@ -10,6 +10,7 @@
    "library_original": "/home/ultron/brand_library/protocol_pulse/motion_identity/pp_cinematic_outro_9x16_1440x2560_master.mp4",
    "category": "motion identity",
    "classification": "APPROVED SECONDARY CINEMATIC MOTION IDENTITY",
+   "provenance": "animated with Hailuo/MiniMax from the owner's GPT creative reference (owner ruling 3, 2026-11-25 16:10 ET)",
    "glow": "INTENTIONAL EXCEPTION FOR THIS ANIMATED ASSET ONLY (BRAND_GUIDELINES.md §12); the no-glow rule stands for every other asset",
    "status": "archived; NOT integrated into Pulse Check (separately authorised after pipeline acceptance)",
    "tracked": "local only (brand/.gitignore motion/**/*.mp4); identity tracked by sha256 here, in MANIFEST.sha256 and kit.json",
@@ -39,6 +40,7 @@
    "library_original": "/home/ultron/brand_library/protocol_pulse/motion_identity/pp_lower_third_reference_16x9_1672x941.png",
    "category": "motion identity",
    "classification": "CREATIVE REFERENCE, NOT A PRODUCTION-APPROVED OVERLAY",
+   "provenance": "GPT creative session (owner), 2026-11-25 12:58 ET, verified by hash (owner ruling 2, 2026-11-25 16:10 ET)",
    "status": "preserved; NOT integrated into Pulse Check (follows the acceptance milestone and separate authorisation)",
    "tracked": "committed (small PNG); sha256 here, in MANIFEST.sha256 and kit.json",
    "records": [
@@ -89,6 +91,7 @@
    "library_original": "/home/ultron/brand_library/protocol_pulse/motion_identity/pp_lower_third_reference_9x16_941x1672.png",
    "category": "motion identity",
    "classification": "CREATIVE REFERENCE, NOT A PRODUCTION-APPROVED OVERLAY",
+   "provenance": "GPT creative session (owner), 2026-11-25 12:58 ET, verified by hash (owner ruling 2, 2026-11-25 16:10 ET)",
    "status": "preserved; NOT integrated into Pulse Check (follows the acceptance milestone and separate authorisation)",
    "tracked": "committed (small PNG); sha256 here, in MANIFEST.sha256 and kit.json",
    "records": [

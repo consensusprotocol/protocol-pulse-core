@@ -5,7 +5,7 @@
 | **Category** | motion identity |
 | **Classification** | **APPROVED SECONDARY CINEMATIC MOTION IDENTITY.** The owner approved it on 2026-11-25 (relayed by the Pulse Check orchestrator session, 13:05 ET). It is not a replacement for the flat corporate identity, which is unchanged. |
 | **Glow** | **An intentional exception for this animated asset only** (`BRAND_GUIDELINES.md` §12, named exception). The no-glow rule stands for every other asset. |
-| **Source** | owner-supplied master, described by the owner as GPT-generated. It was staged read-only at `/tmp/homepage_reforge_refs/motion/` at 12:54 ET, and the canonical library copy is `/home/ultron/brand_library/protocol_pulse/motion_identity/pp_cinematic_outro_9x16_1440x2560_master.mp4` (`cmp`: identical). That library's technical record is kept verbatim beside this file as `pp_cinematic_outro_9x16_1440x2560_master.mp4.manifest.json`. |
+| **Source** | **Provenance (owner ruling 3, 16:10 ET): animated with Hailuo/MiniMax from the owner's GPT creative reference.** This matches the embedded AI-content label naming MiniMax. It was staged read-only at `/tmp/homepage_reforge_refs/motion/` at 12:54 ET, and the canonical library copy is `/home/ultron/brand_library/protocol_pulse/motion_identity/pp_cinematic_outro_9x16_1440x2560_master.mp4` (`cmp`: identical). That library's technical record is kept verbatim beside this file as `pp_cinematic_outro_9x16_1440x2560_master.mp4.manifest.json`. |
 | **Status** | archived, not integrated. Pulse Check pipeline integration is deferred to the separately authorised video brand migration, after the current pipeline acceptance milestone. |
 
 **Where the numbers come from.** Every value below was read by `brand/tools/motion_record.py` and is recorded in `METADATA.json`.
@@ -45,7 +45,7 @@
 **Observations.** The asset itself is not altered.
 - **True peak.** −0.1 dBTP is above the pipeline's −1.5 dBTP target.
 - **Loudness.** Integrated −11.3 LUFS is a loud master. A migration would bring it into line with the pipeline's own loudness targets when the outro is mixed into an episode.
-- **Generator label.** The container carries an embedded AI-generated-content label: `AIGC` with `ContentProducer` "MiniMax", `ProduceID` `c27f2521b8e97b86e86d8ae8a1bb8d46`, and signed TC260 security data. The owner describes the master as GPT-generated, so the embedded label and that description differ. Before any public use, the owner should confirm which service produced it and its usage terms. This record does not judge either.
+- **Generator label.** The container carries an embedded AI-generated-content label: `AIGC` with `ContentProducer` "MiniMax", `ProduceID` `c27f2521b8e97b86e86d8ae8a1bb8d46`, and signed TC260 security data. It is consistent with the ruled provenance: Hailuo/MiniMax animation from the owner's GPT creative reference.
 
 ## Consistency with the locked identity
 
@@ -79,4 +79,4 @@
 1. **Approved as is.** The owner approved this outro as the secondary cinematic motion identity, glow included.
 2. **Information only.** The palette and typography differences above (stacked caps, italic serif, a deeper, redder orange, and a shallower right trough) are recorded for awareness. The owner did not ask for a change.
 3. **Derived versions.** A 16:9 version, a silent version and a levelled mix are all to be derived from this archived original, never from a copy. The levelling is against programme audio, with true peak ≤ −1.5 dBTP to match the pipeline.
-4. **Provenance.** The embedded AI-content label travels with the file. The owner may want to confirm the generating service's usage terms before publication.
+4. **Provenance (settled, ruling 3).** Hailuo/MiniMax animation from the owner's GPT creative reference. The embedded label travels with the file.

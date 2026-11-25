@@ -1,12 +1,19 @@
 # Final asset manifest and consolidation plan (proposed, 2026-11-25)
 
-**Status: plan only.** It needs the owner's sign-off, then a separately authorised consolidation pass.
-- **Nothing has changed yet.**
-  - Nothing was regenerated, replaced, uploaded or published.
-  - GPT V2's files remain byte-identical in `brand/candidates/gpt_v2/`: its own manifest verifies 102 of 102 files.
-  - This kit's v1 files are unchanged.
-  - Prototype E and all of its QA evidence are untouched.
-- **Where the numbers come from.** Every measurement below was produced in this session by the read-only `brand/tools/identity_checks.py` (output in `brand/IDENTITY_CHECKS.json`). The typography numbers come from `brand/TYPE_metrics.json`.
+**Status: AUTHORISED (owner, 16:10 ET).** The consolidation below is approved exactly as planned in §7. It is written to `brand/canonical/` with its own `MANIFEST.sha256`. The execution and its measurements are in `brand/CONSOLIDATION_REPORT.md`.
+- **Prior versions are kept byte-identical.** GPT V2's files stay in `brand/candidates/gpt_v2/`: its own manifest verifies 102 of 102 files. This kit's v1 files stay in `brand/master/` and `brand/export/`. Prototype E and all of its QA evidence are untouched.
+- **Where the numbers come from.** Every measurement below was produced by the read-only `brand/tools/identity_checks.py` (output in `brand/IDENTITY_CHECKS.json`). The typography numbers come from `brand/TYPE_metrics.json`.
+
+## 0. Owner rulings (2026-11-25, 16:10 ET), recorded before acting
+
+| # | Ruling | Applied in |
+|---|---|---|
+| 1 | **Ivory banners.** Remove the faint orange tint from the three ivory banners and keep the clean, premium composition. Re-measure the actual contrast on the result: `#C17003` must pass. | §5.2; steps G5 and G10; `CONSOLIDATION_REPORT.md` |
+| 2 | **Lower-third provenance.** A GPT creative session (owner), 2026-11-25 12:58 ET, verified by hash: the operator confirmed that the owner's re-attached files match `ab55d9a1…3099cc` and `61cf4e2c…1c7b3`. They remain creative references, not production-approved overlays. | §3.5; `motion/lower_thirds/METADATA.md`; `motion/REGISTRY.json` |
+| 3 | **Outro provenance.** Animated with Hailuo/MiniMax from the owner's GPT creative reference. The original master is preserved unchanged. | §3.5; `motion/outro/METADATA.md`; `motion/REGISTRY.json` |
+| 4 | **Consolidation approved** exactly per §7: GPT V2 geometry and the locked lockup, with this kit's templates and tooling. It goes to `brand/canonical/` (not over `brand/master/`), with its own `MANIFEST.sha256`; the v1 and `gpt_v2` files stay byte-identical as prior versions. The determinism check runs twice and the preview sheets are regenerated. | §7; `CONSOLIDATION_REPORT.md` |
+| 5 | **Bounded implementation approved:** `prototypes/F/`, derived from E, with E and its evidence untouched. | `13_F_QA.md`; `REPORT.md` |
+| 6–9 | F QA, integration prerequisites and lower-third implementation notes (documents only), `REPORT.md`. No production change, push, deployment or Pulse Check change. | `13_F_QA.md`; `14_INTEGRATION_PREREQUISITES.md`; `motion/lower_thirds/IMPLEMENTATION_NOTES.md` |
 
 ## 1. Decisions recorded (owner and GPT, 2026-11-25)
 
@@ -110,9 +117,9 @@ Anti-aliasing inflates the measured ratio at the smallest sizes. The script valu
 
 | Asset | File and sha256 | Classification | Status | Record |
 |---|---|---|---|---|
-| Cinematic branded outro (vertical) | `motion/outro/Protocol_Pulse_cinematic_branded_outro_vertical.mp4`, `2357fe052d0b49ac5198cb16fe98d9be0d3a7a9fa19569d09453e3de589c6d3c`, 1,557,621 bytes, 1440 × 2560, 24 fps, 4.458 s. **Local only** (gitignored); tracked by sha256. Embedded metadata kept, including the AI-content label naming MiniMax. | **APPROVED SECONDARY CINEMATIC MOTION IDENTITY.** Its glow is an **intentional exception for this animated asset only** (`BRAND_GUIDELINES.md` §12). | archived, not integrated | `motion/outro/METADATA.md`, `.json`, library record; `MOTION_01`, `MOTION_02` |
-| Lower third, horizontal | `motion/lower_thirds/pp_lower_third_reference_16x9_1672x941.png`, `ab55d9a1c0d29daef19fd8635f5a2c64d08b886a40acf6ed48b313ab1f3099cc` (committed) | **CREATIVE REFERENCE, NOT A PRODUCTION-APPROVED OVERLAY** | preserved, not integrated | `motion/lower_thirds/METADATA.md`, `.json`, library record; `MOTION_03` |
-| Lower third, vertical | `motion/lower_thirds/pp_lower_third_reference_9x16_941x1672.png`, `61cf4e2ccb106315016b3c8e2e783946feee4ed8d4be78c99ea41e6317f1c7b3` (committed) | **CREATIVE REFERENCE, NOT A PRODUCTION-APPROVED OVERLAY** | preserved, not integrated | the same |
+| Cinematic branded outro (vertical) | `motion/outro/Protocol_Pulse_cinematic_branded_outro_vertical.mp4`, `2357fe052d0b49ac5198cb16fe98d9be0d3a7a9fa19569d09453e3de589c6d3c`, 1,557,621 bytes, 1440 × 2560, 24 fps, 4.458 s. **Local only** (gitignored); tracked by sha256. Embedded metadata kept, including the AI-content label naming MiniMax. **Provenance (ruling 3): animated with Hailuo/MiniMax from the owner's GPT creative reference.** | **APPROVED SECONDARY CINEMATIC MOTION IDENTITY.** Its glow is an **intentional exception for this animated asset only** (`BRAND_GUIDELINES.md` §12). | archived, not integrated | `motion/outro/METADATA.md`, `.json`, library record; `MOTION_01`, `MOTION_02` |
+| Lower third, horizontal | `motion/lower_thirds/pp_lower_third_reference_16x9_1672x941.png`, `ab55d9a1c0d29daef19fd8635f5a2c64d08b886a40acf6ed48b313ab1f3099cc` (committed). **Provenance (ruling 2): GPT creative session (owner), 2026-11-25 12:58 ET, verified by hash.** | **CREATIVE REFERENCE, NOT A PRODUCTION-APPROVED OVERLAY** | preserved, not integrated | `motion/lower_thirds/METADATA.md`, `.json`, library record; `MOTION_03` |
+| Lower third, vertical | `motion/lower_thirds/pp_lower_third_reference_9x16_941x1672.png`, `61cf4e2ccb106315016b3c8e2e783946feee4ed8d4be78c99ea41e6317f1c7b3` (committed). **Provenance (ruling 2): the same session, verified by hash.** | **CREATIVE REFERENCE, NOT A PRODUCTION-APPROVED OVERLAY** | preserved, not integrated | the same |
 
 **Outro: requirements for the future video brand migration.** These are the owner's list, recorded and not acted on:
 - no horizontal (16:9) version;
@@ -221,11 +228,10 @@ The waveform is recognisably canonical: 92.8 % of GPT V2's centre line lies insi
 - **Ivory banners pass once the tint is removed** (minimum 3.14:1).
 - **The tint ceiling.** The tint keeps `#C17003` at 3:1 only up to 0.07 opacity, against 0.16 as delivered. That leaves no margin.
 
-**Proposed resolution (needs the owner's confirmation; one attribute per layout).**
-- Remove the radial tint from the three ivory layouts.
-- Keep it on the dark layouts, which pass as delivered.
-- This also suits the art direction's "no excessive glow".
-- The alternative, GPT's darker `#A95808` on ivory banners only, would reintroduce a fourth orange. Decision 5 rules that out.
+**Ruled (owner, 16:10 ET, ruling 1).**
+- The radial tint is removed from the three ivory layouts, keeping the clean composition.
+- The dark layouts keep it; they pass as delivered.
+- `#C17003` is re-measured on the consolidated files rather than assumed: `CONSOLIDATION_REPORT.md`.
 
 **Small text.** No banner, avatar or icon carries small orange text, so `#995802` is a site-text colour only.
 
@@ -250,7 +256,7 @@ The waveform is recognisably canonical: 92.8 % of GPT V2's centre line lies insi
 | Step | What | How it is verified |
 |---|---|---|
 | G0 | **Before.** Record the HEAD. Run `export_brand.py --check` (today: 93 files rendered, 93 in the manifest, 0 differ) and `identity_checks.py`. Confirm `git diff -- prototypes` is empty. Check the motion master against its recorded sha256. | logged output |
-| G1 | **Master.** Write GPT V2's path verbatim into `brand/master/heartbeat.svg` (viewBox `22 88 456 332`, stroke 20). Add `heartbeat-compact.svg` from GPT's compact path. Record the source sha256 in `kit.json` → `provenance`. | path string equals V2's; the sha256 is recorded |
+| G1 | **Master.** Write GPT V2's path verbatim into `brand/canonical/master/heartbeat.svg` (ruling 4: the canonical kit gets its own folder; v1's `brand/master/heartbeat.svg` stays as the prior version), viewBox `22 88 456 332`, stroke 20. Add `heartbeat-compact.svg` from GPT's compact path. Record the source sha256 in `kit.json` → `provenance`. | path string equals V2's; the sha256 is recorded |
 | G2 | **Wordmark.** Import GPT V2's outlined glyph paths from its `wordmark-*` / `lockup-*` masters; no font is needed. `export_brand.py` composes the lockups with GPT's spacing (1.52 / 0.33 × size). | G9 |
 | G3 | **Colour map.** Dark surfaces: `#F7931A`. Light surfaces: mark and "Pulse" `#C17003`. `#995802` is for site text only. | G10 |
 | G4 | **Optical variants.** 16 px compact (stroke 0.095 × size); 32/48 px stroke 29; 20 everywhere larger. | G9 against V2's favicons |
