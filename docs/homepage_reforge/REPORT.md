@@ -11,6 +11,68 @@
 
 The termination is recorded as facts and timing only, with no attribution: `LESSONS.md` L16, evidence in `evidence/incident_2026-11-24_1600/`.
 
+## Update 2: brand evolution and prototype E (2026-11-25)
+
+Owner-approved directive relayed 2026-11-25 (brand evolution, Protocol Pulse beyond Bitcoin-only; prototype E). Same worktree and rules; nothing pushed, nothing deployed, no production, Book Terminal, Pulse Check, security, cron or tmux change. This section was generated 2026-11-25 11:54 EST from the recorded files.
+
+| Step | Result | Commit |
+|---|---|---|
+| **Brand kit** | `brand/`: heartbeat master copied verbatim from the prototypes' `#i-logo` (drawn by eye 2026-11-24, not traced; aligned overlap with the production ribbon 0.391); Fraunces lockups (outlined, OFL); tokens with derived accessible variants; 62 of 62 platform exports pass their checks; 79 of 79 colour pairings pass; deterministic (determinism check: 90 files rendered, 90 in the manifest, 0 differ). Full-resolution exports local only (`brand/export/`, archive `protocol-pulse-brand-kit.zip`). | `1d5639b77` |
+| **Prototype E build** | `prototypes/E/index.html` from `_src/E.html` with `core_e.*`, `icons_e.svg`, `chrome_*_e.html`; A–D rebuild byte-identical; dark and light themes; P1 prominence screen; lead slot never manufactured. | `6cf53c739` |
+| **E QA** | `10_E_QA.md`: **36 of 36 checks pass** (8/8 acceptance criteria, 13/13 of D's checks re-run on E, 7/7 E checks, 8/8 brand-kit checks). | `8fcfa057c` |
+| **Docs** | `11_E_CONCEPT.md`, `12_INTEGRATION_PROPOSAL.md`, `brand/BRAND_GUIDELINES.md`, `brand/PLATFORM_SPECS.md` (official pages fetched 2026-11-25: 9 verified, 4 partial, 5 unverified: X, Instagram and TikTok refused or rendered no text), this update. | the commit that adds this section |
+
+**E at a glance.**
+- **Mobile transfer:** dark 291.0 KB in 23 requests, light 291.1 KB in 23 (budget < 400 KB; D was 314.3 KB); counted through the full-page scroll.
+- **Lead:** the newest eligible item passing P1 ("UniCredit's Bitcoin Bond …", labelled "Not yet source-checked"). The Coldcard theft and Binance heist items are eligible under D's unchanged E1–E4 but appear only in the lower "More reporting" list.
+- **Pulse Check:** no authorised episode exists, so it is one compact card ("Our next Pulse Check is not yet available.") under "Original & amplified"; `?pulse=approved` puts the fixture episode in the hero with LATEST.
+- **Preview:** `http://127.0.0.1:5078/E/` (theme follows the OS; `?theme=light|dark`; forced states as in `10_E_QA.md` §6).
+- **Contact sheets** (compact JPEG, committed): `screenshots/contact_jpg/D_vs_E__desktop_full.jpg`, `screenshots/contact_jpg/D_vs_E__desktop_viewport.jpg`, `screenshots/contact_jpg/D_vs_E__mobile_full.jpg`, `screenshots/contact_jpg/D_vs_E__mobile_viewport.jpg`, `screenshots/contact_jpg/E_states__desktop_dark.jpg`, `screenshots/contact_jpg/E_states__desktop_light.jpg`, `screenshots/contact_jpg/E_states__mobile_dark.jpg`, `screenshots/contact_jpg/E_states__mobile_light.jpg`, `screenshots/contact_jpg/E_viewports__dark.jpg`, `screenshots/contact_jpg/E_viewports__light.jpg`. Full-resolution captures stay local; `evidence/E/MANIFEST.json` lists 112 PNGs with SHA-256.
+
+**Owner decisions and open items:**
+1. **Heartbeat geometry.**
+   - **What this kit uses.** The prototypes' path, drawn by eye, as instructed. It differs measurably from the production ribbon (`BRAND_GUIDELINES.md` §1, `brand/previews/00_provenance_ribbon.jpg`).
+   - **Owner decision, 2026-11-25:** hold all regeneration and do not trace a new master. Compare the original, this kit and GPT's independent V2 kit instead. The comparison follows this commit: `brand/COMPARISON_RECOMMENDATION.md` and `brand/previews/COMPARE_0*.jpg`.
+2. **Wordmark typeface.** The owner prefers a sans corporate wordmark. Fraunces stays the editorial display face and JetBrains Mono the data face. v1 here is Fraunces; GPT's V2 is Inter Display. Both appear in the comparison.
+3. **Brand hierarchy (owner).** The flat mark is the canonical identity; the dimensional mark is a secondary expression. The refinement brief that would have generated v2 assets is on hold, so nothing was regenerated.
+4. **Social uploads.** Avatars, banners and the favicon are staged only. This session could not verify the X, Instagram and TikTok sizes.
+5. **Integration** of the kit and E. Every shared file is in `12_INTEGRATION_PROPOSAL.md`, including the mobile Commander banner that would cover E's tab bar.
+
+**Production state at this update** (`python3 tools/prod_state_diff.py --out evidence/E/prod_diff_20261125_1154`, read-only; yesterday's committed proof files are unchanged):
+
+```
+# Production state diff (read-only proof)
+
+Baseline: 2026-11-24 15:03:29 EST · Final: 2026-11-25 11:54:06 EST
+
+- Branch: baseline `combo-letterbox-quoteonly-v2` → final `combo-letterbox-quoteonly-v2`
+- HEAD: baseline `aff5e601b8a2` → final `aff5e601b8a2`
+- `git status --short` lines: baseline 3756 → final 3768 (+13 / −1)
+- `git stash list`: unchanged
+- `git worktree list`: changed (see below)
+- tmux sessions added: ['homepage_preview'] · removed: ['book_terminal']
+- pip packages: baseline 554 → final 554; added none; removed none
+- https://protocolpulse.io/ → HTTP 200
+- New paths created after the baseline capture: 12 (each needs a named writer before claiming production untouched; a path prefix alone does not attribute it)
+(a) runtime=11  (b) other=2  removed=1  -> /home/ultron/worktrees/homepage-reforge/docs/homepage_reforge/evidence/E/prod_diff_20261125_1154/PROD_STATE_DIFF.md
+```
+
+**Attribution.** None of the new production paths was written by this session. Every one was created before it started at 08:48 ET, and the session only read `static/favicon.ico`, `static/img/brand/*`, `static/images/*`, `templates/base.html`, `static/css/*` and `static/manifest.json`):
+- `data/intelligence_screenshots/cryptoquant_exchange_reserve_20261125_040113.png` created 2026-11-25 04:01:14 EST: before this session started (08:48 ET); writer not identified by path search
+- `data/intelligence_screenshots/cryptoquant_hashrate_20261125_040135.png` created 2026-11-25 04:01:35 EST: before this session started (08:48 ET); writer not identified by path search
+- `data/intelligence_screenshots/cryptoquant_mempool_size_20261125_040123.png` created 2026-11-25 04:01:23 EST: before this session started (08:48 ET); writer not identified by path search
+- `data/intelligence_screenshots/glassnode_hodl_waves_20261125_090054.png` created 2026-11-25 04:00:55 EST: before this session started (08:48 ET); writer not identified by path search
+- `data/intelligence_screenshots/glassnode_mvrv_zscore_20261125_090042.png` created 2026-11-25 04:00:43 EST: before this session started (08:48 ET); writer not identified by path search
+- `data/intelligence_screenshots/glassnode_puell_multiple_20261125_090027.png` created 2026-11-25 04:00:27 EST: before this session started (08:48 ET); writer not identified by path search
+- `data/intelligence_screenshots/glassnode_sopr_20261125_090013.png` created 2026-11-25 04:00:14 EST: before this session started (08:48 ET); writer not identified by path search
+- `data/newsletter_queue/sent/20261105_0300_hook.json` created 2026-11-04 22:00:18 EST: birth time predates this session; the same name left `data/newsletter_queue/` (the diff's removed line), so it was moved, by a writer not identified by path search
+- `data/sovereign_context/daily_snapshots/2026-11-25.json` created 2026-11-24 19:00:19 EST: before this session started; writer not identified by path search
+- `data/video_engine/pipeline_state.db-shm` created 2026-11-24 15:52:37 EST: the SQLite sidecars attributed in the Proof section below (unchanged)
+- `data/video_engine/pipeline_state.db-wal` created 2026-11-24 15:52:37 EST: the SQLite sidecars attributed in the Proof section below (unchanged)
+- `scripts/tmux_cleanup.sh` created 2026-11-24 17:38:08 EST: the operator's tmux-cleanup patch and backup (attributed 2026-11-24)
+- `scripts/tmux_cleanup.sh.bak.20261124` created 2026-11-24 17:38:08 EST: the operator's tmux-cleanup patch and backup (attributed 2026-11-24)
+- Worktree HEADs that moved belong to other sessions (book-terminal, pp-lean, lean-release) or to this branch's own commits.
+
 ## Update: owner authorisation following GPT review (2026-11-24)
 
 | Step | Result | Commit |

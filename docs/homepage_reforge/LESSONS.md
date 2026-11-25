@@ -117,3 +117,32 @@ New patterns found in this workstream. Not copied into the shared `QWEN_CONTEXT_
 **Avoid**
 - Commit after every step (L14). Owner decisions are proposed in `02_ISOLATION.md` §7.
 - This workstream does not edit the cleanup job, the crontab or any watchdog.
+
+## L17 — The production state diff overwrote committed proof files
+Running `tools/prod_state_diff.py` on 2026-11-25 rewrote `evidence/PROD_STATE_DIFF.md` and three files in `evidence/prod_git_final/`, all committed on 2026-11-24. They were restored from git, and today's run was kept as `evidence/E/PROD_STATE_DIFF_2026-11-25.md`. **Fix:** the tool now takes `--out DIR`, so later runs write beside the committed proof instead of over it.
+
+## L18 — Some official platform help pages refuse automated reads
+`help.x.com` answered HTTP 403 and `developer.x.com` HTTP 402 to the web-fetch agent. `help.instagram.com` and `support.tiktok.com` returned pages with no article text. A retry with a browser user-agent was refused by the permission classifier, which was correct: a site's refusal is not to be worked around. Those specs are marked **UNVERIFIED** in `brand/PLATFORM_SPECS.md`, and the export sizes for them are documented working choices.
+
+## L19 — The feed's article images are automatic stock photographs
+The lead story about a bank's Bitcoin bond came with a photograph of people playing a video game. Enlarged as a hero image, it made the page less credible. E's lead is typographic with a thumbnail on desktop only. Purposeful imagery needs editorial image selection; it cannot come from the feed.
+
+## L20 — Sweep the forced states for tap targets before a long capture batch
+The first E batch was stopped after its default captures showed one 36 px button (the "Media hub" link in the compact Pulse Check card, `btn--sm`). A three-minute sweep of every forced state on phone and iPad in both themes (`TAP_JS`, overflow, page errors) found nothing else, and the 30-minute batch then ran once.
+
+## L21 — Throttled CLS needs the capture tool's warm-up to reproduce
+E's throttled phone run (`mobile_4g`) first measured CLS 0.147 (dark) and 0.165 (light). A standalone probe read 0 six times, because it skipped `capture.warm_up()`. A cold browser paints late, on loaded fonts and data; a warm one paints early, on skeletons. With the warm-up, the shift reproduced (0.156) and its sources were attributed:
+- the lead skeleton was 184 px against a 150 px reservation, so the band jumped up 34 px when the snapshot arrived;
+- the band reserved 300 px but rendered 550 px, pushing the next section off screen.
+
+Skeletons now fit their reservations, and every reservation was set from measured heights per breakpoint. Eight throttled runs then measured CLS of 0.005 or less. **How to apply:** probe layout shifts with the same warm-up and throttling as the capture, and keep skeleton height no larger than the reserved height.
+
+## L22 — The contrast checker measured through E's light tab bar
+In E's light theme, `a11y_check.py` failed the clip thumbnails' "VIDEO" and "SHORT" tags at 1.12:1. In isolation the tags measure 11.8–15.5:1. The cause: at one scroll step the tags sat under the fixed tab bar, which is translucent ivory in the light theme. Its own labels changed when text was hidden, so they fell inside the tags' glyph mask and read against ivory. D's dark bar had hidden the bug.
+
+The checker now does three things:
+- skips an element at any step where a fixed or sticky bar overlaps it (the 0.8-viewport step guarantees another, unobstructed step);
+- re-reads element positions at every step instead of once at load;
+- waits for in-view images before the two screenshots.
+
+`--rows` records every measured element, so coverage can be checked. **How to apply:** when a contrast failure contradicts the CSS, reproduce the two screenshots for that element before changing the page.
