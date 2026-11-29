@@ -58,8 +58,14 @@ class LocalModel:
         return hashlib.sha256(json.dumps([self.model, digest, CTX, max_tokens, seed, prompt]).encode()).hexdigest()
 
     def ask(self, prompt, max_tokens, seed=7):
+        return self.ask_messages([{"role": "user", "content": prompt}], max_tokens, seed)
+
+    def ask_messages(self, messages, max_tokens, seed=7):
+        """One answer to a conversation (STEP 7's corrective round: the first form and the software's feedback). The
+        cache key is the whole conversation; a one-message conversation keys exactly as ask() always did."""
         if self.llm is None:
             raise RuntimeError("the local model is asked only inside session() (lease and owner checks)")
+        prompt = messages[0]["content"] if len(messages) == 1 else json.dumps(messages, sort_keys=True)
         key = self._key(prompt, max_tokens, seed)
         path = os.path.join(self.cache_dir, key[:2], key + ".json")
         if os.path.exists(path):
@@ -67,7 +73,7 @@ class LocalModel:
             with open(path, encoding="utf-8") as f:
                 return json.load(f)["reply"]
         body = json.dumps({"model": self.model, "stream": False, "format": "json",
-                           "messages": [{"role": "user", "content": prompt}],
+                           "messages": messages,
                            "options": {"temperature": 0, "seed": seed, "num_ctx": CTX, "num_predict": max_tokens}})
         req = urllib.request.Request(f"http://{self.host}/api/chat", data=body.encode(),
                                      headers={"Content-Type": "application/json"})

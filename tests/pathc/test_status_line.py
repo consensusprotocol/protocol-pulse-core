@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 
 STATUS = Path(__file__).resolve().parents[2] / "docs" / "pathc" / "STATUS.md"
-LINE1 = re.compile(r"^(STEP [0-6]: \S.*|BLOCKED: \S.*|DONE: \S.*)$")
+LINE1 = re.compile(r"^(STEP [0-7]: \S.*|BLOCKED: \S.*|DONE: \S.*)$")
 
 
 class StatusLineOne(unittest.TestCase):
@@ -13,7 +13,7 @@ class StatusLineOne(unittest.TestCase):
         self.assertRegex(first, LINE1)
 
     def test_a_malformed_line_is_refused(self):
-        for bad in ("", "step 0: lower case", "STEP 7: no such step", "Status: fine", "STEP 0:"):
+        for bad in ("", "step 0: lower case", "STEP 8: no such step", "Status: fine", "STEP 0:"):
             self.assertIsNone(LINE1.match(bad), bad)
 
 

@@ -372,6 +372,45 @@ def _assemble(rec, plan, sources, meta, verifier, now, delivered, registry, writ
         return package, rec
 
 
+class _Replayed:
+    """A recorded conversation's replies, in order (a replay: no model)."""
+    def __init__(self, replies):
+        self.replies = list(replies)
+
+    def ask_messages(self, messages, max_tokens, seed=7):
+        if not self.replies:
+            raise RuntimeError("the recording has no more replies")
+        return self.replies.pop(0)
+
+
+def source_meta(moments, sources):
+    """{source_id: {video_id, channel_id, channel, published_at}} for every loaded window."""
+    meta = {}
+    for m in moments:
+        sk = m.get("source_key")
+        if sk in sources and sk not in meta:
+            meta[sk] = {"video_id": sources[sk].video_id, "channel_id": m.get("channel_id"),
+                        "channel": sources[sk].channel_name or m.get("channel_name"),
+                        "published_at": m.get("published_at")}
+    return meta
+
+
+def plain_words(plan, menu):
+    """The plan as a person reads it: each clip's id, channel, seconds and full words; each join's state and line;
+    the closing line."""
+    out = [f"development: {plan['development']}", f"why it matters: {plan['why_it_matters']}"]
+    by_id = menu["by_id"]
+    for i, s in enumerate(plan["order"]):
+        c = by_id[plan["ids"][s]]
+        if i:
+            t = plan["transitions"][i - 1]
+            out.append(f"join {i}: {t['state']}" + (f" - \"{t['vo']}\"" if t["vo"] else ""))
+        alts = ", ".join(plan["alternate_ids"].get(s) or []) or "none"
+        out.append(f"{s}: {c['id']} {c['channel']} {c['duration']:.1f} s - \"{c['text']}\" (alternates: {alts})")
+    out.append(f"closing line: \"{plan['closing_line']}\"")
+    return out
+
+
 def outcome_line(run, build_no, story, result, dollars=0.0, seconds=None, detail=None):
     """ONE line in the existing outcomes format (tests/package/outcomes.py), side "builder", path "C"."""
     import outcomes as O
@@ -430,53 +469,85 @@ def main(argv=None):
     for r in rows:
         log(f"  story {r['story_id']} '{r.get('headline')}': {r['usable']} usable, {r['channels']} channel(s), "
             f"{r['seconds']} s" + (" CHOSEN" if r.get("chosen") else f" ({r.get('why')})"))
-    record = {"run": run, "now": now.isoformat(), "stories": rows, "sources_not_loaded": why_src, "stories_file": srec}
+    only3 = sum(1 for r in rows if r["channels"] < POOL.MIN_CHANNELS and r["seconds"] >= POOL.MIN_CLIP_S)
+    log(f"  stories that fail ONLY the 3-channel rule: {only3} of {len(rows)}")
+    record = {"run": run, "now": now.isoformat(), "stories": rows, "sources_not_loaded": why_src, "stories_file": srec,
+              "stories_failing_only_the_3_channel_rule": only3}
     result = {"yield": {s: {"entered": 0, "refused": 0} for s in STAGES}}
     result["yield"]["pool"] = {"entered": len(stories), "refused": len(stories) - (1 if story else 0)}
     try:
         if story is None:
             raise Abstain("pool", "no story has usable moments from 3 channels and 30 s", V.FAIL)
-        entries, meta, left = D.catalog(story, srcs, now)
-        prompt = D.prompt(story, entries, now)
-        record.update(story=story["story_id"], catalog={"sources": len(entries), "left_out": left},
-                      prompt_sha256=__import__("hashlib").sha256(prompt.encode()).hexdigest())
+        from pathc import form as F
+        from pathc import menu as MN
+        caches = a.caches or os.path.dirname(os.path.dirname(os.path.abspath(a.pool)))
+        bdir = a.build_dir or os.path.dirname(os.path.abspath(a.pool))
+        meta = source_meta(p["moments"], srcs)
+        by_mid = {m["moment_id"]: m for m in p["moments"]}
+        in_pool = [by_mid[x] for x in story.get("moment_ids") or [] if x in by_mid]
+        views, pictures = MN.load_recorded(bdir, caches, p["moments"])
+        menu = MN.build_menu(in_pool, srcs, meta, now, p["delivered"], views, pictures)
+        mtext = MN.menu_text(menu)
+        chans = len({c["channel_id"] for c in menu["candidates"]})
+        record.update(story=story["story_id"], menu={
+            "size": len(menu["candidates"]), "opener_ids": menu["opener_ids"], "channels": chans,
+            "removed": menu["removed"], "dropped": menu["dropped"], "in_pool_moments": len(in_pool),
+            "candidates": [{k: c[k] for k in ("id", "channel", "video_id", "start", "end", "duration", "flags",
+                                              "opener_ok", "opener_why", "text", "moment_id")}
+                           for c in menu["candidates"]]})
+        with open(os.path.join(a.out, "MENU.txt"), "w") as f:
+            f.write(mtext + "\n\nOPENER IDS: " + ", ".join(menu["opener_ids"]) + "\n")
+        log(f"  menu: {len(menu['candidates'])} candidate(s) on {chans} channel(s), {len(menu['opener_ids'])} "
+            f"opener-eligible; removed {json.dumps(menu['removed'])}")
+        if chans < POOL.MIN_CHANNELS or not menu["opener_ids"]:
+            raise Abstain("pool", f"the menu has {chans} channel(s) and {len(menu['opener_ids'])} opener-eligible "
+                                  f"candidate(s): no video can be planned from it", V.FAIL)
+        prompt = F.prompt(story, menu, mtext, now)
+        record["prompt_sha256"] = __import__("hashlib").sha256(prompt.encode()).hexdigest()
         with open(os.path.join(a.out, "DIRECTOR_PROMPT.txt"), "w") as f:
             f.write(prompt)
-        log(f"  director: {len(entries)} source(s) shown ({len(left)} left out by the budget), prompt "
-            f"{len(prompt)} chars")
+        log(f"  director (menu form): prompt {len(prompt)} chars")
         result["yield"]["director"]["entered"] = 1
         writer_family = "gemma"
+        registry = POOL.registry()
+
+        def check(pl):
+            return F.plan_check(pl, menu, now, p["delivered"], registry)
         try:
             if a.director.startswith("recorded:"):
                 with open(a.director.split(":", 1)[1]) as f:
-                    raw = json.load(f)["reply"]
-                plan, dinfo = D.validate(json.loads(raw), set(meta)), {"raw": raw, "source": a.director}
+                    replies = json.load(f)["replies"]
+                plan, dinfo = F.MenuDirector(_Replayed(replies)).plan(prompt, menu, check)
             else:
                 from pathc.local_model import LocalModel
                 lm = LocalModel(log=log)
                 with lm.session():
-                    plan, dinfo = D.LocalDirector(lm).plan(prompt, set(meta))
+                    plan, dinfo = F.MenuDirector(lm).plan(prompt, menu, check)
                 record["local_model"] = {"evidence": lm.evidence, "calls": lm.calls, "cache_hits": lm.hits}
-        except D.PlanInvalid as e:
-            record["director"] = {"status": "PLAN FAILURE", "faults": e.faults}
+        except F.FormInvalid as e:
+            record["director"] = {"status": "PLAN FAILURE (a malformed form)", "faults": e.faults}
+            result["yield"]["director"]["refused"] = 1
             try:                                   # the fallback, wired: the paid director, never in this assignment
                 D.PaidDirector(router=None, allow_paid=a.allow_paid_director)
             except PermissionError as pe:
                 record["director"]["fallback"] = f"not called: {pe}"
-                result["yield"]["director"]["refused"] = 1
-                raise Abstain("director", "the director's plan is not valid (law L-l: a failed call, never a default): "
-                                          + "; ".join(e.faults)[:400], V.UNMEASURED)
-            raise Abstain("director", "the paid fallback director needs the live router, which this entry point does "
-                                      "not build (launcher-only)", V.UNMEASURED)
-        record["director"] = {"status": "VALID", "plan": plan, "raw": dinfo.get("raw")}
+            raise Abstain("director", "the director's form is not valid (law L-l: a failed call, never a default): "
+                                      + "; ".join(e.faults)[:400], V.UNMEASURED)
+        except D.PlanInvalid as e:
+            record["director"] = {"status": "PLAN FAILURE (the corrected form still fails its checks)",
+                                  "faults": e.faults}
+            result["yield"]["director"]["refused"] = 1
+            raise Abstain("plan gate", "; ".join(e.faults)[:400], V.FAIL)
+        record["plain"] = plain_words(plan, menu)
+        log("  PLAN (plain words):\n" + "\n".join("    " + x for x in record["plain"]))
+        record["director"] = {"status": "VALID", "plan": plan, "calls": dinfo["calls"], "replies": dinfo["replies"],
+                              "faults": dinfo["faults"]}
         with open(os.path.join(a.out, "PLAN.json"), "w") as f:
             json.dump(plan, f, indent=1)
-        caches = a.caches or os.path.dirname(os.path.dirname(os.path.abspath(a.pool)))
-        bdir = a.build_dir or os.path.dirname(os.path.abspath(a.pool))
         ver = V.Recorded(p["moments"], os.path.join(bdir, "step_a.json"), os.path.join(caches, "STEP_A_CACHE.json"),
                          os.path.join(caches, "OUT_EDGE_CACHE.json"), os.path.join(caches, "HOOK_CACHE.json"),
                          a.lock_results, srcs)
-        pkg, rec = assemble(plan, srcs, meta, ver, now, p["delivered"], POOL.registry(), writer_family, log)
+        pkg, rec = assemble(plan, srcs, meta, ver, now, p["delivered"], registry, writer_family, log)
         record.update(assembly=rec, package=pkg)
         result.update(outcome="SEALED", stage="seal", gate="every check passed", yield_=rec["yield"])
     except Abstain as e:

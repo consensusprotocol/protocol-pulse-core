@@ -1,4 +1,4 @@
-DONE: steps 0-6; awaiting live eligibility decision by the execution owner
+STEP 7: IN PROGRESS
 
 # pp-pathc status log (newest last; all times ET)
 Line 1 is the one-line state. Nothing below it is the state.
@@ -89,3 +89,6 @@ Line 1 is the one-line state. Nothing below it is the state.
 - Worktrees: /home/ultron/worktrees/pp-pathc (branch pp-pathc, local only), /home/ultron/worktrees/pp-baseline-1113
   (detached at 877409bb2; read and replay only; clean). Outputs: /home/ultron/pp_pathc_out/. GPU0 left free (18 MiB,
   no lease held, no model loaded).
+- 2026-11-29 17:05 ET STEP 7 started (the owner's order): the director answers only with ids from a menu software builds (8-25 s
+  whole-sentence candidates, flags computed free, opener ids pre-filtered), in a fixed slot form from which software
+  builds the transitions; one corrective round inside the plan step for a failed deterministic check.
