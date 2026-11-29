@@ -412,6 +412,23 @@ class TheDirectorContract(unittest.TestCase):
             LocalModel(cache_dir=tempfile.mkdtemp()).ask("x", 10)
 
 
+class TheStoryPick(unittest.TestCase):
+    def test_a_thin_or_stale_story_is_no_eligible_story_and_the_first_eligible_wins(self):
+        srcs, _ = world()
+        ms = [{"moment_id": k * 3, "source_key": k, "channel_id": srcs[k].channel_id, "video_id": srcs[k].video_id,
+               "published_at": FRESH, "start": 100.0, "end": 111.0, "duration_s": 11.0} for k in "ABCD"]
+        stories = [{"story_id": "S-thin", "headline": "two channels", "moment_ids": ["AAA", "BBB"]},
+                   {"story_id": "S-ok", "headline": "three channels", "moment_ids": ["AAA", "BBB", "CCC", "DDD"]}]
+        story, rows = POOL.pick_story(stories, ms, srcs, NOW, [])
+        self.assertEqual(story["story_id"], "S-ok")
+        self.assertIn("2 channel(s) < 3", rows[0]["why"])
+        self.assertIsNone(POOL.pick_story(stories[:1], ms, srcs, NOW, [])[0])          # thin: NO_ELIGIBLE_STORY
+        stale = [dict(m, published_at="2026-11-25T10:00:00+00:00") for m in ms]        # 16 h before NOW
+        self.assertIsNone(POOL.pick_story(stories, stale, srcs, NOW, [])[0])
+        used = [{"video_id": "vidC", "start": 105.0, "end": 106.0}, {"video_id": "vidD", "start": 100.0, "end": 101.0}]
+        self.assertIsNone(POOL.pick_story(stories, ms, srcs, NOW, used)[0])             # delivered spans never reused
+
+
 class TheOutcomeLine(unittest.TestCase):
     def test_one_line_in_the_existing_format(self):
         import outcomes as O
