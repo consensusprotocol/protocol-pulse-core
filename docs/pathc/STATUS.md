@@ -1,4 +1,4 @@
-STEP 7: IN PROGRESS
+DONE: step 7; director plan fails runtime twice
 
 # pp-pathc status log (newest last; all times ET)
 Line 1 is the one-line state. Nothing below it is the state.
