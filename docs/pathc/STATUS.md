@@ -1,3 +1,52 @@
+READY FOR 175: send "LAUNCH 175" after 21:10 ET; the command is below; dry run 20 PASS, 3 FAIL (only what start creates); build 174's paid answer now passes the form and checks and proceeds to verification
+
+## LAUNCH 175: after 21:10 ET tonight (the 2026-11-29 spend day's one attempt)
+```
+cd /home/ultron/worktrees/pp-pathc && python3 -B tests/package/lean/lean_ops.py run --build-no 175 --deadline-s 7200 --telegram
+```
+- The run detaches (its own session, no tty) and prints its pid and log. START and END messages go to the owner's Telegram. The ceiling is $1.50 (the default). Nothing is published.
+- The launch window: from 21:10 ET tonight to 19:10 ET on 30 Nov. The 7200 s deadline must end inside the spend day.
+- Admission, checked now (read-only, tests/package/lean/controls.py):
+  - the 2026-11-29 spend day's attempt is free;
+  - the campaign holds 1 of 7 attempts and $1.50 of $10.50 reserved, and it is not stopped;
+  - a second consecutive failure at the director stage would stop the campaign (the designed control).
+
+## The dry run (20 PASS, 3 FAIL): /home/ultron/pp_pathc_out/STEP9_dryrun_175.log
+- Run at 18:32 ET at pp-pathc c315ade0b, with `run --dry-run --build-no 175 --deadline-s 7200`.
+- The FAILs are only what a live `start` creates: experimental lockcheck up (pipeline_lean_lockcheck); experimental scorer up (pipeline_lean_scorer); production undisturbed since start.
+- After 21:10 ET the new spend day's ledger will also read "not initialized" until `start` runs (the same kind of item).
+- The START message it would send names the story "Miners quit bitcoin for AI as hash rate falls", 2 channels, the 12 h window. The fresh pool changes before 21:10.
+
+## STEP 9 done
+1. **The shapes.**
+   - 1 to 3 supporting clips; two channels is the opener + 1 supporting clip from the other channel.
+   - Single-channel only when no two-channel line-up passes; software decides the edition before any model is asked.
+   - The 30 s floor is on the finished length; at least 2 clips unless single-channel.
+   - Recorded in OWNER_REVISIONS_2026-11-29.md (STEP 9).
+   - Tests: tests/pathc/test_menu_form.py, 27, with the must-fail test_must_fail_a_single_channel_shape_when_a_two_channel_plan_passes. Mutations: KILLED 7 of 7 (/home/ultron/pp_pathc_out/MUTATIONS_STEP9.txt).
+2. **Told to both directors up front.**
+   - The edition's shape, each opener's allowed supporting ids, R4's room (no bridge with 0-2 supporting clips), the clips' budget in seconds (lo-hi and per slot), and the menu shortest first with a running total.
+   - The corrective round's P_RUNTIME line adds the form's clips total. No model call was added; a missing join is now a rule fault (F_JOIN).
+   - Checked locally ($0, GPU0 under the lease, the paid side a refusing stub) on build 174's menu: the local director's corrected form passes every deterministic check (C06 + C09 + C10, 29.9 s). File: /home/ultron/pp_pathc_out/live_20261129T225827Z/REPLAY_STEP9_LOCAL.txt.
+   - Three local checks ran while the prompt changed, and each rewrote that file. The 5 replies are in /home/ultron/pp_pathc_out/llm_cache.
+3. **The replay** (no model, no paid call; sockets blocked): /home/ultron/pp_pathc_out/live_20261129T225827Z/REPLAY_STEP9.txt.
+   - Build 174's paid answer (C01 Digital Asset News 14.0 s + C12 Simply Bitcoin 18.4 s) passes the fixed form and every deterministic check, and proceeds to verification.
+   - The live path hands the lean driver 4 moments.
+   - Path C's own assembly enters verification with 2 clips. They read UNMEASURED offline, so it fails closed.
+   - The first replay, at f2efd6b8c, is kept beside it.
+4. **Not launched.**
+
+## What 175 will do
+- With a two-channel story, the lean builder makes no medley (ruling 109: 3 channels). It runs its spotlight (ruling 90): ONE moment from the plan's clips, if one passes its gates. Only a three-channel story can become a medley.
+- The lean builder and the release render still apply 12 h, 8-25 s clips and an opener that names Bitcoin.
+
+## Tests run
+- tests/pathc: 77 of 77.
+- test_lean_ops + test_lean_controls + test_outcomes + test_overshoot: 92 of 92.
+  - test_lean_ops had 11 failures after STEP 8: it still matched the build by proof_ledger.py and the label by LEAN BUILD. Fixed to match DRIVER and the path C label.
+- The full regression has not been run since step 6. It writes into the proof caches the live build reads, so it was not run before a launch.
+
+## Build 174 (STEP 8), as reported
 FAILED: director: the local gemma3:27b's corrected form still fails F_OTHER_CHANNEL (C03 is from the opener's channel), P_RUNTIME 76.25 s (30.0-45.0), R4_ROOM; the paid fallback's form (heimdall:qwen/qwen3.8-27b) is invalid: "supporting: a list of 2 or 3 picks is required"
 
 ## What executed (build 174, 17:58:05 to 18:00:21 ET, spend day 2026-11-28)

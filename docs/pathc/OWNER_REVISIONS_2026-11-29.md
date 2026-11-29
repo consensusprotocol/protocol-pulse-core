@@ -32,3 +32,35 @@
 Why the lean driver builds: the existing renderer takes only a package_pin pin. That pin needs the lean builder's 20 gate rows, each measured live; path C's own verifier binds about a third of them (ENFORCEMENT_MAP B1-B5).
 
 **The launcher's "pushed" precondition** became "committed on pp-pathc": the same order says "Commits local; no push".
+
+## STEP 9: the slot form under revision 2 (the owner's order, 29 Nov 2026 evening; recorded 18:32 ET)
+
+**The shapes** (pathc/form.py, tests/pathc/test_menu_form.py TheShapes):
+- Supporting picks run 1 to 3. With a two-channel story, the opener plus 1 supporting clip from the other channel is valid.
+- Every edition except the single-channel one has at least 2 clips.
+- A single-channel edition is the opener plus host narration, with 0 or 1 supporting clip from the opener's channel.
+  - It is valid ONLY when no two-channel line-up passes.
+  - **Must-fail:** with a passing two-channel line-up on the menu, a single-channel shape is refused (F_SHAPE / F_OTHER_CHANNEL).
+- More than 3 supporting picks is a failed plan.
+- A missing join is a rule fault (F_JOIN) and gets the corrective round. An unknown state stays a failed plan.
+
+**The edition is decided by software, free, before any model is asked** (form.edition):
+- It is the most channels a passing line-up on the menu reaches: 3, then 2.
+- Single-channel only when the two-channel search found none.
+- With no passing line-up, no model is asked: NO_ELIGIBLE_STORY at the menu.
+
+**The 30 s floor is on the finished length** (clips + host lines): P_RUNTIME's 30-45 s. Path C's live plan no longer applies the 30 s of clips alone (P_CLIPS_S, now clips_floor=False). The defaults keep the old rule.
+
+**Told to both directors up front** (item 2; no model call added):
+- the edition's shape;
+- each opener's allowed supporting ids;
+- R4's room: no bridge with 0-2 supporting clips, and in a 1-2 channel edition every join is DIRECT;
+- the clips' budget in seconds (lo-hi, and per slot);
+- the menu shortest first, with a running total.
+
+The corrective round's P_RUNTIME line also gives the form's clips total and that budget.
+
+**What still binds downstream in the live run:**
+- The lean builder builds a medley only with 3 channels (ruling 109).
+- With 2 channels it runs its spotlight (ruling 90): one moment from the plan's clips. One per channel per ET day.
+- The release render's rules are unchanged.
