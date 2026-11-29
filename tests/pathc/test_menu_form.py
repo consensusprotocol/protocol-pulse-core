@@ -275,7 +275,7 @@ class TheForm(unittest.TestCase):
         cases = {
             "unknown state": lambda f: f["supporting"][1]["join"].update(state="BRIDGE"),
             "unknown key(s) ['join']": lambda f: f["supporting"][0].update(join={"state": "DIRECT", "line": None}),
-            "exactly {state, line} is required": lambda f: f["supporting"][1].pop("join"),
+            "exactly {state, line} is required": lambda f: f["supporting"][1].update(join="DIRECT"),
             "a list of at most 3 picks": lambda f: f.update(supporting="C02"),
             "unknown key(s) ['notes']": lambda f: f.update(notes="x"),
             "missing key(s) ['closing_line']": lambda f: f.pop("closing_line"),
@@ -299,6 +299,7 @@ class TheForm(unittest.TestCase):
                 id=[c["id"] for c in menu["candidates"] if c["channel"] == "Alpha"][-1]),
             "F_TWICE": lambda f: f["supporting"][1].update(id=f["supporting"][0]["id"]),
             "F_LINE_STATE": lambda f: f["supporting"][1]["join"].update(line="A line."),
+            "F_JOIN": lambda f: f["supporting"][1].pop("join"),                  # STEP 9: a missing join
         }
         for code, mutate in cases.items():
             f = form(menu)

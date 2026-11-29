@@ -18,7 +18,8 @@ RULE fault, for the corrective round together with the deterministic checks:
 - F_OTHER_CHANNEL / F_SAME_CHANNEL: a supporting clip from the wrong channel for the edition;
 - F_SHAPE: a supporting count the edition does not take;
 - F_TWICE: an id picked twice;
-- F_LINE_STATE: a line that does not match its state.
+- F_LINE_STATE: a line that does not match its state;
+- F_JOIN: a later supporting clip with no join at all (an unknown state stays a failed plan).
 An alternate its slot cannot use is dropped, and the drop is recorded.
 THE EDITION (STEP 9, the owner's 29 Nov revision; edition() decides it, free, before any model is asked): the most
 channels a passing line-up on this menu has, three preferred.
@@ -142,18 +143,23 @@ def prompt(story, menu, now):
             f"1 s plus 0.43 s a word, out of the same budget.")
     n_example = 0 if single else (2 if need >= 3 else 1)
     example = EXAMPLE_HEAD + EXAMPLE_SUPPORTING[n_example] + EXAMPLE_TAIL
-    openers = ", ".join(f"{i} ({menu['by_id'][i]['duration']:.1f} s)" for i in menu["opener_ids"]) or "NONE"
+    openers = "\n".join(f"- {i} ({menu['by_id'][i]['duration']:.1f} s, {menu['by_id'][i]['channel']}): "
+                         f"{supporters(menu, i, single)}" for i in menu["opener_ids"]) or "NONE"
+    room = RULE_ROOM
+    if single or len({c["channel_id"] for c in menu["candidates"]}) <= 2:
+        room += (" IN THIS VIDEO every supporting clip comes from one channel, so the room is ONE host line, the "
+                 "closing line: plan NO bridge, every join DIRECT.")
     return "\n\n".join([
         "TASK. You are the director of one Protocol Pulse \"Pulse Check\": a 30-45 second video about ONE Bitcoin news "
         "story, made of short clips of other channels' own words and as little host voice-over as possible. Software "
         "already cut every usable clip into the MENU below (whole sentences, 8-25 s each). You choose clips by id and "
         "fill the form; software checks every rule and verifies every clip.",
         "TONE. Factual, plain and confident. Never guess.",
-        RULES.format(shape=shape, budget=secs, room=RULE_ROOM),
+        RULES.format(shape=shape, budget=secs, room=room),
         f"THE STORY: {story['headline']}\nTHE BUILD TIME: {now.isoformat(timespec='seconds')}",
         "THE MENU, SHORTEST FIRST (id | channel | seconds | running total | flags | the words):\n" +
         menu_by_seconds(menu),
-        "OPENER IDS (only these may open): " + openers,
+        "OPENER IDS (only these may open), each with the ONLY ids that may support it:\n" + openers,
         "HOW TO WORK. 1. Read the menu. 2. Write the development and why it matters in one sentence each, from what the "
         "speakers say. 3. Pick the opener from the OPENER IDS. 4. Pick the supporting clips (rule 3), adding their "
         "seconds to the opener's, and stop when the total is inside the clips' budget (rule 4). 5. Choose each later "
@@ -165,6 +171,16 @@ def prompt(story, menu, now):
         "{state, line}, alternates}), closing_line.",
         f"REMINDER. Menu ids only; the opener from the OPENER IDS; {short}; the clips total {b['lo']}-{b['hi']} s; no "
         f"bridge unless rule 5 leaves room; JSON only."])
+
+
+def supporters(menu, opener, single):
+    """The ids that may support `opener` (STEP 9 item 2: told up front): its own channel's in a single-channel
+    edition, every other channel's otherwise; a long list is named by the channel it excludes."""
+    ch = menu["by_id"][opener]["channel_id"]
+    ids = [c["id"] for c in menu["candidates"] if (c["channel_id"] == ch) == single and c["id"] != opener]
+    if len(ids) > 15:
+        return f"supporting from ANY channel except {menu['by_id'][opener]['channel']} ({len(ids)} ids)"
+    return "supporting only from " + (", ".join(ids) if ids else "NONE")
 
 
 def _ids(x, where, faults):
@@ -243,6 +259,11 @@ def validate_form(obj, menu):
         if n == 0:
             continue
         j = s.get("join") if isinstance(s, dict) else None
+        if j is None and isinstance(s, dict):            # a MISSING join: a rule fault for the corrective round (STEP
+            rule.append(CK.fail("F_JOIN", f"supporting[{n}]", "each supporting clip after the first needs its join "
+                                                             "{state, line}; with no room for a bridge: DIRECT, null"))
+            joins.append((TR.DIRECT, None))              # (checked as DIRECT for the other faults; never a pass)
+            continue
         if not isinstance(j, dict) or set(j) - {"state", "line"}:
             faults.append(f"supporting[{n}].join: exactly {{state, line}} is required")
             joins.append((None, None))
@@ -373,10 +394,17 @@ def edition(menu, now, delivered, registry, window_h=None, clips_floor=True, cap
     return out
 
 
-def feedback(faults):
-    return ("Software checked your form and it FAILED these checks:\n" +
-            "\n".join(f"- {f['check']}" + (f" ({f['slot']})" if f.get("slot") else "") + f": {f['why']}"
-                      for f in faults) +
+def feedback(faults, plan=None, menu=None):
+    """The exact failed checks; for P_RUNTIME also its numbers in the director's own terms (STEP 9): the clips' total
+    the form picked and the clips' budget told up front."""
+    lines = [f"- {f['check']}" + (f" ({f['slot']})" if f.get("slot") else "") + f": {f['why']}" for f in faults]
+    if plan is not None and menu is not None and any(f["check"] == "P_RUNTIME" for f in faults):
+        b = budget(menu)
+        total = sum(menu["by_id"][plan["ids"][x]]["duration"] for x in plan["order"])
+        lines.append(f"  (P_RUNTIME in seconds of clips: your clips total {total:.1f} s; they must total "
+                     f"{b['lo']}-{b['hi']} s, so " + ("drop a clip or pick shorter ones)" if total > b["hi"] else
+                                                     "add a clip or pick longer ones)"))
+    return ("Software checked your form and it FAILED these checks:\n" + "\n".join(lines) +
             "\nAnswer with ONE corrected form (the same keys), choosing only menu ids, that passes every check. "
             "JSON only.")
 
@@ -417,5 +445,6 @@ class MenuDirector:
                 bad = D.PlanInvalid([f"the corrected form still fails: {f['check']}: {f['why']}" for f in faults])
                 bad.rec = rec
                 raise bad
-            messages += [{"role": "assistant", "content": raw}, {"role": "user", "content": feedback(faults)}]
+            messages += [{"role": "assistant", "content": raw},
+                         {"role": "user", "content": feedback(faults, plan, menu)}]
         raise AssertionError("unreachable")

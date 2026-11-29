@@ -18,7 +18,10 @@ REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, REPO)
 from pathc import netguard  # noqa: E402
 
-netguard.install()
+if "--local" in sys.argv[1:]:
+    netguard.install_local_only()                 # only the GPU0 Ollama the lease code reads
+else:
+    netguard.install()
 import pathc.local_model as LMOD  # noqa: E402
 from pathc import build as B  # noqa: E402
 from pathc import live as LV  # noqa: E402
@@ -43,7 +46,9 @@ class Reply:
         self.text, self.backend = text, backend
 
 
-def main(run=RUN):
+def main(run=RUN, local_live=False):
+    """local_live: the LOCAL director is the real local model (gemma3:27b, GPU0 lease, $0) on the new prompt; the
+    paid side is a stub that refuses, so no paid call can happen. The record goes to REPLAY_STEP9_LOCAL.txt."""
     out_lines = []
 
     def say(s=""):
@@ -82,10 +87,16 @@ def main(run=RUN):
             if len(self.asked) > len(paid["rounds"]["replies"]):
                 raise RuntimeError("the recording has no more paid replies")
             return Reply(paid["rounds"]["replies"][len(self.asked) - 1], (paid.get("backends") or ["?"])[0])
+    class Refuse:                                 # local_live: the paid side refuses (no paid call in a replay)
+        chains = {}
+
+        def call(self, *a, **k):
+            raise RuntimeError("no paid call in a replay")
     real_local = LMOD.LocalModel
-    LMOD.LocalModel = LocalStub
-    router = RouterStub()
-    out = os.path.join(run, "replay_step9")
+    if not local_live:
+        LMOD.LocalModel = LocalStub
+    router = Refuse() if local_live else RouterStub()
+    out = os.path.join(run, "replay_step9_local" if local_live else "replay_step9")
     os.makedirs(out, exist_ok=True)
     try:
         plan, menu, prec = LV.plan_story(pick, out, lambda: router, say)
@@ -102,7 +113,7 @@ def main(run=RUN):
                                        "; ".join(f"{x['check']}: {str(x['why'])[:90]}" for x in f)))
     if plan is None:
         say("RESULT: NO PLAN: " + "; ".join(d["status"] for d in prec["directors"]))
-        return _write(run, out_lines, 1)
+        return _write(run, out_lines, 1, local_live)
     by = menu["by_id"]
     say("  THE PLAN (the paid director's recorded answer, through the fixed form):")
     for s in plan["order"]:
@@ -137,14 +148,15 @@ def main(run=RUN):
         rc = 0 if y["clips"]["entered"] > 0 else 1
         say("RESULT: the plan passes the fixed form and every deterministic check, and PROCEEDS TO VERIFICATION "
             f"(clips entered: {y['clips']['entered']})" if rc == 0 else "RESULT: verification was NOT reached")
-    return _write(run, out_lines, rc)
+    return _write(run, out_lines, rc, local_live)
 
 
-def _write(run, lines, rc):
-    with open(os.path.join(run, "REPLAY_STEP9.txt"), "w") as f:
+def _write(run, lines, rc, local_live=False):
+    with open(os.path.join(run, "REPLAY_STEP9_LOCAL.txt" if local_live else "REPLAY_STEP9.txt"), "w") as f:
         f.write("\n".join(lines) + "\n")
     return rc
 
 
 if __name__ == "__main__":
-    sys.exit(main(*sys.argv[1:2]))
+    args = [x for x in sys.argv[1:] if x != "--local"]
+    sys.exit(main(*(args[:1] or [RUN]), local_live="--local" in sys.argv[1:]))
