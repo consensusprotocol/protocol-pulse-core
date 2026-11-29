@@ -130,7 +130,7 @@ class TheRecordedInputs(unittest.TestCase):
                f"mD00:{c0:.3f}-{c1:.3f}:visual-3:w": {"version": "visual-3", "measured": True}}   # old: no ruling
         with tempfile.TemporaryDirectory() as d:
             self.write(d, "VISUAL_CACHE.json", vis)
-            self.write(d, "step_a.json", {"mE00~trim:rules": {"view": "ad_read"}, "mE00:rules": {"view": "own"}})
+            self.write(d, "step_a.json", {"mE00:rules": {"view": "own"}, "mE00~trim:rules": {"view": "ad_read"}})
             orig_cur, orig_block = VP.current, VP.layout_block
             VP.current, VP.layout_block = (lambda rec: rec), layout_block
             try:
@@ -239,8 +239,8 @@ class TheBuildStep(unittest.TestCase):
                 return self.replies.pop(0)
         out, e, record, _, _ = self.run_direct(model_factory=Stub)
         self.assertEqual(B.classify(e), ("HARD_REJECTED", "director"))
-        self.assertEqual(record["local_model"], {"evidence": [{"lease": "taken"}, {"release_all": "done"}],
-                                                 "calls": 2, "cache_hits": 0})
+        self.assertEqual(record.get("local_model"), {"evidence": [{"lease": "taken"}, {"release_all": "done"}],
+                                                     "calls": 2, "cache_hits": 0})
 
 
 class TheForm(unittest.TestCase):
