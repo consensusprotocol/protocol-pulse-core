@@ -412,6 +412,16 @@ class TheDirectorContract(unittest.TestCase):
             LocalModel(cache_dir=tempfile.mkdtemp()).ask("x", 10)
 
 
+class TheCombineRule(unittest.TestCase):
+    def test_pending_or_unanswered_is_never_a_pass(self):
+        P, F, U = V.st(V.PASS), V.st(V.FAIL), V.st(V.UNMEASURED)
+        self.assertEqual(V.combine([P, P, P]), V.PASS)
+        self.assertEqual(V.combine([P, U, P]), V.UNMEASURED)
+        self.assertEqual(V.combine([P, U, F]), V.FAIL)
+        self.assertEqual(V.combine([]), V.UNMEASURED)
+        self.assertEqual(V.combine([P, V.st("PENDING")]), V.UNMEASURED)
+
+
 class TheStoryPick(unittest.TestCase):
     def test_a_thin_or_stale_story_is_no_eligible_story_and_the_first_eligible_wins(self):
         srcs, _ = world()
