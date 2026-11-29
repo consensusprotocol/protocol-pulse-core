@@ -1,94 +1,46 @@
-STEP 8: IN PROGRESS (owner directive 29 Nov 17:34 ET: one live path C run; step 7 closed at bf8d9502c)
+FAILED: director: the local gemma3:27b's corrected form still fails F_OTHER_CHANNEL (C03 is from the opener's channel), P_RUNTIME 76.25 s (30.0-45.0), R4_ROOM; the paid fallback's form (heimdall:qwen/qwen3.8-27b) is invalid: "supporting: a list of 2 or 3 picks is required"
 
-# pp-pathc status log (newest last; all times ET)
-Line 1 is the one-line state. Nothing below it is the state.
+## What executed (build 174, 17:58:05 to 18:00:21 ET, spend day 2026-11-28)
+- The launcher: `tests/package/lean/lean_ops.py run --build-no 174 --deadline-s 7200 --telegram` at pp-pathc 1437949f4, detached (pid 4100906, its own session, no tty). The dry run before it passed 19 checks; its 4 FAILs were the items only `start` creates (the ledger init, the two services, the production snapshot).
+- It claimed the spend day's one attempt and sent the START message (Telegram 68511: the story, 2 channels, the 12 h window). It started the experimental lock pre-check and scorer from the pushed lean-release copy.
+- The build stage, pathc/live.py, ran 112 s:
+  - the fresh pool, read at 12 h: no story had 3 channels;
+  - story S-466814b3ddf1cca1a399-1, "Miners quit bitcoin for AI as hash rate falls": 2 channels, 12 usable moments, 194.12 s;
+  - the menu: 12 candidates, 6 opener-eligible;
+  - the local director: 2 calls, under the GPU0 lease (placement on GPU0, release_all after);
+  - the paid director: 1 call, answered by heimdall:qwen/qwen3.8-27b.
+- There was no plan, so the lean driver never ran: no verification, no voice, no pin, no render, no delivery.
+- RESTORE stopped both services and reported "PRODUCTION AS BEFORE". The END message was sent (Telegram 68512) and the attempt was closed.
+- Spend: reserved $0, actual $0.0000; the day's room is $1.5000 of $1.50. Ingestion in the window: $0.0000.
+- Commits are local on pp-pathc; the push is held by the order. tests/pathc: 71 of 71 pass. The full regression was not re-run after STEP 7.
 
-- 2026-11-29 14:11 ET STEP 0: worktree /home/ultron/worktrees/pp-pathc, branch pp-pathc, cut from pp-lean f6bb036c0 with
-  `git -C /home/ultron/worktrees/pp-lean worktree add -b pp-pathc ...` (clean checkout; none of pp-lean's uncommitted
-  run files carried).
-- STEP 0 DONE: execution test tests/pathc/test_status_line.py, 2 passed; committed locally 913f4721f.
-- QUESTION: CROSS_LLM_AUDIT_LAW.md requires a 2-cycle Gemini + GPT + Grok audit before any merge, and this assignment
-  forbids every paid call. Reading taken: pp-pathc is never merged under this assignment, and that audit is owed
-  before any merge.
-- 2026-11-29 14:47 ET STEP 1 DONE. Cause: the FORMAT REQUEST, not the downloader version. The first cut's and cut2's requests
-  select itag 616 (a "Premium" VP9 stream offered only over HLS). A section download of it gives 0 video packets, and
-  yt-dlp still exits 0 with an audio-only mp4. Both downloaders (system 2026.08.19, private 2026.10.21) select it and
-  fail identically; cut3's request selects 137+140 and is whole on both. The renderer's own fetch
-  (select_passages._download_window, PIPELINE_LAWS section 4) and visual_pin.fetch + sheet are whole on ohVQyjeedyc,
-  l4GRgbXyQJU and 0EemGc9ml5o with both downloaders (picture, sound, duration, timestamps measured).
-  Fix: pathc/fetch.py runs path C's own pinned downloader by explicit path (.venv/bin/yt-dlp 2026.10.21), with an
-  HLS-free request, and refuses any file that pathc/media_check.py does not find whole. Report:
-  docs/pathc/STEP1_SOURCE_PICTURE.md. Evidence: /home/ultron/pp_pathc_out/step1/.
-- QUESTION: the order calls visual_pin.py FORMAT "the renderer's own fetch path". In the code, the renderer (run_fresh
-  --pinned -> pinned.prepare:278) fetches with select_passages._download_window, and visual_pin.fetch is the
-  builder's contact-sheet fetch. Reading taken: both were run through their own code.
-- 2026-11-29 14:58 ET STEP 2 DONE. The baseline is run pinned_20261113_211048 (pin 0c68b589, release 3395c61fa, built by
-  pp-selectid 912370bf). Replayed offline in the detached worktree pp-baseline-1113 (877409bb2), with no network and
-  /home/ultron read-only. Result: REPRODUCED, every stage and verdict, $0; the seal is refused by law L-j (replayed
-  verdicts are never deliverable). It failed to replay at first because the old driver reads today's adapter (rulings
-  76 + 77) and today's scorer code; run 2 pins both to their 13 Nov versions. UNRESOLVED: the code fingerprint.
-  UNMEASURED: the render, and the re-seal. The main difference from today: all three approved clips were 21.6-67.6 h
-  old at the build, and today's 12 h rule expires them. Report: docs/pathc/BASELINE_1113.md.
-- 2026-11-29 15:26 ET STEP 3 BUILT (pathc/: pool, director, local_model, plan, checks, transitions, verify, build, handoff).
-  Tests tests/pathc: test_pathc.py (the order's 12 behaviours, the director contract, the deterministic checks, the
-  outcome line) and test_live_seams.py, with sockets blocked; 48 passed.
-- QUESTION: does "finished video 30-45 s INCLUDING all VO" count the fixed brand outro tag? The 13 Nov video is
-  62.96 s, of which about 8.7 s is outro. Reading taken: every clip and every host line (bridges, the closing line, the
-  sign-off), each with its 1.0 s pre-roll, count; the fixed outro tag does not.
-- FINDING (enforced, not changed): the renderer's R4 allows one host line per change of channel between the
-  supporting clips, and the closing line counts as one (edl_rules.rule_r4; the pin contract pinned.moments_vo plays
-  no line between the opener and the first supporting clip). Add R5 (every clip 8-25 s) and 30-45 s including the
-  sign-off: an opener and two supporting clips have room for ONE host line besides the sign-off. Path C gives that
-  room to a REQUIRED bridge first, then the closing line (flagged "No closing line: the one host line this video has
-  room for was needed for context."). An OPTIONAL line yields first, and only once its straight cut is verified.
-- 2026-11-29 16:11 ET INCIDENT (my error, disclosed): the first version of the launcher's start and end messages
-  (tests/package/lean/controls.send) sent through the real delivery channel whenever no stub sender was given.
-  tests/package/test_lean_ops.py builds live launchers without a stub, and that file has no socket guard. During my
-  three runs of it (about 15:57-16:02 ET), up to about 30 UNMARKED messages may therefore have gone to the approval
-  chat: "PULSE CHECK build 172: STARTED ..." and "PULSE CHECK build 172: <outcome> ...", none of them a real build. I
-  cannot confirm which were delivered: the harness logs were temporary, and every precondition for delivery held. They
-  should be disregarded. FIXED: controls.send refuses (NotOptedIn) unless lean_ops.main was given `run --telegram`
-  (live) or `run --dry-run --telegram-test`. No test passes either flag, and a test proves the refusal. No message was
-  deleted: that would need more calls to the channel.
-- 2026-11-29 16:21 ET STEP 4 DONE (docs/pathc/PROOFS.md).
-  - P1: the hand-made cut rendered by the existing renderer, 16:9 and 9:16, 45.75 s, $0. The third clip is replaced
-    by BTC Sessions 8536b0ee: the first pick, d99eeada, failed the renderer's edge-word check. All 4 clips' edge words
-    PASS. The sign-off is a labelled placeholder tone.
-  - P2: the local director FAILED the plan-quality gate on the first offline run (an invented source id, a malformed
-    transition): INDETERMINATE. The paid director is wired as the fallback, refused here.
-  - P3: NO_ELIGIBLE_STORY (2 channels per story).
-- 2026-11-29 16:21 ET STEP 5 DONE: docs/pathc/ENFORCEMENT_MAP.md. BLOCKED items in it:
-  - B1, B2: the live line and hook-rating checks are not bound, so path C fails closed there;
-  - B3: cookies and the archive fallback;
-  - B4: the cross-LLM audit is owed;
-  - B5: no live pool builder.
-  None blocks this assignment's steps.
-- QUESTION: PIPELINE_LAWS' legacy v3-episode laws (8-15 min, dual host, the Gemini grading loop, the avatar) are
-  classed OUT OF SCOPE for the Pulse Check segment. Reading taken: they do not bind path C. The map says so per row.
-- 2026-11-29 16:21 ET STEP 6 BUILT.
-  - tests/package/lean/controls.py and lean_ops.run: the attempt claimed before start, the campaign, the start and
-    end messages.
-  - pipeline/overshoot.py + providers._settle: the overshoot policy; lean_ops' builder environment turns it on.
-  - The dry run's TEST pair was sent once: Telegram 68509 (start) and 68510 (end).
-  - docs/pathc/SPEND_173.md: the $0.052116 difference is Heimdall's reported spend, which the ceiling does not count
-    (UNCAPPED). DeepSeek: 503s and missed deadlines only; no identifier error is recorded.
-- QUESTION: the live start and end messages need `run --telegram` on the one command; without it they are printed.
-  Reading taken: an explicit flag is the only way no test can send (see the INCIDENT).
-- QUESTION: "run total <= $0.10" is read as this run's booked overshoots, this one included, at most $0.10.
-- 2026-11-29 16:28 ET STEP 6 DONE. Must-fail credit: 13 of 13 mutations killed (docs/pathc/MUTATIONS.md).
-- 2026-11-29 16:28 ET FINAL REGRESSION: pathc/tools/suites.sh, one file at a time, each judged by its exit code, network blocked:
-  60 of 60 files, 0 failing, 1,303 passed = pp-lean's 1,229 + this branch's 74 new tests
-  (docs/pathc/SUITES_FINAL.txt).
-- 2026-11-29 16:28 ET PUSH HELD: the credential scan (pathc/tools/credscan.py origin/pp-lean HEAD) found 0 findings in the history
-  delta, but 67 in the full tree to be pushed, all inherited from pp-lean: 34 relay-token lines (CONSTITUTION.md among
-  them), 23 assigned secrets (STRIPE_SETUP.md, docs/audits/*/AUDIT_PACKAGE.md, data/tweet_study/raw_tweets.json, ...),
-  6 OpenAI-style keys, 2 Google keys, 1 private-key block, 1 ElevenLabs key. The order holds the push on ANY finding.
-  Evidence (paths and pattern names only): /home/ultron/pp_pathc_out/CREDSCAN.txt.
-  SMALLEST OWNER DECISION: allow pushing pp-pathc with these inherited findings (they are on origin already), or
-  have them rotated and removed first.
-- Worktrees: /home/ultron/worktrees/pp-pathc (branch pp-pathc, local only), /home/ultron/worktrees/pp-baseline-1113
-  (detached at 877409bb2; read and replay only; clean). Outputs: /home/ultron/pp_pathc_out/. GPU0 left free (18 MiB,
-  no lease held, no model loaded).
-- 2026-11-29 17:05 ET STEP 7 started (the owner's order): the director answers only with ids from a menu software builds (8-25 s
-  whole-sentence candidates, flags computed free, opener ids pre-filtered), in a fixed slot form from which software
-  builds the transitions; one corrective round inside the plan step for a failed deterministic check.
+## The failing stage
+The director: path C's plan step inside the build stage, at 18:00:19 ET.
+- The outcome line reads: HARD_REJECTED at director, "Our director's plan still broke the video's rules after one correction, so the build stopped."
+- That note describes the local director. The paid director's failure was a malformed form, which path C's own build.direct classes INDETERMINATE; pathc/live.py classed it HARD_REJECTED.
+- The recorded line is left as written.
+
+## The evidence
+- The launcher log: /home/ultron/pp_lean_run/logs/run_20261129T225805Z.log. The build stage's log is beside it: b174-20261129T225818Z-lean.build.log.
+- The run folder: /home/ultron/pp_pathc_out/live_20261129T225827Z/. It holds PATHC_LIVE.json (both directors' replies, faults and rounds), MENU.txt, DIRECTOR_PROMPT.txt and AFTER_RUN_FEASIBILITY.txt.
+- The local director:
+  - round 1: F_OTHER_CHANNEL (C04, C06), P_RUNTIME 81.87 s;
+  - round 2: F_OTHER_CHANNEL (C03), P_RUNTIME 76.25 s, R4_ROOM.
+- The paid director answered opener C01 plus ONE supporting clip, C12. That is a shape fault ("supporting: a list of 2 or 3 picks is required"), which gets no correction.
+- Measured after the run, no model (AFTER_RUN_FEASIBILITY.txt; the rebuilt menu equals the recorded one). Line-ups on this menu that pass every deterministic check:
+  - 3 of 82 with 2 supporting clips;
+  - 0 of 110 with 3;
+  - 9 of 34 with 1.
+- On the same measurement, the paid director's form (C01 Digital Asset News 14.0 s + C12 Simply Bitcoin 18.4 s, with its own closing line) passes every deterministic check.
+- The records: data/builds/outcomes.jsonl (build 174) and /home/ultron/pp_lean_run/attempts/ATTEMPT_2026-11-28.json.
+
+## What prevented recovery
+- Each director gets one corrective round for a failed check. The local director used its round and still failed. A malformed shape gets no round (STEP 7: unknown ids, states or shapes are a failed plan).
+- With no plan, path C hands nothing to the lean driver.
+- No retry today (the owner's order), and the spend day's one attempt is used.
+
+## Owner decision truly needed
+Yes, one: may a two-channel edition's slot form carry ONE supporting clip? STEP 7 fixed "2 or 3".
+- Tonight's paid answer was refused for that shape alone, and it passes every deterministic check.
+- Whether it would have passed verification, the pin and the render is UNMEASURED.
+- Nothing else needs the owner.
