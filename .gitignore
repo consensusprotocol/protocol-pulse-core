@@ -75,3 +75,6 @@ references/
 
 # transcript-first editorial store (data, not code)
 data/editorial/
+
+# pp-pathc private environment (never committed)
+.venv/
