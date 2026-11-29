@@ -370,6 +370,13 @@ class TheShapes(unittest.TestCase):
         with self.assertRaises(F.FormInvalid):                                   # more than three: a failed plan
             F.validate_form(self.form_ids(menu, "C01", ["C03", "C03", "C03", "C03"]), menu)
 
+    def test_a_single_channel_edition_refuses_a_clip_from_another_channel(self):
+        menu = self.menu_of([moment("A", 0, 2), moment("B", 0, 1), moment("E", 0, 1)])
+        menu["edition"] = dict(menu["edition"], min_channels=1)                  # the edition as single (the shape)
+        beta = next(c["id"] for c in menu["candidates"] if c["channel"] == "Beta")
+        plan = F.validate_form(self.form_ids(menu, "C01", [beta]), menu)
+        self.assertIn("F_SAME_CHANNEL", [x["check"] for x in plan["rule_faults"]])
+
     def test_the_edition_prefers_three_channels_and_none_without_a_passing_line_up(self):
         menu = self.menu_of([moment(k, 0, 0) for k in "ABCDEF"])
         self.assertEqual(menu["edition"]["min_channels"], 3)
