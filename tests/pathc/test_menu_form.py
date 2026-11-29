@@ -123,20 +123,15 @@ class TheForm(unittest.TestCase):
         with self.assertRaises(F.FormInvalid):
             F.validate_form(f, menu)
 
-    def test_every_other_defect_is_a_failed_plan(self):
+    def test_every_structural_defect_is_a_failed_plan(self):
         menu, _, _ = the_menu()
-        by = ids_by_channel(menu)
         cases = {
-            "may not open": lambda f: f["opener"].update(id=by["Beta"]),
-            "is from the opener's channel": lambda f: f["supporting"][0].update(id=by["Alpha"]),
             "unknown state": lambda f: f["supporting"][1]["join"].update(state="BRIDGE"),
             "unknown key(s) ['join']": lambda f: f["supporting"][0].update(join={"state": "DIRECT", "line": None}),
             "exactly {state, line} is required": lambda f: f["supporting"][1].pop("join"),
             "a list of 2 or 3 picks": lambda f: f["supporting"].pop(1),
-            "picked twice": lambda f: f["supporting"][1].update(id=f["supporting"][0]["id"]),
-            "DIRECT carries no line": lambda f: f["supporting"][1]["join"].update(line="A line."),
-            "needs its line": lambda f: f["supporting"][1]["join"].update(state="REQUIRED_BRIDGE"),
             "unknown key(s) ['notes']": lambda f: f.update(notes="x"),
+            "missing key(s) ['closing_line']": lambda f: f.pop("closing_line"),
         }
         for want, mutate in cases.items():
             f = form(menu)
@@ -147,6 +142,33 @@ class TheForm(unittest.TestCase):
         f = form(menu, sup=("Beta", "Gamma", "Delta", "Epsilon"), joins=("DIRECT",) * 3, lines=(None,) * 3)
         with self.assertRaises(F.FormInvalid):
             F.validate_form(f, menu)
+
+    def test_a_rule_fault_goes_to_the_corrective_round_not_to_a_failed_plan(self):
+        menu, _, _ = the_menu()
+        by = ids_by_channel(menu)
+        cases = {
+            "F_OPENER": lambda f: f["opener"].update(id=by["Beta"]),
+            "F_OTHER_CHANNEL": lambda f: f["supporting"][0].update(                # E: the opener A's channel
+                id=[c["id"] for c in menu["candidates"] if c["channel"] == "Alpha"][-1]),
+            "F_TWICE": lambda f: f["supporting"][1].update(id=f["supporting"][0]["id"]),
+            "F_LINE_STATE": lambda f: f["supporting"][1]["join"].update(line="A line."),
+        }
+        for code, mutate in cases.items():
+            f = form(menu)
+            mutate(f)
+            plan = F.validate_form(f, menu)                                  # not a failed plan
+            self.assertIn(code, [x["check"] for x in plan["rule_faults"]], code)
+            self.assertIn(code, [x["check"] for x in F.plan_check(plan, menu, T.NOW, [], T.REG)], code)
+
+    def test_an_alternate_its_slot_cannot_use_is_dropped_and_recorded(self):
+        menu, _, _ = the_menu()
+        by = ids_by_channel(menu)
+        f = form(menu)
+        f["opener"]["alternates"] = [by["Beta"]]                             # Beta does not name Bitcoin
+        plan = F.validate_form(f, menu)
+        self.assertEqual(plan["alternate_ids"]["opener"], [])
+        self.assertTrue(any("dropped" in x for x in plan["dropped_alternates"]))
+        self.assertEqual(plan["rule_faults"], [])
 
 
 class Scripted:

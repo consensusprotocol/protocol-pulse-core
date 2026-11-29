@@ -10,8 +10,11 @@ The form (JSON):
 The first supporting clip carries NO join: the opener always cuts straight to it (the renderer plays no line there).
 Every later supporting clip carries exactly ONE join: the join into it from the clip before. So software builds the
 N-1 transitions from the form, and their count cannot be wrong. The director never writes a time, a word index or a
-source id. An id that is not on the menu, an opener id that is not opener-eligible, a supporting clip from the
-opener's channel, an unknown state, or any other key or shape: a FAILED PLAN (never repaired into a pass).
+source id. An id that is not on the menu, an unknown state, or any other key or shape: a FAILED PLAN (never repaired into a
+pass). A menu id the slot's rule does not allow (an opener id not opener-eligible: F_OPENER; a supporting clip from
+the opener's channel: F_OTHER_CHANNEL; an id picked twice: F_TWICE; a line that does not match its state:
+F_LINE_STATE) is a RULE fault for the corrective round, with the deterministic checks. An alternate its slot cannot use
+is dropped, and the drop is recorded.
 plan_check() runs the deterministic checks of the form's own picks:
 - length, channels and overlap;
 - 30-45 s with every line it plans (the sign-off included);
@@ -107,7 +110,11 @@ def validate_form(obj, menu):
         faults.append(f"missing key(s) {sorted(top - set(obj))}")
     texts = {k: D._text(obj.get(k), k, faults) for k in ("development", "why_it_matters", "closing_line")}
 
-    def pick(x, where, allowed, why_allowed):
+    rule, dropped = [], []
+
+    def pick(x, where, allowed, code, why_allowed):
+        """A slot's pick: an id NOT ON THE MENU is a failed plan (a structural fault); a menu id the slot's rule does
+        not allow is a RULE fault (the corrective round); an alternate the slot cannot use is dropped and recorded."""
         if not isinstance(x, dict):
             faults.append(f"{where}: an object is required")
             return None, []
@@ -120,19 +127,18 @@ def validate_form(obj, menu):
             faults.append(f"{where}: {x.get('id')!r} is not a menu id")
             i = None
         elif i not in allowed:
-            faults.append(f"{where}: {i} {why_allowed}")
-            i = None
+            rule.append(CK.fail(code, where, f"{i} {why_allowed}"))
         alts = []
         for a in _ids(x.get("alternates", []), f"{where}.alternates", faults):
             if a not in by_id:
                 faults.append(f"{where}.alternates: {a!r} is not a menu id")
             elif a not in allowed:
-                faults.append(f"{where}.alternates: {a} {why_allowed}")
+                dropped.append(f"{where}.alternates: {a} dropped ({why_allowed})")
             else:
                 alts.append(a)
         return i, alts
 
-    op, op_alts = pick(obj.get("opener"), "opener", openers, "may not open (not in the OPENER IDS)")
+    op, op_alts = pick(obj.get("opener"), "opener", openers, "F_OPENER", "may not open (not in the OPENER IDS)")
     op_ch = by_id[op]["channel_id"] if op else None
     sup = obj.get("supporting")
     if not isinstance(sup, list) or not 2 <= len(sup) <= 3:
@@ -141,7 +147,7 @@ def validate_form(obj, menu):
     others = {i for i, c in by_id.items() if c["channel_id"] != op_ch}
     picks, joins = [], []
     for n, s in enumerate(sup[:3]):
-        i, alts = pick(s, f"supporting[{n}]", others, "is from the opener's channel")
+        i, alts = pick(s, f"supporting[{n}]", others, "F_OTHER_CHANNEL", "is from the opener's channel")
         picks.append((i, alts))
         if n == 0:
             continue
@@ -155,13 +161,14 @@ def validate_form(obj, menu):
             faults.append(f"supporting[{n}].join: unknown state {j.get('state')!r}")
         line = " ".join(j["line"].split()) if isinstance(j.get("line"), str) and j["line"].strip() else None
         if st == TR.DIRECT and line:
-            faults.append(f"supporting[{n}].join: DIRECT carries no line")
+            rule.append(CK.fail("F_LINE_STATE", f"supporting[{n}].join", "DIRECT carries no line"))
+            line = None
         if st in (TR.OPTIONAL, TR.REQUIRED) and not line:
-            faults.append(f"supporting[{n}].join: {st} needs its line")
+            rule.append(CK.fail("F_LINE_STATE", f"supporting[{n}].join", f"{st} needs its line"))
         joins.append((st, line))
     chosen = [op] + [i for i, _ in picks]
     if all(chosen) and len(set(chosen)) != len(chosen):
-        faults.append(f"an id is picked twice: {chosen}")
+        rule.append(CK.fail("F_TWICE", None, f"an id is picked twice: {chosen}"))
     if faults:
         raise FormInvalid(faults)
     order = ["opener"] + list(SLOTS[:len(picks)])
@@ -176,7 +183,8 @@ def validate_form(obj, menu):
     return {"development": texts["development"], "why_it_matters": texts["why_it_matters"],
             "closing_line": texts["closing_line"], "slots": slots, "order": order, "transitions": transitions,
             "ids": {"opener": op, **{name: i for name, (i, _) in zip(order[1:], picks)}},
-            "alternate_ids": {"opener": op_alts, **{name: a for name, (_, a) in zip(order[1:], picks)}}}
+            "alternate_ids": {"opener": op_alts, **{name: a for name, (_, a) in zip(order[1:], picks)}},
+            "rule_faults": rule, "dropped_alternates": dropped}
 
 
 def plan_check(plan, menu, now, delivered, registry):
@@ -185,7 +193,7 @@ def plan_check(plan, menu, now, delivered, registry):
     by_id = menu["by_id"]
     play = [(s, by_id[plan["ids"][s]]) for s in plan["order"]]
     names = CK.channel_names(registry)
-    faults = []
+    faults = list(plan.get("rule_faults") or [])            # the form's own rule faults: the opener, the channels
     for s, c in play:
         faults += CK.clip_rules(s, c, now, delivered)
     lines = []
