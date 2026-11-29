@@ -1,4 +1,4 @@
-STEP 3: IN PROGRESS (path C: story-first entry point; STEP 2 DONE, baseline 0c68b589 replayed offline: REPRODUCED)
+STEP 4: IN PROGRESS (proofs P1-P3 on recorded material; STEP 3 code and tests committed)
 
 # pp-pathc status log (newest last; all times ET)
 Line 1 is the one-line state. Nothing below it is the state.
@@ -29,3 +29,15 @@ Line 1 is the one-line state. Nothing below it is the state.
   76 + 77) and today's scorer code; run 2 pins both to their 13 Nov versions. UNRESOLVED: the code fingerprint.
   UNMEASURED: the render, and the re-seal. The main difference from today: all three approved clips were 21.6-67.6 h
   old at the build, and today's 12 h rule expires them. Report: docs/pathc/BASELINE_1113.md.
+- 2026-11-29 15:26 ET STEP 3 BUILT (pathc/: pool, director, local_model, plan, checks, transitions, verify, build, handoff).
+  Tests tests/pathc: test_pathc.py (the order's 12 behaviours, the director contract, the deterministic checks, the
+  outcome line) and test_live_seams.py, with sockets blocked; 48 passed.
+- QUESTION: does "finished video 30-45 s INCLUDING all VO" count the fixed brand outro tag? The 13 Nov video is
+  62.96 s, of which about 8.7 s is outro. Reading taken: every clip and every host line (bridges, the closing line, the
+  sign-off), each with its 1.0 s pre-roll, count; the fixed outro tag does not.
+- FINDING (enforced, not changed): the renderer's R4 allows one host line per change of channel between the
+  supporting clips, and the closing line counts as one (edl_rules.rule_r4; the pin contract pinned.moments_vo plays
+  no line between the opener and the first supporting clip). Add R5 (every clip 8-25 s) and 30-45 s including the
+  sign-off: an opener and two supporting clips have room for ONE host line besides the sign-off. Path C gives that
+  room to a REQUIRED bridge first, then the closing line (flagged "No closing line: the one host line this video has
+  room for was needed for context."). An OPTIONAL line yields first, and only once its straight cut is verified.
