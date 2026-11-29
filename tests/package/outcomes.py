@@ -101,6 +101,8 @@ NOTES = {   # THE ACCEPTANCE TEST, item 2 (b) (orchestrator 08:50 ET Nov 24): ev
                                         "stopped without a decision.",                     # path C (pathc/build.py)
     ("HARD_REJECTED", "director plan"): "Our director's plan still broke the video's rules after one correction, so "
                                         "the build stopped.",
+    ("NO_ELIGIBLE_STORY", "menu"): "No line-up of the story's clips fits the video's length and channel rules, so no "
+                                   "model was asked.",                                     # path C, STEP 9
     ("INDETERMINATE", "start"): "The build stopped before it finished, so nothing was decided.",
     ("BUDGET_STOPPED", "start"): "The day's spending limit had already been reached, so the build did not start.",
     ("BUDGET_STOPPED", "spend"): "The day's spending limit was reached before all the checks could run.",

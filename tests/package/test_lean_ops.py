@@ -75,7 +75,7 @@ class TheOneDeadline(Base):
 
         def run(cmd, env, timeout, log):
             cmds.append((cmd, env, timeout))
-            if "proof_ledger.py" in " ".join(cmd):      # the build: writes its record, its pin and its one line
+            if LO.DRIVER in " ".join(cmd):             # the build (lean_ops.DRIVER; STEP 8: pathc/live.py)
                 os.makedirs(rec, exist_ok=True)
                 with open(cmd[cmd.index("--out-dir-file") + 1], "w") as f:
                     f.write(rec)
@@ -130,7 +130,7 @@ class TheOneDeadline(Base):
         rc, cmds, clock, ls = self.launch(900, 1500, 0)
         self.assertEqual(len(cmds), 3)
         self.assertEqual(self.limit(cmds[2][0]), 2700 - 900 - 1500)
-        self.assertIn("LEAN BUILD 172: EXPERIMENTAL", " ".join(cmds[2][0]))
+        self.assertIn("PATH C BUILD 172: EXPERIMENTAL", " ".join(cmds[2][0]))   # STEP 8: the label names path C
         x, = ls
         self.assertEqual((x["outcome"], x["render"]["exit"], x["delivery"]["exit"]), ("SEALED", 0, 0))
 
@@ -737,7 +737,7 @@ def seed(argv):
     return 0
 o = None
 def run(cmd, env, timeout, log):
-    if "proof_ledger.py" in " ".join(cmd):                 # the build: a real process in a session of its own
+    if LO.DRIVER in " ".join(cmd):                         # the build (lean_ops.DRIVER): a real process
         if mode == "error":
             raise RuntimeError("a stage could not start")
         return o._exec(["bash", "-c", "echo $$ > " + os.path.join(d, "stage.pid") + "; exec sleep 120"], None, None,

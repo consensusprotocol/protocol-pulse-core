@@ -35,7 +35,7 @@ NO_LINE_FLAG = "No closing line: our writers did not produce one that adds value
 NO_ROOM_FLAG = "No closing line: the one host line this video has room for was needed for context."
 ET = ZoneInfo("America/New_York")
 STAGES = ("pool", "director", "plan gate", "clips", "lock", "package", "lines", "seal")
-NOTE_STAGE = {"pool": "pool", "director": "director plan", "plan gate": "line-ups", "clips": "step A",
+NOTE_STAGE = {"pool": "pool", "menu": "menu", "director": "director plan", "plan gate": "line-ups", "clips": "step A",
               "lock": "lock pre-check", "package": "seal", "lines": "writes", "seal": "seal"}
 
 
@@ -54,20 +54,23 @@ def _line_seconds(verifier, slot, text, voiced):
     return s, b
 
 
-def assemble(plan, sources, meta, verifier, now, delivered, registry, writer_family, log=print):
+def assemble(plan, sources, meta, verifier, now, delivered, registry, writer_family, log=print, rules=None):
     """-> (package, record). Raises Abstain with the deciding stage, reason and status (FAIL / UNMEASURED), carrying
-    the record so far (e.rec): every rejected clip with its reason, every repair round, every check asked."""
+    the record so far (e.rec): every rejected clip with its reason, every repair round, every check asked.
+    rules: the edition's {"min_channels", "clips_floor", "window_h"} (STEP 9, form.edition); None: the old rules."""
     rec = {"gate": None, "rounds": [], "rejected": [], "verify": {}, "lock": {}, "package_checks": [],
            "transitions": [], "closing": {"attempts": []}, "yield": {s: {"entered": 0, "refused": 0} for s in STAGES}}
     try:
-        return _assemble(rec, plan, sources, meta, verifier, now, delivered, registry, writer_family, log)
+        return _assemble(rec, plan, sources, meta, verifier, now, delivered, registry, writer_family, log,
+                         rules or {})
     except Abstain as e:
         e.rec = rec
         raise
 
 
-def _assemble(rec, plan, sources, meta, verifier, now, delivered, registry, writer_family, log):
+def _assemble(rec, plan, sources, meta, verifier, now, delivered, registry, writer_family, log, rules):
     order = plan["order"]
+    pk_kw = {"min_channels": rules.get("min_channels"), "clips_floor": rules.get("clips_floor", True)}
     cands = {s: [plan["slots"][s]["clip"]] + list(plan["slots"][s]["alternates"]) for s in order}
     idx = {s: 0 for s in order}
     state = [t["state"] for t in plan["transitions"]]
@@ -117,7 +120,7 @@ def _assemble(rec, plan, sources, meta, verifier, now, delivered, registry, writ
             except PL.Refused as e:
                 faults.append(CK.fail("RESOLVE_" + e.code, s, e.why))
                 continue
-            f = CK.clip_rules(s, c, now, delivered)
+            f = CK.clip_rules(s, c, now, delivered, window_h=rules.get("window_h"))
             faults += f
             if not f:
                 resolved[s] = c
@@ -146,7 +149,7 @@ def _assemble(rec, plan, sources, meta, verifier, now, delivered, registry, writ
         so = CK.signoff_text([c["channel"] for _, c in play])
         lines.append({"slot": "signoff", "text": so, **dict(zip(("seconds", "basis"), CK.vo_seconds(so)))})
         runtime = CK.runtime_of(play, lines)
-        pk_faults = CK.package_rules(play, lines, runtime) if len(play) == len(order) else []
+        pk_faults = CK.package_rules(play, lines, runtime, **pk_kw) if len(play) == len(order) else []
         if rec["gate"] is None:
             allf = faults + [x for f in bridge_faults.values() for x in f] + cl_faults + pk_faults
             rec["gate"] = {"status": V.PASS if not allf else V.FAIL, "faults": allf, "runtime": runtime}
@@ -187,7 +190,7 @@ def _assemble(rec, plan, sources, meta, verifier, now, delivered, registry, writ
                 advance([rep or order[-1]], "plan gate", V.FAIL)
                 continue
             over = runtime["total"] > CK.RUNTIME_MAX_S or any(f["check"] == "P_VO_SHARE" for f in pk_faults)
-            sup = [(s, c) for s, c in play if s != "opener"]
+            sup = [(s, c) for s, c in play if s != "opener"] or play       # STEP 9: an opener-only edition
             pick = max(sup, key=lambda x: x[1]["duration"]) if over else min(sup, key=lambda x: x[1]["duration"])
             advance([pick[0]], "plan gate", V.FAIL)
             continue
@@ -344,7 +347,7 @@ def _assemble(rec, plan, sources, meta, verifier, now, delivered, registry, writ
         sec, basis = CK.vo_seconds(so)
         final_lines.append({"slot": "signoff", "text": so, "seconds": sec, "basis": basis})
         runtime = CK.runtime_of(play, final_lines)
-        pf = CK.package_rules(play, final_lines, runtime)
+        pf = CK.package_rules(play, final_lines, runtime, **pk_kw)
         budget = ("P_RUNTIME", "P_VO_SHARE")
         if pf and all(f["check"] in budget for f in pf):         # over budget with the MEASURED voice: drop optional
             opt = sorted((d for d in decisions if d["plays"] == "BRIDGE" and d["state"] == TR.OPTIONAL),
@@ -359,7 +362,7 @@ def _assemble(rec, plan, sources, meta, verifier, now, delivered, registry, writ
                          why=f"optional line omitted: the runtime with the measured voice was {runtime['total']} s; "
                              f"the straight cut is verified followable")
                 runtime = CK.runtime_of(play, final_lines)
-                pf = CK.package_rules(play, final_lines, runtime)
+                pf = CK.package_rules(play, final_lines, runtime, **pk_kw)
                 if not pf:
                     break
         if pf:
@@ -475,7 +478,7 @@ def direct(story, p, srcs, now, out, director, caches, bdir, record, result, log
     if chans < POOL.MIN_CHANNELS or not menu["opener_ids"]:
         raise Abstain("pool", f"the menu has {chans} channel(s) and {len(menu['opener_ids'])} opener-eligible "
                               f"candidate(s): no video can be planned from it", V.FAIL)
-    prompt = F.prompt(story, menu, mtext, now)
+    prompt = F.prompt(story, menu, now)
     record["prompt_sha256"] = hashlib.sha256(prompt.encode()).hexdigest()
     with open(os.path.join(out, "DIRECTOR_PROMPT.txt"), "w") as f:
         f.write(prompt)

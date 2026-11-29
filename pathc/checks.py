@@ -129,15 +129,20 @@ def line_rules(slot, text, clip_texts, names):
     return out
 
 
-def package_rules(clips, lines, runtime):
+def package_rules(clips, lines, runtime, min_channels=None, clips_floor=True):
     """clips: [(slot, resolved)] in play order; lines: [{slot, text, seconds, basis}], every kept host line and the
-    sign-off; runtime: runtime_of(clips, lines)."""
+    sign-off; runtime: runtime_of(clips, lines).
+    min_channels: the edition's channel minimum (default MIN_CHANNELS). STEP 9 sets 3, 2 or 1 from the menu: owner
+    revision 2.
+    clips_floor: the 30 s of source clips alone (P_CLIPS_S). STEP 9's owner revision puts the 30 s floor on the
+    finished length instead, clips plus host lines: P_RUNTIME's lower bound. Path C's live plan passes False."""
     out = []
+    need = MIN_CHANNELS if min_channels is None else min_channels
     chans = {c["channel_id"] for _, c in clips}
-    if len(chans) < MIN_CHANNELS:
-        out.append(fail("P_CHANNELS", None, f"{len(chans)} channel(s), at least {MIN_CHANNELS}"))
+    if len(chans) < need:
+        out.append(fail("P_CHANNELS", None, f"{len(chans)} channel(s), at least {need}"))
     secs = round(sum(c["duration"] for _, c in clips), 2)
-    if secs < MIN_CLIPS_S:
+    if clips_floor and secs < MIN_CLIPS_S:
         out.append(fail("P_CLIPS_S", None, f"{secs} s of clips, at least {MIN_CLIPS_S}"))
     if not RUNTIME_MIN_S <= runtime["total"] <= RUNTIME_MAX_S:
         out.append(fail("P_RUNTIME", None, f"{runtime['total']} s with every host line ({runtime['basis']}: measured "

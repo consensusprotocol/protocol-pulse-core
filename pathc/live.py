@@ -156,17 +156,23 @@ def plan_story(pick, out, router_factory, log):
            "directors": []}
     log(f"  menu: {len(menu['candidates'])} candidate(s) on {chans} channel(s), {len(menu['opener_ids'])} "
         f"opener-eligible; removed {json.dumps(menu['removed'])}")
-    if not menu["opener_ids"] or chans < pick["min_channels"]:
-        rec["why"] = f"the menu has {chans} channel(s) and {len(menu['opener_ids'])} opener-eligible candidate(s)"
+    registry = POOL.registry()
+    ed = F.edition(menu, now, pick["delivered"], registry, window_h=pick["hours"], clips_floor=False)
+    rec["edition"] = ed
+    log(f"  edition (software, no model): {ed['min_channels']} channel(s) at least; an example line-up that passes "
+        f"{ed['example']}; tried {ed['tried']}" + (f"; capped at {ed['capped']}" if ed["capped"] else ""))
+    if not menu["opener_ids"] or ed["min_channels"] is None:
+        rec["why"] = (f"no line-up of the menu's {len(menu['candidates'])} candidate(s) ({chans} channel(s), "
+                      f"{len(menu['opener_ids'])} opener-eligible) passes the deterministic checks: no model asked")
+        rec["no_lineup"] = True
         return None, menu, rec
-    prompt = F.prompt(story, menu, mtext, now, min_channels=pick["min_channels"])
+    menu["edition"] = ed
+    prompt = F.prompt(story, menu, now)
     with open(os.path.join(out, "DIRECTOR_PROMPT.txt"), "w") as f:
         f.write(prompt)
-    registry = POOL.registry()
 
     def check(pl):
-        return F.plan_check(pl, menu, now, pick["delivered"], registry, min_channels=pick["min_channels"],
-                            window_h=pick["hours"])
+        return F.plan_check(pl, menu, now, pick["delivered"], registry)
 
     from pathc.local_model import LocalModel
     lm = LocalModel(log=log)
@@ -178,7 +184,8 @@ def plan_story(pick, out, router_factory, log):
         rec["directors"].append(d)
         return plan, menu, rec
     except D.PlanInvalid as e:                    # FormInvalid included
-        d.update(status=f"PLAN FAILURE: {type(e).__name__}", faults=e.faults, rounds=getattr(e, "rec", None))
+        d.update(status=f"PLAN FAILURE: {type(e).__name__}", faults=e.faults, rounds=getattr(e, "rec", None),
+                 kind="malformed" if isinstance(e, F.FormInvalid) else "checks")
     except BaseException as e:                    # noqa: BLE001  the lease, the listener: a failed plan step
         if isinstance(e, (KeyboardInterrupt, SystemExit)):
             raise
@@ -196,7 +203,7 @@ def plan_story(pick, out, router_factory, log):
         return plan, menu, rec
     except D.PlanInvalid as e:
         d2.update(status=f"PLAN FAILURE: {type(e).__name__}", faults=e.faults, rounds=getattr(e, "rec", None),
-                  backends=client.backends)
+                  backends=client.backends, kind="malformed" if isinstance(e, F.FormInvalid) else "checks")
     except Exception as e:                        # noqa: BLE001  a provider error: no plan
         d2.update(status=f"NO PLAN: {type(e).__name__}: {str(e)[:300]}", backends=client.backends)
     rec["directors"].append(d2)
@@ -293,7 +300,11 @@ def main(argv=None):
             rec["outcome"] = "NO PLAN: " + "; ".join(d["status"] for d in prec["directors"]) if prec["directors"] \
                 else "NO PLAN: " + prec.get("why", "")
             log(rec["outcome"])
-            unanswered = any(d["status"].startswith("NO PLAN") for d in prec["directors"][-1:])
+            if prec.get("no_lineup"):             # STEP 9: software found no passing line-up: no model was asked
+                outcome(out, a.build_no, pick["story"], "NO_ELIGIBLE_STORY", "menu", rec["outcome"], log)
+                return rc
+            last = (prec["directors"] or [{}])[-1]   # a malformed form or no answer is no decision: INDETERMINATE
+            unanswered = last.get("status", "").startswith("NO PLAN") or last.get("kind") == "malformed"
             outcome(out, a.build_no, pick["story"], "INDETERMINATE" if unanswered else "HARD_REJECTED", "director",
                     rec["outcome"], log)
             return rc

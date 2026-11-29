@@ -276,7 +276,7 @@ class TheForm(unittest.TestCase):
             "unknown state": lambda f: f["supporting"][1]["join"].update(state="BRIDGE"),
             "unknown key(s) ['join']": lambda f: f["supporting"][0].update(join={"state": "DIRECT", "line": None}),
             "exactly {state, line} is required": lambda f: f["supporting"][1].pop("join"),
-            "a list of 2 or 3 picks": lambda f: f["supporting"].pop(1),
+            "a list of at most 3 picks": lambda f: f.update(supporting="C02"),
             "unknown key(s) ['notes']": lambda f: f.update(notes="x"),
             "missing key(s) ['closing_line']": lambda f: f.pop("closing_line"),
         }
@@ -316,6 +316,77 @@ class TheForm(unittest.TestCase):
         self.assertEqual(plan["alternate_ids"]["opener"], [])
         self.assertTrue(any("dropped" in x for x in plan["dropped_alternates"]))
         self.assertEqual(plan["rule_faults"], [])
+
+
+class TheShapes(unittest.TestCase):
+    """STEP 9 (the owner's 29 Nov revision): 1 to 3 supporting clips; two channels = opener + 1 supporting; a
+    single-channel edition (0 or 1 supporting clip from the opener's channel) ONLY when no two-channel line-up passes;
+    the 30 s floor on the finished length (clips + host lines)."""
+
+    def menu_of(self, ms):
+        srcs, meta = T.world()
+        menu = MN.build_menu(ms, srcs, meta, T.NOW, [])
+        menu["edition"] = F.edition(menu, T.NOW, [], T.REG, clips_floor=False)
+        return menu
+
+    def form_ids(self, menu, opener, sup, closing=T.CLOSING):
+        supporting = [{"id": sup[0], "alternates": []}] if sup else []
+        supporting += [{"id": i, "join": {"state": "DIRECT", "line": None}, "alternates": []} for i in sup[1:]]
+        return {"development": "Bitcoin fell after a hot report.", "why_it_matters": "Holders weigh the next move.",
+                "opener": {"id": opener, "alternates": []}, "supporting": supporting, "closing_line": closing}
+
+    def faults(self, menu, f):
+        plan = F.validate_form(f, menu)
+        return {x["check"] for x in F.plan_check(plan, menu, T.NOW, [], T.REG)}, plan
+
+    def test_two_channels_opener_plus_one_supporting_is_a_valid_plan(self):
+        menu = self.menu_of([moment("A", 0, 2), moment("B", 0, 1)])
+        self.assertEqual(menu["edition"]["min_channels"], 2)
+        codes, plan = self.faults(menu, self.form_ids(menu, "C01", ["C02"]))
+        self.assertEqual(codes, set())
+        self.assertEqual(plan["order"], ["opener", "support_1"])
+        self.assertEqual([t["state"] for t in plan["transitions"]], ["DIRECT"])
+
+    def test_a_single_channel_edition_when_no_two_channel_line_up_passes(self):
+        menu = self.menu_of([moment("A", 0, 2), moment("E", 0, 1)])          # A and E: both Alpha
+        self.assertEqual(menu["edition"]["min_channels"], 1)
+        codes, plan = self.faults(menu, self.form_ids(menu, "C01", ["C02"]))     # opener + 1 from its own channel
+        self.assertEqual(codes, set())
+        codes, plan = self.faults(menu, self.form_ids(menu, "C01", []))          # the opener alone: a valid SHAPE
+        self.assertNotIn("F_SHAPE", codes)                                        # (13.5 s: under 30 s finished)
+        self.assertEqual((plan["order"], plan["transitions"]), (["opener"], []))
+        self.assertIn("P_RUNTIME", codes)
+        codes, _ = self.faults(menu, self.form_ids(menu, "C01", ["C02", "C02"]))
+        self.assertIn("F_SHAPE", codes)                                           # a single edition takes 0 or 1
+
+    def test_must_fail_a_single_channel_shape_when_a_two_channel_plan_passes(self):
+        """MUST-FAIL: with a passing two-channel line-up on the menu, the opener alone, or the opener plus a clip
+        from its own channel, is refused (F_SHAPE / F_OTHER_CHANNEL), never planned."""
+        menu = self.menu_of([moment("A", 0, 2), moment("B", 0, 1), moment("E", 0, 1)])
+        self.assertEqual(menu["edition"]["min_channels"], 2)
+        alpha2 = next(c["id"] for c in menu["candidates"] if c["channel"] == "Alpha" and c["id"] != "C01")
+        self.assertIn("F_SHAPE", self.faults(menu, self.form_ids(menu, "C01", []))[0])
+        self.assertIn("F_OTHER_CHANNEL", self.faults(menu, self.form_ids(menu, "C01", [alpha2]))[0])
+        with self.assertRaises(F.FormInvalid):                                   # more than three: a failed plan
+            F.validate_form(self.form_ids(menu, "C01", ["C03", "C03", "C03", "C03"]), menu)
+
+    def test_the_edition_prefers_three_channels_and_none_without_a_passing_line_up(self):
+        menu = self.menu_of([moment(k, 0, 0) for k in "ABCDEF"])
+        self.assertEqual(menu["edition"]["min_channels"], 3)
+        self.assertEqual(len({menu["by_id"][i]["channel_id"] for i in menu["edition"]["example"]}), 3)
+        self.assertIsNone(self.menu_of([moment("A", 0, 2)])["edition"]["min_channels"])   # 13.5 s: nothing fits
+
+    def test_the_budget_told_up_front_matches_the_checks(self):
+        """The clips' total the prompt states (lo-hi) is where P_RUNTIME changes, for the closing lines it allows."""
+        menu = self.menu_of([moment("A", 0, 2), moment("B", 0, 1)])
+        b = F.budget(menu)
+        long_line = "Watch whether buyers come back before the next big policy decision lands here."   # 14 words
+        for total, line, want in ((b["hi"] + 0.6, long_line, True), (b["hi"] - 0.6, long_line, False),
+                                  (b["lo"] - 0.6, T.CLOSING, True), (b["lo"] + 0.6, T.CLOSING, False)):
+            m = copy.deepcopy(menu)
+            m["by_id"]["C01"]["duration"], m["by_id"]["C02"]["duration"] = total - 10.0, 10.0
+            codes, _ = self.faults(m, self.form_ids(m, "C01", ["C02"], closing=line))
+            self.assertEqual("P_RUNTIME" in codes, want, (total, line, codes))
 
 
 class Scripted:
