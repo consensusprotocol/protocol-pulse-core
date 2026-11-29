@@ -39,3 +39,30 @@ def child_env(base=None, **extra):
         env[k] = "http://127.0.0.1:9"
     env.update(extra)
     return env
+
+
+LOCAL_OLLAMA = ("127.0.0.1", 11434)
+
+
+def install_local_only(allow=LOCAL_OLLAMA):
+    """For the proof runs: every connection is blocked except to `allow` (the GPU0 Ollama); name lookups only for
+    127.0.0.1 / localhost. Everything else raises NetBlocked."""
+    real_connect, real_gai, real_cc = socket.socket.connect, socket.getaddrinfo, socket.create_connection
+
+    def connect(self, addr):
+        if isinstance(addr, tuple) and len(addr) >= 2 and (addr[0], addr[1]) == allow:
+            return real_connect(self, addr)
+        raise NetBlocked(f"{PREFIX}: socket.connect {addr!r} (only {allow} is allowed)")
+
+    def gai(host, *a, **k):
+        if host in ("127.0.0.1", "localhost"):
+            return real_gai("127.0.0.1", *a, **k)
+        raise NetBlocked(f"{PREFIX}: getaddrinfo {host!r}")
+    def cc(address, *a, **k):
+        if tuple(address[:2]) == allow:
+            return real_cc(address, *a, **k)
+        raise NetBlocked(f"{PREFIX}: create_connection {address!r} (only {allow} is allowed)")
+    install()
+    socket.socket.connect = connect
+    socket.getaddrinfo = gai
+    socket.create_connection = cc

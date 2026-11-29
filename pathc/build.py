@@ -405,6 +405,8 @@ def main(argv=None):
     ap.add_argument("--caches", default=None, help="the folder of STEP_A_CACHE / OUT_EDGE_CACHE / HOOK_CACHE")
     ap.add_argument("--lock-results", default="/home/ultron/protocol_pulse/data/lock_precheck/results")
     ap.add_argument("--build-no", type=int)
+    ap.add_argument("--allow-paid-director", action="store_true",
+                    help="the paid fallback director when the local one fails the plan gate; REFUSED in this assignment")
     a = ap.parse_args(argv)
     if os.path.exists(a.out) and os.listdir(a.out):
         print(f"REFUSED: {a.out} is not empty", file=sys.stderr)
@@ -456,9 +458,16 @@ def main(argv=None):
                     plan, dinfo = D.LocalDirector(lm).plan(prompt, set(meta))
                 record["local_model"] = {"evidence": lm.evidence, "calls": lm.calls, "cache_hits": lm.hits}
         except D.PlanInvalid as e:
-            result["yield"]["director"]["refused"] = 1
             record["director"] = {"status": "PLAN FAILURE", "faults": e.faults}
-            raise Abstain("director", "the director's plan is not valid: " + "; ".join(e.faults)[:400], V.FAIL)
+            try:                                   # the fallback, wired: the paid director, never in this assignment
+                D.PaidDirector(router=None, allow_paid=a.allow_paid_director)
+            except PermissionError as pe:
+                record["director"]["fallback"] = f"not called: {pe}"
+                result["yield"]["director"]["refused"] = 1
+                raise Abstain("director", "the director's plan is not valid (law L-l: a failed call, never a default): "
+                                          + "; ".join(e.faults)[:400], V.UNMEASURED)
+            raise Abstain("director", "the paid fallback director needs the live router, which this entry point does "
+                                      "not build (launcher-only)", V.UNMEASURED)
         record["director"] = {"status": "VALID", "plan": plan, "raw": dinfo.get("raw")}
         with open(os.path.join(a.out, "PLAN.json"), "w") as f:
             json.dump(plan, f, indent=1)
