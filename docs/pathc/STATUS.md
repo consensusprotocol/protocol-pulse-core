@@ -1,4 +1,4 @@
-STEP 6: IN PROGRESS (steps 4-6 written; mutation checks and the final regression next)
+DONE: steps 0-6; awaiting live eligibility decision by the execution owner
 
 # pp-pathc status log (newest last; all times ET)
 Line 1 is the one-line state. Nothing below it is the state.
@@ -75,3 +75,17 @@ Line 1 is the one-line state. Nothing below it is the state.
 - QUESTION: the live start and end messages need `run --telegram` on the one command; without it they are printed.
   Reading taken: an explicit flag is the only way no test can send (see the INCIDENT).
 - QUESTION: "run total <= $0.10" is read as this run's booked overshoots, this one included, at most $0.10.
+- 2026-11-29 16:28 ET STEP 6 DONE. Must-fail credit: 13 of 13 mutations killed (docs/pathc/MUTATIONS.md).
+- 2026-11-29 16:28 ET FINAL REGRESSION: pathc/tools/suites.sh, one file at a time, each judged by its exit code, network blocked:
+  60 of 60 files, 0 failing, 1,303 passed = pp-lean's 1,229 + this branch's 74 new tests
+  (docs/pathc/SUITES_FINAL.txt).
+- 2026-11-29 16:28 ET PUSH HELD: the credential scan (pathc/tools/credscan.py origin/pp-lean HEAD) found 0 findings in the history
+  delta, but 67 in the full tree to be pushed, all inherited from pp-lean: 34 relay-token lines (CONSTITUTION.md among
+  them), 23 assigned secrets (STRIPE_SETUP.md, docs/audits/*/AUDIT_PACKAGE.md, data/tweet_study/raw_tweets.json, ...),
+  6 OpenAI-style keys, 2 Google keys, 1 private-key block, 1 ElevenLabs key. The order holds the push on ANY finding.
+  Evidence (paths and pattern names only): /home/ultron/pp_pathc_out/CREDSCAN.txt.
+  SMALLEST OWNER DECISION: allow pushing pp-pathc with these inherited findings (they are on origin already), or
+  have them rotated and removed first.
+- Worktrees: /home/ultron/worktrees/pp-pathc (branch pp-pathc, local only), /home/ultron/worktrees/pp-baseline-1113
+  (detached at 877409bb2; read and replay only; clean). Outputs: /home/ultron/pp_pathc_out/. GPU0 left free (18 MiB,
+  no lease held, no model loaded).
