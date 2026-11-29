@@ -1,11 +1,15 @@
 """STEP 7: the candidate menu (pathc/menu.py), the fixed slot form (pathc/form.py), the ONE corrective round, and the
 must-fail for an out-of-menu id. Synthetic word-timed sources (test_pathc's world: 0.4 s a word); every model is a
 scripted stand-in; sockets blocked (conftest)."""
+import contextlib
 import copy
 import json
+import os
+import tempfile
 import unittest
 
 import eligibility as E
+from pathc import build as B
 from pathc import director as D
 from pathc import form as F
 from pathc import menu as MN
@@ -94,6 +98,149 @@ class TheMenu(unittest.TestCase):
         self.assertEqual(menu["removed"], {"the 12 h rule (C_AGE)": 1, "never reused (C_REUSE)": 1,
                                            "a known ad marker": 1, "a recorded picture ruling": 1})
         self.assertEqual(sorted(c["channel"] for c in menu["candidates"]), ["Alpha", "Epsilon"])
+
+
+class TheRecordedInputs(unittest.TestCase):
+    """The free recorded inputs: a variant id ('~trim', '~heard') belongs to its parent; a block removes on any overlap;
+    "picture checked" needs an OK ruling covering the WHOLE span; an ad read on any variant marks the parent."""
+
+    def write(self, d, name, obj):
+        path = os.path.join(d, name)
+        with open(path, "w") as f:
+            json.dump(obj, f)
+        return path
+
+    def test_variants_map_to_their_parent_and_the_rulings_apply(self):
+        import visual_pin as VP
+        ms = [moment(k, 0, 0) for k in "ABCDEF"]
+        srcs, meta = T.world()
+        base, _, _ = the_menu(ms)
+        span = {c["moment_id"]: (c["start"], c["end"]) for c in base["candidates"]}
+        ok_rec = {"version": VP.VERSION, "measured": True}
+        blocked = dict(ok_rec, test_block=True)
+
+        def layout_block(cur):                                  # the records come back from the file: match a field
+            return "ruling 93: a lower third" if cur.get("test_block") else None
+        a0, a1 = span["mA00"]
+        b0, b1 = span["mB00"]
+        c0, c1 = span["mC00"]
+        vis = {f"mA00~trim:{a0 - 1:.3f}-{a1 + 1:.3f}:{VP.VERSION}:x": ok_rec,           # covers A's whole span
+               f"mB00~heard:{b0 + 1:.3f}-{b0 + 2:.3f}:{VP.VERSION}:y": blocked,         # overlaps B: removes it
+               f"mC00:{c0 + 1:.3f}-{c1 - 1:.3f}:{VP.VERSION}:z": ok_rec,                # covers part of C only
+               f"mD00:{c0:.3f}-{c1:.3f}:visual-3:w": {"version": "visual-3", "measured": True}}   # old: no ruling
+        with tempfile.TemporaryDirectory() as d:
+            self.write(d, "VISUAL_CACHE.json", vis)
+            self.write(d, "step_a.json", {"mE00~trim:rules": {"view": "ad_read"}, "mE00:rules": {"view": "own"}})
+            orig_cur, orig_block = VP.current, VP.layout_block
+            VP.current, VP.layout_block = (lambda rec: rec), layout_block
+            try:
+                views, pics = MN.load_recorded(d, d, ms)
+            finally:
+                VP.current, VP.layout_block = orig_cur, orig_block
+        self.assertEqual(views["mE00"]["view"], "ad_read")
+        self.assertEqual(sorted(v for v, *_ in pics), ["vidA", "vidB", "vidC"])
+        menu = MN.build_menu(ms, srcs, meta, T.NOW, [], views, pics)
+        by = {c["moment_id"]: c for c in menu["candidates"]}
+        self.assertEqual(menu["removed"], {"a recorded picture ruling": 1, "a known ad marker": 1})
+        self.assertNotIn("mB00", by)
+        self.assertNotIn("mE00", by)
+        self.assertIn("picture checked", by["mA00"]["flags"])
+        self.assertNotIn("picture checked", by["mC00"]["flags"])
+        self.assertNotIn("picture checked", by["mD00"]["flags"])
+
+    def test_the_opener_prefilter_is_the_binding_rule_code(self):
+        menu, _, _ = the_menu()
+        for c in menu["candidates"]:
+            o = [f for f in __import__("pathc.checks", fromlist=["x"]).clip_rules("opener", c, T.NOW, [])
+                 if f["check"].startswith("O_")]
+            self.assertEqual(c["opener_ok"], not o, c["id"])
+            self.assertEqual(c["id"] in menu["opener_ids"], not o, c["id"])
+
+
+class TheBuildStep(unittest.TestCase):
+    """build.direct: the menu, the form, the one correction and the record, as build.main runs them."""
+
+    def run_direct(self, replies=None, model_factory=None, ms=None):
+        srcs, _ = T.world()
+        ms = ms if ms is not None else [moment(k, 0, 0) for k in "ABCDEF"]
+        p = {"moments": ms, "delivered": []}
+        story = {"story_id": "S-0000aaaa-1", "headline": "Bitcoin falls", "moment_ids": [m["moment_id"] for m in ms]}
+        record, result = {}, {"yield": {st: {"entered": 0, "refused": 0} for st in B.STAGES}}
+        d = tempfile.mkdtemp()
+        director = "local"
+        if replies is not None:
+            director = "recorded:" + os.path.join(d, "replies.json")
+            with open(director.split(":", 1)[1], "w") as f:
+                json.dump({"replies": replies}, f)
+        try:
+            out = B.direct(story, p, srcs, T.NOW, d, director, d, d, record, result, lambda *_: None,
+                           registry=T.REG, model_factory=model_factory)
+            return out, None, record, result, d
+        except B.Abstain as e:
+            return None, e, record, result, d
+
+    def menu(self):
+        return the_menu()[0]
+
+    def test_a_passing_form_is_the_plan_and_every_file_is_written(self):
+        out, e, record, result, d = self.run_direct([json.dumps(form(self.menu()))])
+        self.assertIsNone(e)
+        self.assertEqual(record["director"]["status"], "VALID")
+        self.assertEqual(record["director"]["calls"], 1)
+        self.assertEqual(record["menu"]["size"], 6)
+        self.assertEqual(sorted(os.listdir(d)), ["DIRECTOR_PROMPT.txt", "MENU.txt", "PLAN.json", "replies.json"])
+        self.assertEqual(len(out[0]["transitions"]), len(out[0]["order"]) - 1)
+        self.assertEqual(result["yield"]["director"], {"entered": 1, "refused": 0})
+
+    def test_a_form_still_failing_after_its_correction_is_hard_rejected_at_the_director(self):
+        over = json.dumps(form(self.menu(), joins=("REQUIRED_BRIDGE",), lines=(T.BRIDGE,)))
+        out, e, record, result, _ = self.run_direct([over, over])
+        self.assertIsNotNone(e)
+        self.assertEqual(B.classify(e), ("HARD_REJECTED", "director"))
+        import outcomes as O
+        self.assertEqual(O.plain_note("HARD_REJECTED", B.NOTE_STAGE[e.stage]),
+                         "Our director's plan still broke the video's rules after one correction, so the build stopped.")
+        self.assertEqual(record["director"]["rounds"]["calls"], 2)
+        self.assertEqual([[f["check"] for f in r] for r in record["director"]["rounds"]["faults"]],
+                         [["R4_ROOM"], ["R4_ROOM"]])
+        self.assertTrue(record["director"]["fallback"].startswith("not called"))
+        self.assertEqual(result["yield"]["director"], {"entered": 1, "refused": 1})
+
+    def test_a_malformed_form_is_indeterminate_at_the_director(self):
+        bad = form(self.menu())
+        bad["supporting"][0]["id"] = "C99"
+        out, e, record, _, _ = self.run_direct([json.dumps(bad)])
+        self.assertEqual(B.classify(e), ("INDETERMINATE", "director"))
+        self.assertEqual(record["director"]["status"], "PLAN FAILURE (a malformed form)")
+        self.assertEqual(record["director"]["rounds"]["calls"], 1)
+
+    def test_a_menu_without_three_channels_stops_at_the_pool(self):
+        out, e, record, _, _ = self.run_direct([], ms=[moment("A", 0, 0), moment("B", 0, 0)])
+        self.assertEqual(e.stage, "pool")
+        self.assertEqual(record["menu"]["channels"], 2)
+
+    def test_the_local_model_evidence_is_recorded_on_a_failed_plan(self):
+        over = json.dumps(form(self.menu(), joins=("REQUIRED_BRIDGE",), lines=(T.BRIDGE,)))
+
+        class Stub:
+            def __init__(self, log=None):
+                self.evidence, self.calls, self.hits, self.replies = [], 0, 0, [over, over]
+
+            @contextlib.contextmanager
+            def session(self):
+                self.evidence.append({"lease": "taken"})
+                try:
+                    yield self
+                finally:
+                    self.evidence.append({"release_all": "done"})
+
+            def ask_messages(self, messages, max_tokens, seed=7):
+                self.calls += 1
+                return self.replies.pop(0)
+        out, e, record, _, _ = self.run_direct(model_factory=Stub)
+        self.assertEqual(B.classify(e), ("HARD_REJECTED", "director"))
+        self.assertEqual(record["local_model"], {"evidence": [{"lease": "taken"}, {"release_all": "done"}],
+                                                 "calls": 2, "cache_hits": 0})
 
 
 class TheForm(unittest.TestCase):

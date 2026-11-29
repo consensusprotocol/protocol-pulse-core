@@ -248,14 +248,22 @@ class MenuDirector:
             rec["replies"].append(raw)
             try:
                 obj = json.loads(raw.strip()) if isinstance(raw, str) else None
-            except ValueError as e:
-                raise FormInvalid([f"attempt {attempt}: not JSON: {e}"]) from None
-            plan = validate_form(obj, menu)
+                plan = validate_form(obj, menu)
+            except (ValueError, FormInvalid) as e:
+                bad = e if isinstance(e, FormInvalid) else FormInvalid([f"attempt {attempt}: not JSON: {e}"])
+                bad.rec = rec
+                raise bad from None
             faults = check(plan)
             rec["faults"].append([{k: f.get(k) for k in ("check", "slot", "why")} for f in faults])
+            rec.setdefault("plans", []).append({"ids": plan["ids"], "alternate_ids": plan["alternate_ids"],
+                                                "transitions": plan["transitions"],
+                                                "closing_line": plan["closing_line"],
+                                                "dropped_alternates": plan["dropped_alternates"]})
             if not faults:
                 return plan, rec
             if attempt == 2:
-                raise D.PlanInvalid([f"the corrected form still fails: {f['check']}: {f['why']}" for f in faults])
+                bad = D.PlanInvalid([f"the corrected form still fails: {f['check']}: {f['why']}" for f in faults])
+                bad.rec = rec
+                raise bad
             messages += [{"role": "assistant", "content": raw}, {"role": "user", "content": feedback(faults)}]
         raise AssertionError("unreachable")

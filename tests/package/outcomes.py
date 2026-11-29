@@ -97,6 +97,10 @@ NOTES = {   # THE ACCEPTANCE TEST, item 2 (b) (orchestrator 08:50 ET Nov 24): ev
                                    "stopped without a decision.",
     ("INDETERMINATE", "line-ups"): "Our writers did not produce a usable plan for the video, so the build stopped "
                                    "without a decision.",
+    ("INDETERMINATE", "director plan"): "Our director did not return a usable plan for the video, so the build "
+                                        "stopped without a decision.",                     # path C (pathc/build.py)
+    ("HARD_REJECTED", "director plan"): "Our director's plan still broke the video's rules after one correction, so "
+                                        "the build stopped.",
     ("INDETERMINATE", "start"): "The build stopped before it finished, so nothing was decided.",
     ("BUDGET_STOPPED", "start"): "The day's spending limit had already been reached, so the build did not start.",
     ("BUDGET_STOPPED", "spend"): "The day's spending limit was reached before all the checks could run.",

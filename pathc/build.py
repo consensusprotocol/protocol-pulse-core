@@ -35,7 +35,7 @@ NO_LINE_FLAG = "No closing line: our writers did not produce one that adds value
 NO_ROOM_FLAG = "No closing line: the one host line this video has room for was needed for context."
 ET = ZoneInfo("America/New_York")
 STAGES = ("pool", "director", "plan gate", "clips", "lock", "package", "lines", "seal")
-NOTE_STAGE = {"pool": "pool", "director": "line-ups", "plan gate": "line-ups", "clips": "step A",
+NOTE_STAGE = {"pool": "pool", "director": "director plan", "plan gate": "line-ups", "clips": "step A",
               "lock": "lock pre-check", "package": "seal", "lines": "writes", "seal": "seal"}
 
 
@@ -429,8 +429,99 @@ def classify(exc):
     return ("INDETERMINATE" if exc.status == V.UNMEASURED else "HARD_REJECTED"), exc.stage
 
 
-def main(argv=None):
+def _fallback(record, allow_paid):
+    """The paid fallback director, wired and never called here: refused in this assignment, launcher-only otherwise."""
     from pathc import director as D
+    try:
+        D.PaidDirector(router=None, allow_paid=allow_paid)
+        record["director"]["fallback"] = ("not called: the paid fallback director needs the live router, which this "
+                                          "entry point does not build (launcher-only)")
+    except PermissionError as pe:
+        record["director"]["fallback"] = f"not called: {pe}"
+
+
+def direct(story, p, srcs, now, out, director, caches, bdir, record, result, log, allow_paid=False, registry=None,
+           model_factory=None):
+    """STEP 7: the story's candidate menu (pathc.menu), the director's slot form with its ONE corrective round
+    (pathc.form), and the plan. -> (plan, menu, meta, registry), or Abstain:
+    - the menu holds fewer than 3 channels or no opener-eligible candidate: "pool" (no video can be planned from it);
+    - a malformed form (an id not on the menu, an unknown state or shape): "director", UNMEASURED (a failed call);
+    - a form that still fails its deterministic checks after the one correction: "director", FAIL.
+    director: "local" (gemma3:27b under the GPU0 lease) or "recorded:<a file holding {"replies": [...]}>".
+    model_factory(log=...) builds the local model client (tests stub it); its lease and placement evidence is
+    recorded on every path, a failed plan included."""
+    import hashlib
+    from pathc import director as D
+    from pathc import form as F
+    from pathc import menu as MN
+    from pathc import pool as POOL
+    meta = source_meta(p["moments"], srcs)
+    by_mid = {m["moment_id"]: m for m in p["moments"]}
+    in_pool = [by_mid[x] for x in story.get("moment_ids") or [] if x in by_mid]
+    views, pictures = MN.load_recorded(bdir, caches, p["moments"])
+    menu = MN.build_menu(in_pool, srcs, meta, now, p["delivered"], views, pictures)
+    mtext = MN.menu_text(menu)
+    chans = len({c["channel_id"] for c in menu["candidates"]})
+    record.update(story=story["story_id"], menu={
+        "size": len(menu["candidates"]), "opener_ids": menu["opener_ids"], "channels": chans,
+        "removed": menu["removed"], "dropped": menu["dropped"], "in_pool_moments": len(in_pool),
+        "candidates": [{k: c[k] for k in ("id", "channel", "video_id", "start", "end", "duration", "flags",
+                                          "opener_ok", "opener_why", "text", "moment_id")}
+                       for c in menu["candidates"]]})
+    with open(os.path.join(out, "MENU.txt"), "w") as f:
+        f.write(mtext + "\n\nOPENER IDS: " + ", ".join(menu["opener_ids"]) + "\n")
+    log(f"  menu: {len(menu['candidates'])} candidate(s) on {chans} channel(s), {len(menu['opener_ids'])} "
+        f"opener-eligible; removed {json.dumps(menu['removed'])}")
+    if chans < POOL.MIN_CHANNELS or not menu["opener_ids"]:
+        raise Abstain("pool", f"the menu has {chans} channel(s) and {len(menu['opener_ids'])} opener-eligible "
+                              f"candidate(s): no video can be planned from it", V.FAIL)
+    prompt = F.prompt(story, menu, mtext, now)
+    record["prompt_sha256"] = hashlib.sha256(prompt.encode()).hexdigest()
+    with open(os.path.join(out, "DIRECTOR_PROMPT.txt"), "w") as f:
+        f.write(prompt)
+    log(f"  director (menu form): prompt {len(prompt)} chars")
+    result["yield"]["director"]["entered"] = 1
+    registry = POOL.registry() if registry is None else registry
+
+    def check(pl):
+        return F.plan_check(pl, menu, now, p["delivered"], registry)
+    try:
+        if director.startswith("recorded:"):
+            with open(director.split(":", 1)[1]) as f:
+                replies = json.load(f)["replies"]
+            plan, dinfo = F.MenuDirector(_Replayed(replies)).plan(prompt, menu, check)
+        else:
+            if model_factory is None:
+                from pathc.local_model import LocalModel as model_factory
+            lm = model_factory(log=log)
+            try:
+                with lm.session():
+                    plan, dinfo = F.MenuDirector(lm).plan(prompt, menu, check)
+            finally:                                # the lease and placement evidence, on a failed plan too
+                record["local_model"] = {"evidence": lm.evidence, "calls": lm.calls, "cache_hits": lm.hits}
+    except F.FormInvalid as e:
+        record["director"] = {"status": "PLAN FAILURE (a malformed form)", "faults": e.faults,
+                              "rounds": getattr(e, "rec", None)}
+        result["yield"]["director"]["refused"] = 1
+        _fallback(record, allow_paid)
+        raise Abstain("director", "the director's form is not valid (law L-l: a failed call, never a default): "
+                                  + "; ".join(e.faults)[:400], V.UNMEASURED)
+    except D.PlanInvalid as e:
+        record["director"] = {"status": "PLAN FAILURE (the corrected form still fails its checks)",
+                              "faults": e.faults, "rounds": getattr(e, "rec", None)}
+        result["yield"]["director"]["refused"] = 1
+        _fallback(record, allow_paid)
+        raise Abstain("director", "; ".join(e.faults)[:400], V.FAIL)
+    record["plain"] = plain_words(plan, menu)
+    log("  PLAN (plain words):\n" + "\n".join("    " + x for x in record["plain"]))
+    record["director"] = {"status": "VALID", "plan": plan, "calls": dinfo["calls"], "replies": dinfo["replies"],
+                          "faults": dinfo["faults"]}
+    with open(os.path.join(out, "PLAN.json"), "w") as f:
+        json.dump(plan, f, indent=1)
+    return plan, menu, meta, registry
+
+
+def main(argv=None):
     from pathc import pool as POOL
     import eligibility as E
     import outcomes as O
@@ -478,72 +569,11 @@ def main(argv=None):
     try:
         if story is None:
             raise Abstain("pool", "no story has usable moments from 3 channels and 30 s", V.FAIL)
-        from pathc import form as F
-        from pathc import menu as MN
         caches = a.caches or os.path.dirname(os.path.dirname(os.path.abspath(a.pool)))
         bdir = a.build_dir or os.path.dirname(os.path.abspath(a.pool))
-        meta = source_meta(p["moments"], srcs)
-        by_mid = {m["moment_id"]: m for m in p["moments"]}
-        in_pool = [by_mid[x] for x in story.get("moment_ids") or [] if x in by_mid]
-        views, pictures = MN.load_recorded(bdir, caches, p["moments"])
-        menu = MN.build_menu(in_pool, srcs, meta, now, p["delivered"], views, pictures)
-        mtext = MN.menu_text(menu)
-        chans = len({c["channel_id"] for c in menu["candidates"]})
-        record.update(story=story["story_id"], menu={
-            "size": len(menu["candidates"]), "opener_ids": menu["opener_ids"], "channels": chans,
-            "removed": menu["removed"], "dropped": menu["dropped"], "in_pool_moments": len(in_pool),
-            "candidates": [{k: c[k] for k in ("id", "channel", "video_id", "start", "end", "duration", "flags",
-                                              "opener_ok", "opener_why", "text", "moment_id")}
-                           for c in menu["candidates"]]})
-        with open(os.path.join(a.out, "MENU.txt"), "w") as f:
-            f.write(mtext + "\n\nOPENER IDS: " + ", ".join(menu["opener_ids"]) + "\n")
-        log(f"  menu: {len(menu['candidates'])} candidate(s) on {chans} channel(s), {len(menu['opener_ids'])} "
-            f"opener-eligible; removed {json.dumps(menu['removed'])}")
-        if chans < POOL.MIN_CHANNELS or not menu["opener_ids"]:
-            raise Abstain("pool", f"the menu has {chans} channel(s) and {len(menu['opener_ids'])} opener-eligible "
-                                  f"candidate(s): no video can be planned from it", V.FAIL)
-        prompt = F.prompt(story, menu, mtext, now)
-        record["prompt_sha256"] = __import__("hashlib").sha256(prompt.encode()).hexdigest()
-        with open(os.path.join(a.out, "DIRECTOR_PROMPT.txt"), "w") as f:
-            f.write(prompt)
-        log(f"  director (menu form): prompt {len(prompt)} chars")
-        result["yield"]["director"]["entered"] = 1
+        plan, menu, meta, registry = direct(story, p, srcs, now, a.out, a.director, caches, bdir, record, result, log,
+                                            allow_paid=a.allow_paid_director)
         writer_family = "gemma"
-        registry = POOL.registry()
-
-        def check(pl):
-            return F.plan_check(pl, menu, now, p["delivered"], registry)
-        try:
-            if a.director.startswith("recorded:"):
-                with open(a.director.split(":", 1)[1]) as f:
-                    replies = json.load(f)["replies"]
-                plan, dinfo = F.MenuDirector(_Replayed(replies)).plan(prompt, menu, check)
-            else:
-                from pathc.local_model import LocalModel
-                lm = LocalModel(log=log)
-                with lm.session():
-                    plan, dinfo = F.MenuDirector(lm).plan(prompt, menu, check)
-                record["local_model"] = {"evidence": lm.evidence, "calls": lm.calls, "cache_hits": lm.hits}
-        except F.FormInvalid as e:
-            record["director"] = {"status": "PLAN FAILURE (a malformed form)", "faults": e.faults}
-            result["yield"]["director"]["refused"] = 1
-            try:                                   # the fallback, wired: the paid director, never in this assignment
-                D.PaidDirector(router=None, allow_paid=a.allow_paid_director)
-            except PermissionError as pe:
-                record["director"]["fallback"] = f"not called: {pe}"
-            raise Abstain("director", "the director's form is not valid (law L-l: a failed call, never a default): "
-                                      + "; ".join(e.faults)[:400], V.UNMEASURED)
-        except D.PlanInvalid as e:
-            record["director"] = {"status": "PLAN FAILURE (the corrected form still fails its checks)",
-                                  "faults": e.faults}
-            result["yield"]["director"]["refused"] = 1
-            raise Abstain("plan gate", "; ".join(e.faults)[:400], V.FAIL)
-        record["plain"] = plain_words(plan, menu)
-        log("  PLAN (plain words):\n" + "\n".join("    " + x for x in record["plain"]))
-        record["director"] = {"status": "VALID", "plan": plan, "calls": dinfo["calls"], "replies": dinfo["replies"],
-                              "faults": dinfo["faults"]}
-        with open(os.path.join(a.out, "PLAN.json"), "w") as f:
-            json.dump(plan, f, indent=1)
         ver = V.Recorded(p["moments"], os.path.join(bdir, "step_a.json"), os.path.join(caches, "STEP_A_CACHE.json"),
                          os.path.join(caches, "OUT_EDGE_CACHE.json"), os.path.join(caches, "HOOK_CACHE.json"),
                          a.lock_results, srcs)

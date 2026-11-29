@@ -74,7 +74,9 @@ def recorded_views(step_a_path):
     out = {}
     for k, v in d.items():
         if isinstance(v, dict):
-            out.setdefault(k.split(":")[0], v)
+            mid = parent(k.split(":")[0])
+            if mid not in out or v.get("view") == "ad_read":       # a variant's ad read marks its parent (fail closed)
+                out[mid] = v
     return out
 
 
@@ -92,7 +94,7 @@ def recorded_pictures(visual_path, moments):
         parts = k.split(":")
         if len(parts) < 3 or not isinstance(rec, dict) or rec.get("version") != VP.VERSION or not rec.get("measured"):
             continue
-        v = vid.get(parts[0])
+        v = vid.get(parent(parts[0]))                             # a '~trim' / '~heard' variant: its parent's video
         try:
             a, b = (float(x) for x in parts[1].split("-"))
         except ValueError:
@@ -102,15 +104,14 @@ def recorded_pictures(visual_path, moments):
     return out
 
 
-def opener_ok(c):
-    why = []
-    if not SA.BITCOIN.search(c["text"]):
-        why.append("does not name Bitcoin")
-    ok, w = SA.opener("hook", c["text"], moments=True)
-    if not ok:
-        why.append(w)
-    if not E.ends_statement(c["last_word"]):
-        why.append("ends on a question")
+def parent(mid):
+    """A variant moment id ('<id>~trim', '<id>~heard') -> its parent moment's id."""
+    return str(mid).split("~")[0]
+
+
+def opener_ok(c, now, delivered=()):
+    """The binding opener rules themselves (checks.clip_rules for the opener slot, its O_* checks), never a copy."""
+    why = [f["why"] for f in CK.clip_rules("opener", c, now, delivered) if f["check"].startswith("O_")]
     return not why, why
 
 
@@ -162,9 +163,9 @@ def build_menu(moments, sources, meta, now, delivered=(), views=None, pictures=N
             flags.append(f"opens on '{first}'")
         if not E.ends_statement(c["last_word"]):
             flags.append("ends on a question")
-        if pic:
+        if any(r[1] <= c["start"] and c["end"] <= r[2] for r in pic):     # an OK ruling covering the whole span
             flags.append("picture checked")
-        ok, why_not = opener_ok(c)
+        ok, why_not = opener_ok(c, now, delivered)
         cands.append(dict(c, moment_id=m.get("moment_id"), flags=flags, opener_ok=ok, opener_why=why_not))
     cands.sort(key=lambda x: (str(x["channel"]).lower(), x["video_id"], x["start"]))
     for i, c in enumerate(cands, 1):
