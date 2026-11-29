@@ -102,6 +102,17 @@ def choose(now, since, delivered_paths, log):
     return None, trace
 
 
+def json_only(text):
+    """A writer's reply -> its one JSON object's text (markdown fences or words around it removed); unchanged when
+    there is no braces pair (then the form check refuses it as not JSON)."""
+    t = str(text or "")
+    if "```" in t:
+        parts = t.split("```")
+        t = max((x[4:] if x.startswith("json") else x for x in parts[1::2]), key=len, default=t)
+    a, b = t.find("{"), t.rfind("}")
+    return t[a:b + 1] if 0 <= a < b else t
+
+
 class RouterClient:
     """The paid director's client: MenuDirector's ask_messages over ONE router role (the conversation flattened into
     one prompt for the corrective round)."""
@@ -117,7 +128,7 @@ class RouterClient:
                 "\n\n--- ASSISTANT ---\n"
         r = self.router.call(self.role, prompt, max_tokens, seed, deadline_s=DIRECTOR_DEADLINE_S)
         self.backends.append(getattr(r, "backend", None))
-        return r.text
+        return json_only(r.text)
 
 
 def plan_story(pick, out, router_factory, log):
@@ -222,7 +233,7 @@ def main(argv=None):
     ap.add_argument("--build-no", type=int, default=None)
     a, _rest = ap.parse_known_args(argv)
     import lean.lean_ops as LO  # noqa: F401  (the launcher's DELIVERED list, when not given)
-    delivered_paths = a.delivered or [os.path.join(REPO, x) for x in LO.DELIVERED]
+    delivered_paths = a.delivered or [os.path.join(REPO, x) for x in LO.DELIVERED]   # the probe's default
     delivered_paths = [x if os.path.isabs(x) else os.path.join(REPO, x) for x in delivered_paths]
     now = datetime.now(timezone.utc)
     since = datetime.fromisoformat(a.since.replace("Z", "+00:00"))
@@ -270,7 +281,13 @@ def main(argv=None):
             log(f"PROBE: menu {rec['menu']}")
             rec["outcome"] = "PROBE"
             return 0
-        plan, menu, prec = plan_story(pick, out, lambda: router_for(a.routing), log)
+        try:
+            plan, menu, prec = plan_story(pick, out, lambda: router_for(a.routing), log)
+        except Exception as e:                    # noqa: BLE001  recorded as the build's one outcome, never hidden
+            rec["outcome"] = f"the plan step failed: {type(e).__name__}: {str(e)[:300]}"
+            log(rec["outcome"])
+            outcome(out, a.build_no, pick["story"], "INDETERMINATE", "director", rec["outcome"], log)
+            raise
         rec.update(prec)
         if plan is None:
             rec["outcome"] = "NO PLAN: " + "; ".join(d["status"] for d in prec["directors"]) if prec["directors"] \
