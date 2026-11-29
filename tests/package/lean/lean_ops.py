@@ -143,6 +143,7 @@ def env_instance(p, name, run_name, offline=False):
 
 def env_builder(p, run_name):
     return {"PP_SPEND_CEILING": "1", "PP_SPEND_RUN": run_name, "PYTHONPATH": os.path.join(HERE, "ceiling_site"),
+            "PP_OVERSHOOT_POLICY": "1",               # pp-pathc STEP 6: pipeline/overshoot.py (book a small overshoot)
             "PP_LOCK_PRECHECK_RESULTS": f"{p['lock']}/results",
             "PP_SCORER_VERDICTS": f"{p['scorer']}/verdicts/latest.json", **ceiling_env()}
 
@@ -596,6 +597,10 @@ class Ops:
         self._run = run or self._exec
         self.guard_argv = None                 # B3 (c): the detached guard's command (run sets it; tests replace it)
         self.window = None                     # B1 (c): (t0, t1) of the launch, for ingestion's separate report
+        self.telegram_test = False             # STEP 6: a dry run sends ONE start/end pair marked TEST only when set
+        self.sender = None                     # STEP 6: tests replace the delivery channel (controls.send)
+        self.preview = (None, None)            # STEP 6: (story, channel count) for the start message, when known
+        self.attempts = os.path.join(self.p["run"], "attempts")   # STEP 6: the daily attempt and the campaign
 
     def say(self, *a):
         self.out(" ".join(str(x) for x in a))
@@ -1327,6 +1332,22 @@ def run(o, build_no=172, deadline_s=DEADLINE_S, log=None):
                   f"restored (that run restores its own)")
             return 2
     o.run_lock = held
+    import controls as CT                               # STEP 6: the day's one attempt BEFORE anything that can pay
+    ceiling = float(os.environ.get(SC.CAP_ENV) or SC.CAP_USD)
+    day = CT.spend_day(datetime.fromtimestamp(t0, timezone.utc))
+    if not o.dry:
+        try:
+            CT.claim(o.attempts, build_no, ceiling)
+        except CT.Refused as e:
+            o.say(f"REFUSED: {e}: nothing started, nothing restored")
+            held.close()
+            return 2
+        o.say(f"  the spend day {day}'s one attempt claimed: {CT.attempt_path(o.attempts, day)}")
+    else:
+        o.say(f"  WOULD CLAIM the spend day {day}'s one attempt ({CT.attempt_path(o.attempts, day)}) and check the "
+              f"campaign (at most {CT.MAX_ATTEMPTS} attempts, ${CT.MAX_RESERVED_USD:.2f} of ceilings, a stop after "
+              f"{CT.SAME_STAGE_STOP} failures at one stage)")
+    _message(o, CT.start_message(build_no, o.preview[1], o.preview[0], deadline_s, ceiling, test=o.dry), "start")
     prev, rc, why = {}, 1, "an error"
 
     def on_signal(signum, frame):
@@ -1365,8 +1386,53 @@ def run(o, build_no=172, deadline_s=DEADLINE_S, log=None):
         finally:
             if not o.dry:
                 _mark(restored_marker(o.p, os.getpid()), why)
+            try:
+                _end(o, build_no, day, t0, rc, why)        # STEP 6: the attempt closed, the end message sent
+            except BaseException as e:                   # noqa: BLE001 (never blocks the next run's lock release)
+                o.say(f"  the end message or the attempt's close failed: {type(e).__name__}: {e}")
             if held is not None:                         # after the restore and its marker: the next run may start
                 held.close()
+
+
+def _message(o, text, what):
+    """STEP 6: a start or end message. Live: sent through the existing delivery channel (controls.send). A dry run
+    prints it, and sends it (marked TEST) only with --telegram-test."""
+    import controls as CT
+    if (o.dry and not o.telegram_test) or (o.sender is None and os.environ.get(CT.SEND_ENV) != "1"):
+        o.say(f"  WOULD SEND the {what} message (not sent: no --telegram{'-test' if o.dry else ''}):\n" + text)
+        return None
+    try:
+        mid = CT.send(text, o.sender)
+        o.say(f"  SENT the {what} message (Telegram {mid}){' (TEST)' if o.dry else ''}")
+        return mid
+    except Exception as e:                               # noqa: BLE001 (a message never stops a build or a restore)
+        o.say(f"  the {what} message was NOT sent: {type(e).__name__}: {str(e)[:200]}")
+        return None
+
+
+def _end(o, build_no, day, t0, rc, why):
+    """STEP 6: the end message (outcome, reserved, actual, the day's remaining ceiling, the video or the blocker) and,
+    live, the attempt's close (its outcome and stage in the campaign)."""
+    import controls as CT
+    import outcomes as OC
+    try:
+        st = SC.peek() if o.dry else SC.status()
+    except Exception as e:                               # noqa: BLE001 (an unreadable ledger is named, not hidden)
+        st = {"held": None, "spent": None, "room": None, "why": f"{type(e).__name__}: {e}"}
+    line = None
+    if not o.dry:
+        mine = [x for x in OC.lines() if x.get("build") == build_no and str(x.get("time") or "") >=
+                datetime.fromtimestamp(t0, timezone.utc).astimezone(OC.ET).isoformat(timespec="seconds")]
+        line = mine[-1] if mine else None
+    outcome = line["outcome"] if line else ("DRY RUN (nothing executed)" if o.dry else "INDETERMINATE")
+    stage = line.get("stage") if line else None
+    delivered = bool(line) and line.get("outcome") == "SEALED" and rc == 0
+    video = "delivered to the approval chat" if delivered else None
+    blocker = None if delivered else ((line or {}).get("note") or why)
+    if not o.dry:
+        CT.close(o.attempts, day, outcome, stage, st.get("held"), st.get("spent"))
+    _message(o, CT.end_message(build_no, outcome, stage, st.get("held"), st.get("spent"), st.get("room"), video,
+                               blocker, test=o.dry), "end")
 
 
 def detach(argv, p, entry=None):
@@ -1383,6 +1449,22 @@ def detach(argv, p, entry=None):
     print(f"LOG: {log}")
     print(f"  follow: tail -f {log}    stop it early: kill -TERM {child.pid} (it stops its stage and restores)")
     return 0
+
+
+def story_preview(pool_path, stories_path):
+    """STEP 6: path C's own free story pick (pathc.pool, no model) -> (headline, channel count) or (None, None)."""
+    try:
+        sys.path.insert(0, REPO)
+        from pathc import pool as POOL
+        import eligibility as E
+        pl = POOL.load_pool(pool_path)
+        srcs, _ = POOL.window_sources(pl["moments"], E.Context(pl["now"], POOL.registry()))
+        stories, _ = POOL.read_stories(stories_path, pl["moments"])
+        story, rows = POOL.pick_story(stories, pl["moments"], srcs, pl["now"], pl["delivered"])
+        row = next((r for r in rows if r.get("chosen")), None)
+        return (story["headline"], row["channels"]) if story and row else ("no eligible story", 0)
+    except Exception as e:                               # noqa: BLE001 (the message then says the build chooses)
+        return (None, None)
 
 
 def ceiling_from_args(a):
@@ -1419,13 +1501,27 @@ def main(argv=None):
                     help=f"E: a ONE-BUILD reservation ceiling for the day's one ledger (default: spend_ceiling's "
                          f"${SC.CAP_USD:.2f}), at most ${SC.CAP_SANITY_USD:.2f}; passed to the builder, the lock service "
                          f"and the renderer, and recorded in the launch record and the outcome line")
+    ap.add_argument("--telegram-test", action="store_true",
+                    help="STEP 6: with run --dry-run, SEND the start and end messages once, marked TEST")
+    ap.add_argument("--telegram", action="store_true",
+                    help="STEP 6: a live run sends its start and end messages (without it they are only printed)")
+    ap.add_argument("--pool", help="STEP 6: a pool (inputs.json) to name the story and its channels at the start")
+    ap.add_argument("--stories", help="STEP 6: the stories file for --pool")
     raw = list(sys.argv[1:] if argv is None else argv)
     a = ap.parse_args(raw)
+    if a.telegram_test and not (a.what == "run" and a.dry_run):
+        print("REFUSED: --telegram-test is for run --dry-run only")
+        return 2
     why = ceiling_from_args(a)
     if why:
         print(f"REFUSED: {why}: nothing done")
         return 2
     o = Ops(a.dry_run)
+    o.telegram_test = a.telegram_test
+    if a.what == "run" and ((a.dry_run and a.telegram_test) or (a.telegram and not a.dry_run)):
+        os.environ["PP_LAUNCHER_TELEGRAM"] = "1"         # controls.send refuses without it
+    if a.pool and a.stories:
+        o.preview = story_preview(a.pool, a.stories)
     if a.what == "snapshot":
         print(json.dumps(snapshot(), indent=1))
         return 0

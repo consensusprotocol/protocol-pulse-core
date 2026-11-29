@@ -881,6 +881,8 @@ class TheExitPaths(Base):
                                                                   and 0)):
                 o = LO.Ops(False, run=run, out=said.append, p=self.p)
                 o.guard_argv = lambda pid, st, dl: ["true"]
+                o.attempts = tempfile.mkdtemp(dir=self.d)   # pp-pathc STEP 6: one attempt a spend day; this test's
+                o.sender = lambda text: 1                   # two runs are two spend days (and no message is sent)
                 LO.run(o, 172, 6000)
             self.assertEqual(rs.call_count, 1, build_rc)
             self.assertTrue(any("RUN ENDING" in x for x in said))

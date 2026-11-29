@@ -825,6 +825,7 @@ class Router:
         #   money (list.append: one per refusal, from any worker thread); a build records them as work left undone
         self.completion_reserve_usd = 0.0         # LEAN (5): what a SPECULATIVE paid call must leave under limit_usd
         #   (the money one package needs to finish: package.completion_reserve); 0 (the default): no reserve, as before
+        self.overshoot_booked = 0.0               # pp-pathc STEP 6: this run's booked overshoots (pipeline/overshoot.py)
         self.completing = False                   # LEAN (5): True while a line-up that passed its clips-alone verdict is
         #   being finished (package._build): its calls may spend the reserve; every other call must leave it
         self.reserve_refused = []                 # LEAN (5): the back-end of every call refused ONLY by the reserve (a
@@ -1185,9 +1186,27 @@ class Router:
                 #   bill above what was RESERVED for the call trips too (a vision reply's usage runs past its output
                 #   cap, so its bill is a small share of the list price of its usage and the first test never fires)
                 if self.ceiling and bill is not None and _num(held) and bill > float(held) + 1e-9 and not d.get("stop"):
-                    d["stop"] = {"why": f"a {backend.name} call billed ${bill:.4f}, above its ${float(held):.4f} "
-                                        f"reservation ({role})", "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-                                 "key": key}                     # R1: counted as billed, and no further paid call
+                    book, why_book = False, "the overshoot policy is off"
+                    import overshoot as OS                       # pp-pathc STEP 6: book a small overshoot from the
+                    if OS.enabled():                             # contingency inside the ceiling, or stop as before
+                        held_after = sum(float(x) for x in d["reserved"].values())
+                        spent_after = self._basis_total(d) + bill
+                        book, why_book = OS.decide(bill, float(held), self.overshoot_booked, spent_after, held_after,
+                                                   self.limit_usd, 0.0 if self.completing else
+                                                   max(0.0, float(self.completion_reserve_usd or 0.0)))
+                    rec_ = {"at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "backend": backend.name,
+                            "role": role, "billed": round(bill, 6), "reserved": round(float(held), 6),
+                            "booked": book, "why": why_book, "key": key}
+                    d.setdefault("overshoots", []).append(rec_)
+                    if book:
+                        self.overshoot_booked = round(self.overshoot_booked + bill - float(held), 6)
+                        self.notices.append(f"OVERSHOOT BOOKED: {backend.name} {why_book}")
+                    else:
+                        d["stop"] = {"why": f"a {backend.name} call billed ${bill:.4f}, above its ${float(held):.4f} "
+                                            f"reservation ({role})" + (f"; the overshoot policy: {why_book}"
+                                                                       if OS.enabled() else ""),
+                                     "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                                     "key": key}                 # R1: counted as billed, and no further paid call
                 if (over_list or over_held) and not (d.get("reserve_tripped") or {}).get(backend.name):
                     trip = {"at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "role": role,
                             "billed": round(bill, 6), "list": round(usd, 6),
