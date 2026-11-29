@@ -1,4 +1,4 @@
-STEP 2: IN PROGRESS (baseline: run pinned_20261113_211048, pin 0c68b589; replay offline next)
+STEP 3: IN PROGRESS (path C: story-first entry point; STEP 2 DONE, baseline 0c68b589 replayed offline: REPRODUCED)
 
 # pp-pathc status log (newest last; all times ET)
 Line 1 is the one-line state. Nothing below it is the state.
@@ -22,4 +22,10 @@ Line 1 is the one-line state. Nothing below it is the state.
 - QUESTION: the order calls visual_pin.py FORMAT "the renderer's own fetch path". In the code, the renderer (run_fresh
   --pinned -> pinned.prepare:278) fetches with select_passages._download_window, and visual_pin.fetch is the
   builder's contact-sheet fetch. Reading taken: both were run through their own code.
-
+- 2026-11-29 14:58 ET STEP 2 DONE. The baseline is run pinned_20261113_211048 (pin 0c68b589, release 3395c61fa, built by
+  pp-selectid 912370bf). Replayed offline in the detached worktree pp-baseline-1113 (877409bb2), with no network and
+  /home/ultron read-only. Result: REPRODUCED, every stage and verdict, $0; the seal is refused by law L-j (replayed
+  verdicts are never deliverable). It failed to replay at first because the old driver reads today's adapter (rulings
+  76 + 77) and today's scorer code; run 2 pins both to their 13 Nov versions. UNRESOLVED: the code fingerprint.
+  UNMEASURED: the render, and the re-seal. The main difference from today: all three approved clips were 21.6-67.6 h
+  old at the build, and today's 12 h rule expires them. Report: docs/pathc/BASELINE_1113.md.
