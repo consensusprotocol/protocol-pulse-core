@@ -1,4 +1,4 @@
-DONE: step 7; director plan fails runtime twice
+STEP 8: IN PROGRESS (owner directive 29 Nov 17:34 ET: one live path C run; step 7 closed at bf8d9502c)
 
 # pp-pathc status log (newest last; all times ET)
 Line 1 is the one-line state. Nothing below it is the state.

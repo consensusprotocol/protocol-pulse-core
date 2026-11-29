@@ -115,7 +115,7 @@ def opener_ok(c, now, delivered=()):
     return not why, why
 
 
-def build_menu(moments, sources, meta, now, delivered=(), views=None, pictures=None):
+def build_menu(moments, sources, meta, now, delivered=(), views=None, pictures=None, window_h=None):
     """-> {"candidates": [...], "opener_ids": [...], "removed": {reason: count}, "dropped": [(moment, why)]}.
     moments: the story's IN-POOL moments (stale and delivered included, so the rules' removals are counted)."""
     views, pictures = views or {}, pictures or []
@@ -135,7 +135,7 @@ def build_menu(moments, sources, meta, now, delivered=(), views=None, pictures=N
             removed["the same span as another moment's"] = removed.get("the same span as another moment's", 0) + 1
             continue
         seen.add(span)
-        fails = CK.clip_rules("support", c, now, delivered)
+        fails = CK.clip_rules("support", c, now, delivered, window_h=window_h)
         codes = {f["check"] for f in fails}
         a = views.get(m.get("moment_id")) or {}
         if "C_AGE" in codes:

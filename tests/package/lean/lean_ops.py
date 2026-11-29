@@ -79,7 +79,8 @@ TEST_ONLY_ENV = ("PP_SPEND_LEDGER_DIR", "PP_SPEND_PROD_BUILDER", "PP_SPEND_PROD_
                  "PP_SPEND_ONE_WAIT_S", "PP_SPEND_LOCK_WAIT_S", "PP_VOICE_CHAR_CAP", "PP_LEAN_RUN")   # never in a live run
 ASSETS = os.path.join(REPO, "docs", "audits", "lean", "ops172", "ASSETS.json")   # B3 (a): the render's untracked files
 INGEST_DB = os.path.join(WORKTREES, "pp-ingest", "data", "editorial", "ingest", "queue.sqlite")   # B1 (c): read only
-DRIVER = "tests/package/proof_ledger.py"
+DRIVER = "pathc/live.py"          # STEP 8 (owner, 29 Nov 17:34 ET): path C chooses, the lean driver builds what it chose
+PATHC_BRANCH = "pp-pathc"        # STEP 8: commits local, the push HELD by the same order
 SINCE = "2026-11-13T03:01:09Z"
 DELIVERED = tuple("tests/package/proof/" + x for x in (
     "fresh_20261112_050611/MOMENTS_PIN.json", "fresh_20261112_050611/MOMENTS_PIN_LY.json",
@@ -756,10 +757,11 @@ def preconditions(o, run_name, launch=True, t0=None, deadline_s=None):
     found = SC.production_running()
     ok &= check("no production build or render running (B1)", not found, f"running: {found[:3]}" if found else
                 f"none of {', '.join(SC.PRODUCTION_RUNS)} outside this launcher", out)
-    h, r = head_pushed(REPO, BUILDER_BRANCH)
-    clean, bad = tree_clean(REPO, ["pipeline", "tests"])
-    ok &= check("pp-lean clean and pushed", clean and h and h == r, f"HEAD {h[:12]} origin {str(r)[:12]}"
-                + (f"; not clean: {bad[:5]}" if not clean else ""), out)
+    h = sh(["git", "-C", REPO, "rev-parse", "HEAD"])[1].strip()       # STEP 8: committed on pp-pathc; NOT pushed
+    b = sh(["git", "-C", REPO, "rev-parse", f"refs/heads/{PATHC_BRANCH}"])[1].strip()   # (the owner's order: commits
+    clean, bad = tree_clean(REPO, ["pipeline", "tests", "pathc"])                       # local, no push)
+    ok &= check("pp-pathc clean and committed (push HELD by the owner's STEP 8 order)", clean and h and h == b,
+                f"HEAD {h[:12]} {PATHC_BRANCH} {b[:12]}" + (f"; not clean: {bad[:5]}" if not clean else ""), out)
     h2, r2 = head_pushed(RELEASE_WT, RELEASE_BRANCH)
     clean2, bad2 = tree_clean(RELEASE_WT, ["pipeline", "scripts"])
     ok &= check("lean-release clean and pushed", clean2 and h2 and h2 == r2, f"HEAD {h2[:12]} origin {str(r2)[:12]}"
@@ -1196,7 +1198,7 @@ def launch(o, build_no=172, deadline_s=DEADLINE_S, why="the owner's build 172 (l
     rc = o.do(["timeout", "--signal=TERM", "--kill-after=10", f"{max(1, int(left))}",
                *in_ns(p, "render", ["bash", "-c", 'cd pipeline && exec python3 -c "$0" "$@"', DELIVER,
                                      run_dir or "<the render's run dir>",
-                                     f"LEAN BUILD {build_no}: EXPERIMENTAL (pp-lean / lean-release)"], td)],
+                                     f"PATH C BUILD {build_no}: EXPERIMENTAL (pp-pathc / lean-release), FOR OWNER REVIEW"], td)],
               env=renv, timeout=left, log=os.path.join(p["logs"], f"{build_id}.delivery.log"),
               what=f"the delivery (the time left: {left:.0f} s)")
     record["stages"]["delivery"] = {"exit": rc, "seconds": round(o.clock() - td_, 1)}
@@ -1347,7 +1349,8 @@ def run(o, build_no=172, deadline_s=DEADLINE_S, log=None):
         o.say(f"  WOULD CLAIM the spend day {day}'s one attempt ({CT.attempt_path(o.attempts, day)}) and check the "
               f"campaign (at most {CT.MAX_ATTEMPTS} attempts, ${CT.MAX_RESERVED_USD:.2f} of ceilings, a stop after "
               f"{CT.SAME_STAGE_STOP} failures at one stage)")
-    _message(o, CT.start_message(build_no, o.preview[1], o.preview[0], deadline_s, ceiling, test=o.dry), "start")
+    _message(o, CT.start_message(build_no, o.preview[1], o.preview[0], deadline_s, ceiling, test=o.dry,
+                                 window_h=o.preview[2] if len(o.preview) > 2 else None), "start")
     prev, rc, why = {}, 1, "an error"
 
     def on_signal(signum, frame):
@@ -1451,6 +1454,23 @@ def detach(argv, p, entry=None):
     return 0
 
 
+def live_preview():
+    """STEP 8: path C's free pick on the FRESH pool (pathc.live.choose: the ledger read as the build reads it, no model,
+    no paid call) -> (headline, channel count, the window used in hours), or (None, None, None)."""
+    try:
+        sys.path.insert(0, REPO)
+        from pathc import live as LV
+        now = datetime.now(timezone.utc)
+        pick, trace = LV.choose(now, datetime.fromisoformat(SINCE.replace("Z", "+00:00")),
+                                [os.path.join(REPO, x) for x in DELIVERED], lambda *_: None)
+        if pick is None:
+            return ("no eligible story at 12, 24, 48 or 72 h", 0, None)
+        row = next(r for r in LV.pick_rows(trace, pick) if r.get("chosen"))
+        return (pick["story"].get("headline"), row["channels"], pick["hours"])
+    except Exception:                                    # noqa: BLE001 (the message then says the build chooses)
+        return (None, None, None)
+
+
 def story_preview(pool_path, stories_path):
     """STEP 6: path C's own free story pick (pathc.pool, no model) -> (headline, channel count) or (None, None)."""
     try:
@@ -1522,6 +1542,8 @@ def main(argv=None):
         os.environ["PP_LAUNCHER_TELEGRAM"] = "1"         # controls.send refuses without it
     if a.pool and a.stories:
         o.preview = story_preview(a.pool, a.stories)
+    elif a.what == "run":                                # STEP 8: the fresh pool's story, channels and window
+        o.preview = live_preview()
     if a.what == "snapshot":
         print(json.dumps(snapshot(), indent=1))
         return 0

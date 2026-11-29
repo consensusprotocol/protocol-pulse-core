@@ -151,11 +151,13 @@ def clear_campaign_stop(d, by, why):
         lk.close()
 
 
-def start_message(build_no, channels, story, deadline_s, ceiling_usd, test=False):
+def start_message(build_no, channels, story, deadline_s, ceiling_usd, test=False, window_h=None):
     lines = ([TEST_MARK] if test else []) + [
         f"PULSE CHECK build {build_no}: STARTED",
         f"Story: {story or 'chosen by the build (before any paid call)'}",
         f"Channels in the story's pool: {channels if channels is not None else 'counted by the build'}",
+        *([f"Source window used: {float(window_h):g} h (the narrowest of 12/24/48/72 h with an eligible story)"]
+          if window_h is not None else []),
         f"Deadline: {deadline_s} s",
         f"Ceiling: ${float(ceiling_usd):.2f} (the spend day's reservation limit)"]
     return "\n".join(lines)

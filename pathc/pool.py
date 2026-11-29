@@ -107,9 +107,9 @@ def read_stories(path, moments):
     return PK.in_pool_ids(stories, pool), rec
 
 
-def fresh(m, now):
+def fresh(m, now, window_h=None):
     age = E.age_hours(m.get("published_at"), now)
-    return age is not None and 0 <= age <= WINDOW_H
+    return age is not None and 0 <= age <= (WINDOW_H if window_h is None else window_h)
 
 
 def delivered_overlap(m, delivered):
@@ -123,14 +123,18 @@ def delivered_overlap(m, delivered):
     return False
 
 
-def pick_story(stories, moments, sources, now, delivered=()):
+def pick_story(stories, moments, sources, now, delivered=(), min_channels=None, window_h=None):
     """(a): the first story whose usable moments (fresh, never delivered, on a loaded window) span >= MIN_CHANNELS
-    channels and >= MIN_CLIP_S s -> (story or None, rows). Each row says why a story was or was not taken."""
+    channels and >= MIN_CLIP_S s -> (story or None, rows). Each row says why a story was or was not taken.
+    min_channels / window_h: STEP 8's owner revisions (pathc/live.py asks 3, then 2, then 1 channel(s), and each window
+    of OWNER_WINDOWS_H); the defaults are the old rules."""
+    MIN_CHANNELS = globals()["MIN_CHANNELS"] if min_channels is None else min_channels    # noqa: N806
     by_id = {m["moment_id"]: m for m in moments}
     rows, chosen = [], None
     for s in stories:
         ms = [by_id[x] for x in s.get("moment_ids") or [] if x in by_id]
-        ok = [m for m in ms if m.get("source_key") in sources and fresh(m, now) and not delivered_overlap(m, delivered)]
+        ok = [m for m in ms if m.get("source_key") in sources and fresh(m, now, window_h) and
+              not delivered_overlap(m, delivered)]
         chans = {m.get("channel_id") for m in ok}
         secs = round(sum(float(m.get("duration_s") or (m["end"] - m["start"])) for m in ok), 2)
         row = {"story_id": s["story_id"], "headline": s.get("headline"), "in_pool": len(ms), "usable": len(ok),

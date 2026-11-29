@@ -63,11 +63,13 @@ def signoff_text(channels):
     return f"Clips today from {joined}."
 
 
-def clip_rules(slot, c, now, delivered):
+def clip_rules(slot, c, now, delivered, window_h=None):
+    """window_h: STEP 8's owner revision 1 (the window the live run used, at most 72 h); default the 12 h rule."""
     out = []
+    limit = WINDOW_H if window_h is None else window_h
     age = E.age_hours(c.get("published_at"), now)
-    if age is None or age < 0 or age > WINDOW_H:
-        out.append(fail("C_AGE", slot, f"source age {age} h at the build (at most {WINDOW_H} h)"))
+    if age is None or age < 0 or age > limit:
+        out.append(fail("C_AGE", slot, f"source age {age} h at the build (at most {limit} h)"))
     for d in delivered or ():
         try:
             if d.get("video_id") == c["video_id"] and float(d["start"]) < c["end"] and c["start"] < float(d["end"]):

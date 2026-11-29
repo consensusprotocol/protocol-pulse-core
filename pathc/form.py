@@ -65,14 +65,17 @@ class FormInvalid(D.PlanInvalid):
     pass
 
 
-def prompt(story, menu, menu_text, now):
+def prompt(story, menu, menu_text, now, min_channels=3):
+    rules = RULES if min_channels == 3 else RULES.replace(
+        "the video needs at least 3\n   different channels in total",
+        f"the video needs at least {min_channels}\n   different channel(s) in total (the story has no more)")
     return "\n\n".join([
         "TASK. You are the director of one Protocol Pulse \"Pulse Check\": a 30-45 second video about ONE Bitcoin news "
         "story, made of short clips of other channels' own words and as little host voice-over as possible. Software "
         "already cut every usable clip into the MENU below (whole sentences, 8-25 s each). You choose clips by id and "
         "fill the form; software checks every rule and verifies every clip.",
         "TONE. Factual, plain and confident. Never guess.",
-        RULES,
+        rules,
         f"THE STORY: {story['headline']}\nTHE BUILD TIME: {now.isoformat(timespec='seconds')}",
         "THE MENU (id | channel | seconds | flags | the words):\n" + menu_text,
         "OPENER IDS (only these may open): " + (", ".join(menu["opener_ids"]) or "NONE"),
@@ -84,8 +87,9 @@ def prompt(story, menu, menu_text, now):
         "OUTPUT. ONE JSON object and nothing else, with exactly the keys of the example: development, why_it_matters, "
         "opener {id, alternates}, supporting [{id, alternates}, {id, join {state, line}, alternates}, ...], "
         "closing_line.",
-        "REMINDER. Menu ids only; the opener from the OPENER IDS; 2 or 3 supporting clips from other channels; 3 "
-        "channels; 30-34 s of clips; one join state for each supporting clip after the first; JSON only."])
+        "REMINDER. Menu ids only; the opener from the OPENER IDS; 2 or 3 supporting clips from other channels; "
+        f"{min_channels} channel(s) at least; 30-34 s of clips; one join state for each supporting clip after the "
+        "first; JSON only."])
 
 
 def _ids(x, where, faults):
@@ -187,7 +191,7 @@ def validate_form(obj, menu):
             "rule_faults": rule, "dropped_alternates": dropped}
 
 
-def plan_check(plan, menu, now, delivered, registry):
+def plan_check(plan, menu, now, delivered, registry, min_channels=None, window_h=None):
     """The deterministic checks of the form's OWN picks (free) -> [faults]: clip rules, channels, overlap, clips >= 30 s,
     30-45 s with every planned line and the sign-off, R4's share, R4's room, and every line's rules."""
     by_id = menu["by_id"]
@@ -195,7 +199,7 @@ def plan_check(plan, menu, now, delivered, registry):
     names = CK.channel_names(registry)
     faults = list(plan.get("rule_faults") or [])            # the form's own rule faults: the opener, the channels
     for s, c in play:
-        faults += CK.clip_rules(s, c, now, delivered)
+        faults += CK.clip_rules(s, c, now, delivered, window_h=window_h)
     lines = []
     for i, t in enumerate(plan["transitions"]):
         if t["state"] in (TR.OPTIONAL, TR.REQUIRED) and t["vo"]:
@@ -210,7 +214,12 @@ def plan_check(plan, menu, now, delivered, registry):
     so = CK.signoff_text([c["channel"] for _, c in play])
     sec, basis = CK.vo_seconds(so)
     lines.append({"slot": "signoff", "text": so, "seconds": sec, "basis": basis})
-    faults += CK.package_rules(play, lines, CK.runtime_of(play, lines))
+    pk = CK.package_rules(play, lines, CK.runtime_of(play, lines))
+    if min_channels is not None:                     # STEP 8's owner revision 2: the channels the story was picked at
+        n = len({c["channel_id"] for _, c in play})
+        pk = [f for f in pk if f["check"] != "P_CHANNELS"] + \
+            ([CK.fail("P_CHANNELS", None, f"{n} channel(s), at least {min_channels}")] if n < min_channels else [])
+    faults += pk
     sup = [c["channel_id"] for _, c in play[1:]]
     room = max(sum(1 for x, y in zip(sup, sup[1:]) if x != y), 1)
     used = sum(1 for x in lines if x["slot"] != "signoff")
