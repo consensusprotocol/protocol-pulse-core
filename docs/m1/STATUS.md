@@ -1,4 +1,4 @@
-STEP 7: THE RESUME (build 178) launching at 16:35 ET: the stops cleared by the execution owner's order, the preconditions shown, --ceiling-usd 4.00, one further recorded override; result pending
+BLOCKED: the launcher's campaign: "its reservation ceilings would total $11.00, above $10.50" (attempts 176 $1.50, 177 $5.00, 178 $4.00), so no build 179 can start; build 178's failed component (the builder's yt-dlp had no cookies: "Sign in to confirm you're not a bot") is fixed and shown (pp-m1 cd1941b71); mp4: none; length: none; channels: Simply Bitcoin, Stephan Livera, Swan Bitcoin; ages 22.8 / 28.0 / 30.0 h; spend today $0.2997 actual / $0.0000 held; owner decision: let the m1 campaign count a spend day's ceiling once (or raise $10.50) and allow one more override for build 179 at --ceiling-usd 5.00
 
 # Milestone 1: status
 
@@ -262,3 +262,37 @@ After the change: tests/m1 55 passed (mutations MA-MF all KILLED).
        223.26-238.92: the manifest's words == the request's == the entry's, outcome no_difference, decoder 9326604699a7
        (lock_precheck.latest on the service's own results) -> OK
 4. The command: cd /home/ultron/worktrees/pp-m1 && python3 -B m1/launch.py run --build-no 178 --manifest docs/m1/MANIFEST_TODAY.json --window-h 48 --deadline-s 7200 --ceiling-usd 4.00 --owner-override "the execution owner under PBX's order of 2 Dec 15:53 ET: resume from the lock, one further override for today" --telegram
+
+## Build 178 and the stop (16:53 ET)
+- Launched 16:35:55 ET (--ceiling-usd 4.00; the override on ATTEMPT_2026-12-01.override.178.json); Telegram START 68609,
+  END 68610; the ledger at init: spent $0.0443, room $3.9557; the build ran to HARD_REJECTED at the clips stage; no pin,
+  no render; production as before; the restore found no reservation of a stopped process (nothing to settle).
+- THE LOCK (lockcheck.log): request .1: the opener XqjS9fGZz2c 63.690-71.550 no_difference (its second listen, the run's
+  first paid call), clips 1 and 2 no_difference (reused); .2: the opener's alternate 191.881-196.781 no_difference, clip
+  2's alternate 1 546.270-563.760 no_difference; .3: clip 2's alternate 2. Every lock answer the next run needs stands.
+- ROUND 0 (the clips stage): the opener and clip 2 UNMEASURED: CalledProcessError from the builder's own second listen,
+  transcript_truth.audio_window (pipeline/transcript_truth.py:77: "yt-dlp -q --no-playlist -f bestaudio
+  --download-sections *59.69-73.05 --force-keyframes-at-cuts ...", check=True, by name, NO cookies). The same command by
+  hand at 16:47 ET (/home/ultron/.local/bin/yt-dlp 2026.08.19): "ERROR: [youtube] XqjS9fGZz2c: Sign in to confirm you're
+  not a bot. Use --cookies-from-browser or --cookies for the authentication." (HlJtscjvZqc downloaded on that try: the
+  check is intermittent). The release's own downloader passes the cookies and was not refused.
+- ROUNDS 1-2: the opener's alternate passed; clip 2's alternates d68a1061 and 2b9f5037 (Swan's "suppose Bitcoiners agree
+  to a hard cutoff" scenario) both FAILED step A: NOT_OWN_SINCERE (xai:grok-4.20-0309-reasoning); the 2 replacement
+  rounds spent: HARD_REJECTED at clips. Those two alternates cannot stand in for clip 2 (a measured verdict).
+- THE FIX, one component (pp-m1 cd1941b71, m1/launch.py ytdlp_shim): the build stage's PATH starts with RUN/bin/yt-dlp,
+  the private downloader by its explicit path (2026.10.21) with a fresh copy of the cookies for each call (the live
+  file only read; yt-dlp writes its jar into the call's own copy). Test (tests/m1 61 passed). Shown on the real data,
+  download only: transcript_truth.audio_window through it fetched all 8 manifest windows (the opener's 63.69-71.55 in
+  5 s, 13.36 s of audio; /home/ultron/pp_m1_out/step9/truth_shim_215023/).
+- SPEND (/home/ultron/pp_spend/SPEND_D20261201.json): $0.299675 spent (vendor-reported $0.21519317), $0.000000 held, 28
+  calls, no stop; build 178 added $0.255336.
+- THE STOP: the campaign (tests/package/lean/controls.py why_not) sums each attempt's ceiling: $1.50 + $5.00 + $4.00 =
+  $10.50, its maximum (MAX_RESERVED_USD): any further attempt is refused ("$11.00, above $10.50" for $0.50). The
+  execution owner's order allowed one further attempt inside that maximum; build 178 was it.
+- READY TO RESUME (nothing to redo): the footage in the lock service's work folders; the lock answers of the opener and
+  both clips stand (reused at no cost); the builder's downloader fixed; the 48 h window holds to Thu 3 Dec 07:03 ET;
+  today's spend day ends 21:10 ET (a 7200 s run must start by 19:10 ET).
+- THE SMALLEST OWNER DECISION: allow build 179: (1) the campaign maximum: count a spend day's ceiling once for m1 runs
+  (today: $5.00; the ledger's cap bounds the day's real total) or raise controls.MAX_RESERVED_USD; (2) one more recorded
+  override, build 179 at --ceiling-usd 5.00 (today's total stays at or under $5.00; now $0.2997). Also yours: clip 2's two
+  alternates are refused by step A, so a clip 2 failure has no stand-in (a manifest change).
