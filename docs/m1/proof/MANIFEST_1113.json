@@ -1,0 +1,45 @@
+{
+ "schema": "pp.m1.manifest/1",
+ "story": {
+  "id": "moments-ledger_20261113_183302",
+  "headline": "No single owner controls the bitcoin network",
+  "why": "STEP 5 offline proof: the 13 Nov delivered line-up (ledger_20261113_183302), recorded, at its own clock and its 72 h window"
+ },
+ "editor": {
+  "by": "pp-m1 STEP 5 proof (Claude Opus 5.5)",
+  "vendor": "anthropic",
+  "family": "claude"
+ },
+ "slots": [
+  {
+   "role": "hook",
+   "pick": {
+    "moment_id": "f29c27fb49bdc3fd050e",
+    "text": "A CEO makes a personal mistake in shareholders pay. A government mismanages its currencies. and its savers pay. Bitcoin's rules aren't kept by a single executive or a single central bank. They're enforced by thousands of independent computers running the same code. No CEO, no compromise, no committee to debate."
+   },
+   "alternates": []
+  },
+  {
+   "role": "clip",
+   "pick": {
+    "moment_id": "a45d26b88cd5b176ae13",
+    "text": "I don't really think Bitcoin and crypto are partisan issues, right? Bitcoin and crypto are about how do we modernize the financial markets and how we would create financial freedom for 350 Americans and 8 billion people around the world."
+   },
+   "alternates": []
+  },
+  {
+   "role": "clip",
+   "pick": {
+    "moment_id": "c3be6f1c71c4397b081a",
+    "text": "My biggest fear is that I go to the bank and I punch you my code and the money's not there because the bank owns the money and they could just take it from me. And that's why we Bitcoin."
+   },
+   "alternates": []
+  }
+ ],
+ "bridges": {},
+ "closing": [
+  "No single owner means the rules keep working when nobody is watching."
+ ],
+ "title": "No single owner controls the bitcoin network",
+ "caption": "bitcoin is not a partisan issue. no ceo or committee keeps its rules, thousands of computers do, and that is financial freedom."
+}

@@ -313,6 +313,14 @@ class AFailedClipIsReplacedOnlyByItsAlternate(unittest.TestCase):
         self.assertEqual(stop.outcome, "INDETERMINATE")
         self.assertNotIn("c1", w.asked["step_a"])                         # no paid verdict on a clip with no lock
 
+    def test_a_lock_that_answers_nothing_stops_at_once(self):
+        w = World(lock={m: "error" for m in ("h1", "c1", "c2")})
+        pk, run, stop = drive(w)
+        self.assertIsNone(pk)
+        self.assertEqual((stop.outcome, stop.stage), ("INDETERMINATE", "lock"))
+        self.assertEqual(run.rec["rounds"], [])                          # no alternate burned on a silent service
+        self.assertEqual(w.asked["step_a"], [])
+
 
 class BridgesAndTheClosingLine(unittest.TestCase):
     def test_a_flagged_join_takes_the_manifests_bridge_confirmed_by_the_blind_check(self):

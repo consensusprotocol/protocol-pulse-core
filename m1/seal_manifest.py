@@ -356,6 +356,8 @@ class Run:
             lk = {i: rows[i].get("verdict") for i in rows}
             held = [i for i, v in lk.items() if v == "hold"]
             err = [i for i, v in lk.items() if v not in ("pass", "adopt", "hold")]
+            if len(err) == len(lineup):        # no segment answered: the service, not the clips (no round is spent)
+                raise Stop("INDETERMINATE", "lock", f"the render's lock answered no segment: {pre.get('error')}")
             if held or err:
                 advance(held + err, "lock", UNMEASURED if err and not held else FAIL,
                         "; ".join(f"{labels[i]}: {lk[i]}: {rows[i].get('why')}" for i in held + err))
@@ -696,6 +698,8 @@ def main(argv=None):
     ap.add_argument("--build-id", default=None)
     ap.add_argument("--out-dir-file", default=None)
     ap.add_argument("--deadline-at", type=float, default=None)
+    ap.add_argument("--proof-clock", default=None, help="STEP 5 ONLY: the run's clock (ISO with a zone) for an offline "
+                    "proof on a recorded line-up; a run with it NEVER seals (it stops before the pin, whatever passed)")
     a = ap.parse_args(argv)
     try:
         man = read_manifest(a.manifest)
@@ -704,7 +708,13 @@ def main(argv=None):
         return 2
     window = PPN.window_h()                                    # the one setting (raises on an unreadable one)
     now = datetime.now(timezone.utc)
-    out_dir = os.path.join(a.out_root, f"seal_{now.strftime('%Y%m%dT%H%M%SZ')}")
+    if a.proof_clock:                                          # STEP 5: an offline proof's recorded clock, never a seal
+        now = datetime.fromisoformat(a.proof_clock.replace("Z", "+00:00"))
+        if now.tzinfo is None:
+            print("REFUSED: --proof-clock needs a zone", file=sys.stderr)
+            return 2
+    out_dir = os.path.join(a.out_root, ("proof_" if a.proof_clock else "seal_") +
+                           datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ'))
     os.makedirs(out_dir)
     if a.out_dir_file:
         with open(a.out_dir_file, "w") as f:
@@ -720,7 +730,8 @@ def main(argv=None):
     import outcomes as OC
     import spend_ceiling as SC
     t0 = time.time()
-    rec = {"manifest_sha256": manifest_sha(man), "window_h": window, "now": now.isoformat(), "argv": sys.argv[1:]}
+    rec = {"manifest_sha256": manifest_sha(man), "window_h": window, "now": now.isoformat(), "argv": sys.argv[1:],
+           **({"proof_clock": a.proof_clock, "proof": "STEP 5 offline proof: never seals"} if a.proof_clock else {})}
     result, pin_path = None, None
     try:
         spent0 = SC.peek()["spent"] if SC.peek().get("exists") else None
@@ -763,6 +774,8 @@ def main(argv=None):
             VP.save_cache(run.caches["visual"], run.vcache)
         with open(os.path.join(out_dir, "M1_PLAN.json"), "w") as f:
             json.dump(plan_of(pk, man), f, indent=1, ensure_ascii=False)
+        if a.proof_clock:                                      # STEP 5: a proof never seals
+            raise Stop("INDETERMINATE", "proof", "an offline proof (--proof-clock) never seals")
         pin_path, pin = PPN.write_pin(pk, os.path.basename(out_dir), out_dir, name=PIN_NAME)
         rec["pin"] = {"path": pin_path, "story_id": pin["story_id"],
                       "package_sha256": pin["moments_package"]["package_sha256"],
@@ -799,7 +812,10 @@ def main(argv=None):
                             rec["result"]["stage"], rec["result"]["why"], pin=pin_path, dollars=dollars,
                             seconds={"total": rec["seconds"]})
         try:
-            OC.write_once(line)
+            if a.proof_clock:                                # a proof is no build: its record is M1_RECORD.json only
+                say("  proof: no outcome line (not a build)")
+            else:
+                OC.write_once(line)
         except Exception as e:                               # noqa: BLE001  said, never masks the build's end
             say(f"  the outcome line was NOT written: {type(e).__name__}: {e}")
         logf.close()

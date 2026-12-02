@@ -1,0 +1,51 @@
+{
+ "schema": "pp.m1.manifest/1",
+ "story": {
+  "id": "S-315d310d0c68592c2ada-1",
+  "headline": "Bitcoin's longest bear market, half off highs",
+  "why": "STEP 5 offline proof: build 175's software line-up (PATHC_LIVE.json edition.example), recorded"
+ },
+ "editor": {
+  "by": "pp-m1 STEP 5 proof (Claude Opus 5.5)",
+  "vendor": "anthropic",
+  "family": "claude"
+ },
+ "slots": [
+  {
+   "role": "hook",
+   "pick": {
+    "moment_id": "16429386002e9e41efb9",
+    "text": "The first law of Bitcoin Dynamics, every time you buy the price goes down and every time you sell, the price goes up. And that's pretty much it. So the only way that around this is just a dollar cost average and stick around for the long haul and then try to ladder out.",
+    "menu_id": "C05",
+    "channel": "Digital Asset News"
+   },
+   "alternates": []
+  },
+  {
+   "role": "clip",
+   "pick": {
+    "moment_id": "345605158d55edde7061",
+    "text": "They say somewhere around 90 % of Bitcoin's price movements. happen in 10 % of the trading days. So most of the time Bitcoin won't really do anything. It'll just range. But when it does move, it moves heavy.",
+    "menu_id": "C02",
+    "channel": "Altcoin Daily"
+   },
+   "alternates": []
+  },
+  {
+   "role": "clip",
+   "pick": {
+    "moment_id": "f6641ce52d89c243a4d0",
+    "text": "Luke Groman is now calling it a position -sizing concern. The same Luke Groman who just went on Tucker Carlson and said the safe asset is gold.",
+    "menu_id": "C07",
+    "channel": "Simply Bitcoin"
+   },
+   "alternates": []
+  }
+ ],
+ "bridges": {},
+ "closing": [
+  "Long quiet stretches are when the patient buyers do their work."
+ ],
+ "title": "The quiet months matter most",
+ "caption": "most of the move happens on a few days. the rest is waiting."
+}
