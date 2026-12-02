@@ -1,6 +1,6 @@
 # Today's manifest (milestone 1), for the execution owner's review
 
-Written 2026-12-02 14:46 EST from the pool read at 19:20 UTC (read at the 72 h maximum; the run's window is 48 h, below). Ages are at that read; the render's clock adds the time to launch. Driver input: docs/m1/MANIFEST_TODAY.json (manifest sha256 f686318e177c5d3e).
+Written 2026-12-02 15:18 EST from the pool read at 19:20 UTC (read at the 72 h maximum; the run's window is 48 h, below). Ages are at that read; the render's clock adds the time to launch. Driver input: docs/m1/MANIFEST_TODAY.json (manifest sha256 5590caf728d130d3).
 
 ## The story: Quantum computing fears miss the mark on Bitcoin security
 Story id S-c2e32941905c541b2d60-3. The current argument across channels (stories files of 1-2 Dec): an AI / quantum threat to Bitcoin's encryption drove headlines, while the selling had already happened. Three channels carry three different moves: the timing (Simply Bitcoin), the mechanism under attack (Stephan Livera on how a Bitcoin key works), and how Bitcoin actually changes (Swan Bitcoin on the 2021 signature upgrade taking years). The newest file's own top story (worst month, capitulation) reaches only two channels after the render's rules, and its other groupings' clips are weaker (a garbled number, an opener on 'Lastly', an unattributed 'Opti said').
@@ -19,19 +19,30 @@ Story id S-c2e32941905c541b2d60-3. The current argument across channels (stories
 
 ## The host lines (the approved cloned voice), and where each plays
 - No line between clips: minimum VO. If the blind check finds a join no viewer can follow, the clip after it is replaced by its listed alternate; no line is ever added.
-- After the last clip, the closing line (18 words): "The real defense was never the math alone; it is that nobody can rush a change through Bitcoin."
+- After the last clip, the closing line (17 words): "A scary headline travels in a day, while a change to Bitcoin takes years of patient argument."
   - rewrite 1 (used only if the line before it fails its checks, 18 words): "Fear runs on headlines, but Bitcoin's defenses run on math and on how slowly its rules can change."
-  - rewrite 2 (used only if the line before it fails its checks, 17 words): "A scary headline travels in a day, while a change to Bitcoin takes years of patient argument."
-  - none passing (value, fidelity, context, coherence): no closing line, flagged no_closing_line.
-- Voiced characters: the closing line 95 (its rewrites 98, 93); the sign-off is the render's own (it names the credited channels); the voice cap is 1,000 characters.
+  - rewrite 2 (used only if the line before it fails its checks, 18 words): "The real defense was never the math alone; it is that nobody can rush a change through Bitcoin."
+  - none passing (value, fidelity, context, coherence): no closing line, flagged no_closing_line; under 60 s its length is flagged too (the owner, 2 Dec 2026: never stopped for length at 44.3-60 s).
+- Voiced characters: the closing line 93 (its rewrites 98, 95); the sign-off is the render's own (it names the credited channels); the voice cap is 1,000 characters.
 
 Title: "The encryption scare, and how Bitcoin changes"  
 Caption: "the selling came before the encryption scare. bitcoin's keys rest on math, and changing how it signs takes years."
 
+## The execution owner's review (2 Dec): accepted with two changes, then RUN
+1. The closing lines in a new order. The former first line ("The real defense was never the math alone ...") asserts
+   that slow change is a defense; no clip says that, and against a quantum threat slowness can be read the opposite
+   way. The first line now states only what the opener and clip 2 establish; the former first line is the last rewrite.
+   Each still has to pass its own checks; none passing = no closing line, flagged.
+2. Length: no hard length rule (the owner, 2 Dec). A package that ends up with no closing line at 44.3-60 s ships with
+   the release's sealed runtime flag (ruling 148 (1): its G5 accepts 44.3-72 s measured, segment_v1/qa_gates.py:42-70),
+   recorded as owner-authorized 2 Dec on the pin's runtime row and in the record. No other gate changed: a closing line
+   still has to land 60-70 s (every combination below does).
+
 ## Why this line-up, and what it leaves out
 - The order makes one argument: the sell-off came before the encryption scare (the opener), what such a crack would
   have to break, a Bitcoin key (clip 1), and why the real protection is social: a change to how Bitcoin signs took years
-  (clip 2). The closing line states that point; it names no channel, states no number, and is one sentence.
+  (clip 2). The closing line states only what the opener and clip 2 establish (a headline travels in a day, a change
+  to Bitcoin takes years); it names no channel, states no number, and is one sentence.
 - Left out on purpose: Scott Melker's guest cut "They tell you that it's the end of the world and they're the only ones
   who can fix it ..." (7cUoPQjg6gg). The party accused ("they") is named only in the sentences before the cut, so the cut
   would present an accusation without its target. The whole passage with the name is 22.8 s, over the 20 s rule.
@@ -58,8 +69,9 @@ Caption: "the selling came before the encryption scare. bitcoin's keys rest on m
   under 60 s. If it fails a check (the calibrated hook bar: scroll >= 3, alone >= 4, setup >= 3), the run stops.
 - Clip 1's picks are explanations whose next sentence continues the point, and clip 2's alternates are a story cut
   before its point: the out-edge check may refuse them. At most 2 replacement rounds for the whole package.
-- With no closing line the clips land 52.5-59.4 s in 8 of 9 combinations: if all three closing lines fail their value /
-  fidelity / context / coherence checks, the run stops with no package rather than ship under 60 s.
+- With no closing line the clips land 52.5-61.8 s: if all three closing lines fail their value / fidelity / context /
+  coherence checks, the package ships with no closing line (flagged no_closing_line) and, under 60 s, its length
+  flagged too ("This video runs NN seconds, shorter than usual."): the owner's 2 Dec rule, never stopped for length.
 - Every paid verdict is measured in the run (run-local caches): step A, the second family, the out edge, exclusion,
   vision, the hook rating, clips-alone, value, fidelity, context, coherence, speakers, the lock's Scribe, then the
   render's own calls and the voice. Spend is bounded by the spend day's one ledger and its $1.50 ceiling (a call past it

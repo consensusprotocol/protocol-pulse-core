@@ -92,7 +92,8 @@ def main(argv=None):
     for j, r in enumerate(man["closing"][1:], 1):
         lines.append(f"  - rewrite {j} (used only if the line before it fails its checks, {len(r.split())} words): "
                      f"\"{r}\"")
-    lines.append("  - none passing (value, fidelity, context, coherence): no closing line, flagged no_closing_line.")
+    lines.append("  - none passing (value, fidelity, context, coherence): no closing line, flagged no_closing_line; under 60 s "
+                 "its length is flagged too (the owner, 2 Dec 2026: never stopped for length at 44.3-60 s).")
     lines += [f"- Voiced characters: the closing line {len(man['closing'][0])} (its rewrites "
               f"{', '.join(str(len(x)) for x in man['closing'][1:])}); the sign-off is the render's own (it names the "
               f"credited channels); the voice cap is 1,000 characters.", "",
