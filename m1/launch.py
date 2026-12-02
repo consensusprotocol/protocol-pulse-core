@@ -130,6 +130,11 @@ def env_instance(p, name, run_name, offline=False):
     return e
 
 
+M1_MAX_ATTEMPTS = 10    # PBX, 2 Dec 2026 18:25 ET ("Deliver the video"); the execution owner the same day ("the product,
+#   not a campaign"; a failed component: isolate, fix, resume): the old campaign's 7 attempts (one a day for seven days)
+#   is raised to 10 for m1; the day's one ledger ($5.00) bounds the spend, the stop after two failures at one stage stands
+
+
 def why_not_per_day(c, ceiling_usd):
     """THE OWNER'S RULE for m1 (2 Dec: at most $5.00 per spend day for acceptance; the execution owner's resume order of
     2 Dec): controls.why_not with the campaign's reservation ceilings counted ONCE per spend day, the day's largest (the
@@ -138,8 +143,8 @@ def why_not_per_day(c, ceiling_usd):
     import controls as CT
     if c.get("stopped"):
         return f"the campaign is STOPPED ({c['stopped'].get('why')}): only the owner clears it"
-    if len(c["attempts"]) >= CT.MAX_ATTEMPTS:
-        return f"the campaign has had its {CT.MAX_ATTEMPTS} attempts"
+    if len(c["attempts"]) >= M1_MAX_ATTEMPTS:
+        return f"the campaign has had its {M1_MAX_ATTEMPTS} attempts"
     days = {}
     for a in c["attempts"]:
         days[a.get("day")] = max(days.get(a.get("day"), 0.0), float(a.get("ceiling_usd") or 0))

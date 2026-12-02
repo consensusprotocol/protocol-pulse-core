@@ -74,6 +74,6 @@
   "A bank's math is not Bitcoin's math, and Bitcoin changes its own only after years of debate.",
   "An attack on bank encryption is a different problem from Bitcoin, whose changes take years of debate."
  ],
- "title": "Bank encryption, Bitcoin's math, and slow upgrades",
- "caption": "breaking bank encryption is not breaking bitcoin. bitcoin can change how it signs, but it took years last time."
+ "title": "Breaking RSA is not breaking Bitcoin",
+ "caption": "breaking the math under rsa hits your bank, not your bitcoin. bitcoin can change how it signs, but it took years last time."
 }

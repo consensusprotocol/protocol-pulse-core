@@ -1,4 +1,4 @@
-STEP 7: BUILD 182 launching at 18:29 ET: line-up D by the owner's ruling of 2 Dec 18:25 ET (manifest 3b8f4d269a7b7e22); --ceiling-usd 5.00; today $0.5021 spent; result pending
+STEP 7: BUILD 183 launching at 18:37 ET: line-up D, the title rewritten in the clips' own words after build 182's fidelity verdict (manifest 39d74971a1c43af0); --ceiling-usd 5.00; today $0.5561 spent; result pending
 
 # Milestone 1: status
 
@@ -453,3 +453,19 @@ cd /home/ultron/worktrees/pp-m1 && python3 -B m1/launch.py run --build-no 179 --
   to Bitcoin takes years of patient argument." (rewrites as listed; none passing = no closing line, flagged). House
   style clean; 62.38 s with the closing line.
 - The command: cd /home/ultron/worktrees/pp-m1 && python3 -B m1/launch.py run --build-no 182 --manifest docs/m1/MANIFEST_TODAY.json --window-h 48 --deadline-s 7200 --ceiling-usd 5.00 --owner-override "PBX 2 Dec 2026 18:25 ET: run line-up D now and deliver" --telegram
+
+## Build 182 and the fix (18:37 ET)
+- Build 182 (18:29:32 ET; START 68618, END 68619): the owner's ruling held ("hook: PASS BY OWNER RULING ...: xai:grok
+  own_sincere, google:gemini-2.5-pro 'conditional' ..."); every clip and the clips-alone verdict passed; the closing line
+  passed its value check; STOP HARD_REJECTED at lines: "fidelity of the title / caption: [{'slot': 'title', 'rule':
+  'VERDICT_NO', 'detail': \"The video's title references bank encryption, Bitcoin's math, and slow upgrades as its
+  topics\"}]": a real accuracy point: no clip says "encryption" (the opener says "the math under RSA ... your bank").
+  Build 182 added $0.0540; today $0.5561.
+- The fix (the editor's text only): title "Breaking RSA is not breaking Bitcoin"; caption "breaking the math under rsa
+  hits your bank, not your bitcoin. bitcoin can change how it signs, but it took years last time." (both in the clips'
+  own words; house style clean); manifest 39d74971a1c43af0. Nothing else changed.
+- The m1 campaign's attempt cap: the old campaign's 7 (one a day for seven days) is reached by build 182; raised to 10 for
+  m1 (m1/launch.py M1_MAX_ATTEMPTS: PBX 18:25 ET "Deliver the video"; the execution owner: "the product, not a campaign",
+  a failed component: isolate, fix, resume); the day's $5.00 ledger and the stop after two failures at one stage stand
+  (test). tests/m1: 66 passed.
+- The command: cd /home/ultron/worktrees/pp-m1 && python3 -B m1/launch.py run --build-no 183 --manifest docs/m1/MANIFEST_TODAY.json --window-h 48 --deadline-s 7200 --ceiling-usd 5.00 --owner-override "PBX 2 Dec 2026 18:25 ET: deliver the video; the title fixed after build 182's fidelity verdict" --telegram

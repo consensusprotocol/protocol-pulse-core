@@ -33,8 +33,10 @@ One argument from the AI code-breaking scare, judged as a blind viewer judges it
   - none passing: no closing line, flagged no_closing_line, the line before it kept; 54.6 s, flagged as short.
 - The sign-off is the render's own (it names the credited channels).
 
-Title: "Bank encryption, Bitcoin's math, and slow upgrades"  
-Caption: "breaking bank encryption is not breaking bitcoin. bitcoin can change how it signs, but it took years last time."
+Title: "Breaking RSA is not breaking Bitcoin"  
+Caption: "breaking the math under rsa hits your bank, not your bitcoin. bitcoin can change how it signs, but it took years last time."
+
+(Title and caption rewritten in the clips' own words after build 182's fidelity verdict: the old title said "bank encryption", which no clip says.)
 
 ## Length (the release's estimate)
 62.38 s with any closing line (62.45 / 67.45 s with clip 1's alternates); 54.6-59.7 s without a closing line (the owner's flagged path).
