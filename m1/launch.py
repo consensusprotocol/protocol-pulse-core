@@ -1,0 +1,271 @@
+#!/usr/bin/env python3
+"""m1/launch.py: MILESTONE 1's launcher, a THIN layer over tests/package/lean/lean_ops.py (its controls are kept as they
+are: the spend day's ONE ledger with its reservations and the $1.50 ceiling, ledger-init before anything that can
+charge; the spend day's ONE attempt claimed before the first paid call (controls.claim); the experimental lock pre-check
+and scorer services in their private namespace, stopped and production proven as before on every exit (restore, and a
+detached guard for SIGKILL); ONE deadline; detached, stdin /dev/null, no tty; Telegram START and END). What it changes:
+  - RUN: /home/ultron/pp_m1_out/run (its own attempts and campaign; pp_lean_run's records stay as they are);
+  - the release: the m1-release worktree's COMMITTED head (the owner's order: commits local, push held), cloned into
+    RUN/release and mounted at /home/ultron/protocol_pulse in the namespace; pp-m1's pipeline/ at the builder's path
+    there, so the render's admission judges with pp-m1's package_pin;
+  - the build: m1/seal_manifest.py on ONE manifest (no selection, no writer);
+  - the window: PP_WINDOW_H from --window-h (12-72), for the build and the render alike (a different value inherited
+    from the shell is refused, as --ceiling-usd);
+  - after the render, BEFORE any delivery: m1/fidelity.py on the render's own records; any difference: FAILED
+    "downstream replaced the plan", nothing is sent.
+  python3 -B m1/launch.py run --build-no N --manifest docs/m1/MANIFEST_TODAY.json --window-h 72 --deadline-s 7200
+      [--telegram] [--dry-run]"""
+import argparse
+import json
+import os
+import re
+import sys
+import time
+from datetime import datetime, timezone
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(HERE)
+LEAN = os.path.join(REPO, "tests", "package", "lean")
+sys.path[:0] = [os.path.join(REPO, "pipeline"), os.path.join(REPO, "tests", "package"), LEAN, REPO]
+import lean_ops as LO  # noqa: E402
+
+M1_RUN = "/home/ultron/pp_m1_out/run"
+M1_RELEASE_WT = "/home/ultron/worktrees/pp-m1-release"
+M1_RELEASE_BRANCH, M1_BUILDER_BRANCH = "m1-release", "pp-m1"
+DRIVER = "m1/seal_manifest.py"
+PIN_NAME = "MOMENTS_PIN_M1.json"
+WINDOW_ENV = "PP_WINDOW_H"
+FIRST_LINE = "MILESTONE 1: FOR OWNER REVIEW (pp-m1 / m1-release). Not published anywhere."
+_orig_preconditions = LO.preconditions
+
+
+def configure(manifest, window_h):
+    """Points lean_ops at milestone 1 (module globals read at call time)."""
+    LO.RUN = M1_RUN
+    LO.RELEASE_WT, LO.RELEASE_BRANCH, LO.PATHC_BRANCH = M1_RELEASE_WT, M1_RELEASE_BRANCH, M1_BUILDER_BRANCH
+    LO.DRIVER = DRIVER
+    LO.head_pushed = head_committed
+    LO.preconditions = preconditions
+    LO.launch = lambda o, build_no=None, deadline_s=LO.DEADLINE_S, why="", t0=None: \
+        launch(o, build_no, deadline_s, t0=t0, manifest=manifest, window_h=window_h)
+
+
+def head_committed(root, branch):
+    """The owner's order (2 Dec): commits local, push HELD. -> (HEAD, the branch's own ref when it IS that HEAD, else
+    None): the release copy is made from this committed head (lean_ops.start), and the 'pushed' precondition reads it."""
+    head = LO.sh(["git", "-C", root, "rev-parse", "HEAD"])[1].strip()
+    ref = LO.sh(["git", "-C", root, "rev-parse", f"refs/heads/{branch}"])[1].strip()
+    return head, (ref if ref and ref == head else None)
+
+
+def preconditions(o, run_name, launch=True, t0=None, deadline_s=None):
+    """lean_ops' own preconditions, and milestone 1's: m1/ clean and committed, the manifest readable, the window set."""
+    ok = _orig_preconditions(o, run_name, launch=launch, t0=t0, deadline_s=deadline_s)
+    clean, bad = LO.tree_clean(REPO, ["m1"])
+    ok &= LO.check("pp-m1's m1/ clean and committed", clean, "clean" if clean else f"{bad[:5]}", o.out)
+    w = os.environ.get(WINDOW_ENV)
+    ok &= LO.check("the admitted window set (PP_WINDOW_H, from --window-h)", bool(w), f"{w} h" if w else "unset", o.out)
+    return ok
+
+
+def run_dir_outside(p, run_dir):
+    """The render's run folder as the launcher sees it: inside the namespace it is under the overlaid runs/, whose
+    writes land in RUN/ns/render/upper/runs (lean_ops.prepare_ns)."""
+    return os.path.join(p["ns"], "render", "upper", "runs", os.path.basename(run_dir.rstrip("/")))
+
+
+def launch(o, build_no, deadline_s, t0=None, manifest=None, window_h=None):
+    """lean_ops.launch with milestone 1's build, pin and fidelity guard (the rest as there)."""
+    import outcomes as OC
+    from m1 import fidelity as FG
+    p, t0 = o.p, (o.clock() if t0 is None else t0)
+    sh_ = LO.shares(t0, deadline_s)
+    run_name = f"build{build_no}"
+    stamp = datetime.fromtimestamp(t0, timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    build_id = f"b{build_no}-{stamp}-m1"
+    o.say(f"LAUNCH milestone 1 build {build_no} ({'DRY RUN: nothing is executed' if o.dry else 'live'}): manifest "
+          f"{manifest}, window {window_h} h")
+    o.say(f"  R3 the one deadline: {deadline_s} s; the build's share to +{sh_['build_at'] - t0:.0f} s, the render's to "
+          f"+{sh_['render_at'] - t0:.0f} s, the delivery's to +{deadline_s} s")
+    if not LO.preconditions(o, run_name, launch=True, t0=t0, deadline_s=deadline_s):
+        if not o.dry:
+            o.say("REFUSED: a precondition failed; nothing was started")
+            return 2
+        o.say("DRY RUN: a precondition FAILS, so a live launch would be REFUSED here; the commands it would run:")
+    import spend_ceiling as SC
+    record = {"build_no": build_no, "build_id": build_id, "t0": t0, "deadline_s": deadline_s, **sh_, "stages": {},
+              "ceiling_usd": SC.cap_usd(), "manifest": manifest, "window_h": window_h, "milestone": 1}
+    o.window = (t0, None)
+    if not o.dry:
+        os.makedirs(p["logs"], exist_ok=True)
+        with open(os.path.join(p["logs"], f"{build_id}.launch.json"), "w") as f:
+            json.dump(record, f, indent=1)
+    benv = dict(LO.env_builder(p, run_name), **{WINDOW_ENV: f"{float(window_h):g}"})
+    outf = os.path.join(p["logs"], f"{build_id}.outdir")
+    left = sh_["build_at"] - o.clock()
+    cmd = ["timeout", "--signal=TERM", f"--kill-after={LO.GRACE_S}", f"{max(1, int(left)) + LO.GRACE_S}", "python3",
+           "-B", DRIVER, "--manifest", manifest, "--build-no", str(build_no), "--build-id", build_id,
+           "--out-dir-file", outf, "--lock-precheck", "on", "--routing", "heimdall_first", "--since", LO.SINCE,
+           "--work-dir", p["work"], "--deadline-at", f"{sh_['build_at']:.0f}", "--delivered", *LO.DELIVERED]
+    tb = o.clock()
+    rc = o.do(cmd, env=benv, timeout=left + LO.GRACE_S, log=os.path.join(p["logs"], f"{build_id}.build.log"),
+              what=f"the build (its share: {left:.0f} s)")
+    record["stages"]["build"] = {"exit": rc, "seconds": round(o.clock() - tb, 1)}
+    d = None
+    if not o.dry:
+        try:
+            d = open(outf).read().strip()
+        except OSError:
+            d = None
+    pin = (f"{d}/{PIN_NAME}" if d and os.path.exists(f"{d}/{PIN_NAME}") else None) if not o.dry else "<the pin>"
+    run = os.path.basename(d) if d else "<the build's record>"
+    if pin is None:
+        o.say(f"  no pin (build exit {rc}): its one outcome line stands; no render, no delivery")
+        return LO.finish(o, record, d)
+    td = LO.tops()
+    renv = dict(LO.env_instance(p, "render", run_name), **{WINDOW_ENV: f"{float(window_h):g}"})
+    left = sh_["render_at"] - o.clock()
+    if left <= 0:
+        o.say("  the render's share is already used up: not started")
+        if not o.dry:
+            OC.amend_stage(run, "render", OC.DEADLINE_EXIT, 0.0, pin, "not started: no time left")
+        return LO.finish(o, record, d)
+    if not o.dry:
+        LO.prepare_ns(p, "render", td)
+    LO.say_owner(o, "render")
+    said = os.path.join(p["logs"], f"{build_id}.render.log")
+    tr = o.clock()
+    rc = o.do(["timeout", "--signal=TERM", f"--kill-after={LO.GRACE_S}", f"{max(1, int(left))}",
+               *LO.in_ns(p, "render", ["bash", "scripts/pulse_check_run.sh", "--pinned", pin, "--foreground",
+                                       "--no-telegram"], td)],
+              env=renv, timeout=left, log=said, what=f"the render (the time left: {left:.0f} s)")
+    secs = round(o.clock() - tr, 1)
+    record["stages"]["render"] = {"exit": rc, "seconds": secs}
+    tail = "" if o.dry else open(said, errors="replace").read()[-4000:]
+    if not o.dry:
+        line = OC.amend_stage(run, "render", rc, secs, pin, tail)
+        o.say(f"  the render: exit {rc}, {secs} s; the outcome line: {(line or {}).get('outcome')}")
+    run_dir = None
+    if not o.dry:
+        m = re.search(r"=== FRESH-TOPIC RUN (\S+) ===", tail) or re.search(r"run dir (\S+)", tail)
+        run_dir = m.group(1) if m else None
+    record["run_dir"] = run_dir
+    if rc != 0 or (not o.dry and not run_dir):
+        o.say("  not delivered (the render did not release it)")
+        return LO.finish(o, record, d)
+    if not o.dry:                                         # STEP 4: the plan as verified, or nothing is sent
+        outside = run_dir_outside(p, run_dir)
+        with open(os.path.join(d, "M1_PLAN.json"), encoding="utf-8") as f:
+            plan = json.load(f)
+        with open(pin, "rb") as f:
+            raw = f.read()
+        fid = FG.check(plan, json.loads(raw), outside, pin_bytes=raw)
+        fid["run_dir"], fid["read_from"] = run_dir, outside
+        with open(os.path.join(d, "FIDELITY.json"), "w") as f:
+            json.dump(fid, f, indent=1, ensure_ascii=False)
+        record["fidelity"] = {"verdict": fid["verdict"], "differences": fid["differences"]}
+        o.say(f"  the fidelity guard: {fid['verdict']}" + "".join(f"\n    - {x}" for x in fid["differences"]))
+        if not fid["pass"]:
+            OC.amend_stage(run, "delivery", 70, 0.0, pin, f"not delivered: fidelity guard FAILED: {FG.FAILED}: "
+                                                          + "; ".join(fid["differences"])[:600])
+            o.say(f"  NOT delivered: FAILED: {FG.FAILED}")
+            return LO.finish(o, record, d)
+    else:
+        o.say("  WOULD CHECK the fidelity guard (m1/fidelity.py) on the render's records before any delivery")
+    left = sh_["deadline_at"] - o.clock()
+    if left < LO.DELIVERY_MIN_S and not o.dry:
+        o.say(f"  the deadline: {max(0.0, left):.0f} s left, under the delivery's {LO.DELIVERY_MIN_S} s: NOT delivered")
+        record["stages"]["delivery"] = {"exit": OC.DEADLINE_EXIT, "seconds": 0.0, "not_started": True}
+        OC.amend_stage(run, "delivery", OC.DEADLINE_EXIT, 0.0, pin, f"not started: {max(0.0, left):.0f} s left")
+        return LO.finish(o, record, d)
+    td_ = o.clock()
+    rc = o.do(["timeout", "--signal=TERM", "--kill-after=10", f"{max(1, int(left))}",
+               *LO.in_ns(p, "render", ["bash", "-c", 'cd pipeline && exec python3 -c "$0" "$@"', LO.DELIVER,
+                                       run_dir or "<the render's run dir>", FIRST_LINE], td)],
+              env=renv, timeout=left, log=os.path.join(p["logs"], f"{build_id}.delivery.log"),
+              what=f"the delivery (the time left: {left:.0f} s)")
+    record["stages"]["delivery"] = {"exit": rc, "seconds": round(o.clock() - td_, 1)}
+    if not o.dry:
+        OC.amend_stage(run, "delivery", rc, record["stages"]["delivery"]["seconds"], pin)
+    return LO.finish(o, record, d)
+
+
+def guard_argv(pid, start, deadline_at):
+    """The detached guard's command: THIS entry, so it restores in milestone 1's RUN (lean_ops.guard_cmd would run
+    lean_ops.py, whose RUN is another launcher's)."""
+    return [sys.executable, "-B", os.path.abspath(__file__), "guard", "--pid", str(pid), "--start", str(start),
+            "--deadline-at", f"{deadline_at:.0f}"]
+
+
+def preview(manifest):
+    """(headline, channel count, window) for the START message, from the manifest (free)."""
+    try:
+        with open(manifest) as f:
+            m = json.load(f)
+        chans = {s["pick"].get("channel") for s in m["slots"]}
+        return (m["story"]["headline"], len(chans) if None not in chans else len(m["slots"]))
+    except (OSError, ValueError, KeyError, TypeError):
+        return (None, None)
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("what", choices=("run", "start", "restore", "guard", "snapshot"))
+    ap.add_argument("--manifest", default=None)
+    ap.add_argument("--window-h", type=float, default=None)
+    ap.add_argument("--build-no", type=int, default=None)
+    ap.add_argument("--deadline-s", type=int, default=7200)
+    ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--foreground", action="store_true")
+    ap.add_argument("--log", default=None)
+    ap.add_argument("--telegram", action="store_true")
+    ap.add_argument("--telegram-test", action="store_true")
+    ap.add_argument("--pid", type=int)
+    ap.add_argument("--start")
+    ap.add_argument("--deadline-at", type=float)
+    raw = list(sys.argv[1:] if argv is None else argv)
+    a = ap.parse_args(raw)
+    if a.what == "run":
+        if not (a.manifest and a.build_no is not None and a.window_h is not None):
+            print("REFUSED: run needs --manifest, --build-no and --window-h")
+            return 2
+        if not 0 < a.window_h <= 72:
+            print(f"REFUSED: --window-h {a.window_h} is outside (0, 72]")
+            return 2
+        want = f"{a.window_h:g}"
+        if os.environ.get(WINDOW_ENV) not in (None, "", want):
+            print(f"REFUSED: {WINDOW_ENV}={os.environ[WINDOW_ENV]!r} is in this shell's environment and is not "
+                  f"--window-h {want}")
+            return 2
+        os.environ[WINDOW_ENV] = want
+        from m1 import seal_manifest as SM
+        try:
+            SM.read_manifest(a.manifest)
+        except (OSError, ValueError) as e:
+            print(f"REFUSED: the manifest: {type(e).__name__}: {e}")
+            return 2
+        a.manifest = os.path.abspath(a.manifest)
+    configure(a.manifest, a.window_h)
+    o = LO.Ops(a.dry_run)
+    o.telegram_test = a.telegram_test
+    o.guard_argv = guard_argv
+    if a.what == "run" and ((a.dry_run and a.telegram_test) or (a.telegram and not a.dry_run)):
+        os.environ["PP_LAUNCHER_TELEGRAM"] = "1"          # controls.send refuses without it
+    if a.what == "run":
+        o.preview = preview(a.manifest) + (a.window_h,)
+    if a.what == "snapshot":
+        print(json.dumps(LO.snapshot(), indent=1))
+        return 0
+    if a.what == "start":
+        return LO.start(o, "build-m1")
+    if a.what == "restore":
+        return LO.restore(o)
+    if a.what == "guard":
+        return LO.guard(o, a.pid, a.start, a.deadline_at)
+    if not a.dry_run and not a.foreground:
+        return LO.detach([x for x in raw if x != "--foreground"], o.p, entry=os.path.abspath(__file__))
+    return LO.run(o, a.build_no, a.deadline_s, a.log)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

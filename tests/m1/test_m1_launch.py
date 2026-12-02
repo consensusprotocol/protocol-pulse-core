@@ -1,0 +1,137 @@
+"""STEP 7's launcher (m1/launch.py), its own behaviour with a FAKE executor (lean_ops.Ops(run=...)): no process, no tmux,
+no message, sockets blocked. Held: it points lean_ops at milestone 1 (its RUN, the m1-release worktree, the driver, the
+guard's own entry point); the build gets the window; after the render, the fidelity guard decides: a difference means
+the delivery command is NEVER run; no difference, it is run once with milestone 1's first line."""
+import copy
+import json
+import os
+import shutil
+import tempfile
+import unittest
+from unittest import mock
+
+from m1 import launch as ML                    # first: it puts tests/package and its lean/ folder on the path
+import lean_ops as LO  # noqa: E402
+import outcomes as OC  # noqa: E402
+
+V = "/home/ultron/protocol_pulse/runs/pinned_20261113_211048"
+FILES = ("PINNED_DECISION.json", "edl.json", "cuts_final.json", "vo_audio/VO_MANIFEST.json",
+         "qa/concat_manifest_16x9.json", "qa/concat_manifest_9x16.json", "EDITORIAL_REVIEW.json", "EDITORIAL_GATE.json")
+
+
+class Fake:
+    """The executor: the build writes its out-dir file, plan and pin; the render writes its log and run folder (the 13
+    Nov records, in the overlay's upper folder); the delivery is only recorded."""
+
+    def __init__(self, p, mutate=None):
+        self.p, self.mutate, self.calls = p, mutate, []
+
+    def __call__(self, cmd, env, timeout, log):
+        s = " ".join(map(str, cmd))
+        self.calls.append((s, dict(env or {})))
+        if ML.DRIVER in s:
+            outf = cmd[cmd.index("--out-dir-file") + 1]
+            d = tempfile.mkdtemp(prefix="m1_build_")
+            with open(outf, "w") as f:
+                f.write(d + "\n")
+            with open(os.path.join(V, "PINNED_DECISION.json")) as f:
+                pin = json.load(f)["pin"]
+            raw = json.dumps(pin).encode()
+            with open(os.path.join(d, ML.PIN_NAME), "wb") as f:
+                f.write(raw)
+            mp = pin["moments_package"]
+            labels = ["hook"] + [f"clip_{i:02d}" for i in range(1, len(pin["segments"]))]
+            plan = {"segments": [{"label": lb, "video_id": s["video_id"], "channel": s["channel"], "start": s["start"],
+                                  "end": s["end"], "text": s["approved_text"]} for lb, s in zip(labels, pin["segments"])],
+                    "lines": {"intro": mp["edl_vo"]["intro"], "bridges": mp["edl_vo"]["bridges"]},
+                    "title": mp["title"], "caption": mp["caption"], "signoff_expected": mp["signoff_expected"]}
+            with open(os.path.join(d, "M1_PLAN.json"), "w") as f:
+                json.dump(plan, f)
+            self.pin_raw = raw
+            self.run = os.path.basename(d)
+            OC.write_once({"side": "builder", "run": self.run, "build": 176, "outcome": "SEALED", "stage": "seal",
+                           "gate": "test", "note": "test"})                  # the driver's own line
+        elif "pulse_check_run.sh" in s:
+            run_dir = "/home/ultron/protocol_pulse/runs/pinned_20261202_999999"
+            out = ML.run_dir_outside(self.p, run_dir)
+            for rel in FILES:
+                os.makedirs(os.path.dirname(os.path.join(out, rel)), exist_ok=True)
+                shutil.copyfile(os.path.join(V, rel), os.path.join(out, rel))
+            with open(os.path.join(out, "PINNED_DECISION.json")) as f:
+                dec = json.load(f)
+            import hashlib
+            dec["pin_sha256"] = hashlib.sha256(self.pin_raw).hexdigest()
+            with open(os.path.join(out, "PINNED_DECISION.json"), "w") as f:
+                json.dump(dec, f)
+            if self.mutate:
+                self.mutate(out)
+            with open(log, "a") as f:
+                f.write(f"=== FRESH-TOPIC RUN {run_dir} ===\nrun_fresh exit 0 | run dir {run_dir}\n")
+        return 0
+
+
+@unittest.skipUnless(os.path.isdir(V), "the 13 Nov delivered run")
+class TheLaunch(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp(prefix="m1_launch_")
+        self.p = LO.paths(os.path.join(self.tmp, "run"))
+        for k in ("logs", "ns", "work"):
+            os.makedirs(self.p[k], exist_ok=True)
+        saved = {k: getattr(LO, k) for k in ("RUN", "RELEASE_WT", "RELEASE_BRANCH", "PATHC_BRANCH", "DRIVER",
+                                             "head_pushed", "preconditions", "launch")}
+        self.addCleanup(lambda: [setattr(LO, k, v) for k, v in saved.items()])
+        ML.configure("/x/manifest.json", 72.0)
+        for pt in (mock.patch.object(LO, "preconditions", lambda *a, **k: True),
+                   mock.patch.object(LO, "say_owner", lambda *a, **k: None),
+                   mock.patch.object(LO, "finish", lambda o, record, d: 0),
+                   mock.patch.object(OC, "OUTCOMES", os.path.join(self.tmp, "outcomes.jsonl")),
+                   mock.patch.dict(os.environ, {"PP_SPEND_LEDGER_DIR": os.path.join(self.tmp, "spend")})):
+            pt.start()
+            self.addCleanup(pt.stop)
+
+    def go(self, mutate=None):
+        fake = Fake(self.p, mutate)
+        o = LO.Ops(False, run=fake, p=self.p, out=lambda *_: None)
+        ML.launch(o, 176, 7200, manifest="/x/manifest.json", window_h=72.0)
+        return fake
+
+    def test_it_points_lean_ops_at_milestone_1(self):
+        self.assertEqual((LO.RUN, LO.RELEASE_WT, LO.RELEASE_BRANCH, LO.DRIVER),
+                         (ML.M1_RUN, ML.M1_RELEASE_WT, "m1-release", ML.DRIVER))
+        self.assertIs(LO.head_pushed, ML.head_committed)
+
+    def test_a_clean_render_is_delivered_once_with_the_window_set(self):
+        fake = self.go()
+        build = [e for s, e in fake.calls if ML.DRIVER in s]
+        self.assertEqual(build[0]["PP_WINDOW_H"], "72")
+        render = [e for s, e in fake.calls if "pulse_check_run.sh" in s]
+        self.assertEqual(render[0]["PP_WINDOW_H"], "72")
+        deliveries = [s for s, _ in fake.calls if "deliver_run" in s]
+        self.assertEqual(len(deliveries), 1)
+        self.assertIn(ML.FIRST_LINE, deliveries[0])
+        line = [x for x in OC.lines() if x.get("run") == fake.run][0]
+        self.assertEqual(line["outcome"], "SEALED")
+        self.assertEqual(line["delivery"]["exit"], 0)
+
+    def test_a_render_that_replaced_the_plan_is_never_delivered(self):
+        def swap_line(out):
+            p = os.path.join(out, "edl.json")
+            with open(p) as f:
+                edl = json.load(f)
+            edl["vo"]["bridges"][0]["text"] = "A line the manifest never had."
+            with open(p, "w") as f:
+                json.dump(edl, f)
+        fake = self.go(swap_line)
+        self.assertEqual([s for s, _ in fake.calls if "deliver_run" in s], [])
+        line = [x for x in OC.lines() if x.get("run") == fake.run][0]
+        self.assertEqual((line["outcome"], line["stage"]), ("RENDER_FAILED", "delivery"))
+        self.assertIn("downstream replaced the plan", line["detail"])
+
+    def test_the_guard_runs_from_milestone_1s_own_entry(self):
+        cmd = ML.guard_argv(11, "22", 33.0)
+        self.assertTrue(cmd[2].endswith(os.path.join("m1", "launch.py")))
+        self.assertEqual(cmd[3:], ["guard", "--pid", "11", "--start", "22", "--deadline-at", "33"])
+        self.assertTrue(LO.guard_cmd(11, "22", 33.0)[2].endswith("lean_ops.py"))   # what it must NOT be
+
+if __name__ == "__main__":
+    unittest.main()
