@@ -1,4 +1,4 @@
-STEP 7: BUILD 179 launching at 17:29 ET (the execution owner's resume order): every downloader call site on the m1 path shown resolving to the private downloader with cookies and downloading; --ceiling-usd 5.00; manifest 1c81620ac80f4a92; result pending
+FAILED: the line-up (build 179, the blind clips-alone verdict): HARD_REJECTED at medley: "clip_02: no alternate left; the blind clips-alone verdict rated ['clip_01', 'clip_02'] under 3" (through-line none; neither join followable); mp4: none; length: none; channels: Simply Bitcoin, Stephan Livera, Swan Bitcoin; ages 23.7 / 28.9 / 30.9 h; spend today $0.4001 actual / $0.0000 held; the line-up is the owner's to change (this order kept it)
 
 # Milestone 1: status
 
@@ -348,3 +348,25 @@ tests/package/fixtures/replies (untracked), so every verdict on the same words i
 
 ### 5. The command
 cd /home/ultron/worktrees/pp-m1 && python3 -B m1/launch.py run --build-no 179 --manifest docs/m1/MANIFEST_TODAY.json --window-h 48 --deadline-s 7200 --ceiling-usd 5.00 --owner-override "the execution owner under PBX's order of 2 Dec 15:53 ET: build 179, resume after build 178's downloader fix" --telegram
+
+## Build 179 (17:36 ET): the facts
+- Launched 17:29:33 ET (--ceiling-usd 5.00, the override on ATTEMPT_2026-12-01.override.179.json); Telegram START 68612,
+  END 68613; the build ran to HARD_REJECTED at the medley; no pin, no render; production as before; no reservation left.
+- EVERY DOWNLOAD AND EVERY CLIP CHECK PASSED: the lock answered all three picks from build 178's answers; the second
+  listen, the out edge ("1 asked; 1 end a thought" for each clip), exclusion, vision and the hook checks all measured;
+  no clip was replaced. The downloader fix held on the run.
+- THE STOP: the blind clips-alone verdict (pipeline/package.py medley; xai:grok-4.20-0309-reasoning, the calibrated bar,
+  clip floor 3), M1_RECORD.json run.medley: through_line "none"; ratings hook 3, clip_01 1, clip_02 1; joins: "hook ->
+  clip_01" not followable ("price timing/narrative unrelated to private key math"), "clip_01 -> clip_02" not followable
+  ("key explanation does not lead to upgrade timeline"). Clip 2 has no alternate (removed by this order) and the
+  manifest has no line between clips (a line plays only at a join the blind check flags, and at most one: R11), so
+  the driver stopped: "clip_02: no alternate left; the blind clips-alone verdict rated ['clip_01', 'clip_02'] under 3".
+  The line-up's argument (the selling came before the scare; how a Bitcoin key works; how slowly Bitcoin changes)
+  needed host lines to connect; the clips alone do not carry it. The editor's choice (STEP 6) is what failed.
+- SPEND (/home/ultron/pp_spend/SPEND_D20261201.json): $0.400085 spent (vendor-reported $0.27384427), $0.000000 held;
+  build 179 added $0.100410 (the verdicts not already recorded: the opener's and clip 2's second listens and checks, the
+  clips-alone verdict); room $4.5999 of $5.00.
+- What stands for any next line-up from these sources: the footage of all 8 windows, the lock answers of the three
+  picks and the opener's alternate, and every recorded verdict on the same words (the router serves them unpaid).
+- THE OWNER'S DECISION: a line-up whose clips follow one another without host lines (or with one confirmed line at one
+  flagged join). This order kept the line-up and changed nothing else, so a new manifest is yours to approve.
