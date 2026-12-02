@@ -1,4 +1,4 @@
-STEP 7: BUILD 183 launching at 18:37 ET: line-up D, the title rewritten in the clips' own words after build 182's fidelity verdict (manifest 39d74971a1c43af0); --ceiling-usd 5.00; today $0.5561 spent; result pending
+STEP 7: BUILD 184 scheduled for 21:11 ET (the 2 Dec spend day's own attempt, its fresh ledger, --ceiling-usd 5.00): build 183 SEALED line-up D (pin f1a76872c37e8db4) and its render held at the voice on the spend guard's false production reading of the run's own render, now fixed and proven; today's ledger stays stopped (the owner's step)
 
 # Milestone 1: status
 
@@ -469,3 +469,32 @@ cd /home/ultron/worktrees/pp-m1 && python3 -B m1/launch.py run --build-no 179 --
   a failed component: isolate, fix, resume); the day's $5.00 ledger and the stop after two failures at one stage stand
   (test). tests/m1: 66 passed.
 - The command: cd /home/ultron/worktrees/pp-m1 && python3 -B m1/launch.py run --build-no 183 --manifest docs/m1/MANIFEST_TODAY.json --window-h 48 --deadline-s 7200 --ceiling-usd 5.00 --owner-override "PBX 2 Dec 2026 18:25 ET: deliver the video; the title fixed after build 182's fidelity verdict" --telegram
+
+## Build 183 (18:53 ET): SEALED; the render held at the voice; the component fixed
+- Build 183 (18:37:24 ET; START 68620, END 68621): SEALED /home/ultron/pp_m1_out/seal_20261202T233731Z/MOMENTS_PIN_M1.json
+  (f1a76872c37e8db4): the opener stood by the owner's ruling (both verdicts kept); clip 1 on the lock's spoken words
+  ("Mersenne"); the owner's voice after clip 1: "Bitcoin can change how it signs, but it changes slowly."; no closing line
+  (all three tries failed the value check: "The line summarizes the ideas from clips 1 and 3 without adding new
+  information or avoiding restatement."), flagged; the estimate 54.58 s, flagged short (the owner's 2 Dec rule); review
+  flags: "This video runs 55 seconds, shorter than usual." / "No closing line: our writers did not produce one that adds
+  value."; ages at seal 24.87 / 30.02 / 32.06 h. The build added $0.0982.
+- The render (pp-m1-release 4acf8803d, its namespace): "READY (pin only) f1a76872c37e8db4 title='Breaking RSA is not
+  breaking Bitcoin' intro='None' bridges after [1] formats=['16x9', '9x16'] window=48h"; preflight all PASS (GPU0,
+  ElevenLabs 362,082 characters, Telegram, disk 291 GB); stages env, pinned (the footage), review, validate (R4's runtime
+  soft, flagged by the sealed row), cut (all three ACCEPT; every out edge complete), sentence_law (PASS), then voice: HOLD:
+  "voice: CeilingRefused: the spend ledger is STOPPED (a production build or render is running (pid 2867548: bash
+  scripts/pulse_check_run.sh --pinned /home/ultron/pp_m1_out/seal_20261202T233731Z/MOMENTS_PIN_M1.json --foreground
+  --no-telegram) ...". run_fresh exit 3 (262.4 s); not delivered; nothing more spent.
+- THE CAUSE: the spend guard (spend_ceiling.ours, one module, byte-identical in every tree and with pp-lean) counts a
+  build or render as the launcher's own only when an ancestor's command line names lean_ops.py; m1/launch.py runs lean_ops
+  in its own process, so its render read as production and the guard stopped the day's ledger (23:48:52Z). No earlier
+  m1 build reached the render.
+- THE FIX (pp-m1, m1/launch.py detach_argv): the detached run carries --lean-ops <tests/package/lean/lean_ops.py>
+  (it does run lean_ops); spend_ceiling.py untouched (an edit there broke the one-module test against pp-lean; reverted).
+  Test; proven live in the render namespace: spend_ceiling.ours(own pid) True with the mark, False without; no production
+  running. tests/m1: 67 passed; the release's spend suites: 8 passed.
+- TODAY'S LEDGER (SPEND_D20261201.json): $0.654301 spent, $0 held, STOPPED by that false reading (clearing a stop is the
+  owner's step). The resume: build 184 at 21:11 ET, the 2 Dec spend day's own attempt on its fresh ledger, the same $5.00
+  rule (the owner: "Mind the spend-day boundary at 21:10 ET (same $5 rule on the next day's ledger if the run crosses
+  it)"); the 48 h window holds (the oldest clip about 34.6 h then); every paid answer recorded is reused.
+- The command (21:11 ET): cd /home/ultron/worktrees/pp-m1 && python3 -B m1/launch.py run --build-no 184 --manifest docs/m1/MANIFEST_TODAY.json --window-h 48 --deadline-s 7200 --ceiling-usd 5.00 --telegram
