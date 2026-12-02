@@ -3,7 +3,7 @@
  "story": {
   "id": "S-c2e32941905c541b2d60-3",
   "headline": "Quantum computing fears miss the mark on Bitcoin security",
-  "why": "The current argument across channels (stories files of 1-2 Dec): an AI / quantum threat to Bitcoin's encryption drove headlines, while the selling had already happened. Three channels carry three different moves: the timing (Simply Bitcoin), the mechanism under attack (Stephan Livera on how a Bitcoin key works), and how Bitcoin actually changes (Swan Bitcoin on the 2021 signature upgrade taking years). The newest file's own top story (worst month, capitulation) reaches only two channels after the render's rules, and its other groupings' clips are weaker (a garbled number, an opener on 'Lastly', an unattributed 'Opti said')."
+  "why": "One argument from the AI code-breaking scare, judged as a blind viewer judges it: the question (could an AI that hacks the banks jump to hacking Bitcoin), the answer (breaking the math under RSA is the banks' problem, not Bitcoin's), the reason (what Bitcoin's security rests on), and the consequence (Bitcoin can change how it signs, but it took years last time). The blind clips-alone verdict, paid first, passed it: \"Bitcoin relies on distinct mathematical foundations unlike RSA in banks, with protocol upgrades requiring years of debate.\""
  },
  "editor": {
   "by": "Claude Opus 5.5 (the pp-m1 execution session), the owner's editor for milestone 1",
@@ -14,46 +14,40 @@
   {
    "role": "hook",
    "pick": {
-    "moment_id": "0bfe80ed561000fb23f2",
-    "text": "The low in Bitcoin came days before Elon's replies to an AI threat about cracking encryption. The selling came first, the story came second.",
-    "channel": "Simply Bitcoin"
+    "moment_id": "a52e1aa99b3af104db6d",
+    "text": "If AI is improving AI, how do we know it won't take a day to jump from hacking the banks to hacking Bitcoin?",
+    "channel": "BTC Sessions"
    },
-   "alternates": [
-    {
-     "moment_id": "3118591607b0b5f94036",
-     "text": "If someone broke the math under RSA, that's your credit card and that's your bank, not your Bitcoin.",
-     "channel": "Simply Bitcoin"
-    }
-   ]
+   "alternates": []
   },
   {
    "role": "clip",
    "pick": {
-    "moment_id": "4db17a7dba7bb34cfc19",
+    "moment_id": "3118591607b0b5f94036",
+    "text": "If someone broke the math under RSA, that's your credit card and that's your bank, not your Bitcoin.",
+    "channel": "Simply Bitcoin"
+   },
+   "alternates": []
+  },
+  {
+   "role": "clip",
+   "pick": {
+    "moment_id": "f7481e1fa8c16f19095b",
     "k": [
-     13,
-     14
+     10,
+     13
     ],
-    "text": "The way Bitcoin works is your private key, when you pick a number, that's somewhere between zero and two to the 256, you have this number. this number is then put through a bunch of modulo arithmetic to get to a public key.",
+    "text": "It actually, Bitcoin, all of Bitcoin's security is based on what's called a pseudo -Mersain Prime. Mersain was a mathematician. He realized that you could take two to the power of something minus one and you are able to actually find prime numbers. Those are called Mersane Primes.",
     "channel": "Stephan Livera"
    },
    "alternates": [
     {
-     "moment_id": "f7481e1fa8c16f19095b",
+     "moment_id": "4db17a7dba7bb34cfc19",
      "k": [
-      10,
-      13
+      13,
+      14
      ],
-     "text": "It actually, Bitcoin, all of Bitcoin's security is based on what's called a pseudo -Mersain Prime. Mersain was a mathematician. He realized that you could take two to the power of something minus one and you are able to actually find prime numbers. Those are called Mersane Primes.",
-     "channel": "Stephan Livera"
-    },
-    {
-     "moment_id": "f7481e1fa8c16f19095b",
-     "k": [
-      8,
-      12
-     ],
-     "text": "Now, Bitcoin is, I would say, related in that it does leverage. prime numbers. It actually, Bitcoin, all of Bitcoin's security is based on what's called a pseudo -Mersain Prime. Mersain was a mathematician. He realized that you could take two to the power of something minus one and you are able to actually find prime numbers.",
+     "text": "The way Bitcoin works is your private key, when you pick a number, that's somewhere between zero and two to the 256, you have this number. this number is then put through a bunch of modulo arithmetic to get to a public key.",
      "channel": "Stephan Livera"
     }
    ]
@@ -68,12 +62,18 @@
    "alternates": []
   }
  ],
- "bridges": {},
+ "bridges": {
+  "clip_02 -> clip_03": {
+   "text": "Bitcoin can change how it signs, but it changes slowly.",
+   "rewrite": "Bitcoin has changed the way it signs before, and slowly.",
+   "why": "the blind clips-alone verdict found this join not followable (\"abrupt shift from primes explanation to 2021 signing upgrade with no referent\"); the line gives the referent: the next clip dates a change to how Bitcoin signs, and how long it took"
+  }
+ },
  "closing": [
-  "A scary headline travels in a day, while a change to Bitcoin takes years of patient argument.",
-  "Fear runs on headlines, but Bitcoin's defenses run on math and on how slowly its rules can change.",
-  "The real defense was never the math alone; it is that nobody can rush a change through Bitcoin."
+  "Breaking a bank's encryption is not breaking Bitcoin, and changing how Bitcoin signs takes years of debate.",
+  "A bank's math is not Bitcoin's math, and Bitcoin changes its own only after years of debate.",
+  "An attack on bank encryption is a different problem from Bitcoin, whose changes take years of debate."
  ],
- "title": "The encryption scare, and how Bitcoin changes",
- "caption": "the selling came before the encryption scare. bitcoin's keys rest on math, and changing how it signs takes years."
+ "title": "Bank encryption, Bitcoin's math, and slow upgrades",
+ "caption": "breaking bank encryption is not breaking bitcoin. bitcoin can change how it signs, but it took years last time."
 }

@@ -1,4 +1,4 @@
-FAILED: the line-up (build 179, the blind clips-alone verdict): HARD_REJECTED at medley: "clip_02: no alternate left; the blind clips-alone verdict rated ['clip_01', 'clip_02'] under 3" (through-line none; neither join followable); mp4: none; length: none; channels: Simply Bitcoin, Stephan Livera, Swan Bitcoin; ages 23.7 / 28.9 / 30.9 h; spend today $0.4001 actual / $0.0000 held; the line-up is the owner's to change (this order kept it)
+STEP 7: BUILD 180 launching at 17:51 ET: the new line-up (manifest 81fae534f985e5dc), passed by the blind clips-alone verdict paid first ($0.0075); --ceiling-usd 5.00; today $0.4076 spent; result pending
 
 # Milestone 1: status
 
@@ -370,3 +370,32 @@ cd /home/ultron/worktrees/pp-m1 && python3 -B m1/launch.py run --build-no 179 --
   picks and the opener's alternate, and every recorded verdict on the same words (the router serves them unpaid).
 - THE OWNER'S DECISION: a line-up whose clips follow one another without host lines (or with one confirmed line at one
   flagged join). This order kept the line-up and changed nothing else, so a new manifest is yours to approve.
+
+## The new line-up and build 180 (17:51 ET; the execution owner's order after build 179, under PBX's order of 2 Dec 15:53 ET)
+- The order: change the LINE-UP only: one argument a blind viewer follows; the owner's voice as glue at most at ONE
+  join; pay for the blind clips-alone verdict FIRST on up to three candidates; carry forward only one it passes; then
+  run straight through inside $5.00 today.
+- Composed (free): the question, BTC Sessions a52e1aa99b3af104db6d ("If AI is improving AI, how do we know it won't take
+  a day to jump from hacking the banks to hacking Bitcoin?"); the answer, Simply Bitcoin 3118591607b0b5f94036 ("If
+  someone broke the math under RSA, that's your credit card and that's your bank, not your Bitcoin."); the reason,
+  Stephan Livera 842e687c887fa8bdcfb4 (Bitcoin's security on pseudo-Mersenne primes; alternate eb89edd78188a482a10b);
+  the consequence, Swan e767562f67f501309265 (the 2021 signing upgrade, four years). Every pick and the alternate passed
+  the free rules in its role (17:44 ET); BTC Sessions 75b26f46 as an opener was refused (no_bitcoin).
+- THE BLIND CLIPS-ALONE VERDICT, PAID FIRST (17:46 ET; package.medley, the driver's own call through the build's router
+  and the day's ledger; xai:grok-4.20-0309-reasoning, the calibrated bar, clip floor 3; $0.007542): candidate A PASSED at
+  the first ask: through-line "Bitcoin relies on distinct mathematical foundations unlike RSA in banks, with protocol
+  upgrades requiring years of debate."; clip 1 5, clip 2 4, clip 3 4; "hook -> clip_01" followable ("directly contrasts
+  bank vs Bitcoin math after hook's hacking concern"), "clip_01 -> clip_02" followable ("explains Bitcoin's prime-based
+  security after stating it's unlike banks"), "clip_02 -> clip_03" NOT followable ("abrupt shift from primes explanation
+  to 2021 signing upgrade with no referent"). Candidates B and C were not asked. The run's own ask is the same prompt:
+  the router serves this recorded reply.
+- The manifest (docs/m1/MANIFEST_TODAY.json, 81fae534f985e5dc; the page docs/m1/MANIFEST_TODAY.md): the one host line at
+  the flagged join, after clip 2: "Bitcoin can change how it signs, but it changes slowly." (rewrite: "Bitcoin has
+  changed the way it signs before, and slowly."); the closing line "Breaking a bank's encryption is not breaking
+  Bitcoin, and changing how Bitcoin signs takes years of debate." and two rewrites; title "Bank encryption, Bitcoin's
+  math, and slow upgrades". Free checks: every spec resolves to its exact words; house style clean; every combination
+  67.24-67.31 s with any closing line (59.4-59.5 s flagged without). The real driver offline (network blocked) accepted
+  it and asked the lock for exactly its four segments; nothing paid.
+- The footage: the opener's new window (Fq2yso3VB7I 19.64-24.50) downloaded through the release's own prefetch (37 s,
+  picture and sound) and seeded into the lock's cache; the other windows were already there.
+- The command: cd /home/ultron/worktrees/pp-m1 && python3 -B m1/launch.py run --build-no 180 --manifest docs/m1/MANIFEST_TODAY.json --window-h 48 --deadline-s 7200 --ceiling-usd 5.00 --owner-override "the execution owner under PBX's order of 2 Dec 15:53 ET: the new line-up, passed by the blind clips-alone verdict; continue without waiting" --telegram
