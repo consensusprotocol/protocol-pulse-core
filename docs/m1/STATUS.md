@@ -1,4 +1,4 @@
-STEP 6: MANIFEST READY FOR REVIEW
+STEP 7: THE ONE LIVE RUN (build 176) launching at 15:21 ET: manifest 5590caf728d130d3 (as amended by the execution owner), window 48 h, deadline 7200 s, ceiling $1.50, Telegram START and END; result pending
 
 # Milestone 1: status
 
@@ -100,3 +100,33 @@ After the change: tests/m1 55 passed (mutations MA-MF all KILLED).
   so the last launch is Thu 3 Dec 07:03 ET.
 - m1/write_manifest.py has no test of its own: its output is held by the driver's own reader (read_manifest) and was
   run through the real driver offline (above). tests/m1 re-run at this commit: 55 passed.
+
+## STEP 7 (15:21 ET): the execution owner's review, and the one live run
+- The review: the one-authority answer accepted; the manifest accepted with TWO changes, then RUN.
+- Change 1, the closing lines in a new order (the former first line asserted that slow change is a defense; no clip
+  says that): 1 "A scary headline travels in a day, while a change to Bitcoin takes years of patient argument."
+  (17 words), 2 "Fear runs on headlines, but Bitcoin's defenses run on math and on how slowly its rules can change.", 3 the
+  former first line. docs/m1/MANIFEST_TODAY.json, manifest sha256 5590caf728d130d3; the page says the same.
+- Change 2, the owner's 2 Dec length rule: a package that ends up with no closing line at 44.3-60 s ships with the
+  release's sealed runtime flag. m1/seal_manifest.py:239-276 (OWNER_RUNTIME, m1_short, m1_cheap): such a package is no
+  RUNTIME violation; the seal passes m1_short to the inventory (735), so the "runtime" row seals FLAGGED with
+  package.RUNTIME_SHORT ("This video runs NN seconds, shorter than usual."), the owner's authority on the row (744) and
+  an amendment in M1_RECORD.json. The release side is unchanged and already reads it: edl_rules.flagged_runtime_row
+  (R pipeline/edl_rules.py:103), the render's R4 is soft (R run_fresh.py:766) and adds no sentence for a flagged
+  runtime (r4_sentences, run_fresh.py:196), and G5 then accepts 44.3-72 s measured (R segment_v1/qa_gates.py:42-70).
+  No other gate changed: a package WITH a closing line still needs 60-70 s (its length-only failure still stops the
+  run; the owner's change names the no-closing-line case only). Today it cannot arise: every combination lands
+  60.3-70.0 s with any closing line.
+- Tests (tests/m1/test_m1_seal.py:379, TheOwnersLengthRule): no closing line at 56 s seals FLAGGED, the seal's to_pin
+  accepts it, and the RELEASE's own reader (a subprocess in pp-m1-release/pipeline) reads the sealed row as its flag; a
+  closing line under 60 s is still refused, never flagged; the 30 s floor, 60 s and a closing line flag nothing. The
+  old test "no closing line is never shipped when the clips alone miss the runtime" asserted the stop the owner removed:
+  replaced (its 39 s case kept as the must-fail with a closing line). Mutations, each run against the 3 tests: M-a
+  never flags, M-b flags with a closing line, M-c no 30 s floor, M-d the cheap checks keep RUNTIME, M-e the seal uses
+  package.runtime_short: all 5 KILLED. tests/m1: 57 passed.
+- Free checks on the amended manifest: all 7 clips resolve byte for byte; every combination of picks and alternates
+  60.3-70.0 s with each closing line, house style clean; with no closing line 52.5-61.8 s (FLAGGED under 60 s). The
+  real driver offline at window 48 (network blocked, proof clock now) passed every free rule against the six delivered
+  pins and asked the lock for exactly the manifest's three segments; it stopped there (no service): nothing paid.
+- The launcher's dry run: every check PASS except the five `start` creates (as before).
+- The command: cd /home/ultron/worktrees/pp-m1 && python3 -B m1/launch.py run --build-no 176 --manifest docs/m1/MANIFEST_TODAY.json --window-h 48 --deadline-s 7200 --telegram
