@@ -78,8 +78,12 @@ class TheLaunch(unittest.TestCase):
         for k in ("logs", "ns", "work"):
             os.makedirs(self.p[k], exist_ok=True)
         saved = {k: getattr(LO, k) for k in ("RUN", "RELEASE_WT", "RELEASE_BRANCH", "PATHC_BRANCH", "DRIVER",
-                                             "head_pushed", "preconditions", "launch")}
+                                             "head_pushed", "preconditions", "launch", "restore", "env_instance",
+                                             "REQUESTS")}
         self.addCleanup(lambda: [setattr(LO, k, v) for k, v in saved.items()])
+        import controls as CT
+        saved_why = CT.why_not
+        self.addCleanup(lambda: setattr(CT, "why_not", saved_why))
         ML.configure("/x/manifest.json", 72.0)
         for pt in (mock.patch.object(LO, "preconditions", lambda *a, **k: True),
                    mock.patch.object(LO, "say_owner", lambda *a, **k: None),
@@ -152,9 +156,10 @@ class TheLaunch(unittest.TestCase):
         with self.assertRaises(CT.Refused):
             CT.claim(d, 177, 1.0)                                          # one override a build
         ML.owner_override("the execution owner: one further override", 178)
-        with self.assertRaises(CT.Refused):
-            CT.claim(d, 178, 5.0)                                          # the campaign's $10.50 still binds
         self.assertEqual(CT.claim(d, 178, 4.0)["owner_override"], "the execution owner: one further override")
+        with self.assertRaises(CT.Refused):
+            CT.claim(d, 178, 4.0)                                          # one override a build (the campaign's
+        #   sum per spend day: test_the_campaign_counts_a_spend_days_ceiling_once)
         with open(os.path.join(d, "CAMPAIGN.json")) as f:
             self.assertEqual([a["build_no"] for a in json.load(f)["attempts"]], [176, 177, 178])
 
@@ -203,6 +208,28 @@ class TheLaunch(unittest.TestCase):
             self.assertIn("COOKIES the live tree's cookies", o)                 # each call: a fresh, whole copy
         with open(live) as f:
             self.assertEqual(f.read(), "the live tree's cookies")          # the live file is never written
+
+    def test_every_namespace_finds_the_private_downloader_first(self):
+        for name in ("lockcheck", "scorer", "render"):
+            self.assertTrue(LO.env_instance(self.p, name, "x")["PATH"].startswith(os.path.join(self.p["run"], "bin")
+                                                                                    + os.pathsep), name)
+        fake = self.go()
+        render = [e for s, e in fake.calls if "pulse_check_run.sh" in s][0]
+        self.assertTrue(render["PATH"].startswith(os.path.join(self.p["run"], "bin") + os.pathsep))
+
+    def test_the_campaign_counts_a_spend_days_ceiling_once(self):
+        import controls as CT
+        day = CT.spend_day()
+        c = {"stopped": None, "attempts": [{"day": day, "ceiling_usd": u} for u in (1.5, 5.0, 4.0)]}
+        self.assertIs(CT.why_not, ML.why_not_per_day)                     # configure() put it in place
+        self.assertIsNone(CT.why_not(c, 5.0))                              # today: $5.00 once
+        c2 = dict(c, attempts=c["attempts"] + [{"day": "2026-12-02", "ceiling_usd": 5.0}])
+        self.assertIsNone(ML.why_not_per_day(c2, 5.0))                     # two days: $10.00
+        c3 = dict(c, attempts=c2["attempts"] + [{"day": "2026-12-03", "ceiling_usd": 5.0}])
+        self.assertIn("above $10.50", ML.why_not_per_day(c3, 5.0))        # three days: $15.00, refused
+        self.assertIn("STOPPED", ML.why_not_per_day(dict(c, stopped={"why": "x"}), 1.0))
+        c7 = dict(c, attempts=[{"day": day, "ceiling_usd": 1.0}] * CT.MAX_ATTEMPTS)
+        self.assertIn("attempts", ML.why_not_per_day(c7, 1.0))
 
     def test_the_guard_runs_from_milestone_1s_own_entry(self):
         cmd = ML.guard_argv(11, "22", 33.0)

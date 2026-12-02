@@ -53,6 +53,9 @@ def configure(manifest, window_h):
     LO.head_pushed = head_committed
     LO.preconditions = preconditions
     LO.restore = restore
+    LO.env_instance = env_instance
+    import controls as CT
+    CT.why_not = why_not_per_day
     LO.launch = lambda o, build_no=None, deadline_s=LO.DEADLINE_S, why="", t0=None: \
         launch(o, build_no, deadline_s, t0=t0, manifest=manifest, window_h=window_h)
 
@@ -113,6 +116,40 @@ def ytdlp_shim(p, write=True):
     os.chmod(exe + ".tmp", 0o755)
     os.replace(exe + ".tmp", exe)
     return d
+
+
+_orig_env_instance = LO.env_instance
+
+
+def env_instance(p, name, run_name, offline=False):
+    """lean_ops.env_instance, and the downloader (the execution owner, 2 Dec: no fourth surprise): every m1 namespace
+    (the lock service, the scorer, the render: each runs the release's code, which calls `yt-dlp` by name) finds the
+    private downloader with a fresh copy of the cookies first on its PATH (ytdlp_shim), as the build stage does."""
+    e = _orig_env_instance(p, name, run_name, offline=offline)
+    e["PATH"] = ytdlp_shim(p, write=False) + os.pathsep + os.environ.get("PATH", "")
+    return e
+
+
+def why_not_per_day(c, ceiling_usd):
+    """THE OWNER'S RULE for m1 (2 Dec: at most $5.00 per spend day for acceptance; the execution owner's resume order of
+    2 Dec): controls.why_not with the campaign's reservation ceilings counted ONCE per spend day, the day's largest (the
+    day's one ledger bounds the real total of every attempt that day), not once per attempt. The campaign's stop, its
+    MAX_ATTEMPTS and its MAX_RESERVED_USD stand."""
+    import controls as CT
+    if c.get("stopped"):
+        return f"the campaign is STOPPED ({c['stopped'].get('why')}): only the owner clears it"
+    if len(c["attempts"]) >= CT.MAX_ATTEMPTS:
+        return f"the campaign has had its {CT.MAX_ATTEMPTS} attempts"
+    days = {}
+    for a in c["attempts"]:
+        days[a.get("day")] = max(days.get(a.get("day"), 0.0), float(a.get("ceiling_usd") or 0))
+    today = CT.spend_day()
+    days[today] = max(days.get(today, 0.0), float(ceiling_usd))
+    total = round(sum(days.values()), 6)
+    if total > CT.MAX_RESERVED_USD + 1e-9:
+        return (f"its spend days' reservation ceilings (each day once) would total ${total:.2f}, above "
+                f"${CT.MAX_RESERVED_USD:.2f}")
+    return None
 
 
 _orig_restore = LO.restore
@@ -400,6 +437,7 @@ def main(argv=None):
         owner_override(a.owner_override.strip(), a.build_no)
     if a.what == "run" and not a.dry_run and a.foreground:
         os.makedirs(LO.REQUESTS, exist_ok=True)           # this run's own lock-request folder, before the service starts
+        ytdlp_shim(LO.paths(M1_RUN))                       # the downloader every namespace finds first, before they start
     if a.what == "run" and ((a.dry_run and a.telegram_test) or (a.telegram and not a.dry_run)):
         os.environ["PP_LAUNCHER_TELEGRAM"] = "1"          # controls.send refuses without it
     if a.what == "run":
