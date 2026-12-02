@@ -136,23 +136,51 @@ class TheLaunch(unittest.TestCase):
         self.assertTrue(folder.startswith(os.path.join(ML.M1_RUN, "lock_requests") + os.sep))
         self.assertNotIn(os.path.join("tests", "package", "proof", "lock_requests"), folder)
 
-    def test_one_owner_override_a_spend_day_and_nothing_else_loosened(self):
+    def test_an_owner_override_is_one_a_build_with_the_owners_words_and_nothing_else_loosened(self):
         import controls as CT
         saved = (CT.attempt_path, CT.claim)
         self.addCleanup(lambda: (setattr(CT, "attempt_path", saved[0]), setattr(CT, "claim", saved[1])))
         d = os.path.join(self.tmp, "attempts")
         CT.claim(d, 176, 1.5)                                              # the day's one attempt
         with self.assertRaises(CT.Refused):
-            CT.claim(d, 177, 5.0)                                          # refused, as before
-        ML.owner_override("PBX 2 Dec 15:53 ET: today's re-run")
+            CT.claim(d, 177, 1.5)                                          # refused, as before
+        ML.owner_override("PBX 2 Dec 15:53 ET: today's re-run", 177)
         rec = CT.claim(d, 177, 5.0)
         self.assertEqual(rec["owner_override"], "PBX 2 Dec 15:53 ET: today's re-run")
-        with open(os.path.join(d, f"ATTEMPT_{rec['day']}.override.json")) as f:
+        with open(os.path.join(d, f"ATTEMPT_{rec['day']}.override.177.json")) as f:
             self.assertEqual(json.load(f)["owner_override"], rec["owner_override"])
         with self.assertRaises(CT.Refused):
-            CT.claim(d, 178, 5.0)                                          # ONE override a spend day
+            CT.claim(d, 177, 1.0)                                          # one override a build
+        ML.owner_override("the execution owner: one further override", 178)
+        with self.assertRaises(CT.Refused):
+            CT.claim(d, 178, 5.0)                                          # the campaign's $10.50 still binds
+        self.assertEqual(CT.claim(d, 178, 4.0)["owner_override"], "the execution owner: one further override")
         with open(os.path.join(d, "CAMPAIGN.json")) as f:
-            self.assertEqual([a["build_no"] for a in json.load(f)["attempts"]], [176, 177])
+            self.assertEqual([a["build_no"] for a in json.load(f)["attempts"]], [176, 177, 178])
+
+    def test_a_restore_settles_at_full_amount_what_a_stopped_service_held_so_the_next_run_is_not_stopped(self):
+        import subprocess
+        import sys
+        import spend_ceiling as SC
+        SC.init_day({}, by="test")
+        child = subprocess.run([sys.executable, "-B", "-c", "import spend_ceiling as SC; "
+                                "print(SC.reserve('elevenlabs_stt:scribe_v1', 0.009909, role='scribe test.mp4', wait_s=0))"],
+                               capture_output=True, text=True, timeout=60,
+                               env=dict(os.environ, PYTHONPATH=os.path.join(ML.REPO, "pipeline")))
+        key = child.stdout.strip().splitlines()[-1]                        # a reservation its process never settled
+        self.assertIn(key, SC.read(SC.ledger_path())["reserved"], child.stderr[-400:])
+        pid = int(key.split(":")[0])
+        o = LO.Ops(False, run=lambda *a, **k: 0, p=self.p, out=lambda *_: None)
+        with mock.patch.object(ML, "stopped_pids", lambda p: {pid}), mock.patch.object(ML, "_orig_restore", lambda o: 0):
+            ML.restore(o)
+        d = SC.read(SC.ledger_path())
+        self.assertNotIn(key, d["reserved"])
+        self.assertAlmostEqual(d["usd_estimate"], 0.009909)               # counted at its full reservation
+        self.assertAlmostEqual(d["usd_unreported_estimate"], 0.009909)
+        self.assertIsNone(d.get("stop"))
+        SC.settle(SC.reserve("elevenlabs_stt:scribe_v1", 0.001, role="the next run", wait_s=0),
+                  "elevenlabs_stt:scribe_v1", 0.001, reported=False, role="the next run")
+        self.assertIsNone(SC.read(SC.ledger_path()).get("stop"))          # the next run's call is not stopped
 
     def test_the_guard_runs_from_milestone_1s_own_entry(self):
         cmd = ML.guard_argv(11, "22", 33.0)

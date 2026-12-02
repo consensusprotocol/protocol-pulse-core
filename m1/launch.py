@@ -50,17 +50,19 @@ def configure(manifest, window_h):
     LO.DRIVER = DRIVER
     LO.head_pushed = head_committed
     LO.preconditions = preconditions
+    LO.restore = restore
     LO.launch = lambda o, build_no=None, deadline_s=LO.DEADLINE_S, why="", t0=None: \
         launch(o, build_no, deadline_s, t0=t0, manifest=manifest, window_h=window_h)
 
 
-def owner_override(text):
-    """THE OWNER'S ONE RECORDED OVERRIDE (PBX, 2 Dec 2026 15:53 ET: today's re-run after build 176): this launch's
-    attempt is claimed as ATTEMPT_<spend day>.override.json, created atomically like the day's attempt (so ONE override
-    a spend day), with the owner's words on it and on its campaign entry. Every other control of controls.claim stands
-    (the campaign's attempts, ceilings and its stop after two failures at one stage)."""
+def owner_override(text, build_no):
+    """A RECORDED OWNER OVERRIDE (PBX, 2 Dec 2026 15:53 ET; the execution owner's resume order the same day): this
+    launch's attempt is claimed as ATTEMPT_<spend day>.override.<build>.json, created atomically like the day's attempt
+    (one override a build), with the owner's words on it and on its campaign entry. Every other control of
+    controls.claim stands (the campaign's attempts, ceilings and its stop after two failures at one stage). Build 177's
+    was ATTEMPT_<day>.override.json."""
     import controls as CT
-    CT.attempt_path = lambda d, day: os.path.join(d, f"ATTEMPT_{day}.override.json")
+    CT.attempt_path = lambda d, day: os.path.join(d, f"ATTEMPT_{day}.override.{int(build_no)}.json")
     orig = CT.claim
 
     def claim(d, build_no, ceiling_usd, now=None, pid=None):
@@ -78,6 +80,72 @@ def owner_override(text):
             lk.close()
         return dict(rec, owner_override=text)
     CT.claim = claim
+
+
+_orig_restore = LO.restore
+
+
+def stopped_pids(p):
+    """Every process the restore stops: the experimental services' tmux sessions (their panes and all descendants) and
+    the launch's stage sessions (lean_ops._stages), by pid."""
+    roots = set()
+    for s in LO.SESSIONS.values():
+        rc, out = LO.sh(["tmux", "list-panes", "-s", "-t", f"={s}", "-F", "#{pane_pid}"])
+        roots |= {int(x) for x in out.split() if x.strip().isdigit()} if rc == 0 else set()
+    for sid in LO._stages(p):
+        roots |= set(LO.session_members(int(sid)))
+    kids = {}
+    for d in os.listdir("/proc"):
+        if d.isdigit():
+            try:
+                with open(f"/proc/{d}/stat") as f:
+                    kids.setdefault(int(f.read().rsplit(")", 1)[1].split()[1]), set()).add(int(d))
+            except (OSError, ValueError, IndexError):
+                pass
+    out, todo = set(), list(roots)
+    while todo:
+        q = todo.pop()
+        if q not in out:
+            out.add(q)
+            todo += list(kids.get(q, ()))
+    return out
+
+
+def settle_stopped(pids, o, wait_s=15.0):
+    """THE EXECUTION OWNER (2 Dec, after build 177): a restore never leaves a reservation unsettled. Every reservation
+    of the day's ledger held by one of `pids` (what this restore stopped) whose process has ended is settled at its FULL
+    reserved amount, unreported (spend_ceiling.settle: the conservative figure, never released, never zeroed), so the
+    next run's first reservation does not stop the ledger on it. -> [(key, usd, role)]."""
+    import spend_ceiling as SC
+    end = time.time() + wait_s
+    while time.time() < end and any(not SC._pid_dead(f"{q}:") for q in pids):
+        time.sleep(0.5)
+    path = SC.ledger_path()
+    if not os.path.exists(path):
+        return []
+    done = []
+    for key, usd in list((SC.read(path).get("reserved") or {}).items()):
+        try:
+            pid = int(str(key).split(":")[0])
+        except ValueError:
+            continue
+        if pid in pids and SC._pid_dead(key):
+            res = (SC.read(path).get("reservations") or {}).get(key) or {}
+            SC.settle(key, res.get("backend") or "unknown", usd, reported=False, role=res.get("role") or "", path=path)
+            done.append((key, usd, res.get("role")))
+            o.say(f"  SETTLED at its full reservation (a stopped process held it): {key} ${float(usd):.6f} "
+                  f"({res.get('role')})")
+    return done
+
+
+def restore(o):
+    """lean_ops.restore, and the execution owner's rule (2 Dec): what the processes it stops held in the ledger is
+    settled at its full amount (settle_stopped)."""
+    pids = set() if o.dry else stopped_pids(o.p)
+    rc = _orig_restore(o)
+    if pids:
+        settle_stopped(pids, o)
+    return rc
 
 
 def head_committed(root, branch):
@@ -292,7 +360,10 @@ def main(argv=None):
         if a.what != "run" or not a.owner_override.strip():
             print("REFUSED: --owner-override goes with run, with the owner's words")
             return 2
-        owner_override(a.owner_override.strip())
+        if a.build_no is None:
+            print("REFUSED: --owner-override needs --build-no")
+            return 2
+        owner_override(a.owner_override.strip(), a.build_no)
     if a.what == "run" and not a.dry_run and a.foreground:
         os.makedirs(LO.REQUESTS, exist_ok=True)           # this run's own lock-request folder, before the service starts
     if a.what == "run" and ((a.dry_run and a.telegram_test) or (a.telegram and not a.dry_run)):
