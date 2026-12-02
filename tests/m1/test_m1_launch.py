@@ -127,6 +127,33 @@ class TheLaunch(unittest.TestCase):
         self.assertEqual((line["outcome"], line["stage"]), ("RENDER_FAILED", "delivery"))
         self.assertIn("downstream replaced the plan", line["detail"])
 
+    def test_the_service_and_the_driver_get_only_this_runs_request_folder(self):
+        fake = self.go()
+        build = [s for s, _ in fake.calls if ML.DRIVER in s][0].split()
+        folder = build[build.index("--lock-requests") + 1]
+        self.assertEqual(folder, LO.REQUESTS)
+        self.assertEqual(LO.env_instance(self.p, "lockcheck", "x")["PP_LOCK_PRECHECK_EXTRA"], folder)
+        self.assertTrue(folder.startswith(os.path.join(ML.M1_RUN, "lock_requests") + os.sep))
+        self.assertNotIn(os.path.join("tests", "package", "proof", "lock_requests"), folder)
+
+    def test_one_owner_override_a_spend_day_and_nothing_else_loosened(self):
+        import controls as CT
+        saved = (CT.attempt_path, CT.claim)
+        self.addCleanup(lambda: (setattr(CT, "attempt_path", saved[0]), setattr(CT, "claim", saved[1])))
+        d = os.path.join(self.tmp, "attempts")
+        CT.claim(d, 176, 1.5)                                              # the day's one attempt
+        with self.assertRaises(CT.Refused):
+            CT.claim(d, 177, 5.0)                                          # refused, as before
+        ML.owner_override("PBX 2 Dec 15:53 ET: today's re-run")
+        rec = CT.claim(d, 177, 5.0)
+        self.assertEqual(rec["owner_override"], "PBX 2 Dec 15:53 ET: today's re-run")
+        with open(os.path.join(d, f"ATTEMPT_{rec['day']}.override.json")) as f:
+            self.assertEqual(json.load(f)["owner_override"], rec["owner_override"])
+        with self.assertRaises(CT.Refused):
+            CT.claim(d, 178, 5.0)                                          # ONE override a spend day
+        with open(os.path.join(d, "CAMPAIGN.json")) as f:
+            self.assertEqual([a["build_no"] for a in json.load(f)["attempts"]], [176, 177])
+
     def test_the_guard_runs_from_milestone_1s_own_entry(self):
         cmd = ML.guard_argv(11, "22", 33.0)
         self.assertTrue(cmd[2].endswith(os.path.join("m1", "launch.py")))

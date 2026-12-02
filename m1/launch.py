@@ -40,7 +40,11 @@ _orig_preconditions = LO.preconditions
 
 
 def configure(manifest, window_h):
-    """Points lean_ops at milestone 1 (module globals read at call time)."""
+    """Points lean_ops at milestone 1 (module globals read at call time). REQUESTS: THIS run's own lock-request folder
+    (the owner, 2 Dec 15:53 ET: the lock service gets only this run's request): the service reads it as its extra
+    requests (lean_ops.env_instance, PP_LOCK_PRECHECK_EXTRA) and the driver writes its request there (--lock-requests);
+    the tracked tests/package/proof/lock_requests (old pp-selectid requests) is never handed to it."""
+    LO.REQUESTS = os.path.join(M1_RUN, "lock_requests", datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ"))
     LO.RUN = M1_RUN
     LO.RELEASE_WT, LO.RELEASE_BRANCH, LO.PATHC_BRANCH = M1_RELEASE_WT, M1_RELEASE_BRANCH, M1_BUILDER_BRANCH
     LO.DRIVER = DRIVER
@@ -48,6 +52,32 @@ def configure(manifest, window_h):
     LO.preconditions = preconditions
     LO.launch = lambda o, build_no=None, deadline_s=LO.DEADLINE_S, why="", t0=None: \
         launch(o, build_no, deadline_s, t0=t0, manifest=manifest, window_h=window_h)
+
+
+def owner_override(text):
+    """THE OWNER'S ONE RECORDED OVERRIDE (PBX, 2 Dec 2026 15:53 ET: today's re-run after build 176): this launch's
+    attempt is claimed as ATTEMPT_<spend day>.override.json, created atomically like the day's attempt (so ONE override
+    a spend day), with the owner's words on it and on its campaign entry. Every other control of controls.claim stands
+    (the campaign's attempts, ceilings and its stop after two failures at one stage)."""
+    import controls as CT
+    CT.attempt_path = lambda d, day: os.path.join(d, f"ATTEMPT_{day}.override.json")
+    orig = CT.claim
+
+    def claim(d, build_no, ceiling_usd, now=None, pid=None):
+        rec = orig(d, build_no, ceiling_usd, now=now, pid=pid)
+        lk = CT._locked(d)
+        try:
+            c = CT._campaign(d)
+            c["attempts"][-1]["owner_override"] = text
+            CT._write(os.path.join(d, "CAMPAIGN.json"), c)
+            path = CT.attempt_path(d, rec["day"])
+            with open(path) as f:
+                got = json.load(f)
+            CT._write(path, dict(got, owner_override=text))
+        finally:
+            lk.close()
+        return dict(rec, owner_override=text)
+    CT.claim = claim
 
 
 def head_committed(root, branch):
@@ -106,7 +136,8 @@ def launch(o, build_no, deadline_s, t0=None, manifest=None, window_h=None):
     cmd = ["timeout", "--signal=TERM", f"--kill-after={LO.GRACE_S}", f"{max(1, int(left)) + LO.GRACE_S}", "python3",
            "-B", DRIVER, "--manifest", manifest, "--build-no", str(build_no), "--build-id", build_id,
            "--out-dir-file", outf, "--lock-precheck", "on", "--routing", "heimdall_first", "--since", LO.SINCE,
-           "--work-dir", p["work"], "--deadline-at", f"{sh_['build_at']:.0f}", "--delivered", *LO.DELIVERED]
+           "--work-dir", p["work"], "--deadline-at", f"{sh_['build_at']:.0f}", "--lock-requests", LO.REQUESTS,
+           "--delivered", *LO.DELIVERED]
     tb = o.clock()
     rc = o.do(cmd, env=benv, timeout=left + LO.GRACE_S, log=os.path.join(p["logs"], f"{build_id}.build.log"),
               what=f"the build (its share: {left:.0f} s)")
@@ -223,8 +254,16 @@ def main(argv=None):
     ap.add_argument("--pid", type=int)
     ap.add_argument("--start")
     ap.add_argument("--deadline-at", type=float)
+    ap.add_argument("--ceiling-usd", type=float, default=None,
+                    help="the spend day's reservation ceiling, the launcher's existing setting (lean_ops E, at most 5.00)")
+    ap.add_argument("--owner-override", default=None,
+                    help="the owner's words for ONE more attempt this spend day (owner_override)")
     raw = list(sys.argv[1:] if argv is None else argv)
     a = ap.parse_args(raw)
+    why = LO.ceiling_from_args(a)
+    if why:
+        print(f"REFUSED: {why}")
+        return 2
     if a.what == "run":
         if not (a.manifest and a.build_no is not None and a.window_h is not None):
             print("REFUSED: run needs --manifest, --build-no and --window-h")
@@ -249,6 +288,13 @@ def main(argv=None):
     o = LO.Ops(a.dry_run)
     o.telegram_test = a.telegram_test
     o.guard_argv = guard_argv
+    if a.owner_override:
+        if a.what != "run" or not a.owner_override.strip():
+            print("REFUSED: --owner-override goes with run, with the owner's words")
+            return 2
+        owner_override(a.owner_override.strip())
+    if a.what == "run" and not a.dry_run and a.foreground:
+        os.makedirs(LO.REQUESTS, exist_ok=True)           # this run's own lock-request folder, before the service starts
     if a.what == "run" and ((a.dry_run and a.telegram_test) or (a.telegram and not a.dry_run)):
         os.environ["PP_LAUNCHER_TELEGRAM"] = "1"          # controls.send refuses without it
     if a.what == "run":

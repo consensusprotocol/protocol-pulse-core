@@ -18,7 +18,13 @@
     "text": "The low in Bitcoin came days before Elon's replies to an AI threat about cracking encryption. The selling came first, the story came second.",
     "channel": "Simply Bitcoin"
    },
-   "alternates": []
+   "alternates": [
+    {
+     "moment_id": "3118591607b0b5f94036",
+     "text": "If someone broke the math under RSA, that's your credit card and that's your bank, not your Bitcoin.",
+     "channel": "Simply Bitcoin"
+    }
+   ]
   },
   {
    "role": "clip",

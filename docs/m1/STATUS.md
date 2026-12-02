@@ -1,4 +1,4 @@
-FAILED: lock: hook: no alternate left; hook: error: no verdict: outcome 'error' the source window did not download (before the lease)
+STEP 7: THE RE-RUN (build 177, the owner's one override for today) launching at 16:10 ET: manifest e316af44186c35fc, window 48 h, ceiling $5.00 (--ceiling-usd), resumed from the lock; result pending
 
 # Milestone 1: status
 
@@ -143,3 +143,54 @@ After the change: tests/m1 55 passed (mutations MA-MF all KILLED).
 - Spend, the day's one ledger /home/ultron/pp_spend/SPEND_D20261201.json (read only): $0.03443 in 4 Scribe calls, all by the lock service: this request's two clips 5igJyvGw0Ws.mp4 $0.008808, HlJtscjvZqc.mp4 $0.009205; and L6H7538ogGs.mp4 $0.007808, uaHNzi-Kgr8.mp4 $0.008609 for pp-selectid.ledger_20261114_011253.1, an old request tracked in this branch's tests/package/proof/lock_requests (added by commit a9c9b4e34, 13 Nov), the folder the launcher hands the service as its extra requests (tests/package/lean/lean_ops.py:90, 135). Still held: $0.009909 for 'scribe NtaQGnfWRR8.mp4' (at 2026-12-02T20:29:55Z), left when the restore stopped the service. Room $1.4557 of $1.50. Voice: 0 characters.
 - Production as before (the restore's check); both experimental services stopped; Telegram START 68605 and END 68606; the guard found nothing to do. Ingestion (separate, never in the $1.50): see the run log.
 - Evidence: /home/ultron/pp_m1_out/run/logs/run_20261202T202155Z.log, /home/ultron/pp_m1_out/run/logs/b176-20261202T202156Z-m1.build.log, /home/ultron/pp_m1_out/seal_20261202T202231Z/ (M1_RECORD.json, LEAN_LAUNCH.json, m1_seal.log), /home/ultron/pp_m1_out/run/lock_precheck/ (results, answered, work), tests/package/proof/lock_requests/pp-m1.seal_20261202T202231Z.1.json (the request, committed with this entry).
+
+## STEP 7, the re-run (16:10 ET): the owner's order of 2 Dec 15:53 ET (it replaces STEP 9 and its addendum)
+- The order (PBX): one objective, a finished video today. Acquire the footage first and fix the one component that
+  failed; one or two opener alternates, no other manifest change; resume from the point of failure (keep build 176's
+  valid lock answers, send the service only this run's request); then run straight through without waiting for RUN;
+  at most $5.00 of reservations today in total through the launcher's existing setting; one recorded owner override for
+  today's re-run; no new architecture, no weaker check.
+- WHY THE WINDOW DID NOT DOWNLOAD. The lock service (lock_precheck.prefetch, R pipeline/lock_precheck.py:181-191) calls
+  post_live_prefetch.prefetch, whose first route is select_passages._download_window: the first `yt-dlp` on the tmux
+  server's PATH (/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:...): /usr/bin/yt-dlp 2026.08.19, format
+  "bestvideo[height<=1080][vcodec^=avc1]+bestaudio[acodec^=mp4a]/bestvideo[height<=1080]+bestaudio/best[height<=1080]",
+  --download-sections *49-87, 120 s. It DISCARDS the downloader's stderr (capture_output, never logged), so the reason
+  of the 15:26 ET failure was never recorded; a video that is not post_live had no second route ("no whole-stream
+  route"), and lock_precheck.decode answers "error" when no file is there (lock_precheck.py:199-201).
+  Reproduction (download only; the same function, the same binary, a private copy of the cookies so yt-dlp's cookie dump
+  never writes into the live tree): at 20:49Z the window downloaded whole in 43 s (h264 1920x1080 + aac, 38.05 s,
+  pathc.media_check.validate ok); the same command by hand exited 0; the format list offers avc1 DASH 137+140, so this
+  request never reaches the HLS 616 "Premium" stream of pp-pathc's 29 Nov fault. The failure was transient: the same
+  service logged the same failure for L6H7538ogGs at its first try and downloaded it at 15:29:16.
+- THE FIX, one component (m1-release 4acf8803d, R pipeline/post_live_prefetch.py; not a decoder file, so decoder_sha and
+  every recorded lock answer stand: lock_precheck.CODE): when the first route leaves no window for a video that is not
+  post_live, (1) the same section with pp-m1's PRIVATE downloader by its explicit path (/home/ultron/worktrees/pp-m1/
+  .venv/bin/yt-dlp 2026.10.21) and the no-HLS formats, (2) the WHOLE source by that downloader, the window cut locally
+  from the same start (the cut of _post_live_window). A file is accepted only with picture AND sound for the window's
+  length; <file>.route.json records every try's exit and stderr; post_live keeps ruling 142 (3)'s route. Tests:
+  test_m1_prefetch (4: the retry with the next format, the whole source, no route = no window, audio-only refused);
+  test_lock_precheck and test_post_live_prefetch now stub the new routes (the first reached the network through the
+  explicit path; the second asserted the old "no second route"): 125 passed with yt-dlp's proxy at a dead port.
+- THE FOOTAGE, acquired first (download only, the release's own prefetch, the service's PATH): every manifest window,
+  each with picture and sound: hook XqjS9fGZz2c 63.690-71.550 (42 s), clip_01 5igJyvGw0Ws 681.556-696.346 and its
+  alternates 619.608-634.328, 612.878-632.668, clip_02 HlJtscjvZqc 223.260-238.920 and its alternates 546.270-563.760,
+  546.270-566.110, the opener's alternate XqjS9fGZz2c 191.881-196.781. Forced on the hook's window, both new routes
+  worked: the private downloader's section (42 s), the whole source cut (48 s). Kept in /home/ultron/pp_m1_out/sources/
+  and seeded into the lock service's work folders (lock_precheck.work_dir, decoder 9326604699a7: a cache hit, no
+  download); the two folders holding build 176's files were kept as they are.
+- THE OPENER'S ALTERNATE (the only manifest change): Simply Bitcoin 3118591607b0b5f94036 (the same video, 4.9 s), "If
+  someone broke the math under RSA, that's your credit card and that's your bank, not your Bitcoin." With the picks and
+  a closing line it lands 57.45-57.85 s, under the 60 s a closing line needs: it seals only beside clip 1's or clip 2's
+  second alternate, or with no closing line (flagged). Every other opener of the story fails a free rule or the length
+  (the page lists them). docs/m1/MANIFEST_TODAY.json now e316af44186c35fc (MANIFEST_TODAY.choice.json predates this alternate).
+- RESUME: the service answers an identical segment (span, window, role, approved text) from its last non-error entry
+  under the same decoder code with no decode and no Scribe (lock_precheck.py:520-535), so build 176's no_difference for
+  clips 1 and 2 stand; the hook is asked again (its entry is an error, never reused). THIS run's request only:
+  m1/launch.py configure() sets lean_ops' REQUESTS to RUN/lock_requests/<UTC stamp>, which the service reads as its
+  extra requests (lean_ops.env_instance, PP_LOCK_PRECHECK_EXTRA) and the driver writes to (--lock-requests); the tracked
+  tests/package/proof/lock_requests is never handed over (test). tests/m1: 59 passed.
+- SPEND: --ceiling-usd 5.00, lean_ops' existing setting (spend_ceiling.cap_usd reads PP_SPEND_CAP_USD, at most 5.00):
+  the day's one ledger already holds $0.0344 spent and $0.0099 held from build 176. ONE recorded owner override:
+  --owner-override (m1/launch.py owner_override: ATTEMPT_<spend day>.override.json, created atomically, one a spend day,
+  the owner's words on it and on its campaign entry; every other campaign control stands) (test).
+- The command: cd /home/ultron/worktrees/pp-m1 && python3 -B m1/launch.py run --build-no 177 --manifest docs/m1/MANIFEST_TODAY.json --window-h 48 --deadline-s 7200 --ceiling-usd 5.00 --owner-override "PBX 2 Dec 2026 15:53 ET: run today's re-run straight through, at most \$5.00 of reservations today" --telegram

@@ -8,6 +8,7 @@ Story id S-c2e32941905c541b2d60-3. The current argument across channels (stories
 ## The clips, in play order (3 channels, 38.31 s of clips)
 1. **the opener: Simply Bitcoin**, video XqjS9fGZz2c, 20.6 h old, 7.86 s, cut 0bfe80ed561000fb23f2:
    "The low in Bitcoin came days before Elon's replies to an AI threat about cracking encryption. The selling came first, the story came second."
+   - alternate 1 (added 2 Dec 16:50 ET, the owner's order): Simply Bitcoin, the same video, 22.3 h at 16:50 ET, 4.9 s, 3118591607b0b5f94036: "If someone broke the math under RSA, that's your credit card and that's your bank, not your Bitcoin."
 2. **clip 1: Stephan Livera**, video 5igJyvGw0Ws, 25.7 h old, 14.79 s, cut eb89edd78188a482a10b (whole sentences 13-14 of mined moment 4db17a7dba7bb34cfc19):
    "The way Bitcoin works is your private key, when you pick a number, that's somewhere between zero and two to the 256, you have this number. this number is then put through a bunch of modulo arithmetic to get to a public key."
    - alternate 1: Stephan Livera, 25.7 h, 14.72 s, 842e687c887fa8bdcfb4: "It actually, Bitcoin, all of Bitcoin's security is based on what's called a pseudo -Mersain Prime. Mersain was a mathematician. He realized that you could take two to the power of something minus one and you are able to actually find prime numbers. Those are called Mersane Primes."
@@ -65,8 +66,7 @@ Caption: "the selling came before the encryption scare. bitcoin's keys rest on m
   combination of picks and alternates with any of the three closing lines (checked with the driver's own code).
 
 ## Known risks (stated, not judged: nothing here asks a model)
-- The opener has no alternate: no other channel's opener fits without colliding with a clip slot's channel or falling
-  under 60 s. If it fails a check (the calibrated hook bar: scroll >= 3, alone >= 4, setup >= 3), the run stops.
+- The opener has ONE alternate (Simply Bitcoin 3118591607b0b5f94036, the same video). With the picks and a closing line it lands 57.45-57.85 s, under the 60 s a closing line needs, so it seals only beside clip 1's alternate 2 or clip 2's alternate 2 (61.6-66.6 s) or with no closing line (flagged). Every other opener of the story fails a free rule or the length: dbaee27b (no Bitcoin word to open on), 435bdac5 (time-sensitive, over 24 h at the render's clock), 6003c1f5 (hook lead), 917d8545 (opens on 'this'), 1c8e615f (5.22 s, the same length limit), b33a30f4 (price lows, off this story); Scott Melker's passage opens on an unresolved 'They' or runs 21.4 s with its name; BTC Sessions' is 4.06 s, or 20.08 s ending on a question.
 - Clip 1's picks are explanations whose next sentence continues the point, and clip 2's alternates are a story cut
   before its point: the out-edge check may refuse them. At most 2 replacement rounds for the whole package.
 - With no closing line the clips land 52.5-61.8 s: if all three closing lines fail their value / fidelity / context /
