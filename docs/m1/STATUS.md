@@ -1,4 +1,4 @@
-STEP 7: BUILD 180 launching at 17:51 ET: the new line-up (manifest 81fae534f985e5dc), passed by the blind clips-alone verdict paid first ($0.0075); --ceiling-usd 5.00; today $0.4076 spent; result pending
+STEP 7: BUILD 181 launching at 17:59 ET: the line-up D (manifest ced0b758e8bd155f), passed by the blind clips-alone verdict paid first ($0.0086); build 180 refused at step A (the question opener NOT_OWN_SINCERE); today $0.4828 spent; result pending
 
 # Milestone 1: status
 
@@ -399,3 +399,19 @@ cd /home/ultron/worktrees/pp-m1 && python3 -B m1/launch.py run --build-no 179 --
 - The footage: the opener's new window (Fq2yso3VB7I 19.64-24.50) downloaded through the release's own prefetch (37 s,
   picture and sound) and seeded into the lock's cache; the other windows were already there.
 - The command: cd /home/ultron/worktrees/pp-m1 && python3 -B m1/launch.py run --build-no 180 --manifest docs/m1/MANIFEST_TODAY.json --window-h 48 --deadline-s 7200 --ceiling-usd 5.00 --owner-override "the execution owner under PBX's order of 2 Dec 15:53 ET: the new line-up, passed by the blind clips-alone verdict; continue without waiting" --telegram
+
+## Build 180 and the line-up D (17:59 ET)
+- Build 180 (17:51:51 ET; START 68614): every clip after the opener passed step A and the out edge; the lock answered
+  all four (the opener no_difference; Livera adopt_spoken: "Mersain"/"Mersane" are "Mersenne" in the audio; Swan
+  reused); STOP HARD_REJECTED at clips: "hook: no alternate left; hook: FAIL {"step_a_first": {"backend":
+  "xai:grok-4.20-0309-reasoning", "fails": ["NOT_OWN_SINCERE"]}}": the question opener ("If AI is improving AI, how do we
+  know ...") is a rhetorical hypothetical, not the speaker's own claim (the owner asked for own claims, no
+  hypotheticals: the editor's miss). Spend: build 180 added $0.0666; today $0.4742 after it.
+- The line-up D (free, then the clips-alone verdict second of three; 17:56 ET, $0.008621): Simply Bitcoin 31185916
+  (the claim; passed step A, the lock and the hook bar as build 178's opener alternate), Stephan Livera 842e687c (the
+  reason; alternates eb89edd7, c9d40eae), Swan e767562f (the consequence). PASSED: through-line "Bitcoin's security depends on specific mathematics unlike RSA and has been updated with new transaction signing methods.";
+  clip 1 5, clip 2 3; "hook -> clip_01" followable ("Hook mentions Bitcoin's distinct math security; clip explains Mersenne primes basis."); "clip_01 -> clip_02"
+  NOT followable ("Jumps from prime number explanation to unrelated 2021 signing upgrade timeline."): the manifest's one host line plays there, "Bitcoin can change how it signs, but it changes slowly."
+- Manifest ced0b758e8bd155f (the page docs/m1/MANIFEST_TODAY.md): free checks clean, 62.38-67.45 s with any closing
+  line. Candidate C was not asked.
+- The command: cd /home/ultron/worktrees/pp-m1 && python3 -B m1/launch.py run --build-no 181 --manifest docs/m1/MANIFEST_TODAY.json --window-h 48 --deadline-s 7200 --ceiling-usd 5.00 --owner-override "the execution owner under PBX's order of 2 Dec 15:53 ET: line-up D, passed by the blind clips-alone verdict; continue without waiting" --telegram
