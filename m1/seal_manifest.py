@@ -738,6 +738,12 @@ def main(argv=None):
     import outcomes as OC
     import spend_ceiling as SC
     t0 = time.time()
+    stopped = {}
+    import signal
+    try:                                                     # the launcher's `timeout` sends SIGTERM: a SystemExit, so
+        signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))   # the record and the outcome line are still written
+    except ValueError:                                       # not the main thread (a test): the default stays
+        pass
     rec = {"manifest_sha256": manifest_sha(man), "window_h": window, "now": now.isoformat(), "argv": sys.argv[1:],
            **({"proof_clock": a.proof_clock, "proof": "STEP 5 offline proof: never seals"} if a.proof_clock else {})}
     result, pin_path = None, None
@@ -793,12 +799,13 @@ def main(argv=None):
     except Stop as e:
         result = (e.outcome, e.stage, e.why)
         say(f"STOP {e.outcome} at {e.stage}: {e.why}")
-    except Exception as e:                                   # noqa: BLE001  recorded, never a pin
-        import traceback
-        P = sys.modules.get("providers")
-        kind = "DEADLINE_STOPPED" if P is not None and isinstance(e, getattr(P, "DeadlineStopped", ())) else \
-            "INDETERMINATE"
+    except BaseException as e:                               # noqa: BLE001  recorded, never a pin: an error, the
+        import traceback                                     # launch's deadline (providers.DeadlineStopped is a
+        P = sys.modules.get("providers")                     # BaseException), a SIGTERM (SystemExit 143, below)
+        deadline = P is not None and isinstance(e, getattr(P, "DeadlineStopped", ()))
+        kind = "DEADLINE_STOPPED" if deadline else "INDETERMINATE"
         result = (kind, "build", f"{type(e).__name__}: {str(e)[:400]}")
+        stopped["rc"] = 124 if deadline else (143 if isinstance(e, SystemExit) else 3)
         say(f"STOP {kind}: {traceback.format_exc()[-2000:]}")
     finally:
         if a.deadline_at is not None:
@@ -827,7 +834,7 @@ def main(argv=None):
         except Exception as e:                               # noqa: BLE001  said, never masks the build's end
             say(f"  the outcome line was NOT written: {type(e).__name__}: {e}")
         logf.close()
-    return 0 if result and result[0] == "SEALED" else 3
+    return 0 if result and result[0] == "SEALED" else stopped.get("rc", 3)
 
 
 if __name__ == "__main__":

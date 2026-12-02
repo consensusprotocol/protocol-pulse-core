@@ -129,6 +129,8 @@ def main(argv=None):
     ap.add_argument("--story-hours", type=float, default=None, help="stories of every file in this many hours "
                     "(default: the newest file only)")
     ap.add_argument("--story-ids", default=None, help="only these story ids (comma-separated)")
+    ap.add_argument("--clips", type=int, nargs="+", default=[2], help="supporting clips a line-up (default 2: three "
+                    "channels, the owner's preference; 3 is slow on stories with many cuts)")
     a = ap.parse_args(argv)
     import ledger_build as LB
     import moments as M
@@ -177,7 +179,7 @@ def main(argv=None):
               f"{len({m['channel_id'] for m in hooks + clips})} channels")
         n_lu = 0
         for h in hooks:
-            for k in (2, 3):
+            for k in a.clips:
                 for cs in itertools.combinations([c for c in clips if c["channel_id"] != h["channel_id"]], k):
                     segs = [h, *cs]
                     if len({m["channel_id"] for m in segs}) != len(segs) or len({m["video_id"] for m in segs}) != \
