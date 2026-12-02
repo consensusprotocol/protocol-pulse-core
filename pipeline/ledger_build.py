@@ -74,26 +74,43 @@ WINDOW_TOL_S = 0.01      # the ledger row's span must lie inside its window reco
 
 _ROWS = """
 import json, sys
-from datetime import datetime
+from datetime import datetime, timedelta
 sys.path.insert(0, sys.argv[1])
 from pipeline.ingest import ledger as IL
 a = json.loads(sys.stdin.read())
+if a.get("expiry_h") is not None:
+    def _expiry(l, _h=float(a["expiry_h"])):
+        t = IL._aware(l.get("published_at"))
+        return None if t is None else t + timedelta(hours=_h)
+    IL.expiry = _expiry
 rows, rep = IL.best_unused_moments(a["path"], datetime.fromisoformat(a["since"]), datetime.fromisoformat(a["now"]),
                                    a["delivered"], store_root=a["store_root"], horizon_h=a["horizon_h"])
+if a.get("expiry_h") is not None:
+    rep["expiry_h_in_force"] = float(a["expiry_h"])
 sys.stdout.write(json.dumps({"rows": rows, "report": rep}, default=str))
 """
+EXPIRY_MAX_H = 72.0      # the owner's 2 Dec 2026 window (package_pin.WINDOW_MAX_H; a test holds them equal)
 
 
-def rows(since, now, delivered_ids=(), ingest_root=INGEST_ROOT, horizon_h=72, timeout=300):
+def rows(since, now, delivered_ids=(), ingest_root=INGEST_ROOT, horizon_h=72, timeout=300, expiry_h=None):
     """pp-ingest's adapter, best_unused_moments, run read-only in its OWN interpreter, from its worktree until the
     integrator merges it. Its store guard refuses a process in which another transcript_store was imported first, so
     the two never share modules. -> (rows, report). Raises RuntimeError when the adapter FAILS or REFUSES (fail
     closed: a failure is never read as an empty ledger). An empty successful read is a real result: no row passes the
-    ledger's own exclusions, and the report's counts say why."""
+    ledger's own exclusions, and the report's counts say why.
+    expiry_h (milestone 1, the owner's 2 Dec 2026 window): the adapter drops every moment 12 h after its video's publish
+    time WHATEVER horizon_h asks (pp-ingest pipeline/ingest/ledger.py expiry(), rulings 76 + 77). Given a number in
+    (0, EXPIRY_MAX_H], that one function is replaced INSIDE the adapter's own process by "publish time + expiry_h"
+    (pp-ingest's files are never touched); every other exclusion stays the adapter's own, and the report says
+    "expiry_h_in_force". None: the adapter as it is."""
     import subprocess
+    if expiry_h is not None and not (isinstance(expiry_h, (int, float)) and not isinstance(expiry_h, bool)
+                                     and 0 < expiry_h <= EXPIRY_MAX_H):
+        raise ValueError(f"expiry_h {expiry_h!r} is outside (0, {EXPIRY_MAX_H:g}]")
     args = {"path": os.path.join(ingest_root, "data", "editorial", "moments", "moment_ledger.jsonl"),
             "since": since.isoformat(), "now": now.isoformat(), "delivered": list(delivered_ids),
-            "store_root": os.path.join(ingest_root, "data", "editorial"), "horizon_h": horizon_h}
+            "store_root": os.path.join(ingest_root, "data", "editorial"), "horizon_h": horizon_h,
+            "expiry_h": expiry_h}
     env = dict(os.environ, PP_SELECTID_PIPELINE=os.path.dirname(os.path.abspath(__file__)))
     try:
         p = subprocess.run([sys.executable, "-c", _ROWS, ingest_root], input=json.dumps(args), capture_output=True,

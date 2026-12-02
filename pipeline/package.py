@@ -281,11 +281,12 @@ def same_speech(a, b):
 
 
 def expired(m, now):
-    """RULING 76 (a): the moment's source is more than package_pin.WINDOW_H old on the render clock, or its publish time
-    cannot be read (never assumed fresh). No exception for a moment that is not time-sensitive."""
+    """RULING 76 (a): the moment's source is older than the admitted window (package_pin.window_h(): WINDOW_H, or the
+    one setting PP_WINDOW_H, the owner's 2 Dec 2026 rule) on the render clock, or its publish time cannot be read (never
+    assumed fresh). No exception for a moment that is not time-sensitive."""
     import package_pin
     age = E.age_hours(m.get("published_at"), now)
-    return age is None or age > package_pin.WINDOW_H
+    return age is None or age > package_pin.window_h()
 
 
 def out_edges(router, ms, sources, ctx, cache_path=None, log=print, delivered=(), optout=frozenset(),
@@ -328,7 +329,8 @@ def usable(moments, ctx, delivered=(), optout=frozenset(), seg_max=SEG_MAX_S):
         overlap = any(d.get("video_id") == m["video_id"] and float(d["start"]) < float(m["end"]) and
                       float(m["start"]) < float(d["end"]) for d in spans)
         if expired(m, ctx.now):                    # first (audit 1810 C2): its why agrees with ruling 76 (d)'s count
-            why[mid] = (f"ruling 76 (a): published {m.get('published_at')}, over 12 h before the render clock "
+            why[mid] = (f"ruling 76 (a): published {m.get('published_at')}, over "
+                        f"{__import__('package_pin').window_h():g} h before the render clock "
                         f"{ctx.now.isoformat(timespec='seconds')}: expired")
         elif not m.get("on_screen_ok"):
             why[mid] = "not eligible on screen: " + "; ".join(

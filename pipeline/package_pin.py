@@ -180,9 +180,11 @@ SEALED_LATER = ("time_sensitive", "source_published_at",   # ruling 1 (22:40): t
                 "unstable_second_reading",                 # ruling 105: every reading across the passes, when it ran
                 "visible_sponsor_graphics",                # RULING 161: the sponsor material a clip only SHOWS (info,
 #                                                            never a flag, never counted; only on a segment that shows it)
-                "transcript_corrected")                    # RULING 163 (2)(a): every word the render's lock corrected
+                "transcript_corrected",                    # RULING 163 (2)(a): every word the render's lock corrected
 #                                                            from the audio, "X -> Y" (lock_precheck.corrected_words),
 #                                                            only on a segment whose words it changed
+                "age_h_at_seal")                           # THE OWNER, 2 Dec 2026: each shipped clip's age (hours on
+#                                                            the seal's clock), only on a package that states it
 TRIMMED_PER_PIN_MAX = 1                                    # ruling 49 (b): package.TRIMMED_PER_LINEUP_MAX. Kept a
                                                            # separate constant (a test holds them equal): the
                                                            # integrator's check_pin_only imports this module, which
@@ -203,17 +205,54 @@ STAND_ALONE_NOTE = "a clip passed stand-alone on the calibrated bar"   # RULING 
 
 
 WINDOW_H = 12.0          # RULING 76 (orchestrator 18:08 Nov 13): a clip only while its source is <= 12 h old on the
-                         # RENDER clock; past it, expired for good (it superseded ruling 57's 72 h window)
+                         # RENDER clock; past it, expired for good (it superseded ruling 57's 72 h window). The DEFAULT.
+WINDOW_MAX_H = 72.0      # THE OWNER, 2 Dec 2026 (milestone 1): "clips up to 72 hours old (progressive: use the freshest
+                         # that work), the story itself must be current, each shipped clip's age recorded"
+WINDOW_ENV = "PP_WINDOW_H"   # THE ONE SETTING of the admitted window: this module reads it for the seal (to_pin), the
+#   builder's pool rule (package.expired) and the render's two admissions (check_pin_only.py, and run_fresh.pin_ready,
+#   which runs check_pin_only), all of which judge freshness through window_problems() below. Unset: WINDOW_H.
 
 
-def window_problems(segments, now=None):
-    """RULING 76 (a) and (c): every segment's source was published within WINDOW_H of the render clock `now` (default:
-    this moment, so the check is made again whenever a pin would go to render). An unknown or unreadable publish time
-    is a problem (never assumed fresh), and so is a time without a zone: as eligibility._parse_time reads it, no
-    measurement (audit 1810 C1). -> [why]."""
+def window_h():
+    """The admitted window in hours: WINDOW_H when PP_WINDOW_H is unset or empty; else PP_WINDOW_H, a finite number in
+    (0, WINDOW_MAX_H]. Anything else raises ValueError: a setting that cannot be read is never a silent default
+    (fail closed: check_pin_only then says NOT READY)."""
+    import math
+    v = os.environ.get(WINDOW_ENV)
+    if v is None or not v.strip():
+        return WINDOW_H
+    try:
+        h = float(v)
+    except ValueError:
+        raise ValueError(f"{WINDOW_ENV}={v!r} is not a number of hours") from None
+    if not math.isfinite(h) or not 0 < h <= WINDOW_MAX_H:
+        raise ValueError(f"{WINDOW_ENV}={v!r} is outside (0, {WINDOW_MAX_H:g}] hours")
+    return h
+
+
+def age_hours(s, now):
+    """A segment's source age in hours on the clock `now` (zoned), or None when its publish time is unreadable or
+    zoneless (never assumed fresh)."""
+    p = s.get("source_published_at") or s.get("published_at")
+    try:
+        t = datetime.fromisoformat(str(p).replace("Z", "+00:00"))
+    except (TypeError, ValueError):
+        return None
+    if t.tzinfo is None:
+        return None
+    return (now - t).total_seconds() / 3600.0
+
+
+def window_problems(segments, now=None, window=None):
+    """RULING 76 (a) and (c), with the window of window_h() (the one setting; `window` overrides it, tests only): every
+    segment's source was published within the window of the render clock `now` (default: this moment, so the check is
+    made again whenever a pin would go to render). An unknown or unreadable publish time is a problem (never assumed
+    fresh), and so is a time without a zone: as eligibility._parse_time reads it, no measurement (audit 1810 C1).
+    -> [why]."""
     now = now or datetime.now(timezone.utc)
     if now.tzinfo is None:                               # audit 1810 C3: the render clock is never zoneless
         raise ValueError("the render clock needs a zone")
+    w = window_h() if window is None else float(window)
     out = []
     for s in segments or []:
         p = s.get("source_published_at") or s.get("published_at")
@@ -226,9 +265,9 @@ def window_problems(segments, now=None):
             out.append(f"ruling 76: {s.get('video_id')}: a publish time without a zone ({p!r}) is no measurement")
             continue
         age = (now - t).total_seconds() / 3600.0
-        if age > WINDOW_H:
+        if age > w:
             out.append(f"ruling 76: {s.get('video_id')} was published {p}, {age:.1f} h before the render clock (over "
-                       f"{WINDOW_H:g} h): expired")
+                       f"{w:g} h): expired")
     return out
 
 
@@ -570,7 +609,8 @@ def to_pin(pk, run_name):
                                           "relisten",      # ruling 103: only when a re-listen ran, sealed
                                           "unstable_second_reading",   # ruling 105: only when it ran, sealed
                                           "visible_sponsor_graphics",  # RULING 161: information, sealed
-                                          "transcript_corrected")      # RULING 163 (2)(a): sealed
+                                          "transcript_corrected",      # RULING 163 (2)(a): sealed
+                                          "age_h_at_seal")             # the owner, 2 Dec 2026: sealed
                         if k in s},
                      "time_coords": "youtube", "source": {"kind": "youtube"}})
     edl_vo = {"intro": pk["vo"]["intro"],
@@ -620,6 +660,9 @@ def to_pin(pk, run_name):
                                 "checks": {"vo_fidelity_ok": True, "context_integrity_ok": True,
                                            "derived_from": "gates (every required row exactly PASS, checked above)",
                                            "models": pk.get("models")},
+                                **({"freshness": pk["freshness"]} if pk.get("freshness") else {}),   # the owner,
+                                #   2 Dec 2026: the window used and each clip's age (outside the seal; the ages are
+                                #   sealed on the segments)
                                 "runtime_s_estimate": pk["runtime_s_estimate"],
                                 "cut_evidence": pk.get("cut_evidence"),
                                 "sources_30s_before": [s["url_30s_before"] for s in pk["segments"]]}}
