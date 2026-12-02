@@ -1,4 +1,4 @@
-STEP 7: THE RE-RUN (build 177, the owner's one override for today) launching at 16:10 ET: manifest e316af44186c35fc, window 48 h, ceiling $5.00 (--ceiling-usd), resumed from the lock; result pending
+BLOCKED: the spend ledger (lock stage, build 177): CeilingRefused: the spend ledger is STOPPED (1 reservation(s) of a process that ended before it settled (2116051:132f8d7a01): the cost is unknown): no paid call; then the campaign stopped (2 consecutive failures at stage 'lock'); mp4: none; length: none; channels: Simply Bitcoin, Stephan Livera, Swan Bitcoin; ages 22.5 / 27.7 / 29.7 h; spend $0.0344 actual / $0.0099 held (build 177 added $0.0000); smallest owner decision: clear the campaign stop and run on the 2 Dec spend day from 21:10 ET with --ceiling-usd 4.00 (commands below)
 
 # Milestone 1: status
 
@@ -194,3 +194,36 @@ After the change: tests/m1 55 passed (mutations MA-MF all KILLED).
   --owner-override (m1/launch.py owner_override: ATTEMPT_<spend day>.override.json, created atomically, one a spend day,
   the owner's words on it and on its campaign entry; every other campaign control stands) (test).
 - The command: cd /home/ultron/worktrees/pp-m1 && python3 -B m1/launch.py run --build-no 177 --manifest docs/m1/MANIFEST_TODAY.json --window-h 48 --deadline-s 7200 --ceiling-usd 5.00 --owner-override "PBX 2 Dec 2026 15:53 ET: run today's re-run straight through, at most \$5.00 of reservations today" --telegram
+
+## BLOCKED (16:20 ET): build 177, the facts
+- Launched 16:15:58 ET with --ceiling-usd 5.00 and the owner's override (on ATTEMPT_2026-12-01.override.json and its
+  campaign entry); Telegram START 68607 ("Ceiling: $5.00"), END 68608; the build ran 93.1 s; production as before.
+- WHAT WORKED (/home/ultron/pp_m1_out/run/logs/lockcheck.log): only this run's requests reached the service
+  (pp-m1.seal_20261202T211608Z.1 and .2, from /home/ultron/pp_m1_out/run/lock_requests/); the opener's window came from
+  the footage acquired first ("16:17:05 XqjS9fGZz2c: acquired (youtube_window)"); clips 1 and 2 were answered
+  "no_difference (reused)" from build 176's entries: no decode, no Scribe.
+- WHAT FAILED: the opener's paid second listen (Scribe) was refused: "CeilingRefused: the spend ledger is STOPPED (1
+  reservation(s) of a process that ended before it settled (2116051:132f8d7a01): the cost is unknown): no paid call".
+  That reservation is build 176's: its lock service (pid 2116051) was answering the old pp-selectid request ('scribe
+  NtaQGnfWRR8.mp4', $0.009909, reserved 20:29:55Z) when build 176's restore stopped it. The next reservation by any
+  program stops the ledger on it (spend_ceiling.mark_dead, pipeline/spend_ceiling.py:498-506); only the owner clears a
+  stop ("The owner's step, never a program's", clear_stop, 556-563), and the dead reservation stays counted (never
+  released by anyone), so a cleared stop without it settled stops again at the next reservation. The driver then tried
+  the opener's alternate (16:17:31, the same refusal) and stopped INDETERMINATE at the lock. The ledger is unchanged by
+  build 177: 4 calls, $0.03443 estimated, $0.009909 held.
+- The held reservation was visible before the launch (STATUS STEP 7, the dry run: "held $0.0099"); whether the next
+  reservation would stop on it was not checked before the paid stage.
+- THE CAMPAIGN stopped at 21:17:41Z: "2 consecutive failures at stage 'lock' (INDETERMINATE, INDETERMINATE)"; only the
+  owner clears it (tests/package/lean/controls.py:140 clear_campaign_stop). On a COPY of CAMPAIGN.json: after the clear,
+  a $5.00 attempt is refused ("its reservation ceilings would total $11.50, above $10.50", controls.MAX_RESERVED_USD) and
+  a $4.00 attempt is allowed. Today's two attempts are used (build 176; build 177, the one override).
+- READY FOR THE RESUME (nothing to redo): the fixes are committed (m1-release 4acf8803d, pp-m1 1a6b95657); the footage
+  of all 8 manifest windows is in the lock service's work folders; the two clip answers are reused at no cost. The 48 h
+  window holds until Thu 3 Dec: the last launch is 07:03 ET.
+- THE SMALLEST OWNER DECISION (the two stops are the owner's step by design; the ledgers are outside my boundaries):
+  from 21:10 ET (the 2 Dec spend day: a new ledger without that reservation, and its own attempt), clear the campaign
+  stop, then run the same command with --ceiling-usd 4.00 and no override:
+    python3 -B -c "import sys; sys.path.insert(0, '/home/ultron/worktrees/pp-m1/tests/package/lean'); import controls as CT; print(CT.clear_campaign_stop('/home/ultron/pp_m1_out/run/attempts', 'PBX', 'build 177 was refused by the stopped ledger, not by the lock'))"
+    cd /home/ultron/worktrees/pp-m1 && python3 -B m1/launch.py run --build-no 178 --manifest docs/m1/MANIFEST_TODAY.json --window-h 48 --deadline-s 7200 --ceiling-usd 4.00 --telegram
+  Today instead would need three owner steps: settle build 176's reservation and clear the ledger stop on
+  SPEND_D20261201.json (spend_ceiling), clear the campaign stop, and a second override today (the launcher takes one).
