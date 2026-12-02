@@ -65,26 +65,7 @@
     "text": "In 2021, Bitcoin did get a new way to sign transactions. That upgrade took nearly four years from the original proposal to the day it went live. and Bitcoiners spent more than a year debating how to turn it on.",
     "channel": "Swan Bitcoin"
    },
-   "alternates": [
-    {
-     "moment_id": "a249fd713b767e052932",
-     "k": [
-      6,
-      9
-     ],
-     "text": "Now, some people want Bitcoin to set a deadline because someone with quantum machines could steal old coins. So suppose Bitcoiners agree to a hard cutoff. for the coins you mined in 2010. Your kids go to spend some of that Bitcoin a year later.",
-     "channel": "Swan Bitcoin"
-    },
-    {
-     "moment_id": "a249fd713b767e052932",
-     "k": [
-      6,
-      10
-     ],
-     "text": "Now, some people want Bitcoin to set a deadline because someone with quantum machines could steal old coins. So suppose Bitcoiners agree to a hard cutoff. for the coins you mined in 2010. Your kids go to spend some of that Bitcoin a year later. They've got the key you left them.",
-     "channel": "Swan Bitcoin"
-    }
-   ]
+   "alternates": []
   }
  ],
  "bridges": {},
