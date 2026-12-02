@@ -383,6 +383,18 @@ def preview(manifest):
         return (None, None)
 
 
+LEAN_OPS_MARK = os.path.join(LEAN, "lean_ops.py")
+
+
+def detach_argv(raw):
+    """The detached child's arguments: `run`'s own, and --lean-ops <the lean_ops.py this process runs in-process>. The
+    spend guard counts a build or a render as the launcher's own only when an ancestor's command line names lean_ops.py
+    (spend_ceiling.ours, one module, byte-identical in every tree); m1/launch.py runs lean_ops in its own process, so
+    without this its own render read as production and stopped the day's ledger at the voice (build 183, 18:48 ET)."""
+    out = [x for x in raw if x != "--foreground"]
+    return out if "--lean-ops" in out else out + ["--lean-ops", LEAN_OPS_MARK]
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("what", choices=("run", "start", "restore", "guard", "snapshot"))
@@ -402,6 +414,7 @@ def main(argv=None):
                     help="the spend day's reservation ceiling, the launcher's existing setting (lean_ops E, at most 5.00)")
     ap.add_argument("--owner-override", default=None,
                     help="the owner's words for ONE more attempt this spend day (owner_override)")
+    ap.add_argument("--lean-ops", default=None, help="set by run itself on its detached child (LEAN_OPS_MARK)")
     raw = list(sys.argv[1:] if argv is None else argv)
     a = ap.parse_args(raw)
     why = LO.ceiling_from_args(a)
@@ -457,7 +470,7 @@ def main(argv=None):
     if a.what == "guard":
         return LO.guard(o, a.pid, a.start, a.deadline_at)
     if not a.dry_run and not a.foreground:
-        return LO.detach([x for x in raw if x != "--foreground"], o.p, entry=os.path.abspath(__file__))
+        return LO.detach(detach_argv(raw), o.p, entry=os.path.abspath(__file__))
     return LO.run(o, a.build_no, a.deadline_s, a.log)
 
 

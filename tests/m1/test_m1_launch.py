@@ -233,6 +233,22 @@ class TheLaunch(unittest.TestCase):
         c10 = dict(c, attempts=[{"day": day, "ceiling_usd": 1.0}] * ML.M1_MAX_ATTEMPTS)
         self.assertIn("its 10 attempts", ML.why_not_per_day(c10, 1.0))     # an 11th: refused
 
+    def test_the_spend_guard_counts_the_runs_own_render_as_ours(self):
+        import spend_ceiling as SC
+        argv = ML.detach_argv(["run", "--build-no", "183", "--manifest", "m.json", "--window-h", "48", "--foreground"])
+        self.assertNotIn("--foreground", argv)
+        self.assertEqual(argv[-2:], ["--lean-ops", ML.LEAN_OPS_MARK])
+        self.assertEqual(os.path.basename(ML.LEAN_OPS_MARK), SC.LAUNCHER)
+        launcher = ["/usr/bin/python3", "-B", "/home/ultron/worktrees/pp-m1/m1/launch.py", *argv, "--foreground"]
+        render = ["bash", "scripts/pulse_check_run.sh", "--pinned", "/home/ultron/pp_m1_out/x/MOMENTS_PIN_M1.json"]
+        for top, want in ((launcher, True), (launcher[:-3] + ["--foreground"], False)):   # without the mark: production
+            tree = {30: (render, 20), 20: (["unshare", "--user", "--mount", "bash", "-c", "...", "lean-ns"] + render, 10),
+                    10: (top, 1)}
+            with mock.patch.object(SC, "_argv", lambda pid: tree.get(pid, ([], 0))[0]), \
+                    mock.patch.object(SC, "_ppid", lambda pid: tree.get(pid, ([], 0))[1]):
+                self.assertTrue(SC.runs_production(render))
+                self.assertEqual(SC.ours(30), want)
+
     def test_the_guard_runs_from_milestone_1s_own_entry(self):
         cmd = ML.guard_argv(11, "22", 33.0)
         self.assertTrue(cmd[2].endswith(os.path.join("m1", "launch.py")))
