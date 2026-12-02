@@ -94,4 +94,9 @@ After the change: tests/m1 55 passed (mutations MA-MF all KILLED).
 - The one command when the owner replies RUN (detached, no tty, Telegram START and END; one attempt for the spend day):
   `cd /home/ultron/worktrees/pp-m1 && python3 -B m1/launch.py run --build-no 176 --manifest docs/m1/MANIFEST_TODAY.json --window-h 48 --deadline-s 7200 --telegram`
   Timing: the launcher refuses a deadline that ends past the spend day (21:10 ET): a 7200 s run must start by about
-  19:00 ET today; started after 21:10 ET it falls on the spend day that opens then (still 2 Dec).
+  19:00 ET today; started after 21:10 ET it falls on the spend day that opens then (still 2 Dec). The window bounds it too: no
+  clip is time-sensitive (pipeline/package.py:362-367), so the render's 24 h hold (release pinned.py:216) does not
+  apply; the oldest pick must be sealed by Thu 3 Dec 09:03 ET (48 h less the 1.5 h margin, m1/seal_manifest.py:325),
+  so the last launch is Thu 3 Dec 07:03 ET.
+- m1/write_manifest.py has no test of its own: its output is held by the driver's own reader (read_manifest) and was
+  run through the real driver offline (above). tests/m1 re-run at this commit: 55 passed.

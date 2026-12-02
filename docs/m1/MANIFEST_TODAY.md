@@ -1,6 +1,6 @@
 # Today's manifest (milestone 1), for the execution owner's review
 
-Written 2026-12-02 14:42 EST from the pool read at 19:20 UTC (read at the 72 h maximum; the run's window is 48 h, below). Ages are at that read; the render's clock adds the time to launch. Driver input: docs/m1/MANIFEST_TODAY.json (manifest sha256 f686318e177c5d3e).
+Written 2026-12-02 14:46 EST from the pool read at 19:20 UTC (read at the 72 h maximum; the run's window is 48 h, below). Ages are at that read; the render's clock adds the time to launch. Driver input: docs/m1/MANIFEST_TODAY.json (manifest sha256 f686318e177c5d3e).
 
 ## The story: Quantum computing fears miss the mark on Bitcoin security
 Story id S-c2e32941905c541b2d60-3. The current argument across channels (stories files of 1-2 Dec): an AI / quantum threat to Bitcoin's encryption drove headlines, while the selling had already happened. Three channels carry three different moves: the timing (Simply Bitcoin), the mechanism under attack (Stephan Livera on how a Bitcoin key works), and how Bitcoin actually changes (Swan Bitcoin on the 2021 signature upgrade taking years). The newest file's own top story (worst month, capitulation) reaches only two channels after the render's rules, and its other groupings' clips are weaker (a garbled number, an opener on 'Lastly', an unattributed 'Opti said').
@@ -44,6 +44,12 @@ Caption: "the selling came before the encryption scare. bitcoin's keys rest on m
 - Window: 48 h, the narrowest of 12 / 24 / 48 / 72 h that admits a three-channel line-up here (the 12 h stories reach
   two channels after the render's rules; these clips are 20.6-27.8 h old at the pool read, so 24 h would exclude two of
   them). Launch command: `--window-h 48`. Each clip's age at the seal is sealed on the pin (age_h_at_seal).
+- When it can run: none of the seven clips (picks and alternates) is time-sensitive by the builder's rule
+  (pipeline/package.py:362-367: the miner's flag, recency words, a current price), so the render's 24 h hold (release
+  pipeline/pinned.py:216) does not apply. The window does: the oldest pick (Swan Bitcoin, published Tue 1 Dec 10:33 ET)
+  must be sealed by Thu 3 Dec 09:03 ET (48 h less the driver's 1.5 h render margin, m1/seal_manifest.py:325-326). With
+  the 7200 s deadline: launch today by about 19:00 ET (the spend day ends 21:10 ET), or from 21:10 ET today until
+  Thu 3 Dec 07:03 ET at the latest (the next spend day).
 - Length (the release's estimate: clips + the closing line at 2.5 words/s + 1 s + 14.3 s tail): 60.3-70.0 s in every
   combination of picks and alternates with any of the three closing lines (checked with the driver's own code).
 
