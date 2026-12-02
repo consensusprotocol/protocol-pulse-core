@@ -1,4 +1,4 @@
-STEP 5: offline proof done (docs/m1/PROOF.md): the driver's real entry point, sockets blocked, reaches the lock request with the 13 Nov line-up unchanged; the launcher next
+STEP 6: MANIFEST READY FOR REVIEW
 
 # Milestone 1: status
 
@@ -66,3 +66,32 @@ or a host line of the manifest, (3) what was done.
    end: the word ranges' spans), order, words and host lines (edl_vo, title, caption) are byte-equal to the manifest's,
    with and without a line after the opener. Mutation MF (the driver rewording the closing line) KILLED.
 After the change: tests/m1 55 passed (mutations MA-MF all KILLED).
+
+## STEP 6 (14:43 ET): the manifest, for the execution owner's review. NOT launched: waiting for "RUN" or changes.
+- The page: docs/m1/MANIFEST_TODAY.md (plain words: each clip's channel, age, seconds, full words; the host lines and
+  where they play; why this story; what was left out and why; the risks). The driver's input:
+  docs/m1/MANIFEST_TODAY.json. The choice and the enumeration it came from: docs/m1/MANIFEST_TODAY.choice.json,
+  m1/lineups.py (free: every story's cuts, whole moments and whole-sentence parts, through the driver's own free rules).
+- Story S-c2e32941905c541b2d60-3 "Quantum computing fears miss the mark on Bitcoin security": Simply Bitcoin (opener,
+  7.86 s) + Stephan Livera (14.79 s) + Swan Bitcoin (15.66 s), 38.31 s of clips, ages 20.6-27.8 h at the 19:20 UTC
+  read; one closing line (18 words) and its two rewrites; no line between clips; window 48 h.
+- Checked free, with the driver's own code: every combination of picks and alternates lands 60.3-70.0 s with each closing
+  line and passes house style, the owner's line rules, R4 and the shape check (the first two rewrites tripped the
+  RELATION rule on "agree" and were reworded); the REAL driver, offline with sockets blocked at window 48 (proof clock =
+  now), resolved all three picks byte for byte, passed every free rule against all six delivered pins, and wrote the lock
+  request with exactly the manifest's segments; it stopped there (no service): nothing paid.
+- The launcher's dry run with this manifest (--window-h 48): every check PASS except the five that `start` creates (the
+  day's ledger, the release copy, the production snapshot, the two services), as for build 175.
+- Regression before steps 6-7: builder tests/m1 55 passed; tests/package 1071, tests/pathc 77, tests/moments 7,
+  tests/select_by_id 27 passed (the changes after that run touch m1/ and tests/m1 only); release test_m1_window 4 passed;
+  the release's 28 files that import run_fresh or check_pin_only: 484 passed, 51 skipped, 5 FAILED; red-team
+  tests/adversarial: 383 passed, 3 skipped, 40 xfailed.
+- QUESTION: the 5 release FAILs fail identically on the untouched base 0ab66236c in a fresh checkout (run in a temporary
+  detached worktree, removed after): 2 need the untracked references/v2f_2026-11-06 (with it linked: 2 passed; the
+  render's namespace overlays it from the live tree), 3 are stale fixtures (test_dec10_edges x2: KeyError 'cut_lo' at
+  sentence_law.py:756; test_replay: a tail without edl.json). Reading taken: "zero FAILs" means none caused by these
+  changes; these 5 were not touched.
+- The one command when the owner replies RUN (detached, no tty, Telegram START and END; one attempt for the spend day):
+  `cd /home/ultron/worktrees/pp-m1 && python3 -B m1/launch.py run --build-no 176 --manifest docs/m1/MANIFEST_TODAY.json --window-h 48 --deadline-s 7200 --telegram`
+  Timing: the launcher refuses a deadline that ends past the spend day (21:10 ET): a 7200 s run must start by about
+  19:00 ET today; started after 21:10 ET it falls on the spend day that opens then (still 2 Dec).
