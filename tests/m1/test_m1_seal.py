@@ -30,7 +30,8 @@ from m1 import seal_manifest as SM
 NOW = datetime.now(timezone.utc).replace(microsecond=0)
 GROK, DEEP = "xai:grok-4.20-0309-reasoning", "heimdall:deepseek/deepseek-v4.1-flash"
 CH = {"BM": ("Bitcoin Magazine", "UCtOV5M-T3GcsJAq8QKaf0lg"), "BS": ("BTC Sessions", "UChzLnWVsl3puKQwc5PoO6Zg"),
-      "B58": ("Base58", "UCosoJ9ReUBqMIuD4g4IOtyw"), "BE": ("Bitcoin Explained", "UCiNqMaLwoW227jg1BBJ6BwQ")}
+      "B58": ("Base58", "UCosoJ9ReUBqMIuD4g4IOtyw"), "BE": ("Bitcoin Explained", "UCiNqMaLwoW227jg1BBJ6BwQ"),
+      "AA": ("Andreas Antonopoulos", "UCJWCJCWOxBYSi5DhCieLOLQ")}
 TEXTS = {
     "h1": "Bitcoin has no chief executive who can be pressured into changing the rules for a friend.",
     "c1": "Every Bitcoin node checks every block against the same rules, so a bad block is simply ignored.",
@@ -38,6 +39,7 @@ TEXTS = {
     "a1": "Bitcoin miners cannot change the rules either, because the nodes would reject their blocks.",
     "a2": "Holding your own keys turns Bitcoin from a ticker into money that only you control.",
     "h2": "Bitcoin was built so that no single company or government sits at the center of it.",
+    "x1": "Bitcoin nodes do not take orders from anyone, they only check the rules.",
 }
 
 
@@ -56,7 +58,8 @@ def moment(mid, ch, vid, dur, age_h=5.0):
 def pool(age_h=5.0):
     return [moment("h1", "BM", "vidhook0001", 16.0, age_h), moment("c1", "BS", "vidclip0001", 16.0, age_h),
             moment("c2", "B58", "vidclip0002", 15.0, age_h), moment("a1", "BE", "vidaltr0001", 15.5, age_h),
-            moment("a2", "BE", "vidaltr0002", 15.0, age_h), moment("h2", "BE", "vidhook0002", 16.0, age_h)]
+            moment("a2", "BE", "vidaltr0002", 15.0, age_h), moment("h2", "BE", "vidhook0002", 16.0, age_h),
+            moment("x1", "AA", "vidaltr0003", 16.0, age_h)]
 
 
 def short_pool():
@@ -286,6 +289,16 @@ class AFailedClipIsReplacedOnlyByItsAlternate(unittest.TestCase):
         self.assertIsNone(pk)
         self.assertEqual(stop.outcome, "HARD_REJECTED")
         self.assertEqual(len(run.rec["rounds"]), 2)
+
+    def test_a_third_round_is_refused_even_with_an_alternate_left(self):
+        man = manifest()
+        man["slots"][1]["alternates"].append({"moment_id": "x1", "text": TEXTS["x1"]})
+        w = World(fail={"c1": ("step_a", "FAIL"), "c2": ("second", "FAIL")}, medley_low={"a1"})
+        pk, run, stop = drive(w, man)     # round 1: c1 -> a1; round 2: c2 -> a2; then the blind check rates a1 low
+        self.assertIsNone(pk)
+        self.assertIn("replacement rounds are spent", stop.why)          # x1 was left, never tried
+        self.assertEqual(len(run.rec["rounds"]), 2)
+        self.assertNotIn("x1", w.asked["step_a"])
 
     def test_a_clip_the_lock_holds_is_replaced(self):
         w = World(lock={"c1": "hold"})
