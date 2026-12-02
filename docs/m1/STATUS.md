@@ -1,4 +1,4 @@
-STEP 7: BUILD 181 launching at 17:59 ET: the line-up D (manifest ced0b758e8bd155f), passed by the blind clips-alone verdict paid first ($0.0086); build 180 refused at step A (the question opener NOT_OWN_SINCERE); today $0.4828 spent; result pending
+BLOCKED: supply (today's pool): after three candidate line-ups no line-up passes both the blind clips-alone verdict and step A's own-claim rule for its opener: A and D passed the blind check but their openers were refused NOT_OWN_SINCERE (build 180: BTC Sessions' question, first family; build 181: Simply Bitcoin's "If someone broke ...", second family); F, whose opener passed both families, failed the blind check (through-line none, clips 1/1, no join followable); mp4: none; length: none; channels: Simply Bitcoin, Stephan Livera, Swan Bitcoin, BTC Sessions; ages 24.3 / 29.5 / 31.5 / 31.1 h; spend today $0.5021 actual / $0.0000 held
 
 # Milestone 1: status
 
@@ -415,3 +415,25 @@ cd /home/ultron/worktrees/pp-m1 && python3 -B m1/launch.py run --build-no 179 --
 - Manifest ced0b758e8bd155f (the page docs/m1/MANIFEST_TODAY.md): free checks clean, 62.38-67.45 s with any closing
   line. Candidate C was not asked.
 - The command: cd /home/ultron/worktrees/pp-m1 && python3 -B m1/launch.py run --build-no 181 --manifest docs/m1/MANIFEST_TODAY.json --window-h 48 --deadline-s 7200 --ceiling-usd 5.00 --owner-override "the execution owner under PBX's order of 2 Dec 15:53 ET: line-up D, passed by the blind clips-alone verdict; continue without waiting" --telegram
+
+## Build 181 and the supply answer (18:04 ET)
+- Build 181 (17:59:37 ET; START 68615, END 68616): line-up D; every clip after the opener passed; the lock answered all
+  three from earlier today; STOP HARD_REJECTED at "step A, second family": "hook: no alternate left; hook:
+  ['NOT_OWN_SINCERE']": Simply Bitcoin's "If someone broke the math under RSA, that's your credit card and that's your
+  bank, not your Bitcoin." is a conditional, refused by the second family (the first had passed it in build 178; the
+  second was never asked before). Build 181 added $0.0207.
+- THE THREE BLIND CLIPS-ALONE VERDICTS (package.medley, paid first, xai:grok-4.20-0309-reasoning, the calibrated bar,
+  clip floor 3), in the checker's own words:
+  - A (17:46 ET, $0.007542): BTC Sessions a52e1aa9 (question) / Simply Bitcoin 31185916 / Stephan Livera 842e687c / Swan
+    e767562f: PASSED: through-line "Bitcoin relies on distinct mathematical foundations unlike RSA in banks, with protocol upgrades requiring years of debate."; clips {"clip_01": 5, "clip_02": 4, "clip_03": 4}; joins hook -> clip_01: followable ("directly contrasts bank vs Bitcoin math after hook's hacking concern"); clip_01 -> clip_02: followable ("explains Bitcoin's prime-based security after stating it's unlike banks"); clip_02 -> clip_03: NOT followable ("abrupt shift from primes explanation to 2021 signing upgrade with no referent"). Its opener was then refused by step A (build 180: NOT_OWN_SINCERE, a rhetorical question).
+  - D (17:56 ET, $0.008621): Simply Bitcoin 31185916 / Stephan Livera 842e687c / Swan e767562f: PASSED: through-line "Bitcoin's security depends on specific mathematics unlike RSA and has been updated with new transaction signing methods."; clips {"clip_01": 5, "clip_02": 3}; joins hook -> clip_01: followable ("Hook mentions Bitcoin's distinct math security; clip explains Mersenne primes basis."); clip_01 -> clip_02: NOT followable ("Jumps from prime number explanation to unrelated 2021 signing upgrade timeline."). Its
+    opener was then refused by step A's second family (build 181: NOT_OWN_SINCERE, a conditional).
+  - F (18:03 ET, $0.007197): Simply Bitcoin 0bfe80ed (an own claim that passed both families, the hook bar and the lock in
+    build 179) / Stephan Livera 842e687c (the lock's spoken words) / Swan e767562f: FAILED: through-line "none"; clips {"clip_01": 1, "clip_02": 1}; joins hook -> clip_01: NOT followable ("Hook ends on price action and AI encryption story; clip jumps to unrelated Mersenne prime math with no referent"); clip_01 -> clip_02: NOT followable ("Prime number explanation does not connect to or set up 2021 signing upgrade discussion").
+- THE SUPPLY ANSWER: the encryption story's clips carry one argument only behind a conditional or a question; the one
+  opener of the story that is the speaker's own unconditional claim (0bfe80ed: the selling came before the story) does
+  not lead into the rest; the sell-off argument has no third channel that passes the free rules (its "But" / "And"
+  clips need the stand-alone scorer's verdict, which holds none for them; BTC Sessions' 4d03cab5 is time-sensitive and
+  past 24 h). Not a component failure: every component held on every build today (downloads, lock, step A, out edge,
+  vision, hook bar, the clips-alone verdict).
+- SPEND (/home/ultron/pp_spend/SPEND_D20261201.json): $0.502063 spent, $0.000000 held, of $5.00; nothing else paid.
