@@ -1,0 +1,92 @@
+{
+ "schema": "pp.m1.manifest/1",
+ "story": {
+  "id": "S-c2e32941905c541b2d60-3",
+  "headline": "Quantum computing fears miss the mark on Bitcoin security",
+  "why": "The current argument across channels (stories files of 1-2 Dec): an AI / quantum threat to Bitcoin's encryption drove headlines, while the selling had already happened. Three channels carry three different moves: the timing (Simply Bitcoin), the mechanism under attack (Stephan Livera on how a Bitcoin key works), and how Bitcoin actually changes (Swan Bitcoin on the 2021 signature upgrade taking years). The newest file's own top story (worst month, capitulation) reaches only two channels after the render's rules, and its other groupings' clips are weaker (a garbled number, an opener on 'Lastly', an unattributed 'Opti said')."
+ },
+ "editor": {
+  "by": "Claude Opus 5.5 (the pp-m1 execution session), the owner's editor for milestone 1",
+  "vendor": "anthropic",
+  "family": "claude"
+ },
+ "slots": [
+  {
+   "role": "hook",
+   "pick": {
+    "moment_id": "0bfe80ed561000fb23f2",
+    "text": "The low in Bitcoin came days before Elon's replies to an AI threat about cracking encryption. The selling came first, the story came second.",
+    "channel": "Simply Bitcoin"
+   },
+   "alternates": []
+  },
+  {
+   "role": "clip",
+   "pick": {
+    "moment_id": "4db17a7dba7bb34cfc19",
+    "k": [
+     13,
+     14
+    ],
+    "text": "The way Bitcoin works is your private key, when you pick a number, that's somewhere between zero and two to the 256, you have this number. this number is then put through a bunch of modulo arithmetic to get to a public key.",
+    "channel": "Stephan Livera"
+   },
+   "alternates": [
+    {
+     "moment_id": "f7481e1fa8c16f19095b",
+     "k": [
+      10,
+      13
+     ],
+     "text": "It actually, Bitcoin, all of Bitcoin's security is based on what's called a pseudo -Mersain Prime. Mersain was a mathematician. He realized that you could take two to the power of something minus one and you are able to actually find prime numbers. Those are called Mersane Primes.",
+     "channel": "Stephan Livera"
+    },
+    {
+     "moment_id": "f7481e1fa8c16f19095b",
+     "k": [
+      8,
+      12
+     ],
+     "text": "Now, Bitcoin is, I would say, related in that it does leverage. prime numbers. It actually, Bitcoin, all of Bitcoin's security is based on what's called a pseudo -Mersain Prime. Mersain was a mathematician. He realized that you could take two to the power of something minus one and you are able to actually find prime numbers.",
+     "channel": "Stephan Livera"
+    }
+   ]
+  },
+  {
+   "role": "clip",
+   "pick": {
+    "moment_id": "e767562f67f501309265",
+    "text": "In 2021, Bitcoin did get a new way to sign transactions. That upgrade took nearly four years from the original proposal to the day it went live. and Bitcoiners spent more than a year debating how to turn it on.",
+    "channel": "Swan Bitcoin"
+   },
+   "alternates": [
+    {
+     "moment_id": "a249fd713b767e052932",
+     "k": [
+      6,
+      9
+     ],
+     "text": "Now, some people want Bitcoin to set a deadline because someone with quantum machines could steal old coins. So suppose Bitcoiners agree to a hard cutoff. for the coins you mined in 2010. Your kids go to spend some of that Bitcoin a year later.",
+     "channel": "Swan Bitcoin"
+    },
+    {
+     "moment_id": "a249fd713b767e052932",
+     "k": [
+      6,
+      10
+     ],
+     "text": "Now, some people want Bitcoin to set a deadline because someone with quantum machines could steal old coins. So suppose Bitcoiners agree to a hard cutoff. for the coins you mined in 2010. Your kids go to spend some of that Bitcoin a year later. They've got the key you left them.",
+     "channel": "Swan Bitcoin"
+    }
+   ]
+  }
+ ],
+ "bridges": {},
+ "closing": [
+  "The real defense was never the math alone; it is that nobody can rush a change through Bitcoin.",
+  "Fear runs on headlines, but Bitcoin's defenses run on math and on how slowly its rules can change.",
+  "A scary headline travels in a day, while a change to Bitcoin takes years of patient argument."
+ ],
+ "title": "The encryption scare, and how Bitcoin changes",
+ "caption": "the selling came before the encryption scare. bitcoin's keys rest on math, and changing how it signs takes years."
+}
