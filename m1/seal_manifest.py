@@ -59,6 +59,8 @@ PASS, FAIL, UNMEASURED = "PASS", "FAIL", "UNMEASURED"
 OUT_ROOT = "/home/ultron/pp_m1_out"
 PIN_NAME = "MOMENTS_PIN_M1.json"
 JOIN_NAMES = ("hook -> clip_01", "clip_01 -> clip_02", "clip_02 -> clip_03", "clip_03 -> clip_04")
+RENDER_MARGIN_H = 1.5      # the render checks every age again on ITS clock (check_pin_only's window; pinned.py's 24 h for
+#   a time-sensitive clip), after this build (its share of the launch: at most 52 min): a clip must pass at +1.5 h
 
 
 class ManifestError(ValueError):
@@ -213,6 +215,12 @@ class Run:
         ok, why = PK.usable([m], self.ctx, self.delivered, self.optout)
         if not ok:
             return f"the pool's rules: {why.get(m['moment_id'])}"
+        age = E.age_hours(m.get("published_at"), self.ctx.now)
+        if age is None or age + RENDER_MARGIN_H > PPN.window_h():
+            return f"{age} h old: over the {PPN.window_h():g} h window at the render's clock (+{RENDER_MARGIN_H:g} h)"
+        if PK.time_sensitive(m) and age + RENDER_MARGIN_H > PK.TIME_SENSITIVE_H:
+            return (f"time-sensitive words from a source {age:.1f} h old: over {PK.TIME_SENSITIVE_H:g} h at the render's "
+                    f"clock (+{RENDER_MARGIN_H:g} h; law L-v 3)")
         ad = PK.ad_read_out([m], self.sources).get(m["moment_id"])
         if ad and not ad.endswith("in the sentence before it"):
             return f"the exclusion screen's free part: {ad}"

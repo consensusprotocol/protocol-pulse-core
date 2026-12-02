@@ -387,6 +387,30 @@ class TheWindowAndTheAge(unittest.TestCase):
         self.assertIn("ruling 76 (a)", json.dumps(run2.rec["candidates"]))
 
 
+class TheRenderClockMargin(unittest.TestCase):
+    """The render checks every age again on its own clock, up to the build's share later: a clip that would be over the
+    window, or a time-sensitive clip that would be over 24 h, then is refused before anything is asked."""
+
+    def test_must_fail_a_time_sensitive_clip_23h_old(self):
+        ms = pool(age_h=5.0)
+        ms[2]["risk"] = ["time_sensitive"]
+        ms[2]["published_at"] = (NOW - timedelta(hours=23.0)).isoformat()
+        man = manifest()
+        man["slots"][2]["alternates"] = []
+        w = World()
+        with mock.patch.dict(os.environ, {PPN.WINDOW_ENV: "72"}):
+            pk, run, stop = drive(w, man, ms)
+        self.assertIsNone(pk)
+        self.assertIn("time-sensitive words", json.dumps(run.rec["candidates"]["2.0"]))
+        self.assertEqual(w.asked["lock"], [])
+
+    def test_must_fail_71h_at_a_72h_window_and_pass_70h(self):
+        for age, sealed in ((71.0, False), (70.0, True)):
+            with mock.patch.dict(os.environ, {PPN.WINDOW_ENV: "72"}):
+                pk, run, stop = drive(World(), moments=pool(age_h=age))
+            self.assertEqual(pk is not None, sealed, (age, stop))
+
+
 class TheManifestsShape(unittest.TestCase):
     def write(self, m):
         p = os.path.join(tempfile.mkdtemp(prefix="m1_man_"), "m.json")
