@@ -1,4 +1,4 @@
-BLOCKED: the spend ledger (lock stage, build 177): CeilingRefused: the spend ledger is STOPPED (1 reservation(s) of a process that ended before it settled (2116051:132f8d7a01): the cost is unknown): no paid call; then the campaign stopped (2 consecutive failures at stage 'lock'); mp4: none; length: none; channels: Simply Bitcoin, Stephan Livera, Swan Bitcoin; ages 22.5 / 27.7 / 29.7 h; spend $0.0344 actual / $0.0099 held (build 177 added $0.0000); smallest owner decision: clear the campaign stop and run on the 2 Dec spend day from 21:10 ET with --ceiling-usd 4.00 (commands below)
+STEP 7: THE RESUME (build 178) launching at 16:35 ET: the stops cleared by the execution owner's order, the preconditions shown, --ceiling-usd 4.00, one further recorded override; result pending
 
 # Milestone 1: status
 
@@ -227,3 +227,38 @@ After the change: tests/m1 55 passed (mutations MA-MF all KILLED).
     cd /home/ultron/worktrees/pp-m1 && python3 -B m1/launch.py run --build-no 178 --manifest docs/m1/MANIFEST_TODAY.json --window-h 48 --deadline-s 7200 --ceiling-usd 4.00 --telegram
   Today instead would need three owner steps: settle build 176's reservation and clear the ledger stop on
   SPEND_D20261201.json (spend_ceiling), clear the campaign stop, and a second override today (the launcher takes one).
+
+## Stops cleared 2 Dec (16:35 ET; the execution owner's resume order under PBX's order of 2 Dec 15:53 ET)
+1. The dead reservation, settled at its FULL reserved amount, then the ledger stop cleared (spend_ceiling's own
+   functions, pp-m1 pipeline/spend_ceiling.py; P = /home/ultron/pp_spend/SPEND_D20261201.json):
+   SC.settle("2116051:132f8d7a01", "elevenlabs_stt:scribe_v1", 0.009909, reported=False, role="scribe NtaQGnfWRR8.mp4", path=P)  ->  0.044339
+   SC.clear_stop("the execution owner (under PBX's order of 2 Dec 15:53 ET)", "dead reservation settled at its full reserved amount; cleared by the execution owner under PBX's order of 2 Dec 15:53 ET", path=P)
+   BEFORE: usd_estimate 0.03443, calls 4, reserved {'2116051:132f8d7a01': 0.009909}, spent 0.034430 + held 0.009909 = 0.044339, stop set (21:17:07Z)
+   AFTER:  usd_estimate 0.044339, calls 5, reserved {}, spent 0.044339 + held 0.000000 = 0.044339, stop None, stops_cleared 1 (cleared_at 21:33:02Z)
+   The day's spend stays fully counted: nothing released, nothing zeroed.
+2. The m1 campaign stop cleared (tests/package/lean/controls.py clear_campaign_stop):
+   CT.clear_campaign_stop("/home/ultron/pp_m1_out/run/attempts", "the execution owner (under PBX's order of 2 Dec 15:53 ET)", "build 177 was refused by the stopped ledger, not by the lock; PBX 2 Dec 15:53 ET: the product, not a campaign")
+   BEFORE: stopped "2 consecutive failures at stage 'lock' (INDETERMINATE, INDETERMINATE)"; AFTER: stopped None. A $4.00
+   attempt: allowed; $5.00: refused ("its reservation ceilings would total $11.50, above $10.50"). The ledger's cap in
+   force for build 178 is $4.00 (--ceiling-usd 4.00), so today's TOTAL stays at or under $4.00 (now $0.0443).
+   One further recorded override: m1/launch.py owner_override is now one a build (ATTEMPT_<day>.override.<build>.json,
+   the owner's words on it and on its campaign entry; the campaign's limits stand) (test).
+5. A restore can never again leave a reservation unsettled (pp-m1 ab419a627, m1/launch.py restore / stopped_pids /
+   settle_stopped): before lean_ops.restore stops the services and the launch's stages, their process trees are noted;
+   after it, every reservation of the day's ledger held by one of those processes that has ended is settled at its FULL
+   reserved amount (spend_ceiling.settle, unreported), logged in the run log. Test: a child process reserves and ends
+   without settling (a stopped service); the restore settles it at $0.009909; the next reservation is not stopped.
+   Mutation (the settle call removed): the test FAILS. tests/m1: 60 passed.
+3. The free preconditions, before any paid call (scratchpad step9/preconditions.py, reads only):
+   (a) the ledger: stop None; reserved {}; dead reservations []; spent $0.044339, held $0.000000 -> OK
+   (b) the GPU0 lease /tmp/pulse_gpu0.lease: holder None; GPU0 compute apps: none -> OK
+   (c) all 8 source windows on disk, in the lock service's work folders (decoder 9326604699a7) and as kept copies under
+       /home/ultron/pp_m1_out/sources (hook 10712830 bytes, clip_01 6129862, its alternates 6876143 and 7274601,
+       clip_02 25759230, its alternates 26660036 and 27758369, the opener's alternate 5609227) -> OK
+   (d) only this run's request reaches the service: its own new folder /home/ultron/pp_m1_out/run/lock_requests/<stamp>
+       (the service's PP_LOCK_PRECHECK_EXTRA and the driver's --lock-requests); the service's own requests/ holds only
+       done/ -> OK
+   (e) the two reused answers match the manifest's words: clip_01 5igJyvGw0Ws 681.556-696.346 and clip_02 HlJtscjvZqc
+       223.26-238.92: the manifest's words == the request's == the entry's, outcome no_difference, decoder 9326604699a7
+       (lock_precheck.latest on the service's own results) -> OK
+4. The command: cd /home/ultron/worktrees/pp-m1 && python3 -B m1/launch.py run --build-no 178 --manifest docs/m1/MANIFEST_TODAY.json --window-h 48 --deadline-s 7200 --ceiling-usd 4.00 --owner-override "the execution owner under PBX's order of 2 Dec 15:53 ET: resume from the lock, one further override for today" --telegram
