@@ -62,6 +62,12 @@ def pool(age_h=5.0):
             moment("x1", "AA", "vidaltr0003", 16.0, age_h)]
 
 
+BRIDGE = {"clip_01 -> clip_02": {"text": "Rules are one half; who holds the keys is the other.",
+                                  "why": "the jump from nodes to custody needs one line"}}
+INTRO = {"hook -> clip_01": {"text": "Every node checks the same rules.",
+                             "why": "the opener's claim needs its mechanism named before the next clip"}}
+
+
 def short_pool():
     ms = pool()
     for m in ms:
@@ -78,8 +84,7 @@ def manifest(**kw):
                     "alternates": [{"moment_id": "a1", "text": TEXTS["a1"]}]},
                    {"role": "clip", "pick": {"moment_id": "c2", "text": TEXTS["c2"]},
                     "alternates": [{"moment_id": "a2", "text": TEXTS["a2"]}]}],
-         "bridges": {"clip_01 -> clip_02": {"text": "Rules are one half; who holds the keys is the other.",
-                                            "why": "the jump from nodes to custody needs one line"}},
+         "bridges": {},
          "closing": ["No one is in charge, so the rules stay put.",
                      "The rules hold because nobody can bend them.",
                      "Nobody is in charge, and that is the design."],
@@ -325,9 +330,9 @@ class AFailedClipIsReplacedOnlyByItsAlternate(unittest.TestCase):
 class BridgesAndTheClosingLine(unittest.TestCase):
     def test_a_flagged_join_takes_the_manifests_bridge_confirmed_by_the_blind_check(self):
         w = World(flagged=["clip_01 -> clip_02"])
-        pk, run, stop = drive(w, moments=short_pool())                    # 42 s of clips: the bridge fits 60-70 s
+        pk, run, stop = drive(w, manifest(bridges=dict(BRIDGE)), short_pool())   # 42 s of clips: fits 60-70 s
         self.assertIsNone(stop, stop)
-        b = manifest()["bridges"]["clip_01 -> clip_02"]["text"]
+        b = BRIDGE["clip_01 -> clip_02"]["text"]
         self.assertEqual(pk["vo"]["bridges"], [b, manifest()["closing"][0]])
         self.assertEqual(pk["vo"]["bridges_after_clip"], [1, 2])
         self.assertEqual(pk["bridge"]["confirmed_by"]["join"], "clip_01 -> clip_02")
@@ -335,7 +340,7 @@ class BridgesAndTheClosingLine(unittest.TestCase):
 
     def test_a_bridge_that_overruns_is_rewritten_then_the_clip_after_its_join_is_replaced(self):
         w = World(flagged=["clip_01 -> clip_02"])
-        man = manifest()
+        man = manifest(bridges={"clip_01 -> clip_02": dict(BRIDGE["clip_01 -> clip_02"])})
         man["bridges"]["clip_01 -> clip_02"]["rewrite"] = "Rules are half of it; keys are the other half."
         pk, run, stop = drive(w, man)       # 47 s of clips + 10 words (5.0 s) + the shortest closing (4.2 s) > 70 s
         kinds = [a["kind"] for a in run.rec["amendments"]]
@@ -372,6 +377,150 @@ class BridgesAndTheClosingLine(unittest.TestCase):
         pk, run, stop = drive(w, man, ms)
         self.assertIsNone(pk)
         self.assertEqual(stop.stage, "lines")
+
+
+class OneAuthority(unittest.TestCase):
+    """The execution owner's check (2 Dec): no verdict and no shape rule may change, drop, reorder or rewrite a clip or
+    a host line of the manifest; what cannot play as written stops the run."""
+
+    def test_a_manifest_line_the_blind_check_does_not_confirm_stops_the_run_never_dropped(self):
+        w = World()                                                       # the join is followable: no confirmation
+        pk, run, stop = drive(w, manifest(bridges=dict(BRIDGE)))
+        self.assertIsNone(pk)
+        self.assertEqual((stop.outcome, stop.stage), ("HARD_REJECTED", "medley"))
+        self.assertIn("never drops a manifest line", stop.why)
+        self.assertEqual(w.asked["value"], [])                            # no line was written or judged without it
+
+    def test_item_g_the_closing_line_omitted_keeps_the_confirmed_line_after_the_opener(self):
+        man = manifest(bridges=dict(INTRO))
+        w = World(flagged=["hook -> clip_01"], value_ok={x: False for x in man["closing"]})
+        pk, run, stop = drive(w, man)                                      # 47 s + the intro (6.6 s) + 14.3 s: 67.9 s
+        self.assertIsNone(stop, stop)
+        self.assertEqual(pk["vo"]["intro"], INTRO["hook -> clip_01"]["text"])
+        self.assertEqual(pk["vo"]["bridges"], [])
+        self.assertEqual(pk["gates"]["no_closing_line"]["status"], "FLAGGED")
+        self.assertEqual(pk["gates"]["ly_shape"]["status"], "PASS")
+        self.assertEqual(pk["gates"]["ly_shape"]["by"], SM.M1_SHAPE_BY)
+        self.assertFalse(PK.ly_shape(pk)[0])                              # the old rule would have refused it
+        pin = PPN.to_pin(pk, "test")
+        self.assertEqual(pin["moments_package"]["edl_vo"], {"intro": INTRO["hook -> clip_01"]["text"], "bridges": []})
+        self.assertEqual(pin["moments_package"]["review_flags"], [PK.NO_LINE_FLAG])
+
+    def test_a_closing_line_that_is_only_too_long_is_not_omitted(self):
+        ms = pool()
+        for m in ms:
+            m["end"], m["duration_s"] = m["start"] + 17.5, 17.5            # 52.5 s of clips: no closing line fits 70 s
+        w = World()
+        pk, run, stop = drive(w, manifest(), ms)
+        self.assertIsNone(pk)
+        self.assertIn("only the length rules", stop.why)
+        self.assertEqual(w.asked["value"], [])
+
+    def test_m1_assemble_is_assemble_medley_whenever_a_closing_line_plays(self):
+        by = {m["moment_id"]: m for m in pool()}
+        ctx = E.Context(NOW, PS.REG)
+        ids = ["h1", "c1", "c2"]
+        base = {"type": "moments", "angle": "a", "title": {"text": "T", "cites": ids},
+                "caption": {"text": "c", "cites": ids}, "supply_exception": None, "no_voice": None,
+                "takeaway": {"text": "The rules hold.", "cites": ids}}
+        for extra in ({"bridge": None, "bridge_after": None},
+                      {"bridge": {"text": "B.", "cites": ids[:2], "why": "w"}, "bridge_after": 0,
+                       "bridge_confirmed_by": {"join": "hook -> clip_01"}},
+                      {"bridge": {"text": "B.", "cites": ids[1:], "why": "w"}, "bridge_after": 1,
+                       "bridge_confirmed_by": {"join": "clip_01 -> clip_02"}}):
+            f = dict(base, **extra)
+            self.assertEqual(SM.m1_assemble(ids, by, f, ctx, "k"), PK.assemble_medley(ids, by, f, ctx, "k"))
+        f = dict(base, takeaway=None, no_voice={"why": "x"}, bridge={"text": "B.", "cites": ids[:2], "why": "w"},
+                 bridge_after=0)
+        with self.assertRaises(ValueError):                               # the one difference
+            PK.assemble_medley(ids, by, f, ctx, "k")
+        vo = SM.m1_assemble(ids, by, f, ctx, "k")["vo"]
+        self.assertEqual({k: v for k, v in vo.items() if k != "signoff"},
+                         {"intro": "B.", "bridges": [], "bridges_after_clip": []})
+
+    def test_the_manifest_holds_at_most_one_line_before_the_closing_line(self):
+        p = os.path.join(tempfile.mkdtemp(prefix="m1_man_"), "m.json")
+        with open(p, "w") as f:
+            json.dump(manifest(bridges=dict(BRIDGE, **INTRO)), f)
+        with self.assertRaises(SM.ManifestError):
+            SM.read_manifest(p)
+
+
+class TheEntryPointSealsTheManifestByteForByte(unittest.TestCase):
+    """The owner's test: a manifest fed through the driver's REAL entry point (main) with stubbed verdicts; the sealed
+    pin's clips, order, word ranges and host lines are byte-equal to the manifest's. The pool read, the router and the
+    lock are stubs; every selection and writing function of the old path is wired to fail if it is ever touched."""
+
+    def run_main(self, man, world):
+        import ledger_build as LB
+        import outcomes as OC
+        import proof_ledger as PLD
+        tmp = tempfile.mkdtemp(prefix="m1_main_")
+        mp = os.path.join(tmp, "MANIFEST.json")
+        with open(mp, "w") as f:
+            json.dump(man, f, ensure_ascii=False)
+        ms = pool()
+
+        def never(*a, **k):
+            raise AssertionError("the old path's selection or writer was called")
+        import signal
+        prev = signal.getsignal(signal.SIGTERM)
+        self.addCleanup(lambda: signal.signal(signal.SIGTERM, prev))
+        pts = world.patches() + [
+            mock.patch.object(LB, "rows", lambda *a, **k: ([{"moment_id": m["moment_id"]} for m in ms], {})),
+            mock.patch.object(LB, "word_pass_index", lambda *a, **k: ({}, {})),
+            mock.patch.object(LB, "build_inputs", lambda *a, **k: ([dict(m) for m in ms], {}, {})),
+            mock.patch.object(PS, "ledger_entries", lambda: ()),
+            mock.patch.object(PLD, "build_router", lambda *a, **k: world.router),
+            mock.patch.object(SM, "lock_for", lambda *a, **k: world.lock_check),
+            mock.patch.object(OC, "OUTCOMES", os.path.join(tmp, "outcomes.jsonl")),
+            mock.patch.dict(os.environ, {"PP_SPEND_LEDGER_DIR": os.path.join(tmp, "spend")}),
+            *[mock.patch.object(PK, n, never) for n in ("build", "_build", "write_takeaway", "write_line",
+                                                          "search_lineups", "lineup_for", "check_angles")],
+            mock.patch.object(PLD, "_main", never), mock.patch.object(PLD, "main", never)]
+        for pt in pts:
+            pt.start()
+        try:
+            rc = SM.main(["--manifest", mp, "--out-root", tmp, "--out-dir-file", os.path.join(tmp, "out")])
+        finally:
+            mock.patch.stopall()
+        with open(os.path.join(tmp, "out")) as f:
+            out = f.read().strip()
+        with open(os.path.join(out, SM.PIN_NAME), "rb") as f:
+            raw = f.read()
+        return rc, json.loads(raw), {m["moment_id"]: m for m in ms}, out
+
+    def assert_byte_equal(self, man, pin, by):
+        segs = pin["segments"]
+        self.assertEqual(len(segs), len(man["slots"]))
+        for s, slot in zip(segs, man["slots"]):
+            m = by[slot["pick"]["moment_id"]]
+            self.assertEqual(s["approved_text"], slot["pick"]["text"])                       # the words, byte for byte
+            self.assertEqual((s["video_id"], s["start"], s["end"]),
+                             (m["video_id"], round(m["start"], 3), round(m["end"], 3)))     # the word range's span
+        self.assertEqual([s["role"] for s in segs], ["hook"] + ["clip"] * (len(segs) - 1))   # the order: as listed
+        mp = pin["moments_package"]
+        want_intro = (man["bridges"].get("hook -> clip_01") or {}).get("text")
+        mids = [(int(j.split("clip_")[1][:2]), v["text"]) for j, v in man["bridges"].items() if j != "hook -> clip_01"]
+        want = [{"text": t, "after_clip": k} for k, t in mids] + [{"text": man["closing"][0],
+                                                                  "after_clip": len(segs) - 1}]
+        self.assertEqual(mp["edl_vo"], {"intro": want_intro, "bridges": want})              # the host lines
+        self.assertEqual((mp["title"], mp["caption"]), (man["title"], man["caption"]))
+        self.assertEqual(mp["package_sha256"], PPN.pin_seal(pin))
+
+    def test_the_pin_is_the_manifest(self):
+        man = manifest()
+        rc, pin, by, out = self.run_main(man, World())
+        self.assertEqual(rc, 0)
+        self.assert_byte_equal(man, pin, by)
+        with open(os.path.join(out, "MANIFEST.json"), encoding="utf-8") as f:
+            self.assertEqual(json.load(f), man)                           # the manifest it read, kept beside the pin
+
+    def test_the_pin_is_the_manifest_with_a_line_after_the_opener(self):
+        man = manifest(bridges=dict(INTRO))
+        rc, pin, by, out = self.run_main(man, World(flagged=["hook -> clip_01"]))
+        self.assertEqual(rc, 0)
+        self.assert_byte_equal(man, pin, by)
 
 
 class TheWindowAndTheAge(unittest.TestCase):

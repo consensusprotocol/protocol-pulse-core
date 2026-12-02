@@ -122,6 +122,8 @@ def read_manifest(path):
                                        ("rewrite" in v and not (isinstance(v["rewrite"], str) and v["rewrite"].strip()))
                                        for k, v in (br.items() if isinstance(br, dict) else [])):
         bad.append(f"bridges: {{join name ({', '.join(JOIN_NAMES[:2])} ...): {{text, why[, rewrite]}}}}")
+    elif len(br) > PK.LY_MAX_BRIDGES:
+        bad.append(f"bridges: at most {PK.LY_MAX_BRIDGES} line before the closing line (the release's R11)")
     cl = m.get("closing")
     if not (isinstance(cl, list) and 1 <= len(cl) <= CLOSING_TRIES and all(isinstance(x, str) and x.strip()
                                                                             for x in cl)):
@@ -136,6 +138,110 @@ def read_manifest(path):
 
 def manifest_sha(m):
     return hashlib.sha256(json.dumps(m, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+
+
+# ── the package's shape under the owner's 2 Dec 2026 rules ──
+
+def m1_assemble(order, by_id, fields, ctx, vo_kind):
+    """package.assemble_medley (package.py:603-635) with ONE difference, the owner's 2 Dec 2026 rule: a host line
+    before the closing line may play WITHOUT a closing line (assemble_medley refuses that at package.py:613-614, ruling
+    3's "a no-voice medley carries no bridge either"). Every line is the field's text, verbatim, at its place: the
+    intro after the opener (bridge_after 0), a bridge after clip k, the closing line after the last clip. Nothing here
+    chooses, orders or writes (test: TheAssembly, equal to assemble_medley whenever a closing line plays)."""
+    segs = [by_id[i] for i in order]
+    n_clips = len(segs) - 1
+    b, k, t = fields.get("bridge"), fields.get("bridge_after"), fields.get("takeaway")
+    if b is not None and (type(k) is not int or not 0 <= k < n_clips):
+        raise ValueError(f"a bridge sits at a join between two clips: after 0..{n_clips - 1}, not {k!r}")
+    mid = b is not None and k > 0
+    lines = ([dict(b, slot="intro")] if b is not None and k == 0 else []) + \
+        ([dict(b, slot="bridge_1")] if mid else []) + \
+        ([dict(t, slot="takeaway")] if t is not None else []) + \
+        [dict(fields["title"], slot="title"), dict(fields["caption"], slot="caption")]
+    vo = {"intro": b["text"] if b is not None and k == 0 else None,
+          "bridges": ([b["text"]] if mid else []) + ([t["text"]] if t is not None else []),
+          "bridges_after_clip": ([k] if mid else []) + ([n_clips] if t is not None else [])}
+    pk = PK._package(segs, ctx, fields, vo_kind, vo, lines)
+    pk["shape"] = "medley"
+    pk["btc_screen"] = {"pattern": E.BTC_SCREEN.pattern, "source": E.BTC_SCREEN_SOURCE}   # ruling 34, as there
+    pk["bridge"] = None if b is None else {"after": pk["segments"][k]["label"], "after_clip": k,
+                                           "join": f"{pk['segments'][k]['label']} -> {pk['segments'][k + 1]['label']}",
+                                           "text": b["text"], "why": b.get("why"),
+                                           "confirmed_by": fields.get("bridge_confirmed_by")}
+    pk["supply_exception"] = fields.get("supply_exception")
+    pk["no_voice"] = fields.get("no_voice")
+    return pk
+
+
+M1_SHAPE_BY = ("code (m1_shape: package.ly_shape's structure under the owner's 2 Dec 2026 rules: the closing line is "
+               "optional, omitted only with its recorded reason and the no_closing_line flag, and a line before it "
+               "the blind check confirmed plays with or without it)")
+
+
+def m1_shape(pk):
+    """The sealed "ly_shape" row's check in milestone 1 -> (ok, [why]). package.ly_shape (package.py:3333-3389) kept,
+    except its two rules the owner's 2 Dec 2026 rules replace: it REQUIRES a closing takeaway (3351-3352) and FORBIDS
+    any VO line once the closing line is omitted (3348-3350). Here: at most one closing line, after the last clip; none
+    only with its recorded reason (no_voice.why: the no_closing_line flag); a line before it (the intro after the opener,
+    or a bridge after clip k) at most one (R11), only and always at a join the blind clips-alone check flagged (its
+    confirmation, R11), with its record (text, why, confirmed_by) and at most config.BRIDGE_WORD_CAP words, never after
+    an opener that ends on a question (ruling 37); the opener and 2-4 clips; one clip a channel."""
+    from config import BRIDGE_WORD_CAP
+    segs, vo = pk["segments"], pk["vo"]
+    n_clips = len(segs) - 1
+    fails = []
+    if not PK.LY_CLIPS[0] <= n_clips <= PK.LY_CLIPS[1]:
+        fails.append(f"{len(segs)} segments: a medley plays the opener and {PK.LY_CLIPS[0]}-{PK.LY_CLIPS[1]} clips")
+    bridges, after = list(vo.get("bridges") or []), list(vo.get("bridges_after_clip") or [])
+    if len(bridges) != len(after) or any(type(a) is not int or not 0 < a <= n_clips for a in after):
+        fails.append(f"lines after clips {after} do not match {len(bridges)} line(s), each after a clip 1..{n_clips}")
+        return False, fails
+    closing = [i for i, a in enumerate(after) if a == n_clips]
+    nv = pk.get("no_voice")
+    if len(closing) > 1:
+        fails.append("more than one closing line")
+    elif closing and nv is not None:
+        fails.append("a closing line and a no-closing-line record together")
+    elif not closing and not (isinstance(nv, dict) and str(nv.get("why") or "").strip()):
+        fails.append("no closing line and no recorded reason (the no_closing_line flag needs one)")
+    if closing and not (bridges[closing[0]] or "").strip():
+        fails.append("an empty closing line")
+    js = PK.joins([sg["label"] for sg in segs])
+    lined = ([js[0]] if vo.get("intro") else []) + [js[a] for i, a in enumerate(after) if i not in closing]
+    texts = ([vo["intro"]] if vo.get("intro") else []) + [bridges[i] for i in range(len(bridges)) if i not in closing]
+    if len(texts) > PK.LY_MAX_BRIDGES:
+        fails.append(f"{len(texts)} lines before the closing line (at most {PK.LY_MAX_BRIDGES}, R11)")
+    med = pk.get("medley") or {}
+    if med.get("measured") is not True or not isinstance(med.get("flagged"), list):
+        fails.append("the clips-alone verdict was not measured")
+    elif PK.question_hook(segs) and js and js[0] in med["flagged"]:
+        fails.append(f"ruling 37: an opener ending on a question takes no line after it, so {js[0]} must be followable")
+    elif sorted(lined) != sorted(med["flagged"]):
+        fails.append(f"lines at {lined or 'no join'}, the blind check flagged {med['flagged'] or 'no join'}: a line "
+                     f"before the closing line plays only, and always, where a viewer could not follow the jump (R11)")
+    rec = pk.get("bridge") or {}
+    if texts and not (rec.get("why") or "").strip():
+        fails.append("the line's reason is not recorded")
+    if texts and (not isinstance(rec.get("text"), str) or rec["text"].strip() != texts[0].strip()):
+        fails.append("the line's record is not the line")
+    cb = rec.get("confirmed_by")
+    if texts and not ((isinstance(cb, str) and cb.strip()) or (isinstance(cb, (list, dict)) and cb)):
+        fails.append("the line's confirmation by the blind check is not recorded (R11)")
+    if not texts and pk.get("bridge"):
+        fails.append("a line record with no line")
+    fails += [f"a line of {len(t.split())} words (max {BRIDGE_WORD_CAP})" for t in texts if len(t.split()) > BRIDGE_WORD_CAP]
+    chans = [sg["channel_id"] for sg in segs]
+    if len(set(chans)) != len(chans):
+        fails.append("two clips from one channel")
+    return not fails, fails
+
+
+def m1_cheap(pk, a_first, levels, now):
+    """package.cheap_checks with its L-y shape violations (from package.ly_shape) replaced by m1_shape's."""
+    cheap, det, dup, rt_ok, r4_res = PK.cheap_checks(pk, a_first, levels, now)
+    cheap = [v for v in cheap if v.get("rule") != "LY_SHAPE"] + \
+        [{"slot": "-", "rule": "M1_SHAPE", "detail": w} for w in m1_shape(pk)[1]]
+    return cheap, det, dup, rt_ok, r4_res
 
 
 # ── the clips, exactly as the manifest names them ──
@@ -444,19 +550,28 @@ class Run:
                         "why": f"{len(flagged)} joins a viewer cannot follow: {flagged}"}
             raise Stop("HARD_REJECTED", "medley", f"the blind clips-alone verdict: no through-line or the opener "
                                                   f"under its bar ({med.get('through_line')!r}; hook {med.get('hook_own')})")
+        lined = dict(self.man.get("bridges") or {})      # the manifest's line before the closing line: it PLAYS
+        js = PK.joins(labels)
+        unconfirmed = [j for j in lined if j not in flagged]
+        if unconfirmed:                        # never dropped: R11 plays it only with the blind check's confirmation
+            j = unconfirmed[0]
+            raise Stop("HARD_REJECTED", "medley", f"the manifest's line at {j} is not confirmed by the blind check (it "
+                                                  f"finds the join followable: {(med.get('joins') or {}).get(j)}); "
+                                                  f"the release plays a line before the closing line only with that "
+                                                  f"confirmation (R11), and the driver never drops a manifest line: "
+                                                  f"the manifest must be amended")
+        missing = [j for j in flagged if j not in lined]
+        if missing:                            # a join no viewer can follow, and no line of the manifest there
+            k = js.index(missing[0]) + 1
+            return {"replace": [k], "stage": "medley", "status": FAIL,
+                    "why": f"the blind check cannot follow {missing[0]} and the manifest has no line there"}
         bridge = None
-        if flagged:                            # L-y 2: a bridge only, and always, where the blind check flags a join
+        if flagged:                            # the manifest's line, at the join the blind check flagged (R11)
             j = flagged[0]
-            offer = (self.man.get("bridges") or {}).get(j)
-            if offer is None:
-                k = PK.joins(labels).index(j) + 1
-                return {"replace": [k], "stage": "medley", "status": FAIL,
-                        "why": f"the blind check cannot follow {j} and the manifest offers no bridge there"}
-            bridge = {"join": j, "after": PK.joins(labels).index(j), "texts": [offer["text"]] +
+            offer = lined[j]
+            bridge = {"join": j, "after": js.index(j), "texts": [offer["text"]] +
                       ([offer["rewrite"]] if offer.get("rewrite") else []), "why": offer["why"],
                       "confirmed_by": {"join": j, "why": med["joins"][j]["why"], "backend": med.get("backend")}}
-            self.rec["amendments"].append({"kind": "bridge used (the blind check flagged its join)", "join": j,
-                                           "text": offer["text"]})
         for b_try, b_text in enumerate((bridge or {}).get("texts") or [None]):
             got = self.lines(segs, labels, med, ok_m, bridge, b_text, pre)
             if got.get("package") is not None or got.get("replace") is not None:
@@ -491,22 +606,24 @@ class Run:
         by = {m["moment_id"]: m for m in segs}
         ids = [m["moment_id"] for m in segs]
         tries = list(self.man["closing"])
-        last_why = None
+        last_why, on_merit = None, False       # on_merit: a try failed its own checks, not only the length rules
         with ThreadPoolExecutor(max_workers=2) as pool:
             for n, text in enumerate(tries + [None]):
-                if text is None and bridge is not None and b_text:   # the owner: a required bridge is rewritten
-                    return {"bridge_failed": True, "stage": "lines",    # once, then the alternate, then stop
-                            "why": f"no closing line passed with this bridge ({last_why}); a medley with a bridge "
-                                   f"needs its takeaway (L-y 1: the no-voice shape carries no bridge)"}
+                if text is None and not on_merit:      # the owner omits the closing line when it fails its value /
+                    return {"bridge_failed": bridge is not None and bool(b_text), "stage": "lines",   # fidelity
+                            "why": f"every closing line failed only the length rules ({last_why}): that is not "
+                                   f"the owner's omission case"}
                 f = self.fields(segs, text, bridge, b_text, med)
-                if text is None:
-                    f["no_voice"] = {"why": f"no closing line passed its checks after {len(tries)} tries "
-                                            f"({last_why})", "ruling": "162 (2)"}
+                if text is None:                       # THE OWNER (2 Dec): omitted and flagged; a confirmed line before
+                    f["no_voice"] = {"why": f"no closing line passed its checks after {len(tries)} tries "   # it stays
+                                            f"({last_why})", "ruling": "162 (2)",
+                                     **({"kept": f"the confirmed line at {bridge['join']}"} if bridge and b_text
+                                        else {})}
                 kind = f"m1 manifest {self.man['story']['id']}: the editor's lines" + (
                     f", closing line try {n + 1}" if text else ", no closing line")
-                pk = PK.assemble_medley(ids, by, f, self.ctx, kind)
+                pk = m1_assemble(ids, by, f, self.ctx, kind)
                 pk["medley"] = med
-                cheap, det, dup, rt_ok, r4_res = PK.cheap_checks(pk, self.a_first, self.levels, self.ctx.now)
+                cheap, det, dup, rt_ok, r4_res = m1_cheap(pk, self.a_first, self.levels, self.ctx.now)
                 entry = {"try": n + 1, "closing": text, "bridge": b_text, "runtime": pk["runtime_s_estimate"],
                          "cheap": cheap}
                 self.rec["lines"].append(entry)
@@ -520,6 +637,7 @@ class Run:
                     return {"bridge_failed": True, "why": f"{b_bad}"[:400]}
                 if mine:
                     last_why = f"{[v['rule'] for v in mine]}"
+                    on_merit |= any(v.get("rule") not in ("RUNTIME", "R4") for v in mine)
                     continue
                 val = None
                 if text:
@@ -527,7 +645,7 @@ class Run:
                     entry["value"] = {k: val.get(k) for k in ("ok", "measured", "adds", "no_restate", "missed", "short",
                                                               "why", "backend")}
                     if not val.get("ok"):
-                        last_why = f"value: {val.get('why')}"
+                        last_why, on_merit = f"value: {val.get('why')}", True
                         continue
                 fid, cx = PK.paid_gates(self.router, pk, self.sources, self.a_first, self.levels, self.ctx.now, self.wv,
                                         self.wf, pool)
@@ -544,19 +662,19 @@ class Run:
                 if [v for v in fv if v.get("slot") in ("title", "caption")]:
                     return {"bridge_failed": False, "stage": "lines", "why": f"fidelity of the title / caption: {fv}"[:600]}
                 if not fid.get("ok"):
-                    last_why = f"fidelity: {fv}"[:300]
+                    last_why, on_merit = f"fidelity: {fv}"[:300], True
                     continue
                 if not cx.get("ok"):
                     vs = cx.get("violations") or []
                     framing = [v for v in vs if v.get("rule") in PK.VO_DEPENDENT]
                     if framing and text:
-                        last_why = f"context (the line's framing): {framing}"[:300]
+                        last_why, on_merit = f"context (the line's framing): {framing}"[:300], True
                         continue
                     seg_bad = sorted({labels.index(v["segment"]) for v in vs if v.get("segment") in labels})
                     if seg_bad:
                         return {"replace": seg_bad, "stage": "context", "status": FAIL, "why": f"context: {vs}"[:600]}
                     return {"bridge_failed": False, "stage": "context", "why": f"context: {vs}"[:600]}
-                if text:
+                if text or (bridge and b_text):        # a VO line plays: coherence judges the package with it
                     ok_c, coh = PK.coherence(self.router, pk, self.wv, writer_family=self.wf, hook=segs[0])
                 else:
                     ok_c, coh = True, dict(med, vo_point=None, note="no VO line: the clips-alone verdict is the "
@@ -571,7 +689,7 @@ class Run:
                     if low:
                         return {"replace": low, "stage": "coherence", "status": FAIL,
                                 "why": f"coherence rated {[labels[i] for i in low]} under {cfl['clip']}"}
-                    last_why = f"coherence: the line's point {coh.get('vo_point')}"
+                    last_why, on_merit = f"coherence: the line's point {coh.get('vo_point')}", True
                     continue
                 return {"package": self.seal(pk, segs, labels, fid, cx, dup, rt_ok, r4_res, ok_c, coh, ok_m, med, val,
                                              pre, no_line=text is None, closing_try=n + 1)}
@@ -587,13 +705,14 @@ class Run:
         pk["gates"] = PK.inventory(fid, dup, rt_ok, r4_res, cx, {sg["label"]: self.a_first[sg["moment_id"]]
                                                                  for sg in pk["segments"]},
                                    {k: v for k, (v, _) in got.items()}, {k: v for k, (_, v) in got.items()},
-                                   ok_c, coh, medley=(ok_m, med), shape=PK.ly_shape(pk), short=PK.runtime_short(pk),
+                                   ok_c, coh, medley=(ok_m, med), shape=m1_shape(pk), short=PK.runtime_short(pk),
                                    style=HS.lint_lines(pk["lines"]), hook=segs[0].get("hook_onset"),
                                    stand=PK.stand_with_soft(segs), visual=[m.get("visual") for m in segs],
                                    out_edge=[m.get("out_edge") for m in segs], value=val, soft=False,
                                    chan_of={sg["moment_id"]: sg.get("channel") for sg in pk["segments"]},
                                    who={sg["label"]: sg.get("channel") for sg in pk["segments"]},
                                    seg_flags={sg["label"]: None for sg in pk["segments"]}, mids=mids, no_line=no_line)
+        pk["gates"]["ly_shape"]["by"] = M1_SHAPE_BY           # the row names its real producer (never relabelled)
         import package_pin
         probs = package_pin.gate_problems(pk["gates"], package_pin.required_gates(pk))
         if probs:
