@@ -236,11 +236,38 @@ def m1_shape(pk):
     return not fails, fails
 
 
+OWNER_RUNTIME = ("the owner, 2 Dec 2026 (milestone 1 review): no hard length rule, every second earned, 1 to 1.5 minutes "
+                 "fine; a package that ends up with no closing line at 44.3-60 s ships with the release's sealed "
+                 "runtime flag (ruling 148 (1): the render's G5 then accepts 44.3-72 s, segment_v1/qa_gates.py:42-70), "
+                 "never stopped for length; no other gate changed")
+
+
+def m1_short(pk):
+    """THE OWNER (2 Dec 2026, OWNER_RUNTIME): the release's sealed runtime-flag path (ruling 148 (1); package.runtime_short
+    is its builder half, live only in package.build's never-empty pass) for a package that ends up with NO closing line
+    (no_voice recorded, no takeaway slot): its clips at package.LY_FLOOR_S (30 s) or more and the factory's estimate
+    under 60 s, i.e. 44.3-60 s with the 14.3 s tail -> package.RUNTIME_SHORT with the estimate in whole seconds (the
+    "runtime" row's flag). None otherwise: a closing line plays, 60 s or more, or under the floor; the runtime rule
+    stands as it is."""
+    if pk.get("shape") != "medley" or not pk.get("no_voice") or \
+            any(x.get("slot") == "takeaway" for x in pk.get("lines") or []):
+        return None
+    est = pk.get("runtime_s_estimate")
+    if not isinstance(est, (int, float)) or isinstance(est, bool) or est >= PK.RUNTIME_S[0] or \
+            sum(sg["duration_s"] for sg in pk.get("segments") or []) < PK.LY_FLOOR_S:
+        return None
+    return PK.RUNTIME_SHORT.format(n=int(round(est)))
+
+
 def m1_cheap(pk, a_first, levels, now):
-    """package.cheap_checks with its L-y shape violations (from package.ly_shape) replaced by m1_shape's."""
+    """package.cheap_checks with its L-y shape violations (from package.ly_shape) replaced by m1_shape's; and the owner's
+    2 Dec length rule (m1_short): a package with no closing line at 44.3-60 s is not a RUNTIME violation (its runtime
+    row seals FLAGGED). Every other rule as cheap_checks has it."""
     cheap, det, dup, rt_ok, r4_res = PK.cheap_checks(pk, a_first, levels, now)
     cheap = [v for v in cheap if v.get("rule") != "LY_SHAPE"] + \
         [{"slot": "-", "rule": "M1_SHAPE", "detail": w} for w in m1_shape(pk)[1]]
+    if not rt_ok and m1_short(pk):
+        cheap, rt_ok = [v for v in cheap if v.get("rule") != "RUNTIME"], True
     return cheap, det, dup, rt_ok, r4_res
 
 
@@ -705,7 +732,7 @@ class Run:
         pk["gates"] = PK.inventory(fid, dup, rt_ok, r4_res, cx, {sg["label"]: self.a_first[sg["moment_id"]]
                                                                  for sg in pk["segments"]},
                                    {k: v for k, (v, _) in got.items()}, {k: v for k, (_, v) in got.items()},
-                                   ok_c, coh, medley=(ok_m, med), shape=m1_shape(pk), short=PK.runtime_short(pk),
+                                   ok_c, coh, medley=(ok_m, med), shape=m1_shape(pk), short=m1_short(pk),
                                    style=HS.lint_lines(pk["lines"]), hook=segs[0].get("hook_onset"),
                                    stand=PK.stand_with_soft(segs), visual=[m.get("visual") for m in segs],
                                    out_edge=[m.get("out_edge") for m in segs], value=val, soft=False,
@@ -713,6 +740,11 @@ class Run:
                                    who={sg["label"]: sg.get("channel") for sg in pk["segments"]},
                                    seg_flags={sg["label"]: None for sg in pk["segments"]}, mids=mids, no_line=no_line)
         pk["gates"]["ly_shape"]["by"] = M1_SHAPE_BY           # the row names its real producer (never relabelled)
+        if pk["gates"]["runtime"].get("status") == "FLAGGED":     # the owner's 2 Dec length rule (m1_short)
+            pk["gates"]["runtime"]["authority"] = OWNER_RUNTIME
+            self.rec["amendments"].append({"kind": "runtime flagged, not stopped (the owner, 2 Dec 2026)",
+                                           "estimate_s": pk["runtime_s_estimate"],
+                                           "flag": pk["gates"]["runtime"]["flags"], "authority": OWNER_RUNTIME})
         import package_pin
         probs = package_pin.gate_problems(pk["gates"], package_pin.required_gates(pk))
         if probs:

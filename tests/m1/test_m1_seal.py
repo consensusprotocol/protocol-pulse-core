@@ -6,10 +6,13 @@ lock_precheck.apply / pin_problems, package_pin.gate_problems / window_problems 
 seal module itself accepts.
 What is held: the pin carries exactly the manifest's clips, words, order and lines; a failed or unanswered clip is replaced
 only by its own slot's alternate, and two rounds is the end; a bridge plays only where the blind check flags its join,
-with the manifest's text; the closing line is tried as written, then its rewrites, then omitted and flagged; unanswered
-is never a pass. Sockets are blocked (tests/m1/conftest.py)."""
+with the manifest's text; the closing line is tried as written, then its rewrites, then omitted and flagged; a package
+that ends up with no closing line at 44.3-60 s seals its runtime row FLAGGED (the owner, 2 Dec 2026), which the release
+reads; unanswered is never a pass. Sockets are blocked (tests/m1/conftest.py)."""
 import json
 import os
+import subprocess
+import sys
 import tempfile
 import types
 import unittest
@@ -368,15 +371,71 @@ class BridgesAndTheClosingLine(unittest.TestCase):
         self.assertEqual(PPN.gate_problems(pk2["gates"], PPN.required_gates(pk2)), [])
         self.assertEqual(w2.asked["value"], man["closing"])
 
-    def test_no_closing_line_is_never_shipped_when_the_clips_alone_miss_the_runtime(self):
-        ms = pool()
-        for m in ms:
-            m["end"], m["duration_s"] = m["start"] + 13.0, 13.0             # 39 s of clips: 53.3 s with no line
+
+
+REL_PIPELINE = "/home/ultron/worktrees/pp-m1-release/pipeline"
+
+
+class TheOwnersLengthRule(unittest.TestCase):
+    """THE OWNER (2 Dec 2026, the review of the day's manifest): no hard length rule. A package that ends up with no
+    closing line at 44.3-60 s ships with the release's sealed runtime flag (ruling 148 (1)); a closing line still lands
+    60-70 s (no other gate changed); under the 30 s line-up floor nothing is flagged."""
+
+    def test_no_closing_line_at_56_s_seals_flagged_and_the_release_reads_the_flag(self):
         man = manifest()
         w = World(value_ok={x: False for x in man["closing"]})
-        pk, run, stop = drive(w, man, ms)
+        pk, run, stop = drive(w, man, short_pool())                       # 42 s of clips: 56.3 s with no line
+        self.assertIsNone(stop, stop)
+        self.assertEqual(pk["vo"]["bridges"], [])
+        flag = PK.RUNTIME_SHORT.format(n=56)
+        row = pk["gates"]["runtime"]
+        self.assertEqual((row["status"], row["flags"], row["replayed"], row["authority"]),
+                         ("FLAGGED", [flag], False, SM.OWNER_RUNTIME))
+        self.assertEqual(PPN.gate_problems(pk["gates"], PPN.required_gates(pk)), [])
+        pin = PPN.to_pin(pk, "test")                                      # the seal itself accepts it
+        self.assertEqual(set(pin["moments_package"]["review_flags"]), {PK.NO_LINE_FLAG, flag})
+        self.assertIn("runtime flagged, not stopped (the owner, 2 Dec 2026)", [a["kind"] for a in run.rec["amendments"]])
+        if not os.path.isdir(REL_PIPELINE):
+            self.skipTest("the m1-release worktree")
+        d = tempfile.mkdtemp(prefix="m1_r148_")                           # as pinned.prepare writes it in the run
+        with open(os.path.join(d, "PINNED_DECISION.json"), "w") as f:
+            json.dump({"pin": pin}, f)
+        code = ("import json, sys; sys.path.insert(0, sys.argv[1]); import edl_rules; "
+                "print(json.dumps(edl_rules.flagged_runtime_row(sys.argv[2])))")
+        out = subprocess.run([sys.executable, "-B", "-c", code, REL_PIPELINE, d], capture_output=True, text=True,
+                             timeout=120, cwd=REL_PIPELINE)
+        self.assertEqual(out.returncode, 0, out.stderr[-800:])
+        self.assertEqual(json.loads(out.stdout.strip().splitlines()[-1]), pin["moments_package"]["gates"]["runtime"])
+
+    def test_must_fail_a_closing_line_under_60_s_is_still_refused_never_flagged(self):
+        ms = pool()
+        for m in ms:
+            m["end"], m["duration_s"] = m["start"] + 13.0, 13.0             # 39 s: 58.3 s with a 10-word line
+        w = World()                                                        # every line would pass its checks
+        pk, run, stop = drive(w, manifest(), ms)
         self.assertIsNone(pk)
         self.assertEqual(stop.stage, "lines")
+        self.assertIn("only the length rules", stop.why)
+        self.assertEqual(w.asked["value"], [])
+
+    def test_must_fail_under_the_30_s_floor_at_60_s_or_with_a_closing_line_nothing_is_flagged(self):
+        ctx = E.Context(NOW, PS.REG)
+        man = manifest()
+
+        def pk_of(dur, closing=None):
+            ms = {m["moment_id"]: m for m in pool()}
+            for m in ms.values():
+                m["end"], m["duration_s"] = m["start"] + dur, dur
+            ids = ["h1", "c1", "c2"]
+            f = {"type": "moments", "angle": "a", "takeaway": {"text": closing, "cites": ids} if closing else None,
+                 "bridge": None, "bridge_after": None, "title": {"text": man["title"], "cites": ids},
+                 "caption": {"text": man["caption"], "cites": ids}, "supply_exception": None,
+                 "no_voice": None if closing else {"why": "no closing line passed its checks", "ruling": "162 (2)"}}
+            return SM.m1_assemble(ids, {k: ms[k] for k in ids}, f, ctx, "test")
+        self.assertEqual(SM.m1_short(pk_of(10.0)), PK.RUNTIME_SHORT.format(n=44))     # 30.0 s of clips: 44.3 s
+        self.assertIsNone(SM.m1_short(pk_of(9.98)))                                    # 29.94 s: under the floor
+        self.assertIsNone(SM.m1_short(pk_of(15.3)))                                    # 60.2 s: no flag needed
+        self.assertIsNone(SM.m1_short(pk_of(13.0, closing=man["closing"][0])))       # a closing line plays
 
 
 class OneAuthority(unittest.TestCase):
