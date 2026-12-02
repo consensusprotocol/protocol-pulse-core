@@ -1,4 +1,4 @@
-STEP 7: THE ONE LIVE RUN (build 176) launching at 15:21 ET: manifest 5590caf728d130d3 (as amended by the execution owner), window 48 h, deadline 7200 s, ceiling $1.50, Telegram START and END; result pending
+FAILED: lock: hook: no alternate left; hook: error: no verdict: outcome 'error' the source window did not download (before the lease)
 
 # Milestone 1: status
 
@@ -130,3 +130,16 @@ After the change: tests/m1 55 passed (mutations MA-MF all KILLED).
   pins and asked the lock for exactly the manifest's three segments; it stopped there (no service): nothing paid.
 - The launcher's dry run: every check PASS except the five `start` creates (as before).
 - The command: cd /home/ultron/worktrees/pp-m1 && python3 -B m1/launch.py run --build-no 176 --manifest docs/m1/MANIFEST_TODAY.json --window-h 48 --deadline-s 7200 --telegram
+
+## STEP 8 (written from the records at 15:33 ET): the end. No retry today.
+- Build 176 (b176-20261202T202156Z-m1), launched 15:21:56 ET; the build stopped at the lock and the launch ended 15:29:57 ET (build stage 445.1 s, exit 3; the whole launch 479.3 s, inside the deadline: True). Outcome line (data/builds/outcomes.jsonl): INDETERMINATE at lock, pin None. No pin, no render, no voice, no delivery.
+- The five items: mp4 paths: none (no render); length: none; channels asked: Simply Bitcoin, Stephan Livera, Swan Bitcoin; clip ages at the build's clock (15:22 ET): Simply Bitcoin 21.6 h, Stephan Livera 26.8 h, Swan Bitcoin 28.8 h; spend actual/reserved: $0.0344 / $0.0099 (the attempt file /home/ultron/pp_m1_out/run/attempts/ATTEMPT_2026-12-01.json; ledger estimates, vendor-reported $0.00).
+- The lock pre-check (the render's ruling 72 service in its namespace), request pp-m1.seal_20261202T202231Z.1, its answers (/home/ultron/pp_m1_out/run/lock_precheck/results):
+  - hook XqjS9fGZz2c 63.690-71.550: error "the source window did not download (before the lease)" (download 53.0 s, Scribe $0)
+  - clip 5igJyvGw0Ws 681.556-696.346: no_difference
+  - clip HlJtscjvZqc 223.260-238.920: no_difference
+  - its log (/home/ultron/pp_m1_out/run/logs/lockcheck.log), verbatim: L6H7538ogGs: the window did not download (live_status not_live): no whole-stream route | 15:26:33   GPU0 stop, the rest stay pending: LeaseBusy: the GPU0 lease is held by pin-stage clip scorer (integrator, GPU0) (pid 2116124) | XqjS9fGZz2c: the window did not download (live_status not_live): no whole-stream route | 15:29:16   L6H7538ogGs: acquired (youtube_window) | 15:29:35   L6H7538ogGs: acquired (youtube_window) | 15:29:36   pp-m1.seal_20261202T202231Z.1: XqjS9fGZz2c 63.690-71.550: error: the source window did not download (before the lease)
+- The manifest gave the opener no alternate (the review page said so); an unanswered check is never a pass, so the driver stopped INDETERMINATE. The record (/home/ultron/pp_m1_out/seal_20261202T202231Z/M1_RECORD.json): rounds [], amendments []: the lock was the first and only step; nothing else was asked (no step A, second listen, out edge, exclusion, vision, hook rating, clips-alone, value, fidelity, context, coherence or speakers).
+- Spend, the day's one ledger /home/ultron/pp_spend/SPEND_D20261201.json (read only): $0.03443 in 4 Scribe calls, all by the lock service: this request's two clips 5igJyvGw0Ws.mp4 $0.008808, HlJtscjvZqc.mp4 $0.009205; and L6H7538ogGs.mp4 $0.007808, uaHNzi-Kgr8.mp4 $0.008609 for pp-selectid.ledger_20261114_011253.1, an old request tracked in this branch's tests/package/proof/lock_requests (added by commit a9c9b4e34, 13 Nov), the folder the launcher hands the service as its extra requests (tests/package/lean/lean_ops.py:90, 135). Still held: $0.009909 for 'scribe NtaQGnfWRR8.mp4' (at 2026-12-02T20:29:55Z), left when the restore stopped the service. Room $1.4557 of $1.50. Voice: 0 characters.
+- Production as before (the restore's check); both experimental services stopped; Telegram START 68605 and END 68606; the guard found nothing to do. Ingestion (separate, never in the $1.50): see the run log.
+- Evidence: /home/ultron/pp_m1_out/run/logs/run_20261202T202155Z.log, /home/ultron/pp_m1_out/run/logs/b176-20261202T202156Z-m1.build.log, /home/ultron/pp_m1_out/seal_20261202T202231Z/ (M1_RECORD.json, LEAN_LAUNCH.json, m1_seal.log), /home/ultron/pp_m1_out/run/lock_precheck/ (results, answered, work), tests/package/proof/lock_requests/pp-m1.seal_20261202T202231Z.1.json (the request, committed with this entry).

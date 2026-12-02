@@ -1,0 +1,26 @@
+{
+ "request_id": "pp-m1.seal_20261202T202231Z.1",
+ "segments": [
+  {
+   "video_id": "XqjS9fGZz2c",
+   "start": 63.69,
+   "end": 71.55,
+   "role": "hook",
+   "approved_text": "The low in Bitcoin came days before Elon's replies to an AI threat about cracking encryption. The selling came first, the story came second."
+  },
+  {
+   "video_id": "5igJyvGw0Ws",
+   "start": 681.556,
+   "end": 696.346,
+   "role": "clip",
+   "approved_text": "The way Bitcoin works is your private key, when you pick a number, that's somewhere between zero and two to the 256, you have this number. this number is then put through a bunch of modulo arithmetic to get to a public key."
+  },
+  {
+   "video_id": "HlJtscjvZqc",
+   "start": 223.26,
+   "end": 238.92,
+   "role": "clip",
+   "approved_text": "In 2021, Bitcoin did get a new way to sign transactions. That upgrade took nearly four years from the original proposal to the day it went live. and Bitcoiners spent more than a year debating how to turn it on."
+  }
+ ]
+}
