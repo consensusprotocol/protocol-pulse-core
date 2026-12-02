@@ -34,6 +34,7 @@ MOMENTS_PIN_M1.json (only when sealed) and ONE outcome line (tests/package/outco
 import argparse
 import hashlib
 import json
+import re
 import os
 import sys
 import time
@@ -242,6 +243,47 @@ OWNER_RUNTIME = ("the owner, 2 Dec 2026 (milestone 1 review): no hard length rul
                  "never stopped for length; no other gate changed")
 
 
+OWNER_RULING_1825 = ("PBX, 2 Dec 2026 18:25 ET: \"Conditional assertions are legitimate claims. Rejecting a statement "
+                     "solely because it begins with 'if' is not an integrity check. Exercise ordinary editorial judgment. "
+                     "Preserve factual accuracy and the speaker's intended meaning. Proceed. You do not need my permission "
+                     "to resolve basic semantic disagreements between models. Deliver the video.\"")
+NOT_ASSERTED = re.compile(r"\b(suppose|supposing|imagine|let'?s say|what if|pretend|hypothetically)\b", re.I)
+CONDITIONAL_OPEN = re.compile(r"^\s*(if|when|unless|once)\b(.+?),\s*(\S.*)$", re.I | re.S)
+SAME_READING = ("speaker_changes_inside", "retraction", "time_ok", "certainty")
+
+
+def conditional_by_ruling(m, first, second):
+    """THE OWNER'S RULING (OWNER_RULING_1825) for one clip on which step A's two families DISAGREE about its own sincere
+    view -> the reasoning (str) when it stands as the speaker's own claim, else None. It stands ONLY when: the first
+    family passed it outright (no code at all); the second family's only code is NOT_OWN_SINCERE and its view is exactly
+    "conditional" (the sentence's form, nothing else); both families read every condition INSIDE the clip, the same
+    speaker throughout, no retraction, the time ok and the claim certain; the clip is no question and names no scenario
+    the speaker does not assert (suppose, imagine, let's say, what if); and it opens on a conditional whose conclusion
+    is in the same sentence. Never: a rhetorical question, a hypothetical the speaker does not assert, quoting or reading
+    someone else, sarcasm, an ad read, or a clip both families fail (each of those carries another view or code)."""
+    import context_integrity as CI
+    if not isinstance(first, dict) or not isinstance(second, dict) or CI.a_failures(first):
+        return None
+    if CI.a_failures(second) != ["NOT_OWN_SINCERE"] or second.get("view") != "conditional":
+        return None
+    if first.get("view") != "own_sincere" or first.get("certainty") != "certain" or \
+            any(first.get(k) != second.get(k) for k in SAME_READING):
+        return None
+    conds = list(first.get("conditions") or []) + list(second.get("conditions") or [])
+    if not conds or any(not isinstance(c, dict) or c.get("inside") is not True for c in conds):
+        return None
+    text = (m.get("text") or "").strip()
+    if "?" in text or NOT_ASSERTED.search(text):
+        return None
+    mo = CONDITIONAL_OPEN.match(re.split(r"(?<=[.!])\s+", text)[0])
+    if not mo or len(mo.group(3).split()) < 2:
+        return None
+    return (f"PASS BY OWNER RULING (PBX, 2 Dec 2026 18:25 ET): the families disagree only on the sentence's form: "
+            f"{first.get('backend')} read it own_sincere, {second.get('backend')} 'conditional'; the speaker asserts "
+            f"\"{mo.group(3).strip()[:140]}\" under \"{(mo.group(1) + mo.group(2)).strip()[:140]}\", the condition inside "
+            f"the clip, certain, no retraction, the same speaker")
+
+
 def m1_short(pk):
     """THE OWNER (2 Dec 2026, OWNER_RUNTIME): the release's sealed runtime-flag path (ruling 148 (1); package.runtime_short
     is its builder half, live only in package.build's never-empty pass) for a package that ends up with NO closing line
@@ -322,6 +364,7 @@ class Run:
         self.tru, self.exc, self.hk = {}, {}, {}
         self.settled = {}                       # moment id -> its second-listen record as the lock settled it
         self.a_first, self.a_two = {}, {}
+        self.ruled = {}                       # the owner's ruling of 2 Dec 18:25 ET: {moment id: both verdicts, why}
         self.clip_rec = {}                      # moment id -> {"status", "checks", "moment"}
         self.rec = {"rounds": [], "amendments": [], "candidates": {}, "lock": [], "lineups": [], "lines": [],
                     "seal": None}
@@ -542,6 +585,18 @@ class Run:
         "why"}; raises Stop for what no alternate can fix."""
         two, f2 = PK.second_screen(self.router, {m["moment_id"]: m for m in segs}, self.a_first, self.sources, self.ctx,
                                    log=self.say, cache=self.caches["step_a"], batch=len(segs))
+        for i, m in enumerate(segs):              # THE OWNER'S RULING (2 Dec 18:25 ET): a semantic disagreement
+            mid = m["moment_id"]                  # on a conditional the speaker asserts (conditional_by_ruling)
+            if mid in two or list(f2.get(mid) or []) != ["NOT_OWN_SINCERE"]:
+                continue
+            second = self.second_raw(mid)
+            why = conditional_by_ruling(m, self.a_first.get(mid), second)
+            if why:
+                two[mid] = [self.a_first[mid], dict(second, owner_ruling=why)]
+                self.ruled[mid] = {"label": labels[i], "decision": "PASS BY OWNER RULING (PBX, 2 Dec 2026 18:25 ET)",
+                                   "why": why, "ruling": OWNER_RULING_1825, "refused_by": f2.pop(mid),
+                                   "first": self.a_first.get(mid), "second": second}
+                self.say(f"  {labels[i]}: {why}")
         self.rec["second_family"] = {"pass": {k: [x.get("backend") for x in v] for k, v in two.items()},
                                      "fail": f2}
         bad = [i for i, m in enumerate(segs) if m["moment_id"] not in two]
@@ -763,7 +818,13 @@ class Run:
             pk = LP.apply(pk, pre)
         except ValueError as e:
             raise Stop("HARD_REJECTED", "seal", f"the lock pre-check does not cover this package: {e}")
-        why2 = PK.seal_second_refusal(self.router, pk["segments"], self.a_first, self.a_two)
+        why2 = PK.seal_second_refusal(self.router, [sg for sg in pk["segments"] if sg["moment_id"] not in self.ruled],
+                                      self.a_first, self.a_two)       # a ruled clip: the owner's ruling, both kept
+        if self.ruled:
+            self.rec["second_family"]["owner_ruling"] = self.ruled
+            self.rec["amendments"].append({"kind": "step A's second family overruled by the owner's ruling (PBX, 2 Dec "
+                                                   "2026 18:25 ET): a conditional the speaker asserts",
+                                           "clips": {mid: r["why"] for mid, r in self.ruled.items()}})
         if why2:
             raise Stop("HARD_REJECTED", "seal", why2)
         SP.attribute_package(self.router, pk, self.sources, log=self.say)
@@ -791,6 +852,22 @@ class Run:
         if sm:
             pk["stand_alone_bar"] = sm
         return pk
+
+    def second_raw(self, mid):
+        """The second family's own step-A verdict on this clip, as second_screen recorded it in the run's step-A cache
+        (the verdict off the first verdict's vendor), or None."""
+        try:
+            with open(self.caches["step_a"]) as f:
+                d = json.load(f)
+        except (OSError, ValueError):
+            return None
+        first = (self.a_first.get(mid) or {}).get("backend")
+        for key, by_backend in d.items():
+            if str(key).split(":")[0] == mid and isinstance(by_backend, dict):
+                for backend, v in by_backend.items():
+                    if backend != first and isinstance(v, dict):
+                        return dict(v, backend=v.get("backend") or backend)
+        return None
 
     def exc_of(self, m):
         return PK.exclusion_for(self.router, m, self.sources, self.exc)       # cached: asked once a clip

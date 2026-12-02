@@ -1,4 +1,4 @@
-BLOCKED: supply (today's pool): after three candidate line-ups no line-up passes both the blind clips-alone verdict and step A's own-claim rule for its opener: A and D passed the blind check but their openers were refused NOT_OWN_SINCERE (build 180: BTC Sessions' question, first family; build 181: Simply Bitcoin's "If someone broke ...", second family); F, whose opener passed both families, failed the blind check (through-line none, clips 1/1, no join followable); mp4: none; length: none; channels: Simply Bitcoin, Stephan Livera, Swan Bitcoin, BTC Sessions; ages 24.3 / 29.5 / 31.5 / 31.1 h; spend today $0.5021 actual / $0.0000 held
+STEP 7: BUILD 182 launching at 18:29 ET: line-up D by the owner's ruling of 2 Dec 18:25 ET (manifest 3b8f4d269a7b7e22); --ceiling-usd 5.00; today $0.5021 spent; result pending
 
 # Milestone 1: status
 
@@ -437,3 +437,19 @@ cd /home/ultron/worktrees/pp-m1 && python3 -B m1/launch.py run --build-no 179 --
   past 24 h). Not a component failure: every component held on every build today (downloads, lock, step A, out edge,
   vision, hook bar, the clips-alone verdict).
 - SPEND (/home/ultron/pp_spend/SPEND_D20261201.json): $0.502063 spent, $0.000000 held, of $5.00; nothing else paid.
+
+## The owner's ruling (PBX, 2 Dec 18:25 ET) and build 182 (18:29 ET)
+- Recorded verbatim in docs/m1/OWNER_RULES_2026-12-02.md. Implemented narrowly in m1/seal_manifest.py
+  (conditional_by_ruling, applied in lineup_checks after the second family and honoured by the seal's second-family
+  check): a clip the families disagree on only for its conditional form stands as the speaker's own claim, recorded PASS
+  BY OWNER RULING, both raw verdicts kept. Tests (tests/m1/test_m1_ruling_1825.py): build 181's two real verdicts on the
+  opener (grok own_sincere; gemini-2.5-pro "conditional", the condition inside, certain, no retraction) stand by the
+  ruling; the driver seals such a clip with both verdicts on the record; 11 cases outside the line (a rhetorical
+  question, an unasserted "suppose", the views hypothetical / quoting / sarcastic / ad_read, both families failing,
+  another code, a condition outside the clip, no conclusion, not certain) stay refused. tests/m1: 66 passed.
+- Line-up D as written (manifest 3b8f4d269a7b7e22): Simply Bitcoin 3118591607b0b5f94036; Stephan Livera 842e687c887fa8bdcfb4 (the
+  lock's spoken words, "Mersenne"); the owner's voice after clip 1: "Bitcoin can change how it signs, but it changes
+  slowly."; Swan e767562f67f501309265; the closing line, first choice: "A scary headline travels in a day, while a change
+  to Bitcoin takes years of patient argument." (rewrites as listed; none passing = no closing line, flagged). House
+  style clean; 62.38 s with the closing line.
+- The command: cd /home/ultron/worktrees/pp-m1 && python3 -B m1/launch.py run --build-no 182 --manifest docs/m1/MANIFEST_TODAY.json --window-h 48 --deadline-s 7200 --ceiling-usd 5.00 --owner-override "PBX 2 Dec 2026 18:25 ET: run line-up D now and deliver" --telegram

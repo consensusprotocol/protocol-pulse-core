@@ -27,7 +27,7 @@ One argument from the AI code-breaking scare, judged as a blind viewer judges it
 
 ## The host lines (the owner's cloned voice) and where each plays
 - After clip 1, before clip 2 (the one line the release allows before the closing line, and only because the blind check flagged that join): "Bitcoin can change how it signs, but it changes slowly." (10 words); its one rewrite: "Bitcoin has changed the way it signs before, and slowly.". Supported by clip 2's own words ("Bitcoin did get a new way to sign transactions", "took nearly four years").
-- After the last clip, the closing line (17 words): "Breaking a bank's encryption is not breaking Bitcoin, and changing how Bitcoin signs takes years of debate."
+- After the last clip, the closing line (the owner's first choice, 2 Dec 18:25 ET; 17 words): "A scary headline travels in a day, while a change to Bitcoin takes years of patient argument."
   - rewrite 1 (17 words): "A bank's math is not Bitcoin's math, and Bitcoin changes its own only after years of debate."
   - rewrite 2 (17 words): "An attack on bank encryption is a different problem from Bitcoin, whose changes take years of debate."
   - none passing: no closing line, flagged no_closing_line, the line before it kept; 54.6 s, flagged as short.
@@ -46,4 +46,5 @@ Caption: "breaking bank encryption is not breaking bitcoin. bitcoin can change h
 
 ## Risks, stated
 - The opener and clip 2 have no alternate: a failure there stops the run.
+- The opener is a conditional the speaker asserts: step A's second family refused it for that form in build 181; it stands by the owner's ruling of 2 Dec 18:25 ET (docs/m1/OWNER_RULES_2026-12-02.md), both verdicts kept.
 - The clips-alone verdict is asked again in the run on the lock's spoken words for clip 1 (a new prompt, about $0.009).
