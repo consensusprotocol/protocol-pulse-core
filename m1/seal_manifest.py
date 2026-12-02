@@ -1,0 +1,812 @@
+#!/usr/bin/env python3
+"""m1/seal_manifest.py: MILESTONE 1 (the owner, 2 Dec 2026). ONE editorial authority: the MANIFEST. This driver turns one
+manifest into one sealed pin for the release render, or stops and says why. It never chooses, orders, cuts or writes:
+every clip, its exact words, the order and every host line come from the manifest; the only changes it may make are the
+ones the manifest itself offers (a slot's ranked alternates, the offered bridge text, the closing line's rewrites), each
+recorded as an AMENDMENT and re-verified.
+
+Evidence (the seal's inventory, package_pin.required_gates), every row measured in THIS run (run-local caches: no
+historical verdict is carried in), by the existing producers only:
+  free first: the pool's rules (package.usable: never reused footage, exclusions, 20 s, the stale time-sensitive rule,
+  the window), the ad-read screen, the render's stand-alone opener and topic rules;
+  1. the render's own lock on the line-up (lock_precheck.check), FIRST, so every verdict judges the words that will
+     play (a corrected clip is judged on the audio's words: package.heard, ruling 163 (2));
+  2. per clip: step A, first family (package.prescreen); the second listen and CUTTABLE (package.truth_for); the out
+     edge (out_edge.pool, NO recovery: a clip whose thought runs on fails, it is never re-cut here); the exclusion verdict
+     (package.exclusion_for); vision (visual_pin.visual_for); the opener: G17a (package.hook_onset_for) and its hook
+     rating on the calibrated bar (package.hook_ratings, package.can_open);
+  3. the line-up: step A from a SECOND family (package.second_screen); STAND_ALONE (package.stand_with_soft); the blind
+     clips-alone verdict with its joins (package.medley): a bridge plays only at a join it flags (L-y 2), and then only
+     the manifest's own text for that join;
+  4. the lines: cheap gates (package.cheap_checks: house style, the owner's line rules, runtime 60-70 s, R4, L-y), the
+     closing line's value verdict (package.takeaway_value), VO fidelity and context B / C (package.paid_gates),
+     coherence (package.coherence). The closing line is tried as written, then its two rewrites; none passing: NO
+     closing line, flagged (no_closing_line), when the clips alone still land the runtime;
+  5. the seal: the inventory (package.inventory), lock_precheck.apply, the second-family seal rule, speakers, the
+     lock / window problems, each clip's age, both formats, package_pin.write_pin.
+A failed or unanswered clip is replaced by its slot's next alternate and the line-up is checked again: at most ROUNDS
+replacement rounds for the whole package. Unanswered is never a pass.
+
+  python3 -B m1/seal_manifest.py --manifest M.json --out-root DIR [--build-no N --build-id ID --out-dir-file F
+      --deadline-at EPOCH --work-dir DIR --lock-precheck on --routing heimdall_first --since ISO --delivered PIN ...]
+Writes <out>/M1_RECORD.json (every check, every round, every amendment), M1_PLAN.json (the plan as verified),
+MOMENTS_PIN_M1.json (only when sealed) and ONE outcome line (tests/package/outcomes.py)."""
+import argparse
+import hashlib
+import json
+import os
+import sys
+import time
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(HERE)
+for _p in ("pipeline", os.path.join("tests", "select_by_id"), os.path.join("tests", "moments"),
+           os.path.join("tests", "package")):
+    if os.path.join(REPO, _p) not in sys.path:
+        sys.path.insert(0, os.path.join(REPO, _p))
+
+import eligibility as E  # noqa: E402
+import package as PK  # noqa: E402
+import package_pin as PPN  # noqa: E402
+
+SCHEMA = "pp.m1.manifest/1"
+ROUNDS = 2                                   # the owner: "two rounds for the whole package"
+CLOSING_TRIES = 3                            # the line as written + two rewrites, then no closing line (flagged)
+MAX_ALTERNATES = 2
+PASS, FAIL, UNMEASURED = "PASS", "FAIL", "UNMEASURED"
+OUT_ROOT = "/home/ultron/pp_m1_out"
+PIN_NAME = "MOMENTS_PIN_M1.json"
+JOIN_NAMES = ("hook -> clip_01", "clip_01 -> clip_02", "clip_02 -> clip_03", "clip_03 -> clip_04")
+
+
+class ManifestError(ValueError):
+    """The manifest is malformed: nothing is asked of anyone."""
+
+
+class Stop(Exception):
+    """The build ends without a pin: (outcome, stage, why)."""
+
+    def __init__(self, outcome, stage, why):
+        super().__init__(f"{outcome} at {stage}: {why}")
+        self.outcome, self.stage, self.why = outcome, stage, why
+
+
+# ── the manifest ──
+
+def read_manifest(path):
+    """-> the manifest (dict), checked for shape only (its words are checked against the source in resolve()). Raises
+    ManifestError. Shape: schema; story {id, headline}; editor {by, vendor, family}; slots: the hook then 2-4 clips
+    (package.LY_CLIPS), each {"role", "pick", "alternates": [<= 2]}, a pick {"moment_id", "text"[, "k": [k0, k1]]};
+    bridges {join name: {"text", "why"[, "rewrite"]}} (offered; used only where the blind check flags the join);
+    closing: 1-3 lines (the line, then its rewrites, in order); title; caption."""
+    with open(path, encoding="utf-8") as f:
+        m = json.load(f)
+    bad = []
+    if not isinstance(m, dict) or m.get("schema") != SCHEMA:
+        raise ManifestError(f"schema must be {SCHEMA!r}")
+    story, ed = m.get("story"), m.get("editor")
+    if not (isinstance(story, dict) and all(isinstance(story.get(k), str) and story[k].strip()
+                                            for k in ("id", "headline"))):
+        bad.append("story needs id and headline")
+    if not (isinstance(ed, dict) and all(isinstance(ed.get(k), str) and ed[k].strip() for k in ("by", "vendor",
+                                                                                                  "family"))):
+        bad.append("editor needs by, vendor and family (every verdict avoids them)")
+    slots = m.get("slots")
+    lo, hi = PK.LY_CLIPS
+    if not isinstance(slots, list) or not lo + 1 <= len(slots) <= hi + 1:
+        bad.append(f"slots: the hook and {lo}-{hi} clips")
+        slots = []
+    for i, s in enumerate(slots):
+        if not isinstance(s, dict) or s.get("role") != ("hook" if i == 0 else "clip"):
+            bad.append(f"slot {i}: role must be {'hook' if i == 0 else 'clip'}")
+            continue
+        alts = s.get("alternates", [])
+        if not isinstance(alts, list) or len(alts) > MAX_ALTERNATES:
+            bad.append(f"slot {i}: at most {MAX_ALTERNATES} alternates")
+            alts = []
+        for j, p in enumerate([s.get("pick")] + list(alts)):
+            if not (isinstance(p, dict) and isinstance(p.get("moment_id"), str) and p["moment_id"] and
+                    isinstance(p.get("text"), str) and p["text"].strip()):
+                bad.append(f"slot {i} candidate {j}: needs moment_id and text")
+            elif "k" in p and not (isinstance(p["k"], list) and len(p["k"]) == 2 and
+                                   all(type(x) is int and x >= 0 for x in p["k"]) and p["k"][0] <= p["k"][1]):
+                bad.append(f"slot {i} candidate {j}: k must be [k0, k1], whole sentences")
+    br = m.get("bridges", {})
+    if not isinstance(br, dict) or any(k not in JOIN_NAMES or not isinstance(v, dict) or
+                                       not (isinstance(v.get("text"), str) and v["text"].strip()) or
+                                       not (isinstance(v.get("why"), str) and v["why"].strip()) or
+                                       ("rewrite" in v and not (isinstance(v["rewrite"], str) and v["rewrite"].strip()))
+                                       for k, v in (br.items() if isinstance(br, dict) else [])):
+        bad.append(f"bridges: {{join name ({', '.join(JOIN_NAMES[:2])} ...): {{text, why[, rewrite]}}}}")
+    cl = m.get("closing")
+    if not (isinstance(cl, list) and 1 <= len(cl) <= CLOSING_TRIES and all(isinstance(x, str) and x.strip()
+                                                                            for x in cl)):
+        bad.append(f"closing: 1-{CLOSING_TRIES} lines (the line, then its rewrites)")
+    for k in ("title", "caption"):
+        if not (isinstance(m.get(k), str) and m[k].strip()):
+            bad.append(f"{k} must be a non-empty string")
+    if bad:
+        raise ManifestError("; ".join(bad))
+    return m
+
+
+def manifest_sha(m):
+    return hashlib.sha256(json.dumps(m, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+
+
+# ── the clips, exactly as the manifest names them ──
+
+def resolve(spec, by_id, sources, ctx):
+    """One manifest candidate -> the moment it names (a pool moment as mined, or a whole-sentence sub-range of one,
+    judged by the miner's own eligibility), or a string: why it cannot be had. Its words must be the source's words."""
+    import moments as M
+    base = by_id.get(spec["moment_id"])
+    if base is None:
+        return f"{spec['moment_id']} is not in the pool read at this window"
+    m = dict(base)
+    if "k" in spec:
+        k0, k1 = spec["k"]
+        b0, b1 = base["sentences"]
+        if not b0 <= k0 <= k1 <= b1:
+            return f"k {spec['k']} is not a sub-range of the moment's sentences {base['sentences']} (no words the " \
+                   f"miner did not judge are added)"
+        src = sources.get(base.get("source_key") or base["video_id"])
+        if src is None:
+            return "its source window is not loaded"
+        sp = E.Span(src, k0, k1)
+        rec = M.record(sp, {"scores": base.get("scores") or {}, "names_person": base.get("names_person", False),
+                            "risk": list(base.get("risk") or []), "topics": list(base.get("topics") or []),
+                            "reason": base.get("reason") or ""}, ctx, M.judge(sp, ctx),
+                       dict(base.get("mined") or {}, m1_subrange_of=base["moment_id"]))
+        m = dict(base, **rec)
+        m["rank_score"] = base.get("rank_score")
+    if " ".join(str(m.get("text") or "").split()) != " ".join(spec["text"].split()):
+        return f"the manifest's words are not the source's words for {m['moment_id']}: source {m.get('text')!r}"
+    return m
+
+
+# ── the run ──
+
+class Run:
+    """One manifest's checks. router: the build's providers.Router; editor: (vendors, families) every verdict avoids."""
+
+    def __init__(self, manifest, router, moments, sources, ctx, delivered, work_dir, out_dir, lock_check, say,
+                 optout=frozenset()):
+        self.man, self.router, self.sources, self.ctx = manifest, router, sources, ctx
+        self.delivered, self.work_dir, self.out, self.lock_check, self.say = delivered, work_dir, out_dir, lock_check, say
+        self.optout = optout
+        self.by_id = {m["moment_id"]: m for m in moments}
+        ed = manifest["editor"]
+        self.wv, self.wf = {ed["vendor"]}, {ed["family"]}
+        self.caches = {k: os.path.join(out_dir, f"{k.upper()}_CACHE.json") for k in ("step_a", "hook", "out_edge",
+                                                                                       "visual")}
+        import visual_pin as VP
+        self.vcache = VP.load_cache(self.caches["visual"])
+        self.tru, self.exc, self.hk = {}, {}, {}
+        self.settled = {}                       # moment id -> its second-listen record as the lock settled it
+        self.a_first, self.a_two = {}, {}
+        self.clip_rec = {}                      # moment id -> {"status", "checks", "moment"}
+        self.rec = {"rounds": [], "amendments": [], "candidates": {}, "lock": [], "lineups": [], "lines": [],
+                    "seal": None}
+        self.levels = PK.current_levels(sources.values(), ctx)
+
+    # the slots' candidates, resolved once
+    def candidates(self):
+        out = []
+        for i, s in enumerate(self.man["slots"]):
+            row = []
+            for j, spec in enumerate([s["pick"]] + list(s.get("alternates") or [])):
+                got = resolve(spec, self.by_id, self.sources, self.ctx)
+                row.append(got if isinstance(got, dict) else {"_refused": got, "moment_id": spec["moment_id"]})
+                self.rec["candidates"][f"{i}.{j}"] = {"spec": spec, "resolved": isinstance(got, dict),
+                                                      **({"why": got} if not isinstance(got, dict) else
+                                                         {"moment_id": got["moment_id"]})}
+            out.append(row)
+        return out
+
+    def free(self, m, role):
+        """The free rules on one clip -> None, or why it fails (FAIL)."""
+        if m.get("_refused"):
+            return m["_refused"]
+        ok, why = PK.usable([m], self.ctx, self.delivered, self.optout)
+        if not ok:
+            return f"the pool's rules: {why.get(m['moment_id'])}"
+        ad = PK.ad_read_out([m], self.sources).get(m["moment_id"])
+        if ad and not ad.endswith("in the sentence before it"):
+            return f"the exclusion screen's free part: {ad}"
+        if ad:
+            m["ad_before"] = ad                 # ITEM 1: a sponsor sentence before it only: the exclusion model judges
+        import stand_alone as SA
+        if role == "hook":
+            elig = (m.get("eligibility") or {}).get("hook") or {}
+            if not (elig.get("ok") or set(elig.get("reasons") or []) == {"opener"}):
+                return f"not eligible to open: {elig.get('reasons')}"
+            ok_o, why_o = SA.opener("hook", m.get("text") or "")
+            if not ok_o:
+                return f"the render's STAND_ALONE hook rule: {why_o}"
+        else:
+            nr, nt = PK.no_role_on_screen(m), PK.no_topic(m)
+            if nr or nt:
+                return "; ".join(x for x in (nr, nt) if x)
+        return None
+
+    def ask_clip(self, m, role, lock_row):
+        """Every per-clip check, in order, stopping at the first that does not pass -> (status, checks, moment)."""
+        mid, checks = m["moment_id"], {}
+
+        def done(status):
+            return status, checks, m
+        P = __import__("providers")
+        a_by, fails, _, _ = PK.prescreen(self.router, [m], self.sources, self.ctx, self.wv, self.wf, store=None,
+                                         log=self.say, cache=self.caches["step_a"], kind="step_a_first",
+                                         **PK.first_bounds(self.router))
+        a, f = a_by.get(mid), fails.get(mid)
+        checks["step_a_first"] = {"backend": (a or {}).get("backend"), "fails": f}
+        if a is None or f:
+            return done(UNMEASURED if (a is None or PK.is_held(f)) else FAIL)
+        self.a_first[mid] = a
+        t = PK.lv2_settled(PK.truth_for(self.router, m, self.work_dir, self.tru), (lock_row or {}).get("verdict"))
+        self.settled[mid] = t                   # RULING 143 at selection: the record the inventory reads (as _build)
+        checks["second_listen"] = {k: t.get(k) for k in ("ok", "model", "disagree", "error", "word_check")}
+        checks["cuttable"] = (t.get("edges") or {}).get("cuttable")
+        if t.get("error"):
+            return done(UNMEASURED)
+        if not t.get("ok") or (t.get("edges") or {}).get("cuttable") is not True:
+            return done(FAIL)
+        import out_edge as OE
+        kept, oe = OE.pool(self.router, [m], self.sources, self.ctx, cache_path=self.caches["out_edge"], log=self.say,
+                           recover=False)
+        checks["out_edge"] = {"complete": oe.get("complete"), "refused": oe.get("refused"),
+                              "unverified": oe.get("unverified")}
+        if not kept:
+            return done(UNMEASURED if oe.get("unverified") else FAIL)
+        m = kept[0]
+        e = PK.exclusion_for(self.router, m, self.sources, self.exc)
+        checks["exclusion"] = {k: e.get(k) for k in ("verdict", "why", "backend", "measured")}
+        if not e.get("measured"):
+            return done(UNMEASURED)
+        if e.get("verdict") != "keep":
+            return done(FAIL)
+        import visual_pin as VP
+        v = VP.visual_for(self.router, m, self.work_dir, self.vcache)
+        m["visual"] = v
+        checks["visual"] = {k: v.get(k) for k in ("measured", "flags", "formats", "backend", "why")}
+        if not v.get("measured"):
+            return done(UNMEASURED)
+        if VP.layout_block(v) or v.get("formats") == ["16x9"]:
+            checks["visual"]["block"] = VP.layout_block(v) or "16:9 only: milestone 1 delivers both formats"
+            return done(FAIL)
+        if role == "hook":
+            m["hook_onset"] = PK.hook_onset_for(m, self.sources, self.work_dir, self.hk)
+            rated, err = PK.hook_ratings(self.router, [m], self.ctx, self.wv, self.wf, cache=self.caches["hook"])
+            m["hook_rating"] = rated.get(mid) or {"rating": None, "why": f"not rated: {err}"}
+            own = PK.hook_own(m)
+            checks["hook"] = {"onset": {k: m["hook_onset"].get(k) for k in ("pass", "measured", "why", "lead_ms")},
+                              "rating": m["hook_rating"], "own": own, "visual_block": VP.hook_block(v)}
+            if VP.hook_block(v):
+                return done(FAIL)
+            if m["hook_onset"].get("measured") is not True or own is None:
+                return done(UNMEASURED)
+            if not PK.can_open(m):
+                return done(FAIL)
+        return done(PASS)
+
+    def lock(self, lineup):
+        """The render's lock on the line-up in play order -> ({slot: row}, pre). A clip it corrects is swapped for the
+        clip on the audio's words (package.heard), its verdicts asked again on those words."""
+        try:
+            pre = self.lock_check(lineup)
+        except Exception as e:                 # noqa: BLE001  no verdict is never a pass
+            import lock_precheck as LP
+            pre = LP.failed(e)
+        self.rec["lock"].append({"lineup": [m["moment_id"] for m in lineup], "ok": pre.get("ok"),
+                                 "request_id": pre.get("request_id"), "error": pre.get("error"),
+                                 "segments": [{k: r.get(k) for k in ("video_id", "start", "end", "verdict", "outcome",
+                                                                     "why")} for r in pre.get("segments") or []]})
+        rows = pre.get("segments") if isinstance(pre.get("segments"), list) else []
+        return ({i: rows[i] for i in range(len(rows))} if len(rows) == len(lineup) else {}), pre
+
+    def run(self):
+        cands = self.candidates()
+        idx = [0] * len(cands)
+        rounds = 0
+        labels = PK.labels(len(cands))
+
+        def advance(failed, stage, status, why):
+            nonlocal rounds
+            if rounds >= ROUNDS:
+                raise Stop("INDETERMINATE" if status == UNMEASURED else "HARD_REJECTED", stage,
+                           f"the {ROUNDS} replacement rounds are spent; still failing: {why}")
+            for i in failed:
+                if idx[i] + 1 >= len(cands[i]):
+                    raise Stop("INDETERMINATE" if status == UNMEASURED else "HARD_REJECTED", stage,
+                               f"{labels[i]}: no alternate left; {why}")
+            rounds += 1
+            for i in failed:
+                idx[i] += 1
+                self.rec["amendments"].append({"kind": "clip replaced by its alternate", "slot": labels[i],
+                                               "alternate": idx[i], "stage": stage, "why": why[:400]})
+            self.rec["rounds"].append({"round": rounds, "stage": stage, "replaced": {labels[i]: idx[i] for i in failed},
+                                       "why": why[:400]})
+            self.say(f"  ROUND {rounds}: {stage}: replaced {[labels[i] for i in failed]} ({why[:200]})")
+
+        while True:
+            lineup = [cands[i][idx[i]] for i in range(len(cands))]
+            ids = [m["moment_id"] for m in lineup]
+            self.rec["lineups"].append({"ids": ids, "round": rounds})
+            self.say(f"  LINE-UP (round {rounds}): {ids}")
+            free = {i: self.free(m, "hook" if i == 0 else "clip") for i, m in enumerate(lineup)}
+            bad = [i for i, w in free.items() if w]
+            for i in bad:
+                self.rec["candidates"][f"{i}.{idx[i]}"]["free"] = free[i]
+            if bad:
+                advance(bad, "free rules", FAIL, "; ".join(f"{labels[i]}: {free[i]}" for i in bad))
+                continue
+            chans = [m["channel_id"] for m in lineup]
+            vids = [m["video_id"] for m in lineup]
+            if len(set(chans)) != len(chans) or len(set(vids)) != len(vids):
+                dup = next(i for i in range(1, len(lineup)) if chans[i] in chans[:i] or vids[i] in vids[:i])
+                advance([dup], "line-up rules", FAIL, f"{labels[dup]}: one clip a channel and a video (L-y 4)")
+                continue
+            rows, pre = self.lock(lineup)
+            if not rows:
+                raise Stop("INDETERMINATE", "lock", f"the render's lock gave no verdict: {pre.get('error')}")
+            lk = {i: rows[i].get("verdict") for i in rows}
+            held = [i for i, v in lk.items() if v == "hold"]
+            err = [i for i, v in lk.items() if v not in ("pass", "adopt", "hold")]
+            if held or err:
+                advance(held + err, "lock", UNMEASURED if err and not held else FAIL,
+                        "; ".join(f"{labels[i]}: {lk[i]}: {rows[i].get('why')}" for i in held + err))
+                continue
+            heard = {}
+            for i in range(len(lineup)):       # ruling 163 (2): a clip the lock corrects is judged on the audio's words
+                cm = PK.heard(lineup[i], rows[i]) if lk[i] == "adopt" else None
+                if cm is not None:
+                    heard[i] = cm
+                    self.rec["amendments"].append({"kind": "words corrected from the audio (the render's lock)",
+                                                   "slot": labels[i], "was": lineup[i]["text"],
+                                                   "now": cm["text"], "corrected": cm["heard"]["corrected"]})
+            lineup = [heard.get(i, m) for i, m in enumerate(lineup)]
+            with ThreadPoolExecutor(max_workers=len(lineup)) as ex:
+                futs = {i: ex.submit(self.ask_clip, dict(m), "hook" if i == 0 else "clip", rows.get(i))
+                        for i, m in enumerate(lineup) if m["moment_id"] not in self.clip_rec}
+                for i, fu in futs.items():
+                    st, ch, mm = fu.result()
+                    self.clip_rec[lineup[i]["moment_id"]] = {"status": st, "checks": ch, "moment": mm}
+            for i, m in enumerate(lineup):
+                cr = self.clip_rec[m["moment_id"]]
+                self.rec["candidates"][f"{i}.{idx[i]}"]["checks"] = cr["checks"]
+                self.rec["candidates"][f"{i}.{idx[i]}"]["status"] = cr["status"]
+            bad = [i for i, m in enumerate(lineup) if self.clip_rec[m["moment_id"]]["status"] != PASS]
+            if bad:
+                st = UNMEASURED if all(self.clip_rec[lineup[i]["moment_id"]]["status"] == UNMEASURED for i in bad) \
+                    else FAIL
+                advance(bad, "clips", st, "; ".join(
+                    f"{labels[i]}: {self.clip_rec[lineup[i]['moment_id']]['status']} "
+                    f"{json.dumps(self.clip_rec[lineup[i]['moment_id']]['checks'], default=str)[-300:]}" for i in bad))
+                continue
+            segs = [self.clip_rec[m["moment_id"]]["moment"] for m in lineup]
+            out = self.lineup_checks(segs, labels, pre)
+            if out.get("replace") is not None:
+                advance(out["replace"], out["stage"], out["status"], out["why"])
+                continue
+            return out["package"]
+
+    def lineup_checks(self, segs, labels, pre):
+        """The line-up's own checks, then the lines -> {"package"} or {"replace": [slot indexes], "stage", "status",
+        "why"}; raises Stop for what no alternate can fix."""
+        two, f2 = PK.second_screen(self.router, {m["moment_id"]: m for m in segs}, self.a_first, self.sources, self.ctx,
+                                   log=self.say, cache=self.caches["step_a"], batch=len(segs))
+        self.rec["second_family"] = {"pass": {k: [x.get("backend") for x in v] for k, v in two.items()},
+                                     "fail": f2}
+        bad = [i for i, m in enumerate(segs) if m["moment_id"] not in two]
+        if bad:
+            held = all(PK.is_held(f2.get(segs[i]["moment_id"])) for i in bad)
+            return {"replace": bad, "stage": "step A, second family", "status": UNMEASURED if held else FAIL,
+                    "why": "; ".join(f"{labels[i]}: {f2.get(segs[i]['moment_id'])}" for i in bad)}
+        self.a_two.update(two)
+        st = PK.stand_with_soft(segs)
+        self.rec["stand_alone"] = {"ok": st.get("ok"), "rows": st.get("rows"),
+                                   "medley_names_bitcoin": st.get("medley_names_bitcoin")}
+        if st.get("ok") is not True:
+            rows_bad = [i for i, r in enumerate(st.get("rows") or []) if not r.get("pass")]
+            if rows_bad:
+                return {"replace": rows_bad, "stage": "stand-alone", "status": FAIL,
+                        "why": "; ".join(f"{labels[i]}: {st['rows'][i]}" for i in rows_bad)[:600]}
+            raise Stop("HARD_REJECTED", "stand-alone", f"the line-up does not name Bitcoin: {st.get('medley_names_bitcoin')}")
+        ok_m, med = PK.medley(self.router, segs, self.ctx, self.wv, writer_family=self.wf)
+        self.rec["medley"] = {k: med.get(k) for k in ("through_line", "clips", "joins", "flagged", "backend", "measured",
+                                                      "bar", "floors", "error")}
+        if not med.get("measured"):
+            raise Stop("INDETERMINATE", "medley", f"the blind clips-alone verdict gave no answer: {med.get('error')}")
+        flagged = list(med.get("flagged") or [])
+        floor = (med.get("floors") or {}).get("clip", PK.COHERENCE_MIN)
+        low = [i for i, lb in enumerate(labels) if i and (med.get("clips") or {}).get(lb, 5) < floor]
+        if not ok_m:
+            if low:
+                return {"replace": low, "stage": "medley", "status": FAIL,
+                        "why": f"the blind clips-alone verdict rated {[labels[i] for i in low]} under {floor}"}
+            if len(flagged) > PK.LY_MAX_BRIDGES:
+                k = PK.joins(labels).index(flagged[-1]) + 1
+                return {"replace": [k], "stage": "medley", "status": FAIL,
+                        "why": f"{len(flagged)} joins a viewer cannot follow: {flagged}"}
+            raise Stop("HARD_REJECTED", "medley", f"the blind clips-alone verdict: no through-line or the opener "
+                                                  f"under its bar ({med.get('through_line')!r}; hook {med.get('hook_own')})")
+        bridge = None
+        if flagged:                            # L-y 2: a bridge only, and always, where the blind check flags a join
+            j = flagged[0]
+            offer = (self.man.get("bridges") or {}).get(j)
+            if offer is None:
+                k = PK.joins(labels).index(j) + 1
+                return {"replace": [k], "stage": "medley", "status": FAIL,
+                        "why": f"the blind check cannot follow {j} and the manifest offers no bridge there"}
+            bridge = {"join": j, "after": PK.joins(labels).index(j), "texts": [offer["text"]] +
+                      ([offer["rewrite"]] if offer.get("rewrite") else []), "why": offer["why"],
+                      "confirmed_by": {"join": j, "why": med["joins"][j]["why"], "backend": med.get("backend")}}
+            self.rec["amendments"].append({"kind": "bridge used (the blind check flagged its join)", "join": j,
+                                           "text": offer["text"]})
+        for b_try, b_text in enumerate((bridge or {}).get("texts") or [None]):
+            got = self.lines(segs, labels, med, ok_m, bridge, b_text, pre)
+            if got.get("package") is not None or got.get("replace") is not None:
+                return got
+            if got.get("bridge_failed") and b_try + 1 < len((bridge or {}).get("texts") or []):
+                self.rec["amendments"].append({"kind": "bridge rewritten (the manifest's one rewrite)",
+                                               "join": bridge["join"], "text": bridge["texts"][b_try + 1],
+                                               "why": got["why"][:300]})
+                continue
+            if got.get("bridge_failed"):
+                k = bridge["after"] + 1
+                return {"replace": [k], "stage": "lines", "status": FAIL,
+                        "why": f"the required bridge at {bridge['join']} failed as written and rewritten: {got['why']}"}
+            raise Stop("HARD_REJECTED", got.get("stage", "lines"), got.get("why", "the lines did not pass"))
+        raise Stop("HARD_REJECTED", "lines", "no line passed")
+
+    def fields(self, segs, takeaway, bridge, b_text, med):
+        ids = [m["moment_id"] for m in segs]
+        f = {"type": "moments", "angle": self.man["story"]["headline"],
+             "takeaway": {"text": takeaway, "cites": ids} if takeaway else None,
+             "bridge": None, "bridge_after": None,
+             "title": {"text": self.man["title"], "cites": ids}, "caption": {"text": self.man["caption"], "cites": ids},
+             "supply_exception": None, "no_voice": None}
+        if bridge is not None and b_text:
+            k = bridge["after"]
+            f.update(bridge={"text": b_text, "cites": [ids[k], ids[k + 1]], "why": bridge["why"]}, bridge_after=k,
+                     bridge_confirmed_by=bridge["confirmed_by"])
+        return f
+
+    def lines(self, segs, labels, med, ok_m, bridge, b_text, pre):
+        """The manifest's closing line, then its rewrites; none passing: no closing line (flagged), when it may be."""
+        by = {m["moment_id"]: m for m in segs}
+        ids = [m["moment_id"] for m in segs]
+        tries = list(self.man["closing"])
+        last_why = None
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            for n, text in enumerate(tries + [None]):
+                if text is None and bridge is not None and b_text:   # the owner: a required bridge is rewritten
+                    return {"bridge_failed": True, "stage": "lines",    # once, then the alternate, then stop
+                            "why": f"no closing line passed with this bridge ({last_why}); a medley with a bridge "
+                                   f"needs its takeaway (L-y 1: the no-voice shape carries no bridge)"}
+                f = self.fields(segs, text, bridge, b_text, med)
+                if text is None:
+                    f["no_voice"] = {"why": f"no closing line passed its checks after {len(tries)} tries "
+                                            f"({last_why})", "ruling": "162 (2)"}
+                kind = f"m1 manifest {self.man['story']['id']}: the editor's lines" + (
+                    f", closing line try {n + 1}" if text else ", no closing line")
+                pk = PK.assemble_medley(ids, by, f, self.ctx, kind)
+                pk["medley"] = med
+                cheap, det, dup, rt_ok, r4_res = PK.cheap_checks(pk, self.a_first, self.levels, self.ctx.now)
+                entry = {"try": n + 1, "closing": text, "bridge": b_text, "runtime": pk["runtime_s_estimate"],
+                         "cheap": cheap}
+                self.rec["lines"].append(entry)
+                mine = [v for v in cheap if v.get("slot") in ("takeaway",) or v.get("rule") in ("RUNTIME", "R4")]
+                b_bad = [v for v in cheap if v.get("slot") in ("intro", "bridge_1")]
+                other = [v for v in cheap if v not in mine and v not in b_bad]
+                if other:
+                    return {"bridge_failed": False, "stage": "lines",
+                            "why": f"the manifest's title / caption / shape fail: {other}"[:600]}
+                if b_bad:
+                    return {"bridge_failed": True, "why": f"{b_bad}"[:400]}
+                if mine:
+                    last_why = f"{[v['rule'] for v in mine]}"
+                    continue
+                val = None
+                if text:
+                    val = PK.takeaway_value(self.router, segs, self.ctx, text, self.wv, self.wf)
+                    entry["value"] = {k: val.get(k) for k in ("ok", "measured", "adds", "no_restate", "missed", "short",
+                                                              "why", "backend")}
+                    if not val.get("ok"):
+                        last_why = f"value: {val.get('why')}"
+                        continue
+                fid, cx = PK.paid_gates(self.router, pk, self.sources, self.a_first, self.levels, self.ctx.now, self.wv,
+                                        self.wf, pool)
+                entry["fidelity"] = {"ok": fid.get("ok"), "measured": fid.get("measured"),
+                                     "violations": fid.get("violations"), "backend": fid.get("backend")}
+                entry["context"] = {"ok": cx.get("ok"), "measured": cx.get("measured"),
+                                    "violations": cx.get("violations"), "backends": cx.get("backends")}
+                if not fid.get("measured") or not cx.get("measured"):
+                    raise Stop("INDETERMINATE", "lines", f"no fidelity / context verdict: fidelity measured "
+                                                         f"{fid.get('measured')}, context measured {cx.get('measured')}")
+                fv = fid.get("violations") or []
+                if [v for v in fv if v.get("slot") in ("intro", "bridge_1")]:
+                    return {"bridge_failed": True, "why": f"fidelity: {fv}"[:400]}
+                if [v for v in fv if v.get("slot") in ("title", "caption")]:
+                    return {"bridge_failed": False, "stage": "lines", "why": f"fidelity of the title / caption: {fv}"[:600]}
+                if not fid.get("ok"):
+                    last_why = f"fidelity: {fv}"[:300]
+                    continue
+                if not cx.get("ok"):
+                    vs = cx.get("violations") or []
+                    framing = [v for v in vs if v.get("rule") in PK.VO_DEPENDENT]
+                    if framing and text:
+                        last_why = f"context (the line's framing): {framing}"[:300]
+                        continue
+                    seg_bad = sorted({labels.index(v["segment"]) for v in vs if v.get("segment") in labels})
+                    if seg_bad:
+                        return {"replace": seg_bad, "stage": "context", "status": FAIL, "why": f"context: {vs}"[:600]}
+                    return {"bridge_failed": False, "stage": "context", "why": f"context: {vs}"[:600]}
+                if text:
+                    ok_c, coh = PK.coherence(self.router, pk, self.wv, writer_family=self.wf, hook=segs[0])
+                else:
+                    ok_c, coh = True, dict(med, vo_point=None, note="no VO line: the clips-alone verdict is the "
+                                                                    "coherence verdict (ruling 162 (2))")
+                entry["coherence"] = {k: coh.get(k) for k in ("through_line", "clips", "vo_point", "backend",
+                                                              "measured", "error")}
+                if not coh.get("measured"):
+                    raise Stop("INDETERMINATE", "coherence", f"no coherence verdict: {coh.get('error')}")
+                if not ok_c:
+                    cfl = coh.get("floors") or PK.STANDARD_LINEUP["coherence"]
+                    low = [i for i, lb in enumerate(labels) if i and (coh.get("clips") or {}).get(lb, 5) < cfl["clip"]]
+                    if low:
+                        return {"replace": low, "stage": "coherence", "status": FAIL,
+                                "why": f"coherence rated {[labels[i] for i in low]} under {cfl['clip']}"}
+                    last_why = f"coherence: the line's point {coh.get('vo_point')}"
+                    continue
+                return {"package": self.seal(pk, segs, labels, fid, cx, dup, rt_ok, r4_res, ok_c, coh, ok_m, med, val,
+                                             pre, no_line=text is None, closing_try=n + 1)}
+        return {"bridge_failed": False, "stage": "lines", "why": f"no closing line passed and the clips alone do not "
+                                                                 f"land the runtime: {last_why}"}
+
+    def seal(self, pk, segs, labels, fid, cx, dup, rt_ok, r4_res, ok_c, coh, ok_m, med, val, pre, no_line, closing_try):
+        import house_style as HS
+        import lock_precheck as LP
+        import speakers as SP
+        mids = {sg["moment_id"]: sg["label"] for sg in pk["segments"]}
+        got = {m["moment_id"]: (self.exc_of(m), self.tru_of(m)) for m in segs}
+        pk["gates"] = PK.inventory(fid, dup, rt_ok, r4_res, cx, {sg["label"]: self.a_first[sg["moment_id"]]
+                                                                 for sg in pk["segments"]},
+                                   {k: v for k, (v, _) in got.items()}, {k: v for k, (_, v) in got.items()},
+                                   ok_c, coh, medley=(ok_m, med), shape=PK.ly_shape(pk), short=PK.runtime_short(pk),
+                                   style=HS.lint_lines(pk["lines"]), hook=segs[0].get("hook_onset"),
+                                   stand=PK.stand_with_soft(segs), visual=[m.get("visual") for m in segs],
+                                   out_edge=[m.get("out_edge") for m in segs], value=val, soft=False,
+                                   chan_of={sg["moment_id"]: sg.get("channel") for sg in pk["segments"]},
+                                   who={sg["label"]: sg.get("channel") for sg in pk["segments"]},
+                                   seg_flags={sg["label"]: None for sg in pk["segments"]}, mids=mids, no_line=no_line)
+        import package_pin
+        probs = package_pin.gate_problems(pk["gates"], package_pin.required_gates(pk))
+        if probs:
+            raise Stop("HARD_REJECTED", "seal", f"a required gate is not exactly PASS: {probs}")
+        if no_line:
+            self.rec["amendments"].append({"kind": "no closing line (flagged no_closing_line)",
+                                           "why": pk["no_voice"]["why"]})
+        elif closing_try > 1:
+            self.rec["amendments"].append({"kind": "closing line rewritten (the manifest's rewrite)",
+                                           "try": closing_try, "text": pk["vo"]["bridges"][-1]})
+        pk["models"] = {"writer": f"the manifest's editor ({self.man['editor']['by']})", "medley": med.get("backend"),
+                        "fidelity_verdict": fid.get("backend"), "context": cx.get("backends"),
+                        "coherence": coh.get("backend"), "value": (val or {}).get("backend")}
+        pk["checks"] = {"fidelity": fid, "context": cx, "coherence": coh, "medley": med, "value": val}
+        try:
+            pk = LP.apply(pk, pre)
+        except ValueError as e:
+            raise Stop("HARD_REJECTED", "seal", f"the lock pre-check does not cover this package: {e}")
+        why2 = PK.seal_second_refusal(self.router, pk["segments"], self.a_first, self.a_two)
+        if why2:
+            raise Stop("HARD_REJECTED", "seal", why2)
+        SP.attribute_package(self.router, pk, self.sources, log=self.say)
+        now = self.ctx.now
+        probs = LP.pin_problems(pk) + package_pin.window_problems(pk["segments"], now)
+        if probs:
+            raise Stop("HARD_REJECTED", "seal", "; ".join(probs))
+        ages = {}
+        for sg in pk["segments"]:
+            a = package_pin.age_hours(sg, now)
+            sg["age_h_at_seal"] = round(a, 2)
+            ages[sg["label"]] = round(a, 2)
+        pk["freshness"] = {"window_h": package_pin.window_h(), "setting": package_pin.WINDOW_ENV,
+                           "clock": now.isoformat(timespec="seconds"), "ages_h": ages,
+                           "rule": "the owner, 2 Dec 2026: clips up to 72 h, the freshest that work; each clip's "
+                                   "age sealed on its segment (age_h_at_seal)"}
+        if package_pin.formats_of(pk["segments"]) is not None:
+            raise Stop("HARD_REJECTED", "seal", "a clip's visual record allows 16:9 only: milestone 1 delivers both")
+        live, _ = PK._live_bar()
+        pk["hook_bar"] = PK.hook_bar_mark(live)
+        lm = PK.lineup_bar_mark(med, coh)
+        if lm:
+            pk["lineup_bar"] = lm
+        sm = PK.stand_alone_mark(pk["segments"])
+        if sm:
+            pk["stand_alone_bar"] = sm
+        return pk
+
+    def exc_of(self, m):
+        return PK.exclusion_for(self.router, m, self.sources, self.exc)       # cached: asked once a clip
+
+    def tru_of(self, m):
+        """The clip's second-listen record as the lock settled it (asked once a clip, in ask_clip)."""
+        return self.settled.get(m["moment_id"]) or PK.truth_for(self.router, m, self.work_dir, self.tru)
+
+
+def plan_of(pk, manifest):
+    """The plan as verified, for the fidelity guard: the clips in order with their exact words and source spans, and the
+    host lines at their places."""
+    vo = pk["vo"]
+    return {"manifest_sha256": manifest_sha(manifest), "story": manifest["story"],
+            "segments": [{"label": sg["label"], "video_id": sg["video_id"], "channel": sg["channel"],
+                          "start": round(float(sg["start"]), 3), "end": round(float(sg["end"]), 3), "text": sg["text"],
+                          "moment_id": sg["moment_id"]} for sg in pk["segments"]],
+            "lines": {"intro": vo.get("intro"), "bridges": [{"text": t, "after_clip": a} for t, a in
+                                                           zip(vo.get("bridges") or [], vo.get("bridges_after_clip")
+                                                               or [])]},
+            "title": pk["title"], "caption": pk["caption"], "signoff_expected": vo.get("signoff")}
+
+
+# ── the entry point ──
+
+def outcome_line(run, build_no, build_id, manifest, outcome, stage, why, pin=None, dollars=None, seconds=None):
+    import outcomes as OC
+    from zoneinfo import ZoneInfo
+    return {"time": datetime.now(ZoneInfo("America/New_York")).isoformat(timespec="seconds"), "build": build_no,
+            "build_id": build_id, "run": run, "story": (manifest or {}).get("story", {}).get("headline"),
+            "story_id": (manifest or {}).get("story", {}).get("id"), "side": "builder", "path": "M1",
+            "dollars": dollars, "pin": pin, "backfilled": False, "note": OC.plain_note(outcome, stage, why),
+            "outcome": outcome, "stage": stage, "gate": str(why or "")[:300], "detail": str(why or "")[:1200],
+            "seconds": seconds}
+
+
+def lock_for(mode, out_dir, say, deadline_at, requests_dir=None, timeout_s=None):
+    import lock_precheck as LP
+    if mode != "on":
+        return lambda segs: {"ok": False, "request_id": None, "segments": [],
+                             "error": "not asked: --lock-precheck off (no verdict, never a pass)"}
+    n = iter(range(1, 10 ** 6))
+
+    def check(segs):
+        left = None if deadline_at is None else max(0.0, deadline_at - time.time())
+        t = min(x for x in (LP.TIMEOUT_S, timeout_s, left) if x is not None)
+        return LP.check(segs, f"pp-m1.{os.path.basename(out_dir)}.{next(n)}", log=say, timeout_s=t,
+                        **({"requests_dir": requests_dir} if requests_dir else {}))
+    return check
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("--manifest", required=True)
+    ap.add_argument("--out-root", default=OUT_ROOT)
+    ap.add_argument("--delivered", nargs="*", default=[], metavar="PIN")
+    ap.add_argument("--since", default="2026-11-13T03:01:09Z")
+    ap.add_argument("--work-dir", default=None, help="the audio and picture windows (default: <out>/work)")
+    ap.add_argument("--routing", default="heimdall_first")
+    ap.add_argument("--lock-precheck", choices=("on", "off"), default="on")
+    ap.add_argument("--lock-requests", default=None, help="the lock service's requests folder (default: the module's)")
+    ap.add_argument("--lock-timeout-s", type=float, default=None)
+    ap.add_argument("--build-no", type=int, default=None)
+    ap.add_argument("--build-id", default=None)
+    ap.add_argument("--out-dir-file", default=None)
+    ap.add_argument("--deadline-at", type=float, default=None)
+    a = ap.parse_args(argv)
+    try:
+        man = read_manifest(a.manifest)
+    except (OSError, ValueError) as e:
+        print(f"REFUSED: the manifest cannot be read: {type(e).__name__}: {e}", file=sys.stderr)
+        return 2
+    window = PPN.window_h()                                    # the one setting (raises on an unreadable one)
+    now = datetime.now(timezone.utc)
+    out_dir = os.path.join(a.out_root, f"seal_{now.strftime('%Y%m%dT%H%M%SZ')}")
+    os.makedirs(out_dir)
+    if a.out_dir_file:
+        with open(a.out_dir_file, "w") as f:
+            f.write(out_dir + "\n")
+    with open(os.path.join(out_dir, "MANIFEST.json"), "w") as f:
+        json.dump(man, f, indent=1, ensure_ascii=False)
+    logf = open(os.path.join(out_dir, "m1_seal.log"), "a")
+
+    def say(s):
+        print(s, flush=True)
+        logf.write(s + "\n")
+        logf.flush()
+    import outcomes as OC
+    import spend_ceiling as SC
+    t0 = time.time()
+    rec = {"manifest_sha256": manifest_sha(man), "window_h": window, "now": now.isoformat(), "argv": sys.argv[1:]}
+    result, pin_path = None, None
+    try:
+        spent0 = SC.peek()["spent"] if SC.peek().get("exists") else None
+    except Exception:                                        # noqa: BLE001  read for the record only
+        spent0 = None
+    try:
+        import proof_ledger as PLD
+        if a.deadline_at is not None:
+            PLD.arm_deadline(a.deadline_at)
+        import ledger_build as LB
+        import moments as M
+        import proof_saved_runs as PS
+        say(f"=== M1 SEAL {os.path.basename(out_dir)}: manifest {a.manifest} ({rec['manifest_sha256'][:12]}), story "
+            f"{man['story']['id']} '{man['story']['headline']}', window {window:g} h ({PPN.WINDOW_ENV}), clock "
+            f"{now.isoformat(timespec='seconds')}")
+        delivered, _last, pins = PLD.delivered_pins(a.delivered) if a.delivered else ([], None, [])
+        since = datetime.fromisoformat(a.since.replace("Z", "+00:00"))
+        ctx = E.Context(now, PS.REG, ledger=PS.ledger_entries())
+        rows, rep = LB.rows(since, now, horizon_h=window, expiry_h=window if window != PPN.WINDOW_H else None)
+        wp, wp_rep = LB.word_pass_index(LB.WORD_PASS)
+        moments, sources, inputs = LB.build_inputs(rows, ctx, log=lambda *_: None, word_pass=wp,
+                                                   ledger_store=os.path.join(LB.INGEST_ROOT, "data", "editorial"),
+                                                   word_pass_refused=wp_rep.get("refused") or [])
+        rec["pool"] = {"rows": len(rows), "moments": len(moments), "excluded": rep.get("excluded"),
+                       "expiry_h_in_force": rep.get("expiry_h_in_force"), "delivered_spans": len(delivered)}
+        say(f"  pool: {len(rows)} rows, {len(moments)} moments ({json.dumps(rep.get('excluded'))})")
+        import proof_ly as PL
+        router = PLD.build_router(a.routing, None, None)
+        router.deadline_at = a.deadline_at
+        work = a.work_dir or os.path.join(out_dir, "work")
+        os.makedirs(work, exist_ok=True)
+        run = Run(man, router, moments, sources, ctx, delivered, work, out_dir,
+                  lock_for(a.lock_precheck, out_dir, say, a.deadline_at, a.lock_requests, a.lock_timeout_s), say,
+                  optout=M.optout_ids())
+        rec["run"] = run.rec
+        try:
+            pk = run.run()
+        finally:
+            import visual_pin as VP
+            VP.save_cache(run.caches["visual"], run.vcache)
+        with open(os.path.join(out_dir, "M1_PLAN.json"), "w") as f:
+            json.dump(plan_of(pk, man), f, indent=1, ensure_ascii=False)
+        pin_path, pin = PPN.write_pin(pk, os.path.basename(out_dir), out_dir, name=PIN_NAME)
+        rec["pin"] = {"path": pin_path, "story_id": pin["story_id"],
+                      "package_sha256": pin["moments_package"]["package_sha256"],
+                      "review_flags": pin["moments_package"].get("review_flags")}
+        result = ("SEALED", "seal", f"sealed {pin['moments_package']['package_sha256'][:16]}")
+        say(f"SEALED {pin_path} ({pin['moments_package']['package_sha256'][:16]})")
+    except Stop as e:
+        result = (e.outcome, e.stage, e.why)
+        say(f"STOP {e.outcome} at {e.stage}: {e.why}")
+    except Exception as e:                                   # noqa: BLE001  recorded, never a pin
+        import traceback
+        P = sys.modules.get("providers")
+        kind = "DEADLINE_STOPPED" if P is not None and isinstance(e, getattr(P, "DeadlineStopped", ())) else \
+            "INDETERMINATE"
+        result = (kind, "build", f"{type(e).__name__}: {str(e)[:400]}")
+        say(f"STOP {kind}: {traceback.format_exc()[-2000:]}")
+    finally:
+        if a.deadline_at is not None:
+            import signal
+            signal.setitimer(signal.ITIMER_REAL, 0)
+        try:
+            spent1 = SC.peek()["spent"] if SC.peek().get("exists") else None
+        except Exception:                                    # noqa: BLE001
+            spent1 = None
+        rec["result"] = {"outcome": result[0] if result else "INDETERMINATE", "stage": result[1] if result else "build",
+                         "why": result[2] if result else "no result"}
+        rec["seconds"] = round(time.time() - t0, 1)
+        rec["ledger_spent"] = {"before": spent0, "after": spent1}
+        with open(os.path.join(out_dir, "M1_RECORD.json"), "w") as f:
+            json.dump(rec, f, indent=1, default=str, ensure_ascii=False)
+        dollars = round(spent1 - spent0, 4) if isinstance(spent0, (int, float)) and isinstance(spent1, (int, float)) \
+            else None
+        line = outcome_line(os.path.basename(out_dir), a.build_no, a.build_id, man, rec["result"]["outcome"],
+                            rec["result"]["stage"], rec["result"]["why"], pin=pin_path, dollars=dollars,
+                            seconds={"total": rec["seconds"]})
+        try:
+            OC.write_once(line)
+        except Exception as e:                               # noqa: BLE001  said, never masks the build's end
+            say(f"  the outcome line was NOT written: {type(e).__name__}: {e}")
+        logf.close()
+    return 0 if result and result[0] == "SEALED" else 3
+
+
+if __name__ == "__main__":
+    rc = main()
+    sys.stdout.flush()
+    os._exit(rc)                                             # no thread still waiting (a model call, a lock poll)
