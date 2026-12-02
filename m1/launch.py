@@ -19,6 +19,8 @@ import argparse
 import json
 import os
 import re
+import shutil
+import shlex
 import sys
 import time
 from datetime import datetime, timezone
@@ -80,6 +82,37 @@ def owner_override(text, build_no):
             lk.close()
         return dict(rec, owner_override=text)
     CT.claim = claim
+
+
+YTDLP_PRIVATE = os.path.join(REPO, ".venv", "bin", "yt-dlp")          # pathc/tools/make_venv.sh: pinned 2026.10.21
+LIVE_COOKIES = "/home/ultron/protocol_pulse/data/yt_cookies.txt"       # read only, never handed to a downloader
+
+
+def ytdlp_shim(p, write=True):
+    """THE BUILDER'S DOWNLOADER (2 Dec, build 178: "Sign in to confirm you're not a bot": the build ran the shared yt-dlp
+    by name with NO cookies, so the opener's and clip 2's audio windows did not download and both were UNMEASURED; the
+    release's own downloader passes the cookies and was not refused). RUN/bin holds `yt-dlp`, first on the build
+    stage's PATH: it runs the private downloader by its explicit path with a FRESH copy of the cookies for each call
+    (yt-dlp writes its cookie jar back into that call's own copy: never into the live tree, never into a file another
+    call reads). -> the folder."""
+    d = os.path.join(p["run"], "bin")
+    if not write:
+        return d
+    os.makedirs(d, exist_ok=True)
+    ck = os.path.join(d, "yt_cookies.txt")
+    have = os.path.isfile(LIVE_COOKIES)
+    if have:
+        shutil.copyfile(LIVE_COOKIES, ck)
+        os.chmod(ck, 0o600)
+    body = ("#!/bin/sh\n" + ("ck=$(mktemp)\n" f"cp {shlex.quote(ck)} \"$ck\"\n"
+                             f"{shlex.quote(YTDLP_PRIVATE)} --cookies \"$ck\" \"$@\"\nrc=$?\nrm -f \"$ck\"\nexit $rc\n"
+                             if have else f"exec {shlex.quote(YTDLP_PRIVATE)} \"$@\"\n"))
+    exe = os.path.join(d, "yt-dlp")
+    with open(exe + ".tmp", "w") as f:
+        f.write(body)
+    os.chmod(exe + ".tmp", 0o755)
+    os.replace(exe + ".tmp", exe)
+    return d
 
 
 _orig_restore = LO.restore
@@ -199,6 +232,7 @@ def launch(o, build_no, deadline_s, t0=None, manifest=None, window_h=None):
         with open(os.path.join(p["logs"], f"{build_id}.launch.json"), "w") as f:
             json.dump(record, f, indent=1)
     benv = dict(LO.env_builder(p, run_name), **{WINDOW_ENV: f"{float(window_h):g}"})
+    benv["PATH"] = ytdlp_shim(p, write=not o.dry) + os.pathsep + os.environ.get("PATH", "")   # the builder's downloader
     outf = os.path.join(p["logs"], f"{build_id}.outdir")
     left = sh_["build_at"] - o.clock()
     cmd = ["timeout", "--signal=TERM", f"--kill-after={LO.GRACE_S}", f"{max(1, int(left)) + LO.GRACE_S}", "python3",
