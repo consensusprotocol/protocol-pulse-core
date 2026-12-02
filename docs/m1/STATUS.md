@@ -1,4 +1,4 @@
-BLOCKED: the launcher's campaign: "its reservation ceilings would total $11.00, above $10.50" (attempts 176 $1.50, 177 $5.00, 178 $4.00), so no build 179 can start; build 178's failed component (the builder's yt-dlp had no cookies: "Sign in to confirm you're not a bot") is fixed and shown (pp-m1 cd1941b71); mp4: none; length: none; channels: Simply Bitcoin, Stephan Livera, Swan Bitcoin; ages 22.8 / 28.0 / 30.0 h; spend today $0.2997 actual / $0.0000 held; owner decision: let the m1 campaign count a spend day's ceiling once (or raise $10.50) and allow one more override for build 179 at --ceiling-usd 5.00
+STEP 7: BUILD 179 launching at 17:29 ET (the execution owner's resume order): every downloader call site on the m1 path shown resolving to the private downloader with cookies and downloading; --ceiling-usd 5.00; manifest 1c81620ac80f4a92; result pending
 
 # Milestone 1: status
 
@@ -296,3 +296,55 @@ After the change: tests/m1 55 passed (mutations MA-MF all KILLED).
   (today: $5.00; the ledger's cap bounds the day's real total) or raise controls.MAX_RESERVED_USD; (2) one more recorded
   override, build 179 at --ceiling-usd 5.00 (today's total stays at or under $5.00; now $0.2997). Also yours: clip 2's two
   alternates are refused by step A, so a clip 2 failure has no stand-in (a manifest change).
+
+## Build 179's order (17:29 ET; the execution owner under PBX's order of 2 Dec 15:53 ET)
+The order: (1) every downloader call site on the m1 path shown resolving to the private downloader with cookies in its own
+environment, and a download-only pass through each call site's own function ("no fourth surprise"); (2) the m1 campaign
+counts a spend day's ceiling once, one further override for build 179 at --ceiling-usd 5.00; (3) the line-up kept, clip
+2's two refused alternates removed, a valid replacement if the pool has one; (4) reuse every answer build 178 paid for
+that still matches; (5) run through to Telegram inside $5.00 today.
+
+### 1. The downloader call sites (B = pp-m1, the build stage on the host; R = m1-release 4acf8803d, mounted at
+/home/ultron/protocol_pulse in each namespace built as the launcher builds it, lean_ops.in_ns + env_instance)
+| call site | stage | how it resolves | result (download only, 2 Dec 17:06-17:28 ET; RUN/verify179) |
+|---|---|---|---|
+| R pipeline/select_passages.py:112 `_download_window`, the first route of post_live_prefetch.prefetch (and pinned.acquire, pinned.py:278) | lock service (lock_precheck.py:189), render (run_fresh.py:610) | `yt-dlp` by name: the namespace's PATH starts with /home/ultron/pp_m1_out/run/bin/yt-dlp (m1/launch.py env_instance) = pp-m1/.venv/bin/yt-dlp 2026.10.21 with a fresh copy of the cookies (and the release's own --cookies) | lock ns: 7 of 8 windows, picture and sound; render ns: 7 of 8 (each namespace's 8th fell to the next row) |
+| R pipeline/post_live_prefetch.py:84 the M1 section route (private downloader, no-HLS formats) | lock service, render | the private downloader by its explicit path + the release's cookies | lock ns: the opener's alternate's window 191.88-196.78 (73 s); render ns: the OPENER's window 63.69-71.55 (80 s): each after the first route left no window; picture and sound; every try in <file>.route.json |
+| R pipeline/post_live_prefetch.py:110 the M1 whole-source route | lock service, render | the private downloader by its explicit path + cookies | forced on the opener's window (16:54 ET): ok, 48 s |
+| R pipeline/post_live_prefetch.py:40 `live_status` | lock service, render | by name: the PATH above | not_live in both namespaces |
+| R pipeline/select_passages.py:63 `_post_live_window` (post_live only) | lock service, render | by name: the PATH above | not reached: every source is not_live |
+| R pipeline/run_fresh.py:551 `yt-dlp --version` (provenance only) | render | by name: the PATH above | 2026.10.21 inside the render namespace |
+| B pipeline/transcript_truth.py:77 `audio_window` (the second listen: package.py:3585, transcript_truth.py:293; hook_onset.py:85) | build | by name: the build stage's PATH starts with RUN/bin/yt-dlp (m1/launch.py launch) | 8 of 8 windows (the opener's: build 178's failure) |
+| B pipeline/transcript_truth.py:59 `whole_stream` (audio_window's fallback; visual_pin.py:204's) | build | by name: the same | the whole audio of all 3 sources: 668 s, 5100 s, 735 s |
+| B pipeline/visual_pin.py:195 `fetch` (visual_for, visual_pin.py:539) | build | by name: the same | 8 of 8 windows |
+| R the scorer (pipeline/stand_alone_scorer.py, through scripts/lean/serve.py) | scorer service | no downloader call (no subprocess or network call in the file) | its namespace resolves `yt-dlp` to RUN/bin anyway: 2026.10.21 |
+Not on the m1 path (grep hits never executed by the build, the services or the render): B/R rank.py, scan.py,
+discover.py, avatar_onboard.py, preflight.py, transcript_store._ytdlp (ledger_build reads only segments_sha256),
+R word_pass_worker.py, segment_v1/scan_channels*.py, video_pipeline_v3/*; owner_rules.py:338 and story_semantics.py
+call model APIs over HTTP, not a downloader.
+
+### 2. The campaign and the override
+m1/launch.py why_not_per_day (pp-m1 4b443e6f7, put in place by configure()): the campaign's ceilings counted once a spend
+day, the day's largest; the stop, 7 attempts and $10.50 stand (test: three days at $5.00 refused). On the real
+CAMPAIGN.json: build 179 at $5.00 allowed (2026-12-01: $5.00 once); the old per-attempt rule would refuse ($15.50). The
+override: ATTEMPT_2026-12-01.override.179.json. The ledger: spent $0.2997, cap $5.00, room $4.7003.
+
+### 3. The manifest (1c81620ac80f4a92)
+The line-up kept: opener Simply Bitcoin 63.69-71.55 (alternate 3118591607b0b5f94036), clip 1 Stephan Livera
+eb89edd78188a482a10b (2 alternates), clip 2 Swan e767562f67f501309265. Clip 2's two alternates (Swan's "suppose
+Bitcoiners agree to a hard cutoff", NOT_OWN_SINCERE in build 178) removed. NO replacement: no Swan or third-channel clip
+of 15.25-20 s (the length a closing line needs here) is the speaker's own claim, fits the story and passes the free
+rules: the closest, Swan ead5a4bc ("There's no agreed date for a quantum upgrade yet ..."), is refused by the render's
+STAND_ALONE topic rule (ruling 34: it never says "Bitcoin"); the third-channel clips that pass are off the story (price
+outflows, an anecdote, a graph not on screen, a garbled start). Free checks (17:13 ET, window 48 h): all six specs
+resolve to their exact words and pass the free rules; with the opener: 60.3-65.8 s with each closing line.
+
+### 4. Reuse
+The lock: build 178's answers for the opener 63.690-71.550 (no_difference, request .1), clip 1 and clip 2 stand under
+the same decoder code: the service answers them again with no decode and no Scribe (lock_precheck.py:520-535). The
+build: the router serves a recorded reply to a call whose role, model, prompt bytes and settings match exactly
+(pipeline/providers.py:1599-1606, "cached", never "replayed"); build 178's paid replies are kept in
+tests/package/fixtures/replies (untracked), so every verdict on the same words is answered from them.
+
+### 5. The command
+cd /home/ultron/worktrees/pp-m1 && python3 -B m1/launch.py run --build-no 179 --manifest docs/m1/MANIFEST_TODAY.json --window-h 48 --deadline-s 7200 --ceiling-usd 5.00 --owner-override "the execution owner under PBX's order of 2 Dec 15:53 ET: build 179, resume after build 178's downloader fix" --telegram
