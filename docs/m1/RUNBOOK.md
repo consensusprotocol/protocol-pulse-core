@@ -1,6 +1,6 @@
 # RUNBOOK: how build 186 was made (2 Dec 2026), and the 186b revision
 
-Written 2026-12-02 23:49 ET. Facts only: the commands, inputs, settings and manual interventions, in order. Every commit hash below
+Written 2026-12-03 00:40 ET. Facts only: the commands, inputs, settings and manual interventions, in order. Every commit hash below
 was read from git when this file was written; every count and dollar figure from the records (campaign
 /home/ultron/pp_m1_out/run/attempts, data/builds/outcomes.jsonl, the ledgers in /home/ultron/pp_spend). The session's own command log
 (145 commands, verbatim): /home/ultron/pp_m1_out/inputs/session_commands_2026-12-02.txt.
@@ -10,7 +10,8 @@ was read from git when this file was written; every count and dollar figure from
   run pinned_20261203_003727; both finals 55.542 s; delivered to the owner's Telegram (messages 68629-68633) at about
   20:28 ET. Preserved read-only with SHA256SUMS: /home/ultron/pp_reference/build186_2026-12-02 (tags build186-reference -> pp-m1 f55bda328,
   build186-reference-m1-release -> m1-release 7fe4ec15f).
-- 186b (the revision): section 7.
+- 186b (the revision of 186): build 189's run pinned_20261203_003727_revision_20261203_045528, both finals 55.542 s,
+  delivered to the owner's Telegram (messages 68645-68649) at 00:39 ET 3 Dec; section 7.
 
 ## 1. Fixed settings
 - Workspaces: builder /home/ultron/worktrees/pp-m1 (branch pp-m1), renderer /home/ultron/worktrees/pp-m1-release (branch m1-release), outputs /home/ultron/pp_m1_out
@@ -93,7 +94,7 @@ was read from git when this file was written; every count and dollar figure from
 - build 182 | launched 18:29 ET | ceiling $5.0 | outcome HARD_REJECTED at lines | counted $0.0541
   `cd /home/ultron/worktrees/pp-m1 && python3 -B m1/launch.py run --build-no 182 --manifest docs/m1/MANIFEST_TODAY.json --window-h 48 --deadline-s 7200 --ceiling-usd 5.00 --owner-override "PBX 2 Dec 2026 18:25 ET: run line-up D now and deliver" --telegram`
   Recorded: fidelity of the title / caption: [{'slot': 'title', 'rule': 'VERDICT_NO', 'detail': "The video's title references bank encryption, Bitcoin's math, and slow upgrades as its topics"}]
-- build 183 | launched 18:37 ET | ceiling $5.0 | outcome RENDER_FAILED at render | counted $0.0982
+- build 183 | launched 18:37 ET | ceiling $5.0 | outcome RENDER_FAILED at delivery | counted $0.0982
   `cd /home/ultron/worktrees/pp-m1 && python3 -B m1/launch.py run --build-no 183 --manifest docs/m1/MANIFEST_TODAY.json --window-h 48 --deadline-s 7200 --ceiling-usd 5.00 --owner-override "PBX 2 Dec 2026 18:25 ET: deliver the video; the title fixed after build 182's fidelity verdict" --telegram`
 - build 184 | launched 19:01 ET | ceiling $5.0 | a render of build 183's sealed pin (--pin): render exit 3 (235.8 s), delivery not run (launch record logs/b184-20261203T000114Z-m1.launch.json)
   `cd /home/ultron/worktrees/pp-m1 && python3 -B m1/launch.py run --build-no 184 --manifest docs/m1/MANIFEST_TODAY.json --window-h 48 --deadline-s 3600 --ceiling-usd 5.00 --owner-override "the execution owner under PBX's orders of 2 Dec 15:53 and 18:25 ET: resume the render of the sealed pin f1a76872c37e8db4" --pin /home/ultron/pp_m1_out/seal_20261202T233731Z/MOMENTS_PIN_M1.json --telegram`
@@ -189,6 +190,16 @@ was read from git when this file was written; every count and dollar figure from
     31869f24c); then `PP_WINDOW_H=48 python3 -B m1/launch.py restore`. PASS: G3, G3b, G3c, G16, G17, G18 in both
     formats on the re-cut opener (14.38, 20 ms fade, 0.08 s = 2-frame pad, 137 frames) and 188's reused intermediates;
     402.1 s. Its record: RUN/ns/render/upper/runs/<188's run>_candidate_<stamp>/CANDIDATE_GATES.json.
+  - Build 189, the one full run (the execution owner's GO, 23:55 ET): the campaign stop cleared ("187: G18 and 188: G17c,
+    both causes fixed and proven by the candidate check 23:41-23:48 ET"); launched 23:54:37 ET with `--build-no 189` and
+    `--owner-override "PBX 2 Dec 2026 20:42 ET: create a revised copy (186b), verify the revised outputs and deliver both
+    formats to Telegram for my review; do not publish automatically"`; the render exit 0 (2568.0 s), every gate run, no
+    HARD row held, attestation PASS_WITH_FLAGS (deliverable). The launcher's fidelity guard then refused: "hook: the cut
+    differs in ['revision_timing']" (a record field the comparison did not list): fixed in pp-m1 f1ef2e7b7; the guard
+    re-run on 189's records: `python3 -B m1/fidelity.py --plan <seal>/M1_PLAN.json --pin <seal>/MOMENTS_PIN_M1.json
+    --run-dir <189's run> --against <186's run> --out <seal>/FIDELITY_b189-20261203T045439Z-m1.recheck.json` PASS; then the
+    launcher's own delivery command for that run (/home/ultron/pp_m1_out/inputs/deliver189.py), 00:39 ET: Telegram
+    68645-68649. No re-render.
   The render step inside the namespace: `bash scripts/pulse_check_run.sh --pinned <pin> --revise <the 186 run>
   --foreground --no-telegram` -> `python3 replay.py <the 186 run> --revise` (copy into runs/, env stage, the opener
   re-cut, prepare and layout for the opener only, render reusing clip 1 and 2's segments, their 9:16 reframes, the

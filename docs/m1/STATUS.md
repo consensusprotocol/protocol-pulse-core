@@ -1,4 +1,64 @@
-DELIVERED: /home/ultron/pp_m1_out/run/ns/render/upper/runs/pinned_20261203_003727/out/segment.mp4 and /home/ultron/pp_m1_out/run/ns/render/upper/runs/pinned_20261203_003727/out/segment_vertical.mp4, 55.5 s, Simply Bitcoin / Stephan Livera / Swan Bitcoin, clip ages at seal 24.87 / 30.02 / 32.06 h, spend for the 1 Dec spend day (21:10-21:10 ET) $0.7043 counted of the $5.00 cap, $0.0000 held
+DELIVERED 186b: /home/ultron/pp_m1_out/run/ns/render/upper/runs/pinned_20261203_003727_revision_20261203_045528/out/segment.mp4 and /home/ultron/pp_m1_out/run/ns/render/upper/runs/pinned_20261203_003727_revision_20261203_045528/out/segment_vertical.mp4, 55.542 s and 55.542 s, changes: opening in-point 14320 -> 14380 ms (render source; fade-in 80 -> 20 ms, an 80 ms room-tone pad, the opener 137 frames as 186), outro, logo, credits; spend $0.0000 of the 2 Dec spend day's $1.00 ($0.0000 held)
+
+## DELIVERED 186b (00:40 ET): build 189, the one full run of the revision of build 186
+Read from build 189's records at 00:40 ET: the run /home/ultron/pp_m1_out/run/ns/render/upper/runs/pinned_20261203_003727_revision_20261203_045528 (the namespace's /home/ultron/protocol_pulse/runs/pinned_20261203_003727_revision_20261203_045528), its launch record
+logs/b189-20261203T045439Z-m1.launch.json, the seal folder's FIDELITY_b189-20261203T045439Z-m1.json and FIDELITY_b189-20261203T045439Z-m1.recheck.json.
+- How it went: launched 23:54:37 ET (override "PBX 2 Dec 2026 20:42 ET: create a revised copy (186b), verify the revised
+  outputs and deliver both formats to Telegram for my review; do not publish automatically"); the render exit
+  0 after 2568.0 s, every gate run, no HARD row held; then the launcher's fidelity guard REFUSED
+  the delivery: FAILED: downstream replaced the plan: ["hook: the cut differs in ['revision_timing']"]: its comparison against 186 did not list revision_timing (the
+  record of the opener's 137-frame pad, my bf54d15f3) among the revised opener's fields. Fixed (pp-m1 f1ef2e7b7, a
+  must-fail test for that record on any other clip); the guard re-run on 189's records: PASS (no re-render);
+  then the launcher's own delivery command for that run (/home/ultron/pp_m1_out/inputs/deliver189.py: prepare_ns,
+  env_instance('render'), lean_ops.DELIVER, the label as every caption's first line), 00:39 ET.
+- The finals: segment.mp4 h264 1920x1080 + aac, 55.542 s, 31,888,496 bytes, sha256 8bac10fc68794428...;
+  segment_vertical.mp4 h264 1080x1920 + aac, 55.542 s, 27,576,686 bytes, sha256 47a061b73ba04790...
+- The render's verdict: "CANDIDATE FOR HUMAN REVIEW WITH FLAGS"; "RELEASE STATE: HOLD_FOR_HUMAN_APPROVAL"; release revision 31869f24c; the
+  attestation PASS_WITH_FLAGS, deliverable True, blockers {'16x9': {}, '9x16': {}}.
+- Telegram, for review only (labelled "186b: revised (opening audio + new branding)"): 68645 video:16x9; 68646 video:9x16; 68647 sheet:16x9; 68648 sheet:9x16; 68649 kit; the delivery log
+  "delivered: [68645, 68646, 68647, 68648, 68649]"; START 68642, END 68644. Nothing published.
+- Timeline (16:9; 9:16 the same): hook 0.0-5.708, clip_01 5.708-20.958, vo_bridge_01 20.958-25.958, clip_02 25.958-42.333, shoutout 42.333-51.083, outro 51.083-55.542.
+- What changed against 186, and only that (the fidelity guard: PASS; against 186:
+  PASS, revised {'hook': {'cut_in': [14.32, 14.38], 'fade_in_ms': [80, 20], 'lead_in_pad_s': [0.0, 0.08]}}; differences []):
+  the opener's in point 14.32 -> 14.38 s (fade-in 80 -> 20 ms, room-tone pad
+  0.0 -> 0.08 s = 2 frames, 137 frames as 186, G17a's measure
+  100 ms of genuine lead); the watermark and the credits card's mark (the kit's dimensional mark);
+  the credits card's palette; the outro (the cinematic outro, conformed).
+- Reused from 186 (the revision's record): clip_01, clip_02, vo_bridge_01, the voice stems, sources, transcripts and the
+  layout decisions; regenerated: hook, credits cards (both formats), outro (both formats), concat, watermark, music mix, loudness. Stages and seconds: env 1.8 s; recut 43.0 s; prepare 80.3 s; layout 7.8 s; render 1055.3 s; gates 724.5 s; verify 574.7 s.
+- Gates not PASS (class by release_auth): 16:9 {'G10_chyron': ('FAIL', 'MONITORING'), 'G14_av_alignment': ('FAIL', 'SOFT')}; 9:16 {'G4_faces': ('FAIL', 'MONITORING'), 'G10_chyron': ('FAIL', 'MONITORING'), 'G14_audio_offset': ('FAIL', 'SOFT'), 'G14_frame_similarity': ('LIMITED', 'other'), 'G4_faces_per_shot': ('FAIL', 'MONITORING')}. Every HARD row passes.
+- The Telegram note sent with the pair (message 68645, verbatim):
+  > REVIEW FLAGS:
+  > - This video runs 55 seconds, shorter than usual.
+  > - No closing line: our writers did not produce one that adds value.
+  > - In the 16:9 version, the sound and picture of the opening clip (Simply Bitcoin) and clip 2 (Swan Bitcoin) might be slightly out of sync.
+  > - In the 9:16 version, the sound of the opening clip (Simply Bitcoin) and clip 2 (Swan Bitcoin) might be slightly out of sync.
+  > HOLD FOR APPROVAL - every HARD gate passed; the soft flags above are yours to judge | 1 MONITORING check(s) NOT passed (not release-deciding)
+  > Monitoring (reported, not release-deciding): G10_chyron FAIL
+  > pinned_20261203_003727_revision_20261203_045528 | 16x9 1920x1080 | 55.5 s
+  > hook passed on the calibrated bar
+  > word check settled by two of three readings
+  > Story: bitcoin
+  > Clips: Simply Bitcoin, Stephan Livera, Swan Bitcoin
+- Spend, the 2 Dec spend day (2026-12-02 21:10 ET to 2026-12-03 21:10 ET): $0.000000 counted of the $1.00 cap,
+  $0.000000 held, stop None; no paid call made by builds 187-189 (no build, no lock, no voice: the stems
+  reused). Outside the cap: Heimdall reported $0.000000 in the ledger; the render's vision checks through the Heimdall
+  gateway $0.012097 (VERIFICATION.json); the voice: 0 characters (no ElevenLabs call).
+- B5, every asset and reference changed (m1-release; brand/2026-12/ASSETS.json has every sha256):
+  assets: segment_v1/brand/2026-12/pp_mark_dimensional_alpha.png (from the kit's
+  canonical/signature/heartbeat-dimensional-2048.png); brand/2026-12/pp_cinematic_outro_16x9_2560x1440_master.mp4 and
+  _9x16_1440x2560_master.mp4 (byte-for-byte copies); brand/2026-12/conformed/outro_16x9_b244adda2fd1c20a.mp4 and
+  outro_9x16_2357fe052d0b49ac.mp4 (-14.00 LUFS; -2.02 / -2.95 dBTP); the builder scripts/brand_2026_12.py.
+  references: config.py (resolve_brand / BRAND_MARK, no red fallback; OUTRO_MASTER_*, OUTRO_CACHE_DIR, conform_outro's
+  programme levelling); scene_shoutout.py (palette, atmosphere, mark); run_fresh.APPROVED_OUTRO (outro_locked's hashes);
+  qa_gates G9 reference = the locked conformed outro's tail luma (12.7562 / 21.0817) with its tests; qa_gates G2 and
+  credit_rings (rules unchanged, measured on the new mark and rings, docstrings). Not changed: the frozen legacy
+  segment_v1/render_v1x*.py (not on the production path), the live tree's brand/2026-11.
+- Commits (local, not pushed): m1-release b6eca05bb (B1), 3c19e2248 (B2-B5 +
+  the revision), bf54d15f3 (the 137-frame opener),
+  31869f24c (the pad on the 10 ms grid; the cut keeping none of the previous word;
+  the candidate check); pp-m1: the launcher's --revise-of / --label, the fidelity comparison, the attempt cap 14, the
+  identical sentence_law.py, these docs.
 
 ## 186b (owner PBX, 2 Dec 20:42 ET: refine build 186, a revision, not a new episode). In progress (21:20 ET)
 - A. Build 186 preserved as delivered: /home/ultron/pp_reference/build186_2026-12-02/ (460 files, 651 MB: both finals,
