@@ -836,13 +836,27 @@ def hook_lead(src, plan, pick, sa=None):
     4. otherwise no legal cut can open this hook: "refused" with the measured reason. RULING 146 (2) (orchestrator
        2026-11-18 '07:55'): lock_cut then keeps the planned cut, marked "short" (SOFT, flagged), never a refusal. (Pin #1: digital zeros up to about 40 ms before the first word, and the word record puts the word's
        start before the zeros end, so no legal cut lies after them.)
+    THE HOOK OPENS IN THE SILENCE (owner PBX, 2 Dec 2026 20:42 ET, build 186's opener): every step above takes an in
+    point only inside the measured pause before the first word (never before plan["in"]["pause"]["start"]), and only
+    where the first word keeps its onset (below). Build 186: the planned cut (14.38, 20 ms of lead) was moved to 14.32 to
+    keep 80 ms, 50 ms BEFORE the pause (14.37-14.40): the final "s" of "lattices." (-32 to -34 dBFS, 61-82 % of its
+    energy above 3 kHz) under an 80 ms fade, heard at the start of the video; neighbour_clear passed it against the
+    valley threshold of a join inside the programme. Every other delivered hook measured on 2 Dec sits inside its pause
+    (pinned_20261112_165629, 20261113_031328, 20261113_054035, 20261113_211048, the medley reference): unchanged. When
+    the planned cut itself lies before the pause and no step finds a cut, the "refused" record names the nearest cut in
+    the pause ("clean_cut") for lock_cut's ruling-146 fallback.
     Only a hook that is not at a file head comes here (a file head has its own D1 rule in edge_plan). Returns the
     record the cut table keeps; "refused" carries why."""
     sa = sa or SourceAudio(src)
     need = int(round(HEAD_LEAD_MIN_S * 1000))
     lead0, onset0 = hook_lead_at(src, pick["cut_in"], pick["fade_in_ms"])
-    rec = {"need_ms": need, "planned_cut_in": pick["cut_in"], "planned_lead_ms": lead0}
-    if lead0 >= need:
+    silence_from = ((plan.get("in") or {}).get("pause") or {}).get("start")     # the measured pause before the word
+
+    def in_silence(c):
+        return silence_from is None or c >= silence_from - 1e-9
+
+    rec = {"need_ms": need, "planned_cut_in": pick["cut_in"], "planned_lead_ms": lead0, "silence_from_s": silence_from}
+    if lead0 >= need and in_silence(pick["cut_in"]):
         return {**rec, "cut_in": pick["cut_in"], "fade_in_ms": pick["fade_in_ms"], "pad_s": 0.0, "lead_ms": lead0,
                 "how": "the planned cut keeps the hook's lead"}
     tried = []
@@ -852,12 +866,25 @@ def hook_lead(src, plan, pick, sa=None):
         lead, onset = hook_lead_at(src, c, fi * 1000)
         joins = (onset is not None and onset > HOP_S + 1e-9            # quiet after the cut (a cut ON a breath
                  and lead >= onset * 1000 - HOP_S * 1000 - 1e-6)        # reads onset 0: never a join), genuine to it
-        tried.append({"cut_in": c, "lead_ms": lead, "onset_s": onset, "neighbour_clear": ok, "fade_in_ms": int(round(fi * 1000)),
-                      "genuine_from_cut": joins})
-        if ok and lead >= need:
-            return {**rec, "cut_in": c, "fade_in_ms": tried[-1]["fade_in_ms"], "pad_s": 0.0, "lead_ms": lead,
+        tried.append({"cut_in": c, "lead_ms": lead, "onset_s": onset, "neighbour_clear": ok, "in_silence": in_silence(c),
+                      "fade_in_ms": int(round(fi * 1000)), "genuine_from_cut": joins})
+    # THE FIRST WORD KEPT WHOLE (owner PBX, 2 Dec 2026 20:42 ET: "without clipping 'If'"): the legal range is the heard
+    # gap (DEC-10), and a soft first word is not "heard" by its 6 dB rule (build 186: "If" peaks near -22 dBFS against
+    # speech at -9.8 dB, so the gap ran 14.20-14.90 and a cut at 14.75 measured 150 ms of quiet before "someone").
+    # The first word's onset is the earliest onset any cut in the silence measures (absolute time); a candidate whose
+    # first onset lies later has cut into or past that word and never opens the hook.
+    starts = [t["cut_in"] + t["onset_s"] for t in tried if t["in_silence"] and t["onset_s"] is not None]
+    word_at = round(min(starts), 3) if starts else None
+    rec["first_word_onset_s"] = word_at
+    for t in tried:
+        t["first_word_intact"] = (word_at is not None and t["onset_s"] is not None
+                                  and t["cut_in"] + t["onset_s"] <= word_at + HOP_S + 1e-9)
+    for t in tried:                                     # nearest the target first, as cut_candidates orders them
+        if t["neighbour_clear"] and t["in_silence"] and t["first_word_intact"] and t["lead_ms"] >= need:
+            return {**rec, "cut_in": t["cut_in"], "fade_in_ms": t["fade_in_ms"], "pad_s": 0.0, "lead_ms": t["lead_ms"],
                     "how": "moved inside the pause to keep 80 ms", "tried": tried}
-    for t in [t for t in tried if t["neighbour_clear"] and t["genuine_from_cut"]]:   # nearest the target first
+    clean = [t for t in tried if t["neighbour_clear"] and t["in_silence"] and t["first_word_intact"]]
+    for t in [t for t in clean if t["genuine_from_cut"]]:
         padded = padded_lead_ms(src, t["cut_in"], pick["cut_out"], t["fade_in_ms"])
         t["padded_lead_ms"] = padded
         if padded is not None and padded >= need:
@@ -865,13 +892,17 @@ def hook_lead(src, plan, pick, sa=None):
                     "lead_ms": padded, "how": f"the D1 room-tone pad ({LEAD_PAD_S:.3f} s) before the cut measures "
                     f"{padded} ms of genuine lead by G17a's own measure", "tried": tried}
     padded = [(t["cut_in"], t["padded_lead_ms"]) for t in tried if "padded_lead_ms" in t]
-    return {**rec, "refused": (f"no legal cut in the pause keeps {need} ms of genuine quiet before the hook's first word "
-                               f"(best {max((t['lead_ms'] for t in tried), default=lead0)} ms)"
-                               + (f", and the D1 room-tone pad does not give it either: G17a measures "
-                                  + ", ".join(f"{m} ms at {c:.3f}" for c, m in padded)
-                                  + " (the source's own room tone is not genuine quiet: it dips to digital silence)"
-                                  if padded else ", and no legal cut has genuine quiet from the cut to the word for a "
-                                                 "D1 pad to join (digital zeros lie between)")), "tried": tried}
+    out = {**rec, "refused": (f"no legal cut in the pause keeps {need} ms of genuine quiet before the hook's first word "
+                              f"(best {max((t['lead_ms'] for t in tried), default=lead0)} ms)"
+                              + (f", and the D1 room-tone pad does not give it either: G17a measures "
+                                 + ", ".join(f"{m} ms at {c:.3f}" for c, m in padded)
+                                 + " (the source's own room tone is not genuine quiet: it dips to digital silence)"
+                                 if padded else ", and no legal cut has genuine quiet from the cut to the word for a "
+                                                "D1 pad to join (digital zeros lie between)")), "tried": tried}
+    if not in_silence(pick["cut_in"]) and clean:       # the ruling-146 fallback never opens before the silence
+        out["clean_cut"] = {"cut_in": clean[0]["cut_in"], "fade_in_ms": clean[0]["fade_in_ms"]}
+    return out
+
 
 
 def write_lock_cut_table(run_dir):
@@ -930,10 +961,15 @@ def lock_cut(src, words, lock, label):
     if label == "hook" and not plan["in"].get("file_head"):         # ruling 28: the hook keeps 80 ms (D1)
         hook = hook_lead(src, plan, pick)
         if hook.get("refused"):                                    # ruling 146 (2): SOFT, the planned cut stands
+            clean = hook.get("clean_cut")                          # ... unless it keeps part of the previous word
             hook = {**{k: v for k, v in hook.items() if k != "refused"}, "short": hook["refused"],
-                    "cut_in": pick["cut_in"], "fade_in_ms": pick["fade_in_ms"], "pad_s": plan["in"]["lead_in_pad_s"],
-                    "lead_ms": hook["planned_lead_ms"], "rule": "ruling 146 (2)",
-                    "how": "the planned cut stands under 80 ms: flagged, not refused (ruling 146 (2))"}
+                    "cut_in": (clean or pick)["cut_in"], "fade_in_ms": (clean or pick)["fade_in_ms"],
+                    "pad_s": plan["in"]["lead_in_pad_s"],
+                    "lead_ms": hook["planned_lead_ms"] if not clean else
+                    hook_lead_at(src, clean["cut_in"], clean["fade_in_ms"])[0], "rule": "ruling 146 (2)",
+                    "how": ("the planned cut stands under 80 ms: flagged, not refused (ruling 146 (2))" if not clean else
+                            "the nearest cut that keeps none of the previous word, under 80 ms: flagged, not refused "
+                            "(ruling 146 (2))")}
         if hook["cut_in"] != pick["cut_in"]:          # a moved cut is a cut_accept-clean candidate, never a
             valley_in = False                          # valley (audit batch 56 C1)
         cut_in, fade_in_ms, pad_s = hook["cut_in"], hook["fade_in_ms"], hook["pad_s"]

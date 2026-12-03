@@ -241,9 +241,11 @@ class TheLaunch(unittest.TestCase):
         c = {"stopped": None, "attempts": [{"day": day, "ceiling_usd": u} for u in (1.5, 5.0, 4.0)]}
         self.assertIs(CT.why_not, ML.why_not_per_day)                     # configure() put it in place
         self.assertIsNone(CT.why_not(c, 5.0))                              # today: $5.00 once
-        c2 = dict(c, attempts=c["attempts"] + [{"day": "2026-12-02", "ceiling_usd": 5.0}])
+        import datetime as _dt                                             # the other days follow today's (a fixed
+        d1, d2 = ((_dt.date.fromisoformat(day) + _dt.timedelta(days=k)).isoformat() for k in (1, 2))   # date broke
+        c2 = dict(c, attempts=c["attempts"] + [{"day": d1, "ceiling_usd": 5.0}])      # once 2 Dec 21:10 ET came)
         self.assertIsNone(ML.why_not_per_day(c2, 5.0))                     # two days: $10.00
-        c3 = dict(c, attempts=c2["attempts"] + [{"day": "2026-12-03", "ceiling_usd": 5.0}])
+        c3 = dict(c, attempts=c2["attempts"] + [{"day": d2, "ceiling_usd": 5.0}])
         self.assertIn("above $10.50", ML.why_not_per_day(c3, 5.0))        # three days: $15.00, refused
         self.assertIn("STOPPED", ML.why_not_per_day(dict(c, stopped={"why": "x"}), 1.0))
         c9 = dict(c, attempts=[{"day": day, "ceiling_usd": 1.0}] * (ML.M1_MAX_ATTEMPTS - 1))
