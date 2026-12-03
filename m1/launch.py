@@ -41,7 +41,7 @@ FIRST_LINE = "MILESTONE 1: FOR OWNER REVIEW (pp-m1 / m1-release). Not published 
 _orig_preconditions = LO.preconditions
 
 
-def configure(manifest, window_h):
+def configure(manifest, window_h, pin=None):
     """Points lean_ops at milestone 1 (module globals read at call time). REQUESTS: THIS run's own lock-request folder
     (the owner, 2 Dec 15:53 ET: the lock service gets only this run's request): the service reads it as its extra
     requests (lean_ops.env_instance, PP_LOCK_PRECHECK_EXTRA) and the driver writes its request there (--lock-requests);
@@ -57,7 +57,7 @@ def configure(manifest, window_h):
     import controls as CT
     CT.why_not = why_not_per_day
     LO.launch = lambda o, build_no=None, deadline_s=LO.DEADLINE_S, why="", t0=None: \
-        launch(o, build_no, deadline_s, t0=t0, manifest=manifest, window_h=window_h)
+        launch(o, build_no, deadline_s, t0=t0, manifest=manifest, window_h=window_h, pin=pin)
 
 
 def owner_override(text, build_no):
@@ -247,8 +247,11 @@ def run_dir_outside(p, run_dir):
     return os.path.join(p["ns"], "render", "upper", "runs", os.path.basename(run_dir.rstrip("/")))
 
 
-def launch(o, build_no, deadline_s, t0=None, manifest=None, window_h=None):
-    """lean_ops.launch with milestone 1's build, pin and fidelity guard (the rest as there)."""
+def launch(o, build_no, deadline_s, t0=None, manifest=None, window_h=None, pin=None):
+    """lean_ops.launch with milestone 1's build, pin and fidelity guard (the rest as there). pin: RESUME (the execution
+    owner, 2 Dec 19:00 ET): render an already SEALED pin (its M1_PLAN.json beside it): no build, no re-seal, no builder
+    check; the render's own admission re-checks the seal, the window and its gates; then the fidelity guard and the
+    delivery as always."""
     import outcomes as OC
     from m1 import fidelity as FG
     p, t0 = o.p, (o.clock() if t0 is None else t0)
@@ -273,26 +276,36 @@ def launch(o, build_no, deadline_s, t0=None, manifest=None, window_h=None):
         os.makedirs(p["logs"], exist_ok=True)
         with open(os.path.join(p["logs"], f"{build_id}.launch.json"), "w") as f:
             json.dump(record, f, indent=1)
+    resume = pin
     benv = dict(LO.env_builder(p, run_name), **{WINDOW_ENV: f"{float(window_h):g}"})
     benv["PATH"] = ytdlp_shim(p, write=not o.dry) + os.pathsep + os.environ.get("PATH", "")   # the builder's downloader
     outf = os.path.join(p["logs"], f"{build_id}.outdir")
+    if resume:                                            # RESUME: the sealed pin's render, the build not run again
+        d = os.path.dirname(os.path.abspath(resume))
+        record["stages"]["build"] = {"skipped": f"resumed from the sealed pin {resume}", "seconds": 0.0}
+        record["resume_of"] = resume
+        o.say(f"  RESUME: the build is not run; the sealed pin {resume} goes to the render")
+    else:
+        d = None
     left = sh_["build_at"] - o.clock()
     cmd = ["timeout", "--signal=TERM", f"--kill-after={LO.GRACE_S}", f"{max(1, int(left)) + LO.GRACE_S}", "python3",
            "-B", DRIVER, "--manifest", manifest, "--build-no", str(build_no), "--build-id", build_id,
            "--out-dir-file", outf, "--lock-precheck", "on", "--routing", "heimdall_first", "--since", LO.SINCE,
            "--work-dir", p["work"], "--deadline-at", f"{sh_['build_at']:.0f}", "--lock-requests", LO.REQUESTS,
            "--delivered", *LO.DELIVERED]
-    tb = o.clock()
-    rc = o.do(cmd, env=benv, timeout=left + LO.GRACE_S, log=os.path.join(p["logs"], f"{build_id}.build.log"),
-              what=f"the build (its share: {left:.0f} s)")
-    record["stages"]["build"] = {"exit": rc, "seconds": round(o.clock() - tb, 1)}
-    d = None
-    if not o.dry:
-        try:
-            d = open(outf).read().strip()
-        except OSError:
-            d = None
-    pin = (f"{d}/{PIN_NAME}" if d and os.path.exists(f"{d}/{PIN_NAME}") else None) if not o.dry else "<the pin>"
+    rc = 0
+    if not resume:
+        tb = o.clock()
+        rc = o.do(cmd, env=benv, timeout=left + LO.GRACE_S, log=os.path.join(p["logs"], f"{build_id}.build.log"),
+                  what=f"the build (its share: {left:.0f} s)")
+        record["stages"]["build"] = {"exit": rc, "seconds": round(o.clock() - tb, 1)}
+        if not o.dry:
+            try:
+                d = open(outf).read().strip()
+            except OSError:
+                d = None
+    pin = (f"{d}/{PIN_NAME}" if d and os.path.exists(f"{d}/{PIN_NAME}") else None) if not o.dry or resume \
+        else "<the pin>"
     run = os.path.basename(d) if d else "<the build's record>"
     if pin is None:
         o.say(f"  no pin (build exit {rc}): its one outcome line stands; no render, no delivery")
@@ -415,6 +428,7 @@ def main(argv=None):
     ap.add_argument("--owner-override", default=None,
                     help="the owner's words for ONE more attempt this spend day (owner_override)")
     ap.add_argument("--lean-ops", default=None, help="set by run itself on its detached child (LEAN_OPS_MARK)")
+    ap.add_argument("--pin", default=None, help="RESUME: render this SEALED pin (its M1_PLAN.json beside it), no build")
     raw = list(sys.argv[1:] if argv is None else argv)
     a = ap.parse_args(raw)
     why = LO.ceiling_from_args(a)
@@ -441,7 +455,13 @@ def main(argv=None):
             print(f"REFUSED: the manifest: {type(e).__name__}: {e}")
             return 2
         a.manifest = os.path.abspath(a.manifest)
-    configure(a.manifest, a.window_h)
+    if a.pin:
+        a.pin = os.path.abspath(a.pin)
+        if a.what != "run" or os.path.basename(a.pin) != PIN_NAME or \
+                not os.path.isfile(os.path.join(os.path.dirname(a.pin), "M1_PLAN.json")):
+            print(f"REFUSED: --pin goes with run and names a sealed {PIN_NAME} with its M1_PLAN.json beside it")
+            return 2
+    configure(a.manifest, a.window_h, pin=a.pin)
     o = LO.Ops(a.dry_run)
     o.telegram_test = a.telegram_test
     o.guard_argv = guard_argv

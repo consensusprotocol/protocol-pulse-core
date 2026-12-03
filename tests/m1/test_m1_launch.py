@@ -249,6 +249,24 @@ class TheLaunch(unittest.TestCase):
                 self.assertTrue(SC.runs_production(render))
                 self.assertEqual(SC.ours(30), want)
 
+    def test_a_resume_renders_the_sealed_pin_without_a_build_and_delivers_once(self):
+        first = Fake(self.p)
+        o = LO.Ops(False, run=first, p=self.p, out=lambda *_: None)
+        ML.launch(o, 176, 7200, manifest="/x/manifest.json", window_h=72.0)          # a build that sealed
+        d = [x for x in os.listdir(tempfile.gettempdir()) if x == first.run][0]
+        pin = os.path.join(tempfile.gettempdir(), d, ML.PIN_NAME)
+        again = Fake(self.p)
+        again.pin_raw, again.run = first.pin_raw, first.run
+        o2 = LO.Ops(False, run=again, p=self.p, out=lambda *_: None)
+        ML.launch(o2, 177, 7200, manifest="/x/manifest.json", window_h=72.0, pin=pin)
+        self.assertEqual([s for s, _ in again.calls if ML.DRIVER in s], [])        # no build
+        render = [s for s, _ in again.calls if "pulse_check_run.sh" in s]
+        self.assertEqual(len(render), 1)
+        self.assertIn(f"--pinned {pin}", render[0])
+        self.assertEqual(len([s for s, _ in again.calls if "deliver_run" in s]), 1)
+        line = [x for x in OC.lines() if x.get("run") == first.run][0]
+        self.assertEqual(line["delivery"]["exit"], 0)
+
     def test_the_guard_runs_from_milestone_1s_own_entry(self):
         cmd = ML.guard_argv(11, "22", 33.0)
         self.assertTrue(cmd[2].endswith(os.path.join("m1", "launch.py")))
