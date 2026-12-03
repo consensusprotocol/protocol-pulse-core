@@ -41,6 +41,35 @@ FIRST_LINE = "MILESTONE 1: FOR OWNER REVIEW (pp-m1 / m1-release). Not published 
 _orig_preconditions = LO.preconditions
 
 
+RESUME = {"run": None}                # the resumed run (a --pin launch): its outcome line is the one this launch amends
+_orig_end = LO._end
+
+
+def _end_resume(o, build_no, day, t0, rc, why):
+    """lean_ops._end for a RESUME (--pin): the attempt's outcome is the resumed run's own line (by run, as this launch's
+    render and delivery amended it), under this launch's build number. lean_ops._end looks for a line of THIS build
+    number, which a resume never writes: builds 184 and 185 closed INDETERMINATE at stage None and stopped the campaign
+    (2 consecutive failures at one stage)."""
+    import outcomes as OC
+    run = RESUME.get("run")
+    if not run or o.dry:
+        return _orig_end(o, build_no, day, t0, rc, why)
+    real = OC.lines
+
+    def lines():
+        out = real()
+        mine = [x for x in out if x.get("side") == "builder" and x.get("run") == run]
+        if not mine:
+            return out
+        stamp = datetime.now(OC.ET).isoformat(timespec="seconds")
+        return out + [dict(mine[0], build=build_no, time=stamp, resumed_from=mine[0].get("build"))]
+    OC.lines = lines
+    try:
+        return _orig_end(o, build_no, day, t0, rc, why)
+    finally:
+        OC.lines = real
+
+
 def configure(manifest, window_h, pin=None):
     """Points lean_ops at milestone 1 (module globals read at call time). REQUESTS: THIS run's own lock-request folder
     (the owner, 2 Dec 15:53 ET: the lock service gets only this run's request): the service reads it as its extra
@@ -55,6 +84,8 @@ def configure(manifest, window_h, pin=None):
     LO.restore = restore
     LO.env_instance = env_instance
     LO.in_ns = in_ns_file
+    RESUME["run"] = os.path.basename(os.path.dirname(os.path.abspath(pin))) if pin else None
+    LO._end = _end_resume
     import controls as CT
     CT.why_not = why_not_per_day
     LO.launch = lambda o, build_no=None, deadline_s=LO.DEADLINE_S, why="", t0=None: \

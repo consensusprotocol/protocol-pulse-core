@@ -79,7 +79,7 @@ class TheLaunch(unittest.TestCase):
             os.makedirs(self.p[k], exist_ok=True)
         saved = {k: getattr(LO, k) for k in ("RUN", "RELEASE_WT", "RELEASE_BRANCH", "PATHC_BRANCH", "DRIVER",
                                              "head_pushed", "preconditions", "launch", "restore", "env_instance",
-                                             "REQUESTS", "in_ns")}
+                                             "REQUESTS", "in_ns", "_end")}
         self.addCleanup(lambda: [setattr(LO, k, v) for k, v in saved.items()])
         import controls as CT
         saved_why = CT.why_not
@@ -284,6 +284,19 @@ class TheLaunch(unittest.TestCase):
         self.assertEqual(len([s for s, _ in again.calls if "deliver_run" in s]), 1)
         line = [x for x in OC.lines() if x.get("run") == first.run][0]
         self.assertEqual(line["delivery"]["exit"], 0)
+
+    def test_a_resumes_attempt_closes_with_the_resumed_runs_outcome(self):
+        import controls as CT
+        first = Fake(self.p)
+        o = LO.Ops(False, run=first, p=self.p, out=lambda *_: None)
+        ML.launch(o, 176, 7200, manifest="/x/manifest.json", window_h=72.0)          # a build that sealed
+        pin = os.path.join(tempfile.gettempdir(), first.run, ML.PIN_NAME)
+        ML.configure("/x/manifest.json", 72.0, pin=pin)
+        closed = []
+        with mock.patch.object(CT, "close", lambda d, day, outcome, stage, *a: closed.append((outcome, stage))), \
+                mock.patch.object(LO, "_message", lambda *a, **k: None):
+            LO._end(LO.Ops(False, run=first, p=self.p, out=lambda *_: None), 177, "2026-12-01", 0.0, 0, "x")
+        self.assertEqual(closed, [("SEALED", "seal")])                             # not INDETERMINATE at None
 
     def test_the_guard_runs_from_milestone_1s_own_entry(self):
         cmd = ML.guard_argv(11, "22", 33.0)
