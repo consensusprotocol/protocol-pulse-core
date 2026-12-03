@@ -79,7 +79,7 @@ class TheLaunch(unittest.TestCase):
             os.makedirs(self.p[k], exist_ok=True)
         saved = {k: getattr(LO, k) for k in ("RUN", "RELEASE_WT", "RELEASE_BRANCH", "PATHC_BRANCH", "DRIVER",
                                              "head_pushed", "preconditions", "launch", "restore", "env_instance",
-                                             "REQUESTS")}
+                                             "REQUESTS", "in_ns")}
         self.addCleanup(lambda: [setattr(LO, k, v) for k, v in saved.items()])
         import controls as CT
         saved_why = CT.why_not
@@ -216,6 +216,19 @@ class TheLaunch(unittest.TestCase):
         fake = self.go()
         render = [e for s, e in fake.calls if "pulse_check_run.sh" in s][0]
         self.assertTrue(render["PATH"].startswith(os.path.join(self.p["run"], "bin") + os.pathsep))
+
+    def test_no_wrapper_command_line_carries_the_namespace_script(self):
+        top = ["x_spaces_scraper", "channel_daemon", "pipeline"]               # folders the cleanup cron's pkill -f
+        os.makedirs(self.p["release"], exist_ok=True)                           # patterns name
+        argv = LO.in_ns(self.p, "render", ["bash", "scripts/pulse_check_run.sh", "--pinned", "x.json"], top)
+        line = " ".join(argv)
+        for pat in ("x_spaces_scraper", "channel_daemon", "daily_run.py", "mount -t overlay"):
+            self.assertNotIn(pat, line)                                        # the old inline script named them
+        self.assertIn("lean-ns", argv)                                         # restore's mark kept
+        script = open(argv[argv.index("bash") + 1]).read()
+        self.assertTrue(script.startswith("shift; "))
+        self.assertIn("x_spaces_scraper", script)                              # the same mounts, in the file
+        self.assertTrue(script.rstrip().endswith('exec "$@"'))
 
     def test_only_the_render_speaks_the_sealed_signoff(self):
         self.assertEqual(LO.env_instance(self.p, "render", "x").get("PP_SIGNOFF_FIXED"), "1")

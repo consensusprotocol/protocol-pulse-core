@@ -54,6 +54,7 @@ def configure(manifest, window_h, pin=None):
     LO.preconditions = preconditions
     LO.restore = restore
     LO.env_instance = env_instance
+    LO.in_ns = in_ns_file
     import controls as CT
     CT.why_not = why_not_per_day
     LO.launch = lambda o, build_no=None, deadline_s=LO.DEADLINE_S, why="", t0=None: \
@@ -119,6 +120,24 @@ def ytdlp_shim(p, write=True):
 
 
 _orig_env_instance = LO.env_instance
+
+
+def in_ns_file(p, name, args, top_dirs, offline=False):
+    """lean_ops.in_ns with the namespace's script in a FILE (RUN/ns/<name>.ns.sh) instead of inline: build 185's
+    render was SIGKILLed at 19:30:02 ET by the production cleanup cron (ultron_cleanup.py: `pkill -9 -f
+    x_spaces_scraper`), because the inline script's overlay lines name every top folder of the live tree
+    (x_spaces_scraper among them) in the wrapper's own command line. The command line keeps lean_ops' "lean-ns" mark
+    (restore's leftovers) and carries no script text; the script is lean_ops.ns_script, unchanged, with its first
+    argument (the mark) shifted off before `exec "$@"`."""
+    path = os.path.join(p["ns"], f"{name}{'.offline' if offline else ''}.ns.sh")
+    os.makedirs(p["ns"], exist_ok=True)
+    body = "shift; " + LO.ns_script(p, name, top_dirs, offline) + "\n"
+    if not os.path.exists(path) or open(path).read() != body:
+        with open(path + ".tmp", "w") as f:
+            f.write(body)
+        os.replace(path + ".tmp", path)
+    return ["unshare", "--user", "--map-root-user", "--mount"] + (["--net"] if offline else []) + \
+        ["bash", path, "lean-ns", *args]
 
 
 def env_instance(p, name, run_name, offline=False):
