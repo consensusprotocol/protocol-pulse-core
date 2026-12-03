@@ -131,6 +131,8 @@ def main(argv=None):
     ap.add_argument("--story-ids", default=None, help="only these story ids (comma-separated)")
     ap.add_argument("--clips", type=int, nargs="+", default=[2], help="supporting clips a line-up (default 2: three "
                     "channels, the owner's preference; 3 is slow on stories with many cuts)")
+    ap.add_argument("--delivered", nargs="+", default=None, help="the delivered pins whose clips are never used again "
+                    "(default: lean_ops.DELIVERED; the episode passes those and every m1 delivery: m1/episode.py)")
     a = ap.parse_args(argv)
     import ledger_build as LB
     import moments as M
@@ -146,7 +148,7 @@ def main(argv=None):
     moments, sources, _ = LB.build_inputs(rows, ctx, log=lambda *_: None, word_pass=wp,
                                           ledger_store=os.path.join(LB.INGEST_ROOT, "data", "editorial"),
                                           word_pass_refused=wp_rep.get("refused") or [])
-    delivered, _, _ = PLD.delivered_pins([os.path.join(REPO, x) for x in LO.DELIVERED])
+    delivered, _, _ = PLD.delivered_pins([os.path.join(REPO, x) for x in (a.delivered or LO.DELIVERED)])
     optout = M.optout_ids()
     by = {m["moment_id"]: m for m in moments}
     if a.story_hours:
@@ -220,8 +222,8 @@ def main(argv=None):
             print(f"   {c['id']}{sub} {c['channel']} ({c['video']}, {c['age_h']} h, {c['s']} s): {c['text']}")
     if a.json:
         with open(a.json, "w") as f:
-            json.dump({"clock": now.isoformat(), "window_h": w, "stories_file": sf, "lineups": out}, f, indent=1,
-                      ensure_ascii=False)
+            json.dump({"clock": now.isoformat(), "window_h": w, "stories_file": sf, "tail_s": TAIL,
+                       "no_line_s": NO_LINE_S, "lineups": out}, f, indent=1, ensure_ascii=False)
     return 0
 
 

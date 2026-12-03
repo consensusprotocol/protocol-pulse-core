@@ -14,7 +14,11 @@ detached guard for SIGKILL); ONE deadline; detached, stdin /dev/null, no tty; Te
   - after the render, BEFORE any delivery: m1/fidelity.py on the render's own records; any difference: FAILED
     "downstream replaced the plan", nothing is sent.
   python3 -B m1/launch.py run --build-no N --manifest docs/m1/MANIFEST_TODAY.json --window-h 72 --deadline-s 7200
-      [--telegram] [--dry-run]"""
+      [--telegram] [--dry-run]
+THE EPISODE (the owner, PBX 3 Dec 2026 00:59 ET; launch_episode): the live pool, the editor's choice (m1/editor.py), the
+manifest, then the same seal, render, fidelity guard and delivery:
+  python3 -B m1/launch.py episode --build-no N --ceiling-usd 5.00 --deadline-s 10800 [--episode-no K] [--telegram]
+      [--dry-run]"""
 import argparse
 import json
 import os
@@ -30,6 +34,8 @@ REPO = os.path.dirname(HERE)
 LEAN = os.path.join(REPO, "tests", "package", "lean")
 sys.path[:0] = [os.path.join(REPO, "pipeline"), os.path.join(REPO, "tests", "package"), LEAN, REPO]
 import lean_ops as LO  # noqa: E402
+from m1 import episode as EP  # noqa: E402
+ED_CHAIN = ("openai:gpt-6.1-sol", "google:gemini-2.5-pro")    # m1/editor.py's EDITOR_CHAIN (the START message only)
 
 M1_RUN = "/home/ultron/pp_m1_out/run"
 M1_RELEASE_WT = "/home/ultron/worktrees/pp-m1-release"
@@ -301,6 +307,35 @@ def run_dir_outside(p, run_dir):
     return os.path.join(p["ns"], "render", "upper", "runs", os.path.basename(run_dir.rstrip("/")))
 
 
+def build_env(o, p, run_name, window_h):
+    """The build stage's environment: lean_ops' own, the window, and the builder's downloader first on its PATH."""
+    benv = dict(LO.env_builder(p, run_name), **{WINDOW_ENV: f"{float(window_h):g}"})
+    benv["PATH"] = ytdlp_shim(p, write=not o.dry) + os.pathsep + os.environ.get("PATH", "")   # the builder's downloader
+    return benv
+
+
+def seal_stage(o, p, build_no, build_id, manifest, sh_, benv, delivered=None):
+    """THE BUILD: m1/seal_manifest.py on ONE manifest, inside the build's share of the deadline -> (exit, the seal
+    folder or None, seconds). delivered: the pins whose clips are never used again (default lean_ops.DELIVERED)."""
+    outf = os.path.join(p["logs"], f"{build_id}.outdir")
+    left = sh_["build_at"] - o.clock()
+    cmd = ["timeout", "--signal=TERM", f"--kill-after={LO.GRACE_S}", f"{max(1, int(left)) + LO.GRACE_S}", "python3",
+           "-B", DRIVER, "--manifest", manifest, "--build-no", str(build_no), "--build-id", build_id,
+           "--out-dir-file", outf, "--lock-precheck", "on", "--routing", "heimdall_first", "--since", LO.SINCE,
+           "--work-dir", p["work"], "--deadline-at", f"{sh_['build_at']:.0f}", "--lock-requests", LO.REQUESTS,
+           "--delivered", *(delivered or LO.DELIVERED)]
+    tb = o.clock()
+    rc = o.do(cmd, env=benv, timeout=left + LO.GRACE_S, log=os.path.join(p["logs"], f"{build_id}.build.log"),
+              what=f"the build (its share: {left:.0f} s)")
+    d = None
+    if not o.dry:
+        try:
+            d = open(outf).read().strip()
+        except OSError:
+            d = None
+    return rc, d, round(o.clock() - tb, 1)
+
+
 def launch(o, build_no, deadline_s, t0=None, manifest=None, window_h=None, pin=None, revise_of=None, label=None):
     """lean_ops.launch with milestone 1's build, pin and fidelity guard (the rest as there). pin: RESUME (the execution
     owner, 2 Dec 19:00 ET): render an already SEALED pin (its M1_PLAN.json beside it): no build, no re-seal, no builder
@@ -310,8 +345,6 @@ def launch(o, build_no, deadline_s, t0=None, manifest=None, window_h=None, pin=N
     sections, with the full final verification); the fidelity guard checks the plan AND fidelity.against the revised run,
     its record in FIDELITY_<build id>.json (the run's own FIDELITY.json is never overwritten). label: the first line of
     every delivered caption (default FIRST_LINE)."""
-    import outcomes as OC
-    from m1 import fidelity as FG
     p, t0 = o.p, (o.clock() if t0 is None else t0)
     sh_ = LO.shares(t0, deadline_s)
     run_name = f"build{build_no}"
@@ -335,9 +368,7 @@ def launch(o, build_no, deadline_s, t0=None, manifest=None, window_h=None, pin=N
         with open(os.path.join(p["logs"], f"{build_id}.launch.json"), "w") as f:
             json.dump(record, f, indent=1)
     resume = pin
-    benv = dict(LO.env_builder(p, run_name), **{WINDOW_ENV: f"{float(window_h):g}"})
-    benv["PATH"] = ytdlp_shim(p, write=not o.dry) + os.pathsep + os.environ.get("PATH", "")   # the builder's downloader
-    outf = os.path.join(p["logs"], f"{build_id}.outdir")
+    benv = build_env(o, p, run_name, window_h)
     if resume:                                            # RESUME: the sealed pin's render, the build not run again
         d = os.path.dirname(os.path.abspath(resume))
         record["stages"]["build"] = {"skipped": f"resumed from the sealed pin {resume}", "seconds": 0.0}
@@ -345,29 +376,27 @@ def launch(o, build_no, deadline_s, t0=None, manifest=None, window_h=None, pin=N
         o.say(f"  RESUME: the build is not run; the sealed pin {resume} goes to the render")
     else:
         d = None
-    left = sh_["build_at"] - o.clock()
-    cmd = ["timeout", "--signal=TERM", f"--kill-after={LO.GRACE_S}", f"{max(1, int(left)) + LO.GRACE_S}", "python3",
-           "-B", DRIVER, "--manifest", manifest, "--build-no", str(build_no), "--build-id", build_id,
-           "--out-dir-file", outf, "--lock-precheck", "on", "--routing", "heimdall_first", "--since", LO.SINCE,
-           "--work-dir", p["work"], "--deadline-at", f"{sh_['build_at']:.0f}", "--lock-requests", LO.REQUESTS,
-           "--delivered", *LO.DELIVERED]
     rc = 0
     if not resume:
-        tb = o.clock()
-        rc = o.do(cmd, env=benv, timeout=left + LO.GRACE_S, log=os.path.join(p["logs"], f"{build_id}.build.log"),
-                  what=f"the build (its share: {left:.0f} s)")
-        record["stages"]["build"] = {"exit": rc, "seconds": round(o.clock() - tb, 1)}
-        if not o.dry:
-            try:
-                d = open(outf).read().strip()
-            except OSError:
-                d = None
+        rc, d, secs = seal_stage(o, p, build_no, build_id, manifest, sh_, benv)
+        record["stages"]["build"] = {"exit": rc, "seconds": secs}
     pin = (f"{d}/{PIN_NAME}" if d and os.path.exists(f"{d}/{PIN_NAME}") else None) if not o.dry or resume \
         else "<the pin>"
     run = os.path.basename(d) if d else "<the build's record>"
     if pin is None:
         o.say(f"  no pin (build exit {rc}): its one outcome line stands; no render, no delivery")
         return LO.finish(o, record, d)
+    render_deliver(o, record, d, pin, run, sh_, run_name, build_id, window_h, revise_of=revise_of, label=label)
+    return LO.finish(o, record, d)
+
+
+def render_deliver(o, record, d, pin, run, sh_, run_name, build_id, window_h, revise_of=None, label=None):
+    """The render of a SEALED pin, the fidelity guard, the delivery (each on the launch's one deadline); record["stages"]
+    filled as before. -> {"stage": the last stage reached ("render" | "fidelity" | "delivery"), "ok": delivered (a dry
+    run: would deliver), "run_dir", "exit", "said": the render log}."""
+    import outcomes as OC
+    from m1 import fidelity as FG
+    p = o.p
     td = LO.tops()
     renv = dict(LO.env_instance(p, "render", run_name), **{WINDOW_ENV: f"{float(window_h):g}"})
     left = sh_["render_at"] - o.clock()
@@ -375,7 +404,7 @@ def launch(o, build_no, deadline_s, t0=None, manifest=None, window_h=None, pin=N
         o.say("  the render's share is already used up: not started")
         if not o.dry:
             OC.amend_stage(run, "render", OC.DEADLINE_EXIT, 0.0, pin, "not started: no time left")
-        return LO.finish(o, record, d)
+        return {"stage": "render", "ok": False, "exit": OC.DEADLINE_EXIT, "why": "not started: no time left"}
     if not o.dry:
         LO.prepare_ns(p, "render", td)
     LO.say_owner(o, "render")
@@ -399,7 +428,7 @@ def launch(o, build_no, deadline_s, t0=None, manifest=None, window_h=None, pin=N
     record["run_dir"] = run_dir
     if rc != 0 or (not o.dry and not run_dir):
         o.say("  not delivered (the render did not release it)")
-        return LO.finish(o, record, d)
+        return {"stage": "render", "ok": False, "exit": rc, "run_dir": run_dir, "said": said}
     if not o.dry:                                         # STEP 4: the plan as verified, or nothing is sent
         outside = run_dir_outside(p, run_dir)
         with open(os.path.join(d, "M1_PLAN.json"), encoding="utf-8") as f:
@@ -421,7 +450,8 @@ def launch(o, build_no, deadline_s, t0=None, manifest=None, window_h=None, pin=N
             OC.amend_stage(run, "delivery", 70, 0.0, pin, f"not delivered: fidelity guard FAILED: {FG.FAILED}: "
                                                           + "; ".join(fid["differences"])[:600])
             o.say(f"  NOT delivered: FAILED: {FG.FAILED}")
-            return LO.finish(o, record, d)
+            return {"stage": "fidelity", "ok": False, "exit": 70, "run_dir": run_dir, "why": "; ".join(
+                fid["differences"])[:600]}
     else:
         o.say("  WOULD CHECK the fidelity guard (m1/fidelity.py) on the render's records before any delivery")
     left = sh_["deadline_at"] - o.clock()
@@ -429,7 +459,8 @@ def launch(o, build_no, deadline_s, t0=None, manifest=None, window_h=None, pin=N
         o.say(f"  the deadline: {max(0.0, left):.0f} s left, under the delivery's {LO.DELIVERY_MIN_S} s: NOT delivered")
         record["stages"]["delivery"] = {"exit": OC.DEADLINE_EXIT, "seconds": 0.0, "not_started": True}
         OC.amend_stage(run, "delivery", OC.DEADLINE_EXIT, 0.0, pin, f"not started: {max(0.0, left):.0f} s left")
-        return LO.finish(o, record, d)
+        return {"stage": "delivery", "ok": False, "exit": OC.DEADLINE_EXIT, "run_dir": run_dir,
+                "why": f"not started: {max(0.0, left):.0f} s left"}
     td_ = o.clock()
     rc = o.do(["timeout", "--signal=TERM", "--kill-after=10", f"{max(1, int(left))}",
                *LO.in_ns(p, "render", ["bash", "-c", 'cd pipeline && exec python3 -c "$0" "$@"', LO.DELIVER,
@@ -439,7 +470,414 @@ def launch(o, build_no, deadline_s, t0=None, manifest=None, window_h=None, pin=N
     record["stages"]["delivery"] = {"exit": rc, "seconds": round(o.clock() - td_, 1)}
     if not o.dry:
         OC.amend_stage(run, "delivery", rc, record["stages"]["delivery"]["seconds"], pin)
-    return LO.finish(o, record, d)
+    return {"stage": "delivery", "ok": rc == 0, "exit": rc, "run_dir": run_dir}
+
+
+# ── THE EPISODE (the owner, PBX 3 Dec 2026 00:59 ET; the execution owner's acceptance assignment, 01:00 ET) ──
+
+EPISODE = {}                       # the running episode's record: launch_episode writes it, end_episode reads it
+EPISODE_LABEL = "PULSE CHECK episode {n}: FOR OWNER REVIEW (pp-m1 / m1-release). Not published anywhere."
+RENDER_NEED_S = 3300               # a second render's share: 2 Dec's renders took 2507-3051 s (builds 186-188)
+
+
+def _ledger():
+    """The spend day's ledger now -> (capped spent, uncapped in-house spent) in USD; (0, 0) when it cannot be read."""
+    import spend_ceiling as SC
+    try:
+        d = SC.read(SC.ledger_path())
+    except Exception:                                    # noqa: BLE001 (no ledger yet: nothing spent)
+        return 0.0, 0.0
+    heim = sum(float(v.get("usd_reported") or 0) for k, v in (d.get("by_backend") or {}).items() if not SC.capped(k))
+    return round(SC.spent(d), 6), round(heim, 6)
+
+
+def why_not_acceptance(c, ceiling_usd):
+    """THE ACCEPTANCE's campaign rule (the owner, PBX 3 Dec 00:59 ET: "The acceptance spending ceiling remains $5 per
+    day, inclusive of retries"; three consecutive episodes without intervention): the campaign's stop after two
+    failures at one stage stands; the acceptance counts its OWN attempts (marked "acceptance"; the m1 campaign's 14 are
+    its history) up to episode.ACCEPTANCE_MAX_ATTEMPTS; a launch's ceiling is at most $5.00 (the spend day's one ledger
+    bounds every attempt and retry of that day)."""
+    if c.get("stopped"):
+        return f"the campaign is STOPPED ({c['stopped'].get('why')}): only the owner clears it"
+    n = sum(1 for a in c["attempts"] if a.get("acceptance"))
+    if n >= EP.ACCEPTANCE_MAX_ATTEMPTS:
+        return f"the acceptance has had its {EP.ACCEPTANCE_MAX_ATTEMPTS} attempts"
+    if float(ceiling_usd) > EP.ACCEPTANCE_DAY_USD + 1e-9:
+        return f"the ceiling ${float(ceiling_usd):.2f} is above the acceptance's ${EP.ACCEPTANCE_DAY_USD:.2f} a spend day"
+    return None
+
+
+def acceptance_claim(build_no):
+    """The episode's attempt: ATTEMPT_<spend day>.episode.<build>.json (created atomically like the day's attempt, one a
+    build), marked "acceptance" with the owner's order on it and on its campaign entry; why_not_acceptance decides."""
+    import controls as CT
+    CT.attempt_path = lambda d, day: os.path.join(d, f"ATTEMPT_{day}.episode.{int(build_no)}.json")
+    CT.why_not = why_not_acceptance
+    orig = CT.claim
+
+    def claim(d, build_no_, ceiling_usd, now=None, pid=None):
+        rec = orig(d, build_no_, ceiling_usd, now=now, pid=pid)
+        lk = CT._locked(d)
+        try:
+            c = CT._campaign(d)
+            c["attempts"][-1].update(acceptance=True, owner_order=EP.ACCEPTANCE_ORDER)
+            CT._write(os.path.join(d, "CAMPAIGN.json"), c)
+            path = CT.attempt_path(d, rec["day"])
+            with open(path) as f:
+                got = json.load(f)
+            CT._write(path, dict(got, acceptance=True, owner_order=EP.ACCEPTANCE_ORDER))
+        finally:
+            lk.close()
+        return dict(rec, acceptance=True)
+    CT.claim = claim
+
+
+def _resume_episode(build_no):
+    return (f"cd {REPO} && python3 -B m1/launch.py episode --build-no {build_no + 1} --ceiling-usd 5.00 "
+            f"--deadline-s 10800 --telegram")
+
+
+def _infra(ep, stage, why, preserved, resume):
+    ep.update(outcome=EP.INFRA, stage=stage, why=why, preserved=preserved, resume=resume)
+
+
+def _ep_save(ep):
+    if ep.get("dir") and os.path.isdir(ep["dir"]):
+        EP.write(os.path.join(ep["dir"], "EPISODE.json"), {k: v for k, v in ep.items() if k != "record"})
+
+
+def _ep_finish(o, ep, d):
+    """The episode's launch ends: its record saved, the launch record written as lean_ops.finish writes it."""
+    if not o.dry:
+        _ep_save(ep)
+    rec = ep.get("record")
+    return LO.finish(o, rec, d) if rec else 0
+
+
+def render_cause(said):
+    """The render's own verdict lines ("=== VERDICT: HOLD ..." and its "HOLD:" lines), or the last lines of a render
+    that stopped without one -> (text, had_verdict)."""
+    try:
+        t = open(said, errors="replace").read()[-8000:]
+    except (OSError, TypeError):
+        return "the render wrote no log", False
+    m = re.search(r"=== VERDICT: ([^\n]*)\n((?:[ \t]+HOLD:[^\n]*\n?)*)", t)
+    if m:
+        holds = "; ".join(x.strip() for x in m.group(2).splitlines() if x.strip())
+        return (f"VERDICT {m.group(1).split(' ===')[0].strip()}" + (f": {holds}" if holds else ""))[:600], True
+    last = [x.strip() for x in t.splitlines() if x.strip()][-3:]
+    return ("no verdict (the render stopped): " + " | ".join(last))[:600], False
+
+
+def launch_episode(o, build_no, deadline_s, t0=None, episode_no=None, windows=EP.WINDOWS):
+    """THE EPISODE (lean_ops.launch's place in `episode` mode): the live pool's line-ups at the narrowest window of
+    `windows` that has any (m1/lineups.py, free; never a delivered clip: episode.delivered_pins), the editor's choice
+    (m1/editor.py: one model call; up to three ranked line-ups, alternates for every slot), each choice's manifest
+    (m1/write_manifest.py), the seal (m1/seal_manifest.py: a refused clip falls to its alternate there), and for the
+    first SEALED pin the proven path unchanged (render_deliver: the release's render and final gates, the fidelity
+    guard, the Telegram review delivery). Recovery: a refused line-up falls to the editor's next choice, then to the next
+    window, where the editor is asked again with every refusal named and refused line-ups left out; an infrastructure
+    failure at the seal runs the same manifest once more (the router serves every recorded paid answer, so nothing is
+    paid twice); the editor's call with no answer is asked once more; a render that stopped WITHOUT a verdict runs once
+    more when its share allows; a verdict HOLD is never retried or relaxed. -> lean_ops.finish's code; the outcome
+    (exactly one of DELIVERED, EDITORIAL ABSTENTION, INFRASTRUCTURE FAILURE) is EPISODE's."""
+    import spend_ceiling as SC
+    p, t0 = o.p, (o.clock() if t0 is None else t0)
+    sh_ = LO.shares(t0, deadline_s)
+    run_name = f"build{build_no}"
+    stamp = datetime.fromtimestamp(t0, timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    base_id = f"b{build_no}-{stamp}-m1"
+    ep_dir = os.path.join(EP.EP_ROOT, f"episode_b{build_no}_{stamp}")
+    ep = EPISODE
+    capped0, inhouse0 = _ledger()
+    ep.update({"schema": "pp.m1.episode/1", "build_no": build_no, "episode_no": episode_no, "t0": t0,
+               "deadline_s": deadline_s, **sh_, "dir": ep_dir, "windows": [], "seals": [], "outcome": None,
+               "ledger_at_start": {"capped": capped0, "inhouse": inhouse0}})
+    o.say(f"EPISODE{' ' + str(episode_no) if episode_no else ''} build {build_no} "
+          f"({'DRY RUN: nothing is executed' if o.dry else 'live'}): windows {', '.join(f'{w:g}' for w in windows)} h; "
+          f"its record {ep_dir}/EPISODE.json")
+    o.say(f"  R3 the one deadline: {deadline_s} s; the build's share (line-ups, editor, seals) to "
+          f"+{sh_['build_at'] - t0:.0f} s, the render's to +{sh_['render_at'] - t0:.0f} s, the delivery's to "
+          f"+{deadline_s} s")
+    if not LO.preconditions(o, run_name, launch=True, t0=t0, deadline_s=deadline_s):
+        if not o.dry:
+            o.say("REFUSED: a precondition failed; nothing was started")
+            _infra(ep, "preflight", "a launch precondition failed (the run log names it)", "nothing was started",
+                   _resume_episode(build_no))
+            return _ep_finish(o, ep, None)
+        o.say("DRY RUN: a precondition FAILS, so a live launch would be REFUSED here; the commands it would run:")
+    if not o.dry:
+        os.makedirs(ep_dir, exist_ok=True)
+        os.makedirs(p["logs"], exist_ok=True)
+    record = {"build_no": build_no, "build_id": base_id, "t0": t0, "deadline_s": deadline_s, **sh_, "stages": {},
+              "ceiling_usd": SC.cap_usd(), "episode": ep_dir, "milestone": 1}
+    ep["record"] = record
+    o.window = (t0, None)
+    pins = EP.delivered_pins(LO.DELIVERED, REPO)
+    ep["delivered_pins"] = pins
+    refused = {"keys": [], "notes": []}
+    seals, short = 0, None
+    for w in windows:
+        wrec = {"window_h": w}
+        ep["windows"].append(wrec)
+        env = build_env(o, p, run_name, w)
+        left = sh_["build_at"] - o.clock()
+        if left < EP.SEAL_NEED_S and not o.dry:
+            short = wrec["stopped"] = f"{left:.0f} s left of the build's share (a seal needs {EP.SEAL_NEED_S} s)"
+            break
+        lj = os.path.join(ep_dir, f"lineups_w{w:g}.json")
+        rc = o.do(["timeout", "--signal=TERM", "--kill-after=10", f"{max(1, int(left))}", "python3", "-B", "-u",
+                   "m1/lineups.py", "--story-hours", f"{w:g}", "--top", "0", "--json", lj, "--delivered", *pins],
+                  env=env, timeout=left, log=os.path.join(ep_dir, f"lineups_w{w:g}.log"),
+                  what=f"the line-ups at {w:g} h (free)")
+        wrec["lineups_exit"] = rc
+        if o.dry:
+            o.say("  DRY RUN: then the editor (m1/editor.py, one model call), each choice's manifest "
+                  "(m1/write_manifest.py), the seal, and the render of the first sealed pin:")
+            seal_stage(o, p, build_no, base_id, "<the editor's manifest>", sh_, env, delivered=pins)
+            render_deliver(o, record, None, "<the pin>", "<the seal>", sh_, run_name, base_id, w,
+                           label=EPISODE_LABEL.format(n=episode_no or ""))
+            return _ep_finish(o, ep, None)
+        if rc != 0:
+            _infra(ep, "line-ups", f"m1/lineups.py exit {rc} at {w:g} h (its log lineups_w{w:g}.log)",
+                   f"nothing paid; the episode folder {ep_dir}", _resume_episode(build_no))
+            return _ep_finish(o, ep, None)
+        with open(lj) as f:
+            lu = json.load(f)
+        wrec["lineups"] = len({(x["story"], frozenset(x["ids"])) for x in lu["lineups"]})
+        wrec["stories"] = len({x["story"] for x in lu["lineups"]})
+        if not lu["lineups"]:
+            o.say(f"  {w:g} h: no line-up lands the runtime: the next window")
+            continue
+        cj = os.path.join(ep_dir, f"choices_w{w:g}.json")
+        exf = os.path.join(ep_dir, f"refused_w{w:g}.json")
+        EP.write(exf, refused)
+        for tries in (1, 2):                              # a call with no answer is asked once more
+            left = min(sh_["build_at"] - o.clock(), 900)
+            rc = o.do(["timeout", "--signal=TERM", "--kill-after=10", f"{max(1, int(left))}", "python3", "-B",
+                       "m1/editor.py", "--lineups", lj, "--out", cj, "--exclude", exf, "--deadline-at",
+                       f"{sh_['build_at']:.0f}"], env=env, timeout=left,
+                      log=os.path.join(ep_dir, f"editor_w{w:g}_{tries}.log"),
+                      what=f"the editor at {w:g} h (one model call)")
+            if rc != 3:
+                break
+        wrec["editor_exit"] = rc
+        try:
+            with open(cj) as f:
+                ch = json.load(f)
+        except (OSError, ValueError):
+            ch = {}
+        wrec["editor"] = {k: ch.get(k) for k in ("decision", "why", "candidates", "without_alternates", "refused",
+                                                  "calls", "answered_by", "editor_note")}
+        ep["editor_note"] = ch.get("editor_note") or ep.get("editor_note")
+        if rc != 0:
+            _infra(ep, "editor", f"m1/editor.py exit {rc}: {ch.get('error') or ch.get('why') or 'no record'}"[:600],
+                   f"the line-ups at {w:g} h (free) in {ep_dir}", _resume_episode(build_no))
+            return _ep_finish(o, ep, None)
+        if ch["decision"] == "abstain":
+            o.say(f"  {w:g} h: the editor abstained: {ch.get('why')}")
+            continue
+        for k, choice in enumerate(ch["choices"], 1):
+            if seals >= EP.MAX_SEALS:
+                break
+            left = sh_["build_at"] - o.clock()
+            if left < EP.SEAL_NEED_S:
+                short = wrec["stopped"] = f"{left:.0f} s left of the build's share (a seal needs {EP.SEAL_NEED_S} s)"
+                break
+            chf = f"{os.path.splitext(cj)[0]}_choice{k}.json"
+            man = os.path.join(ep_dir, f"manifest_w{w:g}_{k}.json")
+            rc = o.do(["python3", "-B", "m1/write_manifest.py", "--choice", chf, "--lineups", lj, "--out-json", man,
+                       "--out-md", man[:-5] + ".md"], env=env, timeout=120,
+                      log=os.path.join(ep_dir, f"manifest_w{w:g}_{k}.log"), what=f"choice {k}'s manifest (free)")
+            if rc != 0:
+                refused["keys"].append(EP.exclude_key(choice))
+                refused["notes"].append(EP.refusal_note(choice, {"stage": "the manifest", "why":
+                                                                 f"m1/write_manifest.py exit {rc}"}))
+                continue
+            for attempt in (1, 2):
+                seals += 1
+                bid = base_id if seals == 1 else f"{base_id}-s{seals}"
+                rc, d, secs = seal_stage(o, p, build_no, bid, man, sh_, env, delivered=pins)
+                res = EP.seal_result(d)
+                kind = EP.classify_seal(res)
+                ep["seals"].append({"build_id": bid, "window_h": w, "choice": k, "manifest": man, "exit": rc,
+                                    "seconds": secs, "seal_dir": d, "result": res, "kind": kind})
+                record["stages"][f"build_{seals}"] = {"exit": rc, "seconds": secs, "kind": kind}
+                o.say(f"  the seal {bid}: {kind}: {(res or {}).get('outcome')} at {(res or {}).get('stage')}: "
+                      f"{str((res or {}).get('why'))[:300]}")
+                _ep_save(ep)
+                if kind != "infrastructure" or attempt == 2 or seals >= EP.MAX_SEALS or \
+                        sh_["build_at"] - o.clock() < EP.SEAL_NEED_S:
+                    break
+                o.say("  an infrastructure failure at the seal: the same manifest once more (the router serves every "
+                      "recorded paid answer)")
+            if kind == "sealed":
+                return _render_episode(o, ep, record, d, man, choice, w, sh_, run_name, bid, episode_no)
+            if kind == "infrastructure":
+                stage = (res or {}).get("stage") or "no record"
+                _infra(ep, f"seal ({stage})", f"{(res or {}).get('outcome') or f'exit {rc}'}: "
+                                              f"{(res or {}).get('why') or 'the seal wrote no record'}"[:600],
+                       f"the manifest {man}; the seal folder {d}; every recorded paid answer (the router's replies)",
+                       f"cd {REPO} && python3 -B m1/launch.py run --build-no {build_no + 1} --manifest {man} "
+                       f"--window-h {w:g} --deadline-s 7200 --ceiling-usd 5.00 --owner-override \"<the owner's "
+                       f"words>\" --telegram")
+                return _ep_finish(o, ep, d)
+            refused["keys"].append(EP.exclude_key(choice))
+            refused["notes"].append(EP.refusal_note(choice, res))
+        if seals >= EP.MAX_SEALS or short:
+            break
+    whys = []
+    for x in ep["windows"]:
+        e = x.get("editor") or {}
+        whys.append(f"{x['window_h']:g} h: " + (x.get("stopped") or (
+            "no line-up lands the runtime" if not x.get("lineups") else
+            f"the editor abstained ({e.get('why')})" if e.get("decision") == "abstain" else
+            f"{len([s for s in ep['seals'] if s['window_h'] == x['window_h']])} line-up(s) refused by the checks")))
+    if short and not ep["seals"]:
+        _infra(ep, "build share", f"the deadline's build share ran out before a seal: {short}",
+               f"the episode folder {ep_dir}", _resume_episode(build_no))
+    else:
+        ep.update(outcome=EP.ABSTENTION, stage="editorial",
+                  why="no suitable material passed: " + "; ".join(whys) + (
+                      "; refusals: " + " | ".join(refused["notes"]) if refused["notes"] else ""))
+    return _ep_finish(o, ep, None)
+
+
+def _render_episode(o, ep, record, d, man, choice, w, sh_, run_name, bid, episode_no):
+    """The first sealed pin of the episode: the proven render path; a render that stopped without a verdict runs once
+    more when its share allows (the pin kept, nothing re-sealed); a verdict HOLD ends the episode as an infrastructure
+    failure with the render's own words."""
+    pin = f"{d}/{PIN_NAME}"
+    run = os.path.basename(d)
+    ep.update(manifest=man, seal_dir=d, pin=pin, window_h=w, story=choice.get("headline"), choice=choice)
+    label = EPISODE_LABEL.format(n=ep.get("episode_no") or "")
+    ep["renders"] = []
+    for attempt in (1, 2):
+        st = render_deliver(o, record, d, pin, run, sh_, run_name, bid if attempt == 1 else f"{bid}-r{attempt}", w,
+                            label=label)
+        cause, verdict = render_cause(st.get("said")) if st["stage"] == "render" else (st.get("why"), True)
+        ep["renders"].append(dict(st, cause=cause))
+        _ep_save(ep)
+        if st["ok"] or st["stage"] != "render" or verdict or attempt == 2 or \
+                sh_["render_at"] - o.clock() < RENDER_NEED_S:
+            break
+        o.say(f"  the render stopped without a verdict ({cause[:200]}): once more, the sealed pin kept")
+    if st["ok"]:
+        ep.update(outcome=EP.DELIVERED, stage="delivered", run_dir=st["run_dir"])
+        _delivered_facts(o, ep)
+        EP.record_delivered({"build_no": ep["build_no"], "episode_no": ep.get("episode_no"), "pin": pin,
+                             "story": ep.get("story"), "run_dir": st["run_dir"], "messages": ep.get("messages"),
+                             "at": datetime.now(timezone.utc).isoformat(timespec="seconds")})
+    else:
+        rd = st.get("run_dir")
+        resume = (f"cd {REPO} && python3 -B m1/launch.py run --build-no {ep['build_no'] + 1} --manifest {man} "
+                  f"--window-h {w:g} --deadline-s 3600 --ceiling-usd 5.00 --pin {pin} --owner-override \"<the "
+                  f"owner's words>\" --telegram")
+        if st["stage"] == "delivery":
+            resume = (f"the run {rd} is rendered and attested: resend it with the release's telegram.deliver_run "
+                      f"(it resumes after the last sent message), as docs/m1/RUNBOOK.md section 7 did for build 189")
+        _infra(ep, st["stage"], (ep["renders"][-1].get("cause") or st.get("why") or f"exit {st.get('exit')}"),
+               f"the sealed pin {pin}" + (f"; the render run {rd}" if rd else ""), resume)
+    return _ep_finish(o, ep, d)
+
+
+def _delivered_facts(o, ep):
+    """What the END card and the two paste messages need, read from the delivered run (its own files)."""
+    from m1 import editor as ED
+    rd = run_dir_outside(o.p, ep["run_dir"])
+
+    def j(name):
+        try:
+            with open(os.path.join(rd, name)) as f:
+                return json.load(f)
+        except (OSError, ValueError):
+            return {}
+    with open(ep["pin"]) as f:
+        pin = json.load(f)
+    tg, edl, att = j("TELEGRAM_DELIVERY.json"), j("edl.json"), j("ATTESTATION.json")
+    ep["messages"] = [str(m.get("message_id")) for m in tg.get("messages") or []]
+    kit = next((m.get("publish_kit") for m in tg.get("messages") or [] if m.get("key") == "kit"), None)
+    ep["first_comment"] = EP.first_comment(kit)
+    ep["caption_paste"], ep["caption_repairs_at_delivery"] = ED.caption_form(edl.get("caption") or "")
+    ep["title"] = edl.get("title")
+    ep["sources"] = EP.sources(pin)
+    ep["channels"] = [s["channel"] for s in ep["sources"]]
+    ep["story"] = pin.get("headline") or ep.get("story")
+    ep["flags"] = EP.meaningful_flags(att)
+
+
+def _voice_characters(p, t0):
+    """The render's voice through ElevenLabs since t0 (RUN/spend/integrator_outside.jsonl: unpriced, billed in
+    characters against the plan's monthly quota) -> characters."""
+    n = 0
+    since = datetime.fromtimestamp(t0, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    try:
+        with open(os.path.join(p["spend"], "integrator_outside.jsonl")) as f:
+            for line in f:
+                try:
+                    x = json.loads(line)
+                except ValueError:
+                    continue
+                if x.get("service") == "render" and str(x.get("at")) >= since and "elevenlabs" in str(x.get("vendor")):
+                    n += int((x.get("units") or {}).get("characters") or 0)
+    except OSError:
+        pass
+    return n
+
+
+def end_episode(o, build_no, day, t0, rc, why):
+    """lean_ops._end in `episode` mode: the episode's outcome (exactly one of three) closes the attempt in the campaign
+    (DELIVERED and EDITORIAL_ABSTENTION are never failures; an infrastructure failure closes with the failing stage's
+    own failure code, so the two-failures-at-one-stage stop stands), then, for a delivery, the paste-ready caption and
+    the first comment, each a message of its own; then the END card."""
+    import controls as CT
+    import spend_ceiling as SC
+    ep = EPISODE
+    ep.setdefault("build_no", build_no)
+    ep.setdefault("t0", t0)
+    if not ep.get("outcome"):
+        _infra(ep, "start" if not ep.get("record") else "episode", why or "an error", "the run log under RUN/logs",
+               _resume_episode(build_no))
+    ep["elapsed_s"] = round(o.clock() - t0, 1)
+    try:
+        st = SC.peek() if o.dry else SC.status()
+    except Exception as e:                               # noqa: BLE001 (an unreadable ledger is named, not hidden)
+        st = {"held": None, "spent": None, "room": None, "why": f"{type(e).__name__}: {e}"}
+    capped1, inhouse1 = _ledger()
+    a0 = ep.get("ledger_at_start") or {"capped": capped1, "inhouse": inhouse1}
+    ep["spend"] = {"capped_episode": round(capped1 - a0["capped"], 6), "capped_day": capped1,
+                   "ceiling": SC.cap_usd(), "inhouse_episode": round(inhouse1 - a0["inhouse"], 6),
+                   "voice_characters": _voice_characters(o.p, t0), "held": st.get("held")}
+    if ep["outcome"] in EP.CLOSE_AS:
+        close_as = EP.CLOSE_AS[ep["outcome"]]
+    else:
+        stg = str(ep.get("stage") or "")
+        close_as = "RENDER_FAILED" if stg in ("render", "fidelity", "delivery") else \
+            "DEADLINE_STOPPED" if "share" in stg else "INDETERMINATE"
+    ep["closed_as"] = close_as
+    if not o.dry:
+        try:
+            CT.close(o.attempts, day, close_as, ep.get("stage"), st.get("held"), st.get("spent"))
+        except Exception as e:                           # noqa: BLE001 (the END message still goes out)
+            o.say(f"  the attempt's close failed: {type(e).__name__}: {e}")
+    if ep["outcome"] == EP.DELIVERED:
+        LO._message(o, ep.get("caption_paste") or "(no caption in the delivered run)", "paste-ready caption")
+        LO._message(o, ep.get("first_comment") or "(no first comment in the delivered kit)", "first comment")
+    LO._message(o, EP.end_card(ep), "end")
+    if not o.dry:
+        _ep_save(ep)
+
+
+def configure_episode(build_no, episode_no, windows):
+    """`episode` mode: lean_ops pointed at milestone 1 (configure), the episode's own attempt (acceptance_claim), its
+    launch (launch_episode) and its end (end_episode). The window setting is each stage's own (build_env); the
+    preconditions see the widest."""
+    configure(None, max(windows))
+    os.environ[WINDOW_ENV] = f"{max(windows):g}"
+    acceptance_claim(build_no)
+    LO._end = end_episode
+    LO.launch = lambda o, build_no=None, deadline_s=LO.DEADLINE_S, why="", t0=None: \
+        launch_episode(o, build_no, deadline_s, t0=t0, episode_no=episode_no, windows=windows)
 
 
 def guard_argv(pid, start, deadline_at):
@@ -474,7 +912,7 @@ def detach_argv(raw):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("what", choices=("run", "start", "restore", "guard", "snapshot"))
+    ap.add_argument("what", choices=("run", "episode", "start", "restore", "guard", "snapshot"))
     ap.add_argument("--manifest", default=None)
     ap.add_argument("--window-h", type=float, default=None)
     ap.add_argument("--build-no", type=int, default=None)
@@ -495,9 +933,12 @@ def main(argv=None):
     ap.add_argument("--pin", default=None, help="RESUME: render this SEALED pin (its M1_PLAN.json beside it), no build")
     ap.add_argument("--revise-of", default=None, help="with --pin: a REVISION of this delivered run dir (186b)")
     ap.add_argument("--label", default=None, help="the first line of every delivered caption")
+    ap.add_argument("--episode-no", type=int, default=None, help="episode: its number in the acceptance (the card)")
+    ap.add_argument("--windows", default=",".join(f"{w:g}" for w in EP.WINDOWS),
+                    help="episode: the source windows in hours, narrowest first (default 12,24,48,72)")
     raw = list(sys.argv[1:] if argv is None else argv)
     a = ap.parse_args(raw)
-    why = LO.ceiling_from_args(a)
+    why = LO.ceiling_from_args(argparse.Namespace(**dict(vars(a), what="run" if a.what == "episode" else a.what)))
     if why:
         print(f"REFUSED: {why}")
         return 2
@@ -521,6 +962,26 @@ def main(argv=None):
             print(f"REFUSED: the manifest: {type(e).__name__}: {e}")
             return 2
         a.manifest = os.path.abspath(a.manifest)
+    windows = None
+    if a.what == "episode":                             # the owner, 3 Dec 00:59 ET: the episode chooses its own story
+        if a.build_no is None or a.ceiling_usd is None:
+            print("REFUSED: episode needs --build-no and --ceiling-usd")
+            return 2
+        if a.manifest or a.pin or a.revise_of or a.window_h is not None or a.label or a.owner_override:
+            print("REFUSED: episode chooses its own story, manifest, windows and words (no --manifest, --pin, "
+                  "--revise-of, --window-h, --label or --owner-override)")
+            return 2
+        try:
+            windows = tuple(float(x) for x in a.windows.split(","))
+        except ValueError:
+            windows = ()
+        if not windows or list(windows) != sorted(set(windows)) or not all(0 < w <= 72 for w in windows):
+            print(f"REFUSED: --windows {a.windows!r}: ascending hours in (0, 72]")
+            return 2
+        if os.environ.get(WINDOW_ENV) not in (None, "", f"{max(windows):g}"):
+            print(f"REFUSED: {WINDOW_ENV}={os.environ[WINDOW_ENV]!r} is in this shell's environment (each stage of an "
+                  f"episode gets its own window)")
+            return 2
     if a.pin:
         a.pin = os.path.abspath(a.pin)
         if a.what != "run" or os.path.basename(a.pin) != PIN_NAME or \
@@ -532,7 +993,10 @@ def main(argv=None):
         if not a.pin or not os.path.isfile(os.path.join(a.revise_of, "PINNED_DECISION.json")):
             print("REFUSED: --revise-of goes with --pin and names a delivered run dir (its PINNED_DECISION.json)")
             return 2
-    configure(a.manifest, a.window_h, pin=a.pin, revise_of=a.revise_of, label=a.label)
+    if a.what == "episode":
+        configure_episode(a.build_no, a.episode_no, windows)
+    else:
+        configure(a.manifest, a.window_h, pin=a.pin, revise_of=a.revise_of, label=a.label)
     o = LO.Ops(a.dry_run)
     o.telegram_test = a.telegram_test
     o.guard_argv = guard_argv
@@ -544,13 +1008,16 @@ def main(argv=None):
             print("REFUSED: --owner-override needs --build-no")
             return 2
         owner_override(a.owner_override.strip(), a.build_no)
-    if a.what == "run" and not a.dry_run and a.foreground:
+    if a.what in ("run", "episode") and not a.dry_run and a.foreground:
         os.makedirs(LO.REQUESTS, exist_ok=True)           # this run's own lock-request folder, before the service starts
         ytdlp_shim(LO.paths(M1_RUN))                       # the downloader every namespace finds first, before they start
-    if a.what == "run" and ((a.dry_run and a.telegram_test) or (a.telegram and not a.dry_run)):
+    if a.what in ("run", "episode") and ((a.dry_run and a.telegram_test) or (a.telegram and not a.dry_run)):
         os.environ["PP_LAUNCHER_TELEGRAM"] = "1"          # controls.send refuses without it
     if a.what == "run":
         o.preview = preview(a.manifest) + (a.window_h,)
+    elif a.what == "episode":
+        o.preview = (f"chosen in this run by the episode's editor (one model call, {' then '.join(ED_CHAIN)} as the "
+                     f"fallback) from the live pool at {'/'.join(f'{w:g}' for w in windows)} h", None, None)
     if a.what == "snapshot":
         print(json.dumps(LO.snapshot(), indent=1))
         return 0

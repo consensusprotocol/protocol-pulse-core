@@ -74,6 +74,7 @@ class Fake:
 class TheLaunch(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.mkdtemp(prefix="m1_launch_")
+        self.addCleanup(shutil.rmtree, self.tmp, True)     # the shim copies the live cookies into it: never left behind
         self.p = LO.paths(os.path.join(self.tmp, "run"))
         for k in ("logs", "ns", "work"):
             os.makedirs(self.p[k], exist_ok=True)

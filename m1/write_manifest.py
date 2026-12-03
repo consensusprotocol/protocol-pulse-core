@@ -56,8 +56,9 @@ def main(argv=None):
         rows.append((c, [y for _, y in alts]))
     man = {"schema": SCHEMA, "story": {"id": ch["story"], "headline": cuts[ch["slots"][0]["pick"]]["headline"],
                                        "why": ch["why"]},
-           "editor": {"by": "Claude Opus 5.5 (the pp-m1 execution session), the owner's editor for milestone 1",
-                      "vendor": "anthropic", "family": "claude"},
+           "editor": ch.get("editor") or {"by": "Claude Opus 5.5 (the pp-m1 execution session), the owner's editor "
+                                                "for milestone 1", "vendor": "anthropic", "family": "claude"},
+           #   (an episode's choice names its model editor, m1/editor.py: every verdict avoids that vendor and family)
            "slots": slots, "bridges": ch.get("bridges") or {}, "closing": ch["closing"], "title": ch["title"],
            "caption": ch["caption"]}
     from m1 import seal_manifest as SM                  # the driver's own reader: the file is what it accepts
@@ -70,7 +71,8 @@ def main(argv=None):
              f"{clock.strftime('%H:%M UTC')} (read at the {lu['window_h']:g} h maximum; the run's window is "
              f"{ch['window_h']:g} h, below). Ages are at that read; the render's clock adds the time to launch. Driver "
              f"input: docs/m1/MANIFEST_TODAY.json (manifest sha256 {SM.manifest_sha(man)[:16]}).", "",
-             f"## The story: {man['story']['headline']}", f"Story id {ch['story']}. {ch['why']}", "",
+             f"## The story: {man['story']['headline']}", f"Story id {ch['story']}. {ch['why']}",
+             f"Editor: {man['editor']['by']}.", "",
              f"## The clips, in play order ({len(rows)} channels, {secs:.2f} s of clips)"]
     for i, (c, alts) in enumerate(rows):
         lab = "the opener" if i == 0 else f"clip {i}"
