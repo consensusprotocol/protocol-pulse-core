@@ -247,9 +247,9 @@ class TheLaunch(unittest.TestCase):
         self.assertIn("above $10.50", ML.why_not_per_day(c3, 5.0))        # three days: $15.00, refused
         self.assertIn("STOPPED", ML.why_not_per_day(dict(c, stopped={"why": "x"}), 1.0))
         c9 = dict(c, attempts=[{"day": day, "ceiling_usd": 1.0}] * (ML.M1_MAX_ATTEMPTS - 1))
-        self.assertIsNone(ML.why_not_per_day(c9, 1.0))                     # the 10th: allowed (the owner, 2 Dec)
+        self.assertIsNone(ML.why_not_per_day(c9, 1.0))                     # the 12th: allowed (the owner, 2 Dec)
         c10 = dict(c, attempts=[{"day": day, "ceiling_usd": 1.0}] * ML.M1_MAX_ATTEMPTS)
-        self.assertIn("its 10 attempts", ML.why_not_per_day(c10, 1.0))     # an 11th: refused
+        self.assertIn("its 12 attempts", ML.why_not_per_day(c10, 1.0))     # a 13th: refused
 
     def test_the_spend_guard_counts_the_runs_own_render_as_ours(self):
         import spend_ceiling as SC

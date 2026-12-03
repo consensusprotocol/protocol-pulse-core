@@ -182,9 +182,10 @@ def env_instance(p, name, run_name, offline=False):
     return e
 
 
-M1_MAX_ATTEMPTS = 10    # PBX, 2 Dec 2026 18:25 ET ("Deliver the video"); the execution owner the same day ("the product,
+M1_MAX_ATTEMPTS = 12    # PBX, 2 Dec 2026 18:25 ET ("Deliver the video"); the execution owner the same day ("the product,
 #   not a campaign"; a failed component: isolate, fix, resume): the old campaign's 7 attempts (one a day for seven days)
-#   is raised to 10 for m1; the day's one ledger ($5.00) bounds the spend, the stop after two failures at one stage stands
+#   raised to 10 for m1, then to 12 at 19:37 ET because the resumes of the sealed pin (builds 184, 185) count as
+#   attempts; the day's one ledger ($5.00) bounds the spend, the stop after two failures at one stage stands
 
 
 def why_not_per_day(c, ceiling_usd):
