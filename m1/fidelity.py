@@ -191,7 +191,9 @@ def check(plan, pin, run_dir, pin_bytes=None):
             "recorded": rec}
 
 
-REVISABLE = ("cut_in", "cut_duration", "fade_in_ms", "lead_in_pad_s", "pause_in", "valley_in", "hook_lead", "revised")
+REVISABLE = ("cut_in", "cut_duration", "fade_in_ms", "lead_in_pad_s", "pause_in", "valley_in", "hook_lead", "revised",
+             "revision_timing")      # the record of how the revised opener's pad keeps its frames (replay._keep_frames,
+#                                      m1-release bf54d15f3); build 189's guard refused for it alone, 3 Dec 00:37 ET
 
 
 def _sha(path):

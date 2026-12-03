@@ -163,7 +163,8 @@ class TheRevisionAgainstBuild186(unittest.TestCase):
 
     def hook(self, cuts):
         h = next(c for c in cuts if c["clip_id"] == "hook")
-        h.update(cut_in=14.37, fade_in_ms=30, lead_in_pad_s=0.25, cut_duration=5.62)
+        h.update(cut_in=14.37, fade_in_ms=30, lead_in_pad_s=0.25, cut_duration=5.62,
+                 revision_timing={"recorded_frames": 137, "cut_frames": 135, "pad_frames": 2, "pad_s": 0.08})
 
     def test_only_the_openers_in_point_changed_passes_and_is_reported(self):
         from m1 import fidelity as FG
@@ -184,6 +185,9 @@ class TheRevisionAgainstBuild186(unittest.TestCase):
             "the order of the parts": ("qa/concat_manifest_9x16.json",
                                        lambda m: m["segments"].insert(1, m["segments"].pop(3))),
             "the pin": ("PINNED_DECISION.json", lambda d: d.update(pin_sha256="0" * 64)),
+            "a revision record on a clip that was not revised": (
+                "cuts_final.json", lambda c: [x.update(revision_timing={"pad_s": 0.08}) for x in c
+                                              if x["clip_id"] == "clip_01"]),
         }
         for name, (rel, fn) in cases.items():
             with self.subTest(name):
