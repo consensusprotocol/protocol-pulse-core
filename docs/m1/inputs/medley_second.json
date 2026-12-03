@@ -1,0 +1,41 @@
+[
+ {
+  "candidate": "D",
+  "ids": [
+   "3118591607b0b5f94036",
+   "842e687c887fa8bdcfb4",
+   "e767562f67f501309265"
+  ],
+  "seconds": 35.28,
+  "passes": true,
+  "verdict": {
+   "through_line": "Bitcoin's security depends on specific mathematics unlike RSA and has been updated with new transaction signing methods.",
+   "clips": {
+    "clip_01": 5,
+    "clip_02": 3
+   },
+   "joins": {
+    "hook -> clip_01": {
+     "followable": true,
+     "why": "Hook mentions Bitcoin's distinct math security; clip explains Mersenne primes basis."
+    },
+    "clip_01 -> clip_02": {
+     "followable": false,
+     "why": "Jumps from prime number explanation to unrelated 2021 signing upgrade timeline."
+    }
+   },
+   "flagged": [
+    "clip_01 -> clip_02"
+   ],
+   "backend": "xai:grok-4.20-0309-reasoning",
+   "measured": true,
+   "bar": "calibrated",
+   "floors": {
+    "clip": 3
+   },
+   "cached": false,
+   "replayed": false,
+   "error": null
+  }
+ }
+]

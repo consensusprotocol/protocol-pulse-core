@@ -1,0 +1,52 @@
+[
+ {
+  "label": "hook",
+  "moment_id": "a52e1aa99b3af104db6d",
+  "video_id": "Fq2yso3VB7I",
+  "channel": "BTC Sessions",
+  "start": 19.64,
+  "end": 24.5,
+  "published_at": "2026-12-01T16:00:08+00:00",
+  "text": "If AI is improving AI, how do we know it won't take a day to jump from hacking the banks to hacking Bitcoin?"
+ },
+ {
+  "label": "clip_01",
+  "moment_id": "3118591607b0b5f94036",
+  "video_id": "XqjS9fGZz2c",
+  "channel": "Simply Bitcoin",
+  "start": 191.881,
+  "end": 196.781,
+  "published_at": "2026-12-01T22:45:25+00:00",
+  "text": "If someone broke the math under RSA, that's your credit card and that's your bank, not your Bitcoin."
+ },
+ {
+  "label": "clip_02",
+  "moment_id": "842e687c887fa8bdcfb4",
+  "video_id": "5igJyvGw0Ws",
+  "channel": "Stephan Livera",
+  "start": 619.608,
+  "end": 634.328,
+  "published_at": "2026-12-01T17:36:21+00:00",
+  "text": "It actually, Bitcoin, all of Bitcoin's security is based on what's called a pseudo -Mersain Prime. Mersain was a mathematician. He realized that you could take two to the power of something minus one and you are able to actually find prime numbers. Those are called Mersane Primes."
+ },
+ {
+  "label": "clip_02 alt1",
+  "moment_id": "eb89edd78188a482a10b",
+  "video_id": "5igJyvGw0Ws",
+  "channel": "Stephan Livera",
+  "start": 681.556,
+  "end": 696.346,
+  "published_at": "2026-12-01T17:36:21+00:00",
+  "text": "The way Bitcoin works is your private key, when you pick a number, that's somewhere between zero and two to the 256, you have this number. this number is then put through a bunch of modulo arithmetic to get to a public key."
+ },
+ {
+  "label": "clip_03",
+  "moment_id": "e767562f67f501309265",
+  "video_id": "HlJtscjvZqc",
+  "channel": "Swan Bitcoin",
+  "start": 223.26,
+  "end": 238.92,
+  "published_at": "2026-12-01T15:33:44+00:00",
+  "text": "In 2021, Bitcoin did get a new way to sign transactions. That upgrade took nearly four years from the original proposal to the day it went live. and Bitcoiners spent more than a year debating how to turn it on."
+ }
+]

@@ -1,0 +1,42 @@
+[
+ {
+  "candidate": "F",
+  "ids": [
+   "0bfe80ed561000fb23f2",
+   "842e687c887fa8bdcfb4",
+   "e767562f67f501309265"
+  ],
+  "seconds": 38.24,
+  "passes": false,
+  "verdict": {
+   "through_line": "none",
+   "clips": {
+    "clip_01": 1,
+    "clip_02": 1
+   },
+   "joins": {
+    "hook -> clip_01": {
+     "followable": false,
+     "why": "Hook ends on price action and AI encryption story; clip jumps to unrelated Mersenne prime math with no referent"
+    },
+    "clip_01 -> clip_02": {
+     "followable": false,
+     "why": "Prime number explanation does not connect to or set up 2021 signing upgrade discussion"
+    }
+   },
+   "flagged": [
+    "hook -> clip_01",
+    "clip_01 -> clip_02"
+   ],
+   "backend": "xai:grok-4.20-0309-reasoning",
+   "measured": true,
+   "bar": "calibrated",
+   "floors": {
+    "clip": 3
+   },
+   "cached": false,
+   "replayed": false,
+   "error": null
+  }
+ }
+]

@@ -1,0 +1,47 @@
+[
+ {
+  "candidate": "A",
+  "ids": [
+   "a52e1aa99b3af104db6d",
+   "3118591607b0b5f94036",
+   "842e687c887fa8bdcfb4",
+   "e767562f67f501309265"
+  ],
+  "seconds": 40.14,
+  "passes": true,
+  "verdict": {
+   "through_line": "Bitcoin relies on distinct mathematical foundations unlike RSA in banks, with protocol upgrades requiring years of debate.",
+   "clips": {
+    "clip_01": 5,
+    "clip_02": 4,
+    "clip_03": 4
+   },
+   "joins": {
+    "hook -> clip_01": {
+     "followable": true,
+     "why": "directly contrasts bank vs Bitcoin math after hook's hacking concern"
+    },
+    "clip_01 -> clip_02": {
+     "followable": true,
+     "why": "explains Bitcoin's prime-based security after stating it's unlike banks"
+    },
+    "clip_02 -> clip_03": {
+     "followable": false,
+     "why": "abrupt shift from primes explanation to 2021 signing upgrade with no referent"
+    }
+   },
+   "flagged": [
+    "clip_02 -> clip_03"
+   ],
+   "backend": "xai:grok-4.20-0309-reasoning",
+   "measured": true,
+   "bar": "calibrated",
+   "floors": {
+    "clip": 3
+   },
+   "cached": false,
+   "replayed": false,
+   "error": null
+  }
+ }
+]

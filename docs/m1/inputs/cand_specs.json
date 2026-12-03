@@ -1,0 +1,50 @@
+{
+ "a52e1aa9": {
+  "moment_id": "a52e1aa99b3af104db6d",
+  "text": "If AI is improving AI, how do we know it won't take a day to jump from hacking the banks to hacking Bitcoin?"
+ },
+ "75b26f46": {
+  "moment_id": "75b26f4606e510b33278",
+  "text": "The pace of change. of what's going on at the true frontier is scaring a lot of people who aren't easily scared."
+ },
+ "31185916": {
+  "moment_id": "3118591607b0b5f94036",
+  "text": "If someone broke the math under RSA, that's your credit card and that's your bank, not your Bitcoin."
+ },
+ "842e687c": {
+  "moment_id": "f7481e1fa8c16f19095b",
+  "k": [
+   10,
+   13
+  ],
+  "text": "It actually, Bitcoin, all of Bitcoin's security is based on what's called a pseudo -Mersain Prime. Mersain was a mathematician. He realized that you could take two to the power of something minus one and you are able to actually find prime numbers. Those are called Mersane Primes."
+ },
+ "eb89edd7": {
+  "moment_id": "4db17a7dba7bb34cfc19",
+  "k": [
+   13,
+   14
+  ],
+  "text": "The way Bitcoin works is your private key, when you pick a number, that's somewhere between zero and two to the 256, you have this number. this number is then put through a bunch of modulo arithmetic to get to a public key."
+ },
+ "c9d40eae": {
+  "moment_id": "f7481e1fa8c16f19095b",
+  "k": [
+   8,
+   12
+  ],
+  "text": "Now, Bitcoin is, I would say, related in that it does leverage. prime numbers. It actually, Bitcoin, all of Bitcoin's security is based on what's called a pseudo -Mersain Prime. Mersain was a mathematician. He realized that you could take two to the power of something minus one and you are able to actually find prime numbers."
+ },
+ "e767562f": {
+  "moment_id": "e767562f67f501309265",
+  "text": "In 2021, Bitcoin did get a new way to sign transactions. That upgrade took nearly four years from the original proposal to the day it went live. and Bitcoiners spent more than a year debating how to turn it on."
+ },
+ "6003c1f5": {
+  "moment_id": "6003c1f518998ff8f53a",
+  "text": "Bitcoin has upgraded before. We've already seen this with taproot. And that's why bitcoin is a protocol that you can trust."
+ },
+ "1c8e615f": {
+  "moment_id": "1c8e615f008e12fe2a2b",
+  "text": "AI is going to make everything more abundant, including money itself, other than Bitcoin."
+ }
+}
