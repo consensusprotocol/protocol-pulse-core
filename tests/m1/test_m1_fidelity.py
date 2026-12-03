@@ -130,3 +130,71 @@ class TheGuard(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TheRevisionAgainstBuild186(unittest.TestCase):
+    """186b (owner PBX, 2 Dec 2026): a revision is identical to the run it revises but for the opener's in point
+    (fidelity.against), measured on copies of build 186's own records (the preserved reference)."""
+    REF = "/home/ultron/pp_reference/build186_2026-12-02/render_run/pinned_20261203_003727"
+    FILES = ("PINNED_DECISION.json", "edl.json", "cuts_final.json", "vo_audio/VO_MANIFEST.json",
+             "qa/concat_manifest_16x9.json", "qa/concat_manifest_9x16.json")
+
+    def setUp(self):
+        if not os.path.isdir(self.REF):
+            self.skipTest("build 186's reference is not on this machine")
+        import shutil
+        import tempfile
+        self.tmp = tempfile.mkdtemp(prefix="m1_against_")
+        self.addCleanup(shutil.rmtree, self.tmp, True)
+        self.ref = os.path.join(self.tmp, "ref")
+        for rel in self.FILES + tuple(f"vo_audio/{n}" for n in os.listdir(os.path.join(self.REF, "vo_audio"))):
+            os.makedirs(os.path.dirname(os.path.join(self.ref, rel)), exist_ok=True)
+            shutil.copyfile(os.path.join(self.REF, rel), os.path.join(self.ref, rel))
+        self.rev = os.path.join(self.tmp, "rev")
+        shutil.copytree(self.ref, self.rev)
+
+    def edit(self, rel, fn):
+        p = os.path.join(self.rev, rel)
+        with open(p) as f:
+            d = json.load(f)
+        fn(d)
+        with open(p, "w") as f:
+            json.dump(d, f)
+
+    def hook(self, cuts):
+        h = next(c for c in cuts if c["clip_id"] == "hook")
+        h.update(cut_in=14.37, fade_in_ms=30, lead_in_pad_s=0.25, cut_duration=5.62)
+
+    def test_only_the_openers_in_point_changed_passes_and_is_reported(self):
+        from m1 import fidelity as FG
+        self.edit("cuts_final.json", self.hook)
+        r = FG.against(self.ref, self.rev)
+        self.assertEqual(r["verdict"], "PASS", r["differences"])
+        self.assertEqual(r["revised"]["hook"], {"cut_in": [14.32, 14.37], "fade_in_ms": [80, 30],
+                                                "lead_in_pad_s": [0.0, 0.25]})
+
+    def test_must_fail_anything_else_that_changed(self):
+        from m1 import fidelity as FG
+        cases = {
+            "a clip's in point": ("cuts_final.json", lambda c: [x.update(cut_in=x["cut_in"] + 0.05) for x in c
+                                                                if x["clip_id"] == "clip_01"]),
+            "the opener's out point": ("cuts_final.json", lambda c: [x.update(cut_out=x["cut_out"] - 0.1) for x in c
+                                                                     if x["clip_id"] == "hook"]),
+            "the host line": ("vo_audio/VO_MANIFEST.json", lambda v: v["bridge_01"].update(text="Bitcoin changes.")),
+            "the order of the parts": ("qa/concat_manifest_9x16.json",
+                                       lambda m: m["segments"].insert(1, m["segments"].pop(3))),
+            "the pin": ("PINNED_DECISION.json", lambda d: d.update(pin_sha256="0" * 64)),
+        }
+        for name, (rel, fn) in cases.items():
+            with self.subTest(name):
+                self.setUp()
+                self.edit("cuts_final.json", self.hook)
+                self.edit(rel, fn)
+                self.assertEqual(FG.against(self.ref, self.rev)["verdict"], f"FAILED: {FG.FAILED}")
+        with self.subTest("a voice stem not byte-identical"):
+            self.setUp()
+            stem = next(n for n in os.listdir(os.path.join(self.rev, "vo_audio")) if n.endswith(".wav"))
+            with open(os.path.join(self.rev, "vo_audio", stem), "r+b") as f:
+                f.seek(-2, 2)
+                f.write(b"\x01\x02")
+            self.assertEqual(FG.against(self.ref, self.rev)["verdict"], f"FAILED: {FG.FAILED}")

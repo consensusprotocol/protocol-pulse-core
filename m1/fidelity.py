@@ -191,11 +191,86 @@ def check(plan, pin, run_dir, pin_bytes=None):
             "recorded": rec}
 
 
+REVISABLE = ("cut_in", "cut_duration", "fade_in_ms", "lead_in_pad_s", "pause_in", "valley_in", "hook_lead", "revised")
+
+
+def _sha(path):
+    import hashlib
+    with open(path, "rb") as f:
+        return hashlib.sha256(f.read()).hexdigest()
+
+
+def against(ref_dir, run_dir, revised=("hook",)):
+    """A REVISION against the run it revises (owner PBX, 2 Dec 2026, 186b: "clips, order, words and host line identical
+    to build 186; only the in-point of the opener, branding and outro differ"). From both runs' own records: the pin;
+    the EDL (the revised clips' re-measured 9:16 layout aside); every cut (a revised clip's in point, fade, pad and their
+    record aside; its out point too must match); the VO manifest and every voice stem byte for byte; both formats'
+    parts in order with each talking head's first and last word. -> {pass, verdict, differences, revised}."""
+    diffs, out = [], {}
+    a, e1 = load(ref_dir, "PINNED_DECISION.json")
+    b, e2 = load(run_dir, "PINNED_DECISION.json")
+    diffs += [x for x in (e1, e2) if x]
+    if a and b and a.get("pin_sha256") != b.get("pin_sha256"):
+        diffs.append(f"the pin differs: {a.get('pin_sha256')} vs {b.get('pin_sha256')}")
+    ea, e1 = load(ref_dir, "edl.json")
+    eb, e2 = load(run_dir, "edl.json")
+    diffs += [x for x in (e1, e2) if x]
+    if ea and eb:
+        def strip(edl):
+            edl = json.loads(json.dumps(edl))
+            for lab, seg in [("hook", edl.get("hook") or {})] + [(f"clip_{c.get('index', 0):02d}", c)
+                                                                for c in edl.get("clips") or []]:
+                if lab in revised:
+                    seg.pop("vertical_layout", None)
+            return edl
+        if strip(ea) != strip(eb):
+            keys = sorted(k for k in set(ea) | set(eb) if strip(ea).get(k) != strip(eb).get(k))
+            diffs.append(f"the EDL differs beyond the revised clips' 9:16 layout: {keys}")
+    ca, e1 = load(ref_dir, "cuts_final.json")
+    cb, e2 = load(run_dir, "cuts_final.json")
+    diffs += [x for x in (e1, e2) if x]
+    if ca and cb:
+        A, B = {c["clip_id"]: c for c in ca}, {c["clip_id"]: c for c in cb}
+        if list(A) != list(B):
+            diffs.append(f"the cut table's clips differ: {list(A)} vs {list(B)}")
+        for cid in A:
+            x, y = A[cid], B.get(cid) or {}
+            skip = REVISABLE if cid in revised else ()
+            bad = sorted(k for k in set(x) | set(y) if k not in skip and x.get(k) != y.get(k))
+            if bad:
+                diffs.append(f"{cid}: the cut differs in {bad}")
+            if cid in revised and x.get("cut_in") != y.get("cut_in"):
+                out[cid] = {k: [x.get(k), y.get(k)] for k in ("cut_in", "fade_in_ms", "lead_in_pad_s")}
+    va, e1 = load(ref_dir, "vo_audio/VO_MANIFEST.json")
+    vb, e2 = load(run_dir, "vo_audio/VO_MANIFEST.json")
+    diffs += [x for x in (e1, e2) if x]
+    if va and vb:
+        if va != vb:
+            diffs.append("the VO manifest differs (host line texts, voice, stems)")
+        for k, v in va.items():
+            if isinstance(v, dict) and v.get("stem_wav"):
+                pa, pb = (os.path.join(d, "vo_audio", v["stem_wav"]) for d in (ref_dir, run_dir))
+                if not (os.path.exists(pa) and os.path.exists(pb)) or _sha(pa) != _sha(pb):
+                    diffs.append(f"the voice stem {v['stem_wav']} is not byte-identical")
+    for fmt in ("16x9", "9x16"):
+        ma, e1 = load(ref_dir, f"qa/concat_manifest_{fmt}.json")
+        mb, e2 = load(run_dir, f"qa/concat_manifest_{fmt}.json")
+        diffs += [x for x in (e1, e2) if x]
+        if ma and mb:
+            sa = [(g.get("label"), g.get("type"), g.get("first_word"), g.get("last_word")) for g in ma["segments"]]
+            sb = [(g.get("label"), g.get("type"), g.get("first_word"), g.get("last_word")) for g in mb["segments"]]
+            if sa != sb:
+                diffs.append(f"{fmt}: the parts, their order or their edge words differ: {sa} vs {sb}")
+    return {"pass": not diffs, "verdict": "PASS" if not diffs else f"FAILED: {FAILED}", "differences": diffs,
+            "revised": out, "of": ref_dir}
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--plan", required=True)
     ap.add_argument("--pin", required=True)
     ap.add_argument("--run-dir", required=True)
+    ap.add_argument("--against", default=None, help="a REVISION: the run it revises (against())")
     ap.add_argument("--out", default=None)
     a = ap.parse_args(argv)
     with open(a.plan, encoding="utf-8") as f:
@@ -203,6 +278,11 @@ def main(argv=None):
     with open(a.pin, "rb") as f:
         raw = f.read()
     res = check(plan, json.loads(raw), a.run_dir, pin_bytes=raw)
+    if a.against:
+        res["against"] = against(a.against, a.run_dir)
+        res["differences"] += res["against"]["differences"]
+        res["pass"] = res["pass"] and res["against"]["pass"]
+        res["verdict"] = "PASS" if res["pass"] else f"FAILED: {FAILED}"
     if a.out:
         with open(a.out, "w") as f:
             json.dump(res, f, indent=1, ensure_ascii=False)

@@ -70,7 +70,7 @@ def _end_resume(o, build_no, day, t0, rc, why):
         OC.lines = real
 
 
-def configure(manifest, window_h, pin=None):
+def configure(manifest, window_h, pin=None, revise_of=None, label=None):
     """Points lean_ops at milestone 1 (module globals read at call time). REQUESTS: THIS run's own lock-request folder
     (the owner, 2 Dec 15:53 ET: the lock service gets only this run's request): the service reads it as its extra
     requests (lean_ops.env_instance, PP_LOCK_PRECHECK_EXTRA) and the driver writes its request there (--lock-requests);
@@ -89,7 +89,8 @@ def configure(manifest, window_h, pin=None):
     import controls as CT
     CT.why_not = why_not_per_day
     LO.launch = lambda o, build_no=None, deadline_s=LO.DEADLINE_S, why="", t0=None: \
-        launch(o, build_no, deadline_s, t0=t0, manifest=manifest, window_h=window_h, pin=pin)
+        launch(o, build_no, deadline_s, t0=t0, manifest=manifest, window_h=window_h, pin=pin, revise_of=revise_of,
+               label=label)
 
 
 def owner_override(text, build_no):
@@ -300,11 +301,15 @@ def run_dir_outside(p, run_dir):
     return os.path.join(p["ns"], "render", "upper", "runs", os.path.basename(run_dir.rstrip("/")))
 
 
-def launch(o, build_no, deadline_s, t0=None, manifest=None, window_h=None, pin=None):
+def launch(o, build_no, deadline_s, t0=None, manifest=None, window_h=None, pin=None, revise_of=None, label=None):
     """lean_ops.launch with milestone 1's build, pin and fidelity guard (the rest as there). pin: RESUME (the execution
     owner, 2 Dec 19:00 ET): render an already SEALED pin (its M1_PLAN.json beside it): no build, no re-seal, no builder
     check; the render's own admission re-checks the seal, the window and its gates; then the fidelity guard and the
-    delivery as always."""
+    delivery as always. revise_of (with pin; owner PBX, 2 Dec 2026 20:42 / 20:46 ET, 186b): a REVISION of the run made
+    from that pin (pulse_check_run.sh --revise: replay.revise reuses its intermediates and regenerates only the revised
+    sections, with the full final verification); the fidelity guard checks the plan AND fidelity.against the revised run,
+    its record in FIDELITY_<build id>.json (the run's own FIDELITY.json is never overwritten). label: the first line of
+    every delivered caption (default FIRST_LINE)."""
     import outcomes as OC
     from m1 import fidelity as FG
     p, t0 = o.p, (o.clock() if t0 is None else t0)
@@ -377,7 +382,8 @@ def launch(o, build_no, deadline_s, t0=None, manifest=None, window_h=None, pin=N
     said = os.path.join(p["logs"], f"{build_id}.render.log")
     tr = o.clock()
     rc = o.do(["timeout", "--signal=TERM", f"--kill-after={LO.GRACE_S}", f"{max(1, int(left))}",
-               *LO.in_ns(p, "render", ["bash", "scripts/pulse_check_run.sh", "--pinned", pin, "--foreground",
+               *LO.in_ns(p, "render", ["bash", "scripts/pulse_check_run.sh", "--pinned", pin,
+                                       *(["--revise", revise_of] if revise_of else []), "--foreground",
                                        "--no-telegram"], td)],
               env=renv, timeout=left, log=said, what=f"the render (the time left: {left:.0f} s)")
     secs = round(o.clock() - tr, 1)
@@ -388,7 +394,7 @@ def launch(o, build_no, deadline_s, t0=None, manifest=None, window_h=None, pin=N
         o.say(f"  the render: exit {rc}, {secs} s; the outcome line: {(line or {}).get('outcome')}")
     run_dir = None
     if not o.dry:
-        m = re.search(r"=== FRESH-TOPIC RUN (\S+) ===", tail) or re.search(r"run dir (\S+)", tail)
+        m = re.search(r"=== (?:FRESH-TOPIC|REVISION) RUN (\S+) ===", tail) or re.search(r"run dir (\S+)", tail)
         run_dir = m.group(1) if m else None
     record["run_dir"] = run_dir
     if rc != 0 or (not o.dry and not run_dir):
@@ -402,7 +408,12 @@ def launch(o, build_no, deadline_s, t0=None, manifest=None, window_h=None, pin=N
             raw = f.read()
         fid = FG.check(plan, json.loads(raw), outside, pin_bytes=raw)
         fid["run_dir"], fid["read_from"] = run_dir, outside
-        with open(os.path.join(d, "FIDELITY.json"), "w") as f:
+        if revise_of:                                     # 186b: identical to the revised run but for its revisions
+            fid["against"] = FG.against(revise_of, outside)
+            fid["differences"] += fid["against"]["differences"]
+            fid["pass"] = fid["pass"] and fid["against"]["pass"]
+            fid["verdict"] = "PASS" if fid["pass"] else f"FAILED: {FG.FAILED}"
+        with open(os.path.join(d, f"FIDELITY_{build_id}.json" if revise_of else "FIDELITY.json"), "w") as f:
             json.dump(fid, f, indent=1, ensure_ascii=False)
         record["fidelity"] = {"verdict": fid["verdict"], "differences": fid["differences"]}
         o.say(f"  the fidelity guard: {fid['verdict']}" + "".join(f"\n    - {x}" for x in fid["differences"]))
@@ -422,7 +433,7 @@ def launch(o, build_no, deadline_s, t0=None, manifest=None, window_h=None, pin=N
     td_ = o.clock()
     rc = o.do(["timeout", "--signal=TERM", "--kill-after=10", f"{max(1, int(left))}",
                *LO.in_ns(p, "render", ["bash", "-c", 'cd pipeline && exec python3 -c "$0" "$@"', LO.DELIVER,
-                                       run_dir or "<the render's run dir>", FIRST_LINE], td)],
+                                       run_dir or "<the render's run dir>", label or FIRST_LINE], td)],
               env=renv, timeout=left, log=os.path.join(p["logs"], f"{build_id}.delivery.log"),
               what=f"the delivery (the time left: {left:.0f} s)")
     record["stages"]["delivery"] = {"exit": rc, "seconds": round(o.clock() - td_, 1)}
@@ -482,6 +493,8 @@ def main(argv=None):
                     help="the owner's words for ONE more attempt this spend day (owner_override)")
     ap.add_argument("--lean-ops", default=None, help="set by run itself on its detached child (LEAN_OPS_MARK)")
     ap.add_argument("--pin", default=None, help="RESUME: render this SEALED pin (its M1_PLAN.json beside it), no build")
+    ap.add_argument("--revise-of", default=None, help="with --pin: a REVISION of this delivered run dir (186b)")
+    ap.add_argument("--label", default=None, help="the first line of every delivered caption")
     raw = list(sys.argv[1:] if argv is None else argv)
     a = ap.parse_args(raw)
     why = LO.ceiling_from_args(a)
@@ -514,7 +527,12 @@ def main(argv=None):
                 not os.path.isfile(os.path.join(os.path.dirname(a.pin), "M1_PLAN.json")):
             print(f"REFUSED: --pin goes with run and names a sealed {PIN_NAME} with its M1_PLAN.json beside it")
             return 2
-    configure(a.manifest, a.window_h, pin=a.pin)
+    if a.revise_of:
+        a.revise_of = os.path.abspath(a.revise_of)
+        if not a.pin or not os.path.isfile(os.path.join(a.revise_of, "PINNED_DECISION.json")):
+            print("REFUSED: --revise-of goes with --pin and names a delivered run dir (its PINNED_DECISION.json)")
+            return 2
+    configure(a.manifest, a.window_h, pin=a.pin, revise_of=a.revise_of, label=a.label)
     o = LO.Ops(a.dry_run)
     o.telegram_test = a.telegram_test
     o.guard_argv = guard_argv
