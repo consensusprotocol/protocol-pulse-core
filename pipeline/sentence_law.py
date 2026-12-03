@@ -862,12 +862,13 @@ def hook_lead(src, plan, pick, sa=None):
     tried = []
     for c in cut_candidates(src, plan)["in"]:
         fi, fo, _ = edge_fades(sa, plan, c, pick["cut_out"])
-        ok = neighbour_clear(sa, plan, c, pick["cut_out"], fi, fo)[0]
+        ok, det = neighbour_clear(sa, plan, c, pick["cut_out"], fi, fo)
+        kept = int(((det or {}).get("in") or {}).get("neighbour_kept_ms") or 0)
         lead, onset = hook_lead_at(src, c, fi * 1000)
         joins = (onset is not None and onset > HOP_S + 1e-9            # quiet after the cut (a cut ON a breath
                  and lead >= onset * 1000 - HOP_S * 1000 - 1e-6)        # reads onset 0: never a join), genuine to it
         tried.append({"cut_in": c, "lead_ms": lead, "onset_s": onset, "neighbour_clear": ok, "in_silence": in_silence(c),
-                      "fade_in_ms": int(round(fi * 1000)), "genuine_from_cut": joins})
+                      "neighbour_kept_ms": kept, "fade_in_ms": int(round(fi * 1000)), "genuine_from_cut": joins})
     # THE FIRST WORD KEPT WHOLE (owner PBX, 2 Dec 2026 20:42 ET: "without clipping 'If'"): the legal range is the heard
     # gap (DEC-10), and a soft first word is not "heard" by its 6 dB rule (build 186: "If" peaks near -22 dBFS against
     # speech at -9.8 dB, so the gap ran 14.20-14.90 and a cut at 14.75 measured 150 ms of quiet before "someone").
@@ -884,7 +885,10 @@ def hook_lead(src, plan, pick, sa=None):
             return {**rec, "cut_in": t["cut_in"], "fade_in_ms": t["fade_in_ms"], "pad_s": 0.0, "lead_ms": t["lead_ms"],
                     "how": "moved inside the pause to keep 80 ms", "tried": tried}
     clean = [t for t in tried if t["neighbour_clear"] and t["in_silence"] and t["first_word_intact"]]
-    for t in [t for t in clean if t["genuine_from_cut"]]:
+    # when the D1 pad supplies the lead, the cut's place in the pause costs nothing: a cut that keeps none of the previous
+    # word by neighbour_clear's own measure comes first (the execution owner, 2 Dec 2026 23:33 ET: "none of the previous
+    # word is kept"; build 186: 14.38, the measured end of "lattices.", before 14.37, the pause's first frame)
+    for t in sorted([t for t in clean if t["genuine_from_cut"]], key=lambda t: t["neighbour_kept_ms"] > 0):
         padded = padded_lead_ms(src, t["cut_in"], pick["cut_out"], t["fade_in_ms"])
         t["padded_lead_ms"] = padded
         if padded is not None and padded >= need:
