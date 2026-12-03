@@ -1,5 +1,28 @@
 DELIVERED 186b: /home/ultron/pp_m1_out/run/ns/render/upper/runs/pinned_20261203_003727_revision_20261203_045528/out/segment.mp4 and /home/ultron/pp_m1_out/run/ns/render/upper/runs/pinned_20261203_003727_revision_20261203_045528/out/segment_vertical.mp4, 55.542 s and 55.542 s, changes: opening in-point 14320 -> 14380 ms (render source; fade-in 80 -> 20 ms, an 80 ms room-tone pad, the opener 137 frames as 186), outro, logo, credits; spend $0.0000 of the 2 Dec spend day's $1.00 ($0.0000 held)
 
+## ACCEPTANCE (the execution owner's assignment, 3 Dec 2026 01:00 ET; PBX 00:59 ET: "Build 186b is officially OWNER APPROVED")
+### Phase 1, FREEZE 186b: DONE (01:21 ET)
+- /home/ultron/pp_reference/build186b_2026-12-03: 493 files (3.9 GB), SHA256SUMS verified, read-only: both finals; the whole run folder of build 189
+  (pinned_20261203_003727_revision_20261203_045528); the seal folder with every fidelity record (186's, 189's first
+  refusal, 189's recheck); the manifest; the branding as used (mark, both outro masters and conformed files with
+  ASSETS.json, the credits card's code and three avatars, config.py); ENVIRONMENT.json; the logs of builds 187-189 and
+  both candidate checks; both spend-day ledgers; the campaign; RUNBOOK.md, STATUS.md; COMMITS.txt; RESTORE.md.
+- Tags (local, annotated): build186b-approved -> pp-m1 f1ef2e7b7 (the delivery: the fidelity recheck and the
+  delivery ran it; the render was launched at 1f9eda2d1, which differs only in m1/fidelity.py and two tests);
+  build186b-approved-m1-release -> m1-release 31869f24c (the renderer). After the delivery, records only: bf5620cfa,
+  ecfc612a0.
+- Trees without history: trees/*.tar (git archive of each tag); the credential scan lists hits by file:line only
+  (CREDENTIAL_SCAN.txt); excluded from the tars: pp-m1 38 files (6 credential files by
+  name: api_keys.json twice, cookies.txt, x_cookies.txt, two dotenv templates; 32 with content hits), m1-release
+  32. No bundle, no history archive, nothing copied off the machine.
+- RESTORE.md, PROVEN 01:09-01:17 ET from a fresh checkout of both tags (git worktree add --detach, no network):
+  tests/m1 74 passed; the release's hook and spend suites 22 passed, 2 skipped; the launcher refuses a detached tag
+  checkout (its branch-head precondition: recorded in RESTORE.md with the restore steps); the free candidate check
+  driven by the tag checkout's launcher functions on the frozen run: PASS on G3/G3b/G3c/G16/G17/G18 in both formats, and
+  the re-rendered finals BYTE-IDENTICAL to the delivered 186b (8bac10fc68794428..., 47a061b73ba04790...); restore:
+  PRODUCTION AS BEFORE; the scratch checkouts removed.
+- Branding frozen at the tags; build 186's reference untouched (its SHA256SUMS verified again).
+
 ## DELIVERED 186b (00:40 ET): build 189, the one full run of the revision of build 186
 Read from build 189's records at 00:40 ET: the run /home/ultron/pp_m1_out/run/ns/render/upper/runs/pinned_20261203_003727_revision_20261203_045528 (the namespace's /home/ultron/protocol_pulse/runs/pinned_20261203_003727_revision_20261203_045528), its launch record
 logs/b189-20261203T045439Z-m1.launch.json, the seal folder's FIDELITY_b189-20261203T045439Z-m1.json and FIDELITY_b189-20261203T045439Z-m1.recheck.json.
