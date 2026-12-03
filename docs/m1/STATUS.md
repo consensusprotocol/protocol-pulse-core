@@ -1,4 +1,109 @@
-STEP 7: BUILD 184 scheduled for 21:11 ET (the 2 Dec spend day's own attempt, its fresh ledger, --ceiling-usd 5.00): build 183 SEALED line-up D (pin f1a76872c37e8db4) and its render held at the voice on the spend guard's false production reading of the run's own render, now fixed and proven; today's ledger stays stopped (the owner's step)
+DELIVERED: /home/ultron/pp_m1_out/run/ns/render/upper/runs/pinned_20261203_003727/out/segment.mp4 and /home/ultron/pp_m1_out/run/ns/render/upper/runs/pinned_20261203_003727/out/segment_vertical.mp4, 55.5 s, Simply Bitcoin / Stephan Livera / Swan Bitcoin, clip ages at seal 24.87 / 30.02 / 32.06 h, spend for the 1 Dec spend day (21:10-21:10 ET) $0.7043 counted of the $5.00 cap, $0.0000 held
+
+## DELIVERED (20:43 ET): build 186, the render of the sealed pin f1a76872c37e8db4
+Read from the records at 20:43 ET: the render's run folder /home/ultron/pp_m1_out/run/ns/render/upper/runs/pinned_20261203_003727
+(inside the render namespace: /home/ultron/protocol_pulse/runs/pinned_20261203_003727), the seal folder /home/ultron/pp_m1_out/seal_20261202T233731Z, the ledger
+/home/ultron/pp_spend/SPEND_D20261201.json, the run log /home/ultron/pp_m1_out/run/logs/run_20261203T003639Z.log.
+
+### The video
+- segment.mp4: h264 1920x1080 + aac, 55.542 s, 31,753,669 bytes, sha256 b37bd586e389e7a0...;
+  segment_vertical.mp4: h264 1080x1920 + aac, 55.542 s, 27,022,121 bytes, sha256 00aa5649a7b06fec....
+- The render's verdict (REPORT.md): "CANDIDATE FOR HUMAN REVIEW WITH FLAGS"; "RELEASE STATE: HOLD_FOR_HUMAN_APPROVAL"; release revision 7fe4ec15f (m1-release).
+- Telegram, for review only: messages 68629 video:16x9; 68630 video:9x16; 68631 sheet:16x9; 68632 sheet:9x16; 68633 kit (the delivery log: "delivered: [68629, 68630, 68631, 68632, 68633]");
+  the run's START 68627, END 68634. Nothing published anywhere.
+- Play order (both formats, the fidelity guard's timeline): the opener Simply Bitcoin 0.000-5.708 s; clip 1 Stephan Livera 5.708-20.958 s;
+  the owner's cloned voice 20.958-25.958 s ("Bitcoin can change how it signs, but it changes slowly.");
+  clip 2 Swan Bitcoin 25.958-42.333 s; the sign-off card 42.333-51.083 s; the outro 51.083-55.542 s.
+
+### The fidelity guard (m1/fidelity.py): RAN, before the delivery, on this resume path: PASS
+- Order in the run log: "the render: exit 0", then "the fidelity guard: PASS", then "RUN the delivery". Differences:
+  none. The record: /home/ultron/pp_m1_out/seal_20261202T233731Z/FIDELITY.json (read from /home/ultron/pp_m1_out/run/ns/render/upper/runs/pinned_20261203_003727).
+- Compared (each must equal the sealed plan, else FAILED "downstream replaced the plan" and nothing is delivered):
+  PINNED_DECISION.json (the pin rendered is byte for byte the pin sealed); edl.json (each clip's video, its source span and its
+  words in canonical tokens; the host line word for word at its place; the title and the caption); cuts_final.json (each cut's
+  first and last words); vo_audio/VO_MANIFEST.json (each voiced host line); qa/concat_manifest_16x9.json and _9x16.json (the parts
+  in order, each clip's edge words, each host line's text; the two formats identical).
+- Recorded, not judged (the owner's rule for the guard): the spoken sign-off "Big thanks to Simply Bitcoin, Stephan Livera, and Swan Bitcoin for today's clips. Follow them all, links are below." differs in wording from the
+  sealed "Clips today from Simply Bitcoin, Stephan Livera, and Swan Bitcoin. Go follow them for more. Links are below.". CORRECTION of my commits m1-release 7fe4ec15f and pp-m1 7c021d377, which said the m1 render
+  "speaks the EDL's sealed sign-off": it does not. The EDL carries no sign-off text (edl.json "vo" holds only intro and bridges),
+  so with the writer declined (PP_SIGNOFF_FIXED=1) vo.py:136-152 (its fallback) spoke the second of its three rotating templates,
+  chosen by the sha256 of the run folder's name ("pinned_20261203_003727": index 1).
+  G20_signoff_names_all: PASS / PASS (all three channels spoken).
+  Also recorded: the render's own review gemma3:27b@ultron-local: "READY_FOR_RENDER";
+  the ages at the render's clock 25.9 / 31.05 / 33.09 h, none time-sensitive.
+
+### Why the closing line was omitted (build 183's seal, M1_RECORD.json run.lines, in the checkers' words)
+- Try 1, "A scary headline travels in a day, while a change to Bitcoin takes years of patient argument.": the value check PASSED (xai:grok-4.20-0309-reasoning: "The line adds a novel contrast between fast scary headlines and Bitcoin's slow changes while tying the clips together without directly restating their facts."); REFUSED by the fidelity verdict (heimdall:qwen/qwen3.8-27b), rule COMMENTARY: "host commentary 'while a change to Bitcoin takes years of patient argument' fails fact".
+- Try 2, "A bank's math is not Bitcoin's math, and Bitcoin changes its own only after years of debate.": REFUSED by the value check (xai:grok-4.20-0309-reasoning; adds new: no, avoids restating: no): "The line summarizes and rephrases core ideas already presented in the clips without adding novel information or avoiding restatement.".
+- Try 3, "An attack on bank encryption is a different problem from Bitcoin, whose changes take years of debate.": REFUSED by the value check (xai:grok-4.20-0309-reasoning; adds new: no, avoids restating: no): "The line summarizes the ideas from clips 1 and 3 without adding new information or avoiding restatement.".
+- Try 4: no closing line: the package sealed with no_closing_line flagged and its runtime flagged short (54.58 s estimated; the owner's 2 Dec length rule). The note sent with the video says: "No closing line: our writers did not produce one that adds value."
+
+### The gates (REPORT.md, GATE_REPORT.json, qa/gate_results_*.json, ATTESTATION.json)
+The release's classes (pipeline/release_auth.py:31-55): HARD rows refuse; SOFT rows flag in the Telegram note and never refuse;
+MONITORING rows are reported with their verdict and do not decide release. ATTESTATION blockers: {'16x9': {}, '9x16': {}}.
+- 16:9, not PASS: G10_chyron FAIL, G14_av_alignment FAIL; the other 22 rows PASS.
+  - G10_chyron (MONITORING; qa_gates.py:1135-1140: "IMAGE-BASED chyron check on the FINAL output picture ... takes the bottom 12%
+    band ... FAIL if edge_density > 0.08 OR white_fraction > 0.25 (chyron text/banner)"): it failed on the OPENER only: near-white
+    fraction up to 0.9948 (edge density 0.014, under its limit); the opener's picture is a
+    document on screen (0 faces, layout "screenshare"). Clip 1 (white 0.0354, edge 0.0243)
+    and clip 2 (white 0.0044, edge 0.0128) pass. The 16:9 note lists it as
+    "Monitoring (reported, not release-deciding): G10_chyron FAIL".
+  - G14_av_alignment (SOFT): clip 2's verdict FAIL (7 of
+    8 conclusive samples matched): at output 37.958 s the 0.5 s of sound matched source 18.415 s where 26.865 s was expected (8,450.1 ms; xcorr peak 0.4654; conclusive from 0.3; tolerance 40 ms).
+    The opener: PASS (6 of 6); its first sample at
+    0.05 s was held ("inconclusive xcorr (peak=0.148)") and retaken at 0.6 s (PASS).
+    Clip 1: PASS (8 of 8).
+    The flag sent names the opener AND clip 2 because release_auth._failed_segments names every sample whose status is not PASS,
+    the held one included.
+- 9:16, not PASS: G4_faces FAIL, G10_chyron FAIL, G14_audio_offset FAIL, G14_frame_similarity LIMITED, G4_faces_per_shot FAIL, V1_visual_checklist FAIL; the other 22 rows PASS.
+  - G10_chyron (MONITORING): the opener again (white 0.9972); clips 1 and 2 pass.
+  - G4_faces and G4_faces_per_shot (MONITORING): sampled frames with no face found: clip 1 [0, 1, 1, 1, 2, 2], clip 2
+    [1, 0, 2, 2, 1, 1] (minimum 1 a frame).
+  - G14_audio_offset (SOFT): the same clip 2 sample (8,450.1 ms at output 37.958 s) and the same held,
+    retaken opener sample. G14_frame_similarity LIMITED: "not valid for 9:16 crop vs 16:9 source" (a known limitation, non-blocking).
+  - V1 visual checklist (SOFT): "no/missing: no_letterbox_on_talking_heads, watermark_present".
+  - The 9:16 note (message 68630) lists "Monitoring (reported, not release-deciding): G10_chyron FAIL; G4_faces FAIL; G4_faces_per_shot FAIL".
+- The Telegram note sent with the pair (message 68629's caption, the 16:9 video, verbatim; the 9:16 video's caption has the
+  same REVIEW FLAGS and HOLD lines):
+  > REVIEW FLAGS:
+  > - This video runs 55 seconds, shorter than usual.
+  > - No closing line: our writers did not produce one that adds value.
+  > - In the 16:9 version, the sound and picture of the opening clip (Simply Bitcoin) and clip 2 (Swan Bitcoin) might be slightly out of sync.
+  > - In the 9:16 version, the sound of the opening clip (Simply Bitcoin) and clip 2 (Swan Bitcoin) might be slightly out of sync.
+  > - In the 9:16 version, the vision check doubted that the talking heads have no black bars and that a watermark is visible on the clips.
+  > HOLD FOR APPROVAL - every HARD gate passed; the soft flags above are yours to judge | 1 MONITORING check(s) NOT passed (not release-deciding)
+  > Monitoring (reported, not release-deciding): G10_chyron FAIL
+  > pinned_20261203_003727 | 16x9 1920x1080 | 55.5 s
+  > hook passed on the calibrated bar
+  > word check settled by two of three readings
+  > Visible sponsor graphics (information, ruling 161: not a flag, not a hold): 16:9 sheet, qwen3.8-27b: Third-party 'AnchorWatch' logo/wordmar ...(see GATE_REPORT)
+
+### Clip 1's on-camera speaker: the records do not show it
+- The pin (and PINNED_DECISION.json) for clip 1 (Stephan Livera, video 5igJyvGw0Ws): speaker "unknown": "both the host and the guest speak in this episode, and nothing in or around the clip shows which one this is"; the people
+  the source names: Stephan Livera (host, from channel: Stephan Livera); Rob Hamilton (guest, from title: Lattice FUD: Bitcoin Wasn't Broken (with Rob Hamilton)); speaker turns: "no caption record with speaker-change markers".
+  The clip's visual record: lower third none, on-screen text none, a channel bug "SLP"; "Only the speaker appears, live on camera".
+- One vision row (VERIFY/VERIFICATION.json, info, not a gate): "Third-party 'AnchorWatch' logo/wordmark is visible on the speaker's shirt throughout clip_01 (≈6s–24s); this is not the show's own branding.". It names no person; I have not used it to infer one.
+
+### Spend, 1 Dec spend day (2026-12-01 21:10 ET to 2026-12-02 21:10 ET), from the ledger
+- Counted against the $5.00 cap: $0.704301 = the capped back-ends' vendor-reported dollars $0.492974 (xai:grok-4.20-0309-reasoning $0.293404, xai_vision:grok-4.7 $0.199570) + every
+  estimate with no vendor figure $0.211327 (elevenlabs_stt:scribe_v1 $0.111465, heimdall:deepseek/deepseek-v4.1-flash $0.024864, google:gemini-2.5-pro $0.024998, xai:grok-3-mini $0.050000; build 176's dead Scribe reservation $0.009909 and build 184's
+  timed-out grok-3-mini sign-off call $0.05 were each settled at their full reserved amounts). Held now: $0.000000. Stop:
+  None. Build 186 itself added $0 to it (spent $0.7043 at its start and at its end, run log).
+- Outside the cap: Heimdall's vendor-reported dollars (in-house, recorded, never capped) $0.008121; the render's four vision checks
+  through the Heimdall gateway $0.010021 as reported in the run's VERIFICATION.json (not in the ledger); the owner's cloned voice
+  (ElevenLabs eleven_v4; "unpriced: ElevenLabs bills the input text's characters against the plan's monthly quota") 388
+  characters over builds 184-186, 170 of them for build 186.
+
+### Bookkeeping, as recorded (not edited)
+- The run's outcome line (data/builds/outcomes.jsonl, run seal_20261202T233731Z) reads outcome RENDER_FAILED, stage render:
+  set by build 185's killed render; build 186 added render exit 0 (3051.4 s) and delivery exit
+  0 (18.3 s) to it without resetting the outcome. So the campaign's build-186 entry reads
+  RENDER_FAILED at render and the END message (68634) repeated it, although the pair was delivered.
+- The ledger clear of 19:08 ET names the release fix "m1-release 6b6..." (typed by me); the commit is 7fe4ec15f. Not re-edited.
+- The restore found one production difference: a tmux session 'secaudit' (created 20:27:26 ET, running claude), not this run's.
+- The scheduled 21:11 ET build: cancelled at 18:59:17 ET (my background waiter stopped; its output ends "[killed]"); it launched
+  nothing. Checked again at 20:43 ET: no launcher, waiter, render or lean_ops process of mine is running. No further launch tonight.
+- How it was made, every command, input, stop and fix: docs/m1/RUNBOOK.md.
 
 # Milestone 1: status
 
