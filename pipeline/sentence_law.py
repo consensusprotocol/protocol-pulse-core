@@ -810,13 +810,13 @@ def hook_lead_at(src, c, fade_ms=0):
     return ht["lead_ms"], ht["onset"]
 
 
-def padded_lead_ms(src, c, cut_out, fade_ms=0):
+def padded_lead_ms(src, c, cut_out, fade_ms=0, pad_s=LEAD_PAD_S):
     """G17a's own measure (head_tail) on the head the D1 pad would build: room_tone(src, c, cut_out, LEAD_PAD_S) (the
     source's own quietest genuine run, looped, exactly what apply_lead_in_pad prepends) + the audio as cut at c.
     None when the source has no room tone (room_tone fails closed). A gated source whose room tone dips to digital
     silence at its loop joins measures short: the pad then does not count (measured on pin #1's hook: 20 ms)."""
     try:
-        tone, _ = room_tone(src, c, cut_out, LEAD_PAD_S)
+        tone, _ = room_tone(src, c, cut_out, pad_s)
     except LawError:
         return None
     return _head_tail_of(np.concatenate([tone, _cut_head(src, c, fade_ms)]))["lead_ms"]   # the clip's fade, then pad
