@@ -217,6 +217,11 @@ class TheLaunch(unittest.TestCase):
         render = [e for s, e in fake.calls if "pulse_check_run.sh" in s][0]
         self.assertTrue(render["PATH"].startswith(os.path.join(self.p["run"], "bin") + os.pathsep))
 
+    def test_only_the_render_speaks_the_sealed_signoff(self):
+        self.assertEqual(LO.env_instance(self.p, "render", "x").get("PP_SIGNOFF_FIXED"), "1")
+        for name in ("lockcheck", "scorer"):
+            self.assertNotIn("PP_SIGNOFF_FIXED", LO.env_instance(self.p, name, "x"))
+
     def test_the_campaign_counts_a_spend_days_ceiling_once(self):
         import controls as CT
         day = CT.spend_day()

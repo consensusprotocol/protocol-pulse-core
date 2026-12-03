@@ -127,6 +127,8 @@ def env_instance(p, name, run_name, offline=False):
     private downloader with a fresh copy of the cookies first on its PATH (ytdlp_shim), as the build stage does."""
     e = _orig_env_instance(p, name, run_name, offline=offline)
     e["PATH"] = ytdlp_shim(p, write=False) + os.pathsep + os.environ.get("PATH", "")
+    if name == "render":          # build 184: the optional sign-off writer's xAI call timed out and stopped the ledger;
+        e["PP_SIGNOFF_FIXED"] = "1"   # the render speaks the EDL's sealed sign-off (vo.py's own fallback)
     return e
 
 
