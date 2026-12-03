@@ -1,5 +1,75 @@
 DELIVERED: /home/ultron/pp_m1_out/run/ns/render/upper/runs/pinned_20261203_003727/out/segment.mp4 and /home/ultron/pp_m1_out/run/ns/render/upper/runs/pinned_20261203_003727/out/segment_vertical.mp4, 55.5 s, Simply Bitcoin / Stephan Livera / Swan Bitcoin, clip ages at seal 24.87 / 30.02 / 32.06 h, spend for the 1 Dec spend day (21:10-21:10 ET) $0.7043 counted of the $5.00 cap, $0.0000 held
 
+## 186b (owner PBX, 2 Dec 20:42 ET: refine build 186, a revision, not a new episode). In progress (21:20 ET)
+- A. Build 186 preserved as delivered: /home/ultron/pp_reference/build186_2026-12-02/ (460 files, 651 MB: both finals,
+  seal folder with the pin and M1_RECORD, the manifest as at pp-m1 61086cc80, the whole render run folder, the logs of
+  builds 183-186, the 1 Dec ledger, the campaign file, COMMITS.txt); SHA256SUMS verified; read-only. Tags: the two
+  branches share one repository, so one name marks one commit: build186-reference -> pp-m1 f55bda328,
+  build186-reference-m1-release -> m1-release 7fe4ec15f.
+- B1, the cause (two sentences): sentence_law.hook_lead (m1-release pipeline/sentence_law.py, step 2 of the function at
+  line 825) moved the opener's planned cut 14.38 to 14.32 to keep 80 ms of lead before "If", 50 ms BEFORE the
+  measured pause 14.37-14.40, because neighbour_clear (line 515) passes a kept decay against the valley threshold of a
+  join inside the programme (-21.8 dB here). Those 50 ms are the final "s" of "lattices." (-32 to -34 dBFS, 61-82 % of
+  the energy above 3 kHz; the pause itself -37 dBFS, "If" from 14.40), heard under the 80 ms fade as the first 80 ms of
+  the delivered file (-58 rising to -38 dBFS).
+  The fix (m1-release b6eca05bb; pp-m1's identical copy 7f3f97a7a): the hook's in point never sits before the measured
+  pause, and only where the first word keeps its onset. On 186: in point 14.320 -> 14.370 s (render source; +50 ms),
+  fade-in 80 -> 30 ms inside the silence, plus the existing D1 room-tone pad (0.25 s), so "If" starts whole at
+  0.280 s. clip_01 and clip_02 are unchanged.
+  Test: pipeline/test_hook_lead_186.py, a measurement on 186's own audio (fixture tests/fixtures/hook_lead_186). It fails
+  on the code that rendered 186 ("2.32 not >= 2.37"). Note: the 5 other delivered hooks measured already sit inside
+  their pauses and are unchanged.
+- The user's span "63.690-71.550" is build 176's opener (0bfe80ed); the delivered opener is moment 31185916 (source
+  191.881-196.781 s; render source coordinates 14.32-19.99).
+### 186b: the two held passes, measured (23:40 ET; the execution owner's 23:33 ET order: no third full run on a guess)
+- Build 187 (launched 21:55:20 ET; run pinned_20261203_003727_revision_20261203_025616; render exit 3): HELD at G18_word_for_word (HARD), both
+  formats, on clip 1 (untouched: its prepared file byte-identical to 186's; its A/V alignment 8 of 8): identity
+  [['replace', 'mersenne', "uh we're saying"], ['delete', 'a', ''], ['replace', 'are', 'were']]. The final decoded "it actually bitcoin all of bitcoin security is based on what's called a pseudo mersenne prime uh we're saying was m..."; the source span "It actually, Bitcoin, all of Bitcoin security is based on what's called a pseudo Mersenne prime. Mer...".
+  Cause: the law's 0.25 s D1 pad made the opener 5.875 s (186: 5.708 s), so every later section, clip 1 included,
+  sat 0.167 s later on the music bed; that mix is what the decode misread.
+- Build 188 (launched 22:46:08 ET; run pinned_20261203_003727_revision_20261203_034700; render exit 3): the timeline identical to 186's (clip 1
+  at 5.708-20.958 s); G18 PASS. HELD at G17_onset_tail (HARD), both formats. The row is G17a AND
+  G17b AND G17c (run_fresh.py stage_gates). What each measured on the opener ("hook"):
+  - G17a (prepared clip, genuine lead and tail): lead 110 ms (threshold 80 ms), tail 20 ms: PASS.
+  - G17b (edge words on each final, threshold 0.85): first word "If" 0.989, last word
+    1.0 (16:9; 9:16 the same): PASS.
+  - G17c (law L-b: the prepared clip's first and last word, with its decay, within 1.0 dB of the unfaded source, at the
+    best of +-2 10 ms hops): FAIL on the opener only. In edge "If", source span [14.4, 14.7]: up to
+    6.9 dB off (15 frames compared). Out edge "bitcoin." with
+    its decay, [19.52, 19.82]: up to 11.35 dB off (22 frames). Clips 1 and 2: at most
+    0.12 dB.
+  Cause, measured: the audio itself is right (aligned at 0.0 ms, within 0.2 dB of the source in both edge spans by a
+  plain 10 ms RMS). G17c reads the prepared clip in 10 ms frames from its first sample, and the revision's 0.083 s pad
+  put every frame 3 ms off the source's 10 ms grid; at the onsets of "If" and the decay of "bitcoin." that reads as
+  6.9-11.35 dB. The law's 0.25 s pad (build 187) and no pad (186) are on the grid; there G17c passed.
+- Fixes, no gate touched (m1-release 31869f24c): the revision's pad on the 10 ms grid (0.08 s: still 2 frames, ffmpeg's
+  tpad rounds 1.92 to 2, so the opener keeps 137 frames); and, for "none of the previous word is kept", the pad goes with
+  the cut that keeps 0 ms of "lattices." by neighbour_clear's own measure: 14.38 (the measured end of the word), not
+  14.37 (the pause's first frame, which kept its last 10 ms at about -35 dB). No delivered opener changes (none used the
+  pad); the delivered-cuts test passes.
+- Numbers against the 23:33 constraints, at 137 frames: in point 14.380 s (186: 14.320; +60 ms), a 20 ms fade-in inside
+  the pause (14.38-14.40), "If" from 14.40 whole, a 0.08 s room-tone pad (2 frames held), opener 137 frames = 5.708 s
+  as 186, so everything after it on the same timeline as 186. A CPU simulation of the re-prepared opener (14.37 then)
+  gave G17c 0.18 / 0.05 dB, G16 PASS, G17a 110 ms. The candidate check (replay.py --candidate) is running in the
+  render namespace on 188's intermediates: G3, G16, G17, G18, both formats, before any full run.
+- THE CANDIDATE CHECK (23:49 ET), the execution owner's step (2): `replay.py <build 188's run> --candidate` inside the
+  render namespace under the GPU0 lease (m1-release 31869f24c; `m1/launch.py start`, the driver
+  /home/ultron/pp_m1_out/inputs/candidate_run.py through the launcher's own runner, `m1/launch.py restore`: PRODUCTION AS
+  BEFORE, ledger $0.0000). The opener re-cut and re-prepared; both finals rendered from 188's intermediates (reused:
+  clip_01, clip_02, vo_bridge_01, the credits cards, the outro); then only the four gates by stage_gates' own calls.
+  RESULT: PASS, every row, both formats: 16x9: G3_cuts PASS, G3b_cut_out_clean PASS, G3c_acoustic_tail PASS, G16_sentence_boundary PASS, G17_onset_tail PASS, G18_word_for_word PASS; 9x16: G3_cuts PASS, G3b_cut_out_clean PASS, G3c_acoustic_tail PASS, G16_sentence_boundary PASS, G17_onset_tail PASS, G18_word_for_word PASS.
+  Measured: in point 14.38 s, fade-in 20 ms, pad 0.08 s = 2 frames; the opener
+  137 frames (cut 135 + pad 2), as 186. G17a: lead 100 ms (threshold 80). G17b: "If"
+  1.0, last word 0.972 (threshold 0.85; 9:16 the same). G17c: "If" 0.16 dB, "bitcoin."
+  0.06 dB (threshold 1.0). G18: no identity difference in any clip, clip 1 included, both formats. G3b
+  dissent none, G3c failed edges none. Timeline (16:9; 9:16 the same) hook 0.0-5.708, clip_01 5.708-20.958, vo_bridge_01 20.958-25.958, clip_02 25.958-42.333, shoutout 42.333-51.083, outro 51.083-55.542: identical to 186's.
+  Times: prepare + layout 84.8 s, render 187.0 s, gates 88.0 s (402.1 s in all).
+  The constraints all hold at 137 frames: no gate threshold or logic changed; "If" whole; none of "lattices." kept
+  (neighbour_clear's own measure 0 ms); everything after the opener on 186's timeline. No timing change was needed.
+- NEXT: the ONE full run of the revision (step 3), the same command as builds 187/188 with --build-no 189 and an owner
+  override; NOT launched yet: the execution owner is reviewing 188's picture (logo, credits, outro) and will send any
+  branding corrections to go into that same run.
+
 ## DELIVERED (20:43 ET): build 186, the render of the sealed pin f1a76872c37e8db4
 Read from the records at 20:43 ET: the render's run folder /home/ultron/pp_m1_out/run/ns/render/upper/runs/pinned_20261203_003727
 (inside the render namespace: /home/ultron/protocol_pulse/runs/pinned_20261203_003727), the seal folder /home/ultron/pp_m1_out/seal_20261202T233731Z, the ledger
