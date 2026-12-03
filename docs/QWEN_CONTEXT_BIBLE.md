@@ -464,3 +464,10 @@ Check: a process law: every time saver's DoD entry states the path it replaces, 
 
 ### L-c AMENDED (orchestrator addendum 2026-11-11 '22:00'): the acoustic proof that overrules a dissenting edge reading is measured on the FINAL file being approved, never on the prepared clip
 Check: run_fresh.stage_gates: a dissenting G3b reading (DEC-12f) or a G3c head / tail failure on an edge stands (HOLD / FAIL) unless G16's neighbour_clear passes and G17c, MEASURED ON THE FINAL FILE OF THAT FORMAT (sentence_law.edges_on_final: the bytes being approved, their constant gain removed, every frame of the edge word compared), passes for that edge; a proof from the prepared clip is never accepted (amended by the orchestrator addendum 2026-11-11 '22:00', GPT-cut F03). Test: test_release_auth / test_word_diff TestSpanMatches; sentence_law.edge_word_fidelity refuses an alignment that leaves a word frame uncompared (GPT-cut F07).
+
+## Relay
+
+- relay.protocolpulse.io serves ultron_relay.py (gunicorn on :8201, systemd unit ultron-relay.service). Since 2026-12-02 its token lives only in /home/ultron/protocol_pulse/.env as RELAY_TOKEN; no token is in the code. Never write a token into a doc, a prompt or a log.
+- The previous token (still in .env as ULTRON_RELAY_TOKEN and RELAY_TOKEN_OLD) is accepted only until RELAY_TOKEN_OLD_EXPIRES = 1796349233 (2026-12-03 20:53 EST); after that only RELAY_TOKEN authenticates. Requests that still use it are logged with auth=OK_OLD.
+- Access log: /home/ultron/protocol_pulse/logs/relay_access.log (one line per request: ET time, client ip, route, auth OK / OK_OLD / FAIL / BLOCKED, status, and the first 120 characters of an /exec cmd; rotates at 10 MB x 5). 10 failed auths from one ip within 60 s get HTTP 429 for 10 min.
+- To reload after a .env change: `kill -HUP $(systemctl show -p MainPID --value ultron-relay)`. Never pkill or systemctl restart it: KillMode=control-group also kills every process started through /exec.
