@@ -63,7 +63,7 @@ RULES = ("ruling 17 + ruling 72 + ruling 73 + ruling 84 + ruling 103 + ruling 10
 #   targeted re-listen joins the rules (the integrator's message of 14:3x Nov 14); entries under the old RULES are never
 #   read. RULING 84 (orchestrator 20:41 Nov 13): the integrator's
 #   RULES string (its message of 20:4x Nov 13). RULING 73 (live 18:43:08 Nov 13, merged 585b6da5 on the integrator's
-DECODER = "9326604699a7"                      # side): the render's own cut placement joins the pre-check (a passing
+DECODER = "e72c2b85b4c8"                      # side): the render's own cut placement joins the pre-check (a passing
 #   entry carries "cut"; a span the render cannot cut holds: "ruling 73: the render cannot cut this span: ..."). RULING
 #   84 changed the render's adjudicate_lock (pinned.py), so the decoder_sha changed: 962353613cb0e065008ab0405ca8550111ddd3ca3ba70f0ae65b4b77ab1876d8
 #   (ruling 73's was 8a101f222598a4f725e7cf85626e90fb2fae35df8d81d3ff430469728114e1a7). RULING 90 (the integrator's
@@ -89,6 +89,10 @@ DECODER = "9326604699a7"                      # side): the render's own cut plac
 #   (ruling 139 on the render lock), the ruling-145 allowance (gpu0.py) and 119 (post_live; no decoder file), ONE
 #   lockstep (branch r143-material 36896978e; pinned.py, sentence_law.py and gpu0.py byte-identical):
 #   9326604699a7756c18d887cd09bdb280f74d9c732bfb0e1235e4a9f3095850c9
+#   BUILD 186b (owner PBX, 2 Dec 2026 20:42 ET; m1-release 31869f24c, tag build186b-approved-m1-release): the opener's
+#   in-point rule in sentence_law.py changed, so the render's decoder_sha changed; the revision runs 187-189 had no seal,
+#   so the lockstep was missed until build 190's seal read no answer (3 Dec 14:24-14:44 ET). The execution owner, 3 Dec:
+#   e72c2b85b4c86cb65f0eb178284bfd911cb12f096078146f66bec27827c24648
 RESULTS = os.environ.get("PP_LOCK_PRECHECK_RESULTS") or \
     "/home/ultron/protocol_pulse/data/lock_precheck/results"                # the integrator's; read only. R2 (build 172):
 #   the lean launch points it at its experimental lock service's results (unset: the integrator's, as before)

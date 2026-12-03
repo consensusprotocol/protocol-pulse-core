@@ -200,7 +200,7 @@ LOCK_ONCE = ("import runpy, sys; sys.argv = ['lock_precheck.py', 'once']; sys.pa
              "runpy.run_path('pipeline/lock_precheck.py', run_name='__main__')")
 CACHE = "/home/ultron/worktrees/r159-g18/data/lock_precheck/work"    # the lock pre-check's own downloads (read only)
 LOCK_REQUEST = "/home/ultron/worktrees/pp-lean/tests/package/proof/lock_requests/pp-selectid.ledger_20261114_011253.1.json"
-DECODER = "9326604699a7"
+DECODER = "e72c2b85b4c8"
 
 
 def lock_phase(p, say):
