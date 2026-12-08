@@ -1,4 +1,19 @@
-FAILED: acceptance episode 1 not delivered yet (0 of 3): build 194 ended as recorded EDITORIAL ABSTENTION, two of its four line-ups lost to the episode mode's own defect (one cut in two slots, corrected in 3f3f690a5), one to a stale vision circuit breaker, one to the checks (spans not cuttable); the lock per moment works live (windows 8.7-18.8 s); episode 1 relaunch as build 195 next
+FAILED: acceptance episode 1 not delivered yet (0 of 3): build 195 stopped by the execution owner for spend room (17:18 ET, in its free enumeration, nothing paid: not an editorial result); no live launch before the new spend day (21:10 ET) and before the free end-to-end replay of builds 192, 194 and 195 passes
+
+## ACCEPTANCE: BUILD 195 STOPPED; THE EXECUTION OWNER'S ORDER OF 8 Dec 17:20 ET (8 Dec 2026 17:19 ET)
+- Build 195 (episode 1, attempt 6), launched 17:16:57 ET on pp-m1 569884a5d, was stopped by SIGTERM at 17:18:36 ET on
+  the execution owner's order (spend room), during its free 12 h enumeration: no editor call, nothing paid, not an
+  editorial result. Restored 17:18:40 ET: both service sessions stopped, PRODUCTION AS BEFORE; START 70128, END 70129.
+- The spend day's ledger (SPEND_D20261207.json, 56 calls): the ceiling's basis $1.6523 (vendor-reported $0.5556 where
+  the vendor reports, the list-price estimate where it does not: openai $0.9133, scribe $0.1839); the list-price
+  estimate of every call $4.3739 (grok estimated $1.7361 against $0.1911 reported, vision $1.5151 against $0.3640). On
+  that conservative estimate the day has $0.63 left: no launch before 21:10 ET.
+- The order, in turn: no live launch before 21:10 ET and before the free replay passes; replay builds 192, 194 and 195
+  end to end on recorded answers (screen, seal, pin writing) and fix what it exposes, with a test each; cuttability as
+  a free filter before the editor; the vision breaker's stale state explained and handled; the editor shown the stories
+  already delivered; then ONE launch of episode 1 at or after 21:10 ET, the plan and the replay's results here first.
+
+(The previous line 1: FAILED: acceptance episode 1 not delivered yet (0 of 3): build 194 ended as recorded EDITORIAL ABSTENTION, two of its four line-ups lost to the episode mode's own defect (one cut in two slots, corrected in 3f3f690a5), one to a stale vision circuit breaker, one to the checks (spans not cuttable); the...)
 
 ## ACCEPTANCE: BUILD 194 (episode 1, attempt 5) AND ONE CUT IN ONE SLOT (8 Dec 2026 17:16 ET)
 - Launched 16:22:02 ET on pp-m1 3cd5fcff3; ended 17:15:01 ET (53.0 min); restored (both services
