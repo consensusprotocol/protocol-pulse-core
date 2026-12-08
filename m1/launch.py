@@ -47,6 +47,13 @@ FIRST_LINE = "MILESTONE 1: FOR OWNER REVIEW (pp-m1 / m1-release). Not published 
 _orig_preconditions = LO.preconditions
 
 
+PROD_LOCK_MARK = "lock_precheck.py serve"   # build 193 (8 Dec 16:18 ET), refused at its preflight: "production process
+#   lock_precheck pid 1485153 ... is gone or restarted". Production's lock pre-check is a shell loop in its tmux session
+#   pipeline_pp_lockcheck (`while true; do python3 pipeline/lock_precheck.py once ...; sleep 5; done`): each `once` is a
+#   process of a few seconds, so lean_ops.snapshot's mark "lock_precheck.py" recorded one at start and the launch check
+#   found it ended (as it always does). The loop itself stays tracked through that session's pane pid (snapshot
+#   "panes"); a long-lived production lock pre-check (`lock_precheck.py serve`) stays tracked as a process.
+
 RESUME = {"run": None}                # the resumed run (a --pin launch): its outcome line is the one this launch amends
 _orig_end = LO._end
 
@@ -83,6 +90,7 @@ def configure(manifest, window_h, pin=None, revise_of=None, label=None):
     the tracked tests/package/proof/lock_requests (old pp-selectid requests) is never handed to it."""
     LO.REQUESTS = os.path.join(M1_RUN, "lock_requests", datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ"))
     LO.RUN = M1_RUN
+    LO.SERVICES = dict(LO.SERVICES, lock_precheck=PROD_LOCK_MARK)
     LO.RELEASE_WT, LO.RELEASE_BRANCH, LO.PATHC_BRANCH = M1_RELEASE_WT, M1_RELEASE_BRANCH, M1_BUILDER_BRANCH
     LO.DRIVER = DRIVER
     LO.head_pushed = head_committed

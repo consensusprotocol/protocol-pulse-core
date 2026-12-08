@@ -49,7 +49,7 @@ class TheLockstep(unittest.TestCase):
     def test_an_episode_with_a_mismatch_is_refused_before_any_stage(self):
         saved = {k: getattr(LO, k) for k in ("RUN", "RELEASE_WT", "RELEASE_BRANCH", "PATHC_BRANCH", "DRIVER",
                                              "head_pushed", "preconditions", "launch", "restore", "env_instance",
-                                             "REQUESTS", "in_ns", "_end", "start")}
+                                             "REQUESTS", "in_ns", "_end", "start", "SERVICES")}
         self.addCleanup(lambda: [setattr(LO, k, v) for k, v in saved.items()])
         import controls as CT
         saved_ct = {k: getattr(CT, k) for k in ("why_not", "claim", "attempt_path")}
@@ -105,6 +105,45 @@ class TheQueue(unittest.TestCase):
             self.assertFalse(ML.preconditions(o, "build-test"))
             os.remove(os.path.join(p["lock"], "requests", "x.json"))
             self.assertTrue(ML.preconditions(o, "build-test"))
+
+
+class TheProductionSnapshot(unittest.TestCase):
+    """Build 193 (8 Dec): refused because the start snapshot recorded one `lock_precheck.py once` run of production's
+    5-second loop and the launch check found it ended. Held, with REAL processes: under milestone 1's configuration an
+    ended `once`-style process is no difference; an ended `serve`-style production process still is."""
+
+    def snap(self, tmp):
+        os.makedirs(os.path.join(tmp, "main"), exist_ok=True)
+        with open(os.path.join(tmp, "main", LO.KEYFILE), "w") as f:
+            f.write("x")
+        with mock.patch.object(LO, "tmux_sessions", lambda: []), \
+                mock.patch.object(LO, "sh", lambda *a, **k: (0, "")), \
+                mock.patch.object(LO, "book", lambda: {"worktrees": []}), \
+                mock.patch.object(LO, "LIVE_MAIN", os.path.join(tmp, "main")), \
+                mock.patch.object(LO, "LIVE_BUILDER", os.path.join(tmp, "builder")):
+            return LO.snapshot()
+
+    def run_case(self, form):
+        import subprocess
+        import sys
+        tmp = tempfile.mkdtemp(prefix="m1_snap_")
+        self.addCleanup(shutil.rmtree, tmp, True)
+        saved = LO.SERVICES
+        self.addCleanup(setattr, LO, "SERVICES", saved)
+        ML.configure("/x/manifest.json", 72.0)
+        child = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(60)", "pipeline/lock_precheck.py", form])
+        self.addCleanup(child.kill)
+        before = self.snap(tmp)
+        child.kill()
+        child.wait()
+        bad, notes = LO.compare(before, self.snap(tmp))
+        return [x for x in bad if f"pid {child.pid} " in x]
+
+    def test_an_ended_once_run_of_productions_loop_is_no_difference(self):
+        self.assertEqual(self.run_case("once"), [])
+
+    def test_an_ended_long_lived_production_lock_precheck_is_still_reported(self):
+        self.assertEqual(len(self.run_case("serve")), 1)
 
 
 if __name__ == "__main__":
