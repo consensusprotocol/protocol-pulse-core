@@ -1,4 +1,38 @@
-FAILED: acceptance episode 1 not delivered yet (0 of 3): build 190 INFRASTRUCTURE FAILURE (the lock pre-check DECODER lockstep, stopped by the execution owner), build 191 EDITORIAL ABSTENTION (four line-ups refused, $1.48); the execution owner's corrections A-D, the lockstep guard and the record E committed (491c88311) and proven offline on build 191's four windows; episode 1 relaunch next (build 192)
+FAILED: acceptance episode 1 not delivered yet (0 of 3): build 192 INFRASTRUCTURE FAILURE at the seal (lock): the screen's one lock request held far-apart moments of two long videos (62- and 25-minute windows, no lock answer); corrected in 75c268407 (the lock asked per moment: 192's candidates now need windows of at most 19.4 s) with the lock service's queue guarded; episode 1 relaunch as build 193 next
+
+## ACCEPTANCE: BUILD 192 AND THE LOCK ASKED PER MOMENT (the execution owner, 8 Dec 15:58 and 16:17 ET; done 8 Dec 2026 16:18 ET)
+- Build 192 (episode 1, attempt 3), launched 15:10:38 ET on pp-m1 64d78fad8: the lockstep guard passed (builder
+  e72c2b85b4c8 = the m1-release worktree = the release copy). 12 h: 28 stories, 2 with line-ups; the editor
+  (openai:gpt-6.1-sol answered, $0.2751) chose "Bitcoin's cryptographic security crisis sparks developer response"
+  (Yahoo Finance, What Bitcoin Did, TFTC). The screen waited 1219 s and got no lock answer for any candidate; the seal
+  (1221.5 s) and its retry (1221.5 s) ended INDETERMINATE at the lock. It ended by itself at 16:15:41 ET (the SIGTERM
+  ordered at 16:17 found no process), restored (both service sessions stopped; the guard: "ended and restored
+  itself"); END Telegram 70123. INFRASTRUCTURE FAILURE at the seal (lock). The ledger SPEND_D20261207.json: $0.2751
+  spent, $0 held, room $4.7249, no stop. The campaign: not stopped (191 an abstention, 192 at 'seal (lock)').
+- The restore reported PRODUCTION DIFFERS: production's HEAD unchanged (1fca26acd); its tracked changes moved and its key
+  file's stat changed. Found: master_automation.py modified at 16:01:15 ET (the file the stop hook reports as another
+  session's uncommitted work) and the key file written at 16:05:23 ET (stat only, never read). Neither came from this
+  run: m1 writes no production file (its services run in their own namespaces, writes under /home/ultron/pp_m1_out/run;
+  192 never reached the render). Recorded for the owner, not touched.
+- THE CAUSE (the execution owner's finding, confirmed in the code and the records): the lock service acquires ONE
+  window per video, from the first start to the last end of that video's segments in a request (the release's
+  pipeline/lock_precheck.py); the screen of 3 Dec put the opener and every clip candidate in one request, and the
+  editor's alternates (other moments, as B requires) came from far apart in two long videos.
+- THE CORRECTION (75c268407): m1/seal_manifest.lock_groups: each opener candidate first in its own request; each clip
+  candidate into a request only while every video's segments in it stay within 60 s (LOCK_CLUSTER_S), so every window
+  is seconds long, as for builds 176-186. The seal's own requests hold one segment a video (its line-ups; tested); the
+  render's acquisition is unchanged (only the chosen clips). THE PROOF, free, on build 192's own nine candidates
+  (/home/ultron/pp_m1_out/episodes/proof_lock_windows_b192_20261208T210037Z/WINDOWS.md): Total window seconds: as requested 5257.5 s; corrected 128.7 s; the corrected screen's longest window 19.4 s.
+- Only this run's requests: the 3 Dec request lines in lockcheck.log were served on 3 Dec (the log has times without
+  dates; the result and done/ files are dated 3 Dec 15:34-15:35 ET); today's service served none, its own queue was
+  empty. Guard added anyway: start moves any request left in the service's own queue to requests/stale_<stamp>/ (kept)
+  before the service starts, and a precondition refuses a launch while one remains.
+- Tests (75c268407): tests/m1 125 passed (18 subtests); with the lock and ruling-105 suites 192 passed.
+- The editor's pick of build 192 is not reused: an episode asks a fresh pick on the pool as read at its start (the
+  router serves a recorded answer only to the same words, and the read's clock is in them).
+- Next: build 193, episode 1 (attempt 4), the one command, $5.00 ceiling for the spend day (room $4.7249).
+
+(The previous line 1: FAILED: acceptance episode 1 not delivered yet (0 of 3): build 190 INFRASTRUCTURE FAILURE (the lock pre-check DECODER lockstep, stopped by the execution owner), build 191 EDITORIAL ABSTENTION (four line-ups refused, $1.48); the execution owner's corrections A-D, the lockstep guard and the record E c...)
 
 ## ACCEPTANCE: THE CORRECTIONS AFTER BUILDS 190 AND 191 (the execution owner's order of 3 Dec 2026; done 8 Dec 2026 15:10 ET)
 - The session: signed out 3 Dec about 02:15 ET before committing; the execution owner committed its episode mode
