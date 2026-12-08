@@ -202,7 +202,9 @@ class TheEpisode(unittest.TestCase):
         fake, ep = self.go({24: [lineup("S1", ["a", "b", "c"])], 48: [lineup("S1", ["a", "b", "c"])]},
                            {24: {"decision": "choose", "choices": [choice("S1", ["a", "b", "c"]),
                                                                    choice("S1", ["a", "c", "b"])]}})
-        self.assertEqual(fake.excludes[24], {"keys": [], "notes": [], "moments": []})
+        self.assertEqual({k: v for k, v in fake.excludes[24].items() if k != "delivered"},
+                         {"keys": [], "notes": [], "moments": []})
+        self.assertIsInstance(fake.excludes[24]["delivered"], list)            # the editor is shown what was delivered
         self.assertEqual(fake.excludes[48]["keys"], [["S1", "a", ["b", "c"]], ["S1", "a", ["b", "c"]]])
         self.assertEqual(len(fake.excludes[48]["notes"]), 2)
         self.assertIn("refused at clips", fake.excludes[48]["notes"][0])

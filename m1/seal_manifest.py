@@ -59,6 +59,7 @@ MAX_ALTERNATES = 2
 PASS, FAIL, UNMEASURED = "PASS", "FAIL", "UNMEASURED"
 OUT_ROOT = "/home/ultron/pp_m1_out"
 PIN_NAME = "MOMENTS_PIN_M1.json"
+PROOF_PIN_NAME = "PROOF_PIN_M1.json"         # an offline proof's pin (the launcher and the render read PIN_NAME only)
 JOIN_NAMES = ("hook -> clip_01", "clip_01 -> clip_02", "clip_02 -> clip_03", "clip_03 -> clip_04")
 RENDER_MARGIN_H = 1.5      # the render checks every age again on ITS clock (check_pin_only's window; pinned.py's 24 h for
 #   a time-sensitive clip), after this build (its share of the launch: at most 52 min): a clip must pass at +1.5 h
@@ -555,7 +556,7 @@ class Run:
         self.rec["screen_lock_requests"] = [
             [{"key": k, "video_id": alive[k]["video_id"], "start": alive[k]["start"], "end": alive[k]["end"]}
              for k in g] for g in groups]
-        heard = {}
+        heard, lockrow = {}, {}
         with ThreadPoolExecutor(max_workers=max(1, len(groups))) as ex:
             got = list(ex.map(lambda g: (g, self.lock([alive[k] for k in g])), groups))
         for g, (rows, pre) in got:
@@ -569,6 +570,7 @@ class Run:
                 else:
                     cm = PK.heard(alive[k], rows[n]) if v == "adopt" else None
                     heard[k] = cm if cm is not None else alive[k]
+                    lockrow[k] = rows[n]
                     out[k]["lock"] = v
 
         def step_a(k):
@@ -584,6 +586,22 @@ class Run:
                                   stage="step A, first family", why=f"{f}" if f else "no verdict")
                 else:
                     out[k].update(status=PASS, stage="screen", step_a_backend=a.get("backend"))
+
+        def listen(k):                               # the execution owner, 8 Dec (build 194: two spans not cuttable
+            t = PK.lv2_settled(PK.truth_for(self.router, heard[k], self.work_dir, self.tru),   # at the full seal):
+                               (lockrow.get(k) or {}).get("verdict"))   # the second listen's CUTTABLE, as ask_clip
+            return k, t                                                 # asks it, before any costlier check
+        passed = [k for k in heard if out[k]["status"] == PASS]
+        with ThreadPoolExecutor(max_workers=max(1, min(8, len(passed)))) as ex:
+            for k, t in ex.map(listen, passed):
+                edges = t.get("edges") or {}
+                out[k]["second_listen"] = {"ok": t.get("ok"), "cuttable": edges.get("cuttable"), "error": t.get("error")}
+                if t.get("error"):
+                    out[k].update(status=UNMEASURED, stage="the second listen", why=str(t["error"])[:300])
+                elif not t.get("ok") or edges.get("cuttable") is not True:
+                    out[k].update(status=FAIL, stage="the second listen", why=(
+                        f"ok {t.get('ok')}, cuttable {edges.get('cuttable')}: in: {(edges.get('in') or {}).get('why')}"
+                        f"; out: {(edges.get('out') or {}).get('why')}")[:400])
         self.rec["screen"] = out
         return out
 
@@ -1139,8 +1157,11 @@ def main(argv=None):
             VP.save_cache(run.caches["visual"], run.vcache)
         with open(os.path.join(out_dir, "M1_PLAN.json"), "w") as f:
             json.dump(plan_of(pk, man), f, indent=1, ensure_ascii=False)
-        if a.proof_clock:                                      # STEP 5: a proof never seals
-            raise Stop("INDETERMINATE", "proof", "an offline proof (--proof-clock) never seals")
+        if a.proof_clock:                                      # STEP 5: a proof never seals; since 8 Dec (the
+            proof_pin, _ = PPN.write_pin(pk, os.path.basename(out_dir), out_dir, name=PROOF_PIN_NAME)   # execution
+            rec["proof_pin"] = proof_pin                       # owner's free replay) the pin it reached is written
+            raise Stop("INDETERMINATE", "proof", f"an offline proof (--proof-clock) never seals: the pin it reached is "
+                                                 f"written as {PROOF_PIN_NAME}, never a deliverable")
         pin_path, pin = PPN.write_pin(pk, os.path.basename(out_dir), out_dir, name=PIN_NAME)
         rec["pin"] = {"path": pin_path, "story_id": pin["story_id"],
                       "package_sha256": pin["moments_package"]["package_sha256"],

@@ -486,7 +486,9 @@
     "anthropic:claude-opus-5-5"
    ],
    "visual_check": [
-    "xai_vision:grok-4.7"
+    "xai_vision:grok-4.7",
+    "heimdall:qwen/qwen3.8-27b",
+    "heimdall:nvidia/nemotron-3.5-super-vl"
    ]
   },
   "plan_b_note": "RULING 87: while pipeline/heimdall_health.py says Heimdall is down (no family answered a verdict or writer call inside its deadline for 15 minutes running), these roles run on these chains: Grok mainly, then any other outside key that answers (Gemini's fenced key; OpenAI and Anthropic only when a call shows they have credit: they are tried, never assumed). Back to the mode's chains when the probe has answered 3 times in a row.",

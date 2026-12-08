@@ -693,7 +693,17 @@ def launch_episode(o, build_no, deadline_s, t0=None, episode_no=None, windows=EP
     o.window = (t0, None)
     pins = EP.delivered_pins(LO.DELIVERED, REPO)
     ep["delivered_pins"] = pins
-    refused = {"keys": [], "notes": [], "moments": EP.recorded_refusals()}   # C: recorded answers first (free)
+    if not o.dry:                                     # ruling 87's own probe when the health reads plan_b (build
+        hp = os.path.join(ep_dir, "heimdall_probe.log")  # 194: a stale plan_b narrowed vision to one back-end)
+        o.do(["timeout", "--signal=TERM", "--kill-after=10", "600", "python3", "-B", "m1/tools/heimdall_probe.py"],
+             env=build_env(o, p, run_name, windows[0]), timeout=600, log=hp,
+             what="the Heimdall health check: ruling 87's probe when it reads plan_b (free)")
+        try:
+            ep["heimdall_health"] = [x.strip() for x in open(hp) if x.startswith(("HEIMDALL", "  probe"))]
+        except OSError:
+            ep["heimdall_health"] = None
+    refused = {"keys": [], "notes": [], "moments": EP.recorded_refusals(),    # C: recorded answers first (free)
+               "delivered": EP.delivered_stories(pins)}                        # what the owner has already had
     ep["recorded_refusals"] = len(refused["moments"])
     ep["screens"], ep["fallbacks"] = [], []
     seals, short = 0, None

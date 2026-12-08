@@ -866,6 +866,8 @@ class Router:
         # its deadline twice in a row, or runs past twice the cap it was sent, is skipped by every list for 30 minutes
         # (live calls only: a recorded reply, replay, probes and shadow calls never touch it)
         self.breakers, self.breaker_events = breakers, []
+        import threading as _th                   # build 194 (8 Dec 2026): a breaker trial this router's own call holds
+        self._own_trials, self._trial_lock = {}, _th.Lock()   # makes its other calls WAIT for it, not lose their clip
         # RULING 100 (12:16 Nov 14): the per-(model, verdict type) deadlines (pipeline/deadline_table.py's table)
         self.deadlines = deadlines
         if self.routing == "heimdall_first":      # RULING 85: the two-family rule is kept INSIDE Heimdall, so each of
@@ -1365,13 +1367,22 @@ class Router:
         if not self._breaker_live(role):
             return None
         import circuit_breaker as CB
+        hold = deadline_s + 60.0 if _num(deadline_s) else None
         try:
-            ok, why = CB.allow(name, self.breakers, hold_s=deadline_s + 60.0 if _num(deadline_s) else None)
+            ok, why = CB.allow(name, self.breakers, hold_s=hold)
+            ev = self._own_trials.get(name) if not ok and "trial call is in flight" in str(why) else None
+            if ev is not None:                        # build 194: the trial in flight is THIS router's own call (a
+                ev.wait(timeout=min(hold or CB.TRIAL_HOLD_S, CB.TRIAL_HOLD_S))   # parallel clip's): its answer
+                ok, why = CB.allow(name, self.breakers, hold_s=hold)            # decides, never a lost clip
         except (CB.BreakerUnreadable, OSError) as e:
             n = f"RULING 99: the circuit breaker's state cannot be read, so it skips nothing: {e}"
             if n not in self.notices:
                 self.notices.append(n)
             return None
+        if ok and why == "trial":
+            import threading as _th
+            with self._trial_lock:
+                self._own_trials[name] = _th.Event()
         return None if ok else why
 
     def breaker_open(self, name):
@@ -1393,6 +1404,11 @@ class Router:
             if n not in self.notices:
                 self.notices.append(n)
             return
+        finally:
+            with self._trial_lock:                    # this router's own trial has its outcome: its waiters go on
+                own = self._own_trials.pop(name, None)
+            if own is not None:
+                own.set()
         if ev:
             self.breaker_events.append(ev)
             self._log_slow(dict(ev, role=role))

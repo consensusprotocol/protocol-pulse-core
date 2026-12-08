@@ -363,6 +363,12 @@ def prompt_of(lu, cands, cuts, rankpos, exclude=None):
             parts.append(f"  #{c['n']}: {by_cut[c['hook']]}, then {' and '.join(by_cut[x] for x in c['support'])} "
                          f"({c['seconds']} s of clips, about {c['seconds'] + tail:.0f} s with no closing line); "
                          f"alternates {alt_s}")
+    done = (exclude or {}).get("delivered") or []
+    if done:
+        parts += ["", "ALREADY DELIVERED TO THE OWNER (most recent first; a different current story is usually worth "
+                      "more when one has passing material):"]
+        parts += [f"- {x.get('at')}: \"{x.get('title')}\"" + (f" ({str(x.get('caption'))[:140]})" if x.get("caption")
+                                                               else "") for x in done]
     moments, notes = refused_lines(exclude)
     if moments:
         parts += ["", "MOMENTS THE CHECKS ALREADY REFUSED (left out of every line-up above, every span of them too):"]

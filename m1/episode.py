@@ -50,6 +50,24 @@ def delivered_pins(lean_delivered, repo):
     return keep
 
 
+def delivered_stories(pins, limit=8):
+    """The episodes already delivered (the execution owner, 8 Dec: the editor is shown them, so ordinary judgment can
+    prefer a different current story; never a rule) -> [{"title", "caption", "at"}], most recent first, from each
+    delivered pin's own sealed title and caption (pins m1 never sealed, lean_ops.DELIVERED's of November, included)."""
+    out = []
+    for pth in pins:
+        try:
+            with open(pth) as f:
+                pin = json.load(f)
+        except (OSError, ValueError):
+            continue
+        mp = pin.get("moments_package") or {}
+        out.append({"title": mp.get("title") or pin.get("headline"), "caption": mp.get("caption"),
+                    "at": str(pin.get("approved_at") or "")[:10]})
+    out.sort(key=lambda x: x["at"], reverse=True)
+    return out[:limit]
+
+
 def read_delivered(path=None):
     path = path or DELIVERED_FILE                   # read at call time (a default argument would bind the real file)
     try:

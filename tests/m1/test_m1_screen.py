@@ -53,6 +53,21 @@ class TheScreen(unittest.TestCase):
         self.assertEqual(run.rec["screen"], got)
         self.assertEqual(run.rec["lineups"], [])                   # no line-up was ever built: nothing sealed
 
+    def test_a_span_the_second_listen_cannot_cut_fails_at_the_screen_and_nothing_more_is_asked(self):
+        w = T.World()
+        real = w.truth
+
+        def truth(router, m, work_dir, cache):
+            t = real(router, m, work_dir, cache)
+            return dict(t, edges={"cuttable": m["moment_id"] != "c2", "in": {"why": "the recogniser runs on into the "
+                                                                                    "clip"}, "out": {"why": "ok"}})
+        w.truth = truth
+        got, run, calls = self.screen(w)
+        st = {x["moment_id"]: (x["status"], x["stage"]) for x in got.values()}
+        self.assertEqual(st["c2"], ("FAIL", "the second listen"))
+        self.assertEqual(st["c1"][0], "PASS")
+        self.assertEqual(w.asked["visual"], [])
+
     def test_an_unanswered_lock_is_unmeasured_never_a_pass(self):
         w = T.World(lock={"c2": "error"})
         got, run, calls = self.screen(w)
