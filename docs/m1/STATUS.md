@@ -1,4 +1,76 @@
-FAILED: acceptance episode 1 not delivered yet (0 of 3): build 195 stopped by the execution owner for spend room (17:18 ET, in its free enumeration, nothing paid: not an editorial result); no live launch before the new spend day (21:10 ET) and before the free end-to-end replay of builds 192, 194 and 195 passes
+FAILED: acceptance episode 1 not delivered yet (0 of 3): no launch since build 195 (stopped 17:18 ET for spend room); the free replay of builds 192, 194 and today's pool passed (the mode's logic held on recorded answers; the one defect it found is fixed, 3d044915e); ONE launch of episode 1 as build 196 at or after 21:10 ET
+
+## ACCEPTANCE: THE ORDER OF 8 Dec 17:20 ET, DONE BEFORE ANY LAUNCH (8 Dec 2026 18:13 ET)
+THE PLAN, in the order given: (1) build 195 stopped and recorded (above); (2) no live launch before 21:10 ET; (3) the free
+replay, its findings fixed with a test each; (4) cuttability before the editor; (5) the vision breaker; (6) the delivered
+stories shown to the editor; (7) ONE launch of episode 1 (build 196) at or after 21:10 ET, $5.00, this section first.
+
+STEP 3, THE FREE REPLAY (m1/tools/replay_episode.py, b5d1394a6): the CURRENT launch_episode loop with an offline
+executor: the recorded enumerations; the editor's RECORDED answers put to the current rules (a stand-in, named so, where
+none exists: today's pool); the REAL seal driver for the screen and the seal at each window's recorded clock, every socket
+blocked, an empty spend ledger (no unrecorded paid call can even be tried), the lock's answers on file only; the render
+never run. Run from a scratch copy (its own breaker and Heimdall-health files; the 2,249 recorded answers copied in).
+Nothing was paid. Outputs: /home/ultron/pp_m1_out/replays/20261208T223151Z/ (192 134 s, 194 719 s, today 693 s) and, after the
+fix, /home/ultron/pp_m1_out/replays/20261208T230047Z_3d044915e/b194.
+- Build 192, 12 h (Yahoo Finance d8dfa032 / What Bitcoin Did 14909da0 / TFTC cd3f56b0): the recorded choice still stands
+  under the current rules (4 line-ups shown, 68 without distinct alternates). A correct mode screens it: every one of the
+  nine candidates needs a LIVE lock answer (192's own screen never got one: the oversized windows), then step A, the
+  second listen and the full seal's paid checks. Nothing on record decides it.
+- Build 194, 12 h (What Bitcoin Did a2e4b273 / Simply Bitcoin 8fd4a098 / Yahoo d8dfa032): the screen passes the opener's
+  alternates 4cb624ef and 51f80353 on recorded answers and refuses 76df3dcb (step A, REFERENT_OUTSIDE, recorded); the
+  seal's line-up (4cb624ef, 8fd4a098, d8dfa032) gets recorded lock answers (pass, pass, adopt) and recorded per-clip
+  checks: 4cb624ef refused by the vision check (a burned-in bug the 9:16 crop would cut mid-word), d8dfa032 by step A
+  (REFERENT_OUTSIDE), 8fd4a098 passes every per-clip check on record; the same choice once more, without the two,
+  meets spans never asked: needs LIVE lock answers (IGEM3SCdpUI, uJzmtGeMXzM, 1iR3x5LFGKY, oR7q_AmvFq4 spans).
+- Build 194, 24 h (What Bitcoin Did 14909da0 / TFTC 5fd4b417 / Yahoo 7f688766): the screen refuses, all on record and
+  before any seal: the opener (the second listen: not cuttable), five clip candidates (step A: REFERENT_OUTSIDE,
+  CONDITION_OUTSIDE) and one held by the lock (ruling 143 (3): 'scp'/'secp'); clip_02 is filled from the same story.
+  THE ONE DEFECT THE REPLAY FOUND: the fillers were What Bitcoin Did cuts while the opener's ALTERNATE was What Bitcoin
+  Did (had the opener fallen to it, the seal's line-up rules would refuse). Fixed in 3d044915e (a filler never shares a
+  video with any candidate of another slot, nor a channel with the other clip's candidates; an opener candidate's channel
+  only with the supply exception), test and mutant. Re-run: the fill takes 09983501, the second screen refuses it and
+  24c7c06f on recorded step A answers, and the choice dies at the screen, before any seal (it cost a full seal before).
+- Today's pool (no recorded editor answer: stand-ins): 12 h 8 line-ups shown, 24 h 14; every candidate needs LIVE answers
+  (none was ever asked); the mechanics ran (refusals excluded: 32 known; distinct alternates; per-moment lock requests).
+- What a free replay cannot reach, stated plainly: the lock answers a request from its file only when every span in it
+  was asked before (one new span sends the whole request again, and offline nothing answers it); and every paid check
+  on a span never asked (step A, the second listen, the out edge, exclusion, vision, the hook rating) and every line-up
+  check (step A's second family, stand-alone, the blind clips-alone verdict, the lines, coherence).
+
+STEP 4, CUTTABILITY: build 194's "not cuttable" was the SECOND LISTEN's CUTTABLE (ruling C / 7: the paid Scribe
+recogniser's word timing at the edges), judged after the lock had passed both spans; the render's own cut placement is
+acoustic (it needs the source audio) and the lock service judges it, free in money, first in the screen. No transcript
+in hand predicts the second recogniser (the mined moments are whole sentences on the first one). So: recorded lock and
+second-listen refusals exclude their moments before the editor; the screen now asks the second listen (about $0.0074 a
+span, recorded by the audio's sha256 so the seal's own ask is free) before any costlier check (ad6e3f0e2). On today's
+pools (build 194's, 32 recorded refusals): 12 h 134 candidate cuts, the recorded second-listen verdicts remove 4, the
+lock holds 18, all recorded refusals 45 (line-up keys 16,816 -> 519); 24 h 150 cuts: 4, 18, 45 (19,094 -> 1,034).
+
+STEP 5, THE VISION BREAKER: what was stale and why: (a) xai_vision:grok-4.7's breaker opened 3 Dec 20:01Z on a runaway
+answer (31,337 tokens against 8,000) for 30 minutes; no vision call came for five days, so its one trial was still due on
+8 Dec; build 194's first vision call took it and the same seal's parallel calls were refused ("its one trial call is in
+flight"); (b) the builder's Heimdall health read plan_b from 16:35:56 ET: a deepseek failure of 3 Dec 20:09Z started its
+clock and nothing answered or probed for five days ("no answer of any kind for 7286 minutes"); under plan_b the vision
+chain was xai_vision alone, and no Heimdall verdict is asked there, so no probe ever starts. Now (ad6e3f0e2): a call
+whose breaker trial is held by its OWN router waits for the trial's answer instead of losing its clip (a trial held by
+another run is still refused at once); plan_b's vision chain lists the Heimdall vision models the router already has
+(qwen3.8-27b, nemotron-3.5-super-vl): no new vendor; the episode's start runs ruling 87's own probe when the health
+reads plan_b (m1/tools/heimdall_probe.py: three answers in a row return heimdall_first). Tests: a real breaker file.
+
+STEP 6: the editor is shown story size and recency (since 491c88311) and, now, the episodes already delivered, most
+recent first (2 Dec "Breaking RSA is not breaking Bitcoin", the quantum story, then the six of 12-13 Nov): its own
+judgment may prefer a different current story; no rule.
+
+TESTS (3d044915e): tests/m1 135 passed (18 subtests); with the lock and ruling-105 suites 202; tests/package/
+test_ledger_router.py and test_medley.py 270 (the router's breaker change). Mutants killed: no own-trial wait; the
+screen without the second listen; the filler checking picks only. Commits: ad6e3f0e2, b5d1394a6, 3d044915e.
+
+STEP 7, THE LAUNCH (not yet): at or after 21:10 ET (the spend day of 8 Dec, $5.00, nothing spent), ONE command:
+`python3 -B m1/launch.py episode --build-no 196 --episode-no 1 --ceiling-usd 5.00 --deadline-s 12600 --telegram`. Its
+start: the preflight (lockstep, queue, production), the Heimdall probe; then the line-ups, the editor (openai:gpt-6.1-sol,
+gemini the fallback), the screen (lock per moment, step A, the second listen), the seal, the render, the delivery.
+
+(The previous line 1: FAILED: acceptance episode 1 not delivered yet (0 of 3): build 195 stopped by the execution owner for spend room (17:18 ET, in its free enumeration, nothing paid: not an editorial result); no live launch before the new spend day (21:10 ET) and before the free end-to-end replay of builds 192, 194 and...)
 
 ## ACCEPTANCE: BUILD 195 STOPPED; THE EXECUTION OWNER'S ORDER OF 8 Dec 17:20 ET (8 Dec 2026 17:19 ET)
 - Build 195 (episode 1, attempt 6), launched 17:16:57 ET on pp-m1 569884a5d, was stopped by SIGTERM at 17:18:36 ET on
