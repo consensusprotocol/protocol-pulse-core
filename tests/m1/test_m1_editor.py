@@ -192,5 +192,79 @@ class TheEditor(unittest.TestCase):
         self.assertEqual([len(s["alternates"]) for s in m["slots"]], [1, 1, 1])
 
 
+CH2 = {"h1": ("Chan A", "vA", "h1", 0, 13), "h2": ("Chan A", "vA2", "h2", 0, 13),
+       "c1": ("Chan B", "vB", "m1", 0, 13), "c1x": ("Chan B", "vB", "m1", 0, 15),       # c1x: c1's moment, longer
+       "c1y": ("Chan B", "vB", "mY", 5, 12),                                             # c1y: another moment, overlaps
+       "c2": ("Chan C", "vC", "c2", 0, 13), "c3": ("Chan D", "vD", "c3", 0, 13), "c4": ("Chan G", "vG", "c4", 0, 13),
+       "c5": ("Chan H", "vH", "c5", 0, 13), "c6": ("Chan B", "vB2", "m6", 0, 13)}      # c6: the pick's channel
+ORDERS2 = [("h1", "c1", "c2"), ("h2", "c1", "c2"), ("h1", "c1x", "c2"), ("h1", "c1y", "c2"), ("h1", "c4", "c2"),
+           ("h1", "c3", "c2"), ("h1", "c6", "c2"), ("h1", "c1", "c5"), ("h1", "c1", "c3"), ("h2", "c3", "c2"),
+           ("h1", "c3", "c5")]
+
+
+def enumeration2(orders=ORDERS2):
+    def clip2(cid):
+        ch, v, src, a, b = CH2[cid]
+        return {"id": cid, "source": src, "spec": {"moment_id": src, "text": cid}, "channel": ch, "video": v,
+                "start": float(a), "end": float(b), "age_h": 5.0, "s": 13.0, "text": f"words of {cid}"}
+    return {"clock": "2026-12-03T06:30:00+00:00", "window_h": 24, "tail_s": 14.3, "lineups": [
+        {"story": "S1", "headline": "A story", "ids": list(o), "channels": 3, "seconds": 39.0, "no_line_ok": False,
+         "oldest_h": 5.0, "rank": 10, "clips": [clip2(x) for x in o]} for o in orders]}
+
+
+class TheCorrections(unittest.TestCase):
+    """The execution owner, 3 Dec 2026 (after build 191): A, a refused cut, its moment and every overlapping span are
+    never shown or offered again; B, an alternate is another moment (never the pick's, one cut a moment, a channel
+    other than the pick's first) and two are asked a slot."""
+
+    def cand(self, cands, hook, support):
+        return next(c for c in cands if c["hook"] == hook and set(c["support"]) == set(support))
+
+    def test_b_an_alternate_is_never_the_picks_own_moment_one_a_moment_other_channels_first(self):
+        cands, cuts, sets, rankpos, _ = ED.ranked_candidates(enumeration2())
+        c = self.cand(cands, "h1", ["c1", "c2"])
+        self.assertNotIn("c1x", c["alts"]["c1"])                    # the same moment, a longer span
+        self.assertNotIn("c1y", c["alts"]["c1"])                    # another moment, but its span overlaps the pick
+        self.assertEqual(c["alts"]["c1"][-1], "c6")                 # the pick's own channel comes last
+        self.assertEqual(set(c["alts"]["c1"]), {"c4", "c3", "c6"})
+
+    def test_a_a_refused_moment_and_its_overlapping_spans_are_never_shown_or_offered(self):
+        plain, *_ = ED.ranked_candidates(enumeration2())
+        c = self.cand(plain, "h1", ["c3", "c2"])
+        self.assertTrue({"c1y"} & set(c["alts"]["c3"]) and {"c1", "c1x"} & set(c["alts"]["c3"]))
+        ex = {"moments": [{"cut": "c1", "source": "m1", "video": "vB", "start": 0.0, "end": 13.0, "check": "step A"}]}
+        cands, *_ = ED.ranked_candidates(enumeration2(), ex)
+        gone = {"c1", "c1x", "c1y"}
+        for c in cands:
+            self.assertFalse(gone & ({c["hook"], *c["support"]} | {y for v in c["alts"].values() for y in v}), c)
+        self.assertEqual(self.cand(cands, "h1", ["c3", "c2"])["alts"]["c3"], ["c4", "c6"])
+
+    def test_b_two_alternates_a_slot_when_two_are_listed(self):
+        lu = enumeration2()
+        cands, cuts, sets, rankpos, _ = ED.ranked_candidates(lu)
+        prompt, labels, alts = ED.prompt_of(lu, cands, cuts, rankpos, {})
+        c = self.cand(cands, "h1", ["c1", "c2"])
+        lab = {v: k for k, v in labels.items()}
+        one = alts[c["n"]]["c1" if "c1" in alts[c["n"]] else lab["c1"]][:1]
+        ch = {"lineup": c["n"], "order": [lab["c1"], lab["c2"]], "alternates": {lab["c1"]: one},
+              "closing": ["A closing line of more than eight words for this test."], "title": "T", "caption": "C",
+              "why": "w"}
+        got, why = ED.check_choice(ch, cands, labels, alts, 24, ED.EDITORS["openai:gpt-6.1-sol"])
+        self.assertIsNone(why)
+        self.assertEqual(len(got["slots"][1]["alternates"]), 2)
+        self.assertNotIn("c1x", got["slots"][1]["alternates"])
+
+    def test_the_prompt_names_what_was_refused_and_each_storys_size(self):
+        lu = dict(enumeration2(), stories={"S1": {"moments_in_pool": 9, "channels_in_pool": 6, "lineups": 11,
+                                                   "generated_at": "2026-12-03T05:30:00+00:00"}})
+        ex = {"moments": [{"cut": "c1", "source": "m1", "video": "vB", "start": 0.0, "end": 13.0, "channel": "Chan B",
+                           "text": "a host's question", "check": "step A, first family", "why": "NOT_OWN_SINCERE"}]}
+        cands, cuts, sets, rankpos, _ = ED.ranked_candidates(lu, ex)
+        prompt, labels, alts = ED.prompt_of(lu, cands, cuts, rankpos, ex)
+        self.assertIn("9 moments from 6 channels, 11 line-ups land the runtime", prompt)
+        self.assertIn("1.0 h older than this read", prompt)
+        self.assertIn("a host's question\" refused at step A, first family: NOT_OWN_SINCERE", prompt)
+
+
 if __name__ == "__main__":
     unittest.main()

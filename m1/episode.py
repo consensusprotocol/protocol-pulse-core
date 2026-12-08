@@ -25,7 +25,14 @@ ACCEPTANCE_ORDER = ("PBX 3 Dec 2026 00:59 ET (acceptance, the execution owner's 
 ACCEPTANCE_MAX_ATTEMPTS = 9       # the acceptance's own attempts (the m1 campaign had its 14 by 2 Dec 23:55 ET)
 ACCEPTANCE_DAY_USD = 5.00         # the owner: "$5 per day, inclusive of retries"
 MAX_SEALS = 4                     # seal attempts inside one episode (each line-up a seal; recorded answers reused)
+MAX_SCREENS = 8                   # shortlist screens inside one episode (the lock and step A only: cheap, then a seal)
 SEAL_NEED_S = 900                 # a seal's share: the 2 Dec seals took 62-712 s (builds 176-183)
+SEAL_ROOT = "/home/ultron/pp_m1_out"
+RULES_SINCE = "2026-12-02T23:29:00+00:00"   # the seal's decisions as they stand: pp-m1 e15bb469e (the owner's 18:25 ET
+#   ruling, committed 18:29 ET 2 Dec); a refusal recorded before it is not read as today's answer
+RUNTIME_FLOOR_S = 44.3            # the owner, 2 Dec (ruling 148 (1)): 44.3-60 s ships with the runtime flag; under it no
+SUPPLY_WORDS = ("the owner, PBX 3 Dec 2026 00:59 ET: \"Prefer three independent channels, but use two or one when the "
+                "material and host commentary justify it\"")
 CLOSE_AS = {DELIVERED: "DELIVERED", ABSTENTION: "EDITORIAL_ABSTENTION"}    # the campaign's words (never a failure)
 ORANGE_HEART = "\U0001F9E1"
 
@@ -85,6 +92,170 @@ def classify_seal(result):
     if o == "HARD_REJECTED":
         return "refused"
     return "infrastructure"
+
+
+def _check_of(c):
+    """A refused seal candidate's failing check, in the seal's own order (ask_clip) -> (check, why)."""
+    ch = c.get("checks") or {}
+    a = ch.get("step_a_first") or {}
+    if a.get("fails"):
+        return "step A, first family", f"{a.get('backend')}: {a.get('fails')}"
+    sl = ch.get("second_listen") or {}
+    if ch.get("second_listen") and (not sl.get("ok") or ch.get("cuttable") is not True):
+        return "the second listen", f"ok {sl.get('ok')}, cuttable {ch.get('cuttable')}, {sl.get('disagree')}"
+    oe = ch.get("out_edge") or {}
+    if oe.get("refused"):
+        return "the out edge", f"{oe.get('refused')}"
+    ex = ch.get("exclusion") or {}
+    if ex and ex.get("verdict") not in (None, "keep"):
+        return "the exclusion screen", f"{ex.get('verdict')}: {ex.get('why')}"
+    vi = ch.get("visual") or {}
+    if vi.get("block"):
+        return "the visual check", f"{vi.get('block')}"
+    hk = ch.get("hook") or {}
+    if hk:
+        return "the hook", f"onset {(hk.get('onset') or {}).get('why')}, rating {(hk.get('rating') or {}).get('why')}"
+    return "a check", "refused (the seal's record names no single check)"
+
+
+def refusals_of(d):
+    """Every cut one seal or screen folder REFUSED with an answer -> [{cut, source, video, start, end, channel, text,
+    check, why, at}]: a seal candidate whose status is FAIL (the failing check, ask_clip's order), a span its lock HELD,
+    a screen candidate whose status is FAIL. UNMEASURED (no answer) and the free rules (the pool's own, asked again
+    every time) are never refusals here."""
+    out = []
+    try:
+        with open(os.path.join(d, "M1_RECORD.json")) as f:
+            rec = json.load(f)
+    except (OSError, ValueError, TypeError):
+        return out
+    run, at = rec.get("run") or {}, rec.get("now")
+    spans = {}
+    for lk in run.get("lock") or []:
+        for mid, sg in zip(lk.get("lineup") or [], lk.get("segments") or []):
+            spans.setdefault(mid, sg)
+            if sg.get("verdict") == "hold":
+                out.append({"cut": mid, "source": None, "video": sg.get("video_id"), "start": sg.get("start"),
+                            "end": sg.get("end"), "check": "the render's lock", "why": f"hold: {sg.get('why')}",
+                            "at": at, "seal": os.path.basename(d)})
+    cands = run.get("candidates") or {}
+    for c in cands.values():
+        if c.get("status") == "FAIL" and c.get("moment_id"):
+            chk, why = _check_of(c)
+            sg = spans.get(c["moment_id"]) or {}
+            out.append({"cut": c["moment_id"], "source": (c.get("spec") or {}).get("moment_id"),
+                        "video": sg.get("video_id"), "start": sg.get("start"), "end": sg.get("end"),
+                        "channel": (c.get("spec") or {}).get("channel"), "text": (c.get("spec") or {}).get("text"),
+                        "check": chk, "why": why, "at": at, "seal": os.path.basename(d)})
+    texts = {c.get("moment_id"): c.get("spec") or {} for c in cands.values()}
+    for x in out:                                           # a lock hold's source and words from the candidate's spec
+        sp = texts.get(x["cut"]) or {}
+        x["source"] = x["source"] or sp.get("moment_id")
+        x["channel"] = x.get("channel") or sp.get("channel")
+        x["text"] = x.get("text") or sp.get("text")
+    try:
+        with open(os.path.join(d, "SCREEN.json")) as f:
+            scr = json.load(f).get("candidates") or {}
+    except (OSError, ValueError, TypeError):
+        scr = {}
+    for x in scr.values():
+        if x.get("status") == "FAIL" and x.get("stage") != "free rules":
+            out.append({"cut": x.get("moment_id"), "source": x.get("source"), "video": x.get("video_id"),
+                        "start": x.get("start"), "end": x.get("end"), "channel": x.get("channel"),
+                        "text": (texts.get(x.get("moment_id")) or {}).get("text"), "check": x.get("stage"),
+                        "why": x.get("why"), "at": at, "seal": os.path.basename(d)})
+    return out
+
+
+def recorded_refusals(root=SEAL_ROOT, since=RULES_SINCE):
+    """C (the execution owner, 3 Dec: "Where a check's answer for a cut is already recorded (step A, lock), filter
+    those cuts out BEFORE the editor is asked"): the refusals of every m1 seal and screen folder clocked under the
+    seal's present rules -> refusals_of entries, oldest first."""
+    import glob
+    out = []
+    for d in sorted(glob.glob(os.path.join(root, "seal_*")) + glob.glob(os.path.join(root, "screen_*"))):
+        try:
+            with open(os.path.join(d, "M1_RECORD.json")) as f:
+                now = json.load(f).get("now")
+        except (OSError, ValueError):
+            continue
+        try:
+            if datetime.fromisoformat(str(now).replace("Z", "+00:00")) < datetime.fromisoformat(since):
+                continue
+        except ValueError:
+            continue
+        out += refusals_of(d)
+    return out
+
+
+def screened(choice, screen):
+    """A screen's answers on one choice -> (the choice's slots with the passing candidates first, then the unmeasured
+    ones, each slot at most a pick and two alternates; [the slot indexes left with none]). A refused candidate never
+    stays (the seal would refuse it again: nothing is paid twice)."""
+    cands = screen.get("candidates") or {}
+    slots, empty = [], []
+    for i, s in enumerate(choice["slots"]):
+        ids = [s["pick"]] + list(s.get("alternates") or [])
+        st = [(cands.get(f"{i}.{j}") or {}).get("status") for j in range(len(ids))]
+        keep = [x for x, t in zip(ids, st) if t == "PASS"] + [x for x, t in zip(ids, st) if t == "UNMEASURED"]
+        if not keep:
+            empty.append(i)
+            slots.append({"pick": None, "alternates": []})
+        else:
+            slots.append({"pick": keep[0], "alternates": keep[1:3]})
+    return slots, empty
+
+
+def cut_index(lu):
+    """Every cut of one enumeration: its stories' playable cuts and its line-ups' clips -> {id: cut}."""
+    out = {}
+    for st in (lu.get("stories") or {}).values():
+        for c in st.get("playable") or []:
+            out.setdefault(c["id"], c)
+    for x in lu.get("lineups") or []:
+        for c in x["clips"]:
+            out[c["id"]] = c
+    return out
+
+
+def fillers(lu, story, slots, i, refused_idx, limit=3):
+    """B (the execution owner, 3 Dec: "when a supporting slot has no passing alternate, fall back to the same story with
+    the remaining clips (two channels, or one ...)"): slot i (a supporting slot) filled from the story's other playable
+    cuts (m1/lineups.py's stories[story].playable): never a refused cut, moment or span; never another slot's moment or
+    video; never the other supporting pick's channel (the release's edl_rules R5, fail closed: two clips from two
+    channels, so never one channel); a third channel first, then the opener's (two channels: the supply exception);
+    the clips' seconds kept between the owner's floor and the enumerator's band; the enumerator's order within each.
+    -> [cut], at most `limit`."""
+    from m1 import editor as ED
+    st = (lu.get("stories") or {}).get(story) or {}
+    play = st.get("playable") or []
+    by = cut_index(lu)
+    others = [slots[k]["pick"] for k in range(len(slots)) if k != i and slots[k]["pick"]]
+    oc = [by[x] for x in others if x in by]
+    if len(oc) != len(others):
+        return []
+    opener = by.get(slots[0]["pick"])
+    sup_other = [c for k, c in zip([k for k in range(len(slots)) if k != i and slots[k]["pick"]], oc) if k != 0]
+    lo = RUNTIME_FLOOR_S - float(lu.get("tail_s") or 0)
+    hi = float((lu.get("band") or [0, 10 ** 6])[1])
+    base = sum(float(c.get("s") or 0) for c in oc)
+    out = []
+    for c in play:
+        if ED.is_refused(c, refused_idx) or any(ED.same_moment(c, d) or c.get("video") == d.get("video") for d in oc):
+            continue
+        if any(c.get("channel") == d.get("channel") for d in sup_other):
+            continue
+        if not lo <= base + float(c.get("s") or 0) <= hi:
+            continue
+        out.append(c)
+    out.sort(key=lambda c: (opener is not None and c.get("channel") == opener.get("channel")))
+    seen, keep = set(), []
+    for c in out:
+        src = c.get("source") or c["id"]
+        if src not in seen:
+            seen.add(src)
+            keep.append(c)
+    return keep[:limit]
 
 
 def refusal_note(choice, result):

@@ -1,7 +1,11 @@
-"""The free preconditions before build 178's first paid call (the execution owner's item 3). Reads only."""
+"""The free preconditions before build 178's first paid call (the execution owner's item 3). Reads only. A 2 Dec
+one-off (its ledger, manifest and request are build 178's); the decoder is the builder's own DECODER since 3 Dec."""
 import glob, json, os, subprocess, sys
 M1, REL = "/home/ultron/worktrees/pp-m1", "/home/ultron/worktrees/pp-m1-release/pipeline"
 RUN = "/home/ultron/pp_m1_out/run"
+import re
+DEC = re.search(r'^DECODER = "([0-9a-f]{12})"', open(os.path.join(M1, "pipeline", "lock_precheck.py")).read(), re.M).group(1)
+#   the builder's lock pre-check DECODER, read from its file (3 Dec, after build 190: never a literal here again)
 sys.path[:0] = [os.path.join(M1, "pipeline")]
 import spend_ceiling as SC
 P = "/home/ultron/pp_spend/SPEND_D20261201.json"
@@ -19,7 +23,7 @@ ws = json.load(open(sys.argv[1])) + json.load(open(sys.argv[2]))
 miss = []
 for w in ws:
     key = f"{w['video_id']}.{w['start']:.3f}-{w['end']:.3f}"
-    f = os.path.join(RUN, "lock_precheck", "work", f"{key}.9326604699a7", "sources", f"{w['video_id']}.mp4")
+    f = os.path.join(RUN, "lock_precheck", "work", f"{key}.{DEC}", "sources", f"{w['video_id']}.mp4")
     k = f"/home/ultron/pp_m1_out/sources/{key}/sources/{w['video_id']}.mp4"
     ok = all(os.path.exists(x) and os.path.getsize(x) > 100_000 for x in (f, k))
     miss += [] if ok else [key]
@@ -43,4 +47,4 @@ for slot in (1, 2):
     ok_e &= good
     print(f"    clip_0{slot} {s['video_id']} {s['start']}-{s['end']}: the manifest's words == the request's == the entry's: "
           f"{good}; entry outcome {e and e['outcome']}, decoder {e and e['decoder_sha'][:12]}, at {e and e['at']}")
-print(f"(e) the decoder now {sha[:12]} (the entries' {('9326604699a7')}); the two reused answers match the manifest's words  ->  {'OK' if ok_e and sha.startswith('9326604699a7') else 'NOT OK'}")
+print(f"(e) the decoder now {sha[:12]} (the builder's {DEC}); the two reused answers match the manifest's words  ->  {'OK' if ok_e and sha.startswith(DEC) else 'NOT OK'}")

@@ -292,12 +292,45 @@ def head_committed(root, branch):
 
 
 def preconditions(o, run_name, launch=True, t0=None, deadline_s=None):
-    """lean_ops' own preconditions, and milestone 1's: m1/ clean and committed, the manifest readable, the window set."""
+    """lean_ops' own preconditions, and milestone 1's: m1/ clean and committed, the manifest readable, the window set,
+    the lock pre-check's decoder in lockstep with the release (decoder_lockstep)."""
     ok = _orig_preconditions(o, run_name, launch=launch, t0=t0, deadline_s=deadline_s)
     clean, bad = LO.tree_clean(REPO, ["m1"])
     ok &= LO.check("pp-m1's m1/ clean and committed", clean, "clean" if clean else f"{bad[:5]}", o.out)
     w = os.environ.get(WINDOW_ENV)
     ok &= LO.check("the admitted window set (PP_WINDOW_H, from --window-h)", bool(w), f"{w} h" if w else "unset", o.out)
+    ok &= decoder_lockstep(o, o.p)
+    return ok
+
+
+def release_decoder(pipeline_dir):
+    """The release's own lock pre-check decoder sha: ITS lock_precheck.decoder_sha() (sha256 over its CODE files), run
+    in a child Python inside that release pipeline folder -> the 64-hex digest, or None when it cannot be computed."""
+    rc, out = LO.sh([sys.executable, "-B", "-c", "import lock_precheck as L; print(L.decoder_sha())"], timeout=120,
+                    cwd=pipeline_dir)
+    v = out.strip().splitlines()[-1] if rc == 0 and out.strip() else ""
+    return v if re.fullmatch(r"[0-9a-f]{64}", v) else None
+
+
+def decoder_lockstep(o, p):
+    """THE LOCKSTEP (the execution owner, 3 Dec, after build 190: the seal read no lock answer for 1216 s because the
+    builder's constant still named the pre-186b decoder 9326604699a7 while the service filed its answers under
+    e72c2b85b4c8): the builder looks the lock service's answers up under pipeline/lock_precheck.DECODER, and the service
+    (the release's code) files them under the release's decoder_sha. They must be one, or the launch is REFUSED here,
+    before any paid step: checked on the m1-release worktree (the release copy is made from its committed head) and on
+    the release copy itself when it exists (the code the lock service and the render run). -> ok."""
+    import lock_precheck as LPB                           # the builder's (pp-m1 pipeline/ is first on the path)
+    want = str(getattr(LPB, "DECODER", "") or "")
+    ok = True
+    for name, where in (("the m1-release worktree", os.path.join(M1_RELEASE_WT, "pipeline")),
+                        ("the release copy", os.path.join(p["release"], "pipeline"))):
+        if name == "the release copy" and not os.path.isfile(os.path.join(where, "lock_precheck.py")):
+            continue
+        sha = release_decoder(where)
+        good = bool(sha) and len(want) >= 12 and sha.startswith(want)
+        ok &= LO.check(f"the builder's lock pre-check DECODER is {name}'s decoder_sha (the lock service files its "
+                       f"answers under it; build 190)", good,
+                       f"builder {want or 'unset'}, {name} {sha[:12] if sha else 'not computable'}", o.out)
     return ok
 
 
@@ -314,19 +347,23 @@ def build_env(o, p, run_name, window_h):
     return benv
 
 
-def seal_stage(o, p, build_no, build_id, manifest, sh_, benv, delivered=None):
+def seal_stage(o, p, build_no, build_id, manifest, sh_, benv, delivered=None, screen=False):
     """THE BUILD: m1/seal_manifest.py on ONE manifest, inside the build's share of the deadline -> (exit, the seal
-    folder or None, seconds). delivered: the pins whose clips are never used again (default lean_ops.DELIVERED)."""
+    folder or None, seconds). delivered: the pins whose clips are never used again (default lean_ops.DELIVERED).
+    screen: the episode's shortlist screen instead (--screen: the free rules, the render's lock and step A's first
+    family on every candidate, recorded answers reused; it never seals)."""
     outf = os.path.join(p["logs"], f"{build_id}.outdir")
     left = sh_["build_at"] - o.clock()
     cmd = ["timeout", "--signal=TERM", f"--kill-after={LO.GRACE_S}", f"{max(1, int(left)) + LO.GRACE_S}", "python3",
            "-B", DRIVER, "--manifest", manifest, "--build-no", str(build_no), "--build-id", build_id,
            "--out-dir-file", outf, "--lock-precheck", "on", "--routing", "heimdall_first", "--since", LO.SINCE,
            "--work-dir", p["work"], "--deadline-at", f"{sh_['build_at']:.0f}", "--lock-requests", LO.REQUESTS,
-           "--delivered", *(delivered or LO.DELIVERED)]
+           "--delivered", *(delivered or LO.DELIVERED), *(["--screen"] if screen else [])]
     tb = o.clock()
-    rc = o.do(cmd, env=benv, timeout=left + LO.GRACE_S, log=os.path.join(p["logs"], f"{build_id}.build.log"),
-              what=f"the build (its share: {left:.0f} s)")
+    rc = o.do(cmd, env=benv, timeout=left + LO.GRACE_S,
+              log=os.path.join(p["logs"], f"{build_id}.{'screen' if screen else 'build'}.log"),
+              what=(f"the screen (the lock and step A on the shortlist; its share: {left:.0f} s)" if screen else
+                    f"the build (its share: {left:.0f} s)"))
     d = None
     if not o.dry:
         try:
@@ -615,7 +652,9 @@ def launch_episode(o, build_no, deadline_s, t0=None, episode_no=None, windows=EP
     o.window = (t0, None)
     pins = EP.delivered_pins(LO.DELIVERED, REPO)
     ep["delivered_pins"] = pins
-    refused = {"keys": [], "notes": []}
+    refused = {"keys": [], "notes": [], "moments": EP.recorded_refusals()}   # C: recorded answers first (free)
+    ep["recorded_refusals"] = len(refused["moments"])
+    ep["screens"], ep["fallbacks"] = [], []
     seals, short = 0, None
     for w in windows:
         wrec = {"window_h": w}
@@ -632,8 +671,11 @@ def launch_episode(o, build_no, deadline_s, t0=None, episode_no=None, windows=EP
                   what=f"the line-ups at {w:g} h (free)")
         wrec["lineups_exit"] = rc
         if o.dry:
-            o.say("  DRY RUN: then the editor (m1/editor.py, one model call), each choice's manifest "
-                  "(m1/write_manifest.py), the seal, and the render of the first sealed pin:")
+            o.say("  DRY RUN: then the editor (m1/editor.py, one model call), each choice's shortlist screened (the "
+                  "lock and step A only), its manifest (m1/write_manifest.py), the seal, and the render of the first "
+                  "sealed pin:")
+            seal_stage(o, p, build_no, f"{base_id}-scr1", "<the choice's shortlist manifest>", sh_, env, delivered=pins,
+                       screen=True)
             seal_stage(o, p, build_no, base_id, "<the editor's manifest>", sh_, env, delivered=pins)
             render_deliver(o, record, None, "<the pin>", "<the seal>", sh_, run_name, base_id, w,
                            label=EPISODE_LABEL.format(n=episode_no or ""))
@@ -684,8 +726,21 @@ def launch_episode(o, build_no, deadline_s, t0=None, episode_no=None, windows=EP
             if left < EP.SEAL_NEED_S:
                 short = wrec["stopped"] = f"{left:.0f} s left of the build's share (a seal needs {EP.SEAL_NEED_S} s)"
                 break
-            chf = f"{os.path.splitext(cj)[0]}_choice{k}.json"
+            try:
+                final, why = _screen_choice(o, ep, p, build_no, base_id, w, k, choice, lj, lu, env, sh_, pins,
+                                            refused)
+            except _ScreenFailed as e:
+                _infra(ep, "screen", str(e)[:600], f"the line-ups and choices at {w:g} h in {ep_dir}; every recorded "
+                       f"answer", _resume_episode(build_no))
+                return _ep_finish(o, ep, None)
+            if final is None:
+                refused["keys"].append(EP.exclude_key(choice))
+                refused["notes"].append(EP.refusal_note(choice, {"stage": "the screen", "why": why}))
+                o.say(f"  choice {k} at {w:g} h refused before any seal: {why[:300]}")
+                continue
             man = os.path.join(ep_dir, f"manifest_w{w:g}_{k}.json")
+            chf = man[:-5] + ".choice.json"
+            EP.write(chf, final)
             rc = o.do(["python3", "-B", "m1/write_manifest.py", "--choice", chf, "--lineups", lj, "--out-json", man,
                        "--out-md", man[:-5] + ".md"], env=env, timeout=120,
                       log=os.path.join(ep_dir, f"manifest_w{w:g}_{k}.log"), what=f"choice {k}'s manifest (free)")
@@ -712,7 +767,7 @@ def launch_episode(o, build_no, deadline_s, t0=None, episode_no=None, windows=EP
                 o.say("  an infrastructure failure at the seal: the same manifest once more (the router serves every "
                       "recorded paid answer)")
             if kind == "sealed":
-                return _render_episode(o, ep, record, d, man, choice, w, sh_, run_name, bid, episode_no)
+                return _render_episode(o, ep, record, d, man, final, w, sh_, run_name, bid, episode_no)
             if kind == "infrastructure":
                 stage = (res or {}).get("stage") or "no record"
                 _infra(ep, f"seal ({stage})", f"{(res or {}).get('outcome') or f'exit {rc}'}: "
@@ -722,8 +777,16 @@ def launch_episode(o, build_no, deadline_s, t0=None, episode_no=None, windows=EP
                        f"--window-h {w:g} --deadline-s 7200 --ceiling-usd 5.00 --owner-override \"<the owner's "
                        f"words>\" --telegram")
                 return _ep_finish(o, ep, d)
-            refused["keys"].append(EP.exclude_key(choice))
-            refused["notes"].append(EP.refusal_note(choice, res))
+            new = EP.refusals_of(d)                     # A: what the seal refused is never offered again
+            refused["moments"] += new
+            refused["keys"].append(EP.exclude_key(final))
+            refused["notes"].append(EP.refusal_note(final, res))
+            mine = {c for s_ in final["slots"] for c in [s_["pick"], *s_.get("alternates", [])]}
+            if not final.get("again_after") and any(x.get("cut") in mine for x in new) and \
+                    seals < EP.MAX_SEALS and sh_["build_at"] - o.clock() >= 2 * EP.SEAL_NEED_S:
+                again = dict(final, again_after=res)        # B: the same story once more: its refused cuts out, an
+                ch["choices"].insert(k, again)              #   exhausted supporting slot filled from the story
+                o.say(f"  the seal refused cuts of choice {k}: the same choice once more, without them (B)")
         if seals >= EP.MAX_SEALS or short:
             break
     whys = []
@@ -741,6 +804,92 @@ def launch_episode(o, build_no, deadline_s, t0=None, episode_no=None, windows=EP
                   why="no suitable material passed: " + "; ".join(whys) + (
                       "; refusals: " + " | ".join(refused["notes"]) if refused["notes"] else ""))
     return _ep_finish(o, ep, None)
+
+
+class _ScreenFailed(Exception):
+    """The screen answered nothing twice (no SCREEN.json): an infrastructure failure, never a refusal."""
+
+
+def _label(i):
+    return "the opener" if i == 0 else f"clip_{i:02d}"
+
+
+def _screen_choice(o, ep, p, build_no, base_id, w, k, choice, lj, lu, env, sh_, pins, refused):
+    """C and B (the execution owner, 3 Dec 2026): one choice's shortlist before any full seal. Its candidates already
+    refused (the episode's refusals, recorded or in this run: A) are taken out first; the rest go through the screen
+    (m1/seal_manifest.py --screen: the free rules, the render's lock, step A's first family; recorded answers reused),
+    and what the screen refuses joins the refusals. A supporting slot left with no passing candidate is filled from the
+    same story (episode.fillers: a third channel first, else the opener's once, the supply exception recorded) and
+    screened in its turn. -> (the choice to seal, None) or (None, why refused). Raises _ScreenFailed when the screen
+    answered nothing twice."""
+    from m1 import editor as ED
+    idx = ED.refused_index(refused)
+    cuts = EP.cut_index(lu)
+    cur = dict(choice, slots=[], filled_from_story=[])
+    for s_ in choice["slots"]:                          # A: the refused ones are out before anything is asked
+        ids = [x for x in [s_["pick"], *s_.get("alternates", [])] if not (x in cuts and ED.is_refused(cuts[x], idx))]
+        cur["slots"].append({"pick": ids[0] if ids else None, "alternates": ids[1:3]})
+    filled = False
+    for rnd in (1, 2):                                  # at most two screens: the shortlist, then once filled (B)
+        empty = [i for i, s_ in enumerate(cur["slots"]) if not s_["pick"]]
+        if 0 in empty:
+            return None, "the opener has no candidate left that the checks have not refused"
+        if empty:                                       # B: the same story's remaining clips, once
+            if filled:
+                return None, (f"{', '.join(_label(i) for i in empty)}: no passing candidate, the same story's "
+                              f"remaining clips included")
+            filled = True
+            for i in empty:
+                fl = EP.fillers(lu, choice["story"], cur["slots"], i, idx)
+                if not fl:
+                    return None, f"{_label(i)}: no passing candidate and no other playable clip of the story fits"
+                cur["slots"][i] = {"pick": fl[0]["id"], "alternates": [c["id"] for c in fl[1:3]]}
+                cur["filled_from_story"].append({"slot": _label(i), "cuts": [c["id"] for c in fl]})
+            op = cuts.get(cur["slots"][0]["pick"]) or {}
+            twice = [i for i in empty for x in [cur["slots"][i]["pick"], *cur["slots"][i]["alternates"]]
+                     if (cuts.get(x) or {}).get("channel") == op.get("channel")]
+            if twice:
+                cur["supply_exception"] = (f"{EP.SUPPLY_WORDS}: no clip from a third channel passed for "
+                                           f"{', '.join(sorted({_label(i) for i in twice}))} in this story, so the "
+                                           f"opener's channel ({op.get('channel')}) may play once more")
+            ep["fallbacks"].append({"window_h": w, "choice": k, "filled": cur["filled_from_story"][-len(empty):],
+                                    "supply_exception": cur.get("supply_exception")})
+        n = len(ep["screens"]) + 1
+        if n > EP.MAX_SCREENS:
+            return None, f"the episode's {EP.MAX_SCREENS} screens are spent"
+        chf = os.path.join(ep["dir"], f"screen_w{w:g}_{k}_{n}.choice.json")
+        man = chf[:-12] + ".manifest.json"
+        EP.write(chf, cur)
+        rc = o.do(["python3", "-B", "m1/write_manifest.py", "--choice", chf, "--lineups", lj, "--out-json", man,
+                   "--out-md", man[:-5] + ".md"], env=env, timeout=120, log=chf[:-12] + ".manifest.log",
+                  what=f"choice {k}'s shortlist manifest (free)")
+        if rc != 0:
+            return None, f"m1/write_manifest.py exit {rc} on the shortlist (its log {chf[:-12]}.manifest.log)"
+        scr = None
+        for attempt in (1, 2):
+            rc, d, secs = seal_stage(o, p, build_no, f"{base_id}-scr{n}{'' if attempt == 1 else 'b'}", man, sh_, env,
+                                     delivered=pins, screen=True)
+            try:
+                with open(os.path.join(d, "SCREEN.json")) as f:
+                    scr = json.load(f)
+                break
+            except (OSError, TypeError, ValueError):
+                scr = None
+        new = EP.refusals_of(d) if d else []
+        refused["moments"] += new
+        idx = ED.refused_index(refused)
+        ep["screens"].append({"window_h": w, "choice": k, "round": rnd, "dir": d, "exit": rc, "seconds": secs,
+                              "refused": [(x["cut"], x["check"]) for x in new],
+                              "passed": sorted(x["moment_id"] for x in ((scr or {}).get("candidates") or {}).values()
+                                               if x.get("status") == "PASS")})
+        _ep_save(ep)
+        if scr is None:
+            raise _ScreenFailed(f"the screen of choice {k} at {w:g} h wrote no answers twice (exit {rc}, {d})")
+        slots, empty = EP.screened(cur, scr)
+        cur["slots"] = slots
+        if not empty:
+            return cur, None
+    return None, "no line-up of this choice passed the screen"
 
 
 def _render_episode(o, ep, record, d, man, choice, w, sh_, run_name, bid, episode_no):

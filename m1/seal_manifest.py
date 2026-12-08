@@ -132,6 +132,8 @@ def read_manifest(path):
     for k in ("title", "caption"):
         if not (isinstance(m.get(k), str) and m[k].strip()):
             bad.append(f"{k} must be a non-empty string")
+    if "supply_exception" in m and not (isinstance(m["supply_exception"], str) and m["supply_exception"].strip()):
+        bad.append("supply_exception, when present, says why one channel plays twice (a non-empty string)")
     if bad:
         raise ManifestError("; ".join(bad))
     return m
@@ -186,7 +188,10 @@ def m1_shape(pk):
     only with its recorded reason (no_voice.why: the no_closing_line flag); a line before it (the intro after the opener,
     or a bridge after clip k) at most one (R11), only and always at a join the blind clips-alone check flagged (its
     confirmation, R11), with its record (text, why, confirmed_by) and at most config.BRIDGE_WORD_CAP words, never after
-    an opener that ends on a question (ruling 37); the opener and 2-4 clips; one clip a channel."""
+    an opener that ends on a question (ruling 37); the opener and 2-4 clips; one clip a channel, unless the manifest
+    records the supply exception (the owner, PBX 3 Dec 2026 00:59 ET: "Prefer three independent channels, but use two or
+    one when the material and host commentary justify it": package.ly_shape's own L-y 4 exception), and even then two
+    supporting clips never from one channel (the release's edl_rules R5, fail closed: two clips from two channels)."""
     from config import BRIDGE_WORD_CAP
     segs, vo = pk["segments"], pk["vo"]
     n_clips = len(segs) - 1
@@ -233,7 +238,10 @@ def m1_shape(pk):
     fails += [f"a line of {len(t.split())} words (max {BRIDGE_WORD_CAP})" for t in texts if len(t.split()) > BRIDGE_WORD_CAP]
     chans = [sg["channel_id"] for sg in segs]
     if len(set(chans)) != len(chans):
-        fails.append("two clips from one channel")
+        if not (pk.get("supply_exception") or "").strip():
+            fails.append("two clips from one channel")
+        elif len(set(chans[1:])) != len(chans[1:]):
+            fails.append("two supporting clips from one channel (the release's R5 needs two channels among the clips)")
     return not fails, fails
 
 
@@ -477,6 +485,70 @@ class Run:
                 return done(FAIL)
         return done(PASS)
 
+    def screen(self):
+        """THE EPISODE's shortlist screen (the execution owner, 3 Dec 2026, C: "ask the lock pre-check and step A on the
+        editor's shortlist of clips (chosen + alternates) before spending on a full seal, reusing recorded answers").
+        Every candidate of every slot through this driver's own steps, in its order: the free rules; the render's lock
+        (an answer already on file is used, the rest asked: each opener candidate first in its own request, the clip
+        candidates after the first opener's); step A's first family asked exactly as ask_clip asks it (the router
+        serves every recorded answer), on the words the lock heard when it adopted them. Nothing else is asked and
+        nothing is sealed. -> {"<slot>.<j>": {moment_id, source, video_id, start, end, status, stage, why}}: PASS (both
+        answered and passed), FAIL (refused: the check's own words) or UNMEASURED (no answer)."""
+        cands = self.candidates()
+        out, alive = {}, {}
+        for i, row in enumerate(cands):
+            specs = [self.man["slots"][i]["pick"]] + list(self.man["slots"][i].get("alternates") or [])
+            for j, m in enumerate(row):
+                key = f"{i}.{j}"
+                out[key] = {"moment_id": m.get("moment_id"), "source": specs[j].get("moment_id"),
+                            "video_id": m.get("video_id"), "start": m.get("start"), "end": m.get("end"),
+                            "channel": m.get("channel_name") or specs[j].get("channel"), "status": None,
+                            "stage": None, "why": None}
+                w = self.free(m, "hook" if i == 0 else "clip")
+                if w:
+                    out[key].update(status=FAIL, stage="free rules", why=w)
+                else:
+                    alive[key] = m
+        hooks = [k for k in alive if k.startswith("0.")]
+        clips = [k for k in alive if not k.startswith("0.")]
+        groups = [[h] for h in hooks]
+        if groups:
+            groups[0] += clips
+        else:
+            for k in clips:
+                out[k].update(status=UNMEASURED, stage="lock", why="not asked: no opener candidate passed the free rules")
+        heard = {}
+        with ThreadPoolExecutor(max_workers=max(1, len(groups))) as ex:
+            got = list(ex.map(lambda g: (g, self.lock([alive[k] for k in g])), groups))
+        for g, (rows, pre) in got:
+            for n, k in enumerate(g):
+                v = (rows.get(n) or {}).get("verdict") if rows else None
+                if v == "hold":
+                    out[k].update(status=FAIL, stage="lock", why=f"hold: {rows[n].get('why')}")
+                elif v not in ("pass", "adopt"):
+                    out[k].update(status=UNMEASURED, stage="lock",
+                                  why=f"{v or 'no verdict'}: {(rows.get(n) or {}).get('why') or pre.get('error')}")
+                else:
+                    cm = PK.heard(alive[k], rows[n]) if v == "adopt" else None
+                    heard[k] = cm if cm is not None else alive[k]
+                    out[k]["lock"] = v
+
+        def step_a(k):
+            m = heard[k]
+            a_by, fails, _, _ = PK.prescreen(self.router, [m], self.sources, self.ctx, self.wv, self.wf, store=None,
+                                             log=self.say, cache=self.caches["step_a"], kind="step_a_first",
+                                             **PK.first_bounds(self.router))
+            return k, a_by.get(m["moment_id"]), fails.get(m["moment_id"])
+        with ThreadPoolExecutor(max_workers=max(1, min(8, len(heard)))) as ex:
+            for k, a, f in ex.map(step_a, list(heard)):
+                if a is None or f:
+                    out[k].update(status=UNMEASURED if (a is None or PK.is_held(f)) else FAIL,
+                                  stage="step A, first family", why=f"{f}" if f else "no verdict")
+                else:
+                    out[k].update(status=PASS, stage="screen", step_a_backend=a.get("backend"))
+        self.rec["screen"] = out
+        return out
+
     def lock(self, lineup):
         """The render's lock on the line-up in play order -> ({slot: row}, pre). A clip it corrects is swapped for the
         clip on the audio's words (package.heard), its verdicts asked again on those words."""
@@ -530,8 +602,11 @@ class Run:
                 continue
             chans = [m["channel_id"] for m in lineup]
             vids = [m["video_id"] for m in lineup]
-            if len(set(chans)) != len(chans) or len(set(vids)) != len(vids):
-                dup = next(i for i in range(1, len(lineup)) if chans[i] in chans[:i] or vids[i] in vids[:i])
+            repeat_ok = bool((self.man.get("supply_exception") or "").strip()) and \
+                len(set(chans[1:])) == len(chans[1:])          # the opener's channel once more, never two clips' (R5)
+            if (len(set(chans)) != len(chans) and not repeat_ok) or len(set(vids)) != len(vids):
+                dup = next(i for i in range(1, len(lineup)) if (chans[i] in chans[:i] and not repeat_ok) or
+                           vids[i] in vids[:i])
                 advance([dup], "line-up rules", FAIL, f"{labels[dup]}: one clip a channel and a video (L-y 4)")
                 continue
             rows, pre = self.lock(lineup)
@@ -676,7 +751,7 @@ class Run:
              "takeaway": {"text": takeaway, "cites": ids} if takeaway else None,
              "bridge": None, "bridge_after": None,
              "title": {"text": self.man["title"], "cites": ids}, "caption": {"text": self.man["caption"], "cites": ids},
-             "supply_exception": None, "no_voice": None}
+             "supply_exception": self.man.get("supply_exception"), "no_voice": None}
         if bridge is not None and b_text:
             k = bridge["after"]
             f.update(bridge={"text": b_text, "cites": [ids[k], ids[k + 1]], "why": bridge["why"]}, bridge_after=k,
@@ -934,6 +1009,9 @@ def main(argv=None):
     ap.add_argument("--build-id", default=None)
     ap.add_argument("--out-dir-file", default=None)
     ap.add_argument("--deadline-at", type=float, default=None)
+    ap.add_argument("--screen", action="store_true", help="THE EPISODE's shortlist screen (Run.screen): every "
+                    "candidate through the free rules, the render's lock and step A's first family, recorded answers "
+                    "reused; writes SCREEN.json; NEVER seals and writes no outcome line")
     ap.add_argument("--proof-clock", default=None, help="STEP 5 ONLY: the run's clock (ISO with a zone) for an offline "
                     "proof on a recorded line-up; a run with it NEVER seals (it stops before the pin, whatever passed)")
     a = ap.parse_args(argv)
@@ -949,7 +1027,7 @@ def main(argv=None):
         if now.tzinfo is None:
             print("REFUSED: --proof-clock needs a zone", file=sys.stderr)
             return 2
-    out_dir = os.path.join(a.out_root, ("proof_" if a.proof_clock else "seal_") +
+    out_dir = os.path.join(a.out_root, ("proof_" if a.proof_clock else "screen_" if a.screen else "seal_") +
                            datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ'))
     os.makedirs(out_dir)
     if a.out_dir_file:
@@ -1009,6 +1087,13 @@ def main(argv=None):
                   lock_for(a.lock_precheck, out_dir, say, a.deadline_at, a.lock_requests, a.lock_timeout_s), say,
                   optout=M.optout_ids())
         rec["run"] = run.rec
+        if a.screen:                                           # the episode's shortlist screen: never a seal
+            scr = run.screen()
+            with open(os.path.join(out_dir, "SCREEN.json"), "w") as f:
+                json.dump({"manifest_sha256": rec["manifest_sha256"], "now": rec["now"], "candidates": scr}, f, indent=1,
+                          ensure_ascii=False, default=str)
+            n = {st: sum(1 for x in scr.values() if x["status"] == st) for st in (PASS, FAIL, UNMEASURED)}
+            raise Stop("SCREENED", "screen", f"{n[PASS]} passed, {n[FAIL]} refused, {n[UNMEASURED]} unmeasured")
         try:
             pk = run.run()
         finally:
@@ -1055,14 +1140,14 @@ def main(argv=None):
                             rec["result"]["stage"], rec["result"]["why"], pin=pin_path, dollars=dollars,
                             seconds={"total": rec["seconds"]})
         try:
-            if a.proof_clock:                                # a proof is no build: its record is M1_RECORD.json only
-                say("  proof: no outcome line (not a build)")
+            if a.proof_clock or a.screen:                    # a proof or a screen is no build: M1_RECORD.json only
+                say("  proof or screen: no outcome line (not a build)")
             else:
                 OC.write_once(line)
         except Exception as e:                               # noqa: BLE001  said, never masks the build's end
             say(f"  the outcome line was NOT written: {type(e).__name__}: {e}")
         logf.close()
-    return 0 if result and result[0] == "SEALED" else stopped.get("rc", 3)
+    return 0 if result and result[0] in ("SEALED", "SCREENED") else stopped.get("rc", 3)
 
 
 if __name__ == "__main__":

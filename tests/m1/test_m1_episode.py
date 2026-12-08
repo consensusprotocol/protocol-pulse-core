@@ -5,7 +5,12 @@ pin is rendered; when every choice of a window is refused the next window's edit
 infrastructure failure at the seal runs the same manifest once more, then ends as an infrastructure failure with a
 resume command; no line-up anywhere is an editorial abstention and no model is asked; a render that stopped without a
 verdict runs once more, a verdict HOLD never; a delivered pin is never offered again; the attempt closes by outcome and
-a delivery sends the caption and the first comment before the END card."""
+a delivery sends the caption and the first comment before the END card. The execution owner's corrections of 3 Dec
+(after build 191): A, what a check refused (recorded, screened or sealed) reaches every later editor call excluded with
+its moment and span, and a choice holding it is cleared of it before anything is asked; B, a supporting slot with no
+passing candidate is filled from the same story (a third channel first, else the opener's once with the supply
+exception; never the other clip's channel), and a choice with nothing left is refused before any seal; C, recorded
+refusals reach the very first editor call, and every choice's shortlist is screened before any full seal."""
 import json
 import os
 import shutil
@@ -25,10 +30,14 @@ PIN = {"headline": "A story", "segments": [
     {"role": "clip", "channel": "Chan C", "video_id": "vC", "start": 50.0, "end": 60.0, "age_h_at_seal": 7.3}]}
 
 
+def cut(cid, channel=None, video=None, source=None):
+    return {"id": cid, "source": source or cid, "channel": channel or cid.split("_")[0], "video": video or cid,
+            "start": 0.0, "end": 13.0, "age_h": 5.0, "s": 13.0, "text": f"the words of {cid}"}
+
+
 def lineup(story, ids):
     return {"story": story, "headline": f"headline {story}", "ids": ids, "channels": 3, "seconds": 39.0,
-            "no_line_ok": False, "oldest_h": 5.0, "rank": 1,
-            "clips": [{"id": x, "channel": x, "video": x, "age_h": 5.0, "s": 13.0, "text": x} for x in ids]}
+            "no_line_ok": False, "oldest_h": 5.0, "rank": 1, "clips": [cut(x) for x in ids]}
 
 
 def choice(story, ids):
@@ -41,8 +50,9 @@ def choice(story, ids):
 class Fake:
     """The executor: line-ups and the editor's choices per window as the test sets them; the manifest written."""
 
-    def __init__(self, lineups, choices):
+    def __init__(self, lineups, choices, stories=None):
         self.lineups, self.choices, self.calls, self.excludes = lineups, choices, [], {}
+        self.stories = stories or {}
 
     def __call__(self, cmd, env, timeout, log):
         s = " ".join(map(str, cmd))
@@ -50,8 +60,8 @@ class Fake:
         if "m1/lineups.py" in s:
             w = float(cmd[cmd.index("--story-hours") + 1])
             with open(cmd[cmd.index("--json") + 1], "w") as f:
-                json.dump({"clock": "2026-12-03T06:30:00+00:00", "window_h": w, "tail_s": 14.3,
-                           "lineups": self.lineups.get(w, [])}, f)
+                json.dump({"clock": "2026-12-03T06:30:00+00:00", "window_h": w, "tail_s": 14.3, "band": [36.7, 51.5],
+                           "stories": self.stories.get(w, {}), "lineups": self.lineups.get(w, [])}, f)
         elif "m1/editor.py" in s:
             out, lj = cmd[cmd.index("--out") + 1], cmd[cmd.index("--lineups") + 1]
             w = json.load(open(lj))["window_h"]
@@ -66,8 +76,10 @@ class Fake:
                 with open(f"{out[:-5]}_choice{i}.json", "w") as f:
                     json.dump(ch, f)
         elif "m1/write_manifest.py" in s:
+            with open(cmd[cmd.index("--choice") + 1]) as f:
+                ch = json.load(f)
             with open(cmd[cmd.index("--out-json") + 1], "w") as f:
-                json.dump({"manifest": cmd[cmd.index("--choice") + 1]}, f)
+                json.dump({"manifest": cmd[cmd.index("--choice") + 1], "choice": ch}, f)
         return 0
 
 
@@ -87,8 +99,10 @@ class TheEpisode(unittest.TestCase):
         self.addCleanup(lambda: [setattr(CT, k, v) for k, v in saved_ct.items()])
         ML.configure_episode(301, 1, EP.WINDOWS)
         ML.EPISODE.clear()
-        self.seals, self.renders, self.sealed = [], [], []
+        self.seals, self.renders, self.sealed, self.screens = [], [], [], []
+        self.recorded, self.screen_status, self.seal_refuses = [], {}, []
         for pt in (mock.patch.object(LO, "preconditions", lambda *a, **k: True),
+                   mock.patch.object(EP, "recorded_refusals", lambda *a, **k: list(self.recorded)),
                    mock.patch.object(LO, "finish", lambda o, record, d: 0),
                    mock.patch.object(ML, "_ledger", lambda: (0.0, 0.0)),
                    mock.patch.object(ML, "ytdlp_shim", lambda p, write=True: os.path.join(p["run"], "bin")),
@@ -101,13 +115,37 @@ class TheEpisode(unittest.TestCase):
             self.addCleanup(pt.stop)
         self.seal_results, self.render_results = [], []
 
-    def fake_seal(self, o, p, build_no, build_id, manifest, sh_, benv, delivered=None):
+    def fake_seal(self, o, p, build_no, build_id, manifest, sh_, benv, delivered=None, screen=False):
+        with open(manifest) as f:
+            ch = json.load(f)["choice"]
+        d = tempfile.mkdtemp(prefix="screen_" if screen else "seal_", dir=self.tmp)
+        if screen:                                     # the screen: each candidate's status as the test sets it
+            self.screens.append({"choice": ch, "build_id": build_id})
+            cands = {}
+            for i, s_ in enumerate(ch["slots"]):
+                for j, x in enumerate([s_["pick"], *s_.get("alternates", [])]):
+                    st = self.screen_status.get(x) or "PASS"
+                    cands[f"{i}.{j}"] = {"moment_id": x, "source": x, "video_id": x, "start": 0.0, "end": 13.0,
+                                         "channel": x.split("_")[0], "status": st,
+                                         "stage": "screen" if st == "PASS" else "step A, first family",
+                                         "why": None if st == "PASS" else "test refusal"}
+            with open(os.path.join(d, "SCREEN.json"), "w") as f:
+                json.dump({"candidates": cands}, f)
+            with open(os.path.join(d, "M1_RECORD.json"), "w") as f:
+                json.dump({"now": "2026-12-08T00:00:00+00:00", "run": {},
+                           "result": {"outcome": "SCREENED", "stage": "screen", "why": "test"}}, f)
+            return 0, d, 1.0
         self.seals.append({"manifest": manifest, "build_id": build_id, "delivered": delivered, "window":
-                           benv.get("PP_WINDOW_H")})
+                           benv.get("PP_WINDOW_H"), "choice": ch})
         outcome, stage = self.seal_results.pop(0)
-        d = tempfile.mkdtemp(prefix="seal_", dir=self.tmp)
+        refuse = self.seal_refuses.pop(0) if self.seal_refuses else []
+        cands = {f"9.{n}": {"spec": {"moment_id": "src_" + x, "channel": x.split("_")[0], "text": f"the words of {x}"},
+                            "moment_id": x, "status": "FAIL",
+                            "checks": {"step_a_first": {"backend": "test", "fails": ["NOT_OWN_SINCERE"]}}}
+                 for n, x in enumerate(refuse)}
         with open(os.path.join(d, "M1_RECORD.json"), "w") as f:
-            json.dump({"result": {"outcome": outcome, "stage": stage, "why": f"{outcome} why"}}, f)
+            json.dump({"now": "2026-12-08T00:00:00+00:00", "run": {"candidates": cands},
+                       "result": {"outcome": outcome, "stage": stage, "why": f"{outcome} why"}}, f)
         if outcome == "SEALED":
             with open(os.path.join(d, ML.PIN_NAME), "w") as f:
                 json.dump(PIN, f)
@@ -134,8 +172,8 @@ class TheEpisode(unittest.TestCase):
                     json.dump(obj, f)
         return st
 
-    def go(self, lineups, choices, deadline_s=20000, dry=False):
-        fake = Fake(lineups, choices)
+    def go(self, lineups, choices, deadline_s=20000, dry=False, stories=None):
+        fake = Fake(lineups, choices, stories)
         o = LO.Ops(dry, run=fake, p=self.p, out=lambda *_: None)
         ML.launch_episode(o, 301, deadline_s, episode_no=1)
         return fake, ML.EPISODE
@@ -164,7 +202,7 @@ class TheEpisode(unittest.TestCase):
         fake, ep = self.go({24: [lineup("S1", ["a", "b", "c"])], 48: [lineup("S1", ["a", "b", "c"])]},
                            {24: {"decision": "choose", "choices": [choice("S1", ["a", "b", "c"]),
                                                                    choice("S1", ["a", "c", "b"])]}})
-        self.assertEqual(fake.excludes[24], {"keys": [], "notes": []})
+        self.assertEqual(fake.excludes[24], {"keys": [], "notes": [], "moments": []})
         self.assertEqual(fake.excludes[48]["keys"], [["S1", "a", ["b", "c"]], ["S1", "a", ["b", "c"]]])
         self.assertEqual(len(fake.excludes[48]["notes"]), 2)
         self.assertIn("refused at clips", fake.excludes[48]["notes"][0])
@@ -239,6 +277,64 @@ class TheEpisode(unittest.TestCase):
                 {24: {"decision": "choose", "choices": [choice("S1", ["a", "b", "c"])]}})
         self.assertEqual(len(EP.read_delivered()), 1)
         self.assertEqual(os.path.exists(REAL_DELIVERED) and open(REAL_DELIVERED).read(), before)
+
+
+    # ── the execution owner's corrections of 3 Dec (after build 191): A, B, C ──
+
+    def test_c_recorded_refusals_reach_the_very_first_editor_call(self):
+        self.recorded = [{"cut": "zz", "source": "src_zz", "video": "vz", "start": 1.0, "end": 9.0,
+                          "check": "step A, first family", "why": "recorded"}]
+        fake, ep = self.go({24: [lineup("S1", ["a", "b", "c"])]}, {})
+        self.assertEqual(fake.excludes[24]["moments"], self.recorded)
+        self.assertEqual(ep["recorded_refusals"], 1)
+
+    def test_c_the_shortlist_is_screened_first_and_a_dead_opener_never_reaches_a_seal(self):
+        self.screen_status = {"a": "FAIL", "a_alt": "FAIL"}
+        self.seal_results = [("SEALED", "seal")]
+        self.render_results = [dict(self.OK)]
+        fake, ep = self.go({24: [lineup("S1", ["a", "b", "c"])]},
+                           {24: {"decision": "choose", "choices": [choice("S1", ["a", "b", "c"]),
+                                                                   choice("S2", ["d", "e", "f"])]}})
+        self.assertEqual([x["choice"]["story"] for x in self.screens], ["S1", "S2"])
+        self.assertEqual([x["choice"]["story"] for x in self.seals], ["S2"])
+        self.assertEqual(ep["outcome"], EP.DELIVERED)
+        self.assertIn("a", {c for c, _ in ep["screens"][0]["refused"]})
+
+    def test_a_a_seal_refusal_reaches_the_next_window_with_its_moment_and_the_choice_is_cleared_of_it(self):
+        self.seal_results = [("HARD_REJECTED", "clips"), ("HARD_REJECTED", "clips")]
+        self.seal_refuses = [["b"], ["b_alt"]]
+        fake, ep = self.go({24: [lineup("S1", ["a", "b", "c"])], 48: [lineup("S1", ["a", "b", "c"])]},
+                           {24: {"decision": "choose", "choices": [choice("S1", ["a", "b", "c"])]}})
+        self.assertEqual([x["choice"]["slots"][1]["pick"] for x in self.seals], ["b", "b_alt"])
+        moments = fake.excludes[48]["moments"]
+        self.assertEqual({(x["cut"], x["source"]) for x in moments}, {("b", "src_b"), ("b_alt", "src_b_alt")})
+        self.assertTrue(all(x["check"] == "step A, first family" for x in moments))
+        self.assertEqual(ep["outcome"], EP.ABSTENTION)
+
+    def test_b_an_exhausted_supporting_slot_is_filled_from_the_same_story_a_third_channel_first(self):
+        self.screen_status = {"b": "FAIL", "b_alt": "FAIL"}
+        self.seal_results = [("SEALED", "seal")]
+        self.render_results = [dict(self.OK)]
+        play = [cut("c_other", channel="c", video="vc2"), cut("a_more", channel="a", video="va2"),
+                cut("f_third", channel="f", video="vf")]
+        fake, ep = self.go({24: [lineup("S1", ["a", "b", "c"])]},
+                           {24: {"decision": "choose", "choices": [choice("S1", ["a", "b", "c"])]}},
+                           stories={24: {"S1": {"headline": "headline S1", "playable": play}}})
+        slot = self.seals[0]["choice"]["slots"][1]
+        self.assertEqual((slot["pick"], slot["alternates"]), ("f_third", ["a_more"]))
+        self.assertIn("a may play once more", self.seals[0]["choice"]["supply_exception"].replace("(", "").replace(")", ""))
+        self.assertNotIn("c_other", [slot["pick"], *slot["alternates"]])
+        self.assertEqual(len(self.screens), 2)
+        self.assertEqual(ep["outcome"], EP.DELIVERED)
+
+    def test_b_with_only_the_other_clips_channel_left_the_choice_is_refused_before_any_seal(self):
+        self.screen_status = {"b": "FAIL", "b_alt": "FAIL"}
+        play = [cut("c_other", channel="c", video="vc2")]
+        fake, ep = self.go({24: [lineup("S1", ["a", "b", "c"])], 48: [lineup("S1", ["a", "b", "c"])]},
+                           {24: {"decision": "choose", "choices": [choice("S1", ["a", "b", "c"])]}},
+                           stories={24: {"S1": {"headline": "headline S1", "playable": play}}})
+        self.assertEqual(self.seals, [])
+        self.assertIn("no other playable clip", fake.excludes[48]["notes"][0])
 
 
 class TheEnd(unittest.TestCase):

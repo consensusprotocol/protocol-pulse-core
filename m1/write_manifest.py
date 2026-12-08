@@ -18,8 +18,12 @@ SCHEMA = "pp.m1.manifest/1"
 
 def cuts_of(lineups, story):
     """The cuts of THIS story's line-ups (a cut can sit in two groupings of one argument: its headline is the chosen
-    story's own)."""
+    story's own), and the story's other playable cuts (m1/lineups.py's "stories": the episode's fallback fills a slot
+    from them)."""
     out = {}
+    st = (lineups.get("stories") or {}).get(story) or {}
+    for c in st.get("playable") or []:
+        out[c["id"]] = dict(c, story=story, headline=st.get("headline"))
     for lu in lineups["lineups"]:
         if lu["story"] != story:
             continue
@@ -60,7 +64,8 @@ def main(argv=None):
                                                 "for milestone 1", "vendor": "anthropic", "family": "claude"},
            #   (an episode's choice names its model editor, m1/editor.py: every verdict avoids that vendor and family)
            "slots": slots, "bridges": ch.get("bridges") or {}, "closing": ch["closing"], "title": ch["title"],
-           "caption": ch["caption"]}
+           "caption": ch["caption"],
+           **({"supply_exception": ch["supply_exception"]} if ch.get("supply_exception") else {})}
     from m1 import seal_manifest as SM                  # the driver's own reader: the file is what it accepts
     with open(a.out_json, "w", encoding="utf-8") as f:
         json.dump(man, f, indent=1, ensure_ascii=False)

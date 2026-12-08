@@ -167,7 +167,15 @@ def main(argv=None):
     if a.story_ids:
         keep = set(a.story_ids.split(","))
         stories = [x for x in stories if x.get("story_id") in keep]
-    out = []
+    out, story_rec = [], {}
+
+    def cut_of(m, spec):
+        """One cut as the episode's editor reads it: its source moment (a sentence part's own moment), its span, its
+        age (the execution owner, 3 Dec: overlapping spans of one moment count as the same thing)."""
+        return {"id": m["moment_id"], "source": (spec or {}).get("moment_id") or m["moment_id"],
+                "channel": m["channel_name"], "video": m["video_id"], "start": m.get("start"), "end": m.get("end"),
+                "age_h": None if E.age_hours(m["published_at"], now) is None else
+                round(E.age_hours(m["published_at"], now), 1), "s": m["duration_s"], "text": m["text"]}
     for st in stories:
         ids = [x for x in st.get("moment_ids") or [] if x in by]
         ms = [by[x] for x in ids]
@@ -175,6 +183,17 @@ def main(argv=None):
         specs = {x["moment_id"]: spec for spec, x in cand}
         hooks = [x for _, x in cand if not free_why(x, "hook", ctx, delivered, sources, optout)]
         clips = [x for _, x in cand if not free_why(x, "clip", ctx, delivered, sources, optout)]
+        f = files.get(st.get("story_id"))
+        try:
+            with open(f) as fh:
+                gen = json.load(fh).get("generated_at")
+        except (OSError, ValueError, TypeError):
+            gen = None
+        story_rec[st.get("story_id")] = {             # the execution owner, 3 Dec (D): size and recency, never a rule
+            "headline": st.get("headline"), "file": f, "generated_at": gen,
+            "moments_in_pool": len(ms), "channels_in_pool": len({m["channel_id"] for m in ms}),
+            "cuts": len(cand), "can_open": len(hooks), "can_play": len(clips),
+            "playable": [dict(cut_of(x, specs.get(x["moment_id"])), spec=specs.get(x["moment_id"])) for x in clips]}
         print(f"\nSTORY {st.get('story_id')} '{st.get('headline')}' ({files.get(st.get('story_id'))}): {len(ms)} in "
               f"the pool, {len({m['channel_id'] for m in ms})} channels; {len(cand)} cuts (whole moments and "
               f"sentence parts); {len(hooks)} can open, {len(clips)} can play, on "
@@ -197,11 +216,10 @@ def main(argv=None):
                                     "ids": [m["moment_id"] for m in lu], "channels": len(lu), "seconds": round(secs, 2),
                                     "no_line_ok": secs >= NO_LINE_S, "oldest_h": round(max(ages), 1),
                                     "rank": sum(m.get("rank_score") or 0 for m in lu),
-                                    "clips": [{"id": m["moment_id"], "spec": specs.get(m["moment_id"]),
-                                               "channel": m["channel_name"],
-                                               "video": m["video_id"], "age_h": round(a_, 1), "s": m["duration_s"],
-                                               "text": m["text"]} for m, a_ in zip(lu, ages)]})
+                                    "clips": [dict(cut_of(m, specs.get(m["moment_id"])), spec=specs.get(m["moment_id"]))
+                                              for m in lu]})
                         n_lu += 1
+        story_rec[st.get("story_id")]["lineups"] = n_lu
         print(f"   line-ups landing the runtime: {n_lu}")
     out.sort(key=lambda x: (-x["channels"] if x["channels"] == 3 else -2.5, x["oldest_h"], not x["no_line_ok"],
                             -x["rank"]))
@@ -223,7 +241,8 @@ def main(argv=None):
     if a.json:
         with open(a.json, "w") as f:
             json.dump({"clock": now.isoformat(), "window_h": w, "stories_file": sf, "tail_s": TAIL,
-                       "no_line_s": NO_LINE_S, "lineups": out}, f, indent=1, ensure_ascii=False)
+                       "no_line_s": NO_LINE_S, "band": [round(LO_S, 2), round(HI_S, 2)], "stories": story_rec,
+                       "lineups": out}, f, indent=1, ensure_ascii=False)
     return 0
 
 
