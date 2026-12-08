@@ -1,4 +1,37 @@
-FAILED: acceptance episode 1 not delivered yet (0 of 3): build 193 refused at its launch preflight (a false 'production process gone': production's lock pre-check runs as a 5-second loop of short processes), nothing paid; corrected in d71ab03fa (the loop tracked by its tmux pane, a long-lived lock pre-check still by its process); the lock asked per moment since 75c268407; episode 1 relaunch as build 194 next
+FAILED: acceptance episode 1 not delivered yet (0 of 3): build 194 ended as recorded EDITORIAL ABSTENTION, two of its four line-ups lost to the episode mode's own defect (one cut in two slots, corrected in 3f3f690a5), one to a stale vision circuit breaker, one to the checks (spans not cuttable); the lock per moment works live (windows 8.7-18.8 s); episode 1 relaunch as build 195 next
+
+## ACCEPTANCE: BUILD 194 (episode 1, attempt 5) AND ONE CUT IN ONE SLOT (8 Dec 2026 17:16 ET)
+- Launched 16:22:02 ET on pp-m1 3cd5fcff3; ended 17:15:01 ET (53.0 min); restored (both services
+  stopped; the guard: "ended and restored itself"); START 70126, END 70127. Spend: $1.3771
+  capped (the two editor calls $0.6381), $0.0004 in-house; the spend day's ledger $1.6523
+  spent, $0 held, room $3.3477, no stop.
+- What worked live: the lock asked per moment (75c268407): the screen's requests had windows of 8.7-18.8 s and the
+  lock answered (the first screen 566 s, the next 70 s and 20 s on answers already on file); the same-story fill (B)
+  filled an emptied clip_02 from a third channel; the queue guard and the snapshot correction passed at start.
+- 12 h ("Bitcoin cryptography scare sparks developer emergency response": What Bitcoin Did, Simply Bitcoin, Yahoo
+  Finance): seal 1 INDETERMINATE at the clips: the vision check (xai_vision:grok-4.7) was behind its circuit breaker
+  (ruling 99), open since 3 Dec 20:01Z after a runaway answer (31,337 tokens against 8,000): it let one trial call
+  through at 16:41:57 and refused the other clips' calls; the trial answered and closed it at 16:43:32 ET. The retry
+  (seal 2, 614.8 s) and the same choice once more (seal 3, 19.3 s): HARD_REJECTED at the line-up rules: the opener's
+  alternates (51f80353 Coin Bureau, 4cb624ef Scott Melker) were also clip_02's fillers, and when the hook pick and its
+  first alternate failed (the hook rating; a burned-in bug), the opener fell to 51f80353, which clip_02 held too.
+  THE EPISODE MODE'S DEFECT, not the material's.
+- 24 h ("Bitcoin developers plan to counter quantum and AI threats": What Bitcoin Did, TFTC, Yahoo Finance): seal 4
+  (43.7 s) HARD_REJECTED at the clips: the second listen found the hook's and clip_01's spans not cuttable. The
+  episode's four seals were spent: the run recorded EDITORIAL ABSTENTION. Truthfully: one line-up fell to the checks,
+  one to a transient breaker, two to the defect.
+- THE CORRECTION (3f3f690a5): a cut is a candidate in one slot only. m1/editor.py assign_alternates (a small search: every
+  slot one distinct alternate when that exists, two where possible; a line-up is shown to the editor only when it
+  exists); a same-story filler is never another slot's pick or alternate; after a screen each cut stays in one slot
+  (picks first). Built and proven in a scratch checkout while 194 ran (the live tree untouched), then applied: tests/m1
+  130 passed, with the lock and ruling-105 suites 197 passed; mutants (shared cuts in the assignment; per-slot lists
+  after the screen) each killed.
+- The production key file was written at 17:10:46 ET (7503 -> 7530 bytes; stat only) during 194: the restore's
+  "keyfile_stat changed". Not this run (m1 never writes production). As with 192 (16:05:23 ET), recorded, not touched.
+- Next: build 195, episode 1 (attempt 6 of the acceptance's 9), the one command, $5.00 ceiling (room $3.3477), the
+  deadline inside the spend day (21:10 ET).
+
+(The previous line 1: FAILED: acceptance episode 1 not delivered yet (0 of 3): build 193 refused at its launch preflight (a false 'production process gone': production's lock pre-check runs as a 5-second loop of short processes), nothing paid; corrected in d71ab03fa (the loop tracked by its tmux pane, a long-lived lock p...)
 
 ## ACCEPTANCE: BUILD 193 (episode 1, attempt 4): REFUSED AT ITS PREFLIGHT, NOTHING PAID (8 Dec 2026 16:22 ET)
 - Launched 16:18:36 ET on pp-m1 02e49ce6f. The start phase passed (the lockstep guard, the empty queue, the ledger
