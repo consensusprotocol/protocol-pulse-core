@@ -1,4 +1,46 @@
-DELIVERED 186b: /home/ultron/pp_m1_out/run/ns/render/upper/runs/pinned_20261203_003727_revision_20261203_045528/out/segment.mp4 and /home/ultron/pp_m1_out/run/ns/render/upper/runs/pinned_20261203_003727_revision_20261203_045528/out/segment_vertical.mp4, 55.542 s and 55.542 s, changes: opening in-point 14320 -> 14380 ms (render source; fade-in 80 -> 20 ms, an 80 ms room-tone pad, the opener 137 frames as 186), outro, logo, credits; spend $0.0000 of the 2 Dec spend day's $1.00 ($0.0000 held)
+FAILED: acceptance episode 1 not delivered yet (0 of 3): build 190 INFRASTRUCTURE FAILURE (the lock pre-check DECODER lockstep, stopped by the execution owner), build 191 EDITORIAL ABSTENTION (four line-ups refused, $1.48); the execution owner's corrections A-D, the lockstep guard and the record E committed (491c88311) and proven offline on build 191's four windows; episode 1 relaunch next (build 192)
+
+## ACCEPTANCE: THE CORRECTIONS AFTER BUILDS 190 AND 191 (the execution owner's order of 3 Dec 2026; done 8 Dec 2026 15:10 ET)
+- The session: signed out 3 Dec about 02:15 ET before committing; the execution owner committed its episode mode
+  (0a54ec645), ran build 190 and 191, fixed the decoder constant (26c2e13e2). This session resumed 8 Dec 14:41 ET.
+- 26c2e13e2 reviewed: complete for code (the builder's pipeline/lock_precheck.DECODER and its three test references).
+  The one other literal was m1/tools/preconditions.py (2 Dec, build 178's one-off): it now reads the builder's DECODER.
+  The rest are notes (docs/audits, a comment). THE GUARD: m1/launch.py decoder_lockstep, a launch precondition: the
+  builder's DECODER must equal the release's own lock_precheck.decoder_sha() (run in the m1-release worktree and in the
+  release copy), or `start` and the launch are REFUSED before any paid step. Now: builder e72c2b85b4c8 = worktree =
+  release copy. Test: tests/m1/test_m1_lockstep.py (a mismatch refuses an episode at preflight, no stage run).
+- A: every cut a check refused (a seal candidate FAIL, a lock hold, a screen FAIL; recorded or in this run) goes to
+  every later editor call with its source moment, span and reason (m1/episode.py refusals_of, recorded_refusals since
+  the seal's present rules, pp-m1 e15bb469e); the editor never shows a line-up or alternate holding it, its moment or an
+  overlapping span, and names them in the prompt. A refused seal's choice is cleared of them and tried once more.
+- B: an alternate is another moment (never another span of the pick's), one cut a moment, a channel other than the
+  pick's first and one a channel before a second; two a slot when two exist (the editor asked for two; software fills).
+  A supporting slot with no passing candidate is filled from the same story (episode.fillers): a third channel first,
+  else the opener's channel once more with the supply exception recorded (the owner's 3 Dec words), then screened. NOT
+  one channel, NOT a shorter line-up: the release's edl_rules R5 (law L-o, fail closed) needs at least two supporting
+  clips from two channels, and no check is loosened. The seal (m1/seal_manifest.py) takes the opener's channel once more
+  only when the manifest records the supply exception (package.ly_shape's own L-y 4 exception), never two supporting
+  clips from one channel.
+- C: refusals on record reach the first editor call; every choice's shortlist (picks and alternates) goes through the
+  seal driver's new --screen (Run.screen: the free rules, the render's lock with each opener first in its own request,
+  step A's first family; recorded answers reused; it never seals and writes no outcome line) before any full seal.
+- D: no rule. m1/lineups.py records each story's size (moments, channels, line-ups), its story file's time and its
+  playable cuts; the editor shows stories by size then recency, up to 8, with those numbers.
+- Tests (491c88311): tests/m1 120 passed (18 subtests); with tests/package/test_lock_precheck.py and test_ruling_105.py 187
+  passed. In-memory mutants (A: refusals ignored; B1: another span as an alternate; B2: no filler; C2: the screen's
+  refusals ignored; the guard always passing): each killed, the control clean.
+- THE REPLAY of build 191 (free: its enumerations and records, no model call, no lock request; the editor's choice is a
+  named stand-in): /home/ultron/pp_m1_out/episodes/replay_b191_20261208T200642Z/REPLAY.md. The refused Yahoo moment df6aa6e4 is offered at 24 h: never;
+  48 h: never; 72 h: never. At 12 h (nothing refused yet) the
+  screen refuses it on step A's recorded answer and the quantum story goes on without it (clip_02 52723fea -> e23b12f6,
+  another moment). At 72 h the CoinDesk cut falls at the screen on its recorded lock hold (-> f30ce46c), and 8 stories
+  are shown (the price fall among them). What each line-up would meet at the seal: REPLAY.md lists each cut's verdicts on
+  record; the line-up's own checks are not on record and a live seal asks them.
+- E: docs/m1/ACCEPTANCE.md (builds 190, 191). The count: 0 of 3.
+- Spend: the 2 Dec spend day's ledger (SPEND_D20261202.json) holds $1.7427 (190 $0.2608, 191 $1.4801, the OpenAI key
+  check $0.0017). Today's spend day (7 Dec 21:10 ET to 8 Dec 21:10 ET) has no ledger yet: $5.00 available.
+
+(The previous line 1: DELIVERED 186b: /home/ultron/pp_m1_out/run/ns/render/upper/runs/pinned_20261203_003727_revision_20261203_045528/out/segment.mp4 and /home/ultron/pp_m1_out/run/ns/render/upper/runs/pinned_20261203_003727_revision_20261203_045528/out/segment_vertical.mp4, 55.542 s and 55.542 s, changes: opening in-point 14320 -> 14380 ms (render source; fade-in 80 -> 20 ms, an 80 ms room-tone pad, the opener 137 fra...)
 
 ## ACCEPTANCE (the execution owner's assignment, 3 Dec 2026 01:00 ET; PBX 00:59 ET: "Build 186b is officially OWNER APPROVED")
 ### Phase 1, FREEZE 186b: DONE (01:21 ET)

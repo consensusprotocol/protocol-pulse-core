@@ -1,0 +1,26 @@
+# Milestone 1 acceptance: three consecutive fresh, usable episodes
+
+The owner (PBX, 3 Dec 2026 00:59 ET): "Produce three consecutive fresh, usable episodes without requiring my
+intervention in routine editorial or engineering decisions." An INFRASTRUCTURE FAILURE that does not recover inside its
+own run restarts the count; an EDITORIAL ABSTENTION is no delivery and is recorded separately.
+
+Consecutive DELIVERED episodes: 0 of 3 (at 8 Dec 2026 15:10 ET).
+
+| Episode | Build | Story | Channels | Outcome | Elapsed | Spend | Flags | Telegram | Commits |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 (attempt 1) | 190 | Experts say Bitcoin's cryptography is not broken (12 h) | Strategy (MicroStrategy), Swan Bitcoin, Yahoo Finance | INFRASTRUCTURE FAILURE at the seal (lock): the builder's lock pre-check DECODER still named the pre-186b decoder 9326604699a7 while the lock service filed its answers under e72c2b85b4c8, so the seal read no answer in 1216 s; stopped by the execution owner (SIGTERM, restored) | 24.8 min | $0.2608 capped; $0.0000 in-house | none (no video) | START 68792, END 68793 | ran 0a54ec645; fixed 26c2e13e2; guarded 491c88311 |
+| 1 (attempt 2) | 191 | 12, 24, 48 h: Experts say Bitcoin's cryptography is not broken; 72 h: Bitcoin crashes to two-year low | Swan Bitcoin, Yahoo Finance, Scott Melker; then DataDash, CoinDesk, CNBC Television | EDITORIAL ABSTENTION: four line-ups refused (below) | 46.8 min | $1.4801 capped (the editor $1.1125 of it); $0.0003 in-house | none (no video) | START 68794, END 68795 | ran 26c2e13e2; corrected 491c88311 |
+
+## Build 191: the four line-ups and why each fell (from its seal records)
+- 12 h (seal_20261203T195030Z): Swan Bitcoin af2ef781 (opener), Yahoo Finance 52723fea, Scott Melker 3ba31ec0. clip_01
+  refused by step A's first family (xai:grok-4.20-0309-reasoning: NOT_OWN_SINCERE, CONDITION_OUTSIDE); its one
+  alternate 06f45654 is the same Yahoo moment (df6aa6e4), longer: NOT_OWN_SINCERE, RETRACTION. No alternate left.
+- 24 h (seal_20261203T200646Z): the same story; the editor picked 06f45654 again (alternate 52723fea): the same answers.
+- 48 h (seal_20261203T201354Z): the same story; 9d7a9029, a third span of the same moment (REFERENT_OUTSIDE), alternates
+  52723fea and 06f45654: the two replacement rounds spent.
+- 72 h (seal_20261203T203105Z): DataDash 32d5b861, CoinDesk 9fb08414, CNBC Television 26147e5c, one alternate for all
+  three (Scott Melker 269daa80). CoinDesk held at the render's lock (ruling 143 (3): lock text not adjudicated, the
+  '1am' reading), replaced by 269daa80, which held too (ruling 72/84 under 143: 'for your' read as 'uh 4 year'). No
+  alternate left.
+The execution owner read the words: the refusals are sound (a host's question is not a claim). The defects were the
+episode mode's (corrections A-D, pp-m1 491c88311): proven on these four windows by the free replay /home/ultron/pp_m1_out/episodes/replay_b191_20261208T200642Z/REPLAY.md.
