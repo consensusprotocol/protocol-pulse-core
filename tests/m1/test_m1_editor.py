@@ -19,9 +19,10 @@ import proof_ledger as PLD  # noqa: E402
 import providers as P  # noqa: E402
 
 CH = {"h1": ("Chan A", "vA"), "h2": ("Chan A", "vA2"), "c1": ("Chan B", "vB"), "c2": ("Chan C", "vC"),
-      "c3": ("Chan D", "vD")}
+      "c3": ("Chan D", "vD"), "c4": ("Chan E", "vE")}
 ORDERS = [("h1", "c1", "c2"), ("h1", "c2", "c1"), ("h2", "c1", "c2"), ("h2", "c2", "c1"), ("h1", "c1", "c3"),
-          ("h1", "c3", "c1"), ("h1", "c2", "c3"), ("h1", "c3", "c2")]
+          ("h1", "c3", "c1"), ("h1", "c2", "c3"), ("h1", "c3", "c2"), ("h1", "c1", "c4"), ("h1", "c4", "c1")]
+#   c3 replaces c1 or c2; c4 replaces c2 only: with one cut in one slot (build 194), c1 takes c3 and c2 takes c4
 
 
 def clip(cid):
@@ -88,8 +89,8 @@ class TheEditor(unittest.TestCase):
     def test_only_lineups_with_an_alternate_for_every_slot_reach_the_model(self):
         cands, cuts, sets, rankpos, without = ED.ranked_candidates(enumeration())
         self.assertEqual([(c["hook"], sorted(c["support"])) for c in cands], [("h1", ["c1", "c2"])])
-        self.assertEqual(without, 3)
-        self.assertEqual(cands[0]["alts"], {"opener": ["h2"], "c1": ["c3"], "c2": ["c3"]})
+        self.assertEqual(without, 4)
+        self.assertEqual(cands[0]["alts"], {"opener": ["h2"], "c1": ["c3"], "c2": ["c3", "c4"]})
 
     def test_every_alternate_offered_still_makes_an_enumerated_lineup(self):
         cands, cuts, sets, rankpos, _ = ED.ranked_candidates(enumeration())
@@ -118,7 +119,7 @@ class TheEditor(unittest.TestCase):
             ch = json.load(f)
         self.assertEqual((ch["editor"]["vendor"], ch["editor"]["family"]), ("openai", "gpt"))
         self.assertEqual([s["pick"] for s in ch["slots"]], ["h1", "c2", "c1"])
-        self.assertEqual([s["alternates"] for s in ch["slots"]], [["h2"], ["c3"], ["c3"]])
+        self.assertEqual([s["alternates"] for s in ch["slots"]], [["h2"], ["c4"], ["c3"]])
 
     def test_gemini_answers_only_when_the_openai_call_fails_and_the_note_says_so(self):
         router = StubRouter({"google:gemini-2.5-pro": lambda s: json.dumps(GOOD)}, down={"openai:gpt-6.1-sol"})
@@ -156,8 +157,8 @@ class TheEditor(unittest.TestCase):
         ch = dict(GOOD["choices"][0], alternates={"opener": ["A9"], "A3": ["A5"]})
         got, why = ED.check_choice(ch, cands, labels, alts, 24, ED.EDITORS["openai:gpt-6.1-sol"])
         self.assertIsNone(why)
-        self.assertEqual([s["alternates"] for s in got["slots"]], [["h2"], ["c3"], ["c3"]])
-        self.assertEqual(len(got["filled_by_software"]), 2)
+        self.assertEqual([s["alternates"] for s in got["slots"]], [["h2"], ["c4"], ["c3"]])
+        self.assertEqual(len(got["filled_by_software"]), 3)
 
     def test_a_slot_with_no_listed_alternate_refuses_the_choice_before_any_paid_step(self):
         cands, cuts, sets, rankpos, _ = ED.ranked_candidates(enumeration())
@@ -190,6 +191,9 @@ class TheEditor(unittest.TestCase):
             m = json.load(f)
         self.assertEqual((m["editor"]["vendor"], m["editor"]["family"]), ("google", "gemini"))
         self.assertEqual([len(s["alternates"]) for s in m["slots"]], [1, 1, 1])
+        every = [s["pick"]["moment_id"] for s in m["slots"]] + [a["moment_id"] for s in m["slots"]
+                                                                 for a in s["alternates"]]
+        self.assertEqual(len(every), len(set(every)))
 
 
 CH2 = {"h1": ("Chan A", "vA", "h1", 0, 13), "h2": ("Chan A", "vA2", "h2", 0, 13),
@@ -253,6 +257,25 @@ class TheCorrections(unittest.TestCase):
         self.assertIsNone(why)
         self.assertEqual(len(got["slots"][1]["alternates"]), 2)
         self.assertNotIn("c1x", got["slots"][1]["alternates"])
+
+    def test_a_cut_is_a_candidate_in_one_slot_only(self):
+        lu = enumeration2()                                    # build 194: c3 is listed for both clip slots
+        cands, cuts, sets, rankpos, _ = ED.ranked_candidates(lu)
+        prompt, labels, alts = ED.prompt_of(lu, cands, cuts, rankpos, {})
+        c = self.cand(cands, "h1", ["c1", "c2"])
+        lab = {v: k for k, v in labels.items()}
+        self.assertIn(lab["c3"], alts[c["n"]]["c1"])
+        self.assertIn(lab["c3"], alts[c["n"]]["c2"])
+        ch = {"lineup": c["n"], "order": [lab["c1"], lab["c2"]],
+              "alternates": {"opener": [lab["h2"]], lab["c1"]: [lab["c3"]], lab["c2"]: [lab["c3"]]},
+              "closing": ["A closing line of more than eight words for this test."], "title": "T", "caption": "C",
+              "why": "w"}
+        got, why = ED.check_choice(ch, cands, labels, alts, 24, ED.EDITORS["openai:gpt-6.1-sol"])
+        self.assertIsNone(why)
+        every = [x for s in got["slots"] for x in [s["pick"], *s["alternates"]]]
+        self.assertEqual(len(every), len(set(every)), got["slots"])
+        self.assertIn("c3", got["slots"][1]["alternates"])     # the earlier slot keeps it
+        self.assertNotIn("c3", got["slots"][2]["alternates"])
 
     def test_the_prompt_names_what_was_refused_and_each_storys_size(self):
         lu = dict(enumeration2(), stories={"S1": {"moments_in_pool": 9, "channels_in_pool": 6, "lineups": 11,

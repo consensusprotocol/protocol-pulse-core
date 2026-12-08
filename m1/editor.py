@@ -79,6 +79,33 @@ def same_moment(c, d):
     return overlaps(c, {d["video"]: [(float(d["start"]), float(d["end"]))]})
 
 
+def assign_alternates(options, want=ALTS_WANTED):
+    """Build 194: a cut is a candidate in ONE slot only. options: per slot, its alternates in preference order (the
+    editor's first, then the listed) -> per slot up to `want` alternates, no cut in two slots, every slot one at least
+    (a small search: the first workable choice of each slot in slot order), the rest added in slot order; or None when
+    no slot-by-slot distinct choice exists (a manifest without alternates is refused before any paid step)."""
+    n, first = len(options), [None] * len(options)
+
+    def solve(i, used):
+        if i == n:
+            return True
+        for x in options[i]:
+            if x not in used:
+                first[i] = x
+                if solve(i + 1, used | {x}):
+                    return True
+        return False
+    if not solve(0, frozenset()):
+        return None
+    out, used = [[x] for x in first], set(first)
+    for i in range(n):
+        for x in options[i]:
+            if len(out[i]) < want and x not in used:
+                out[i].append(x)
+                used.add(x)
+    return out
+
+
 def _epoch(iso):
     try:
         return datetime.fromisoformat(str(iso).replace("Z", "+00:00")).timestamp()
@@ -120,7 +147,7 @@ def ranked_candidates(lu, exclude=None, per_story=PER_STORY, max_stories=MAX_STO
         ok = []
         for k, x in by_story[s].items():
             al = alternates(sets, rankpos, s, k[1], list(x["ids"][1:]), cuts, idx)
-            if all(al.values()):
+            if assign_alternates([al["opener"], *[al[y] for y in x["ids"][1:]]]) is not None:
                 ok.append((k, x, al))
             else:
                 without += 1
@@ -377,27 +404,24 @@ def check_choice(ch, cands, labels, alts, window_h, editor):
     else:
         filled = []
     given = ch.get("alternates") if isinstance(ch.get("alternates"), dict) else {}
-    slots, used = [], set()
-    for slot_key, pick_label in [("opener", next(k for k, v in labels.items() if v == c["hook"]))] + \
-            [(lab, lab) for lab in order]:
+    keys = [("opener", next(k for k, v in labels.items() if v == c["hook"]))] + [(lab, lab) for lab in order]
+    options, givens = [], []
+    for slot_key, pick_label in keys:
         listed = alts[c["n"]]["opener" if slot_key == "opener" else labels[slot_key]]
-        want = [str(x) for x in (given.get(slot_key) or given.get(labels.get(slot_key, ""), []) or [])]
-        keep = []
-        for x in want:                                    # listed ones only, each once (each listed one is a moment)
-            if x in listed and x not in keep:
-                keep.append(x)
-        keep = keep[:ALTS_WANTED]
-        spare = [x for x in listed if x not in keep]      # a cut no other slot holds yet first
-        more = ([x for x in spare if x not in used] + [x for x in spare if x in used])[:ALTS_WANTED - len(keep)]
-        if more:                                          # two a slot when two are listed (3 Dec, B)
-            keep += more
-            filled.append(f"slot {slot_key}: {len(more)} listed alternate(s) added to make "
-                          f"{len(keep)} ({', '.join(more)})")
-        if not keep:
-            return None, f"line-up #{c['n']}: slot {slot_key} has no alternate in the enumeration (refused before " \
-                         f"any paid step)"
-        slots.append({"pick": labels[pick_label], "alternates": [labels[x] for x in keep]})
-        used |= {pick_label, *keep}
+        want = [str(x) for x in (given.get(slot_key) or given.get(labels.get(slot_key, ""), []) or [])
+                if str(x) in listed]
+        options.append(list(dict.fromkeys(want + list(listed))))    # the editor's (listed) first, then the listed
+        givens.append(set(want))
+    got = assign_alternates(options)                    # build 194: no cut in two slots
+    if got is None:
+        return None, (f"line-up #{c['n']}: no alternate for every slot without one cut in two slots (refused before "
+                      f"any paid step)")
+    slots = []
+    for (slot_key, pick_label), alt, gv in zip(keys, got, givens):
+        added = [x for x in alt if x not in gv]
+        if added:
+            filled.append(f"slot {slot_key}: {len(added)} alternate(s) chosen by software ({', '.join(added)})")
+        slots.append({"pick": labels[pick_label], "alternates": [labels[x] for x in alt]})
     closing = [str(x).strip() for x in (ch.get("closing") or []) if str(x).strip()][:3]
     title = str(ch.get("title") or "").strip()
     if not closing or not title or not str(ch.get("caption") or "").strip():

@@ -190,19 +190,32 @@ def recorded_refusals(root=SEAL_ROOT, since=RULES_SINCE):
 
 def screened(choice, screen):
     """A screen's answers on one choice -> (the choice's slots with the passing candidates first, then the unmeasured
-    ones, each slot at most a pick and two alternates; [the slot indexes left with none]). A refused candidate never
-    stays (the seal would refuse it again: nothing is paid twice)."""
+    ones, each slot at most a pick and two alternates, no cut in two slots; [the slot indexes left with none]). A
+    refused candidate never stays (the seal would refuse it again: nothing is paid twice)."""
     cands = screen.get("candidates") or {}
-    slots, empty = [], []
+    kept = []
     for i, s in enumerate(choice["slots"]):
         ids = [s["pick"]] + list(s.get("alternates") or [])
         st = [(cands.get(f"{i}.{j}") or {}).get("status") for j in range(len(ids))]
-        keep = [x for x, t in zip(ids, st) if t == "PASS"] + [x for x, t in zip(ids, st) if t == "UNMEASURED"]
-        if not keep:
+        kept.append([x for x, t in zip(ids, st) if t == "PASS"] + [x for x, t in zip(ids, st) if t == "UNMEASURED"])
+    used, picks = set(), []                             # build 194: each cut in ONE slot: the picks first, in slot
+    for keep in kept:                                   #   order, then the alternates in slot order
+        p = next((x for x in keep if x not in used), None)
+        picks.append(p)
+        if p:
+            used.add(p)
+    slots, empty = [], []
+    for i, keep in enumerate(kept):
+        if not picks[i]:
             empty.append(i)
             slots.append({"pick": None, "alternates": []})
-        else:
-            slots.append({"pick": keep[0], "alternates": keep[1:3]})
+            continue
+        alts = []
+        for x in keep:
+            if x != picks[i] and x not in used and len(alts) < 2:
+                alts.append(x)
+                used.add(x)
+        slots.append({"pick": picks[i], "alternates": alts})
     return slots, empty
 
 
@@ -234,6 +247,8 @@ def fillers(lu, story, slots, i, refused_idx, limit=3):
     oc = [by[x] for x in others if x in by]
     if len(oc) != len(others):
         return []
+    held = {x for k in range(len(slots)) if k != i for x in [slots[k]["pick"], *(slots[k].get("alternates") or [])]
+            if x}                                       # build 194: another slot's alternate is no filler either
     opener = by.get(slots[0]["pick"])
     sup_other = [c for k, c in zip([k for k in range(len(slots)) if k != i and slots[k]["pick"]], oc) if k != 0]
     lo = RUNTIME_FLOOR_S - float(lu.get("tail_s") or 0)
@@ -241,7 +256,8 @@ def fillers(lu, story, slots, i, refused_idx, limit=3):
     base = sum(float(c.get("s") or 0) for c in oc)
     out = []
     for c in play:
-        if ED.is_refused(c, refused_idx) or any(ED.same_moment(c, d) or c.get("video") == d.get("video") for d in oc):
+        if c["id"] in held or ED.is_refused(c, refused_idx) or \
+                any(ED.same_moment(c, d) or c.get("video") == d.get("video") for d in oc):
             continue
         if any(c.get("channel") == d.get("channel") for d in sup_other):
             continue

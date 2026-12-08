@@ -327,6 +327,34 @@ class TheEpisode(unittest.TestCase):
         self.assertEqual(len(self.screens), 2)
         self.assertEqual(ep["outcome"], EP.DELIVERED)
 
+    def test_b_no_cut_is_a_candidate_in_two_slots_after_a_fill(self):
+        """Build 194: the opener's alternates were also the story's fillers for clip_02; when the opener fell to one
+        of them the line-up held it twice. A filler is never another slot's pick or alternate."""
+        self.screen_status = {"b": "FAIL", "b_alt": "FAIL"}
+        self.seal_results = [("SEALED", "seal")]
+        self.render_results = [dict(self.OK)]
+        ch = choice("S1", ["a", "b", "c"])
+        ch["slots"][0]["alternates"] = ["x_shared", "y_shared"]      # the opener's alternates, playable as clips too
+        play = [cut("x_shared", channel="x", video="vx"), cut("y_shared", channel="y", video="vy"),
+                cut("f_third", channel="f", video="vf")]
+        fake, ep = self.go({24: [lineup("S1", ["a", "b", "c"])]}, {24: {"decision": "choose", "choices": [ch]}},
+                           stories={24: {"S1": {"headline": "headline S1", "playable": play}}})
+        slots = self.seals[0]["choice"]["slots"]
+        every = [x for s_ in slots for x in [s_["pick"], *s_["alternates"]]]
+        self.assertEqual(len(every), len(set(every)), slots)
+        self.assertEqual(slots[1]["pick"], "f_third")
+        self.assertEqual(ep["outcome"], EP.DELIVERED)
+
+    def test_b_screened_keeps_each_cut_in_one_slot_picks_first(self):
+        ch = {"slots": [{"pick": "a", "alternates": ["c", "d"]}, {"pick": "b", "alternates": ["d"]},
+                        {"pick": "c", "alternates": ["e"]}]}
+        st = {"0.0": "FAIL", "0.1": "PASS", "0.2": "PASS", "1.0": "PASS", "1.1": "PASS", "2.0": "PASS", "2.1": "PASS"}
+        slots, empty = EP.screened(ch, {"candidates": {k: {"status": v} for k, v in st.items()}})
+        self.assertEqual(empty, [])
+        self.assertEqual([s_["pick"] for s_ in slots], ["c", "b", "e"])     # the opener took c: slot 3 moves on
+        every = [x for s_ in slots for x in [s_["pick"], *s_["alternates"]]]
+        self.assertEqual(len(every), len(set(every)), slots)
+
     def test_b_with_only_the_other_clips_channel_left_the_choice_is_refused_before_any_seal(self):
         self.screen_status = {"b": "FAIL", "b_alt": "FAIL"}
         play = [cut("c_other", channel="c", video="vc2")]
