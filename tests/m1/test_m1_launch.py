@@ -80,7 +80,7 @@ class TheLaunch(unittest.TestCase):
             os.makedirs(self.p[k], exist_ok=True)
         saved = {k: getattr(LO, k) for k in ("RUN", "RELEASE_WT", "RELEASE_BRANCH", "PATHC_BRANCH", "DRIVER",
                                              "head_pushed", "preconditions", "launch", "restore", "env_instance",
-                                             "REQUESTS", "in_ns", "_end")}
+                                             "REQUESTS", "in_ns", "_end", "start")}
         self.addCleanup(lambda: [setattr(LO, k, v) for k, v in saved.items()])
         import controls as CT
         saved_why = CT.why_not

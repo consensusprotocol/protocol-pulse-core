@@ -87,6 +87,7 @@ def configure(manifest, window_h, pin=None, revise_of=None, label=None):
     LO.DRIVER = DRIVER
     LO.head_pushed = head_committed
     LO.preconditions = preconditions
+    LO.start = start_m1
     LO.restore = restore
     LO.env_instance = env_instance
     LO.in_ns = in_ns_file
@@ -291,6 +292,33 @@ def head_committed(root, branch):
     return head, (ref if ref and ref == head else None)
 
 
+def quarantine_queue(p, o):
+    """The execution owner, 8 Dec 2026: only the current run's requests are served. The lock service serves its own
+    queue (RUN/lock_precheck/requests/*.json) before the builder's folder (PP_LOCK_PRECHECK_EXTRA: this run's own since
+    build 177); m1 never writes to that queue, so a file there was left by another run. Each one is moved to
+    requests/stale_<UTC stamp>/ (kept, never deleted) before the service starts. -> [the files moved]."""
+    import glob
+    q = os.path.join(p["lock"], "requests")
+    left = sorted(glob.glob(os.path.join(q, "*.json")))
+    if left:
+        d = os.path.join(q, "stale_" + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ"))
+        os.makedirs(d, exist_ok=True)
+        for f in left:
+            os.replace(f, os.path.join(d, os.path.basename(f)))
+            o.say(f"  QUARANTINED a request another run left in the lock service's queue: {f} -> {d}")
+    return left
+
+
+_orig_start = LO.start
+
+
+def start_m1(o, run_name="build172", strict=False):
+    """lean_ops.start, after the lock service's own queue is emptied of what another run left (quarantine_queue)."""
+    if not o.dry:
+        quarantine_queue(o.p, o)
+    return _orig_start(o, run_name, strict=strict)
+
+
 def preconditions(o, run_name, launch=True, t0=None, deadline_s=None):
     """lean_ops' own preconditions, and milestone 1's: m1/ clean and committed, the manifest readable, the window set,
     the lock pre-check's decoder in lockstep with the release (decoder_lockstep)."""
@@ -300,6 +328,11 @@ def preconditions(o, run_name, launch=True, t0=None, deadline_s=None):
     w = os.environ.get(WINDOW_ENV)
     ok &= LO.check("the admitted window set (PP_WINDOW_H, from --window-h)", bool(w), f"{w} h" if w else "unset", o.out)
     ok &= decoder_lockstep(o, o.p)
+    import glob
+    q = sorted(glob.glob(os.path.join(o.p["lock"], "requests", "*.json")))
+    ok &= LO.check("the lock service's own queue holds no other run's request (only this run's folder is served)",
+                   not q, "empty" if not q else f"{[os.path.basename(x) for x in q][:5]} (start quarantines them)",
+                   o.out)
     return ok
 
 

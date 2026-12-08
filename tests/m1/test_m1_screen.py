@@ -71,6 +71,52 @@ class TheScreen(unittest.TestCase):
         self.assertNotIn("h2", w.asked["lock"])
 
 
+    def test_two_moments_of_one_video_far_apart_never_share_a_lock_request(self):
+        ms = T.pool()
+        far = dict(ms[3], video_id=ms[1]["video_id"], channel_id=ms[1]["channel_id"],
+                   channel_name=ms[1]["channel_name"], start=2000.0, end=2015.5)   # a1: c1's video, 31 minutes later
+        ms[3] = far
+        w = T.World()
+        got, run, calls = self.screen(w, moments=ms)
+        reqs = run.rec["screen_lock_requests"]
+        for r in reqs:                                             # the service's own window: first start to last end
+            by = {}
+            for sg in r:
+                by.setdefault(sg["video_id"], []).append((float(sg["start"]), float(sg["end"])))
+            for v, xs in by.items():
+                self.assertLessEqual(max(b for _, b in xs) - min(a for a, _ in xs), SM.LOCK_CLUSTER_S, (v, xs))
+        where = {sg["key"]: n for n, r in enumerate(reqs) for sg in r}
+        self.assertNotEqual(where["1.0"], where["1.1"])            # c1 and a1 never in one request
+        self.assertEqual([r[0]["key"] for r in reqs].count("0.0") + [r[0]["key"] for r in reqs].count("0.1"),
+                         len(reqs))                                # every request led by an opener candidate
+
+    def test_lock_groups_cluster_one_video_within_a_minute_and_leave_what_no_opener_can_lead(self):
+        span = {"h": ("vH", 10.0, 20.0), "a": ("vA", 100.0, 115.0), "b": ("vA", 130.0, 145.0),
+                "c": ("vA", 900.0, 915.0), "d": ("vH", 3000.0, 3010.0)}.get
+        groups, left = SM.lock_groups(["h"], ["a", "b", "c", "d"], span)
+        self.assertEqual(groups, [["h", "a", "b"], ["h", "c"]])     # a and b within a minute; c later; d shares the
+        self.assertEqual(left, ["d"])                              # only opener's video far away: never asked here
+        groups, left = SM.lock_groups(["h", "h2"], ["d"], {**{"h2": ("vX", 1.0, 9.0)},
+                                                            **{k: span(k) for k in "hd"}}.get)
+        self.assertEqual((groups, left), ([["h"], ["h2", "d"]], []))
+
+
+class TheSealsOwnLock(unittest.TestCase):
+    def test_the_seal_asks_its_line_up_one_segment_a_video_even_across_replacement_rounds(self):
+        w = T.World(fail={"c1": ("step_a", "FAIL")}, lock={"c2": "hold"})
+        asked = []
+        real = w.lock_check
+
+        def lock(segs):
+            asked.append([m["video_id"] for m in segs])
+            return real(segs)
+        w.lock_check = lock
+        pk, run, stop = T.drive(w)
+        self.assertTrue(len(asked) >= 2, asked)                  # the replacement rounds asked again
+        for vids in asked:
+            self.assertEqual(len(vids), len(set(vids)), vids)     # never two segments of one video: one-clip windows
+
+
 class TheSupplyException(unittest.TestCase):
     def pool_with(self, c2_channel):
         ms = T.pool()

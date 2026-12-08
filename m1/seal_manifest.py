@@ -64,6 +64,39 @@ RENDER_MARGIN_H = 1.5      # the render checks every age again on ITS clock (che
 #   a time-sensitive clip), after this build (its share of the launch: at most 52 min): a clip must pass at +1.5 h
 
 
+LOCK_CLUSTER_S = 60.0       # the execution owner, 8 Dec 2026 (build 192): the lock service acquires ONE window per video,
+#   from the first start to the last end of that video's segments in a request (pipeline/lock_precheck.py), so one
+#   request holds two segments of a video only when they lie within about a minute of each other
+
+
+def lock_groups(hooks, clips, span):
+    """The screen's lock requests -> [[key]]: each opener candidate first in its own request (its role is the hook's);
+    each clip candidate into the first request that stays within the rule with it (every video's segments within
+    LOCK_CLUSTER_S from the first start to the last end), else a new request led by the first opener candidate that
+    keeps it so. So every acquisition window is seconds long (builds 176-186), never the distance between two
+    moments of one long video (build 192's screen: 25- and 62-minute windows). span(key) -> (video, start, end). A clip
+    no opener candidate can lead within the rule is left out (the seal asks it in its own line-up if it plays)."""
+    def fits(req, k):
+        v, a, b = span(k)
+        same = [span(x) for x in req if span(x)[0] == v]
+        return not same or max([b] + [y[2] for y in same]) - min([a] + [y[1] for y in same]) <= LOCK_CLUSTER_S
+    out = [[h] for h in hooks]
+    packs = list(out)                                   # any opener's request takes clips that keep it within the rule
+    left = []
+    for k in clips:
+        r = next((r for r in packs if fits(r, k)), None)
+        if r is None:
+            lead = next((h for h in hooks if fits([h], k)), None)
+            if lead is None:
+                left.append(k)
+                continue
+            r = [lead]
+            packs.append(r)
+            out.append(r)
+        r.append(k)
+    return out, left
+
+
 class ManifestError(ValueError):
     """The manifest is malformed: nothing is asked of anyone."""
 
@@ -490,7 +523,8 @@ class Run:
         editor's shortlist of clips (chosen + alternates) before spending on a full seal, reusing recorded answers").
         Every candidate of every slot through this driver's own steps, in its order: the free rules; the render's lock
         (an answer already on file is used, the rest asked: each opener candidate first in its own request, the clip
-        candidates after the first opener's); step A's first family asked exactly as ask_clip asks it (the router
+        candidates after an opener in requests whose per-video windows stay within a minute: lock_groups); step A's
+        first family asked exactly as ask_clip asks it (the router
         serves every recorded answer), on the words the lock heard when it adopted them. Nothing else is asked and
         nothing is sealed. -> {"<slot>.<j>": {moment_id, source, video_id, start, end, status, stage, why}}: PASS (both
         answered and passed), FAIL (refused: the check's own words) or UNMEASURED (no answer)."""
@@ -511,12 +545,16 @@ class Run:
                     alive[key] = m
         hooks = [k for k in alive if k.startswith("0.")]
         clips = [k for k in alive if not k.startswith("0.")]
-        groups = [[h] for h in hooks]
-        if groups:
-            groups[0] += clips
-        else:
-            for k in clips:
-                out[k].update(status=UNMEASURED, stage="lock", why="not asked: no opener candidate passed the free rules")
+        groups, left = lock_groups(hooks, clips, lambda k: (alive[k]["video_id"], float(alive[k]["start"]),
+                                                            float(alive[k]["end"])))
+        if not hooks:
+            left = clips
+        for k in left:
+            out[k].update(status=UNMEASURED, stage="lock", why="not asked: no opener candidate passed the free rules"
+                          if not hooks else "not asked: every opener candidate shares its video beyond a minute")
+        self.rec["screen_lock_requests"] = [
+            [{"key": k, "video_id": alive[k]["video_id"], "start": alive[k]["start"], "end": alive[k]["end"]}
+             for k in g] for g in groups]
         heard = {}
         with ThreadPoolExecutor(max_workers=max(1, len(groups))) as ex:
             got = list(ex.map(lambda g: (g, self.lock([alive[k] for k in g])), groups))

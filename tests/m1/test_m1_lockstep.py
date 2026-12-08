@@ -49,7 +49,7 @@ class TheLockstep(unittest.TestCase):
     def test_an_episode_with_a_mismatch_is_refused_before_any_stage(self):
         saved = {k: getattr(LO, k) for k in ("RUN", "RELEASE_WT", "RELEASE_BRANCH", "PATHC_BRANCH", "DRIVER",
                                              "head_pushed", "preconditions", "launch", "restore", "env_instance",
-                                             "REQUESTS", "in_ns", "_end")}
+                                             "REQUESTS", "in_ns", "_end", "start")}
         self.addCleanup(lambda: [setattr(LO, k, v) for k, v in saved.items()])
         import controls as CT
         saved_ct = {k: getattr(CT, k) for k in ("why_not", "claim", "attempt_path")}
@@ -66,6 +66,45 @@ class TheLockstep(unittest.TestCase):
                 ML.launch_episode(self.o, 301, 10800, episode_no=1)
         self.assertEqual((ML.EPISODE["outcome"], ML.EPISODE["stage"]), (EP.INFRA, "preflight"))
         self.assertEqual(self.calls, [])
+
+
+class TheQueue(unittest.TestCase):
+    """The execution owner, 8 Dec: only the current run's requests are served. A request another run left in the lock
+    service's own queue is moved aside before the service starts, and the launch checks the queue is empty."""
+
+    def test_a_left_request_is_quarantined_before_the_service_starts_and_never_lost(self):
+        tmp = tempfile.mkdtemp(prefix="m1_queue_")
+        self.addCleanup(shutil.rmtree, tmp, True)
+        p = LO.paths(os.path.join(tmp, "run"))
+        q = os.path.join(p["lock"], "requests")
+        os.makedirs(os.path.join(q, "done"))
+        with open(os.path.join(q, "pp-m1.seal_old.1.json"), "w") as f:
+            f.write("{}")
+        said = []
+        o = LO.Ops(False, run=lambda *a: 0, p=p, out=said.append)
+        with mock.patch.object(ML, "_orig_start", lambda o, run_name, strict=False: 0):
+            self.assertEqual(ML.start_m1(o, "build-test"), 0)
+        self.assertEqual([x for x in os.listdir(q) if x.endswith(".json")], [])
+        kept = [os.path.join(d, f) for d, _, fs in os.walk(q) for f in fs if d.startswith(os.path.join(q, "stale_"))]
+        self.assertEqual([os.path.basename(x) for x in kept], ["pp-m1.seal_old.1.json"])
+        self.assertTrue(any("QUARANTINED" in x for x in said))
+
+    def test_the_launch_refuses_while_the_queue_holds_another_runs_request(self):
+        tmp = tempfile.mkdtemp(prefix="m1_queue_")
+        self.addCleanup(shutil.rmtree, tmp, True)
+        p = LO.paths(os.path.join(tmp, "run"))
+        os.makedirs(os.path.join(p["lock"], "requests"))
+        with open(os.path.join(p["lock"], "requests", "x.json"), "w") as f:
+            f.write("{}")
+        said = []
+        o = LO.Ops(False, run=lambda *a: 0, p=p, out=said.append)
+        with mock.patch.object(ML, "_orig_preconditions", lambda *a, **k: True), \
+                mock.patch.object(LO, "tree_clean", lambda *a, **k: (True, [])), \
+                mock.patch.object(ML, "decoder_lockstep", lambda o, p: True), \
+                mock.patch.dict(os.environ, {ML.WINDOW_ENV: "72"}):
+            self.assertFalse(ML.preconditions(o, "build-test"))
+            os.remove(os.path.join(p["lock"], "requests", "x.json"))
+            self.assertTrue(ML.preconditions(o, "build-test"))
 
 
 if __name__ == "__main__":
