@@ -252,9 +252,10 @@ def cut_index(lu):
 def fillers(lu, story, slots, i, refused_idx, limit=3):
     """B (the execution owner, 3 Dec: "when a supporting slot has no passing alternate, fall back to the same story with
     the remaining clips (two channels, or one ...)"): slot i (a supporting slot) filled from the story's other playable
-    cuts (m1/lineups.py's stories[story].playable): never a refused cut, moment or span; never another slot's moment or
-    video; never the other supporting pick's channel (the release's edl_rules R5, fail closed: two clips from two
-    channels, so never one channel); a third channel first, then the opener's (two channels: the supply exception);
+    cuts (m1/lineups.py's stories[story].playable): never a refused cut, moment or span; never the moment or the
+    video of ANY candidate of another slot (pick or alternate: any may come into play); never the channel of any
+    candidate of the other supporting slot (the release's edl_rules R5, fail closed: two clips from two channels, so
+    never one channel); a third channel first, then an opener candidate's (two channels: the supply exception);
     the clips' seconds kept between the owner's floor and the enumerator's band; the enumerator's order within each.
     -> [cut], at most `limit`."""
     from m1 import editor as ED
@@ -265,24 +266,28 @@ def fillers(lu, story, slots, i, refused_idx, limit=3):
     oc = [by[x] for x in others if x in by]
     if len(oc) != len(others):
         return []
+    def cands(k):                                       # a slot's candidates: its pick and its alternates
+        return [by[x] for x in [slots[k]["pick"], *(slots[k].get("alternates") or [])] if x and x in by]
     held = {x for k in range(len(slots)) if k != i for x in [slots[k]["pick"], *(slots[k].get("alternates") or [])]
             if x}                                       # build 194: another slot's alternate is no filler either
-    opener = by.get(slots[0]["pick"])
-    sup_other = [c for k, c in zip([k for k in range(len(slots)) if k != i and slots[k]["pick"]], oc) if k != 0]
-    lo = RUNTIME_FLOOR_S - float(lu.get("tail_s") or 0)
+    every = [c for k in range(len(slots)) if k != i for c in cands(k)]
+    videos = {c.get("video") for c in every}            # the replay of 194 (8 Dec): any of them may come into play
+    sup_chans = {c.get("channel") for k in range(1, len(slots)) if k != i for c in cands(k)}   # R5: never these
+    op_chans = {c.get("channel") for c in cands(0)}      # the opener's channels: a filler of one of them is the
+    lo = RUNTIME_FLOOR_S - float(lu.get("tail_s") or 0)  # supply exception (episode: recorded on the manifest)
     hi = float((lu.get("band") or [0, 10 ** 6])[1])
     base = sum(float(c.get("s") or 0) for c in oc)
     out = []
     for c in play:
-        if c["id"] in held or ED.is_refused(c, refused_idx) or \
-                any(ED.same_moment(c, d) or c.get("video") == d.get("video") for d in oc):
+        if c["id"] in held or ED.is_refused(c, refused_idx) or c.get("video") in videos or \
+                any(ED.same_moment(c, d) for d in every):
             continue
-        if any(c.get("channel") == d.get("channel") for d in sup_other):
+        if c.get("channel") in sup_chans:
             continue
         if not lo <= base + float(c.get("s") or 0) <= hi:
             continue
         out.append(c)
-    out.sort(key=lambda c: (opener is not None and c.get("channel") == opener.get("channel")))
+    out.sort(key=lambda c: c.get("channel") in op_chans)
     seen, keep = set(), []
     for c in out:
         src = c.get("source") or c["id"]

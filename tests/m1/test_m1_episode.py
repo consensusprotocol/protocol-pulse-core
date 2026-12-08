@@ -347,6 +347,26 @@ class TheEpisode(unittest.TestCase):
         self.assertEqual(slots[1]["pick"], "f_third")
         self.assertEqual(ep["outcome"], EP.DELIVERED)
 
+    def test_b_a_filler_never_clashes_with_any_candidate_of_another_slot(self):
+        """The replay of build 194 (8 Dec): clip_02's fillers were What Bitcoin Did while the opener's ALTERNATE was
+        What Bitcoin Did: had the opener fallen to it, the seal's line-up rules would refuse. Never another slot's
+        candidate's video; never the other clip's candidates' channels (R5); an opener candidate's channel only with
+        the supply exception recorded."""
+        lu = {"tail_s": 14.3, "band": [36.7, 51.5], "lineups": [], "stories": {"S1": {"playable": [
+            cut("f_samevid", channel="q", video="v_alt"),          # the opener alternate's video: never
+            cut("f_r5", channel="c2alt", video="v_r5"),            # the other clip's alternate's channel: never (R5)
+            cut("f_openchan", channel="o", video="v_oc"),          # an opener candidate's channel: last, the exception
+            cut("f_third", channel="t", video="v_t")]}}}
+        for x in ("a", "a_alt", "c", "c_alt"):
+            lu["stories"]["S1"]["playable"].append(cut(x))
+        idx = {x: c for x, c in ((c["id"], c) for c in lu["stories"]["S1"]["playable"])}
+        idx["a_alt"].update(channel="o", video="v_alt")
+        idx["c_alt"].update(channel="c2alt", video="v_c2")
+        slots = [{"pick": "a", "alternates": ["a_alt"]}, {"pick": None, "alternates": []},
+                 {"pick": "c", "alternates": ["c_alt"]}]
+        got = [c["id"] for c in EP.fillers(lu, "S1", slots, 1, (set(), set(), {}))]
+        self.assertEqual(got, ["f_third", "f_openchan"])
+
     def test_b_screened_keeps_each_cut_in_one_slot_picks_first(self):
         ch = {"slots": [{"pick": "a", "alternates": ["c", "d"]}, {"pick": "b", "alternates": ["d"]},
                         {"pick": "c", "alternates": ["e"]}]}

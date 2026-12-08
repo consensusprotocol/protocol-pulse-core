@@ -896,13 +896,16 @@ def _screen_choice(o, ep, p, build_no, base_id, w, k, choice, lj, lu, env, sh_, 
                     return None, f"{_label(i)}: no passing candidate and no other playable clip of the story fits"
                 cur["slots"][i] = {"pick": fl[0]["id"], "alternates": [c["id"] for c in fl[1:3]]}
                 cur["filled_from_story"].append({"slot": _label(i), "cuts": [c["id"] for c in fl]})
-            op = cuts.get(cur["slots"][0]["pick"]) or {}
+            op_chans = {(cuts.get(x) or {}).get("channel") for x in [cur["slots"][0]["pick"],
+                                                                      *cur["slots"][0]["alternates"]] if x}
             twice = [i for i in empty for x in [cur["slots"][i]["pick"], *cur["slots"][i]["alternates"]]
-                     if (cuts.get(x) or {}).get("channel") == op.get("channel")]
+                     if (cuts.get(x) or {}).get("channel") in op_chans]      # any opener candidate may play (replay)
             if twice:
+                ch_ = sorted({(cuts.get(x) or {}).get("channel") for i in twice
+                              for x in [cur["slots"][i]["pick"], *cur["slots"][i]["alternates"]]} & op_chans)
                 cur["supply_exception"] = (f"{EP.SUPPLY_WORDS}: no clip from a third channel passed for "
                                            f"{', '.join(sorted({_label(i) for i in twice}))} in this story, so the "
-                                           f"opener's channel ({op.get('channel')}) may play once more")
+                                           f"opener's channel ({', '.join(ch_)}) may play once more")
             ep["fallbacks"].append({"window_h": w, "choice": k, "filled": cur["filled_from_story"][-len(empty):],
                                     "supply_exception": cur.get("supply_exception")})
         n = len(ep["screens"]) + 1
