@@ -1,4 +1,20 @@
-FAILED: acceptance episode 1 not delivered yet (0 of 3): build 192 INFRASTRUCTURE FAILURE at the seal (lock): the screen's one lock request held far-apart moments of two long videos (62- and 25-minute windows, no lock answer); corrected in 75c268407 (the lock asked per moment: 192's candidates now need windows of at most 19.4 s) with the lock service's queue guarded; episode 1 relaunch as build 193 next
+FAILED: acceptance episode 1 not delivered yet (0 of 3): build 193 refused at its launch preflight (a false 'production process gone': production's lock pre-check runs as a 5-second loop of short processes), nothing paid; corrected in d71ab03fa (the loop tracked by its tmux pane, a long-lived lock pre-check still by its process); the lock asked per moment since 75c268407; episode 1 relaunch as build 194 next
+
+## ACCEPTANCE: BUILD 193 (episode 1, attempt 4): REFUSED AT ITS PREFLIGHT, NOTHING PAID (8 Dec 2026 16:22 ET)
+- Launched 16:18:36 ET on pp-m1 02e49ce6f. The start phase passed (the lockstep guard, the empty queue, the ledger
+  $0.2751 spent), the services started, then the launch's preflight refused: "[FAIL] production undisturbed since start:
+  production process lock_precheck pid 1485153 (started 276798088) is gone or restarted". Restored (the guard: "ended
+  and restored itself"); START 70124, END 70125; nothing paid.
+- The cause: production's lock pre-check is a shell loop in tmux session pipeline_pp_lockcheck (`while true; do python3
+  pipeline/lock_precheck.py once ...; sleep 5; done`). lean_ops.snapshot matched "lock_precheck.py" and so recorded one
+  `once` run at start; by the launch check it had ended, as each run does. Production was not disturbed: the loop's
+  shell (pane pid 2607642) is the same process before and after. Build 192's start had happened to fall between runs.
+- The correction (d71ab03fa): m1/launch.py configure recognises that service by its long-lived form ("lock_precheck.py
+  serve"); the loop stays tracked through its session's pane pid. Tested with real processes: an ended `once`-style
+  process is no difference, an ended `serve`-style production process is still reported; the old mark as a mutant fails.
+- Next: build 194, episode 1 (attempt 5 of the acceptance's 9), the one command, $5.00 for the spend day (room $4.7249).
+
+(The previous line 1: FAILED: acceptance episode 1 not delivered yet (0 of 3): build 192 INFRASTRUCTURE FAILURE at the seal (lock): the screen's one lock request held far-apart moments of two long videos (62- and 25-minute windows, no lock answer); corrected in 75c268407 (the lock asked per moment: 192's candidates now n...)
 
 ## ACCEPTANCE: BUILD 192 AND THE LOCK ASKED PER MOMENT (the execution owner, 8 Dec 15:58 and 16:17 ET; done 8 Dec 2026 16:18 ET)
 - Build 192 (episode 1, attempt 3), launched 15:10:38 ET on pp-m1 64d78fad8: the lockstep guard passed (builder
