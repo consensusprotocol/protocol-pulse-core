@@ -83,6 +83,18 @@ moves the copy to the m1-release head; now the copy is judged by the launch's pr
 mismatch there still refused before any paid step). The dry run then passed all but what the start creates.
 Fresh ingestion: new story files at 23:18 and 23:21 ET (among them "Record ETF outflows drive Bitcoin price down").
 LAUNCHED 23:29:41 ET: build 197, episode 1, attempt 8 (`python3 -B m1/launch.py episode --build-no 197 --episode-no 1 --ceiling-usd 5.00 --deadline-s 12600 --telegram`); the claim ATTEMPT_2026-12-08.episode.197.json; Telegram START 70230; the start named the copy 196 left and moved it to m1-release 37a4819b8.
+BUILD 197 SO FAR (written 23:55 ET): 12 h, "Bitcoin developers accelerate post-quantum security upgrades" (Anthony
+Pompliano, Swan Bitcoin, Altcoin Daily). The screen, item 2 live: Bitcoin Magazine 3921f2e0, refused in 196 when
+judged alone (REFERENT_OUTSIDE), PASSED step A asked after the opener; Altcoin Daily and Digital Asset News passed in
+context; one segment a video in every lock request (decoder fd616d39386c). The opener Pompliano and Swan failed the
+second listen (not cuttable), Bloomberg was held by the lock. THE MODE'S DEFECT (a): the screen made the opener's
+alternate (Bitcoin Magazine, gnhGFMVpYWo) the opener and left clip 1 one cut of the SAME video, and the seal refused
+the line-up at its rules (L-y 4: one clip a channel and a video; free, before any paid call): the line-up was lost
+where the same story's fillers should have been tried. Corrected off the running tree (episode.screened reads each
+candidate's channel and video from the screen and never pairs a supporting clip with an earlier pick's; scratch
+commit 2e931da1e, test, mutation killed, tests/m1 152 passed); on 197's own 12 h record it now leaves that slot to the
+fillers (Swan d020b6f4 and others). It lands after 197 ends. 197 moved on to 24 h at 23:51 ET; spent so far $0.38
+(the day's basis $2.66, room $2.34).
 
 ## OVERNIGHT 8-9 Dec (the execution owner's order of 19:27 ET): the plan and the log (newest last; written 8 Dec 2026 19:34 ET)
 - The plan: at or after 21:10 ET (the spend day D20261208, $5.00, nothing spent) ONE launch of episode 1 as build 196:
