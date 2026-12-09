@@ -327,5 +327,45 @@ class TheSeries(unittest.TestCase):
         self.assertNotIn("THIS ACCEPTANCE", prompt)
 
 
+def whole_enumeration(sets, story, hook, support):
+    """Each slot's replacements read from every enumerated key, as alternates() read them before build 196."""
+    sup = frozenset(support)
+    out = {"opener": {h for s, h, r in sets if s == story and r == sup and h != hook}}
+    for c in support:
+        others = sup - {c}
+        out[c] = {y for s, h, r in sets if s == story and h == hook and others <= r and len(r) == len(sup)
+                  for y in r - others if y != c}
+    return out
+
+
+class TheScale(unittest.TestCase):
+    """Build 196 (8 Dec 2026): the 48 h editor spent 13 min 04 s of its 15 building its prompt (alternates() read all
+    135,246 enumerated keys three times for every line-up of a story); a larger window would have been killed before
+    its call. Held: the replacements read through the index are those the whole enumeration gives, for every line-up
+    of two stories; and the enumeration is indexed once for a whole ranking, whatever its number of line-ups."""
+
+    def test_every_lineups_replacements_are_those_of_the_whole_enumeration(self):
+        lu = TheSeries.two_stories(None)
+        cands, cuts, sets, rankpos, _ = ED.ranked_candidates(lu)
+        index = ED.set_index(sets)
+        self.assertTrue(len(sets) >= 20)
+        for s, h, r in sets:
+            for order in (sorted(r), sorted(r, reverse=True)):
+                self.assertEqual(ED.replacements(index, s, h, order), whole_enumeration(sets, s, h, order),
+                                 (s, h, order))
+
+    def test_the_enumeration_is_indexed_once_for_a_whole_ranking(self):
+        lu = TheSeries.two_stories(None)
+        real, calls = ED.set_index, []
+
+        def counted(sets):
+            calls.append(len(sets))
+            return real(sets)
+        with mock.patch.object(ED, "set_index", counted):
+            cands, *_ = ED.ranked_candidates(lu)
+        self.assertTrue(cands)
+        self.assertEqual(calls, [len({(x["story"], x["ids"][0], frozenset(x["ids"][1:])) for x in lu["lineups"]})])
+
+
 if __name__ == "__main__":
     unittest.main()

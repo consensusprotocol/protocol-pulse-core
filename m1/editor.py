@@ -143,13 +143,14 @@ def ranked_candidates(lu, exclude=None, per_story=PER_STORY, max_stories=MAX_STO
     stats = lu.get("stories") or {}
     order.sort(key=lambda st: (-int((stats.get(st) or {}).get("moments_in_pool") or 0),
                                -_epoch((stats.get(st) or {}).get("generated_at"))))
+    index = set_index(sets)                               # once: never a scan of every key for every line-up
     out, without = [], 0
     for s in order:
         if len({c["story"] for c in out}) >= max_stories:
             break
         ok = []
         for k, x in by_story[s].items():
-            al = alternates(sets, rankpos, s, k[1], list(x["ids"][1:]), cuts, idx)
+            al = alternates(sets, rankpos, s, k[1], list(x["ids"][1:]), cuts, idx, index=index)
             if assign_alternates([al["opener"], *[al[y] for y in x["ids"][1:]]]) is not None:
                 ok.append((k, x, al))
             else:
@@ -169,14 +170,39 @@ def ranked_candidates(lu, exclude=None, per_story=PER_STORY, max_stories=MAX_STO
     return out, cuts, sets, rankpos, without
 
 
-def alternates(sets, rankpos, story, hook, support, cuts=None, idx=None):
+def set_index(sets):
+    """The enumerated line-up keys {(story, opener, support set)} indexed for alternates() -> ({(story, support set):
+    {openers}}, {(story, opener): [support sets]}). Build 196: the 48 h editor spent 13 min 04 s of its 15 building
+    its prompt, alternates() scanning all 135,246 keys three times for every line-up of a story; the same keys are
+    now read through this index, built once."""
+    by_sup, by_hook = {}, {}
+    for s, h, r in sets:
+        by_sup.setdefault((s, r), set()).add(h)
+        by_hook.setdefault((s, h), []).append(r)
+    return by_sup, by_hook
+
+
+def replacements(index, story, hook, support):
+    """The cuts that replace one slot of the enumerated line-up (story, hook, support) alone and still make an
+    enumerated line-up, read through set_index(sets) -> {"opener": {ids}, <support id>: {ids}}, before alternates()
+    filters and orders them."""
+    by_sup, by_hook = index
+    sup = frozenset(support)
+    out = {"opener": by_sup.get((story, sup), set()) - {hook}}
+    for c in support:
+        others = sup - {c}
+        out[c] = {y for r in by_hook.get((story, hook), ()) if others <= r and len(r) == len(sup)
+                  for y in r - others if y != c}
+    return out
+
+
+def alternates(sets, rankpos, story, hook, support, cuts=None, idx=None, index=None):
     """Per slot, the cuts that replace that slot alone and still make an enumerated line-up (channels, videos and the
     clips' seconds as the enumerator ruled): never a refused cut, never the pick's own moment or an overlapping span
     of it (the execution owner, 3 Dec, B: another span of one moment is no alternate), one cut a moment (its
     best-ranked), a channel other than the pick's first, then by rank, and one a channel before a second from any
-    channel -> {"opener": [...], <support id>: [...]}."""
+    channel -> {"opener": [...], <support id>: [...]}. index: set_index(sets), when the caller built it once."""
     cuts, idx = cuts or {}, idx or (set(), set(), {})
-    sup = frozenset(support)
 
     def keep(ys, pick):
         p = cuts.get(pick) or {"id": pick}
@@ -196,12 +222,8 @@ def alternates(sets, rankpos, story, hook, support, cuts=None, idx=None):
             (more if ch in chans else first).append(y)
             chans.add(ch)
         return first + more
-    out = {"opener": keep({h for s, h, r in sets if s == story and r == sup and h != hook}, hook)}
-    for c in support:
-        others = sup - {c}
-        out[c] = keep({y for s, h, r in sets if s == story and h == hook and others <= r and len(r) == len(sup)
-                       for y in r - others if y != c}, c)
-    return out
+    raw = replacements(index or set_index(sets), story, hook, support)
+    return {k: keep(ys, hook if k == "opener" else k) for k, ys in raw.items()}
 
 
 def caption_form(text):
