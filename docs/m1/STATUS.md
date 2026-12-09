@@ -70,9 +70,19 @@ LANDED (23:20 ET, local commits): pp-m1 d40fd8ee4 (one segment a video), 9bf4457
 decoder_sha fd616d39386c), fast-forward from the approved head 31869f24c (tags untouched). Suites on the real trees:
 pp-m1 tests/m1 + lock 217 passed (the lockstep check on the real trees included); the builder's step-A package
 suites 581 passed; m1-release's comparison suites 197 passed, the same 4 GPU-lease errors as without the change.
-NEXT: the free replay of 196's four windows on the corrected code (running); then the dry run and ONE launch of
-episode 1 as build 197 (attempt 8): the room on the ceiling's basis is $2.7189, above the $1.50 an episode needs;
-fresh ingestion since 196's line-ups (21:14-22:50 ET) by then.
+THE FREE REPLAY (23:16-23:29 ET, 778 s; /home/ultron/pp_m1_out/replays/20261209T041606Z_b196_fixes/b196/REPLAY.json):
+196's four windows through the corrected code (4cf33ca87: one segment a video, the editor's index, items 2 and 4;
+the decoder of the recorded answers), every socket blocked, an empty ledger. It ran through without an error: 12 h
+reproduces the live refusal (the opener's hook bar); the screen's requests hold one segment a video (4 requests, 0
+with two segments of one video), and the supporting candidates are asked after the clip before them (questions not
+yet asked: held, needing a live answer, as designed); at 24, 48 and 72 h the recorded line-ups are not offered under
+the current rules and the stand-ins' seals stop at the lock for answers no run has made yet. No defect of the mode
+surfaced. THE LOCKSTEP GUARD (found by build 197's dry run, corrected e21c3d939, test, 218 passed): the start's own
+preconditions judged the copy build 196 left (e72c2b85b4c8) against the new DECODER and refused, although the start
+moves the copy to the m1-release head; now the copy is judged by the launch's preconditions after the start (a
+mismatch there still refused before any paid step). The dry run then passed all but what the start creates.
+Fresh ingestion: new story files at 23:18 and 23:21 ET (among them "Record ETF outflows drive Bitcoin price down").
+NEXT: ONE launch of episode 1 as build 197 (attempt 8 of the acceptance's 9): room on the ceiling's basis $2.7189.
 
 ## OVERNIGHT 8-9 Dec (the execution owner's order of 19:27 ET): the plan and the log (newest last; written 8 Dec 2026 19:34 ET)
 - The plan: at or after 21:10 ET (the spend day D20261208, $5.00, nothing spent) ONE launch of episode 1 as build 196:
