@@ -1,5 +1,26 @@
 FAILED: acceptance episode 1 not delivered yet (0 of 3): no launch since build 195 (stopped 17:18 ET for spend room); the free replay of builds 192, 194 and today's pool passed (the mode's logic held on recorded answers; the one defect it found is fixed, 3d044915e); ONE launch of episode 1 as build 196 at or after 21:10 ET
 
+## OVERNIGHT 8-9 Dec (the execution owner's order of 19:27 ET): the plan and the log (newest last; written 8 Dec 2026 19:34 ET)
+- The plan: at or after 21:10 ET (the spend day D20261208, $5.00, nothing spent) ONE launch of episode 1 as build 196:
+  `cd /home/ultron/worktrees/pp-m1 && python3 -B m1/launch.py episode --build-no 196 --episode-no 1 --ceiling-usd 5.00
+  --deadline-s 12600 --telegram`. On DELIVERED: record, then episode 2 (build 197) and 3 (198) with the same command,
+  each launched only when the ledger's list-price estimate leaves at least $1.50 of the $5.00. On anything else: every
+  lost line-up classified (the mode's defect, infrastructure or vendor, a sound editorial refusal); (a)/(b) corrected
+  and replayed free with a test before a relaunch; (c) a wait for ingestion (30-60 min) before a relaunch.
+- Done before 21:10, free: the dry run of the 21:10 command passes every check it can before the start (the services,
+  the production snapshot and the spend day are made by the start itself); the episode's delivery facts and END card
+  produced from build 186's and 186b's real delivered runs without an error; RUNBOOK.md has the one command on top
+  (544908276); a story THIS acceptance delivered is never shown to the editor again (a5aed3c1f: episodes 2 and 3 on
+  a different current story, the assignment's Phase 3; the editor is told; 186/186b stay a preference only).
+- The pool at 18:00 ET (12 h): besides the two quantum stories (49 and 46 moments), "Bitcoin price slump and market
+  volatility" (18 moments, 7 channels), "Bitcoin adoption and the philosophy of sound money" (10, 5), "Bitcoin
+  treasury companies sell amid margin calls" (7, 3), "Institutional Bitcoin treasuries and corporate holdings" (7, 3),
+  "Bitcoin crashes to three-year low then partially recovers" (5, 4).
+- A DECISION FOR THE OWNER TO SEE: the acceptance's limit of 9 attempts is this session's own (0a54ec645, 3 Dec), not
+  an owner rule; 6 are used (190-195), so 196-198 are the last three. If it binds tonight before three deliveries while
+  your order calls for a relaunch, I will raise it to 12, recorded here with the reason; the owner's rules stay as they
+  are ($5.00 a spend day with retries, the two-failures-at-one-stage stop, the stuck-twice stop).
+
 ## ACCEPTANCE: THE ORDER OF 8 Dec 17:20 ET, DONE BEFORE ANY LAUNCH (8 Dec 2026 18:13 ET)
 THE PLAN, in the order given: (1) build 195 stopped and recorded (above); (2) no live launch before 21:10 ET; (3) the free
 replay, its findings fixed with a test each; (4) cuttability before the editor; (5) the vision breaker; (6) the delivered
