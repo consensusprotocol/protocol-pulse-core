@@ -1,4 +1,4 @@
-FAILED: acceptance episode 1 not delivered yet (0 of 3): build 196 (episode 1, attempt 7) ended 23:15 ET as EDITORIAL ABSTENTION (four line-ups, each lost at its deciding slot to a check proper); the owner's items 1-4 and two corrections of the mode landed (pp-m1 8a5a4e0fe, m1-release 37a4819b8, decoder fd616d39386c); the free replay of 196 running; build 197 next within the spend rule
+FAILED: acceptance episode 1 not delivered yet (0 of 3): build 197 (episode 1, attempt 8) RUNNING since 23:29:41 ET (START 70230; room $2.7189 on the ceiling's basis at its start), with the owner's items 1-4 and the corrections found by build 196; build 196 ended 23:15 ET as EDITORIAL ABSTENTION
 
 ## THE EXECUTION OWNER'S ORDER OF 8 Dec 22:50 ET: THE PLAN AND WHERE EACH ITEM STANDS (written 8 Dec 2026 23:05 ET)
 Build 196 is not interrupted. Everything below is free, built in scratch worktrees (the running tree and the release
@@ -82,7 +82,7 @@ preconditions judged the copy build 196 left (e72c2b85b4c8) against the new DECO
 moves the copy to the m1-release head; now the copy is judged by the launch's preconditions after the start (a
 mismatch there still refused before any paid step). The dry run then passed all but what the start creates.
 Fresh ingestion: new story files at 23:18 and 23:21 ET (among them "Record ETF outflows drive Bitcoin price down").
-NEXT: ONE launch of episode 1 as build 197 (attempt 8 of the acceptance's 9): room on the ceiling's basis $2.7189.
+LAUNCHED 23:29:41 ET: build 197, episode 1, attempt 8 (`python3 -B m1/launch.py episode --build-no 197 --episode-no 1 --ceiling-usd 5.00 --deadline-s 12600 --telegram`); the claim ATTEMPT_2026-12-08.episode.197.json; Telegram START 70230; the start named the copy 196 left and moved it to m1-release 37a4819b8.
 
 ## OVERNIGHT 8-9 Dec (the execution owner's order of 19:27 ET): the plan and the log (newest last; written 8 Dec 2026 19:34 ET)
 - The plan: at or after 21:10 ET (the spend day D20261208, $5.00, nothing spent) ONE launch of episode 1 as build 196:
