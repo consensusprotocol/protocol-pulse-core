@@ -1,4 +1,63 @@
-FAILED: acceptance episode 1 not delivered yet (0 of 3): build 197 (episode 1, attempt 8) RUNNING since 23:29:41 ET (START 70230; room $2.7189 on the ceiling's basis at its start), with the owner's items 1-4 and the corrections found by build 196; build 196 ended 23:15 ET as EDITORIAL ABSTENTION
+FAILED: acceptance episode 1 not delivered (0 of 3; attempts 8 of 9 used): build 196 EDITORIAL ABSTENTION (23:15 ET), build 197 INFRASTRUCTURE FAILURE at the editor (23:56 ET: the day's ceiling refused the editor's $2.70 reservation at $2.34 room); no further launch fits the spend day D20261208; next possible at 21:10 ET 9 Dec (build 198)
+
+## MORNING SUMMARY (9 Dec 2026, written 00:05 ET; the night of the execution owner's orders of 19:27 and 22:50 ET)
+DELIVERED: NONE. The acceptance stands at 0 of 3; 8 of its 9 attempts are used. Nothing was published; nothing pushed.
+
+WHAT RAN
+- Build 196, episode 1 (attempt 7), 21:10:55-23:15:18 ET: EDITORIAL ABSTENTION. 124.3 min; $2.2811 on the ceiling's
+  basis, $0.0049 in-house; Telegram START 70178, END 70229; restored, production as before. Stories: 12 and 24 h
+  "Bitcoin cryptography under AI and quantum threat", 48 h "Developers and industry rally to fix quantum threat", 72 h
+  "AI and quantum threats to Bitcoin encryption". Each of its four line-ups fell at the slot that decided it to a check
+  proper: 12 h the opener's hook-bar rating (Simply Bitcoin: scroll 2, alone 3); 24 h clip 1 (the render's lock, step
+  A); 48 h clip 1 (the second listen not cuttable; step A judged alone); 72 h the opener CoinDesk (ruling 93: the
+  9:16 crop would cut the lower third 'NSA WARNING SENDS BITCOIN DOWN' mid-word) and its alternate held by the lock
+  (ruling 162). Details: docs/m1/ACCEPTANCE.md "Build 196".
+- Build 197, episode 1 (attempt 8), 23:29:41-23:56:22 ET: INFRASTRUCTURE FAILURE at the editor. 26.6 min; $0.3759;
+  START 70230, END 70232. 12 h ("Bitcoin developers accelerate post-quantum security upgrades"): your item 2 worked
+  live (Bitcoin Magazine 3921f2e0, refused in 196 when judged alone, PASSED asked after the opener; Altcoin Daily and
+  Digital Asset News passed in context), but the line-up the screen left paired two cuts of one Bitcoin Magazine video
+  and the seal refused it at its own rule (L-y 4, free): the mode's defect, corrected (04621ea94). 24 h: the editor's
+  call was refused by the day's ceiling BEFORE it was sent: the router reserves a call's upper bound first ($2.70 for
+  gpt-6.1-sol at max_tokens 16000) and the room was $2.34. Nothing was paid for it.
+- Spend day D20261208 (21:10 ET 8 Dec to 21:10 ET 9 Dec): $2.6570 of $5.00 spent on the ceiling's basis (vendor-
+  reported + unreported estimates), room $2.3430; usd_estimate (list price, xAI about 9x what xAI reports) is shown,
+  never the cap. No ledger was edited, reset or stopped.
+
+WHAT CHANGED (local commits; the tags build186b-approved and build186b-approved-m1-release and /home/ultron/pp_reference
+untouched; branding untouched)
+- pp-m1: d40fd8ee4 the screen's lock asks one segment a video (196: two moments of one video were unreadable);
+  9bf44578b the editor's alternates through an index (196's 48 h prompt took 13 min of its 15; now 20 s, the same
+  prompt byte for byte); 114581e7e your items 2 and 4 (a supporting clip's step A asked after the clip before it;
+  opener-only refusals; each cut's recorded answers shown to the editor); 8a5a4e0fe your item 1's builder side
+  (canon.py, DECODER fd616d39386c); e21c3d939 the lockstep guard judges the release copy after the start moves it
+  (found by 197's dry run); 04621ea94 the screen's slots respect L-y 4 across slots (197).
+- m1-release: 37a4819b8 your item 1 (canon.same_words: a written token split or not is the same with digits too),
+  one commit past its tag; decoder_sha fd616d39386c in lockstep. Undo (both sides): docs/m1/RUNBOOK.md "Roll back".
+- Proofs (free): every lock hold on record replayed (1 lifts: '1am'; TFTC still holds on 'scp'/'secp'; 'Alpuge' stands:
+  three spellings, the letters differ); your three cuts' step-A prompts rebuilt byte-identical alone, the difference
+  shown; build 196 replayed on the corrected code (no defect surfaced); build 197's windows being replayed with 04621ea94 (running at 00:10 ET).
+  /home/ultron/pp_m1_out/replays/20261209_items_1_2/, .../20261209T041606Z_b196_fixes/, and the b197 folder there.
+- Tests: tests/m1 + lock suites 219 passed; the builder's step-A package suites 581; m1-release's comparison suites
+  197 passed (4 pre-existing GPU-lease errors, the same without the change). Every new behaviour has its test and a
+  killed mutation.
+
+WHAT IS OPEN (for you)
+1. CONFIRM OR CORRECT the reading of your 2 Dec 18:25 ET ruling (docs/m1/OWNER_RULES_2026-12-02.md): a supporting clip's
+   step A asked after the clip before it; the opener alone as before; a host line not counted.
+2. THE EDITOR'S RESERVATION vs THE $5.00 DAY: every editor call reserves $2.70 before it is sent, while it costs about
+   $0.30-0.34; an episode asks it once a window. As the code stands only about one episode fits a spend day (196
+   used $2.28). Options I did NOT take tonight (each changes cost or capability): (a) leave it; (b) the editor's
+   max_tokens lower (its answers so far: about 1,300-1,900 output tokens, reasoning included; 8000 would reserve about
+   $1.4); (c) ask the fallback (Gemini, a lower bound) when the ceiling refuses the OpenAI call (a change to the spend
+   path's failover).
+3. THE ATTEMPT LIMIT: 8 of the acceptance's own 9 used; build 198 is the last under it. My recorded decision (above,
+   19:34 ET): raise it to 12 if it binds before three deliveries while your order calls for a relaunch, unless you
+   decide otherwise.
+4. Openers keep falling at the opener's own checks (196: the hook bar at 12 h, ruling 93's 9:16 lower third at 72 h);
+   the bar is unchanged, as you ordered; the editor now sees each opener's recorded rating.
+NEXT: the next spend day starts 21:10 ET 9 Dec ($5.00): `cd /home/ultron/worktrees/pp-m1 && python3 -B m1/launch.py
+episode --build-no 198 --episode-no 1 --ceiling-usd 5.00 --deadline-s 12600 --telegram` (the dry run passes all but
+what the start creates). Until then: free work only.
 
 ## THE EXECUTION OWNER'S ORDER OF 8 Dec 22:50 ET: THE PLAN AND WHERE EACH ITEM STANDS (written 8 Dec 2026 23:05 ET)
 Build 196 is not interrupted. Everything below is free, built in scratch worktrees (the running tree and the release
