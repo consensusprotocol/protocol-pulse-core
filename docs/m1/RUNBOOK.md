@@ -1,4 +1,83 @@
-# RUNBOOK: how build 186 was made (2 Dec 2026), and the 186b revision
+# RUNBOOK: the one command (an acceptance episode), then how build 186 was made
+
+## THE ONE COMMAND (current: written 8 Dec 2026 19:30 ET; the history of build 186 from section 0 on)
+From the builder worktree, on the branch head (the launcher refuses a detached checkout):
+```
+cd /home/ultron/worktrees/pp-m1 && python3 -B m1/launch.py episode --build-no <N> --episode-no <1|2|3> --ceiling-usd 5.00 --deadline-s 12600 --telegram
+```
+- `<N>`: the next build number (one per launch; the campaign is /home/ultron/pp_m1_out/run/attempts/CAMPAIGN.json).
+- It detaches and returns at once. Follow it in /home/ultron/pp_m1_out/episodes/episode_b<N>_<UTC stamp>/EPISODE.json
+  (stage, choices, screens, seals, renders, outcome) and /home/ultron/pp_m1_out/run/logs/. Telegram: START first, END last.
+- Stop it: SIGTERM to the launcher (its pid is in /home/ultron/pp_m1_out/run/RUN.lock). The restore runs on every exit
+  path (services stopped, production compared: "PRODUCTION AS BEFORE"); a detached guard covers a SIGKILL.
+- Free rehearsal: the same command with `--dry-run` in place of `--telegram`: every check and command printed, nothing
+  run, claimed, paid or sent.
+
+### What it does, in order
+1. Claims the acceptance attempt (RUN/attempts/ATTEMPT_<spend day>.episode.<N>.json). Refused when the campaign is
+   stopped (two failures at one stage), when the acceptance's 9 attempts are used (6 used by build 195), or when
+   `--ceiling-usd` is above $5.00. Sends START.
+2. Starts the lock pre-check and the scorer in private namespaces; moves any stale lock request aside; snapshots
+   production.
+3. The preflight, free, any FAIL refuses before a paid step: no production build or render; the trees clean and
+   committed; the release copy at the m1-release head; the spend day's ledger readable, not stopped; the deadline inside
+   the spend day; the render's reference assets; both services up; the builder's lock DECODER equal to the release's
+   decoder_sha (build 190); the lock queue holding no other run's request (build 192); nothing scheduled.
+4. When the router's Heimdall health reads plan_b: ruling 87's own probe (m1/tools/heimdall_probe.py).
+5. For the windows 12, 24, 48, 72 h in turn: the line-ups (m1/lineups.py: every legal three-clip line-up of the live
+   pool; never a delivered clip; recorded refusals excluded; two distinct alternates per slot), then the editor (one
+   model call: openai:gpt-6.1-sol, google:gemini-2.5-pro the fallback; shown each story's size and recency, the stories
+   already delivered, the refused moments and line-ups; it may abstain), then for each of its choices: the screen
+   (free rules, the render's lock per moment, step A's first family, the second listen), a slot refilled from the same
+   story when its candidates all fail (a supply exception is written on the manifest when a channel repeats), the
+   manifest, the seal (every check; its refused cuts recorded, and the same choice once more without them).
+6. The first sealed pin: the render (the release's scripts/pulse_check_run.sh --pinned, the approved renderer), the
+   fidelity guard (m1/fidelity.py), the delivery (both formats and the review messages), then the paste-ready caption
+   and the first comment as two messages, then the END card: outcome, story, channels, editor, elapsed, spend, each
+   source's channel, link and age, the review flags, the Telegram message ids.
+7. The restore.
+
+### Before each launch (the operator)
+- Spend: the spend day's ledger /home/ultron/pp_spend/SPEND_D<YYYYMMDD>.json (21:10 ET to 21:10 ET). Launch only when
+  $5.00 minus the day's list-price estimate (its conservative figure) covers a full episode: about $1.50 on 8 Dec's
+  evidence (build 194 used about $2.50 of estimate on four line-ups). Never raise the cap; never edit or reset a ledger.
+- The deadline must end inside the spend day (`--deadline-s 12600` is 3.5 h).
+- No other run (RUN.lock), no production build or render; tests/m1 passing; the dry run passing all but what start
+  creates (the two services, the production snapshot).
+
+### The three outcomes (exactly one; the END card says which)
+- DELIVERED: both formats in the owner's Telegram, not published anywhere; recorded in
+  /home/ultron/pp_m1_out/episodes/DELIVERED.json (its story and clips are never offered again).
+- EDITORIAL ABSTENTION: the editor declined, or no line-up passed the checks; nothing rendered or sent; neither a
+  delivery nor a failure. The END card gives every refusal in the check's own words.
+- INFRASTRUCTURE FAILURE: a stage failed (start, preflight, a service, a vendor, the render, the fidelity guard, the
+  delivery). The END card names the stage, the cause, what is preserved and the resume command. It closes with the
+  stage's failure code (two at one stage stop the campaign: only the owner clears it).
+
+### Resume, never from zero
+- A sealed pin whose render stopped: the END card's command, `python3 -B m1/launch.py run --build-no <N+1> --manifest
+  <the episode's manifest> --window-h <w> --deadline-s 3600 --ceiling-usd 5.00 --pin <the sealed pin> --owner-override
+  "<the owner's words>" --telegram` (the pin kept, nothing sealed again).
+- A rendered, attested run whose delivery stopped: resend with the release's telegram.deliver_run, which resumes after
+  the last sent message (section 7 did it for build 189).
+- A stop before any seal: a new episode; every paid answer is on file (tests/package/fixtures/replies, the lock's
+  answers in RUN/lock_precheck) and served free.
+- A suspected defect: replay free first, `python3 -B m1/tools/replay_episode.py --episode <the episode folder>
+  --windows 12,24 --out <a new folder>` (every socket blocked, an empty ledger, recorded answers only, the render never
+  run), then a test and a local commit.
+
+### Roll back to the approved 186b
+- Tags (local, annotated; never moved): build186b-approved = pp-m1 f1ef2e7b7; build186b-approved-m1-release =
+  m1-release 31869f24c. The frozen reference: /home/ultron/pp_reference/build186b_2026-12-03, its RESTORE.md proven
+  3 Dec 01:09-01:17 ET (the finals re-rendered byte-identical).
+- As of this writing the renderer IS the approved one (m1-release head 31869f24c). The builder's commits since the tag
+  are the episode mode (m1/) and three pipeline files: lock_precheck.py (the DECODER lockstep), model_providers.json
+  (plan_b's vision fallbacks), providers.py (a call waits for its own router's breaker trial).
+- To return a branch to its tag, keep the current head first, then switch (RESTORE.md section 3; the launcher runs only
+  from a branch head): `git -C /home/ultron/worktrees/pp-m1 branch pp-m1-kept-<date> pp-m1 && git -C
+  /home/ultron/worktrees/pp-m1 switch -C pp-m1 build186b-approved` (the renderer likewise with its own tag, only if it
+  has moved).
+
 
 Written 2026-12-03 00:40 ET. Facts only: the commands, inputs, settings and manual interventions, in order. Every commit hash below
 was read from git when this file was written; every count and dollar figure from the records (campaign
