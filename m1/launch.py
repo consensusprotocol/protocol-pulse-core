@@ -703,7 +703,8 @@ def launch_episode(o, build_no, deadline_s, t0=None, episode_no=None, windows=EP
         except OSError:
             ep["heimdall_health"] = None
     refused = {"keys": [], "notes": [], "moments": EP.recorded_refusals(),    # C: recorded answers first (free)
-               "delivered": EP.delivered_stories(pins)}                        # what the owner has already had
+               "delivered": EP.delivered_stories(pins),                       # what the owner has already had
+               "verdicts": EP.recorded_verdicts()}                            # item 4 (8 Dec 22:50 ET): shown
     ep["recorded_refusals"] = len(refused["moments"])
     ep["screens"], ep["fallbacks"] = [], []
     seals, short = 0, None
@@ -830,6 +831,7 @@ def launch_episode(o, build_no, deadline_s, t0=None, episode_no=None, windows=EP
                 return _ep_finish(o, ep, d)
             new = EP.refusals_of(d)                     # A: what the seal refused is never offered again
             refused["moments"] += new
+            _merge_verdicts(refused, d)
             refused["keys"].append(EP.exclude_key(final))
             refused["notes"].append(EP.refusal_note(final, res))
             mine = {c for s_ in final["slots"] for c in [s_["pick"], *s_.get("alternates", [])]}
@@ -861,6 +863,14 @@ class _ScreenFailed(Exception):
     """The screen answered nothing twice (no SCREEN.json): an infrastructure failure, never a refusal."""
 
 
+def _merge_verdicts(refused, d):
+    """A seal's or a screen's recorded answers joined to the registry's per-cut notes (the editor's next call shows
+    them: the execution owner, 8 Dec 2026 22:50 ET, item 4)."""
+    v = refused.setdefault("verdicts", {})
+    for cut, ns in EP.verdicts_of(d).items():
+        v[cut] = list(dict.fromkeys(ns + list(v.get(cut) or [])))[:4]
+
+
 def _label(i):
     return "the opener" if i == 0 else f"clip_{i:02d}"
 
@@ -874,11 +884,12 @@ def _screen_choice(o, ep, p, build_no, base_id, w, k, choice, lj, lu, env, sh_, 
     screened in its turn. -> (the choice to seal, None) or (None, why refused). Raises _ScreenFailed when the screen
     answered nothing twice."""
     from m1 import editor as ED
-    idx = ED.refused_index(refused)
+    idx, idx_open = ED.refused_index(refused), ED.refused_index(refused, role="opener")
     cuts = EP.cut_index(lu)
     cur = dict(choice, slots=[], filled_from_story=[])
-    for s_ in choice["slots"]:                          # A: the refused ones are out before anything is asked
-        ids = [x for x in [s_["pick"], *s_.get("alternates", [])] if not (x in cuts and ED.is_refused(cuts[x], idx))]
+    for i_, s_ in enumerate(choice["slots"]):           # A: the refused ones are out before anything is asked (the
+        ix = idx_open if i_ == 0 else idx               # opener's own refusals too: 8 Dec 22:50 ET)
+        ids = [x for x in [s_["pick"], *s_.get("alternates", [])] if not (x in cuts and ED.is_refused(cuts[x], ix))]
         cur["slots"].append({"pick": ids[0] if ids else None, "alternates": ids[1:3]})
     filled = False
     for rnd in (1, 2):                                  # at most two screens: the shortlist, then once filled (B)
@@ -931,6 +942,8 @@ def _screen_choice(o, ep, p, build_no, base_id, w, k, choice, lj, lu, env, sh_, 
                 scr = None
         new = EP.refusals_of(d) if d else []
         refused["moments"] += new
+        if d:
+            _merge_verdicts(refused, d)
         idx = ED.refused_index(refused)
         ep["screens"].append({"window_h": w, "choice": k, "round": rnd, "dir": d, "exit": rc, "seconds": secs,
                               "refused": [(x["cut"], x["check"]) for x in new],

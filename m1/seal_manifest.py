@@ -96,6 +96,14 @@ def lock_groups(hooks, clips, span):
     return out, left
 
 
+def preceding(prev):
+    """The words the video plays right before a SUPPORTING clip: the clip before it in the line-up, as the render's
+    lock heard it (the execution owner's reading under PBX 2 Dec 2026 18:25 ET, 8 Dec 22:50 ET: a referent or a
+    condition the video itself has already supplied is inside, and step A is asked with those words). A host line is
+    not counted: its own checks may still drop it after step A. -> {"of": moment id, "text"} for m["preceding"]."""
+    return {"of": prev["moment_id"], "text": prev["text"]}
+
+
 class ManifestError(ValueError):
     """The manifest is malformed: nothing is asked of anyone."""
 
@@ -467,7 +475,8 @@ class Run:
                                          log=self.say, cache=self.caches["step_a"], kind="step_a_first",
                                          **PK.first_bounds(self.router))
         a, f = a_by.get(mid), fails.get(mid)
-        checks["step_a_first"] = {"backend": (a or {}).get("backend"), "fails": f}
+        checks["step_a_first"] = {"backend": (a or {}).get("backend"), "fails": f,
+                                  "after": (m.get("preceding") or {}).get("of")}
         if a is None or f:
             return done(UNMEASURED if (a is None or PK.is_held(f)) else FAIL)
         self.a_first[mid] = a
@@ -572,7 +581,12 @@ class Run:
                     out[k]["lock"] = v
 
         def step_a(k):
+            i = int(k.split(".")[0])
             m = heard[k]
+            if i > 0:                                # a supporting candidate: after the line-up's clip before it
+                prev = heard.get(f"{i - 1}.0") or alive.get(f"{i - 1}.0") or cands[i - 1][0]
+                m = dict(m, preceding=preceding(prev))
+                out[k]["step_a_after"] = prev["moment_id"]
             a_by, fails, _, _ = PK.prescreen(self.router, [m], self.sources, self.ctx, self.wv, self.wf, store=None,
                                              log=self.say, cache=self.caches["step_a"], kind="step_a_first",
                                              **PK.first_bounds(self.router))
@@ -684,12 +698,15 @@ class Run:
                                                    "slot": labels[i], "was": lineup[i]["text"],
                                                    "now": cm["text"], "corrected": cm["heard"]["corrected"]})
             lineup = [heard.get(i, m) for i, m in enumerate(lineup)]
+            lineup = [m if i == 0 else dict(m, preceding=preceding(lineup[i - 1])) for i, m in enumerate(lineup)]
             with ThreadPoolExecutor(max_workers=len(lineup)) as ex:
                 futs = {i: ex.submit(self.ask_clip, dict(m), "hook" if i == 0 else "clip", rows.get(i))
-                        for i, m in enumerate(lineup) if m["moment_id"] not in self.clip_rec}
+                        for i, m in enumerate(lineup) if m["moment_id"] not in self.clip_rec or
+                        self.clip_rec[m["moment_id"]].get("after") != (m.get("preceding") or {}).get("of")}
                 for i, fu in futs.items():
                     st, ch, mm = fu.result()
-                    self.clip_rec[lineup[i]["moment_id"]] = {"status": st, "checks": ch, "moment": mm}
+                    self.clip_rec[lineup[i]["moment_id"]] = {"status": st, "checks": ch, "moment": mm,
+                                                             "after": (lineup[i].get("preceding") or {}).get("of")}
             for i, m in enumerate(lineup):
                 cr = self.clip_rec[m["moment_id"]]
                 self.rec["candidates"][f"{i}.{idx[i]}"]["checks"] = cr["checks"]

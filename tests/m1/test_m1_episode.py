@@ -103,6 +103,7 @@ class TheEpisode(unittest.TestCase):
         self.recorded, self.screen_status, self.seal_refuses = [], {}, []
         for pt in (mock.patch.object(LO, "preconditions", lambda *a, **k: True),
                    mock.patch.object(EP, "recorded_refusals", lambda *a, **k: list(self.recorded)),
+                   mock.patch.object(EP, "recorded_verdicts", lambda *a, **k: {}),
                    mock.patch.object(LO, "finish", lambda o, record, d: 0),
                    mock.patch.object(ML, "_ledger", lambda: (0.0, 0.0)),
                    mock.patch.object(ML, "ytdlp_shim", lambda p, write=True: os.path.join(p["run"], "bin")),
@@ -203,7 +204,7 @@ class TheEpisode(unittest.TestCase):
                            {24: {"decision": "choose", "choices": [choice("S1", ["a", "b", "c"]),
                                                                    choice("S1", ["a", "c", "b"])]}})
         self.assertEqual({k: v for k, v in fake.excludes[24].items() if k != "delivered"},
-                         {"keys": [], "notes": [], "moments": []})
+                         {"keys": [], "notes": [], "moments": [], "verdicts": {}})
         self.assertIsInstance(fake.excludes[24]["delivered"], list)            # the editor is shown what was delivered
         self.assertEqual(fake.excludes[48]["keys"], [["S1", "a", ["b", "c"]], ["S1", "a", ["b", "c"]]])
         self.assertEqual(len(fake.excludes[48]["notes"]), 2)

@@ -229,6 +229,36 @@ Return ONLY this JSON object: {{"excerpts": [{{"label": "...", "speaker_changes_
 "retraction": "none", "time_ok": "yes", "proposition": "...", "certainty": "...", "speaker_is": "...",
 "speaker_evidence": "..."}}]}}"""
 
+def _support(t):
+    """STEP_A for a SUPPORTING clip (the execution owner's reading under PBX 2 Dec 2026 18:25 ET, 8 Dec 22:50 ET,
+    docs/m1/OWNER_RULES_2026-12-02.md): the clip plays right after the words inside <preceding> (the clip before it in
+    the video), so a referent or a condition those words supply is INSIDE what the viewer hears. Everything else is
+    STEP_A's own words; the opener (and any clip with no <preceding>) is asked STEP_A itself, unchanged."""
+    swaps = (
+        ("""For each EXCERPT below, the sentences inside <selected> are a clip
+that may be shown on its own. Use the whole excerpt (what comes before and after) to judge the selected words. You do
+not know how the clip will be used.""",
+         """For each EXCERPT below, the sentences inside <selected> are a SUPPORTING
+clip of a video: the video plays it right after the words inside <preceding> (the clip before it in the video, from
+another source), so a viewer has just heard those words. Use the whole excerpt (what comes before and after in the
+clip's own source) to judge the selected words."""),
+        (""""inside": false if a listener needs the words before or after the
+  selection;""",
+         """"inside": true too if the words inside <preceding> give it (the viewer
+  has just heard them); "inside": false if a listener needs words the video never plays (the source's words before
+  or after the selection, outside <preceding>);"""),
+        ("""- "conditions": any condition or time frame that governs the selected words, and whether it is INSIDE them""",
+         """- "conditions": any condition or time frame that governs the selected words, and whether it is INSIDE them
+  (stated in the selected words or in the words inside <preceding>)"""))
+    for a, b in swaps:
+        if t.count(a) != 1:
+            raise RuntimeError(f"STEP_A changed: the supporting clip's form cannot be made from it ({a[:60]!r})")
+        t = t.replace(a, b)
+    return t
+
+
+STEP_A_SUPPORT = _support(STEP_A)
+
 STEP_B = """You are an ordinary viewer of a 60-second video. Here is everything the video shows and says, in order.
 
 {package}
@@ -358,11 +388,15 @@ def step_a(router, contexts, writer_vendor, seed=7, writer_family=None, deadline
         if len(contexts[lb]["text"]) > EXCERPT_MAX:
             raise ValueError(f"CONTEXT_TOO_LONG: {lb}'s window is {len(contexts[lb]['text'])} characters (> "
                              f"{EXCERPT_MAX}); never truncated")
+    after = [bool(contexts[lb].get("preceding")) for lb in labels]
+    if any(after) and not all(after):            # one form a call: a supporting clip's and a lone clip's never mix
+        raise ValueError("step A: a call asks either supporting clips (with <preceding>) or clips alone, never both")
     ex = [f'<excerpt label="{lb}" channel="{_q(contexts[lb]["channel"], 80)}" video_title='
           f'"{_q(contexts[lb].get("title") or "", 160)}" published="{contexts[lb].get("published") or "unknown"}" '
-          f'show_date="{contexts[lb].get("show_date") or "unknown"}">{contexts[lb]["text"]}</excerpt>'
-          for lb in labels]
-    prompt, skip = STEP_A.format(excerpts="\n".join(ex)), set()
+          f'show_date="{contexts[lb].get("show_date") or "unknown"}">'
+          + (f'<preceding>{contexts[lb]["preceding"]}</preceding>\n' if contexts[lb].get("preceding") else "")
+          + f'{contexts[lb]["text"]}</excerpt>' for lb in labels]
+    prompt, skip = (STEP_A_SUPPORT if any(after) else STEP_A).format(excerpts="\n".join(ex)), set()
     while True:
         ra = router.call("context_verdict", prompt, 4000, seed, avoid_vendor=writer_vendor, avoid_family=writer_family,
                          **({"avoid_model": set(skip)} if skip else {}),

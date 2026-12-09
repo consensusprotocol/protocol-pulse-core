@@ -42,12 +42,16 @@ CAPTION_MAX = 280
 JOINS = ("hook -> clip_01", "clip_01 -> clip_02")      # m1/seal_manifest.JOIN_NAMES of a three-clip line-up
 
 
-def refused_index(exclude):
+def refused_index(exclude, role="clip"):
     """The episode's refusals (m1/episode.py: every cut a check refused with an answer, recorded in an earlier seal or
     in this run) -> (cut ids, source moments, {video: [(start, end)]}). The execution owner, 3 Dec (A): a refused cut
-    AND its source moment are left out, overlapping spans of the same moment counting as the same thing."""
+    AND its source moment are left out, overlapping spans of the same moment counting as the same thing. role
+    "opener" adds the refusals that judged a cut as an opener only (scope "opener": the hook's checks, step A asked
+    alone on a referent or condition outside it, 8 Dec 22:50 ET); a supporting slot's ("clip") leaves them out."""
     ids, srcs, spans = set(), set(), {}
     for x in (exclude or {}).get("moments") or []:
+        if x.get("scope") == "opener" and role != "opener":
+            continue
         if x.get("cut"):
             ids.add(x["cut"])
         if x.get("source"):
@@ -125,7 +129,7 @@ def ranked_candidates(lu, exclude=None, per_story=PER_STORY, max_stories=MAX_STO
     holds every enumerated key: alternates are computed over all of them, shown or not."""
     exclude = exclude or {}
     keys_ex = {(k[0], k[1], frozenset(k[2])) for k in exclude.get("keys") or []}
-    idx = refused_index(exclude)
+    idx, idx_open = refused_index(exclude), refused_index(exclude, role="opener")
     series = {x.get("story_id") for x in exclude.get("delivered") or [] if x.get("acceptance") and x.get("story_id")}
     sets, cuts, rankpos, by_story, order = set(), {}, {}, {}, []
     for x in lu["lineups"]:
@@ -134,7 +138,8 @@ def ranked_candidates(lu, exclude=None, per_story=PER_STORY, max_stories=MAX_STO
         for c in x["clips"]:
             cuts.setdefault(c["id"], dict(c, story=x["story"], headline=x["headline"]))
             rankpos.setdefault(c["id"], len(rankpos))
-        if key in keys_ex or x["story"] in series or any(is_refused(c, idx) for c in x["clips"]):
+        if key in keys_ex or x["story"] in series or any(is_refused(c, idx) for c in x["clips"]) or \
+                is_refused(x["clips"][0], idx_open):      # the opener: its own refusals too
             continue                                      # series: a story this acceptance already delivered
         if x["story"] not in by_story:
             by_story[x["story"]] = {}
@@ -150,7 +155,7 @@ def ranked_candidates(lu, exclude=None, per_story=PER_STORY, max_stories=MAX_STO
             break
         ok = []
         for k, x in by_story[s].items():
-            al = alternates(sets, rankpos, s, k[1], list(x["ids"][1:]), cuts, idx, index=index)
+            al = alternates(sets, rankpos, s, k[1], list(x["ids"][1:]), cuts, idx, index=index, idx_open=idx_open)
             if assign_alternates([al["opener"], *[al[y] for y in x["ids"][1:]]]) is not None:
                 ok.append((k, x, al))
             else:
@@ -196,17 +201,19 @@ def replacements(index, story, hook, support):
     return out
 
 
-def alternates(sets, rankpos, story, hook, support, cuts=None, idx=None, index=None):
+def alternates(sets, rankpos, story, hook, support, cuts=None, idx=None, index=None, idx_open=None):
     """Per slot, the cuts that replace that slot alone and still make an enumerated line-up (channels, videos and the
     clips' seconds as the enumerator ruled): never a refused cut, never the pick's own moment or an overlapping span
     of it (the execution owner, 3 Dec, B: another span of one moment is no alternate), one cut a moment (its
     best-ranked), a channel other than the pick's first, then by rank, and one a channel before a second from any
-    channel -> {"opener": [...], <support id>: [...]}. index: set_index(sets), when the caller built it once."""
+    channel -> {"opener": [...], <support id>: [...]}. index: set_index(sets), when the caller built it once;
+    idx_open: the refusals an opener's alternates also avoid (refused_index(..., role="opener"); default idx)."""
     cuts, idx = cuts or {}, idx or (set(), set(), {})
+    idx_open = idx_open or idx
 
-    def keep(ys, pick):
+    def keep(ys, pick, ix):
         p = cuts.get(pick) or {"id": pick}
-        good = [y for y in ys if not cuts or (y in cuts and not is_refused(cuts[y], idx) and
+        good = [y for y in ys if not cuts or (y in cuts and not is_refused(cuts[y], ix) and
                                               not same_moment(cuts[y], p))]
         good.sort(key=lambda y: ((cuts.get(y) or {}).get("channel") == p.get("channel") if cuts else False,
                                  rankpos.get(y, 10 ** 9)))
@@ -223,7 +230,7 @@ def alternates(sets, rankpos, story, hook, support, cuts=None, idx=None, index=N
             chans.add(ch)
         return first + more
     raw = replacements(index or set_index(sets), story, hook, support)
-    return {k: keep(ys, hook if k == "opener" else k) for k, ys in raw.items()}
+    return {k: keep(ys, hook, idx_open) if k == "opener" else keep(ys, k, idx) for k, ys in raw.items()}
 
 
 def caption_form(text):
@@ -341,7 +348,8 @@ def refused_lines(exclude, limit=30):
         if k in seen:
             continue
         seen.add(k)
-        out.append(f"{x.get('channel') or 'a channel'}: \"{str(x.get('text') or '')[:150]}\" refused at "
+        out.append(f"{x.get('channel') or 'a channel'}: \"{str(x.get('text') or '')[:150]}\" refused "
+                   f"{'AS AN OPENER ONLY ' if x.get('scope') == 'opener' else ''}at "
                    f"{x.get('check') or 'a check'}: {str(x.get('why') or '')[:180]}")
     return out[:limit], list((exclude or {}).get("notes") or [])[-10:]
 
@@ -374,11 +382,13 @@ def prompt_of(lu, cands, cuts, rankpos, exclude=None):
                 f"{max(0.0, (_epoch(lu['clock']) - _epoch(st.get('generated_at'))) / 3600):.1f} h older than this read"
                 if st.get("generated_at") else "its size in the pool not recorded")
         parts += ["", f"STORY {letter}: {cs[0]['headline']} ({size})",
-                  "  Cuts (label: channel, video, age, seconds, words):"]
-        for cid in sorted({x for x in need}, key=lambda x: int(by_cut[x][1:])):
+                  "  Cuts (label: channel, video, age, seconds, words; then what the checks already answered for it, "
+                  "when they have: on record):"]
+        notes = (exclude or {}).get("verdicts") or {}
+        for cid in sorted({x for x in need}, key=lambda x: (int(by_cut[x][1:]), by_cut[x])):   # one order every run
             c = cuts[cid]
             parts.append(f"  [{by_cut[cid]}] {c['channel']}, video {c['video']}, {c['age_h']} h old, {c['s']} s: "
-                         f"\"{c['text']}\"")
+                         f"\"{c['text']}\"" + (f" [on record: {'; '.join(notes[cid])}]" if notes.get(cid) else ""))
         parts.append("  Line-ups (number: opener, then the two supporting clips; seconds of clips; the video's length "
                      "with no closing line, about):")
         for c in cs:

@@ -635,6 +635,8 @@ def assemble_medley(order, by_id, fields, ctx, vo_kind):
 # ── step A once per moment (orchestrator 05:25 item 5) ──
 
 STEP_A_VERSION = hashlib.sha256(CI.STEP_A.encode()).hexdigest()[:12]
+STEP_A_SUPPORT_VERSION = hashlib.sha256(CI.STEP_A_SUPPORT.encode()).hexdigest()[:12]   # a supporting clip, asked
+#   with the words the video plays before it (m["preceding"]: the execution owner, 8 Dec 2026 22:50 ET)
 HELD = "STEP_A_HELD (ruling 102)"   # RULING 102 (13:02 Nov 14): no leg ANSWERED: held for THIS build, never refused, never
 LAST_RESORT = "local_judge:"       # cached, retried next build. The local judge's verdicts: ruling 87's last resort,
 #                                    recorded as such on the pin (last_resort_note: the medley's context_a row, the
@@ -840,7 +842,24 @@ def step_a_key(m, context):
     holds time words (time_sensitive: the miner's flag, a recency word or a current price in its own words); a moment
     with none is judged the same on any date and is never paid for again because a clock rolled over."""
     kc = context if time_sensitive(m) else {k: v for k, v in context.items() if k != "show_date"}
-    return f"{m['moment_id']}:{text_sha(m['text'])}:{text_sha(json.dumps(kc, sort_keys=True))}:{STEP_A_VERSION}"
+    return f"{m['moment_id']}:{text_sha(m['text'])}:{text_sha(json.dumps(kc, sort_keys=True))}:" \
+           f"{STEP_A_SUPPORT_VERSION if context.get('preceding') else STEP_A_VERSION}"
+
+
+def preceding_text(m):
+    """The words the video plays right before a SUPPORTING clip (m["preceding"]["text"], set by the line-up that plays
+    it), or None: an opener, or a clip asked alone, has none and is asked STEP_A itself."""
+    p = m.get("preceding")
+    t = (p or {}).get("text") if isinstance(p, dict) else None
+    return t.strip() if isinstance(t, str) and t.strip() else None
+
+
+def store_key(m, version_of=None):
+    """The build ledger's key of a moment's step-A verdict: its id and the prompt's version; a supporting clip's also
+    names the words it was asked after (another predecessor is another question)."""
+    pre = preceding_text(m)
+    return (f"{m['moment_id']}:{STEP_A_SUPPORT_VERSION}:{text_sha(pre)}" if pre else
+            f"{m['moment_id']}:{STEP_A_VERSION}")
 
 
 def step_a_old_keys(m, context, now):
@@ -920,26 +939,29 @@ def prescreen(router, ms, sources, ctx, writer_vendor, writer_family=None, n=PRE
         contexts[mid] = {"text": text, "title": src_of(m, sources).title or "", "channel": _name(m, ctx),
                          "window": win, "published": str(m.get("published_at") or "")[:16],
                          "show_date": CI.show_date(ctx.now)}       # RULING 126 (1): the ET date
+        if preceding_text(m):                            # a supporting clip: the words the video plays before it
+            contexts[mid]["preceding"] = preceding_text(m)
         keys[mid] = step_a_key(m, contexts[mid])                          # ruling 126 (1): the date only with time words
-        rec = db.get(f"{mid}:{STEP_A_VERSION}")
+        rec = db.get(store_key(m))
         if not (isinstance(rec, dict) and off(rec.get("backend"))
                 and not str(rec.get("backend")).startswith(LAST_RESORT)):        # ruling 127 (2): never the local judge's
             rec = pick(keys[mid])
-            if rec is None and not time_sensitive(m):    # RULING 126 (1): a verdict cached before the date left the key
+            if rec is None and not time_sensitive(m) and not preceding_text(m):   # RULING 126 (1): a verdict cached
                 rec = next((r for r in map(pick, step_a_old_keys(m, contexts[mid], ctx.now)) if r is not None), None)
-                if rec is not None:
+                if rec is not None:                      # before the date left the key (STEP_A's own form only)
                     moved.setdefault(keys[mid], {})[rec["backend"]] = rec
         if rec is not None:
             b = router.backends[rec["backend"]]
             a_by[mid], fails[mid] = rec, CI.a_failures(rec)
-            db[f"{mid}:{STEP_A_VERSION}"] = rec
+            db[store_key(m)] = rec
             vendors.add(b.vendor)
             families.add(b.family)
         else:
             todo.append(m)
     if plan_only:                                        # ruling 101: what this screen would ask, nothing asked
         return todo
-    chunks = [todo[i:i + batch] for i in range(0, len(todo), batch)]
+    alone, after = [m for m in todo if not preceding_text(m)], [m for m in todo if preceding_text(m)]
+    chunks = [g[i:i + batch] for g in (alone, after) for i in range(0, len(g), batch)]   # one form a call
 
     def screen(i, chunk):
         try:
@@ -965,9 +987,10 @@ def prescreen(router, ms, sources, ctx, writer_vendor, writer_family=None, n=PRE
         b = router.backends.get(backend)
         vendors.add(b.vendor if b else backend)
         families.add(b.family if b else backend)
+        by_mid = {m["moment_id"]: m for m in chunk}
         for mid, a in items.items():
             a_by[mid], fails[mid] = a, CI.a_failures(a)
-            db[f"{mid}:{STEP_A_VERSION}"] = a
+            db[store_key(by_mid[mid]) if mid in by_mid else f"{mid}:{STEP_A_VERSION}"] = a
             if mid in keys and a.get("backend"):
                 new.setdefault(keys[mid], {})[a["backend"]] = a
     if store and (todo or db):

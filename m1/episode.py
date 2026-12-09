@@ -142,6 +142,35 @@ def _check_of(c):
     return "a check", "refused (the seal's record names no single check)"
 
 
+OPENER_ONLY = frozenset({"REFERENT_OUTSIDE", "CONDITION_OUTSIDE"})   # step A's codes a supporting clip's predecessor
+#   may resolve (the execution owner's reading under PBX 2 Dec 18:25 ET, 8 Dec 22:50 ET)
+
+
+def _codes(why):
+    """A step-A refusal's codes from its record ("['A', 'B']" or "backend: ['A', 'B']") -> [code], [] unreadable."""
+    import ast
+    s = str(why or "")
+    try:
+        xs = ast.literal_eval(s[s.index("["):s.rindex("]") + 1])
+    except (ValueError, SyntaxError):
+        return []
+    return [str(x).split(":")[0].strip() for x in xs] if isinstance(xs, list) else []
+
+
+def scope_of(check, why, after):
+    """What a refusal refuses -> "opener" or "any". The hook's own checks judge an opener only; a step-A verdict that
+    judged the cut ALONE (no predecessor) and failed it only for a referent or a condition outside it refuses it as an
+    opener only: a supporting clip is asked again with the words the video plays before it (8 Dec 22:50 ET). Any other
+    check, or step A asked after a predecessor, refuses the cut in every role."""
+    if check == "the hook":
+        return "opener"
+    if check == "step A, first family" and not after:
+        codes = _codes(why)
+        if codes and set(codes) <= OPENER_ONLY:
+            return "opener"
+    return "any"
+
+
 def refusals_of(d):
     """Every cut one seal or screen folder REFUSED with an answer -> [{cut, source, video, start, end, channel, text,
     check, why, at}]: a seal candidate whose status is FAIL (the failing check, ask_clip's order), a span its lock HELD,
@@ -163,14 +192,17 @@ def refusals_of(d):
                             "end": sg.get("end"), "check": "the render's lock", "why": f"hold: {sg.get('why')}",
                             "at": at, "seal": os.path.basename(d)})
     cands = run.get("candidates") or {}
-    for c in cands.values():
+    for key, c in cands.items():
         if c.get("status") == "FAIL" and c.get("moment_id"):
             chk, why = _check_of(c)
             sg = spans.get(c["moment_id"]) or {}
+            after = ((c.get("checks") or {}).get("step_a_first") or {}).get("after")
             out.append({"cut": c["moment_id"], "source": (c.get("spec") or {}).get("moment_id"),
                         "video": sg.get("video_id"), "start": sg.get("start"), "end": sg.get("end"),
                         "channel": (c.get("spec") or {}).get("channel"), "text": (c.get("spec") or {}).get("text"),
-                        "check": chk, "why": why, "at": at, "seal": os.path.basename(d)})
+                        "check": chk, "why": why, "at": at, "seal": os.path.basename(d),
+                        "role": "opener" if str(key).startswith("0.") else "clip",
+                        "scope": scope_of(chk, why, after)})
     texts = {c.get("moment_id"): c.get("spec") or {} for c in cands.values()}
     for x in out:                                           # a lock hold's source and words from the candidate's spec
         sp = texts.get(x["cut"]) or {}
@@ -182,13 +214,83 @@ def refusals_of(d):
             scr = json.load(f).get("candidates") or {}
     except (OSError, ValueError, TypeError):
         scr = {}
-    for x in scr.values():
+    for key, x in scr.items():
         if x.get("status") == "FAIL" and x.get("stage") != "free rules":
             out.append({"cut": x.get("moment_id"), "source": x.get("source"), "video": x.get("video_id"),
                         "start": x.get("start"), "end": x.get("end"), "channel": x.get("channel"),
                         "text": (texts.get(x.get("moment_id")) or {}).get("text"), "check": x.get("stage"),
-                        "why": x.get("why"), "at": at, "seal": os.path.basename(d)})
+                        "why": x.get("why"), "at": at, "seal": os.path.basename(d),
+                        "role": "opener" if str(key).startswith("0.") else "clip",
+                        "scope": scope_of(x.get("stage"), x.get("why"), x.get("step_a_after"))})
     return out
+
+
+def verdicts_of(d):
+    """One seal or screen folder's recorded answers, per cut, passes as well as refusals (the execution owner, 8 Dec
+    2026 22:50 ET, item 4: the editor is SHOWN each opener candidate's cached hook rating and each cut's recorded
+    verdicts) -> {cut id: [short note]}. Nothing is asked."""
+    notes = {}
+
+    def add(cut, note):
+        if cut and note and note not in notes.setdefault(cut, []):
+            notes[cut].append(note)
+    try:
+        with open(os.path.join(d, "M1_RECORD.json")) as f:
+            run = json.load(f).get("run") or {}
+    except (OSError, ValueError, TypeError):
+        run = {}
+    for key, c in (run.get("candidates") or {}).items():
+        mid, ch = c.get("moment_id"), c.get("checks") or {}
+        a = ch.get("step_a_first") or {}
+        if a.get("backend"):
+            add(mid, "step A passed" + (" (as a supporting clip)" if a.get("after") else "") if not a.get("fails")
+                else f"step A refused {a.get('fails')}" + ("" if a.get("after") else " (judged alone)"))
+        if ch.get("cuttable") is not None:
+            add(mid, "the second listen: cuttable" if ch.get("cuttable") is True else "the second listen: not cuttable")
+        ex = ch.get("exclusion") or {}
+        if ex.get("verdict"):
+            add(mid, "the exclusion check: kept" if ex["verdict"] == "keep" else f"the exclusion check: {ex['verdict']}")
+        own = (ch.get("hook") or {}).get("own") or {}
+        if own.get("passes") is not None:
+            add(mid, f"as an opener: scroll {own.get('scroll')}, alone {own.get('alone')}, setup {own.get('setup')} on "
+                     f"the hook bar (scroll >= 3, alone >= 4, setup >= 3): "
+                     + ("passes" if own["passes"] else f"REFUSED AS AN OPENER ({own.get('short')})"))
+    for lk in run.get("lock") or []:
+        for mid, sg in zip(lk.get("lineup") or [], lk.get("segments") or []):
+            if sg.get("verdict") in ("pass", "adopt"):
+                add(mid, "the render's lock: passed")
+    try:
+        with open(os.path.join(d, "SCREEN.json")) as f:
+            scr = json.load(f).get("candidates") or {}
+    except (OSError, ValueError, TypeError):
+        scr = {}
+    for x in scr.values():
+        if x.get("status") == "PASS":
+            add(x.get("moment_id"), "the screen (lock, step A, second listen): passed"
+                + (" as a supporting clip" if x.get("step_a_after") else ""))
+        if x.get("lock") == "pass":
+            add(x.get("moment_id"), "the render's lock: passed")
+    return notes
+
+
+def recorded_verdicts(root=SEAL_ROOT, since=RULES_SINCE, limit=4):
+    """verdicts_of every m1 seal and screen folder clocked under the seal's present rules -> {cut id: [note]}, at most
+    `limit` notes a cut (the newest folders' first)."""
+    import glob
+    out = {}
+    for d in sorted(glob.glob(os.path.join(root, "seal_*")) + glob.glob(os.path.join(root, "screen_*")), reverse=True):
+        try:
+            with open(os.path.join(d, "M1_RECORD.json")) as f:
+                now = json.load(f).get("now")
+            if datetime.fromisoformat(str(now).replace("Z", "+00:00")) < datetime.fromisoformat(since):
+                continue
+        except (OSError, ValueError):
+            continue
+        for cut, ns in verdicts_of(d).items():
+            have = out.setdefault(cut, [])
+            have += [n for n in ns if n not in have]
+    first = lambda n: (not n.startswith("as an opener"), "refused" not in n.lower())   # the hook bar, then refusals
+    return {cut: sorted(ns, key=first)[:limit] for cut, ns in out.items()}
 
 
 def recorded_refusals(root=SEAL_ROOT, since=RULES_SINCE):
