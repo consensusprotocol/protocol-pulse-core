@@ -4,7 +4,7 @@ The owner (PBX, 3 Dec 2026 00:59 ET): "Produce three consecutive fresh, usable e
 intervention in routine editorial or engineering decisions." An INFRASTRUCTURE FAILURE that does not recover inside its
 own run restarts the count; an EDITORIAL ABSTENTION is no delivery and is recorded separately.
 
-Consecutive DELIVERED episodes: 0 of 3 (after build 196; first written at 8 Dec 2026 15:10 ET).
+Consecutive DELIVERED episodes: 0 of 3 (after build 197; first written at 8 Dec 2026 15:10 ET).
 
 | Episode | Build | Story | Channels | Outcome | Elapsed | Spend | Flags | Telegram | Commits |
 |---|---|---|---|---|---|---|---|---|---|
@@ -15,6 +15,22 @@ Consecutive DELIVERED episodes: 0 of 3 (after build 196; first written at 8 Dec 
 | 1 (attempt 5) | 194 | 12 h: Bitcoin cryptography scare sparks developer emergency response; 24 h: Bitcoin developers plan to counter quantum and AI threats | What Bitcoin Did, Simply Bitcoin, Yahoo Finance; then What Bitcoin Did, TFTC, Yahoo Finance | recorded by the run as EDITORIAL ABSTENTION (its four seals spent), but only one line-up fell to the checks proper (24 h: the second listen found the hook's and clip_01's spans not cuttable); one fell to a stale circuit breaker on the vision check (open since 3 Dec, its trial answered during the seal: transient) and two to the episode mode's own defect (one cut in two slots: refused by the line-up rules; corrected 3f3f690a5) | 53.0 min | $1.3771 capped (the editor $0.6381); $0.0004 in-house | none (no video) | START 70126, END 70127 | ran 3cd5fcff3; corrected 3f3f690a5 |
 | 1 (attempt 6) | 195 | none (stopped in the free enumeration) | none | STOPPED by the execution owner for spend room (SIGTERM 17:18:36 ET); not an editorial result; restored, production as before | 1.7 min | $0.0000 | none (no video) | START 70128, END 70129 | ran 569884a5d |
 | 1 (attempt 7) | 196 | 12 h and 24 h: Bitcoin cryptography under AI and quantum threat; 48 h: Developers and industry rally to fix quantum threat; 72 h: AI and quantum threats to Bitcoin encryption | the 12 h seal: Simply Bitcoin, Bitcoin Magazine, Swan Bitcoin; the 72 h seal: CoinDesk, Anthony Pompliano, Simply Bitcoin | EDITORIAL ABSTENTION: four line-ups, each lost at its deciding slot to a check proper (below); two defects of the mode found on the way and corrected, neither the cause of a loss | 124.3 min | $2.2811 on the ceiling's basis (reported + unreported; reconciled in STATUS); $0.0049 in-house | none (no video) | START 70178, END 70229 | ran c3a9d8f99; corrected d40fd8ee4, 9bf44578b; the owner's 22:50 ET items 114581e7e, 8a5a4e0fe and m1-release 37a4819b8 |
+| 1 (attempt 8) | 197 | 12 h: Bitcoin developers accelerate post-quantum security upgrades; 24 h: none judged | the 12 h seal: Bitcoin Magazine, Bitcoin Magazine (one video), Altcoin Daily | INFRASTRUCTURE FAILURE at the editor (24 h): the day's ceiling refused the editor's call before it was sent (spend $2.66 + its upper bound $2.70 > $5.00); the 12 h line-up was lost to the mode's own defect (the screen paired two cuts of one video; the seal refused it at L-y 4, free; corrected 04621ea94) | 26.6 min | $0.3759 on the ceiling's basis (the day $2.6570); $0.0002 in-house | none (no video) | START 70230, END 70232 | ran 0ab2a4bf2; corrected 04621ea94 |
+
+## Build 197: what happened (from its records)
+- 12 h, Bitcoin developers accelerate post-quantum security upgrades (Anthony Pompliano, Swan Bitcoin, Altcoin Daily;
+  the editor shown each cut's recorded answers). The screen (one segment a video, decoder fd616d39386c): the opener
+  Pompliano 47540091 and Swan 3a9d749c not cuttable by the second listen (sound); Bloomberg dd8739bd held by the lock
+  (its approved text not the transcript in that range: sound); the opener's alternate Bitcoin Magazine d131ca8a,
+  Bitcoin Magazine 3921f2e0 (refused in 196 when judged alone; now asked after the opener: PASSED), Altcoin Daily
+  8a334da9 and Digital Asset News 6806e890 (asked in context: PASSED). The line-up the screen left: Bitcoin Magazine
+  d131ca8a, Bitcoin Magazine 3921f2e0 (the same video gnhGFMVpYWo), Altcoin Daily: the seal refused it at its own rules
+  (one clip a channel and a video, L-y 4), before any paid call. The mode's defect: episode.screened built the slots
+  from cut ids alone (corrected 04621ea94: a slot whose only cut clashes is empty, so the same story's fillers are
+  tried; on this record the fillers offered are Swan d020b6f4 and others).
+- 24 h: the editor's call was refused by the spend ceiling before it was sent: the router reserves a call's upper
+  bound first (gpt-6.1-sol, max_tokens 16000: $2.70), and the day's room was $2.34. The launcher asked once more, with
+  the same answer, and closed the episode as an infrastructure failure at the editor. Nothing was paid for it.
 
 ## Build 196: the four line-ups and why each fell (from its seal and screen records)
 - 12 h, Bitcoin cryptography under AI and quantum threat (the editor's choice: Yahoo Finance, Bitcoin Magazine,

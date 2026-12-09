@@ -41,9 +41,13 @@ cd /home/ultron/worktrees/pp-m1 && python3 -B m1/launch.py episode --build-no <N
 - Spend: the spend day's ledger /home/ultron/pp_spend/SPEND_D<YYYYMMDD>.json (21:10 ET to 21:10 ET). The owner's cap is
   on what is actually spent (the execution owner, 8 Dec 22:50 ET): the ceiling's own basis, spend_ceiling.spent() =
   every capped vendor's reported dollars + every unreported estimate (metered or list) + held reservations (the
-  launcher's preflight prints it: "the one ledger ... room $X"). Launch only when that room covers a full episode:
-  about $1.50 (build 196 used $2.28 on four line-ups). usd_estimate (the router's list price for every call, xAI's
-  about 9x what xAI reports) is shown, never the cap. Never raise the cap; never edit or reset a ledger.
+  launcher's preflight prints it: "the one ledger ... room $X"). EVERY EDITOR CALL needs $2.70 of that room at the
+  moment it is asked (the router reserves a call's upper bound before sending it: gpt-6.1-sol at max_tokens 16000;
+  build 197's 24 h editor was refused at room $2.34 and the episode closed as an infrastructure failure), and an
+  episode asks the editor once a window it reaches. So launch only when the room covers $2.70 plus what the episode
+  spends before its last editor call: in practice the spend day's first episode (build 196 used $2.28 on four
+  windows). usd_estimate (the router's list price for every call, xAI's about 9x what xAI reports) is shown, never the
+  cap. Never raise the cap; never edit or reset a ledger.
 - The deadline must end inside the spend day (`--deadline-s 12600` is 3.5 h).
 - No other run (RUN.lock), no production build or render; tests/m1 passing; the dry run passing all but what start
   creates (the two services, the production snapshot).
