@@ -1,4 +1,4 @@
-FAILED: acceptance episode 1 not delivered yet (0 of 3): no launch since build 195 (stopped 17:18 ET for spend room); the free replay of builds 192, 194 and today's pool passed (the mode's logic held on recorded answers; the one defect it found is fixed, 3d044915e); ONE launch of episode 1 as build 196 at or after 21:10 ET
+FAILED: acceptance episode 1 not delivered yet (0 of 3): build 196 (episode 1, attempt 7) RUNNING since 21:10:55 ET on the spend day D20261208 ($0.00 of $5.00 spent at its start); its outcome goes here when it ends
 
 ## OVERNIGHT 8-9 Dec (the execution owner's order of 19:27 ET): the plan and the log (newest last; written 8 Dec 2026 19:34 ET)
 - The plan: at or after 21:10 ET (the spend day D20261208, $5.00, nothing spent) ONE launch of episode 1 as build 196:
@@ -20,6 +20,11 @@ FAILED: acceptance episode 1 not delivered yet (0 of 3): no launch since build 1
   an owner rule; 6 are used (190-195), so 196-198 are the last three. If it binds tonight before three deliveries while
   your order calls for a relaunch, I will raise it to 12, recorded here with the reason; the owner's rules stay as they
   are ($5.00 a spend day with retries, the two-failures-at-one-stage stop, the stuck-twice stop).
+- The log:
+  - 21:10:55 ET: build 196 launched with the command above (episode 1, attempt 7 of the acceptance). Before it: the
+    spend day D20261208's ledger did not exist ($0.00 spent, room $5.00, more than the $1.50 an episode needs); no
+    other run; GPU0 free. Its preflight passed every check (decoder e72c2b85b4c8 in lockstep, the lock queue empty,
+    trees clean at c3a9d8f99); Telegram start message 70178; the claim run/attempts/ATTEMPT_2026-12-08.episode.196.json.
 
 ## ACCEPTANCE: THE ORDER OF 8 Dec 17:20 ET, DONE BEFORE ANY LAUNCH (8 Dec 2026 18:13 ET)
 THE PLAN, in the order given: (1) build 195 stopped and recorded (above); (2) no live launch before 21:10 ET; (3) the free
