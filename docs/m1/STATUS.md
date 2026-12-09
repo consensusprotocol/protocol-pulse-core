@@ -1,4 +1,66 @@
-FAILED: acceptance episode 1 not delivered yet (0 of 3): build 196 (episode 1, attempt 7) RUNNING since 21:10:55 ET on the spend day D20261208 ($0.00 of $5.00 spent at its start); its outcome goes here when it ends
+FAILED: acceptance episode 1 not delivered yet (0 of 3): build 196 (episode 1, attempt 7) RUNNING since 21:10:55 ET, at its last window (72 h); the execution owner's order of 22:50 ET (items 1-4) prepared free off the running tree, applied before the next launch
+
+## THE EXECUTION OWNER'S ORDER OF 8 Dec 22:50 ET: THE PLAN AND WHERE EACH ITEM STANDS (written 8 Dec 2026 23:05 ET)
+Build 196 is not interrupted. Everything below is free, built in scratch worktrees (the running tree and the release
+are untouched until 196 ends), and lands before the next launch, each with its tests and its free proof.
+
+1. THE LOCK'S COMPARISON (renderer side, decoder lockstep). The holds come from the render's own lock adjudication
+   (m1-release pipeline/pinned.adjudicate_lock, ruling 143 (3)) and the pre-check's second listen (lock_precheck.as_spoken);
+   both set a pair aside as the same words through canon.same_words (ruling 135 (b): letters compared with every space
+   and hyphen gone), which was switched OFF whenever a side held a digit. The correction (m1-release, scratch commit
+   37a4819b8): digits too, never where two digit groups meet ('10 5' is not '105'). The exact pairs: '256 k1' = '256k1',
+   '1am' = '1 am' (and '1 a.m.'); still different: ['for your','uh 4 year'], ['','2'], ['','that has not seen'],
+   ['scp','secp'], and 'Alpuge' / 'Al -Purge' / 'Alpoge' (the decode, the approved text and the second recogniser are
+   three different spellings of a name: its letters differ, so under your stated rule that hold STANDS). Test in the
+   release's test_canon.py; the release's suites that use the comparison (canon, word_diff, lock_precheck,
+   owner_rules, ruling17_lock, render_window): 197 passed with it, 196 without it, the same 4 errors in both (a GPU
+   lease in test_word_diff's TestYesterdaysFinal), none new. canon.py is a decoder file: the decoder sha moves
+   e72c2b85b4c8 -> fd616d39386c; the builder's canon.py (byte-identical to the release's) and its
+   lock_precheck.DECODER move with it, and the launcher refuses any launch out of lockstep. The replay of EVERY lock
+   hold on record (63 in pp_m1_out/run/lock_precheck/results, every wording since Nov 13): 31 rest on comparable
+   pairs, 12 are law L-v 2 token lists (superseded by ruling 143 on 17 Nov: tokens, not pairs), 20 are not a word
+   comparison (the cut, the edges, the OUT edge, ruling 105, the source range). CHANGES: 1 (mlm8r-wv_LE ['1am','1 am']:
+   no pair holds). NARROWER: 1 (TFTC 1iR3x5LFGKY: ['256 k1','256k1'] lifted, ['scp','secp'] still holds: the clip still
+   holds). Every other hold stands. /home/ultron/pp_m1_out/replays/20261209_items_1_2/HOLDS_REPLAY.md. Rollback: the
+   tag build186b-approved-m1-release (31869f24c) stays; the release branch moves forward one commit.
+2. STEP A ON A SUPPORTING CLIP. The fact: the approved build 186 seal ALSO judged every clip alone (ask_clip and the
+   screen make the same call: package.prescreen -> context_integrity.step_a, one clip in its own video's window, the
+   template's "You do not know how the clip will be used"; xai grok-4.20 reasoning, seed 7). So your ruling of 2 Dec
+   18:25 ET is applied, narrowly, as the execution owner's reading FOR YOU TO CONFIRM (docs/m1/OWNER_RULES_2026-12-02.md):
+   a supporting clip (never the opener) is asked step A (both families) with the words of the clip the video plays
+   right before it; a referent or condition those words supply is inside. The opener is asked exactly as before
+   (STEP_A unchanged, its cached verdicts stand). A host line is not counted (its own checks may still drop it).
+   NOT_OWN_SINCERE, RETRACTION, sponsor words, attribution, a referent the video never supplies: unchanged. A refusal
+   that judged a cut only as an opener (the hook bar; step A asked alone failing only REFERENT_OUTSIDE or
+   CONDITION_OUTSIDE) now refuses it as an opener only: 21 of the 54 recorded refusals. Proof (free): your three cuts'
+   recorded prompts rebuilt by the corrected code come back BYTE-IDENTICAL when asked alone; the difference to what
+   would be asked now is the header, the two 'inside' definitions and the <preceding> block with the clip before them
+   (/home/ultron/pp_m1_out/replays/20261209_items_1_2/STEP_A_AFTER_PROOF.md). The first answers come with the next
+   launch (paid: each such clip a new step-A call). Tests: tests/m1/test_m1_step_a_after.py (9; five mutations, each
+   killed); tests/m1 + lock suites 217 passed; the builder's step-A package suites 581 passed.
+3. SPEND, RECONCILED. The launcher's ceiling enforces spend_ceiling.spent(): every capped vendor's REPORTED dollars,
+   plus every unreported estimate (metered or list price), plus held reservations. usd_estimate is the router's
+   list-price figure for every call, the uncapped in-house Heimdall's too. At 22:50 ET: usd_estimate $3.6125 but the
+   ceiling's basis $1.4965 ($0.2581 reported + $1.2388 unreported; nothing held, no stop; 74 calls). The gap is xAI:
+   22 calls priced at list rates $2.3515, while xAI itself reported $0.2577 for them (cost_in_usd_ticks, 9.1x less). The
+   unreported part: OpenAI's editor (3 calls, $1.0069: its API returns tokens, not cost, so list price x tokens is the
+   bill) and Scribe (30 calls, $0.2291, metered). Every completed call was settled at the moment it ended by the
+   ledger's own settle() (reported where the vendor reports, metered or list where it does not); nothing is left to
+   settle, no hand edit, no reset. Room under $5.00 on that basis: $3.50 before 196's last window.
+4. THE EDITOR SHOWN WHAT IS ON RECORD. The hook's own-job rating is cached per seal folder (moment, text sha, question
+   version), so today almost no cut has one: 196's 12 h opener is the only cached rating among today's opener cuts.
+   Each cut's recorded answers (step A, second listen, exclusion, the render's lock, the screen, an opener's hook-bar
+   rating and whether it passes) now ride in the editor's --exclude file and are shown on each cut's line ("on record:
+   ..."; m1/episode.recorded_verdicts, read from the m1 seal and screen folders: the same sources /home/ultron/pp_record
+   reads, which was built at 17:45 ET and holds nothing of 196). The bar is unchanged.
+ALSO FOUND IN BUILD 196 (the mode's own, class (a)): (i) the screen put two moments of one video 7 s apart in one lock
+request, their answers filed under the video's window could not be read, both UNMEASURED after the full 1200 s
+(corrected: one segment a video in every request, 545d5ee4b); (ii) the editor spent 13 min 04 s of its 15 building
+the 48 h prompt (corrected: an index built once; 48 h in 20 s, the prompt byte-identical under a fixed hash seed,
+788141363).
+NEXT: when 196 ends, its record here and in ACCEPTANCE.md; the free replay of 196's windows on the corrected code;
+the corrections landed (pp-m1 and m1-release, local commits); then ONE launch of episode 1 as build 197 if the room
+on the ceiling's basis covers a full episode (about $1.50).
 
 ## OVERNIGHT 8-9 Dec (the execution owner's order of 19:27 ET): the plan and the log (newest last; written 8 Dec 2026 19:34 ET)
 - The plan: at or after 21:10 ET (the spend day D20261208, $5.00, nothing spent) ONE launch of episode 1 as build 196:
