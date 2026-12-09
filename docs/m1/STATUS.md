@@ -44,7 +44,7 @@ FAILED: acceptance episode 1 not delivered yet (0 of 3): build 196 (episode 1, a
     reproduces build 196 (UNMEASURED at the lock), with the correction both moments are read back. tests/m1 and
     the lock pre-check suites: 206 passed. It lands on pp-m1 with the free replay of build 196's windows after the
     run ends (the replay reads the run's finished record and its work folder).
-  - 21:55 ET: 24 h, the same story (the editor's second choice: Bitcoin Magazine, TFTC, What Bitcoin Did); its
+  - 21:55 ET: 24 h, the same story (the editor's 24 h choice: Bitcoin Magazine, TFTC, What Bitcoin Did); its
     screen's three lock requests hold one segment a video each, so the defect does not touch it.
 
 ## ACCEPTANCE: THE ORDER OF 8 Dec 17:20 ET, DONE BEFORE ANY LAUNCH (8 Dec 2026 18:13 ET)
