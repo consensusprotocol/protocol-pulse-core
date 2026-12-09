@@ -25,6 +25,27 @@ FAILED: acceptance episode 1 not delivered yet (0 of 3): build 196 (episode 1, a
     spend day D20261208's ledger did not exist ($0.00 spent, room $5.00, more than the $1.50 an episode needs); no
     other run; GPU0 free. Its preflight passed every check (decoder e72c2b85b4c8 in lockstep, the lock queue empty,
     trees clean at c3a9d8f99); Telegram start message 70178; the claim run/attempts/ATTEMPT_2026-12-08.episode.196.json.
+  - 21:14-21:46 ET, 12 h: the Heimdall probe put the health back to heimdall_first (3 answers); two stories with
+    line-ups (cryptography under AI and quantum threat: 538; price slump: 190); the editor chose the first (Yahoo
+    Finance, Bitcoin Magazine, Bloomberg Television). THE SCREEN FOUND A DEFECT OF THE MODE (mine, from the build 192
+    correction): lock_groups put two Bitcoin Magazine moments 7 s apart (gnhGFMVpYWo 129.655-147.955 and
+    154.992-170.872) in one lock request; the service answered both at 21:22:37-39 (adopt_spoken, no_difference) on
+    the video's 41 s acquisition window, and lock_precheck.answer reads only an answer made on the segment's own
+    span (the render's lock): neither was read, both UNMEASURED after the whole 1200 s wait (the screen took 29
+    min). Class (a). The rest of the screen: 2 passed, 4 refused by step A's first family (REFERENT_OUTSIDE; one
+    also NOT_OWN_SINCERE). The seal (seal_20261209T024613Z, one segment a video, its lock read correctly) then
+    lost every slot to checks proper: the hook (Simply Bitcoin) its own-job rating asked alone (ruling 61/115),
+    clip 1 (Bitcoin Magazine) step A REFERENT_OUTSIDE, clip 2 (Swan Bitcoin) the exclusion check ('accusation'
+    against the WSJ); the hook slot had no alternate left. So this line-up is class (c), a sound refusal: the
+    defect cost 20 minutes and one clip asked at the seal instead of the screen, not the line-up.
+  - The correction, made OFF the running tree (a detached worktree; build 196's code is untouched): one segment a
+    video in every screen request, as the seal's own lock asks (a line-up plays one clip a video, L-y 4). Test: the
+    REAL lock_precheck.check against a stub service that files as the release does; with the old clustering it
+    reproduces build 196 (UNMEASURED at the lock), with the correction both moments are read back. tests/m1 and
+    the lock pre-check suites: 206 passed. It lands on pp-m1 with the free replay of build 196's windows after the
+    run ends (the replay reads the run's finished record and its work folder).
+  - 21:55 ET: 24 h, the same story (the editor's second choice: Bitcoin Magazine, TFTC, What Bitcoin Did); its
+    screen's three lock requests hold one segment a video each, so the defect does not touch it.
 
 ## ACCEPTANCE: THE ORDER OF 8 Dec 17:20 ET, DONE BEFORE ANY LAUNCH (8 Dec 2026 18:13 ET)
 THE PLAN, in the order given: (1) build 195 stopped and recorded (above); (2) no live launch before 21:10 ET; (3) the free
