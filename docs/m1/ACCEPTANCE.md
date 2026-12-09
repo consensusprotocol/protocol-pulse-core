@@ -4,7 +4,7 @@ The owner (PBX, 3 Dec 2026 00:59 ET): "Produce three consecutive fresh, usable e
 intervention in routine editorial or engineering decisions." An INFRASTRUCTURE FAILURE that does not recover inside its
 own run restarts the count; an EDITORIAL ABSTENTION is no delivery and is recorded separately.
 
-Consecutive DELIVERED episodes: 0 of 3 (after build 195; first written at 8 Dec 2026 15:10 ET).
+Consecutive DELIVERED episodes: 0 of 3 (after build 196; first written at 8 Dec 2026 15:10 ET).
 
 | Episode | Build | Story | Channels | Outcome | Elapsed | Spend | Flags | Telegram | Commits |
 |---|---|---|---|---|---|---|---|---|---|
@@ -14,6 +14,31 @@ Consecutive DELIVERED episodes: 0 of 3 (after build 195; first written at 8 Dec 
 | 1 (attempt 4) | 193 | none (refused before the line-ups) | none | INFRASTRUCTURE FAILURE at the launch preflight, nothing started or paid: "production undisturbed since start: production process lock_precheck pid 1485153 ... is gone or restarted", a false difference: the start snapshot recorded one `lock_precheck.py once` run of production's 5-second loop, which ended as each does | 0.4 min | $0.0000 | none (no video) | START 70124, END 70125 | ran 02e49ce6f; corrected d71ab03fa |
 | 1 (attempt 5) | 194 | 12 h: Bitcoin cryptography scare sparks developer emergency response; 24 h: Bitcoin developers plan to counter quantum and AI threats | What Bitcoin Did, Simply Bitcoin, Yahoo Finance; then What Bitcoin Did, TFTC, Yahoo Finance | recorded by the run as EDITORIAL ABSTENTION (its four seals spent), but only one line-up fell to the checks proper (24 h: the second listen found the hook's and clip_01's spans not cuttable); one fell to a stale circuit breaker on the vision check (open since 3 Dec, its trial answered during the seal: transient) and two to the episode mode's own defect (one cut in two slots: refused by the line-up rules; corrected 3f3f690a5) | 53.0 min | $1.3771 capped (the editor $0.6381); $0.0004 in-house | none (no video) | START 70126, END 70127 | ran 3cd5fcff3; corrected 3f3f690a5 |
 | 1 (attempt 6) | 195 | none (stopped in the free enumeration) | none | STOPPED by the execution owner for spend room (SIGTERM 17:18:36 ET); not an editorial result; restored, production as before | 1.7 min | $0.0000 | none (no video) | START 70128, END 70129 | ran 569884a5d |
+| 1 (attempt 7) | 196 | 12 h and 24 h: Bitcoin cryptography under AI and quantum threat; 48 h: Developers and industry rally to fix quantum threat; 72 h: AI and quantum threats to Bitcoin encryption | the 12 h seal: Simply Bitcoin, Bitcoin Magazine, Swan Bitcoin; the 72 h seal: CoinDesk, Anthony Pompliano, Simply Bitcoin | EDITORIAL ABSTENTION: four line-ups, each lost at its deciding slot to a check proper (below); two defects of the mode found on the way and corrected, neither the cause of a loss | 124.3 min | $2.2811 on the ceiling's basis (reported + unreported; reconciled in STATUS); $0.0049 in-house | none (no video) | START 70178, END 70229 | ran c3a9d8f99; corrected d40fd8ee4, 9bf44578b; the owner's 22:50 ET items 114581e7e, 8a5a4e0fe and m1-release 37a4819b8 |
+
+## Build 196: the four line-ups and why each fell (from its seal and screen records)
+- 12 h, Bitcoin cryptography under AI and quantum threat (the editor's choice: Yahoo Finance, Bitcoin Magazine,
+  Bloomberg Television). The screen: the openers Yahoo 39d61246 and Simply Bitcoin 9e23807a refused by step A's first
+  family (REFERENT_OUTSIDE: an opener stands alone, sound), Bloomberg aa8b325d (NOT_OWN_SINCERE, REFERENT_OUTSIDE);
+  both Bitcoin Magazine candidates UNMEASURED: the mode's defect (two moments of one video in one lock request,
+  corrected d40fd8ee4). The seal (Simply Bitcoin 8fd4a098, Bitcoin Magazine 3921f2e0, Swan Bitcoin 01b49dac): the
+  opener's own-job rating scroll 2, alone 3 under the hook bar (sound; the bar stays), clip 1 step A REFERENT_OUTSIDE
+  judged alone (now asked in context: the owner's item 2), clip 2 the exclusion check ('accusation' against the WSJ,
+  sound). The opener slot had nothing left: the line-up fell to the hook bar.
+- 24 h, the same story (Bitcoin Magazine, TFTC, What Bitcoin Did): clip 1 had no candidate left (TFTC 3110d367 held by
+  the render's lock, its edges not words near the range; Scott Melker ecf86d34 NOT_OWN_SINCERE and CONDITION_OUTSIDE;
+  TFTC a85e01a6 NOT_OWN_SINCERE, REFERENT_OUTSIDE, CONDITION_OUTSIDE); the same story's fillers (Scott Melker x3) held
+  by the lock twice (a 1.9 s span's edges; ruling 73's OUT edge) and refused once by step A (REFERENT_OUTSIDE alone).
+  Checks proper; the REFERENT/CONDITION-only refusals judged alone are what item 2 now asks in context.
+- 48 h, Developers and industry rally to fix quantum threat (Simply Bitcoin, Bloomberg Television, Bitcoin
+  Magazine): clip 1 had no candidate left (Bloomberg 3dd92a2d not cuttable by the second listen: sound; Natalie
+  Brunell a7f15539 REFERENT_OUTSIDE judged alone: item 2); no other playable clip of the story fit the slot.
+- 72 h, AI and quantum threats to Bitcoin encryption (CoinDesk, Anthony Pompliano, Simply Bitcoin): every pick passed
+  the screen; the seal refused the opener CoinDesk 6d73140f at the visual check (ruling 93: a lower third, 'NSA
+  WARNING SENDS BITCOIN DOWN', that the 9:16 crop would cut mid-word: sound) and its one alternate, Scott Melker
+  b1ac4a14, was held at the screen by the render's lock (ruling 162 (1): the span ends mid-sentence: sound).
+Also found (the mode's, neither a cause of a loss): the 48 h editor spent 13 min 04 s of its 15 building its prompt
+(corrected 9bf44578b: 20 s, the same prompt byte for byte under a fixed hash seed).
 
 ## Build 191: the four line-ups and why each fell (from its seal records)
 - 12 h (seal_20261203T195030Z): Swan Bitcoin af2ef781 (opener), Yahoo Finance 52723fea, Scott Melker 3ba31ec0. clip_01

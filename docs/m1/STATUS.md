@@ -1,4 +1,4 @@
-FAILED: acceptance episode 1 not delivered yet (0 of 3): build 196 (episode 1, attempt 7) RUNNING since 21:10:55 ET, at its last window (72 h); the execution owner's order of 22:50 ET (items 1-4) prepared free off the running tree, applied before the next launch
+FAILED: acceptance episode 1 not delivered yet (0 of 3): build 196 (episode 1, attempt 7) ended 23:15 ET as EDITORIAL ABSTENTION (four line-ups, each lost at its deciding slot to a check proper); the owner's items 1-4 and two corrections of the mode landed (pp-m1 8a5a4e0fe, m1-release 37a4819b8, decoder fd616d39386c); the free replay of 196 running; build 197 next within the spend rule
 
 ## THE EXECUTION OWNER'S ORDER OF 8 Dec 22:50 ET: THE PLAN AND WHERE EACH ITEM STANDS (written 8 Dec 2026 23:05 ET)
 Build 196 is not interrupted. Everything below is free, built in scratch worktrees (the running tree and the release
@@ -58,9 +58,21 @@ request, their answers filed under the video's window could not be read, both UN
 (corrected: one segment a video in every request, 545d5ee4b); (ii) the editor spent 13 min 04 s of its 15 building
 the 48 h prompt (corrected: an index built once; 48 h in 20 s, the prompt byte-identical under a fixed hash seed,
 788141363).
-NEXT: when 196 ends, its record here and in ACCEPTANCE.md; the free replay of 196's windows on the corrected code;
-the corrections landed (pp-m1 and m1-release, local commits); then ONE launch of episode 1 as build 197 if the room
-on the ceiling's basis covers a full episode (about $1.50).
+BUILD 196 ENDED 23:15:18 ET: EDITORIAL ABSTENTION (124.3 min; $2.2811 on the ceiling's basis, $0.0049 in-house; START
+70178, END 70229; restored, production as before). Its four line-ups, each lost at the slot that decided it to a check
+proper (docs/m1/ACCEPTANCE.md, "Build 196"): 12 h the opener's hook-bar rating (scroll 2, alone 3); 24 h clip 1's
+candidates and fillers (the render's lock, step A); 48 h clip 1 (the second listen; step A judged alone); 72 h the
+opener's 9:16 lower third (ruling 93) and its alternate's lock hold (ruling 162). Classified: (c) sound refusals at
+every deciding slot; (a) the mode's two defects found on the way (corrected, neither decisive); the REFERENT/CONDITION
+refusals judged alone are what item 2 now asks in context.
+LANDED (23:20 ET, local commits): pp-m1 d40fd8ee4 (one segment a video), 9bf44578b (the editor's index), 114581e7e
+(items 2 and 4), 8a5a4e0fe (item 1's builder side, DECODER fd616d39386c); m1-release 37a4819b8 (canon, the release's
+decoder_sha fd616d39386c), fast-forward from the approved head 31869f24c (tags untouched). Suites on the real trees:
+pp-m1 tests/m1 + lock 217 passed (the lockstep check on the real trees included); the builder's step-A package
+suites 581 passed; m1-release's comparison suites 197 passed, the same 4 GPU-lease errors as without the change.
+NEXT: the free replay of 196's four windows on the corrected code (running); then the dry run and ONE launch of
+episode 1 as build 197 (attempt 8): the room on the ceiling's basis is $2.7189, above the $1.50 an episode needs;
+fresh ingestion since 196's line-ups (21:14-22:50 ET) by then.
 
 ## OVERNIGHT 8-9 Dec (the execution owner's order of 19:27 ET): the plan and the log (newest last; written 8 Dec 2026 19:34 ET)
 - The plan: at or after 21:10 ET (the spend day D20261208, $5.00, nothing spent) ONE launch of episode 1 as build 196:
