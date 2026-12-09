@@ -46,6 +46,20 @@ class TheLockstep(unittest.TestCase):
         self.assertFalse(ML.decoder_lockstep(self.o, self.p))
         self.assertTrue(any("[FAIL]" in x and "the release copy 000000000000" in x for x in self.said), self.said)
 
+    def test_a_copy_an_earlier_run_left_is_judged_after_the_start_moves_it(self):
+        """Build 197 (8 Dec 2026): the first release change since build 190 left the copy on the old decoder; the
+        start's own preconditions refused it although the start moves the copy to the m1-release head. Held: before
+        the start the copy is named, not judged; after it, a copy still on another decoder refuses as before."""
+        pipe = os.path.join(self.p["release"], "pipeline")
+        os.makedirs(pipe)
+        with open(os.path.join(pipe, "lock_precheck.py"), "w") as f:
+            f.write("def decoder_sha():\n    return '" + "0" * 64 + "'\n")
+        self.assertTrue(ML.decoder_lockstep(self.o, self.p, copy=False), self.said)        # the start's own check
+        self.assertTrue(any("[INFO] the release copy left by an earlier run (000000000000)" in x for x in self.said))
+        self.assertFalse(ML.decoder_lockstep(self.o, self.p, copy=True))                  # the launch's, after it
+        with mock.patch.object(LPB, "DECODER", OLD):                                     # the worktree still judged
+            self.assertFalse(ML.decoder_lockstep(self.o, self.p, copy=False))
+
     def test_an_episode_with_a_mismatch_is_refused_before_any_stage(self):
         saved = {k: getattr(LO, k) for k in ("RUN", "RELEASE_WT", "RELEASE_BRANCH", "PATHC_BRANCH", "DRIVER",
                                              "head_pushed", "preconditions", "launch", "restore", "env_instance",
@@ -100,7 +114,7 @@ class TheQueue(unittest.TestCase):
         o = LO.Ops(False, run=lambda *a: 0, p=p, out=said.append)
         with mock.patch.object(ML, "_orig_preconditions", lambda *a, **k: True), \
                 mock.patch.object(LO, "tree_clean", lambda *a, **k: (True, [])), \
-                mock.patch.object(ML, "decoder_lockstep", lambda o, p: True), \
+                mock.patch.object(ML, "decoder_lockstep", lambda o, p, copy=True: True), \
                 mock.patch.dict(os.environ, {ML.WINDOW_ENV: "72"}):
             self.assertFalse(ML.preconditions(o, "build-test"))
             os.remove(os.path.join(p["lock"], "requests", "x.json"))

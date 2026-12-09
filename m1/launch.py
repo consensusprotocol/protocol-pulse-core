@@ -335,7 +335,7 @@ def preconditions(o, run_name, launch=True, t0=None, deadline_s=None):
     ok &= LO.check("pp-m1's m1/ clean and committed", clean, "clean" if clean else f"{bad[:5]}", o.out)
     w = os.environ.get(WINDOW_ENV)
     ok &= LO.check("the admitted window set (PP_WINDOW_H, from --window-h)", bool(w), f"{w} h" if w else "unset", o.out)
-    ok &= decoder_lockstep(o, o.p)
+    ok &= decoder_lockstep(o, o.p, copy=launch)
     import glob
     q = sorted(glob.glob(os.path.join(o.p["lock"], "requests", "*.json")))
     ok &= LO.check("the lock service's own queue holds no other run's request (only this run's folder is served)",
@@ -353,19 +353,27 @@ def release_decoder(pipeline_dir):
     return v if re.fullmatch(r"[0-9a-f]{64}", v) else None
 
 
-def decoder_lockstep(o, p):
+def decoder_lockstep(o, p, copy=True):
     """THE LOCKSTEP (the execution owner, 3 Dec, after build 190: the seal read no lock answer for 1216 s because the
     builder's constant still named the pre-186b decoder 9326604699a7 while the service filed its answers under
     e72c2b85b4c8): the builder looks the lock service's answers up under pipeline/lock_precheck.DECODER, and the service
     (the release's code) files them under the release's decoder_sha. They must be one, or the launch is REFUSED here,
     before any paid step: checked on the m1-release worktree (the release copy is made from its committed head) and on
-    the release copy itself when it exists (the code the lock service and the render run). -> ok."""
+    the release copy itself when it exists (the code the lock service and the render run). copy=False (the start's own
+    preconditions, before it moves the copy to the m1-release worktree's head: lean_ops.start): a copy left by an
+    earlier run is the start's to replace, so it is named, not judged; the launch's preconditions after the start
+    (copy=True) judge the copy the services run (8 Dec 2026, build 197: the first release change since build 190). -> ok."""
     import lock_precheck as LPB                           # the builder's (pp-m1 pipeline/ is first on the path)
     want = str(getattr(LPB, "DECODER", "") or "")
     ok = True
     for name, where in (("the m1-release worktree", os.path.join(M1_RELEASE_WT, "pipeline")),
                         ("the release copy", os.path.join(p["release"], "pipeline"))):
         if name == "the release copy" and not os.path.isfile(os.path.join(where, "lock_precheck.py")):
+            continue
+        if name == "the release copy" and not copy:
+            sha = release_decoder(where)
+            o.say(f"  [INFO] the release copy left by an earlier run ({sha[:12] if sha else 'not computable'}) is moved "
+                  f"to the m1-release worktree's head by the start, then judged by the launch's own preconditions")
             continue
         sha = release_decoder(where)
         good = bool(sha) and len(want) >= 12 and sha.startswith(want)
