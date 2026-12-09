@@ -52,8 +52,11 @@ def delivered_pins(lean_delivered, repo):
 
 def delivered_stories(pins, limit=8):
     """The episodes already delivered (the execution owner, 8 Dec: the editor is shown them, so ordinary judgment can
-    prefer a different current story; never a rule) -> [{"title", "caption", "at"}], most recent first, from each
-    delivered pin's own sealed title and caption (pins m1 never sealed, lean_ops.DELIVERED's of November, included)."""
+    prefer a different current story; never a rule) -> [{"title", "caption", "at", "story_id"}], this acceptance's own
+    episodes first (DELIVERED_FILE: "acceptance", "episode_no", "build_no"; the acceptance needs each of its episodes on
+    a different current story, assignment Phase 3), then most recent first, from each delivered pin's own sealed title
+    and caption (pins m1 never sealed, lean_ops.DELIVERED's of November, included)."""
+    mine = {e["pin"]: e for e in read_delivered() if e.get("pin")}   # this acceptance's own episodes (its registry)
     out = []
     for pth in pins:
         try:
@@ -62,9 +65,12 @@ def delivered_stories(pins, limit=8):
         except (OSError, ValueError):
             continue
         mp = pin.get("moments_package") or {}
+        e = mine.get(pth)
         out.append({"title": mp.get("title") or pin.get("headline"), "caption": mp.get("caption"),
-                    "at": str(pin.get("approved_at") or "")[:10]})
-    out.sort(key=lambda x: x["at"], reverse=True)
+                    "at": str(pin.get("approved_at") or "")[:10], "story_id": pin.get("story_id"),
+                    **({"acceptance": True, "episode_no": e.get("episode_no"), "build_no": e.get("build_no")}
+                       if e else {})})
+    out.sort(key=lambda x: (bool(x.get("acceptance")), x["at"]), reverse=True)
     return out[:limit]
 
 

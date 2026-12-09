@@ -387,6 +387,25 @@ class TheEpisode(unittest.TestCase):
         self.assertIn("no other playable clip", fake.excludes[48]["notes"][0])
 
 
+class TheSeriesRecord(unittest.TestCase):
+    def test_this_acceptances_episodes_are_marked_first_with_their_story(self):
+        d = tempfile.mkdtemp(prefix="m1_series_")
+        self.addCleanup(shutil.rmtree, d, True)
+
+        def pin(name, sid, at):
+            pth = os.path.join(d, name)
+            with open(pth, "w") as f:
+                json.dump({"story_id": sid, "approved_at": at, "headline": name,
+                           "moments_package": {"title": name.upper(), "caption": "c"}}, f)
+            return pth
+        old, new = pin("old.json", "S0", "2026-12-02T23:00:00Z"), pin("new.json", "S1", "2026-12-09T03:00:00Z")
+        with mock.patch.object(EP, "DELIVERED_FILE", os.path.join(d, "DELIVERED.json")):
+            EP.record_delivered({"build_no": 196, "episode_no": 1, "pin": new})
+            got = EP.delivered_stories([old, new])
+        self.assertEqual([(x["story_id"], x.get("acceptance"), x.get("episode_no")) for x in got],
+                         [("S1", True, 1), ("S0", None, None)])
+
+
 class TheEnd(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.mkdtemp(prefix="m1_episode_end_")

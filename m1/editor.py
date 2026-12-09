@@ -117,13 +117,16 @@ def ranked_candidates(lu, exclude=None, per_story=PER_STORY, max_stories=MAX_STO
     """The enumeration (ranked by m1/lineups.py) -> (candidates, cuts, sets, rankpos, without_alternates). A candidate
     is one opener with one set of supporting clips (its first enumerated order) whose EVERY slot has an alternate from
     another moment (the owner: a manifest without alternates is refused before any paid step; such line-ups are
-    counted, never shown); per story at most per_story, distinct openers first. Left out: refused line-up keys and every
-    line-up holding a refused cut, its source moment or an overlapping span (refused_index). Stories in order of their
+    counted, never shown); per story at most per_story, distinct openers first. Left out: refused line-up keys, every
+    line-up holding a refused cut, its source moment or an overlapping span (refused_index), and every line-up of a
+    story this acceptance already delivered (assignment Phase 3: each episode on a different current story; the
+    pool's story id, exclude["delivered"] entries marked "acceptance"). Stories in order of their
     size in the pool, then their recency (the execution owner, 3 Dec, D: size and recency shown, never a rule). sets
     holds every enumerated key: alternates are computed over all of them, shown or not."""
     exclude = exclude or {}
     keys_ex = {(k[0], k[1], frozenset(k[2])) for k in exclude.get("keys") or []}
     idx = refused_index(exclude)
+    series = {x.get("story_id") for x in exclude.get("delivered") or [] if x.get("acceptance") and x.get("story_id")}
     sets, cuts, rankpos, by_story, order = set(), {}, {}, {}, []
     for x in lu["lineups"]:
         key = (x["story"], x["ids"][0], frozenset(x["ids"][1:]))
@@ -131,8 +134,8 @@ def ranked_candidates(lu, exclude=None, per_story=PER_STORY, max_stories=MAX_STO
         for c in x["clips"]:
             cuts.setdefault(c["id"], dict(c, story=x["story"], headline=x["headline"]))
             rankpos.setdefault(c["id"], len(rankpos))
-        if key in keys_ex or any(is_refused(c, idx) for c in x["clips"]):
-            continue
+        if key in keys_ex or x["story"] in series or any(is_refused(c, idx) for c in x["clips"]):
+            continue                                      # series: a story this acceptance already delivered
         if x["story"] not in by_story:
             by_story[x["story"]] = {}
             order.append(x["story"])
@@ -368,7 +371,12 @@ def prompt_of(lu, cands, cuts, rankpos, exclude=None):
         parts += ["", "ALREADY DELIVERED TO THE OWNER (most recent first; a different current story is usually worth "
                       "more when one has passing material):"]
         parts += [f"- {x.get('at')}: \"{x.get('title')}\"" + (f" ({str(x.get('caption'))[:140]})" if x.get("caption")
-                                                               else "") for x in done]
+                                                               else "")
+                  + (f" [THIS ACCEPTANCE, episode {x.get('episode_no')}]" if x.get("acceptance") else "") for x in done]
+        if any(x.get("acceptance") for x in done):
+            parts += ["The owner's acceptance needs each of its episodes on a different current story: the line-ups of a "
+                      "story marked THIS ACCEPTANCE are left out above. Never choose a line-up that tells the same news "
+                      "as one of them under another headline; abstain when no other story has passing material."]
     moments, notes = refused_lines(exclude)
     if moments:
         parts += ["", "MOMENTS THE CHECKS ALREADY REFUSED (left out of every line-up above, every span of them too):"]

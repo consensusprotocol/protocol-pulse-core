@@ -289,5 +289,43 @@ class TheCorrections(unittest.TestCase):
         self.assertIn("a host's question\" refused at step A, first family: NOT_OWN_SINCERE", prompt)
 
 
+class TheSeries(unittest.TestCase):
+    """The assignment's Phase 3 and the execution owner's overnight order (8 Dec 19:27 ET): episodes 2 and 3 each on a
+    different current story. A story THIS acceptance already delivered is never shown again; one delivered before it
+    (186/186b, 2 Dec) is shown with the editor told (a preference, never a rule)."""
+
+    def two_stories(self):
+        lu = enumeration2()
+        s2 = []
+        for x in lu["lineups"]:
+            y = dict(x, story="S2", headline="Another story", ids=["s2_" + i for i in x["ids"]], clips=[])
+            for c in x["clips"]:
+                c2 = dict(c, id="s2_" + c["id"], source="s2_" + c["source"], video="s2_" + c["video"])
+                c2["spec"] = dict(c["spec"], moment_id=c2["source"])
+                y["clips"].append(c2)
+            s2.append(y)
+        return dict(lu, lineups=lu["lineups"] + s2)
+
+    def test_a_story_this_acceptance_delivered_is_never_shown_again(self):
+        lu = self.two_stories()
+        ex = {"delivered": [{"title": "A story", "at": "2026-12-09", "story_id": "S1", "acceptance": True,
+                             "episode_no": 1, "build_no": 196}]}
+        cands, cuts, sets, rankpos, _ = ED.ranked_candidates(lu, ex)
+        self.assertTrue(cands)
+        self.assertEqual({c["story"] for c in cands}, {"S2"})
+        prompt, labels, alts = ED.prompt_of(lu, cands, cuts, rankpos, ex)
+        self.assertIn('"A story" [THIS ACCEPTANCE, episode 1]', prompt)
+        self.assertIn("each of its episodes on a different current story", prompt)
+
+    def test_a_story_delivered_before_the_acceptance_is_still_shown_and_only_named(self):
+        lu = self.two_stories()
+        ex = {"delivered": [{"title": "A story", "at": "2026-12-02", "story_id": "S1"}]}
+        cands, cuts, sets, rankpos, _ = ED.ranked_candidates(lu, ex)
+        self.assertEqual({c["story"] for c in cands}, {"S1", "S2"})
+        prompt, *_ = ED.prompt_of(lu, cands, cuts, rankpos, ex)
+        self.assertIn("ALREADY DELIVERED TO THE OWNER", prompt)
+        self.assertNotIn("THIS ACCEPTANCE", prompt)
+
+
 if __name__ == "__main__":
     unittest.main()
