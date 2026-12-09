@@ -35,7 +35,7 @@ untouched; branding untouched)
   one commit past its tag; decoder_sha fd616d39386c in lockstep. Undo (both sides): docs/m1/RUNBOOK.md "Roll back".
 - Proofs (free): every lock hold on record replayed (1 lifts: '1am'; TFTC still holds on 'scp'/'secp'; 'Alpuge' stands:
   three spellings, the letters differ); your three cuts' step-A prompts rebuilt byte-identical alone, the difference
-  shown; build 196 replayed on the corrected code (no defect surfaced); build 197's windows being replayed with 04621ea94 (running at 00:10 ET).
+  shown; build 196 replayed on the corrected code (no defect surfaced); build 197's windows replayed with 04621ea94 (270 s): its 12 h screen's answers reproduced, the clashing clip 1 slot now left empty and the same story's fillers tried (none fits once that screen's refusals count), so the choice is refused before any seal instead of a seal refused at L-y 4; the line-up was not recoverable on that record; 24 h has no recorded editor answer (the live call was refused by the ceiling).
   /home/ultron/pp_m1_out/replays/20261209_items_1_2/, .../20261209T041606Z_b196_fixes/, and the b197 folder there.
 - Tests: tests/m1 + lock suites 219 passed; the builder's step-A package suites 581; m1-release's comparison suites
   197 passed (4 pre-existing GPU-lease errors, the same without the change). Every new behaviour has its test and a
