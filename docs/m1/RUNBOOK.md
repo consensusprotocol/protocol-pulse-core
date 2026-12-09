@@ -38,9 +38,12 @@ cd /home/ultron/worktrees/pp-m1 && python3 -B m1/launch.py episode --build-no <N
 7. The restore.
 
 ### Before each launch (the operator)
-- Spend: the spend day's ledger /home/ultron/pp_spend/SPEND_D<YYYYMMDD>.json (21:10 ET to 21:10 ET). Launch only when
-  $5.00 minus the day's list-price estimate (its conservative figure) covers a full episode: about $1.50 on 8 Dec's
-  evidence (build 194 used about $2.50 of estimate on four line-ups). Never raise the cap; never edit or reset a ledger.
+- Spend: the spend day's ledger /home/ultron/pp_spend/SPEND_D<YYYYMMDD>.json (21:10 ET to 21:10 ET). The owner's cap is
+  on what is actually spent (the execution owner, 8 Dec 22:50 ET): the ceiling's own basis, spend_ceiling.spent() =
+  every capped vendor's reported dollars + every unreported estimate (metered or list) + held reservations (the
+  launcher's preflight prints it: "the one ledger ... room $X"). Launch only when that room covers a full episode:
+  about $1.50 (build 196 used $2.28 on four line-ups). usd_estimate (the router's list price for every call, xAI's
+  about 9x what xAI reports) is shown, never the cap. Never raise the cap; never edit or reset a ledger.
 - The deadline must end inside the spend day (`--deadline-s 12600` is 3.5 h).
 - No other run (RUN.lock), no production build or render; tests/m1 passing; the dry run passing all but what start
   creates (the two services, the production snapshot).
@@ -70,9 +73,19 @@ cd /home/ultron/worktrees/pp-m1 && python3 -B m1/launch.py episode --build-no <N
 - Tags (local, annotated; never moved): build186b-approved = pp-m1 f1ef2e7b7; build186b-approved-m1-release =
   m1-release 31869f24c. The frozen reference: /home/ultron/pp_reference/build186b_2026-12-03, its RESTORE.md proven
   3 Dec 01:09-01:17 ET (the finals re-rendered byte-identical).
-- As of this writing the renderer IS the approved one (m1-release head 31869f24c). The builder's commits since the tag
-  are the episode mode (m1/) and three pipeline files: lock_precheck.py (the DECODER lockstep), model_providers.json
-  (plan_b's vision fallbacks), providers.py (a call waits for its own router's breaker trial).
+- Since 8 Dec 23:20 ET the renderer is ONE commit past its tag: m1-release 37a4819b8 (canon.same_words: a written
+  token split or not is the same with digits too: the execution owner's 22:50 ET item 1), decoder_sha fd616d39386c;
+  the builder's canon.py is byte-identical and its lock_precheck.DECODER is fd616d39386c (pp-m1 8a5a4e0fe). The
+  builder's commits since its tag: the episode mode (m1/) and these pipeline files: lock_precheck.py (the DECODER
+  lockstep), canon.py (the same as the release's), model_providers.json (plan_b's vision fallbacks), providers.py (a
+  call waits for its own router's breaker trial), context_integrity.py and package.py (a supporting clip's step A
+  asked after the clip before it: the execution owner's reading under PBX 2 Dec 18:25 ET, for the owner to confirm).
+- TO UNDO ONLY THE RENDERER CHANGE (both sides at once, or the launcher refuses: the lockstep guard): the renderer to
+  its tag, `git -C /home/ultron/worktrees/pp-m1-release branch m1-release-kept-<date> m1-release && git -C
+  /home/ultron/worktrees/pp-m1-release switch -C m1-release build186b-approved-m1-release`, and the builder's side
+  reverted, `git -C /home/ultron/worktrees/pp-m1 revert --no-edit 8a5a4e0fe` (canon.py and DECODER back to
+  e72c2b85b4c8, the approved renderer's). The builder's own tag f1ef2e7b7 predates the lockstep fix (its DECODER names
+  the pre-186b decoder 9326604699a7: build 190's failure): a builder rolled back to that tag needs 26c2e13e2's DECODER.
 - To return a branch to its tag, keep the current head first, then switch (RESTORE.md section 3; the launcher runs only
   from a branch head): `git -C /home/ultron/worktrees/pp-m1 branch pp-m1-kept-<date> pp-m1 && git -C
   /home/ultron/worktrees/pp-m1 switch -C pp-m1 build186b-approved` (the renderer likewise with its own tag, only if it
