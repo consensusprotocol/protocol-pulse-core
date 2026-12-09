@@ -337,13 +337,15 @@ def word_form(x, y):
 
 def same_words(x, y, stray=()):
     """RULING 135: the two sides of a differing pair (lists of canon tokens) are the same words. Both sides in comparison
-    form (a, c), fillers left out (d); equal tokens, or, when neither side holds a digit, equal letters once every space
-    and hyphen is gone (b: 'itrust capital's' = 'I trust capital's' = 'iTrustCapital's', names too). A single consonant
+    form (a, c), fillers left out (d); equal tokens, or equal letters and digits once every space and hyphen is gone
+    (b: 'itrust capital's' = 'I trust capital's' = 'iTrustCapital's', names too; '256 k1' = '256k1', '1 am' = '1am':
+    the execution owner, 8 Dec 2026 22:50 ET), never where two digit groups meet ('10 5' is not '105'). A single consonant
     is a stray sound only on a side named in `stray` ("x" / "y"): the side the caller knows ONE reading alone hears
     (ruling 72's second recogniser against the lock, G18's final decode); in the lock itself a lone letter is a token
     and the vote of three readings decides it (Heimdall batch 104 c2: a letter two readings hear is a word). Still a
-    difference: two different single letters, any digit difference (numbers compare token for token; the currency form
-    is (B)'s), and any other change of letters (a negation, a name, a content word). "cause" is taken as the ruled
+    difference: two different single letters, any digit difference (a digit changed, added or dropped, or two numbers
+    written together; the currency form is (B)'s), and any other change of letters (a negation, a name, a content
+    word). "cause" is taken as the ruled
     "'cause" (canon_tokens drops the apostrophe, so the noun reads the same; two readings of one audio never trade the
     noun "cause" for "because")."""
     cx, cy = comparison_form(x), comparison_form(y)
@@ -355,9 +357,16 @@ def same_words(x, y, stray=()):
     b = [t for t in cy if not nonlexical(t, "y" in stray)]
     if a == b:
         return True
-    if any(ch.isdigit() for t in a + b for ch in t):
+    if "".join(a).replace("-", "") != "".join(b).replace("-", ""):
         return False
-    return "".join(a).replace("-", "") == "".join(b).replace("-", "")
+    return not (_digits_meet(a) or _digits_meet(b))
+
+
+def _digits_meet(tokens):
+    """Two digit groups side by side ('10 5'): written together they make another number ('105'), so the joined
+    comparison never takes them for one token. A digit beside letters is one written token split or not ('256 k1' =
+    '256k1', '1 am' = '1am': the execution owner, 8 Dec 2026 22:50 ET, build 196's lock record)."""
+    return any(x[-1:].isdigit() and y[:1].isdigit() for x, y in zip(tokens, tokens[1:]))
 
 
 def canon(text):
