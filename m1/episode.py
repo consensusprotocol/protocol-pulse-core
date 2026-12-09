@@ -317,16 +317,34 @@ def recorded_refusals(root=SEAL_ROOT, since=RULES_SINCE):
 def screened(choice, screen):
     """A screen's answers on one choice -> (the choice's slots with the passing candidates first, then the unmeasured
     ones, each slot at most a pick and two alternates, no cut in two slots; [the slot indexes left with none]). A
-    refused candidate never stays (the seal would refuse it again: nothing is paid twice)."""
+    refused candidate never stays (the seal would refuse it again: nothing is paid twice). From the screen's own record
+    of each candidate's channel and video, a supporting slot never takes a cut that shares a video or a channel with an
+    earlier slot's pick (the seal's line-up rule L-y 4; the opener's channel once more only under the choice's supply
+    exception), and no alternate shares one with another slot's pick: build 197's 12 h screen made the opener's
+    alternate the opener and left clip 1 one cut of the same Bitcoin Magazine video, and the seal refused the line-up
+    at its rules. A slot left with nothing is empty here, so the same story's fillers are tried (episode.fillers)."""
     cands = screen.get("candidates") or {}
+    info = {c["moment_id"]: (c.get("channel"), c.get("video_id")) for c in cands.values() if c.get("moment_id")}
+    supply = bool(str(choice.get("supply_exception") or "").strip())
+
+    def clash(x, others, i):
+        ch, v = info.get(x, (None, None))
+        for j, o in others:
+            och, ov = info.get(o, (None, None))
+            if v and v == ov:
+                return True
+            if ch and ch == och and not (supply and 0 in (i, j) and i != j):   # the opener's channel, once more
+                return True
+        return False
     kept = []
     for i, s in enumerate(choice["slots"]):
         ids = [s["pick"]] + list(s.get("alternates") or [])
         st = [(cands.get(f"{i}.{j}") or {}).get("status") for j in range(len(ids))]
         kept.append([x for x, t in zip(ids, st) if t == "PASS"] + [x for x, t in zip(ids, st) if t == "UNMEASURED"])
     used, picks = set(), []                             # build 194: each cut in ONE slot: the picks first, in slot
-    for keep in kept:                                   #   order, then the alternates in slot order
-        p = next((x for x in keep if x not in used), None)
+    for i, keep in enumerate(kept):                     #   order, then the alternates in slot order
+        p = next((x for x in keep if x not in used and not clash(x, [(j, q) for j, q in enumerate(picks) if q], i)),
+                 None)
         picks.append(p)
         if p:
             used.add(p)
@@ -336,9 +354,9 @@ def screened(choice, screen):
             empty.append(i)
             slots.append({"pick": None, "alternates": []})
             continue
-        alts = []
+        alts, others = [], [(j, q) for j, q in enumerate(picks) if q and j != i]
         for x in keep:
-            if x != picks[i] and x not in used and len(alts) < 2:
+            if x != picks[i] and x not in used and len(alts) < 2 and not clash(x, others, i):
                 alts.append(x)
                 used.add(x)
         slots.append({"pick": picks[i], "alternates": alts})

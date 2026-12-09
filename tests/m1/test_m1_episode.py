@@ -378,6 +378,30 @@ class TheEpisode(unittest.TestCase):
         every = [x for s_ in slots for x in [s_["pick"], *s_["alternates"]]]
         self.assertEqual(len(every), len(set(every)), slots)
 
+    def test_b_screened_never_pairs_a_supporting_clip_with_an_earlier_picks_video_or_channel(self):
+        """Build 197 (8 Dec 2026), 12 h: the opener's pick failed, its alternate (Bitcoin Magazine, video V) became the
+        opener, and clip 1's only passing cut was the same Bitcoin Magazine video: the seal refused at L-y 4. Held:
+        that slot is empty here (the same story's fillers are tried), and the opener's channel plays once more only
+        under the supply exception, never its video, and never twice."""
+        ch = {"slots": [{"pick": "p", "alternates": ["a"]}, {"pick": "s", "alternates": ["b", "c"]},
+                        {"pick": "d", "alternates": []}]}
+        cand = {"0.0": ("p", "FAIL", "Pomp", "vP"), "0.1": ("a", "PASS", "BM", "vV"), "1.0": ("s", "FAIL", "Swan", "vS"),
+                "1.1": ("b", "FAIL", "Bloom", "vB"), "1.2": ("c", "PASS", "BM", "vV"), "2.0": ("d", "PASS", "AD", "vW")}
+        scr = {"candidates": {k: {"moment_id": m, "status": s, "channel": c, "video_id": v}
+                              for k, (m, s, c, v) in cand.items()}}
+        slots, empty = EP.screened(ch, scr)
+        self.assertEqual(([s_["pick"] for s_ in slots], empty), (["a", None, "d"], [1]))
+        cand["1.2"] = ("c", "PASS", "BM", "vV2")                    # the same channel, another video
+        scr = {"candidates": {k: {"moment_id": m, "status": s, "channel": c, "video_id": v}
+                              for k, (m, s, c, v) in cand.items()}}
+        self.assertEqual(EP.screened(ch, scr)[1], [1])             # no supply exception: still empty
+        slots, empty = EP.screened(dict(ch, supply_exception="no third channel passed"), scr)
+        self.assertEqual(([s_["pick"] for s_ in slots], empty), (["a", "c", "d"], []))
+        cand["2.0"] = ("d", "PASS", "BM", "vW")                    # a second supporting clip of that channel: never
+        scr = {"candidates": {k: {"moment_id": m, "status": s, "channel": c, "video_id": v}
+                              for k, (m, s, c, v) in cand.items()}}
+        self.assertEqual(EP.screened(dict(ch, supply_exception="x"), scr)[1], [2])
+
     def test_b_with_only_the_other_clips_channel_left_the_choice_is_refused_before_any_seal(self):
         self.screen_status = {"b": "FAIL", "b_alt": "FAIL"}
         play = [cut("c_other", channel="c", video="vc2")]
