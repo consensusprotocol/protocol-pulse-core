@@ -65,24 +65,22 @@ RENDER_MARGIN_H = 1.5      # the render checks every age again on ITS clock (che
 #   a time-sensitive clip), after this build (its share of the launch: at most 52 min): a clip must pass at +1.5 h
 
 
-LOCK_CLUSTER_S = 60.0       # the execution owner, 8 Dec 2026 (build 192): the lock service acquires ONE window per video,
-#   from the first start to the last end of that video's segments in a request (pipeline/lock_precheck.py), so one
-#   request holds two segments of a video only when they lie within about a minute of each other
-
-
 def lock_groups(hooks, clips, span):
     """The screen's lock requests -> [[key]]: each opener candidate first in its own request (its role is the hook's);
-    each clip candidate into the first request that stays within the rule with it (every video's segments within
-    LOCK_CLUSTER_S from the first start to the last end), else a new request led by the first opener candidate that
-    keeps it so. So every acquisition window is seconds long (builds 176-186), never the distance between two
-    moments of one long video (build 192's screen: 25- and 62-minute windows). span(key) -> (video, start, end). A clip
-    no opener candidate can lead within the rule is left out (the seal asks it in its own line-up if it plays)."""
+    each clip candidate into the first request that holds no other segment of its video, else a new request led by
+    the first opener candidate on another video. ONE SEGMENT A VIDEO in every request, as the seal's own lock asks
+    (a line-up plays one clip a video, L-y 4): the lock service acquires one window per video, from the first start
+    to the last end of that video's segments in the request (the release's lock_precheck.window), and files each
+    answer under that window; the render's lock decodes every segment on its own span, and the answer this side
+    reads (pipeline/lock_precheck.answer) is only one made on the segment's own span. Build 192's screen put two
+    far-apart moments of a video in one request (25- and 62-minute windows); build 196's put two moments of one video
+    7 s apart in one (a 41 s window): both answered, neither readable, both UNMEASURED after the whole 1200 s wait.
+    span(key) -> (video, start, end). A clip whose video every opener candidate shares is left out: it can play after
+    none of them, and the seal asks it in its own line-up if it plays."""
     def fits(req, k):
-        v, a, b = span(k)
-        same = [span(x) for x in req if span(x)[0] == v]
-        return not same or max([b] + [y[2] for y in same]) - min([a] + [y[1] for y in same]) <= LOCK_CLUSTER_S
+        return all(span(x)[0] != span(k)[0] for x in req)
     out = [[h] for h in hooks]
-    packs = list(out)                                   # any opener's request takes clips that keep it within the rule
+    packs = list(out)                                   # any opener's request takes clips on videos it does not hold
     left = []
     for k in clips:
         r = next((r for r in packs if fits(r, k)), None)
@@ -524,7 +522,7 @@ class Run:
         editor's shortlist of clips (chosen + alternates) before spending on a full seal, reusing recorded answers").
         Every candidate of every slot through this driver's own steps, in its order: the free rules; the render's lock
         (an answer already on file is used, the rest asked: each opener candidate first in its own request, the clip
-        candidates after an opener in requests whose per-video windows stay within a minute: lock_groups); step A's
+        candidates after an opener, one segment a video in every request: lock_groups); step A's
         first family asked exactly as ask_clip asks it (the router
         serves every recorded answer), on the words the lock heard when it adopted them. Nothing else is asked and
         nothing is sealed. -> {"<slot>.<j>": {moment_id, source, video_id, start, end, status, stage, why}}: PASS (both
@@ -552,7 +550,7 @@ class Run:
             left = clips
         for k in left:
             out[k].update(status=UNMEASURED, stage="lock", why="not asked: no opener candidate passed the free rules"
-                          if not hooks else "not asked: every opener candidate shares its video beyond a minute")
+                          if not hooks else "not asked: every opener candidate is on its video (one clip a video, L-y 4)")
         self.rec["screen_lock_requests"] = [
             [{"key": k, "video_id": alive[k]["video_id"], "start": alive[k]["start"], "end": alive[k]["end"]}
              for k in g] for g in groups]
