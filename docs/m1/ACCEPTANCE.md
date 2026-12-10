@@ -4,8 +4,8 @@ The owner (PBX, 3 Dec 2026 00:59 ET): "Produce three consecutive fresh, usable e
 intervention in routine editorial or engineering decisions." An INFRASTRUCTURE FAILURE that does not recover inside its
 own run restarts the count; an EDITORIAL ABSTENTION is no delivery and is recorded separately.
 
-Consecutive DELIVERED episodes: 0 of 3 (after build 198; first written at 8 Dec 2026 15:10 ET). The acceptance's
-own attempts: 9 used of 12 (raised from 9 by the execution owner, 9 Dec 2026 20:40 ET; pp-m1 6f8e8575e).
+Consecutive DELIVERED episodes: 0 of 3 (after build 199; first written at 8 Dec 2026 15:10 ET). The acceptance's
+own attempts: 10 used of 12 (raised from 9 by the execution owner, 9 Dec 2026 20:40 ET; pp-m1 6f8e8575e).
 
 | Episode | Build | Story | Channels | Outcome | Elapsed | Spend | Flags | Telegram | Commits |
 |---|---|---|---|---|---|---|---|---|---|
@@ -18,6 +18,23 @@ own attempts: 9 used of 12 (raised from 9 by the execution owner, 9 Dec 2026 20:
 | 1 (attempt 7) | 196 | 12 h and 24 h: Bitcoin cryptography under AI and quantum threat; 48 h: Developers and industry rally to fix quantum threat; 72 h: AI and quantum threats to Bitcoin encryption | the 12 h seal: Simply Bitcoin, Bitcoin Magazine, Swan Bitcoin; the 72 h seal: CoinDesk, Anthony Pompliano, Simply Bitcoin | EDITORIAL ABSTENTION: four line-ups, each lost at its deciding slot to a check proper (below); two defects of the mode found on the way and corrected, neither the cause of a loss | 124.3 min | $2.2811 on the ceiling's basis (reported + unreported; reconciled in STATUS); $0.0049 in-house | none (no video) | START 70178, END 70229 | ran c3a9d8f99; corrected d40fd8ee4, 9bf44578b; the owner's 22:50 ET items 114581e7e, 8a5a4e0fe and m1-release 37a4819b8 |
 | 1 (attempt 8) | 197 | 12 h: Bitcoin developers accelerate post-quantum security upgrades; 24 h: none judged | the 12 h seal: Bitcoin Magazine, Bitcoin Magazine (one video), Altcoin Daily | INFRASTRUCTURE FAILURE at the editor (24 h): the day's ceiling refused the editor's call before it was sent (spend $2.66 + its upper bound $2.70 > $5.00); the 12 h line-up was lost to the mode's own defect (the screen paired two cuts of one video; the seal refused it at L-y 4, free; corrected 04621ea94) | 26.6 min | $0.3759 on the ceiling's basis (the day $2.6570); $0.0002 in-house | none (no video) | START 70230, END 70232 | ran 0ab2a4bf2; corrected 04621ea94 |
 | 1 (attempt 9) | 198 | 24 h: Quantum and AI cryptography threat rattles Bitcoin; 48 and 72 h: Quantum and AI threats to Bitcoin cryptography; 12 h: none (no line-up lands the runtime) | the 24 h seal: Bloomberg Television, Scott Melker, Yahoo Finance | EDITORIAL ABSTENTION: every line-up fell to a check proper, none to the mode (24 h, sealed: the opener and clip 2 at ruling 93's 9:16 crop, clip 1 at step A REFERENT_OUTSIDE asked after the opener; 48 and 72 h, at the screen: no opener candidate left) | 87.1 min | $2.1015 on the ceiling's basis (the day $2.1044 of $5.00, room $2.8956); $0.0029 in-house | none (no video) | START 70506, END 70537 | ran fa74d7c4a |
+| 1 (attempt 10) | 199 | 24 h: the short list's first two line-ups (screened before the editor, the new order) | none sealed | INFRASTRUCTURE FAILURE at the screen: the mode's own defect (D's screen budget): line-up #2's screen was given the budget's end as its deadline (743 s), cut off by timeout before it wrote its answers, retried with 71 s, and two screens with no answers ended the episode; line-up #1's screen (1,044 s) had refused it (the opener held by the lock; three cuts at step A, one at the second listen) | 39.5 min | $0.2129 on the ceiling's basis (the day $2.3144 of $5.00, room $2.6856); $0.0025 in-house | none (no video) | START 70542, END 70567 | ran ce3874f2c |
+
+## Build 199: the first live run of the new order, ended by the mode's own defect (written 10 Dec 2026 00:53 ET)
+Launched 00:12:51 ET on the execution owner's order of 00:15 ET (H met); every precondition passed (DECODER
+e5b24187c0e6 in lockstep on all three; the release copy at f43d09c6c). 12 h: no line-up lands the runtime. 24 h:
+16,297 line-ups over 6 stories at the owner's floor; the short list 15 (evidence 7, 6, 6, 6, 6, 6, 5, 4, then 0); 40
+controls drawn.
+- Line-up #1, screened (1,044 s): the opener a53341c9 held by the render's lock; 2ffac6dd, 96f29542 and 5613a567
+  refused at step A; 38ad512b not cuttable (the second listen); passed: 167c47af, 2c5c3b2b (Scott Melker: refused in
+  198 only after Bloomberg's opener, passed here after another: A.2's scope live), 35dbb965, d38837cd. Not a survivor.
+- Line-up #2: THE MODE'S DEFECT (class (a), D's screen budget, pp-m1 a64f61cc5): the screen was given the
+  budget's end as its deadline (743 s left of the window's 1,800 s), was cut off by timeout (exit 124) before it wrote
+  its answers, ran once more with 71 s, and "wrote no answers twice" ended the episode as an infrastructure failure.
+  A budget must stop STARTING screens, never cut one off, and an unfinished screen is neither a refusal nor a failure
+  of the episode. Corrected free (below); no relaunch tonight (the execution owner, 00:15 ET).
+- 39.5 min; $0.2129 on the ceiling's basis this episode (the day $2.3144 of $5.00, room $2.6856), $0.0025 in-house;
+  Telegram START 70542, END 70567; restored by itself (the guard: nothing to do).
 
 ## Build 198: the line-ups and why each fell (from its seal and screen records; written 9 Dec 2026 22:39 ET)
 Launched 21:10:33 ET on the new spend day (D20261209, $5.00); every precondition passed; the Heimdall health read

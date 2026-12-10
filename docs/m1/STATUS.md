@@ -1,16 +1,15 @@
-FAILED: acceptance episode 1 not delivered yet (0 of 3): build 199 (episode 1, attempt 10 of 12) RUNNING since 00:12:51 ET on the new order (the short list screened before the editor's one call), the $5.00 ceiling, the day's room $2.8956 at its start; H met on the execution owner's 00:15 ET decision
+FAILED: acceptance episode 1 not delivered yet (0 of 3; attempts 10 of 12 used): build 199 INFRASTRUCTURE FAILURE at the screen (00:52 ET): the mode's own defect (D's screen budget cut a screen off and two screens without answers ended the episode); correcting it free; NO relaunch tonight (the execution owner, 00:15 ET); the day's room $2.6856
 
-## BUILD 199 SO FAR (written 10 Dec 2026 00:41 ET)
-LAUNCHED 00:12:51 ET: build 199, acceptance episode 1, attempt 10 of 12, the one command (--ceiling-usd 5.00
---deadline-s 12600 --telegram); the claim ATTEMPT_2026-12-09.episode.199.json; Telegram START 70542. Every launch
-precondition PASSED (the release copy moved to m1-release f43d09c6c; DECODER e5b24187c0e6 in lockstep on all three;
-room $2.8985). The first live run of the new order (the short list screened before the editor's one call).
-- 12 h: no line-up lands the runtime (as in every recent run).
-- 24 h: 16,297 line-ups over 6 stories at the owner's floor; the short list 15 (evidence 7, 6, 6, 6, 6, 6, 5, 4, then
-  0); 40 controls drawn. Screen of line-up #1 (1,044 s): refused the opener a53341c9 (the render's lock), 2ffac6dd,
-  96f29542 and 5613a567 (step A), 38ad512b (the second listen); passed 167c47af, 2c5c3b2b (Scott Melker, refused in
-  198 only after Bloomberg's opener: A.2's scope live), 35dbb965, d38837cd. Not a survivor; line-up #2 screening from
-  00:40:38 ET inside the window's 30-minute budget. Spend so far $0.15 ($2.2477 on the ceiling's basis; room $2.75).
+## BUILD 199: INFRASTRUCTURE FAILURE AT THE SCREEN, THE MODE'S OWN DEFECT (00:12:51-00:52:31 ET; written 00:53 ET)
+Attempt 10 of 12; 39.5 min; $0.2129 on the ceiling's basis (the day $2.3144 of $5.00, room $2.6856); START 70542,
+END 70567; restored by itself. The first live run of the new order: 12 h empty; 24 h 16,297 line-ups, the short list
+15, 40 controls; line-up #1 refused at its screen (1,044 s: the opener held by the lock, three cuts at step A, one
+not cuttable; Scott Melker 2c5c3b2b passed after another opener: A.2's scope live); line-up #2's screen was given the
+budget's end as its deadline (743 s), cut off by timeout before it wrote its answers, run once more with 71 s, and the
+two screens without answers ended the episode. CLASS (a), the mode's defect in D's screen budget (pp-m1 a64f61cc5): a
+budget must stop STARTING screens, never cut one off; an unfinished screen is neither a refusal nor the episode's
+failure. Correcting it free with tests and the free replay; no relaunch tonight (the execution owner, 00:15 ET: "On a
+failure: classify, record, no relaunch tonight; free work only"). Details: docs/m1/ACCEPTANCE.md "Build 199".
 
 ## THE EXECUTION OWNER'S ORDER OF 9 Dec 23:30 ET ((1) the floor, (2) the ranking, (3) the controls): WHERE IT STANDS (written 23:55 ET)
 - ANSWERED (the execution owner, 10 Dec 2026 00:15 ET, written 00:12 ET): "(a). The anchor is 'a complete line-up of
