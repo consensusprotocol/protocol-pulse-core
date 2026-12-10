@@ -277,6 +277,124 @@ def verdicts_of(d):
     return notes
 
 
+TRIAL = ("the supporting-clip reading (the execution owner, 8 Dec 2026 22:50 ET; docs/m1/OWNER_RULES_2026-12-02.md) "
+         "on trial for the first three delivered videos: the owner, 9 Dec 20:35 ET, \"go with your expertise and careful "
+         "assement\"; the execution owner, 9 Dec 20:37 ET: every delivery lists each supporting clip that passed step A "
+         "only with the preceding words as context, its words and the preceding clip's side by side")
+TRIAL_SINCE = "2026-12-10T01:37:00+00:00"   # 9 Dec 20:37 ET: deliveries recorded from then count toward the three
+TRIAL_DELIVERIES = 3
+TRIAL_MESSAGE_MAX = 3800                     # characters a Telegram message (its limit is 4096)
+
+
+def trial_number(path=None):
+    """This delivery's number in the trial (1, 2, 3; above TRIAL_DELIVERIES the trial is over): the deliveries
+    recorded since TRIAL_SINCE, plus this one (asked before it is recorded)."""
+    return 1 + sum(1 for r in read_delivered(path) if str(r.get("at") or "") >= TRIAL_SINCE)
+
+
+def alone_answers(root=None):
+    """Every cut's step-A answers asked ALONE (without preceding words) in the m1 seal and screen records -> {cut:
+    {"passed": [folder], "refused": [(folder, why)]}}. A record from before the reading (no "after") was asked alone.
+    Nothing is asked."""
+    import glob
+    root, out = root or SEAL_ROOT, {}
+
+    def put(cut, k, v):
+        if cut:
+            out.setdefault(cut, {"passed": [], "refused": []})[k].append(v)
+    for d in sorted(glob.glob(os.path.join(root, "seal_*")) + glob.glob(os.path.join(root, "screen_*"))):
+        name = os.path.basename(d)
+        try:
+            with open(os.path.join(d, "M1_RECORD.json")) as f:
+                run = json.load(f).get("run") or {}
+        except (OSError, ValueError, TypeError, AttributeError):
+            run = {}
+        for c in (run.get("candidates") or {}).values():
+            a = (c.get("checks") or {}).get("step_a_first") or {}
+            if not a.get("backend") or a.get("after"):
+                continue
+            if a.get("fails"):
+                put(c.get("moment_id"), "refused", (name, f"{a.get('backend')}: {a.get('fails')}"))
+            else:
+                put(c.get("moment_id"), "passed", name)
+        try:
+            with open(os.path.join(d, "SCREEN.json")) as f:
+                scr = json.load(f).get("candidates") or {}
+        except (OSError, ValueError, TypeError, AttributeError):
+            scr = {}
+        for x in scr.values():
+            if x.get("step_a_after"):
+                continue
+            if x.get("step_a_backend"):
+                put(x.get("moment_id"), "passed", name)
+            elif x.get("stage") == "step A, first family" and x.get("status") == "FAIL" and x.get("why") != "no verdict":
+                put(x.get("moment_id"), "refused", (name, str(x.get("why"))))
+    return out
+
+
+def trial_pairings(seal_dir, pin, root=None):
+    """THE TRIAL (TRIAL): each supporting clip of the delivered line-up that passed step A only with the preceding
+    words as context (its seal asked it after the clip before it, and no m1 seal or screen record holds a pass of that
+    cut asked alone: it was refused alone, or never asked alone), in play order -> [{slot, cut, channel, words, alone,
+    preceding: {cut, channel, words}, bridge}]. The words are the pin's approved words (what the video plays); the host's
+    bridge line is named when it sits between the two. Nothing is asked."""
+    with open(os.path.join(seal_dir, "M1_RECORD.json")) as f:
+        run = json.load(f).get("run") or {}
+    ids = ((run.get("lineups") or [{}])[-1] or {}).get("ids") or []
+    cands, segs, br = run.get("candidates") or {}, pin.get("segments") or [], pin.get("bridge") or {}
+    alone = alone_answers(root)
+    out = []
+    for i in range(1, min(len(ids), len(segs))):
+        slot = [c for k, c in sorted(cands.items()) if str(k).split(".")[0] == str(i)
+                and (c.get("checks") or {}).get("step_a_first")]
+        c = next((x for x in slot if x.get("moment_id") == ids[i]), slot[-1] if slot else {})
+        a = (c.get("checks") or {}).get("step_a_first") or {}
+        if not a.get("after") or a.get("fails"):
+            continue                                        # asked alone (passed so), or not passed: not the reading's
+        rec = alone.get(ids[i]) or {"passed": [], "refused": []}
+        if rec["passed"]:
+            continue                                        # it passed alone too: not the reading's
+        out.append({"slot": i, "cut": ids[i], "channel": segs[i].get("channel"), "words": segs[i].get("approved_text"),
+                    "alone": ("refused alone: " + "; ".join(f"{w} ({n})" for n, w in rec["refused"])) if rec["refused"]
+                    else "not asked alone in the m1 seal or screen records",
+                    "preceding": {"cut": a.get("after"), "channel": segs[i - 1].get("channel"),
+                                  "words": segs[i - 1].get("approved_text")},
+                    "bridge": br.get("text") if br.get("after_clip") == i - 1 else None})
+    return out
+
+
+def trial_messages(ep):
+    """The trial's Telegram note for one delivery (TRIAL), each message within TRIAL_MESSAGE_MAX characters (a pairing
+    is never cut) -> [text]; [] when the episode carries no trial record (the trial is over)."""
+    t = ep.get("trial")
+    if not t:
+        return []
+    head = (f"TRIAL, delivery {t.get('number')} of {TRIAL_DELIVERIES} (episode {ep.get('episode_no')}, build "
+            f"{ep.get('build_no')}): supporting clips that passed step A ONLY with the preceding words as context")
+    if t.get("error"):
+        return [head + f"\nThe listing could not be read from the seal's record: {t['error']}. Seal: "
+                       f"{ep.get('seal_dir')}"]
+    pairs = t.get("pairings") or []
+    if not pairs:
+        return [head + "\nNone: every supporting clip in this video passed step A alone as well (or was asked alone)."]
+    blocks = []
+    for x in pairs:
+        lab = "Clip 1" if x["slot"] == 1 else f"Clip {x['slot']}"
+        prev = "the opener" if x["slot"] == 1 else f"Clip {x['slot'] - 1}"
+        blocks.append("\n".join([f"{lab} ({x.get('channel')}), {x.get('alone')}:",
+                                  f"  BEFORE IT, {prev} ({(x.get('preceding') or {}).get('channel')}): "
+                                  f"\"{(x.get('preceding') or {}).get('words')}\""]
+                                 + ([f"  then the host's bridge: \"{x['bridge']}\""] if x.get("bridge") else [])
+                                 + [f"  {lab}: \"{x.get('words')}\""]))
+    msgs, cur = [], head
+    for b in blocks:
+        if len(cur) + 2 + len(b) > TRIAL_MESSAGE_MAX and cur != head:
+            msgs.append(cur)
+            cur = head + " (continued)"
+        cur += "\n\n" + b
+    return msgs + [cur]
+
+
 def recorded_verdicts(root=SEAL_ROOT, since=RULES_SINCE, limit=4):
     """verdicts_of every m1 seal and screen folder clocked under the seal's present rules -> {cut id: [note]}, at most
     `limit` notes a cut (the newest folders' first)."""
@@ -500,8 +618,19 @@ def end_card(ep):
         flags = ep.get("flags") or []
         lines.append("Review flags: " + ("none" if not flags else ""))
         lines += [f"- {x}" for x in flags]
+        trial = trial_messages(ep)
+        if ep.get("trial"):
+            pairs = (ep["trial"] or {}).get("pairings")
+            lines.append(f"Trial (the supporting-clip reading, delivery {ep['trial'].get('number')} of "
+                         f"{TRIAL_DELIVERIES}): " + ("the listing could not be read" if pairs is None else
+                                                     f"{len(pairs)} supporting clip(s) passed step A only with the "
+                                                     f"preceding words"))
         lines.append(f"Telegram: the two finals and the review messages {', '.join(ep.get('messages') or [])}; the "
-                     f"paste-ready caption and the first comment are the two messages above this one.")
+                     f"paste-ready caption and the first comment are the two messages above this one."
+                     if not trial else
+                     f"Telegram: the two finals and the review messages {', '.join(ep.get('messages') or [])}; the "
+                     f"paste-ready caption, the first comment and the trial's listing ({len(trial)} message"
+                     f"{'' if len(trial) == 1 else 's'}) are the messages above this one.")
         lines.append("Not published anywhere.")
     elif ep["outcome"] == ABSTENTION:
         lines.append(f"Why: {ep.get('why')}")

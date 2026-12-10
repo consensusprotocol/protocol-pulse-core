@@ -1028,6 +1028,12 @@ def _delivered_facts(o, ep):
     ep["channels"] = [s["channel"] for s in ep["sources"]]
     ep["story"] = pin.get("headline") or ep.get("story")
     ep["flags"] = EP.meaningful_flags(att)
+    n = EP.trial_number()                            # the execution owner, 9 Dec 2026 20:37 ET: while the supporting-
+    if n <= EP.TRIAL_DELIVERIES:                     # clip reading is on trial, every delivery lists its pairings
+        try:
+            ep["trial"] = {"order": EP.TRIAL, "number": n, "pairings": EP.trial_pairings(ep["seal_dir"], pin)}
+        except Exception as e:                       # noqa: BLE001 (named in the note; it never hides the delivery)
+            ep["trial"] = {"order": EP.TRIAL, "number": n, "pairings": None, "error": f"{type(e).__name__}: {e}"}
 
 
 def _voice_characters(p, t0):
@@ -1087,6 +1093,8 @@ def end_episode(o, build_no, day, t0, rc, why):
     if ep["outcome"] == EP.DELIVERED:
         LO._message(o, ep.get("caption_paste") or "(no caption in the delivered run)", "paste-ready caption")
         LO._message(o, ep.get("first_comment") or "(no first comment in the delivered kit)", "first comment")
+        for k, text in enumerate(EP.trial_messages(ep), 1):
+            LO._message(o, text, f"trial listing {k}")
     LO._message(o, EP.end_card(ep), "end")
     if not o.dry:
         _ep_save(ep)
