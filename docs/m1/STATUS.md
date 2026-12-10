@@ -1,5 +1,19 @@
 FAILED: acceptance episode 1 not delivered yet (0 of 3): build 198 (episode 1, attempt 9 of 12) RUNNING since 21:10:33 ET on the new spend day D20261209 ($5.00 of room at its start; Telegram START 70506); the owner's decisions of 20:37/20:40 ET applied (the editor's reservation $1.20, was $2.70; the attempt limit 12; the supporting-clip reading on trial, its listing at every delivery)
 
+## BUILD 198 SO FAR (written 9 Dec 2026 21:42 ET)
+LAUNCHED 21:10:33 ET: build 198, acceptance episode 1, attempt 9 of 12 (the one command, --ceiling-usd 5.00); the
+claim ATTEMPT_2026-12-09.episode.198.json; Telegram START 70506; spend day D20261209 initialized at $5.0000 of room.
+Every launch precondition PASSED (decoder fd616d39386c both sides; production undisturbed). The Heimdall health read
+plan_b; ruling 87's probe (free, 3 rounds) brought it to heimdall_first.
+- 12 h: no line-up lands the runtime: the next window (free).
+- 24 h: 8,898 line-ups over 6 stories; the editor (gpt-6.1-sol) answered in 72.2 s for $0.3773, reserved under the new
+  cap (item 2 working live: at the old cap this call reserved $2.70). Its choice: "Quantum and AI cryptography threat
+  rattles Bitcoin" (title "Bitcoin weighs its response to cryptography risks"). The screen (1,052 s): the opener pick
+  348248330 refused at step A (first family; asked alone, as the opener always is), its alternate Bloomberg Television
+  64375f0a passed; clip 1's pick 47da84be refused at the second listen, its alternate Scott Melker 2c5c3b2b passed;
+  clip 2 Yahoo Finance 9d443ea7 passed; two alternates held by the render's lock. The seal of that line-up (36.04 s of
+  clips, so the length will be flagged under 60 s, never stopped) started 21:39:50 ET.
+
 ## THE EXECUTION OWNER'S ORDERS OF 9 Dec 20:37 AND 20:40 ET: WHAT WAS DONE, AND THE PLAN (written 9 Dec 2026 20:43 ET)
 - Open item 1 (the supporting-clip reading): ANSWERED. The owner, 20:35 ET: "go with your expertise and careful
   assement". The reading stands as recorded, ON TRIAL for the first three delivered videos (docs/m1/OWNER_RULES_2026-
