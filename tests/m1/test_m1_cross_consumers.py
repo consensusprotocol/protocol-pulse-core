@@ -97,6 +97,20 @@ class TheEditor(unittest.TestCase):
                 for y in [*c["support"], *[z for k, v in c["alts"].items() if k != "opener" for z in v]]:
                     self.assertIn(y, rmap[o])
 
+    def test_a_cross_survivors_alternates_stay_related(self):
+        self.assertIn("q10", self.rec["related"]["o1"])
+        self.assertNotIn("q10", self.rec["related"]["o3"])
+        surv = [{"story": L.CROSS, "headline": L.CROSS_HEADLINE, "slots": [
+            {"pick": "o1", "alternates": ["o3"]}, {"pick": "q3", "alternates": []}, {"pick": "q4", "alternates": []}]}]
+        cands, *_ = ED.ranked_candidates(self.lu, {"keys": [], "moments": [], "survivors": surv})
+        self.assertEqual(len(cands), 1)
+        al = cands[0]["alts"]
+        self.assertIn("o3", al["opener"])
+        for y in al["q3"] + al["q4"]:
+            self.assertIn(y, self.rec["related"]["o1"])
+            self.assertIn(y, self.rec["related"]["o3"])
+        self.assertTrue(al["q3"] + al["q4"])
+
     def test_a_cross_line_up_drawing_on_a_delivered_acceptance_story_is_left_out(self):
         ex = {"keys": [], "moments": [], "delivered": [{"story_id": "S-Q3", "acceptance": True}]}
         cands, *_ = ED.ranked_candidates(self.lu, ex, per_story=50)    # every cross line-up with alternates shown

@@ -14,7 +14,7 @@ class TheFairReplay(unittest.TestCase):
     def test_a_cross_line_up_is_kept_only_when_the_decision_could_see_its_cuts(self):
         ls, rec = cross(["o1"], SUPPORTS)
         lu = lu_of([], ls, rec)
-        known = {"q3", "q4", "q6", "q7", "q9"}
+        known = {"q3", "q4", "q6", "q7", "q9", "q10"}
         record = {"lineups": [{"story": "S-Q2", "ids": ["q3"], "clips": [{"id": x} for x in known]}],
                   "stories": {"S-Q2": {"moments_in_pool": 99}}}
         kept, rep = FR.drift_free(lu, record)

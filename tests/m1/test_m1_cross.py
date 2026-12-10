@@ -58,8 +58,10 @@ POOL = [
     mk("o2", "H", "vo2", 5.0, f"Bitcoin {SEMI}."),
     mk("s2", "K", "vs2", 15.0, f"Bitcoin {SEMI} again."),
     mk("s3", "P", "vs3", 15.0, f"Again Bitcoin {SEMI}."),
+    # related to o1 by o1's own words only (credit, card, broke, bank): never to o3
+    mk("q10", "Q", "vq10", 15.0, "Credit card fraud broke more banks than any card network ever admitted."),
 ] + [mk(f"f{i:02d}", f"F{i:02d}", f"vf{i:02d}", 15.0, f"Bitcoin keeps running {SEMI if i < 25 else 'for everyone'}.")
-     for i in range(85)]
+     for i in range(84)]
 BY = {m["moment_id"]: m for m in POOL}
 STORIES = [
     {"story_id": "S-Q1", "headline": "Quantum computing threat to Bitcoin signatures needs an upgrade",
@@ -70,6 +72,7 @@ STORIES = [
      "moment_ids": ["q4", "q7"]},
     {"story_id": "S-P", "headline": "Bitcoin price slides in its worst month in four years", "moment_ids": ["p1", "p2"]},
     {"story_id": "S-X", "headline": "Bitcoin alpha bravo charlie", "moment_ids": ["s2", "s3"]},
+    {"story_id": "S-C", "headline": "Credit card fraud and broken bank cards", "moment_ids": ["q10"]},
 ]
 
 
@@ -90,7 +93,7 @@ def cross(hooks, clips, one_story=frozenset(), limit=L.CROSS_MAX):
                            limit=limit)
 
 
-SUPPORTS = ["q1", "q3", "q4", "q5", "q6", "q7", "q9", "p1", "p2", "s2", "s3", "n1"]
+SUPPORTS = ["q1", "q3", "q4", "q5", "q6", "q7", "q9", "q10", "p1", "p2", "s2", "s3", "n1"]
 
 
 class TheCondition(unittest.TestCase):
@@ -112,10 +115,20 @@ class TheCondition(unittest.TestCase):
         self.assertLessEqual(x["cross"]["news_day_h"], L.NEWS_DAY_H)
         self.assertGreaterEqual(x["cross"]["weakest"], L.RELATED_W)
         self.assertEqual(x["seconds"], 35.3)
-        self.assertEqual(sorted(rec["related"]["o1"]), ["q3", "q4", "q6", "q7", "q9"])
+        self.assertEqual(sorted(rec["related"]["o1"]), ["q10", "q3", "q4", "q6", "q7", "q9"])
         self.assertTrue(set(rec["related"]["o1"]["q4"]["terms"]) >= {"fear", "miss", "mark", "bank"})
         self.assertLess(t.related(t.terms(BY["o1"], "o1"), t.terms(BY["q1"], "q1"))[1], L.RELATED_W)  # 2 words
         self.assertTrue(rec["cross"])
+
+    def test_a_moment_no_story_holds_takes_only_a_near_passage_it_speaks_to(self):
+        near = mk("u1", "A", "vo1", 5.0, "Lo and behold, the worst stretch for my portfolio.", start=130.0)
+        far = mk("u2", "A", "vo1", 5.0, "The math under RSA is not the math under Bitcoin.", start=170.0)
+        t = L.Topics(POOL + [near, far], STORIES)
+        self.assertEqual(t.passage("o1"), ["S-Q2"])                    # 10 s from n1, and it names math and RSA
+        self.assertEqual(t.passage("u1"), [])                          # 3 s from n1, but no shared topic term
+        self.assertEqual(t.passage("u2"), [])                          # it names math and RSA, but 43 s away
+        self.assertEqual(t.passage("q3"), [])                          # a held moment: its own stories only
+        self.assertEqual(t.stories_of("q3"), ["S-Q2"])
 
     def test_an_unrelated_pair_is_refused(self):
         t = topics()
@@ -230,7 +243,7 @@ class TheCap(unittest.TestCase):
             return real(it, k)
         with mock.patch.object(L.itertools, "combinations", spy):
             cross(["o1"], SUPPORTS)
-        self.assertEqual(calls, [5])                                   # q3, q4, q6, q7, q9: never all twelve
+        self.assertEqual(calls, [6])                                   # q3, q4, q6, q7, q9, q10: never all 13
         with mock.patch.object(L, "RELATED_MAX", 2):
             calls.clear()
             with mock.patch.object(L.itertools, "combinations", spy):
