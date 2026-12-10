@@ -147,8 +147,10 @@ class TheScope(unittest.TestCase):
                                                                                       "REFERENT_OUTSIDE"]})},
                screen={"2.1": {"moment_id": "cx", "status": "FAIL", "stage": "step A, first family",
                                "why": "['CONDITION_OUTSIDE']"}})
-        scope = {x["cut"]: x["scope"] for x in EP.refusals_of(d)}
-        self.assertEqual(scope, {"hk": "opener", "ra": "opener", "rb": "any", "ns": "any", "cx": "opener"})
+        got = {x["cut"]: x for x in EP.refusals_of(d)}
+        self.assertEqual({k: x["scope"] for k, x in got.items()},          # A.2 (9 Dec 22:50 ET): rb after hk only
+                         {"hk": "opener", "ra": "opener", "rb": "after", "ns": "any", "cx": "opener"})
+        self.assertEqual(got["rb"]["pred"], ED.words_sha("words hk"))
 
     def test_the_editor_keeps_an_opener_only_refusal_as_a_supporting_clip(self):
         lu = __import__("test_m1_editor").enumeration2()

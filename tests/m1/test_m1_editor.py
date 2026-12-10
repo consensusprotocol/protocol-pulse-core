@@ -232,16 +232,22 @@ class TheCorrections(unittest.TestCase):
         self.assertEqual(c["alts"]["c1"][-1], "c6")                 # the pick's own channel comes last
         self.assertEqual(set(c["alts"]["c1"]), {"c4", "c3", "c6"})
 
-    def test_a_a_refused_moment_and_its_overlapping_spans_are_never_shown_or_offered(self):
+    def test_a_a_refused_cut_is_never_shown_or_offered_and_another_cut_of_its_moment_stays_unmeasured(self):
+        """The execution owner, 9 Dec 2026 22:50 ET (the audit's finding A.2, superseding 3 Dec (A)): a refusal refuses
+        the EXACT cut; another cut of the same moment or an overlapping span is not refused by it (unmeasured)."""
         plain, *_ = ED.ranked_candidates(enumeration2())
         c = self.cand(plain, "h1", ["c3", "c2"])
         self.assertTrue({"c1y"} & set(c["alts"]["c3"]) and {"c1", "c1x"} & set(c["alts"]["c3"]))
-        ex = {"moments": [{"cut": "c1", "source": "m1", "video": "vB", "start": 0.0, "end": 13.0, "check": "step A"}]}
+        ex = {"moments": [{"cut": "c1", "source": "m1", "video": "vB", "start": 0.0, "end": 13.0, "check": "step A",
+                           "scope": "any"}]}
         cands, *_ = ED.ranked_candidates(enumeration2(), ex)
-        gone = {"c1", "c1x", "c1y"}
+        shown = set()
         for c in cands:
-            self.assertFalse(gone & ({c["hook"], *c["support"]} | {y for v in c["alts"].values() for y in v}), c)
-        self.assertEqual(self.cand(cands, "h1", ["c3", "c2"])["alts"]["c3"], ["c4", "c6"])
+            ids = {c["hook"], *c["support"]} | {y for v in c["alts"].values() for y in v}
+            self.assertNotIn("c1", ids, c)
+            shown |= ids
+        self.assertTrue({"c1x", "c1y"} & shown)
+        self.assertEqual(self.cand(cands, "h1", ["c3", "c2"])["alts"]["c3"], ["c1x", "c4", "c1y", "c6"])
 
     def test_b_two_alternates_a_slot_when_two_are_listed(self):
         lu = enumeration2()

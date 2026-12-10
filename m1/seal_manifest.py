@@ -96,6 +96,20 @@ def lock_groups(hooks, clips, span):
     return out, left
 
 
+def words_sha(text):
+    """editor.words_sha (one definition): the predecessor's words as a refusal in context is keyed (A.2)."""
+    if REPO not in sys.path:
+        sys.path.insert(0, REPO)
+    from m1 import editor as ED
+    return ED.words_sha(text)
+
+
+def step_a_rule(m):
+    """The step-A template version this moment is asked under (package.STEP_A_SUPPORT_VERSION after a predecessor,
+    STEP_A_VERSION alone): recorded with the verdict so a refusal under an older template is never applied (A.2)."""
+    return PK.STEP_A_SUPPORT_VERSION if (m.get("preceding") or {}).get("text") else PK.STEP_A_VERSION
+
+
 def preceding(prev):
     """The words the video plays right before a SUPPORTING clip: the clip before it in the line-up, as the render's
     lock heard it (the execution owner's reading under PBX 2 Dec 2026 18:25 ET, 8 Dec 22:50 ET: a referent or a
@@ -476,7 +490,9 @@ class Run:
                                          **PK.first_bounds(self.router))
         a, f = a_by.get(mid), fails.get(mid)
         checks["step_a_first"] = {"backend": (a or {}).get("backend"), "fails": f,
-                                  "after": (m.get("preceding") or {}).get("of")}
+                                  "after": (m.get("preceding") or {}).get("of"),
+                                  "after_words": words_sha((m.get("preceding") or {}).get("text")),
+                                  "rule": step_a_rule(m)}
         if a is None or f:
             return done(UNMEASURED if (a is None or PK.is_held(f)) else FAIL)
         self.a_first[mid] = a
@@ -580,19 +596,35 @@ class Run:
                     lockrow[k] = rows[n]
                     out[k]["lock"] = v
 
+        def before(i):
+            """A supporting slot's predecessor: the first candidate of the slot before it whose words the render's
+            lock confirmed (heard: passed or adopted), in the slot's own order. None when no candidate of that slot
+            passed the lock: the words before it are not known (A.2, the execution owner, 9 Dec 2026 22:50 ET: never
+            the original candidate in place of a lock answer that is missing)."""
+            ks = sorted((k for k in heard if k.split(".")[0] == str(i - 1)), key=lambda k: int(k.split(".")[1]))
+            return heard[ks[0]] if ks else None
+
         def step_a(k):
             i = int(k.split(".")[0])
             m = heard[k]
             if i > 0:                                # a supporting candidate: after the line-up's clip before it
-                prev = heard.get(f"{i - 1}.0") or alive.get(f"{i - 1}.0") or cands[i - 1][0]
+                prev = before(i)
+                if prev is None:
+                    return k, "no predecessor", None
                 m = dict(m, preceding=preceding(prev))
-                out[k]["step_a_after"] = prev["moment_id"]
+                out[k].update(step_a_after=prev["moment_id"], step_a_after_words=words_sha(prev.get("text")))
+            out[k]["step_a_rule"] = step_a_rule(m)
             a_by, fails, _, _ = PK.prescreen(self.router, [m], self.sources, self.ctx, self.wv, self.wf, store=None,
                                              log=self.say, cache=self.caches["step_a"], kind="step_a_first",
                                              **PK.first_bounds(self.router))
             return k, a_by.get(m["moment_id"]), fails.get(m["moment_id"])
         with ThreadPoolExecutor(max_workers=max(1, min(8, len(heard)))) as ex:
             for k, a, f in ex.map(step_a, list(heard)):
+                if a == "no predecessor":
+                    out[k].update(status=UNMEASURED, stage="step A, first family",
+                                  why="not asked: no candidate of the slot before it passed the render's lock, so the "
+                                      "words it would be heard after are not known (unmeasured, never refused)")
+                    continue
                 if a is None or f:
                     out[k].update(status=UNMEASURED if (a is None or PK.is_held(f)) else FAIL,
                                   stage="step A, first family", why=f"{f}" if f else "no verdict")

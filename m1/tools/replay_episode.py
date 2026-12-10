@@ -111,7 +111,10 @@ class Offline:
             picks = [s["pick"] for s in rc["slots"]]
             c = next((c for c in cands if c["hook"] == picks[0] and set(c["support"]) == set(picks[1:])), None)
             if c is None:
-                why = [x for x in picks if x in cuts and ED.is_refused(cuts[x], ED.refused_index(ex))]
+                ix = ED.refused_index(ex)
+                why = [x for j, x in enumerate(picks) if x in cuts and ED.is_refused(
+                    cuts[x], ix, "opener" if j == 0 else "clip",
+                    ED.words_sha((cuts.get(picks[j - 1]) or {}).get("text")) if j else None)]
                 notes.append(f"the recorded line-up {[p[:8] for p in picks]} is not shown under the current rules: "
                              + (f"refused cut(s) {[x[:8] for x in why]}" if why else
                                 "no distinct alternate for every slot, or not among the shown line-ups"))

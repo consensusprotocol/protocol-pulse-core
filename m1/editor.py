@@ -45,23 +45,62 @@ CAPTION_MAX = 280
 JOINS = ("hook -> clip_01", "clip_01 -> clip_02")      # m1/seal_manifest.JOIN_NAMES of a three-clip line-up
 
 
-def refused_index(exclude, role="clip"):
+def words_sha(text):
+    """The words a supporting clip is heard after, as a refusal in context is keyed (the execution owner, 9 Dec 2026
+    22:50 ET, A.2: "the exact cut, role, predecessor word hash, rule version and reason"): sha256 of the text's canon
+    tokens, 16 hex. None when there are no words: unknown words are never matched, so a pair with them stays unmeasured,
+    never refused."""
+    t = str(text or "").strip()
+    if not t:
+        return None
+    try:
+        import canon
+    except ImportError:
+        sys.path.insert(0, os.path.join(REPO, "pipeline"))
+        import canon
+    return hashlib.sha256(" ".join(canon.canon_tokens(t)).encode()).hexdigest()[:16]
+
+
+def refused_index(exclude, role=None):
     """The episode's refusals (m1/episode.py: every cut a check refused with an answer, recorded in an earlier seal or
-    in this run) -> (cut ids, source moments, {video: [(start, end)]}). The execution owner, 3 Dec (A): a refused cut
-    AND its source moment are left out, overlapping spans of the same moment counting as the same thing. role
-    "opener" adds the refusals that judged a cut as an opener only (scope "opener": the hook's checks, step A asked
-    alone on a referent or condition outside it, 8 Dec 22:50 ET); a supporting slot's ("clip") leaves them out."""
-    ids, srcs, spans = set(), set(), {}
+    in this run) -> {exact cut id: {"any": [entry], "opener": [entry], "after": {predecessor words sha: [entry]}}}.
+    THE EXECUTION OWNER, 9 Dec 2026 22:50 ET (the audit's finding A.2; it supersedes the 3 Dec (A) rule that also left
+    out the refused cut's source moment and every overlapping span): a refusal refuses the EXACT cut only, in the
+    scope its check judged: "any" (a refusal that holds in every role after any words: NOT_OWN_SINCERE, RETRACTION, a
+    lock hold, the out edge, cuttability, the visual check, a step-A code other than a referent or a condition), "opener"
+    (the hook's own checks; step A asked ALONE that failed only on a referent or a condition outside the clip), "after"
+    (step A asked after a predecessor that failed only on a referent or a condition: refused after THOSE words only, so
+    a support refused after A is unmeasured after C). An "after" refusal whose predecessor words are not known is no
+    refusal at all (unmeasured). role: kept for the callers' old signature; the role is asked in is_refused."""
+    out = {}
     for x in (exclude or {}).get("moments") or []:
-        if x.get("scope") == "opener" and role != "opener":
+        cut = x.get("cut")
+        if not cut:
             continue
-        if x.get("cut"):
-            ids.add(x["cut"])
-        if x.get("source"):
-            srcs.add(x["source"])
-        if x.get("video") and x.get("start") is not None and x.get("end") is not None:
-            spans.setdefault(x["video"], []).append((float(x["start"]), float(x["end"])))
-    return ids, srcs, spans
+        e = out.setdefault(cut, {"any": [], "opener": [], "after": {}})
+        sc = x.get("scope") or "any"
+        if sc == "opener":
+            e["opener"].append(x)
+        elif sc == "after":
+            if x.get("pred"):
+                e["after"].setdefault(x["pred"], []).append(x)
+        else:
+            e["any"].append(x)
+    return out
+
+
+def is_refused(c, idx, role="clip", pred=None):
+    """Is this exact cut refused in this role, after these words (pred: words_sha of the clip before it; None for an
+    opener or unknown words)? A.2: the exact cut only (never its source moment or an overlapping span); "any" in every
+    role; "opener" as an opener only; "after" as a supporting clip after the same words only."""
+    e = (idx or {}).get((c or {}).get("id")) if isinstance(idx, dict) else None
+    if not e:
+        return False
+    if e["any"]:
+        return True
+    if role == "opener":
+        return bool(e["opener"])
+    return pred is not None and pred in e["after"]
 
 
 def overlaps(c, spans):
@@ -69,11 +108,6 @@ def overlaps(c, spans):
         return False
     a, b = float(c["start"]), float(c["end"])
     return any(a < y and x < b for x, y in spans.get(c.get("video"), ()))
-
-
-def is_refused(c, idx):
-    ids, srcs, spans = idx
-    return c["id"] in ids or (c.get("source") or c["id"]) in srcs or overlaps(c, spans)
 
 
 def same_moment(c, d):
@@ -132,7 +166,7 @@ def ranked_candidates(lu, exclude=None, per_story=PER_STORY, max_stories=MAX_STO
     holds every enumerated key: alternates are computed over all of them, shown or not."""
     exclude = exclude or {}
     keys_ex = {(k[0], k[1], frozenset(k[2])) for k in exclude.get("keys") or []}
-    idx, idx_open = refused_index(exclude), refused_index(exclude, role="opener")
+    idx = refused_index(exclude)
     series = {x.get("story_id") for x in exclude.get("delivered") or [] if x.get("acceptance") and x.get("story_id")}
     sets, cuts, rankpos, by_story, order = set(), {}, {}, {}, []
     for x in lu["lineups"]:
@@ -141,8 +175,7 @@ def ranked_candidates(lu, exclude=None, per_story=PER_STORY, max_stories=MAX_STO
         for c in x["clips"]:
             cuts.setdefault(c["id"], dict(c, story=x["story"], headline=x["headline"]))
             rankpos.setdefault(c["id"], len(rankpos))
-        if key in keys_ex or x["story"] in series or any(is_refused(c, idx) for c in x["clips"]) or \
-                is_refused(x["clips"][0], idx_open):      # the opener: its own refusals too
+        if key in keys_ex or x["story"] in series or lineup_refused(x["clips"], idx):
             continue                                      # series: a story this acceptance already delivered
         if x["story"] not in by_story:
             by_story[x["story"]] = {}
@@ -158,7 +191,7 @@ def ranked_candidates(lu, exclude=None, per_story=PER_STORY, max_stories=MAX_STO
             break
         ok = []
         for k, x in by_story[s].items():
-            al = alternates(sets, rankpos, s, k[1], list(x["ids"][1:]), cuts, idx, index=index, idx_open=idx_open)
+            al = alternates(sets, rankpos, s, k[1], list(x["ids"][1:]), cuts, idx, index=index)
             if assign_alternates([al["opener"], *[al[y] for y in x["ids"][1:]]]) is not None:
                 ok.append((k, x, al))
             else:
@@ -176,6 +209,13 @@ def ranked_candidates(lu, exclude=None, per_story=PER_STORY, max_stories=MAX_STO
                         "support": list(x["ids"][1:]), "seconds": x["seconds"], "oldest_h": x["oldest_h"],
                         "no_line_ok": x["no_line_ok"], "rank": x["rank"], "alts": al})
     return out, cuts, sets, rankpos, without
+
+
+def lineup_refused(clips, idx):
+    """A.2: a line-up (its cuts in play order) holds a refused cut: the opener in the opener's role, each supporting
+    clip after the words of the clip before it."""
+    return any(is_refused(c, idx, "opener" if i == 0 else "clip", None if i == 0 else words_sha(clips[i - 1].get("text")))
+               for i, c in enumerate(clips))
 
 
 def set_index(sets):
@@ -204,19 +244,22 @@ def replacements(index, story, hook, support):
     return out
 
 
-def alternates(sets, rankpos, story, hook, support, cuts=None, idx=None, index=None, idx_open=None):
+def alternates(sets, rankpos, story, hook, support, cuts=None, idx=None, index=None, idx_open=None):  # noqa: ARG001
     """Per slot, the cuts that replace that slot alone and still make an enumerated line-up (channels, videos and the
     clips' seconds as the enumerator ruled): never a refused cut, never the pick's own moment or an overlapping span
     of it (the execution owner, 3 Dec, B: another span of one moment is no alternate), one cut a moment (its
     best-ranked), a channel other than the pick's first, then by rank, and one a channel before a second from any
-    channel -> {"opener": [...], <support id>: [...]}. index: set_index(sets), when the caller built it once;
-    idx_open: the refusals an opener's alternates also avoid (refused_index(..., role="opener"); default idx)."""
-    cuts, idx = cuts or {}, idx or (set(), set(), {})
-    idx_open = idx_open or idx
+    channel -> {"opener": [...], <support id>: [...]}. index: set_index(sets), when the caller built it once. A.2:
+    an opener's alternates are judged as openers, a supporting slot's after the words of the line-up's clip before
+    that slot (idx_open: no longer used; kept for the callers' signature)."""
+    cuts, idx = cuts or {}, idx or {}
+    order = [hook, *support]
 
-    def keep(ys, pick, ix):
+    def keep(ys, pick, role):
         p = cuts.get(pick) or {"id": pick}
-        good = [y for y in ys if not cuts or (y in cuts and not is_refused(cuts[y], ix) and
+        j = order.index(pick) if pick in order else 0
+        pred = None if role == "opener" or j == 0 else words_sha((cuts.get(order[j - 1]) or {}).get("text"))
+        good = [y for y in ys if not cuts or (y in cuts and not is_refused(cuts[y], idx, role, pred) and
                                               not same_moment(cuts[y], p))]
         good.sort(key=lambda y: ((cuts.get(y) or {}).get("channel") == p.get("channel") if cuts else False,
                                  rankpos.get(y, 10 ** 9)))
@@ -233,7 +276,7 @@ def alternates(sets, rankpos, story, hook, support, cuts=None, idx=None, index=N
             chans.add(ch)
         return first + more
     raw = replacements(index or set_index(sets), story, hook, support)
-    return {k: keep(ys, hook, idx_open) if k == "opener" else keep(ys, k, idx) for k, ys in raw.items()}
+    return {k: keep(ys, hook, "opener") if k == "opener" else keep(ys, k, "clip") for k, ys in raw.items()}
 
 
 def caption_form(text):
@@ -344,16 +387,18 @@ listed; the caption has no colons, semicolons, dashes, hyphens or bullets; never
 
 def refused_lines(exclude, limit=30):
     """The prompt's record of what was refused (the execution owner, 3 Dec, A: the editor is told, with the reason):
-    one line a source moment, then the refused line-ups' notes."""
+    one line an exact cut and scope (A.2), then the refused line-ups' notes."""
     seen, out = set(), []
     for x in (exclude or {}).get("moments") or []:
-        k = x.get("source") or x.get("cut")
+        k = (x.get("cut"), x.get("scope"), x.get("pred"))
         if k in seen:
             continue
         seen.add(k)
+        sc = x.get("scope")
         out.append(f"{x.get('channel') or 'a channel'}: \"{str(x.get('text') or '')[:150]}\" refused "
-                   f"{'AS AN OPENER ONLY ' if x.get('scope') == 'opener' else ''}at "
-                   f"{x.get('check') or 'a check'}: {str(x.get('why') or '')[:180]}")
+                   + ("AS AN OPENER ONLY " if sc == "opener" else
+                      f"ONLY AFTER \"{str(x.get('pred_text') or '')[:80]}\" " if sc == "after" else "")
+                   + f"at {x.get('check') or 'a check'}: {str(x.get('why') or '')[:180]}")
     return out[:limit], list((exclude or {}).get("notes") or [])[-10:]
 
 

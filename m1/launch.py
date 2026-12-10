@@ -892,12 +892,14 @@ def _screen_choice(o, ep, p, build_no, base_id, w, k, choice, lj, lu, env, sh_, 
     screened in its turn. -> (the choice to seal, None) or (None, why refused). Raises _ScreenFailed when the screen
     answered nothing twice."""
     from m1 import editor as ED
-    idx, idx_open = ED.refused_index(refused), ED.refused_index(refused, role="opener")
+    idx = ED.refused_index(refused)
     cuts = EP.cut_index(lu)
     cur = dict(choice, slots=[], filled_from_story=[])
-    for i_, s_ in enumerate(choice["slots"]):           # A: the refused ones are out before anything is asked (the
-        ix = idx_open if i_ == 0 else idx               # opener's own refusals too: 8 Dec 22:50 ET)
-        ids = [x for x in [s_["pick"], *s_.get("alternates", [])] if not (x in cuts and ED.is_refused(cuts[x], ix))]
+    for i_, s_ in enumerate(choice["slots"]):           # A: the refused ones are out before anything is asked, each
+        prev = cur["slots"][i_ - 1]["pick"] if i_ else None        # in its role after the clip before it (A.2,
+        pred = ED.words_sha((cuts.get(prev) or {}).get("text")) if prev else None     # 9 Dec 2026 22:50 ET)
+        ids = [x for x in [s_["pick"], *s_.get("alternates", [])]
+               if not (x in cuts and ED.is_refused(cuts[x], idx, "opener" if i_ == 0 else "clip", pred))]
         cur["slots"].append({"pick": ids[0] if ids else None, "alternates": ids[1:3]})
     filled = False
     for rnd in (1, 2):                                  # at most two screens: the shortlist, then once filled (B)

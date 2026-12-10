@@ -162,17 +162,55 @@ def _codes(why):
 
 
 def scope_of(check, why, after):
-    """What a refusal refuses -> "opener" or "any". The hook's own checks judge an opener only; a step-A verdict that
-    judged the cut ALONE (no predecessor) and failed it only for a referent or a condition outside it refuses it as an
-    opener only: a supporting clip is asked again with the words the video plays before it (8 Dec 22:50 ET). Any other
-    check, or step A asked after a predecessor, refuses the cut in every role."""
+    """What a refusal refuses -> "opener", "after" or "any" (editor.refused_index). The hook's own checks judge an
+    opener only; a step-A verdict that failed a cut only for a referent or a condition outside it refuses it as an
+    opener only when it judged the cut ALONE, and only after THOSE words when it judged it after a predecessor (the
+    execution owner, 9 Dec 2026 22:50 ET, A.2: "a support refused after A is unmeasured after C"). Any other check, or
+    any other step-A code (NOT_OWN_SINCERE, RETRACTION, ...), refuses the exact cut in every role."""
     if check == "the hook":
         return "opener"
-    if check == "step A, first family" and not after:
+    if check == "step A, first family":
         codes = _codes(why)
         if codes and set(codes) <= OPENER_ONLY:
-            return "opener"
+            return "after" if after else "opener"
     return "any"
+
+
+def step_a_rule(after):
+    """The step-A template version a verdict of this form is asked under now (package.STEP_A_VERSION alone,
+    STEP_A_SUPPORT_VERSION after a predecessor) -> 12 hex, or None when the template cannot be read here."""
+    import hashlib
+    import importlib
+    import sys
+    pipe = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "pipeline")
+    if pipe not in sys.path:
+        sys.path.insert(0, pipe)
+    try:
+        CI = importlib.import_module("context_integrity")
+    except Exception:                                   # noqa: BLE001 (no template: no version enforced)
+        return None
+    return hashlib.sha256((CI.STEP_A_SUPPORT if after else CI.STEP_A).encode()).hexdigest()[:12]
+
+
+def _scoped(entry, after, pred_text, pred_sha, rule):
+    """A.2: one refusal with its predecessor and rule version -> the entry, or None when it refuses nothing now: an
+    "after" refusal whose predecessor words are unknown (unmeasured for that pair, never refused), or a step-A verdict
+    asked under a template version that is no longer the one asked (a stale rule: unmeasured)."""
+    from m1 import editor as ED
+    sc = entry["scope"]
+    if entry.get("check") == "step A, first family" and rule:
+        now = step_a_rule(after)
+        if now and rule != now:
+            return None
+    if sc == "after":
+        pred = pred_sha or ED.words_sha(pred_text)
+        if not pred:
+            return None
+        entry.update(pred=pred, pred_cut=after, pred_text=str(pred_text or "")[:300])
+    elif after:
+        entry.update(pred_cut=after)
+    entry["rule"] = rule
+    return entry
 
 
 def refusals_of(d):
@@ -196,18 +234,26 @@ def refusals_of(d):
                             "end": sg.get("end"), "check": "the render's lock", "why": f"hold: {sg.get('why')}",
                             "at": at, "seal": os.path.basename(d)})
     cands = run.get("candidates") or {}
+    texts = {c.get("moment_id"): c.get("spec") or {} for c in cands.values()}
+
+    def text_of(mid):                                   # a predecessor's words as the record holds them ('~heard':
+        sp = texts.get(mid) or texts.get(str(mid or "").split("~")[0]) or {}    # the same cut's span)
+        return sp.get("text")
     for key, c in cands.items():
         if c.get("status") == "FAIL" and c.get("moment_id"):
             chk, why = _check_of(c)
             sg = spans.get(c["moment_id"]) or {}
-            after = ((c.get("checks") or {}).get("step_a_first") or {}).get("after")
-            out.append({"cut": c["moment_id"], "source": (c.get("spec") or {}).get("moment_id"),
-                        "video": sg.get("video_id"), "start": sg.get("start"), "end": sg.get("end"),
-                        "channel": (c.get("spec") or {}).get("channel"), "text": (c.get("spec") or {}).get("text"),
-                        "check": chk, "why": why, "at": at, "seal": os.path.basename(d),
-                        "role": "opener" if str(key).startswith("0.") else "clip",
-                        "scope": scope_of(chk, why, after)})
-    texts = {c.get("moment_id"): c.get("spec") or {} for c in cands.values()}
+            a = (c.get("checks") or {}).get("step_a_first") or {}
+            after = a.get("after")
+            e = _scoped({"cut": c["moment_id"], "source": (c.get("spec") or {}).get("moment_id"),
+                         "video": sg.get("video_id"), "start": sg.get("start"), "end": sg.get("end"),
+                         "channel": (c.get("spec") or {}).get("channel"), "text": (c.get("spec") or {}).get("text"),
+                         "check": chk, "why": why, "at": at, "seal": os.path.basename(d),
+                         "role": "opener" if str(key).startswith("0.") else "clip",
+                         "scope": scope_of(chk, why, after)}, after, text_of(after), a.get("after_words"),
+                        a.get("rule"))
+            if e:
+                out.append(e)
     for x in out:                                           # a lock hold's source and words from the candidate's spec
         sp = texts.get(x["cut"]) or {}
         x["source"] = x["source"] or sp.get("moment_id")
@@ -220,12 +266,16 @@ def refusals_of(d):
         scr = {}
     for key, x in scr.items():
         if x.get("status") == "FAIL" and x.get("stage") != "free rules":
-            out.append({"cut": x.get("moment_id"), "source": x.get("source"), "video": x.get("video_id"),
-                        "start": x.get("start"), "end": x.get("end"), "channel": x.get("channel"),
-                        "text": (texts.get(x.get("moment_id")) or {}).get("text"), "check": x.get("stage"),
-                        "why": x.get("why"), "at": at, "seal": os.path.basename(d),
-                        "role": "opener" if str(key).startswith("0.") else "clip",
-                        "scope": scope_of(x.get("stage"), x.get("why"), x.get("step_a_after"))})
+            after = x.get("step_a_after")
+            e = _scoped({"cut": x.get("moment_id"), "source": x.get("source"), "video": x.get("video_id"),
+                         "start": x.get("start"), "end": x.get("end"), "channel": x.get("channel"),
+                         "text": (texts.get(x.get("moment_id")) or {}).get("text"), "check": x.get("stage"),
+                         "why": x.get("why"), "at": at, "seal": os.path.basename(d),
+                         "role": "opener" if str(key).startswith("0.") else "clip",
+                         "scope": scope_of(x.get("stage"), x.get("why"), after)}, after, text_of(after),
+                        x.get("step_a_after_words"), x.get("step_a_rule"))
+            if e:
+                out.append(e)
     return out
 
 
@@ -501,7 +551,8 @@ def cut_index(lu):
 def fillers(lu, story, slots, i, refused_idx, limit=3):
     """B (the execution owner, 3 Dec: "when a supporting slot has no passing alternate, fall back to the same story with
     the remaining clips (two channels, or one ...)"): slot i (a supporting slot) filled from the story's other playable
-    cuts (m1/lineups.py's stories[story].playable): never a refused cut, moment or span; never the moment or the
+    cuts (m1/lineups.py's stories[story].playable): never a cut refused in this role after the clip before it (A.2:
+    the exact cut, 9 Dec 2026 22:50 ET); never the moment or the
     video of ANY candidate of another slot (pick or alternate: any may come into play); never the channel of any
     candidate of the other supporting slot (the release's edl_rules R5, fail closed: two clips from two channels, so
     never one channel); a third channel first, then an opener candidate's (two channels: the supply exception);
@@ -527,8 +578,10 @@ def fillers(lu, story, slots, i, refused_idx, limit=3):
     hi = float((lu.get("band") or [0, 10 ** 6])[1])
     base = sum(float(c.get("s") or 0) for c in oc)
     out = []
+    prev = by.get(slots[i - 1]["pick"]) if i > 0 and slots[i - 1].get("pick") else None
+    pred = ED.words_sha((prev or {}).get("text"))       # A.2: a filler is judged after the clip that plays before it
     for c in play:
-        if c["id"] in held or ED.is_refused(c, refused_idx) or c.get("video") in videos or \
+        if c["id"] in held or ED.is_refused(c, refused_idx, "clip", pred) or c.get("video") in videos or \
                 any(ED.same_moment(c, d) for d in every):
             continue
         if c.get("channel") in sup_chans:
