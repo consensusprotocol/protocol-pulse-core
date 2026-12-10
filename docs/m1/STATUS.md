@@ -1,4 +1,4 @@
-FAILED: acceptance episode 1 not delivered yet (0 of 3; attempts 9 of 12 used): build 198 EDITORIAL ABSTENTION (22:37 ET); NO launch until the execution owner's 22:50 ET amendment is met: A and D done (tests, free proof); E (the fair replay, baseline vs candidate, 186 as the anchor) in progress; the day's room $2.8956
+FAILED: acceptance episode 1 not delivered yet (0 of 3; attempts 9 of 12 used): NO PAID LAUNCH TONIGHT: the execution owner's 22:50 ET amendment, H, is not met: A, D and G are done with tests and free proof, but on the fair replay (E) no mode offers build 186's line-up D (its clips run 35.3 s, under the enumerator's 36.7 s floor, which is stricter than the owner's 44.3 s rule); the day's room $2.8956
 
 ## THE AMENDMENT OF 9 Dec 22:50 ET (after the audit /var/tmp/PULSE_AUDIT_GPT_2026-12-09.md, read whole): PLAN AND STATE (written 9 Dec 2026 22:48 ET)
 Where the amendment and the 22:40 ET redesign order differ, the amendment wins. Order of work, each with its tests and
@@ -50,9 +50,49 @@ free proof; no paid attempt before H:
   NOT BUILT tonight: the opener viability before the pick (Grok vision's breaker is open after runaway outputs; the
   qwen fallback is not benchmarked blind as the audit asks). Its cache, when built, is by exact span, sheet hash, crop,
   format and rule version, unknown never a refusal; recorded verdicts count.
-- E THE FAIR REPLAY (baseline ff8e400b vs candidate on time-frozen windows 194/196/197/198, build 186's line-up D
-  (Simply Bitcoin 31185916, Stephan Livera 842e687c, Swan e767562f; seal_20261202T233731Z, 48 h) as the anchor, an
-  empty window): IN PROGRESS. Then F CONTROLS AND FEEDBACK, G MONEY.
+- G MONEY: DONE (pp-m1 6cf5f40b3). No paid step starts that the day's room (the ceiling's own basis) could not carry
+  to the render: before a short-list screen the room must cover $2.00 (a screen $0.20, the editor $0.60, a seal
+  $0.60, the render $0.60, from the records and the stated bounds), before the editor $1.80 (also covering its $1.20
+  reservation), before a seal $1.20; short of that the episode stops before the step (an infrastructure outcome at
+  "spend room", never a refusal). Near the cap ($1.00 of room) the editor's OpenAI call is refused before it is sent
+  and the fallback is not asked (the owner: no failover change). Tests: test_m1_money.py (4), the near-cap case in
+  test_m1_editor_reserve.py. tests/m1 + lock + ruling 105: 261 passed. Vendor dollars per attempted episode (the
+  ceiling's basis): 190-198 as in docs/m1/ACCEPTANCE.md (196 $2.28, 197 $0.38, 198 $2.10); per delivered episode: none
+  delivered; days with zero deliveries: 8 Dec (196, 197) and 9 Dec (198).
+- E THE FAIR REPLAY: RUN (m1/tools/fair_replay.py, pp-m1 4016f1012; outputs
+  /home/ultron/pp_m1_out/replays/20261209_E_fair/score/FAIR_REPLAY.md). A SCORED replay of the short list each mode
+  hands its chooser, each mode on its own code (the baseline: a worktree at ff8e400b7; the candidate: pp-m1 at
+  6cf5f40b3), every input frozen at the window's own clock (refusals only from folders clocked earlier), production's
+  caps, the line-ups labelled from every recorded answer (later ones score, never choose; the chooser is not
+  replayed: the candidate's editor question has no recorded answer, so its choice is UNKNOWN, never a stand-in).
+  17 windows: 194 12/24 h (48, 72 h UNKNOWN: never reached), 196 12-72 h, 197 12/24 h (48, 72 h UNKNOWN), 198 12 h
+  (EMPTY in both: the genuinely empty control) and 24-72 h, 186 48 h rebuilt free at its own clock.
+  * No short list in either mode holds a COMPLETE line-up (every check on record and passed) in any window: the record
+    holds the seal's later checks (out edge, exclusion, visual, hook) only for sealed line-ups.
+  * Line-ups not refused (PARTIAL), baseline / candidate: 194-12h 3/3, 194-24h 6/6, 196-12h 4/4, 196-24h 6/7, 196-48h
+    8/9, 196-72h 8/9, 197-12h 0/0, 197-24h 8/14, 198-24h 4/4, 198-48h 8/17, 198-72h 5/13, 186-48h 22/22; the refused
+    ones shown fall to match (198-72h 27 -> 19). Recovered (in the candidate's list, not refused): 0-13 a window (13 at
+    198-48h and 198-72h); lost: 1 (194-24h), 3 (197-24h), 4 (198-48h), 5 (198-72h), all PARTIAL, displaced by the
+    per-story cap once more line-ups qualify, none refused. Unknowns by cause per window in the report (the seal's later
+    checks first). A list takes 0.3-27 s.
+  * THE ANCHOR: build 186's line-up D (Simply Bitcoin 31185916, Stephan Livera 842e687c, Swan e767562f; COMPLETE on the
+    record) is in NEITHER mode's list at 186's own clock. Its opener is in the pool there and passes the free rules
+    in both roles (a free diagnostic at the frozen clock: diag_186_opener.log), and both supports are enumerated (five
+    quantum stories), but D's clips run 35.28 s (4.9 + 14.72 + 15.66) and m1/lineups.py enumerates only clips of 36.7
+    to 51.5 s (LO_S: the 60 s target less the 14.3 s tail and a 20-word line). Build 186 was hand-built from a
+    manifest with a host bridge line. The owner's length rule (ruling 148 (1), 2 Dec: 44.3-60 s ships with the runtime
+    flag; episode.RUNTIME_FLOOR_S, which the fillers and the selector already use) would ship D (about 49.6 s with the
+    tail). The enumerator's floor is stricter than the owner's rule, in both modes alike: A-D neither lose nor gain D.
+- H THE DECISION: NO PAID LAUNCH TONIGHT. A passes in both trees with lockstep, and D and G leave time and budget for
+  the seal and the render, but the candidate does not preserve build 186's line-up on the fair replay (no mode can
+  offer it), so H's condition is not met. Not launched to have launched.
+- NEXT (free work, no launch before H): (1) the enumerator's floor at the owner's length rule (clips >= RUNTIME_FLOOR_S
+  less the tail, a host line allowed; under 60 s flagged as the owner ruled), its test, every window's enumeration
+  rebuilt at its frozen clock (about 5-12 min each), and E run again with D as the anchor; (2) B's ranking so that a
+  line-up with recorded passing evidence reaches the short list (only answers recorded before the window's clock),
+  then the in-house benchmark once the Heimdall cost question is settled; (3) F's controls (5-10% of low-ranked
+  candidates across bands, channels and roles, drawn before labels, probabilities recorded). Written 23:22 ET.
+
 - H: build 199 (attempt 10 of 12) only after A passes in both trees, the candidate keeps build 186's line-up and the
   corrected cases on the fair replay, and the path leaves time and budget for seal and render. Not to have launched.
 

@@ -79,9 +79,11 @@ cd /home/ultron/worktrees/pp-m1 && python3 -B m1/launch.py episode --build-no <N
 - Tags (local, annotated; never moved): build186b-approved = pp-m1 f1ef2e7b7; build186b-approved-m1-release =
   m1-release 31869f24c. The frozen reference: /home/ultron/pp_reference/build186b_2026-12-03, its RESTORE.md proven
   3 Dec 01:09-01:17 ET (the finals re-rendered byte-identical).
-- Since 8 Dec 23:20 ET the renderer is ONE commit past its tag: m1-release 37a4819b8 (canon.same_words: a written
-  token split or not is the same with digits too: the execution owner's 22:50 ET item 1), decoder_sha fd616d39386c;
-  the builder's canon.py is byte-identical and its lock_precheck.DECODER is fd616d39386c (pp-m1 8a5a4e0fe). The
+- Since 9 Dec 22:45 ET the renderer is TWO commits past its tag: m1-release 37a4819b8 (canon.same_words: a written
+  token split or not is the same with digits too: the execution owner's 8 Dec 22:50 ET item 1) and f43d09c6c (that
+  rule narrowed: with a digit on either side only a split at a digit/letter boundary is the same, '5G rates' is not '5
+  grates': the execution owner's 9 Dec 22:50 ET amendment, A.1), decoder_sha e5b24187c0e6; the builder's canon.py is
+  byte-identical and its lock_precheck.DECODER is e5b24187c0e6 (pp-m1 8a5a4e0fe, then 8fbd9dda9). The
   builder's commits since its tag: the episode mode (m1/) and these pipeline files: lock_precheck.py (the DECODER
   lockstep), canon.py (the same as the release's), model_providers.json (plan_b's vision fallbacks), providers.py (a
   call waits for its own router's breaker trial), context_integrity.py and package.py (a supporting clip's step A
@@ -89,8 +91,10 @@ cd /home/ultron/worktrees/pp-m1 && python3 -B m1/launch.py episode --build-no <N
 - TO UNDO ONLY THE RENDERER CHANGE (both sides at once, or the launcher refuses: the lockstep guard): the renderer to
   its tag, `git -C /home/ultron/worktrees/pp-m1-release branch m1-release-kept-<date> m1-release && git -C
   /home/ultron/worktrees/pp-m1-release switch -C m1-release build186b-approved-m1-release`, and the builder's side
-  reverted, `git -C /home/ultron/worktrees/pp-m1 revert --no-edit 8a5a4e0fe` (canon.py and DECODER back to
-  e72c2b85b4c8, the approved renderer's). The builder's own tag f1ef2e7b7 predates the lockstep fix (its DECODER names
+  reverted, newest first, `git -C /home/ultron/worktrees/pp-m1 revert --no-edit 8fbd9dda9 8a5a4e0fe` (canon.py and
+  DECODER back to e72c2b85b4c8, the approved renderer's; the two tests that pin the sha move back with them). Undoing
+  only the 9 Dec narrowing (f43d09c6c / 8fbd9dda9) would bring back the audit's false pass ('5G rates' = '5 grates'):
+  not a rollback to take. The builder's own tag f1ef2e7b7 predates the lockstep fix (its DECODER names
   the pre-186b decoder 9326604699a7: build 190's failure): a builder rolled back to that tag needs 26c2e13e2's DECODER.
 - To return a branch to its tag, keep the current head first, then switch (RESTORE.md section 3; the launcher runs only
   from a branch head): `git -C /home/ultron/worktrees/pp-m1 branch pp-m1-kept-<date> pp-m1 && git -C
