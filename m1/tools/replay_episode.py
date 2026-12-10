@@ -171,10 +171,12 @@ class Offline:
             old_prompt = open(base + ".prompt.txt", encoding="utf-8").read()
         except (OSError, ValueError):
             return [], []
-        old_lab = {}
-        for m in re.finditer(r'\[(A\d+)\] [^"]*?"([^"]+)"', old_prompt):
-            hit = [k for k, v in cuts.items() if str(v.get("text") or "").startswith(m.group(2)[:80])]
-            if hit:
+        old_lab = {}                                # a label's line: channel, video, age, seconds and its words; two
+        for m in re.finditer(r'\[(A\d+)\] [^\n]*?video (\S+), [^\n]*?, ([\d.]+) s: "([^"]+)"', old_prompt):  # cuts of
+            hit = [k for k, v in cuts.items() if v.get("video") == m.group(2).rstrip(",") and   # one moment share their
+                   abs(float(v.get("s") or 0) - float(m.group(3))) < 0.011 and              # first words: the video
+                   str(v.get("text") or "").startswith(m.group(4)[:80])]                    # and the seconds decide
+            if len(hit) == 1:
                 old_lab[m.group(1)] = hit[0]
         new_lab = {v: k for k, v in labels.items()}
         old_hook = {int(m.group(1)): old_lab.get(m.group(2)) for m in re.finditer(r"#(\d+): (A\d+), then", old_prompt)}
