@@ -16,6 +16,7 @@ rulings 115, 117).
   python3 -B m1/editor.py --lineups L.json --out CHOICES.json [--exclude EXCLUDE.json] [--deadline-at EPOCH]
       [--prompt-only]"""
 import argparse
+import functools
 import hashlib
 import json
 import os
@@ -45,6 +46,7 @@ CAPTION_MAX = 280
 JOINS = ("hook -> clip_01", "clip_01 -> clip_02")      # m1/seal_manifest.JOIN_NAMES of a three-clip line-up
 
 
+@functools.lru_cache(maxsize=65536)
 def words_sha(text):
     """The words a supporting clip is heard after, as a refusal in context is keyed (the execution owner, 9 Dec 2026
     22:50 ET, A.2: "the exact cut, role, predecessor word hash, rule version and reason"): sha256 of the text's canon
