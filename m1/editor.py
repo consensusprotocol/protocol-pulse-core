@@ -223,6 +223,15 @@ def ranked_candidates(lu, exclude=None, per_story=PER_STORY, max_stories=MAX_STO
     return out, cuts, sets, rankpos, without
 
 
+def _merged(screened, enumerated, picks):
+    """A survivor slot's alternates: the screened ones first, then the enumeration's, never a pick, each once."""
+    out = []
+    for y in list(screened or []) + list(enumerated or []):
+        if y not in out and y not in picks:
+            out.append(y)
+    return out
+
+
 def survivor_candidates(lu, survivors, exclude=None):
     """D (the execution owner, 9 Dec 2026 22:50 ET: "the editor's one call on what survives"): the line-ups the screen
     passed before the editor was asked (launch._screen_short_list: every pick PASSED; a slot may hold a cut of the
@@ -240,14 +249,21 @@ def survivor_candidates(lu, survivors, exclude=None):
         for c in st.get("playable") or []:
             cuts.setdefault(c["id"], dict(c, story=sid, headline=st.get("headline")))
             rankpos.setdefault(c["id"], len(rankpos))
+    sets = {(x["story"], x["ids"][0], frozenset(x["ids"][1:])) for x in lu.get("lineups") or []}
+    index, idx = set_index(sets), refused_index(exclude)
     out = []
     for ch in survivors:
         ids = [s_["pick"] for s_ in ch["slots"]]
         if ch.get("story") in series or not ids or any(x not in cuts for x in ids):
             continue
-        alts = {"opener": list(ch["slots"][0].get("alternates") or [])}
+        # build 200 (10 Dec 2026): the screen refuses the alternates it fails, so a survivor can come with none, and
+        # the editor's rule (a slot without an alternate is refused before any paid step) refused its every answer:
+        # each slot keeps its screened alternates first, then the enumeration's (alternates(): never a cut refused in
+        # that role after the clip before it, never the pick's own moment), as the editor-first order always offered
+        enum = alternates(sets, rankpos, ch["story"], ids[0], ids[1:], cuts, idx, index=index)
+        alts = {"opener": _merged(ch["slots"][0].get("alternates"), enum.get("opener"), ids)}
         for s_ in ch["slots"][1:]:
-            alts[s_["pick"]] = list(s_.get("alternates") or [])
+            alts[s_["pick"]] = _merged(s_.get("alternates"), enum.get(s_["pick"]), ids)
         out.append({"n": len(out) + 1, "story": ch["story"], "headline": ch.get("headline") or cuts[ids[0]].get("headline"),
                     "hook": ids[0], "support": ids[1:], "seconds": round(sum(float(cuts[x].get("s") or 0) for x in ids), 2),
                     "oldest_h": max(float(cuts[x].get("age_h") or 0) for x in ids), "no_line_ok": False, "rank": 0,

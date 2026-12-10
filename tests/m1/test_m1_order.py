@@ -195,3 +195,35 @@ class TheBudget(T.TheEpisode):
 
 for _name in [n for n in dir(T.TheEpisode) if n.startswith("test_")]:
     setattr(TheBudget, _name, None)
+
+
+class TheSurvivorsAlternates(unittest.TestCase):
+    """Build 200 (10 Dec 2026, 01:53 ET): both survivors reached the editor with NO alternate in any slot (the screen
+    refused every alternate), and the editor's own rule (a slot without an alternate is refused before any paid step)
+    refused its every answer. Held: a survivor slot keeps its screened alternates first, then the enumeration's (never a
+    cut refused in that role after the clip before it), and the editor's answer for it is usable."""
+
+    def lu(self):
+        return {"clock": "2026-12-10T03:00:00+00:00", "window_h": 24, "tail_s": 14.3, "band": [30.0, 51.5],
+                "lineups": T.enum("S1", ["a", "b", "c"]), "stories": {"S1": {"moments_in_pool": 3, "playable": []}}}
+
+    def test_a_survivor_with_no_screened_alternate_gets_the_enumerations_and_never_a_refused_one(self):
+        surv = [{"story": "S1", "headline": "h", "slots": [{"pick": x, "alternates": []} for x in ("a", "b", "c")]}]
+        cands, *_ = ED.ranked_candidates(self.lu(), {"survivors": surv})
+        self.assertEqual(cands[0]["alts"], {"opener": ["a_alt"], "b": ["b_alt"], "c": ["c_alt"]})
+        ex = {"survivors": surv, "moments": [{"cut": "b_alt", "scope": "any", "check": "the render's lock"}]}
+        cands, *_ = ED.ranked_candidates(self.lu(), ex)
+        self.assertEqual(cands[0]["alts"]["b"], [])                  # a refused cut is never offered
+
+    def test_the_editors_answer_for_it_is_usable(self):
+        surv = [{"story": "S1", "headline": "h", "slots": [{"pick": x, "alternates": []} for x in ("a", "b", "c")]}]
+        lu = self.lu()
+        cands, cuts, sets, rankpos, _ = ED.ranked_candidates(lu, {"survivors": surv})
+        prompt, labels, alts = ED.prompt_of(lu, cands, cuts, rankpos, {"survivors": surv})
+        lab = {v: k for k, v in labels.items()}
+        answer = {"lineup": 1, "order": [lab["b"], lab["c"]], "alternates": {"opener": [], lab["b"]: [], lab["c"]: []},
+                  "closing": ["A closing line long enough to stand here as written."], "title": "t", "caption": "c",
+                  "why": "w", "bridge": None}
+        got, why = ED.check_choice(answer, cands, labels, alts, 24, ED.EDITORS["openai:gpt-6.1-sol"])
+        self.assertIsNotNone(got, why)
+        self.assertTrue(all(s_["alternates"] for s_ in got["slots"]))
