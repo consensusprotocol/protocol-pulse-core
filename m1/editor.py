@@ -34,7 +34,10 @@ EDITORS = {"openai:gpt-6.1-sol": {"by": "GPT-6.1 Sol (openai:gpt-6.1-sol), the e
                                            "when the OpenAI call fails): one model call (m1/editor.py)",
                                      "vendor": "google", "family": "gemini"}}
 ROLE, KIND = "angle_write", "m1_editor"           # the writer's role (its chain is replaced by the editor chain)
-MAX_TOKENS, DEADLINE_S = 16000, 420
+MAX_TOKENS, DEADLINE_S = 6000, 420              # the execution owner, 9 Dec 2026 20:40 ET (item 2, option (b)):
+#   the router reserves a call's upper bound before sending it; at 16000 gpt-6.1-sol's bound was $2.70 and build 197's
+#   24 h call was refused at $2.34 of room. Its answers on record used 1,244-2,347 output tokens, reasoning included
+#   (13 calls, builds 190-197); the fallback's own floor (gemini-2.5-pro min_out 8000) is unchanged
 ATTEMPTS = ((7, EDITOR_CHAIN), (11, EDITOR_CHAIN), (7, FALLBACK_ONLY))   # another seed, then the fallback alone, only
 #   while no answer was usable (an answer that cannot be read or holds no usable choice)
 PER_STORY, MAX_STORIES, ALTS_SHOWN, ALTS_WANTED, MAX_CHOICES = 4, 8, 4, 2, 3
