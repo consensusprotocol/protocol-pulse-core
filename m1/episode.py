@@ -22,11 +22,12 @@ ACCEPTANCE_ORDER = ("PBX 3 Dec 2026 00:59 ET (acceptance, the execution owner's 
                     "consecutive fresh, usable episodes without my intervention in routine editorial or engineering "
                     "decisions; $5 per spend day inclusive of retries; deliver to Telegram for review; do not "
                     "automatically publish")
-ACCEPTANCE_MAX_ATTEMPTS = 12      # the acceptance's own attempts (the m1 campaign had its 14 by 2 Dec 23:55 ET). 9 until
-#   the execution owner, 9 Dec 2026 20:40 ET (item 3): "raise it to 12 as you recorded, with the reason". The reason:
-#   8 of 9 were used with none delivered (builds 190-197), the last two lost to the mode's own defects and the spend
-#   path (196: the screen's lock clustering, the editor's 13-minute prompt; 197: the screen's L-y 4, the editor's
-#   $2.70 reservation), all corrected; one attempt left could not carry the three deliveries the order asks for
+ACCEPTANCE_MAX_ATTEMPTS = 15      # the acceptance's own attempts (the m1 campaign had its 14 by 2 Dec 23:55 ET). 9 until
+#   the execution owner, 9 Dec 2026 20:40 ET (12: 8 of 9 used with none delivered, the last two lost to the mode's own
+#   defects and the spend path); 15 since the execution owner, 10 Dec 2026 02:05 ET, his decision, the owner told:
+#   "since the order of paid steps changed, the failures are the mode's own defects surfacing one stage further each
+#   time (199 at the screen, $0.21; 200 at the editor, $0.51), each corrected and proven, none an editorial refusal;
+#   the $5.00 day and rule G are the real limits"
 ACCEPTANCE_DAY_USD = 5.00         # the owner: "$5 per day, inclusive of retries"
 MAX_SEALS = 4                     # seal attempts inside one episode (each line-up a seal; recorded answers reused)
 MAX_SCREENS = 8                   # shortlist screens inside one episode (the lock and step A only: cheap, then a seal)
