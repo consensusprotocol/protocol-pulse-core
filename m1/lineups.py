@@ -59,11 +59,14 @@ PASSAGE_S = 30.0        # a moment no story holds: the story-held moments of its
 COMMON_FRAC = 0.25      # (a) a term in more than this share of the window's pool moments carries no topic ("bitcoin":
 #   559 of 676 moments at build 186's clock)
 RELATED_W = 12.0        # (a) the shared terms' weight an opener and a supporting clip need (sum of ln(N / df)); at build
-#   186's clock: 300 of 93,935 news-day cross-story pairs; on a sample those at 12-16 all related (quantum, the price
-#   slide), the unrelated ones under it ("rule, change, company" 11.3, "institute, global" 10.3); D's pairs 46.5 and 30.6
+#   186's clock this code relates 2,874 cut pairs (each opener's 60 strongest); sampled, those at 12-16 sit on one news
+#   topic (quantum, the price slide), the prototype's unrelated pairs under it ("rule, change, company" 11.3, "institute,
+#   global" 10.3); D's pairs 46.53 and 30.57, carried by its stories' headlines (its opener shares no word of its own
+#   with either support but "bitcoin", which is pool-common)
 RELATED_MAX = 60        # the supporting clips combined with one opener at most (its strongest): a bound on combinations
-CROSS_MAX = 400         # cross-story line-up keys (an opener and a set of supporting clips) kept a window, ranked: 2010
-#   found at build 186's 48 h clock, against 23,788 one-story line-ups (each key is kept in every play order)
+CROSS_MAX = 400         # cross-story line-up keys (an opener and a set of supporting clips) kept a window, ranked: 1,330
+#   found at build 186's 48 h clock (56,921 at build 196's 48 h, 63,537 at its 72 h), against 23,788 one-story line-ups
+#   at 186 (each key is kept in every play order)
 TOPIC_STOP = frozenset("""a about above across actually after again against ago all almost along already also although
 always am among an and another any anybody anyone anything anyway anyways are aren around as at away back basically be
 became because become becomes been before being below between both but by call called came can cannot cause certain
