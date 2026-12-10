@@ -55,6 +55,17 @@ class TheOrder(T.TheEpisode):
         self.assertIn(["S2", "d", ["e", "f"]], w24["survivors"])
         self.assertNotIn(["S1", "a", ["b", "c"]], fake.excludes[24]["keys"])   # unknown is never a refusal
 
+    def test_a_short_list_left_unanswered_is_an_infrastructure_failure_never_an_abstention(self):
+        """10 Dec 2026: the out edge (Heimdall) and the paid visual check now run in the screen; an outage there leaves
+        every line-up unfinished, and that is never 'no suitable material' (the execution owner's rule E, 9 Dec)."""
+        self.screen_status = {"a": "UNMEASURED", "a_alt": "UNMEASURED"}
+        fake, ep = self.go({24: T.enum("S1", ["a", "b", "c"])}, {})
+        self.assertEqual((self.editor_calls(fake), self.seals), ([], []))
+        self.assertEqual((ep["outcome"], ep["stage"]), (EP.INFRA, "screen (unanswered)"))
+        self.assertIn("for want of answers", ep["why"])
+        w24 = next(x for x in ep["windows"] if x["window_h"] == 24)
+        self.assertEqual([u["key"] for u in w24["unfinished"]], [["S1", "a", ["b", "c"]]])
+
     def test_the_screens_time_budget_stops_the_screen_and_refuses_nothing(self):
         with mock.patch.object(EP, "SCREEN_BUDGET_S", 0):
             fake, ep = self.go({24: T.enum("S1", ["a", "b", "c"])},

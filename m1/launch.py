@@ -895,12 +895,20 @@ def launch_episode(o, build_no, deadline_s, t0=None, episode_no=None, windows=EP
             "no line-up lands the runtime" if not x.get("lineups") else
             f"the editor abstained ({e.get('why')})" if e.get("decision") == "abstain" else
             f"{len([s for s in ep['seals'] if s['window_h'] == x['window_h']])} line-up(s) refused by the checks")))
+    unfinished = [u for x in ep["windows"] for u in (x.get("unfinished") or [])]
     if money:
         _infra(ep, "spend room", money, f"the episode folder {ep_dir}; every recorded answer",
                _resume_episode(build_no))
     elif short and not ep["seals"]:
         _infra(ep, "build share", f"the deadline's build share ran out before a seal: {short}",
                f"the episode folder {ep_dir}", _resume_episode(build_no))
+    elif unfinished and not ep["seals"] and not any(x.get("survivors") for x in ep["windows"]):
+        _infra(ep, "screen (unanswered)",                # the execution owner's rule (9 Dec 22:50 ET, E): never turn
+               f"no line-up reached the editor, and {len(unfinished)} line-up(s) of the short list were left "  # an
+               f"unfinished for want of answers (no answer is never a refusal): " +              # infrastructure
+               "; ".join(f"{u['key'][1][:8]}: {', '.join(u['unanswered'])}" for u in unfinished[:4]),   # outcome into
+               f"the episode folder {ep_dir}; every recorded answer", _resume_episode(build_no))  # a refusal (10 Dec:
+        #   the out edge (Heimdall) and the paid visual check now run in the screen, so an outage there ends here)
     else:
         ep.update(outcome=EP.ABSTENTION, stage="editorial",
                   why="no suitable material passed: " + "; ".join(whys) + (
@@ -1023,8 +1031,23 @@ def _screen_short_list(o, ep, p, build_no, base_id, w, wrec, lj, lu, env, sh_, p
         elif final is None and not str(why).startswith(("the episode's", "m1/write_manifest.py")):
             refused["keys"].append(EP.exclude_key(pre))
             refused["notes"].append(EP.refusal_note(pre, {"stage": "the screen", "why": why}))
+        elif final is not None:                         # unfinished: a pick unanswered (neither survivor nor refusal)
+            wrec.setdefault("unfinished", []).append({"key": EP.exclude_key(pre), "unanswered": _unanswered(
+                ep, w, k, [s_["pick"] for s_ in final["slots"] if s_["pick"] not in passed])})
     wrec["survivors"] = survivors
     return survivors, finals
+
+
+def _unanswered(ep, w, k, picks):
+    """The screen's own words for picks it left UNMEASURED (choice k at w h, its latest screen) -> ["cut: stage: why"]."""
+    d = next((s_.get("dir") for s_ in reversed(ep["screens"]) if s_["window_h"] == w and s_["choice"] == k), None)
+    try:
+        with open(os.path.join(d, "SCREEN.json")) as f:
+            cands = json.load(f).get("candidates") or {}
+    except (OSError, TypeError, ValueError):
+        cands = {}
+    by = {c.get("moment_id"): c for c in cands.values()}
+    return [f"{x[:8]}: {(by.get(x) or {}).get('stage')}: {str((by.get(x) or {}).get('why'))[:120]}" for x in picks]
 
 
 def _screen_choice(o, ep, p, build_no, base_id, w, k, choice, lj, lu, env, sh_, pins, refused):
