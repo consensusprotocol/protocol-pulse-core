@@ -1,4 +1,4 @@
-FAILED: acceptance episode 1 not delivered yet (0 of 3; attempts 10 of 12 used): build 199 INFRASTRUCTURE FAILURE at the screen (00:52 ET): the mode's own defect (D's screen budget cut a screen off and two screens without answers ended the episode); correcting it free; NO relaunch tonight (the execution owner, 00:15 ET); the day's room $2.6856
+FAILED: acceptance episode 1 not delivered yet (0 of 3; attempts 10 of 12 used): build 199 INFRASTRUCTURE FAILURE at the screen (00:52 ET), the mode's own defect, CORRECTED free (pp-m1 75693e3b4: the screen budget only gates starting a screen) and proven on 199's own record; NO relaunch tonight (the execution owner, 00:15 ET); the day's room $2.6856
 
 ## BUILD 199: INFRASTRUCTURE FAILURE AT THE SCREEN, THE MODE'S OWN DEFECT (00:12:51-00:52:31 ET; written 00:53 ET)
 Attempt 10 of 12; 39.5 min; $0.2129 on the ceiling's basis (the day $2.3144 of $5.00, room $2.6856); START 70542,
@@ -10,6 +10,16 @@ two screens without answers ended the episode. CLASS (a), the mode's defect in D
 budget must stop STARTING screens, never cut one off; an unfinished screen is neither a refusal nor the episode's
 failure. Correcting it free with tests and the free replay; no relaunch tonight (the execution owner, 00:15 ET: "On a
 failure: classify, record, no relaunch tonight; free work only"). Details: docs/m1/ACCEPTANCE.md "Build 199".
+CORRECTED (pp-m1 75693e3b4, 01:08 ET): a short-list screen STARTS only while the window's budget lasts, and a started
+screen's deadline is the build share less the editor's and a seal's time (never the budget's end); a screen cut off
+by its deadline (exit 124, no answers) stops the window's screening as unfinished (neither a survivor nor a refusal)
+and the episode goes on; any other screen answering nothing twice is still an infrastructure failure. Tests:
+test_m1_order.TheBudget (3; two fail on the old code); tests/m1 + lock + ruling 105: 279 passed. FREE PROOF on build
+199's own record (/home/ultron/pp_m1_out/replays/20261210_b199_budget_fix, recorded answers only, sockets blocked):
+line-up #1's screen reproduced (6 refused, 4 passed), line-ups #2-6 screened (unrecorded answers UNMEASURED, never
+refused), the stop at 6 screens before the editor held, and the window closed as an editorial abstention, not an
+infrastructure failure. NEXT: no relaunch tonight; the next launch (build 200, attempt 11 of 12) on the owner's word
+or the standing order, inside a spend day's room by G's rule.
 
 ## THE EXECUTION OWNER'S ORDER OF 9 Dec 23:30 ET ((1) the floor, (2) the ranking, (3) the controls): WHERE IT STANDS (written 23:55 ET)
 - ANSWERED (the execution owner, 10 Dec 2026 00:15 ET, written 00:12 ET): "(a). The anchor is 'a complete line-up of
