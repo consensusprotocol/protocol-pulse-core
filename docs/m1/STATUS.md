@@ -38,6 +38,17 @@ BLOCKED: the D20261209 spend ledger is STOPPED since 08:59 ET (an xAI step-A cal
   assertion. (c) tests/m1 rc=0, 270 passed, 20 subtests; the lock suites rc=0, 54 passed. Records:
   /home/ultron/pp_m1_out/replays/20261210_job2_cross/placed/ (README.md, SUMMARY.md, score_AP/, score_BP/,
   MUTATIONS_PLACE.json).
+- MEASURED ON TODAY'S POOL (11:19 ET; free: m1/lineups.py at the 11:14 ET clock with the episode's pins, then the
+  short list as the episode forms it; /home/ultron/pp_m1_out/replays/20261210_job2_cross/placed/live/):
+  - 12 h and 24 h: no line-up at all (only 2 pool moments were published today);
+  - 48 h: 23 line-ups of 6 one-story stories, so 2 story slots were free;
+  - THE CROSS GROUP LISTED NONE. 400 keys were kept: 16 refused by the registry (A.2), and none of the other 384 has an
+    alternate in every slot (257 have no opener alternate, 120 a supporting slot without one, 7 no distinct assignment;
+    WHY_NO_CROSS_48h.json);
+  - the alternates rule, not the placement, decides whether the group adds anything: its alternates come only from its
+    own kept keys (REPORT.md section 11.1 (a) and 11.3);
+  - the remedy the report names (opener alternates from one-story line-ups) is NOT built, under the 10:40 ET order. So
+    expect build 202's list to be the one-story list unless tonight's pool differs.
 - SO BUILD 202 RUNS ON IT at 21:10 ET (after the hand route, if the ledger is not cleared before: the order's rule). D
   (186-48h) is offered but still not short-listed (no opener alternate; short): REPORT.md section 4.3.
 - NOT BUILT (REPORT.md section 11, as written): opener alternates from one-story line-ups, the walk's treatment of short
