@@ -1,4 +1,42 @@
-FAILED: acceptance episode 1 not delivered (0 of 3; attempts 8 of 9 used): build 196 EDITORIAL ABSTENTION (23:15 ET), build 197 INFRASTRUCTURE FAILURE at the editor (23:56 ET: the day's ceiling refused the editor's $2.70 reservation at $2.34 room); no further launch fits the spend day D20261208; next possible at 21:10 ET 9 Dec (build 198)
+READY, NOT YET LAUNCHED: build 198 (acceptance episode 1, attempt 9 of 12; 0 of 3 delivered) launches at 21:10 ET 9 Dec on the new spend day ($5.00); the owner's decisions of 20:37/20:40 ET applied: the editor's reservation $1.20 (was $2.70), the attempt limit 12, the supporting-clip reading on trial with its listing at every delivery
+
+## THE EXECUTION OWNER'S ORDERS OF 9 Dec 20:37 AND 20:40 ET: WHAT WAS DONE, AND THE PLAN (written 9 Dec 2026 20:45 ET)
+- Open item 1 (the supporting-clip reading): ANSWERED. The owner, 20:35 ET: "go with your expertise and careful
+  assement". The reading stands as recorded, ON TRIAL for the first three delivered videos (docs/m1/OWNER_RULES_2026-
+  12-02.md, his words and the time). The trial's listing at every delivery (pp-m1 5f82cdf03): in EPISODE.json
+  ("trial") and in a Telegram message of its own after the first comment (the END card names it), each supporting
+  clip that passed step A ONLY with the preceding words as context (refused alone, the refusal named; or never asked
+  alone), its words and the preceding clip's side by side, the host's bridge line when it sits between them. A
+  delivery where no supporting clip relied on the reading says so. 7 tests.
+- Item 2 (the editor's reservation): option (b), max_tokens 16000 -> 6000 (pp-m1 eb7a07331). THE NEW RESERVATION:
+  $1.1956 on build 197's 24 h prompt (46,691 characters; it was $2.6956 there), $1.2192 on the largest prompt on
+  record (50,478, build 196 48 h), $1.0516 on build 197's 12 h prompt (23,653). That is about 44% of the old figure,
+  not a third: the reservation is (the prompt's characters / 3 as tokens at $15 a million + the output cap at $120 a
+  million) x 1.25; the output part fell from $2.40 to $0.90, the prompt part (about $0.30 on these prompts) is as
+  before. The 13 answers on record used 1,244-2,347 output tokens, reasoning included: 6000 is 2.6 times the largest.
+  The reservation is released when the call answers and the call is settled at its cost ($0.21-0.49 on record). No
+  failover change (gemini-2.5-pro keeps its floor, min_out 8000: $0.12). Test: the real router and spend ceiling at
+  build 197's figures ($2.657 of $5.00), the transport stubbed: the call is now reserved within the room and sent; with
+  the old cap it is refused before any request, in build 197's own words.
+- Item 3 (the attempt limit): 9 -> 12 (pp-m1 6f8e8575e). The reason, in the constant and the commit: 8 of 9 used with
+  none delivered (builds 190-197), the last two lost to the mode's own defects and the spend path (196: the screen's
+  lock clustering, the editor's 13-minute prompt; 197: the screen's L-y 4 across slots, the editor's $2.70
+  reservation), all corrected; one attempt left could not carry the three deliveries. Build 198 is attempt 9 of 12.
+- Item 4: unchanged (the bar as it is; the editor is shown each opener's recorded rating and each cut's verdicts).
+- Tests: tests/m1 + lock + ruling 105: 228 passed (161 + 48 + 19), exit 0. Records: RUNBOOK (each editor call needs
+  about $1.05-1.22 of room when asked), ACCEPTANCE (attempts 8 of 12), OWNER_RULES (the trial): pp-m1 95200106a.
+- The dry run (20:42 ET, the old spend day still running): every precondition PASSES but the spend-day boundary (the
+  run must end inside its spend day: true once the day turns at 21:10) and the three the start creates (the lock and
+  scorer services, the production snapshot); DECODER in lockstep, fd616d39386c both sides; no acceptance-attempt FAIL.
+- THE PLAN: at 21:10 ET (spend day D20261209, $5.00 of room) launch build 198 as acceptance episode 1, the one command:
+  `cd /home/ultron/worktrees/pp-m1 && python3 -B m1/launch.py episode --build-no 198 --episode-no 1 --ceiling-usd 5.00
+  --deadline-s 12600 --telegram`. The overnight order of 8 Dec 19:27 ET stands: on DELIVERED, record it (the trial's
+  listing with it) and launch episode 2, then 3, on different stories, while the day's room covers an episode (each
+  editor call needs about $1.25 of room when it is asked); on a failure, classify each lost line-up ((a) the mode's
+  defect, (b) infrastructure or vendor, (c) a sound refusal), correct (a)/(b) and prove it free with
+  m1/tools/replay_episode.py and a test before relaunching; (c): wait 30-60 min for ingestion. The same failure twice
+  after a correction: stop launching and write the diagnosis at the top of this file. No cap raised, no ledger
+  touched; nothing pushed or published (Telegram review delivery only).
 
 ## MORNING SUMMARY (9 Dec 2026, written 00:05 ET; the night of the execution owner's orders of 19:27 and 22:50 ET)
 DELIVERED: NONE. The acceptance stands at 0 of 3; 8 of its 9 attempts are used. Nothing was published; nothing pushed.
