@@ -1,4 +1,15 @@
-FAILED: acceptance episode 1 not delivered yet (0 of 3; attempts 12 of 15 used): build 201 carried the mode through a full seal, its line-up an EDITORIAL REFUSAL (the opener's out edge; clip 2's lower third in 9:16), then a SPEND-ROOM STOP by rule G, not a defect; the 03:30 ET order's items 1-4 done and proven (the out edge and the visual check now asked in the screen); build 202 (episode 1, attempt 13) launches at 21:10 ET, the new spend day
+FAILED: acceptance episode 1 not delivered yet (0 of 3; attempts 12 of 15 used); JOB 1, the owner's hand route (PBX 10 Dec 07:43 ET), in progress: the line-up chosen by hand (the freeze-Satoshi's-coins debate: Swan Bitcoin, Bankless, Altcoin Daily; a reserve line-up beside it), the blind clips-alone verdict paid first, then build 203 by hand; build 202 (episode 1, attempt 13) still launches at 21:10 ET
+## JOB 1, THE HAND ROUTE (the owner, PBX 10 Dec 2026 07:43 ET; the execution owner's order 07:50 ET), written 08:17 ET
+MONEY, STATED BEFORE THE FIRST PAID CALL: the D20261209 spend day's room on the ceiling's basis is $1.6674 (spent
+$3.3326 of $5.00, nothing held) until 21:10 ET. This route has no screen and no editor call, so rule G's $2.90 is not its
+figure. ONE FULL ATTEMPT = $1.20: the seal $0.60 (one round was $0.197 in build 198; up to three rounds; recorded answers
+reused) and the render $0.60 (its chargeable calls at their stated bounds: an xAI vision call reserved at up to $0.50,
+Scribe $0.012 a minute; the sign-off writer is off). Paid first, as on 2 Dec: the blind clips-alone verdict on the chosen
+line-up (one call, a few cents). The room carries ONE full attempt; the reserve line-up's seal runs only while the room
+still carries a seal and the render ($1.20): `m1/launch.py hand` refuses any seal the room could not carry to the render.
+Numbering: tonight's episode keeps the number the owner gave it (build 202 at 21:10 ET); the hand route launches as
+build 203.
+
 ## MORNING SUMMARY FOR THE OWNER (10 Dec 2026, written 04:36 ET)
 NOTHING DELIVERED: 0 of 3 acceptance episodes; 12 of 15 attempts used; the day's room $1.6674 of $5.00 (no launch before
 the new spend day at 21:10 ET).
