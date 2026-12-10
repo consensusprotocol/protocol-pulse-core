@@ -596,9 +596,15 @@ def why_not_acceptance(c, ceiling_usd):
 def acceptance_claim(build_no):
     """The episode's attempt: ATTEMPT_<spend day>.episode.<build>.json (created atomically like the day's attempt, one a
     build), marked "acceptance" with the owner's order on it and on its campaign entry; why_not_acceptance decides."""
+    _marked_claim(build_no, "episode", why_not_acceptance, {"acceptance": True}, EP.ACCEPTANCE_ORDER)
+
+
+def _marked_claim(build_no, kind, why_not, marks, order):
+    """controls.claim with this launch's own attempt file ATTEMPT_<spend day>.<kind>.<build>.json, `why_not` deciding,
+    and `marks` with the owner's order written on the attempt and on its campaign entry."""
     import controls as CT
-    CT.attempt_path = lambda d, day: os.path.join(d, f"ATTEMPT_{day}.episode.{int(build_no)}.json")
-    CT.why_not = why_not_acceptance
+    CT.attempt_path = lambda d, day: os.path.join(d, f"ATTEMPT_{day}.{kind}.{int(build_no)}.json")
+    CT.why_not = why_not
     orig = CT.claim
 
     def claim(d, build_no_, ceiling_usd, now=None, pid=None):
@@ -606,16 +612,28 @@ def acceptance_claim(build_no):
         lk = CT._locked(d)
         try:
             c = CT._campaign(d)
-            c["attempts"][-1].update(acceptance=True, owner_order=EP.ACCEPTANCE_ORDER)
+            c["attempts"][-1].update(marks, owner_order=order)
             CT._write(os.path.join(d, "CAMPAIGN.json"), c)
             path = CT.attempt_path(d, rec["day"])
             with open(path) as f:
                 got = json.load(f)
-            CT._write(path, dict(got, acceptance=True, owner_order=EP.ACCEPTANCE_ORDER))
+            CT._write(path, dict(got, **marks, owner_order=order))
         finally:
             lk.close()
-        return dict(rec, acceptance=True)
+        return dict(rec, **marks)
     CT.claim = claim
+
+
+def why_not_hand(c, ceiling_usd):
+    """THE HAND ROUTE's campaign rule (the owner, PBX 10 Dec 2026 07:43 ET: "Deliver me a video with this new route"):
+    the campaign's stop after two failures at one stage stands, and a launch's ceiling is at most $5.00 a spend day (the
+    day's one ledger bounds every attempt of that day). Neither the acceptance's attempts (a hand attempt is never
+    marked "acceptance") nor the m1 campaign's 14 of 2 Dec are this route's."""
+    if c.get("stopped"):
+        return f"the campaign is STOPPED ({c['stopped'].get('why')}): only the owner clears it"
+    if float(ceiling_usd) > EP.ACCEPTANCE_DAY_USD + 1e-9:
+        return f"the ceiling ${float(ceiling_usd):.2f} is above ${EP.ACCEPTANCE_DAY_USD:.2f} a spend day"
+    return None
 
 
 def _resume_episode(build_no):
@@ -1145,7 +1163,7 @@ def _render_episode(o, ep, record, d, man, choice, w, sh_, run_name, bid, episod
     pin = f"{d}/{PIN_NAME}"
     run = os.path.basename(d)
     ep.update(manifest=man, seal_dir=d, pin=pin, window_h=w, story=choice.get("headline"), choice=choice)
-    label = EPISODE_LABEL.format(n=ep.get("episode_no") or "")
+    label = ep.get("label") or EPISODE_LABEL.format(n=ep.get("episode_no") or "")
     ep["renders"] = []
     for attempt in (1, 2):
         st = render_deliver(o, record, d, pin, run, sh_, run_name, bid if attempt == 1 else f"{bid}-r{attempt}", w,
@@ -1162,12 +1180,15 @@ def _render_episode(o, ep, record, d, man, choice, w, sh_, run_name, bid, episod
         _delivered_facts(o, ep)
         EP.record_delivered({"build_no": ep["build_no"], "episode_no": ep.get("episode_no"), "pin": pin,
                              "story": ep.get("story"), "run_dir": st["run_dir"], "messages": ep.get("messages"),
-                             "at": datetime.now(timezone.utc).isoformat(timespec="seconds")})
+                             "at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                             **({"route": "hand"} if ep.get("route") == "hand" else {})})
     else:
         rd = st.get("run_dir")
         resume = (f"cd {REPO} && python3 -B m1/launch.py run --build-no {ep['build_no'] + 1} --manifest {man} "
                   f"--window-h {w:g} --deadline-s 3600 --ceiling-usd 5.00 --pin {pin} --owner-override \"<the "
-                  f"owner's words>\" --telegram")
+                  f"owner's words>\" --telegram") if ep.get("route") != "hand" else \
+            (f"cd {REPO} && python3 -B m1/launch.py hand --build-no {ep['build_no'] + 1} --manifest {man} --window-h "
+             f"{w:g} --deadline-s 3600 --ceiling-usd 5.00 --pin {pin} --owner-order \"<the owner's words>\" --telegram")
         if st["stage"] == "delivery":
             resume = (f"the run {rd} is rendered and attested: resend it with the release's telegram.deliver_run "
                       f"(it resumes after the last sent message), as docs/m1/RUNBOOK.md section 7 did for build 189")
@@ -1238,7 +1259,7 @@ def end_episode(o, build_no, day, t0, rc, why):
     ep.setdefault("t0", t0)
     if not ep.get("outcome"):
         _infra(ep, "start" if not ep.get("record") else "episode", why or "an error", "the run log under RUN/logs",
-               _resume_episode(build_no))
+               ep.get("resume_default") or _resume_episode(build_no))
     ep["elapsed_s"] = round(o.clock() - t0, 1)
     try:
         st = SC.peek() if o.dry else SC.status()
@@ -1283,6 +1304,128 @@ def configure_episode(build_no, episode_no, windows):
         launch_episode(o, build_no, deadline_s, t0=t0, episode_no=episode_no, windows=windows)
 
 
+# ── THE HAND ROUTE (the owner, PBX 10 Dec 2026 07:43 ET: "Deliver me a video with this new route you're describing";
+#    the execution owner's Job 1, 07:50 ET): build 186's route, the line-up chosen by the session by hand ──
+
+HAND_NOTE = ("Line-up chosen by the pipeline session by hand (the build 186 route), on the owner's order of 10 Dec "
+             "07:43 ET. Not counted toward the three autonomous episodes.")
+HAND_LABEL = HAND_NOTE + " FOR OWNER REVIEW (pp-m1 / m1-release). Not published anywhere."
+
+
+def _hand_resume(build_no, man, w, pin=None):
+    return (f"cd {REPO} && python3 -B m1/launch.py hand --build-no {build_no + 1} --manifest {man} --window-h {w:g} "
+            f"--deadline-s {3600 if pin else 7200} --ceiling-usd 5.00" + (f" --pin {pin}" if pin else "") +
+            " --owner-order \"<the owner's words>\" --telegram")
+
+
+def launch_hand(o, build_no, deadline_s, manifests, window_h, label=HAND_LABEL, pin=None, t0=None):
+    """THE HAND ROUTE (lean_ops.launch's place in `hand` mode): build 186's route through the episode's own seal,
+    render, delivery and END card. The line-up is the session's hand choice (its manifest, m1/write_manifest.py), then
+    each reserve line-up in turn; no enumeration, no editor, no screen. For each manifest: G first (the day's room must
+    carry a seal and the render, FINISH_USD's two), the seal (m1/seal_manifest.py, every check as it stands; a refused
+    clip falls to its alternate there; an infrastructure failure runs the same manifest once more), and the first
+    SEALED pin the proven way (_render_episode: the render, the fidelity guard, the delivery under `label`; then
+    end_episode: the paste-ready caption, the first comment, the trial's listing, the END card). A manifest the checks
+    refused falls to the next; none sealed: nothing rendered, every refusal named. pin: RESUME the render of an already
+    sealed pin (its M1_PLAN.json beside it), nothing sealed again."""
+    p, t0 = o.p, (o.clock() if t0 is None else t0)
+    sh_ = LO.shares(t0, deadline_s)
+    run_name = f"build{build_no}"
+    stamp = datetime.fromtimestamp(t0, timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    base_id = f"b{build_no}-{stamp}-m1"
+    ep_dir = os.path.join(EP.EP_ROOT, f"hand_b{build_no}_{stamp}")
+    ep = EPISODE
+    capped0, inhouse0 = _ledger()
+    ep.update({"schema": "pp.m1.episode/1", "route": "hand", "note": HAND_NOTE, "label": label,
+               "editor_note": "hand: the pipeline_pp_m1 session (the build 186 route)", "build_no": build_no,
+               "episode_no": None, "t0": t0, "deadline_s": deadline_s, **sh_, "dir": ep_dir,
+               "windows": [{"window_h": window_h}], "seals": [], "outcome": None, "manifests": list(manifests),
+               "ledger_at_start": {"capped": capped0, "inhouse": inhouse0},
+               "resume_default": _hand_resume(build_no, manifests[0], window_h, pin)})
+    o.say(f"HAND ROUTE build {build_no} ({'DRY RUN: nothing is executed' if o.dry else 'live'}): "
+          f"{'the sealed pin ' + pin if pin else 'manifests ' + ', '.join(manifests)}, window {window_h:g} h; its "
+          f"record {ep_dir}/EPISODE.json")
+    if not LO.preconditions(o, run_name, launch=True, t0=t0, deadline_s=deadline_s):
+        if not o.dry:
+            o.say("REFUSED: a precondition failed; nothing was started")
+            _infra(ep, "preflight", "a launch precondition failed (the run log names it)", "nothing was started",
+                   ep["resume_default"])
+            return _ep_finish(o, ep, None)
+        o.say("DRY RUN: a precondition FAILS, so a live launch would be REFUSED here; the commands it would run:")
+    if not o.dry:
+        os.makedirs(ep_dir, exist_ok=True)
+        os.makedirs(p["logs"], exist_ok=True)
+    import spend_ceiling as SC
+    record = {"build_no": build_no, "build_id": base_id, "t0": t0, "deadline_s": deadline_s, **sh_, "stages": {},
+              "ceiling_usd": SC.cap_usd(), "episode": ep_dir, "milestone": 1, "route": "hand"}
+    ep["record"] = record
+    o.window = (t0, None)
+    pins = EP.delivered_pins(LO.DELIVERED, REPO)
+    ep["delivered_pins"] = pins
+    env = build_env(o, p, run_name, window_h)
+    if pin:                                              # RESUME: the sealed pin's render, nothing sealed again
+        d = os.path.dirname(pin)
+        man = manifests[0]
+        with open(man) as f:
+            choice = {"headline": json.load(f)["story"]["headline"]}
+        return _render_episode(o, ep, record, d, man, choice, window_h, sh_, run_name, base_id, None)
+    notes = []
+    for k, man in enumerate(manifests, 1):
+        ok, room, need = _room_to_finish(o, "seal")      # G for this route: a seal and the render (no screen, no editor)
+        if not ok:
+            _infra(ep, "spend room", _money_why("seal", room, need), f"the manifests; the record {ep_dir}",
+                   _hand_resume(build_no, man, window_h))
+            return _ep_finish(o, ep, None)
+        if sh_["build_at"] - o.clock() < EP.SEAL_NEED_S and not o.dry:
+            _infra(ep, "build share", f"{sh_['build_at'] - o.clock():.0f} s left of the build's share (a seal needs "
+                                      f"{EP.SEAL_NEED_S} s)", f"the record {ep_dir}", _hand_resume(build_no, man, window_h))
+            return _ep_finish(o, ep, None)
+        if o.dry:
+            seal_stage(o, p, build_no, base_id, man, sh_, env, delivered=pins)
+            render_deliver(o, record, None, "<the pin>", "<the seal>", sh_, run_name, base_id, window_h, label=label)
+            return _ep_finish(o, ep, None)
+        for attempt in (1, 2):
+            bid = base_id if not ep["seals"] else f"{base_id}-s{len(ep['seals']) + 1}"
+            rc, d, secs = seal_stage(o, p, build_no, bid, man, sh_, env, delivered=pins)
+            res = EP.seal_result(d)
+            kind = EP.classify_seal(res)
+            ep["seals"].append({"build_id": bid, "window_h": window_h, "choice": k, "manifest": man, "exit": rc,
+                                "seconds": secs, "seal_dir": d, "result": res, "kind": kind})
+            record["stages"][f"build_{len(ep['seals'])}"] = {"exit": rc, "seconds": secs, "kind": kind}
+            o.say(f"  the seal {bid} ({os.path.basename(man)}): {kind}: {(res or {}).get('outcome')} at "
+                  f"{(res or {}).get('stage')}: {str((res or {}).get('why'))[:300]}")
+            _ep_save(ep)
+            if kind != "infrastructure" or attempt == 2 or sh_["build_at"] - o.clock() < EP.SEAL_NEED_S:
+                break
+            o.say("  an infrastructure failure at the seal: the same manifest once more (the router serves every "
+                  "recorded paid answer)")
+        if kind == "sealed":
+            with open(man) as f:
+                choice = {"headline": json.load(f)["story"]["headline"]}
+            return _render_episode(o, ep, record, d, man, choice, window_h, sh_, run_name, bid, None)
+        if kind == "infrastructure":
+            stage = (res or {}).get("stage") or "no record"
+            _infra(ep, f"seal ({stage})", f"{(res or {}).get('outcome') or f'exit {rc}'}: "
+                                          f"{(res or {}).get('why') or 'the seal wrote no record'}"[:600],
+                   f"the manifest {man}; the seal folder {d}; every recorded paid answer (the router's replies)",
+                   _hand_resume(build_no, man, window_h))
+            return _ep_finish(o, ep, d)
+        notes.append(f"{os.path.basename(man)}: refused at {(res or {}).get('stage')}: {(res or {}).get('why')}")
+    ep.update(outcome=EP.ABSTENTION, stage="refused by the checks",
+              why="the hand line-up and its reserve were refused by the checks: " + " | ".join(notes)[:1200])
+    return _ep_finish(o, ep, None)
+
+
+def configure_hand(build_no, manifests, window_h, order, label=HAND_LABEL, pin=None):
+    """`hand` mode: lean_ops pointed at milestone 1 (configure), the route's own attempt (marked "hand_route" with the
+    owner's words: why_not_hand), its launch (launch_hand) and the episode's end (end_episode: the END card)."""
+    configure(manifests[0], window_h, pin=pin, label=label)
+    _marked_claim(build_no, "hand", why_not_hand, {"hand_route": True}, order)
+    LO._end = end_episode
+    LO.launch = lambda o, build_no=None, deadline_s=LO.DEADLINE_S, why="", t0=None: \
+        launch_hand(o, build_no, deadline_s, manifests, window_h, label=label, pin=pin, t0=t0)
+
+
 def guard_argv(pid, start, deadline_at):
     """The detached guard's command: THIS entry, so it restores in milestone 1's RUN (lean_ops.guard_cmd would run
     lean_ops.py, whose RUN is another launcher's)."""
@@ -1315,7 +1458,7 @@ def detach_argv(raw):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("what", choices=("run", "episode", "start", "restore", "guard", "snapshot"))
+    ap.add_argument("what", choices=("run", "episode", "hand", "start", "restore", "guard", "snapshot"))
     ap.add_argument("--manifest", default=None)
     ap.add_argument("--window-h", type=float, default=None)
     ap.add_argument("--build-no", type=int, default=None)
@@ -1337,15 +1480,30 @@ def main(argv=None):
     ap.add_argument("--revise-of", default=None, help="with --pin: a REVISION of this delivered run dir (186b)")
     ap.add_argument("--label", default=None, help="the first line of every delivered caption")
     ap.add_argument("--episode-no", type=int, default=None, help="episode: its number in the acceptance (the card)")
+    ap.add_argument("--reserve", action="append", default=[], help="hand: a reserve line-up's manifest, tried when "
+                    "the line-ups before it were refused by the checks (repeatable, in order)")
+    ap.add_argument("--owner-order", default=None, help="hand: the owner's words ordering the hand route (on the "
+                    "attempt)")
     ap.add_argument("--windows", default=",".join(f"{w:g}" for w in EP.WINDOWS),
                     help="episode: the source windows in hours, narrowest first (default 12,24,48,72)")
     raw = list(sys.argv[1:] if argv is None else argv)
     a = ap.parse_args(raw)
-    why = LO.ceiling_from_args(argparse.Namespace(**dict(vars(a), what="run" if a.what == "episode" else a.what)))
+    why = LO.ceiling_from_args(argparse.Namespace(**dict(vars(a), what="run" if a.what in ("episode", "hand") else
+                                                          a.what)))
     if why:
         print(f"REFUSED: {why}")
         return 2
-    if a.what == "run":
+    if a.what == "hand" and not (a.manifest and a.build_no is not None and a.window_h is not None and
+                                 a.ceiling_usd is not None and (a.owner_order or "").strip()):
+        print("REFUSED: hand needs --manifest, --build-no, --window-h, --ceiling-usd and --owner-order (the owner's words)")
+        return 2
+    if (a.reserve or a.owner_order) and a.what != "hand":
+        print("REFUSED: --reserve and --owner-order go with hand")
+        return 2
+    if a.what == "hand" and (a.owner_override or a.revise_of):
+        print("REFUSED: hand takes the owner's words as --owner-order (no --owner-override, no --revise-of)")
+        return 2
+    if a.what in ("run", "hand"):
         if not (a.manifest and a.build_no is not None and a.window_h is not None):
             print("REFUSED: run needs --manifest, --build-no and --window-h")
             return 2
@@ -1359,12 +1517,14 @@ def main(argv=None):
             return 2
         os.environ[WINDOW_ENV] = want
         from m1 import seal_manifest as SM
-        try:
-            SM.read_manifest(a.manifest)
-        except (OSError, ValueError) as e:
-            print(f"REFUSED: the manifest: {type(e).__name__}: {e}")
-            return 2
+        for m_ in [a.manifest, *a.reserve]:
+            try:
+                SM.read_manifest(m_)
+            except (OSError, ValueError) as e:
+                print(f"REFUSED: the manifest {m_}: {type(e).__name__}: {e}")
+                return 2
         a.manifest = os.path.abspath(a.manifest)
+        a.reserve = [os.path.abspath(x) for x in a.reserve]
     windows = None
     if a.what == "episode":                             # the owner, 3 Dec 00:59 ET: the episode chooses its own story
         if a.build_no is None or a.ceiling_usd is None:
@@ -1387,7 +1547,7 @@ def main(argv=None):
             return 2
     if a.pin:
         a.pin = os.path.abspath(a.pin)
-        if a.what != "run" or os.path.basename(a.pin) != PIN_NAME or \
+        if a.what not in ("run", "hand") or os.path.basename(a.pin) != PIN_NAME or \
                 not os.path.isfile(os.path.join(os.path.dirname(a.pin), "M1_PLAN.json")):
             print(f"REFUSED: --pin goes with run and names a sealed {PIN_NAME} with its M1_PLAN.json beside it")
             return 2
@@ -1398,6 +1558,9 @@ def main(argv=None):
             return 2
     if a.what == "episode":
         configure_episode(a.build_no, a.episode_no, windows)
+    elif a.what == "hand":
+        configure_hand(a.build_no, [a.manifest, *a.reserve], a.window_h, a.owner_order.strip(),
+                       label=a.label or HAND_LABEL, pin=a.pin)
     else:
         configure(a.manifest, a.window_h, pin=a.pin, revise_of=a.revise_of, label=a.label)
     o = LO.Ops(a.dry_run)
@@ -1411,12 +1574,12 @@ def main(argv=None):
             print("REFUSED: --owner-override needs --build-no")
             return 2
         owner_override(a.owner_override.strip(), a.build_no)
-    if a.what in ("run", "episode") and not a.dry_run and a.foreground:
+    if a.what in ("run", "episode", "hand") and not a.dry_run and a.foreground:
         os.makedirs(LO.REQUESTS, exist_ok=True)           # this run's own lock-request folder, before the service starts
         ytdlp_shim(LO.paths(M1_RUN))                       # the downloader every namespace finds first, before they start
-    if a.what in ("run", "episode") and ((a.dry_run and a.telegram_test) or (a.telegram and not a.dry_run)):
+    if a.what in ("run", "episode", "hand") and ((a.dry_run and a.telegram_test) or (a.telegram and not a.dry_run)):
         os.environ["PP_LAUNCHER_TELEGRAM"] = "1"          # controls.send refuses without it
-    if a.what == "run":
+    if a.what in ("run", "hand"):
         o.preview = preview(a.manifest) + (a.window_h,)
     elif a.what == "episode":
         o.preview = (f"chosen in this run by the episode's editor (one model call, {' then '.join(ED_CHAIN)} as the "

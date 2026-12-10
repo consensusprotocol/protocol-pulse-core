@@ -70,7 +70,8 @@ def delivered_stories(pins, limit=8):
     episodes first (DELIVERED_FILE: "acceptance", "episode_no", "build_no"; the acceptance needs each of its episodes on
     a different current story, assignment Phase 3), then most recent first, from each delivered pin's own sealed title
     and caption (pins m1 never sealed, lean_ops.DELIVERED's of November, included)."""
-    mine = {e["pin"]: e for e in read_delivered() if e.get("pin")}   # this acceptance's own episodes (its registry)
+    mine = {e["pin"]: e for e in read_delivered() if e.get("pin") and e.get("route") != "hand"}  # this acceptance's
+    #   own episodes (its registry); a hand-route delivery (10 Dec 2026) is delivered, never an acceptance episode
     out = []
     for pth in pins:
         try:
@@ -430,7 +431,8 @@ def trial_messages(ep):
     t = ep.get("trial")
     if not t:
         return []
-    head = (f"TRIAL, delivery {t.get('number')} of {TRIAL_DELIVERIES} (episode {ep.get('episode_no')}, build "
+    head = (f"TRIAL, delivery {t.get('number')} of {TRIAL_DELIVERIES} ("
+            f"{'the hand route' if ep.get('route') == 'hand' else 'episode ' + str(ep.get('episode_no'))}, build "
             f"{ep.get('build_no')}): supporting clips that passed step A ONLY with the preceding words as context")
     if t.get("error"):
         return [head + f"\nThe listing could not be read from the seal's record: {t['error']}. Seal: "
@@ -836,8 +838,9 @@ def et(ts):
 def end_card(ep):
     """The END message of one episode: the outcome (exactly one of three) and, by outcome, what the owner needs."""
     head = f"PULSE CHECK episode{' ' + str(ep['episode_no']) if ep.get('episode_no') else ''} (build {ep['build_no']})" \
-           f": {ep['outcome']}"
-    lines = [head]
+           f": {ep['outcome']}" if ep.get("route") != "hand" else \
+        f"PULSE CHECK by hand, the build 186 route (build {ep['build_no']}): {ep['outcome']}"
+    lines = [head] + ([ep["note"]] if ep.get("route") == "hand" and ep.get("note") else [])
     if ep.get("story"):
         lines.append(f"Story: {ep['story']}")
     if ep.get("channels"):
