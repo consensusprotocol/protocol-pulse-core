@@ -349,14 +349,15 @@ def trial_pairings(seal_dir, pin, root=None):
                 and (c.get("checks") or {}).get("step_a_first")]
         c = next((x for x in slot if x.get("moment_id") == ids[i]), slot[-1] if slot else {})
         a = (c.get("checks") or {}).get("step_a_first") or {}
-        if not a.get("after") or a.get("fails"):
+        if a and (not a.get("after") or a.get("fails")):
             continue                                        # asked alone (passed so), or not passed: not the reading's
         rec = alone.get(ids[i]) or {"passed": [], "refused": []}
-        if rec["passed"]:
+        if a and rec["passed"]:
             continue                                        # it passed alone too: not the reading's
         out.append({"slot": i, "cut": ids[i], "channel": segs[i].get("channel"), "words": segs[i].get("approved_text"),
-                    "alone": ("refused alone: " + "; ".join(f"{w} ({n})" for n, w in rec["refused"])) if rec["refused"]
-                    else "not asked alone in the m1 seal or screen records",
+                    "alone": "the seal's record holds no step-A answer for this slot (listed so it is not missed)"
+                    if not a else ("refused alone: " + "; ".join(f"{w} ({n})" for n, w in rec["refused"]))
+                    if rec["refused"] else "not asked alone in the m1 seal or screen records",
                     "preceding": {"cut": a.get("after"), "channel": segs[i - 1].get("channel"),
                                   "words": segs[i - 1].get("approved_text")},
                     "bridge": br.get("text") if br.get("after_clip") == i - 1 else None})
@@ -376,7 +377,7 @@ def trial_messages(ep):
                        f"{ep.get('seal_dir')}"]
     pairs = t.get("pairings") or []
     if not pairs:
-        return [head + "\nNone: every supporting clip in this video passed step A alone as well (or was asked alone)."]
+        return [head + "\nNone: each supporting clip in this video was asked step A alone, or also passed it alone."]
     blocks = []
     for x in pairs:
         lab = "Clip 1" if x["slot"] == 1 else f"Clip {x['slot']}"

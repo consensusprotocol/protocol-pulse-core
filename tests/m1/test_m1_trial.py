@@ -67,6 +67,14 @@ class TheTrial(unittest.TestCase):
                                                                      "2.0": cand("c4", after="c3")}})
         self.assertEqual([x["cut"] for x in EP.trial_pairings(alone, PIN, self.root)], ["c4"])
 
+    def test_a_slot_without_a_step_a_record_is_listed_not_passed_over(self):
+        bare = self.folder("seal_20261210T040000Z", {"lineups": [{"ids": ["h", "c5", "c6"]}],
+                                                     "candidates": {"0.0": cand("h"), "1.0": {"moment_id": "c5"},
+                                                                    "2.0": cand("c6")}})
+        got = EP.trial_pairings(bare, PIN, self.root)
+        self.assertEqual([(x["cut"], x["alone"][:40]) for x in got],
+                         [("c5", "the seal's record holds no step-A answer")])
+
     def test_the_note_puts_each_pairing_side_by_side_and_never_cuts_one(self):
         ep = {"build_no": 198, "episode_no": 1, "trial": {"number": 1, "pairings": EP.trial_pairings(self.seal, PIN,
                                                                                                      self.root)}}

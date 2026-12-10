@@ -1,6 +1,6 @@
-READY, NOT YET LAUNCHED: build 198 (acceptance episode 1, attempt 9 of 12; 0 of 3 delivered) launches at 21:10 ET 9 Dec on the new spend day ($5.00); the owner's decisions of 20:37/20:40 ET applied: the editor's reservation $1.20 (was $2.70), the attempt limit 12, the supporting-clip reading on trial with its listing at every delivery
+FAILED: acceptance episode 1 not delivered yet (0 of 3; attempts 8 of 12 used): build 198 (episode 1, attempt 9) launches at 21:10 ET 9 Dec on the new spend day ($5.00); the owner's decisions of 20:37/20:40 ET applied (the editor's reservation $1.20, was $2.70; the attempt limit 12; the supporting-clip reading on trial, its listing at every delivery)
 
-## THE EXECUTION OWNER'S ORDERS OF 9 Dec 20:37 AND 20:40 ET: WHAT WAS DONE, AND THE PLAN (written 9 Dec 2026 20:45 ET)
+## THE EXECUTION OWNER'S ORDERS OF 9 Dec 20:37 AND 20:40 ET: WHAT WAS DONE, AND THE PLAN (written 9 Dec 2026 20:43 ET)
 - Open item 1 (the supporting-clip reading): ANSWERED. The owner, 20:35 ET: "go with your expertise and careful
   assement". The reading stands as recorded, ON TRIAL for the first three delivered videos (docs/m1/OWNER_RULES_2026-
   12-02.md, his words and the time). The trial's listing at every delivery (pp-m1 5f82cdf03): in EPISODE.json
