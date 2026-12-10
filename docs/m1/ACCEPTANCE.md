@@ -4,8 +4,8 @@ The owner (PBX, 3 Dec 2026 00:59 ET): "Produce three consecutive fresh, usable e
 intervention in routine editorial or engineering decisions." An INFRASTRUCTURE FAILURE that does not recover inside its
 own run restarts the count; an EDITORIAL ABSTENTION is no delivery and is recorded separately.
 
-Consecutive DELIVERED episodes: 0 of 3 (after build 200; first written at 8 Dec 2026 15:10 ET). The acceptance's
-own attempts: 11 used of 12 (raised from 9 by the execution owner, 9 Dec 2026 20:40 ET; pp-m1 6f8e8575e).
+Consecutive DELIVERED episodes: 0 of 3 (after build 201; first written at 8 Dec 2026 15:10 ET). The acceptance's
+own attempts: 12 used of 15 (raised from 12 by the execution owner, 10 Dec 2026 02:05 ET; pp-m1 3c8bdb4e7).
 
 | Episode | Build | Story | Channels | Outcome | Elapsed | Spend | Flags | Telegram | Commits |
 |---|---|---|---|---|---|---|---|---|---|
@@ -20,6 +20,30 @@ own attempts: 11 used of 12 (raised from 9 by the execution owner, 9 Dec 2026 20
 | 1 (attempt 9) | 198 | 24 h: Quantum and AI cryptography threat rattles Bitcoin; 48 and 72 h: Quantum and AI threats to Bitcoin cryptography; 12 h: none (no line-up lands the runtime) | the 24 h seal: Bloomberg Television, Scott Melker, Yahoo Finance | EDITORIAL ABSTENTION: every line-up fell to a check proper, none to the mode (24 h, sealed: the opener and clip 2 at ruling 93's 9:16 crop, clip 1 at step A REFERENT_OUTSIDE asked after the opener; 48 and 72 h, at the screen: no opener candidate left) | 87.1 min | $2.1015 on the ceiling's basis (the day $2.1044 of $5.00, room $2.8956); $0.0029 in-house | none (no video) | START 70506, END 70537 | ran fa74d7c4a |
 | 1 (attempt 10) | 199 | 24 h: the short list's first two line-ups (screened before the editor, the new order) | none sealed | INFRASTRUCTURE FAILURE at the screen: the mode's own defect (D's screen budget): line-up #2's screen was given the budget's end as its deadline (743 s), cut off by timeout before it wrote its answers, retried with 71 s, and two screens with no answers ended the episode; line-up #1's screen (1,044 s) had refused it (the opener held by the lock; three cuts at step A, one at the second listen) | 39.5 min | $0.2129 on the ceiling's basis (the day $2.3144 of $5.00, room $2.6856); $0.0025 in-house | none (no video) | START 70542, END 70567 | ran ce3874f2c |
 | 1 (attempt 11) | 200 | 24 h: 'Quantum and AI threats to Bitcoin cryptography' (two survivors of the short list's screen) | Scott Melker 167c47af, Bankless 35dbb965, Bitcoin Magazine d38837cd (the editor's choice, not sealed) | INFRASTRUCTURE FAILURE at the editor: the mode's own defect (D): both survivors reached the editor with no alternate in any slot (the screen had refused every alternate), so the editor's rule ('no alternate for every slot') refused its every answer (gpt-6.1-sol twice, gemini-2.5-pro once) | 32.2 min | $0.5100 on the ceiling's basis (the day $2.8244 of $5.00, room $2.1756); $0.0013 in-house | none (no video) | START 70568, END 70573 | ran 3eb9b9287 |
+| 1 (attempt 12) | 201 | 24 h: 'Quantum and AI threats to Bitcoin cryptography' (two survivors of the short list's screen; the editor's choice sealed); 12 h: none (no line-up lands the runtime); 48 h: line-ups only | Scott Melker 167c47af, Bankless 35dbb965, Bitcoin Magazine d38837cd (sealed, refused) | the 24 h line-up an EDITORIAL REFUSAL at the seal's clip checks proper: the opener's out edge (ruling 162 (1): 'the thought runs on past its last word and the clip cannot be extended'; its alternates already refused) and clip 2's lower third in 9:16 (ruling 93: 'LIVE ON BMTV: CONNER BROWN / EXECUTIVE DIRECTOR, FINNEY FOUNDATION ...' cut mid-word); then a SPEND-ROOM STOP at 48 h by rule G (room $1.6716 < $2.00), not a defect (the execution owner, 10 Dec 03:30 ET; the run's own record files it INFRASTRUCTURE FAILURE at 'spend room') | 54.9 min | $0.5040 capped (the editor $0.2728 of it) | none (no video) | START 70601, END 70603 | ran 14d32c165 |
+
+## Build 201: the mode carried cleanly through a full seal; the line-up fell to checks proper (written 10 Dec 2026 03:29 ET)
+- Launched 02:26:12 ET on pp-m1 14d32c165 under the execution owner's word of 02:05 ET; ended 03:21 ET (54.9 min), the
+  launcher restored itself, production as before; Telegram START 70601, END 70603.
+- 12 h: no line-up lands the runtime. 24 h: the short list's screen in rank order: line-up #1 passed (584.5 s, 4 cuts
+  passed), #2 passed (751.8 s; 3 passed, 2 refused): two survivors, as in 200. The editor (OpenAI gpt-6.1-sol, ONE
+  call, $0.2728) chose survivor #1 in its screened order, two alternates a slot, closing line "A useful Bitcoin
+  security debate keeps the scale of the risk in view.", title "Bitcoin's quantum risk is drawing scrutiny".
+- The survivor was screened ONCE MORE (821.6 s; 5 passed, 4 refused) instead of going straight to the seal: its
+  screened opener alternate 4e280eac had been refused by the second survivor's screen, and episode.slots_refused
+  sends a survivor back to the screen when any pick OR alternate is refused since. Not a failure; a redundant screen
+  (time, and any new step-A answers), recorded for correction.
+- The seal (172.2 s): HARD_REJECTED at the clips: the opener 167c47af's OUT EDGE (ruling 162 (1), heimdall
+  qwen3.8-27b@low: "the thought runs on past its last word and the clip cannot be extended (cut inside a sentence, or
+  a window record)": the next sentence "And so ..." delivers the conclusion), no opener alternate left; clip 2
+  d38837cd's VISUAL (ruling 93, xai_vision grok-4.7: "a lower_third the 9:16 crop would cut through mid-word ('LIVE
+  ON BMTV: CONNER BROWN / EXECUTIVE DIRECTOR, FINNEY FOUNDATION ...')"); clip 1 35dbb965 passed. B (the same choice
+  without the refused cuts): choice 2 refused before any seal, its opener having no candidate the checks left.
+- 48 h: the line-ups (free); then rule G: the day's room $1.6716 cannot finish a line-up from the screen on ($2.00).
+- The execution owner (10 Dec 03:30 ET): "the first run the mode carried cleanly from the short list through the
+  screen, the editor and a full seal ... Record it exactly so: the 24 h line-up an editorial refusal, the stop a
+  spend-room stop (not a defect)." The run's own record (EPISODE.json) files the episode INFRASTRUCTURE FAILURE at
+  "spend room", the mode's class for a G stop; it is left as written.
 
 ## Build 200: two survivors, refused by the editor's own alternate rule: the mode's defect (written 10 Dec 2026 01:54 ET)
 Launched 01:21:31 ET on the execution owner's order of 01:25 ET (attempt 11 of 12); every precondition passed. 12 h

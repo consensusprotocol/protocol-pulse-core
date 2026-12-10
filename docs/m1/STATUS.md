@@ -1,4 +1,4 @@
-FAILED: acceptance episode 1 not delivered yet (0 of 3; attempts 12 of 15 used): build 201 (episode 1, attempt 12) LAUNCHED 02:26:11 ET (pid 3093048; log run/logs/run_20261210T072612Z.log) under the execution owner's word of 02:05 ET, its condition met by the free replay of build 200's window (below); the day's room $2.1756, rule G's $2.00 met; running
+FAILED: acceptance episode 1 not delivered yet (0 of 3; attempts 12 of 15 used): build 201 carried the mode cleanly through the screen, the editor and a full seal; its 24 h line-up an EDITORIAL REFUSAL (the opener's out edge; clip 2's lower third in 9:16), then a SPEND-ROOM STOP by rule G at 48 h (room $1.6716), not a defect; no launch before the new spend day (21:10 ET); free work under the execution owner's order of 03:30 ET
 
 ## THE CONDITION FOR ATTEMPT 12, MET (written 02:25 ET)
 - THE FREE REPLAY of build 200's 24 h window on the corrected code (pp-m1 14d32c165; replays/20261210_b200_e2e_replies2;
