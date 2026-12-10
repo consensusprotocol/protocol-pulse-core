@@ -7,6 +7,32 @@ own run restarts the count; an EDITORIAL ABSTENTION is no delivery and is record
 Consecutive DELIVERED episodes: 0 of 3 (after build 201; first written at 8 Dec 2026 15:10 ET). The acceptance's
 own attempts: 12 used of 15 (raised from 12 by the execution owner, 10 Dec 2026 02:05 ET; pp-m1 3c8bdb4e7).
 
+## HAND-ROUTE DELIVERIES (the owner, PBX 10 Dec 2026 07:43 ET; separate from the autonomous count above, which stays 0 of 3)
+The build 186 route with the line-up chosen by the pipeline session by hand (`m1/launch.py hand`, pp-m1 bdd5e230e; the
+record: docs/m1/hand_20261210/). Never an acceptance attempt and never an acceptance episode.
+
+| Build | Line-up | Outcome | Elapsed | Spend | Telegram |
+|---|---|---|---|---|---|
+| 203 (10 Dec, 08:35 ET) | the freeze of Bitcoin's old coins against a quantum thief: Swan Bitcoin, Bankless, Altcoin Daily (cross-story; 48 h) | INFRASTRUCTURE FAILURE at the seal's lock: the day's ledger STOPPED at 08:59 ET by an abandoned xAI step-A call (deepseek 503, then xAI past 96 s); nothing delivered | 36.4 min | $0.0968 capped in the run; before it $0.0270 for the blind clips-alone verdicts and about $0.008 for two Heimdall probes | START 70666, END 70668 |
+
+### Build 203, what each check said (written 09:12 ET, from seal_20261210T133527Z/M1_RECORD.json)
+- Paid first (08:18-08:25 ET, $0.0270): the blind clips-alone verdict refused the first ordering (no through-line: 'no
+  link from coin freezing to quantum qubits') and passed the sealed one (clips 4 and 3, no join flagged).
+- Round 0: the lock passed the opener and clip 1 (no_difference) and HELD clip 2, Altcoin Daily's two-sentence part
+  0add4dfb (ruling 162 (1): in the audio the speaker runs on past 'crypto,'; the transcript had a full stop there).
+- Round 1 (clip 2 -> Simply Bitcoin 2ffac6dd): the opener c1de0bd4 passed step A, the out edge, the exclusion and the
+  visual check and was REFUSED by the calibrated hook bar (scroll 2, alone 2, setup 3: 'too technical, assumes context on
+  freeze'); clip 1 (Bankless 38225670, Michael Saylor wants the old coins frozen) was UNMEASURED: step A's verdict had no
+  answer (Heimdall's deepseek HTTP 503, then xAI past its 96.5 s deadline): ruling 102 held it; that abandoned xAI call
+  STOPPED the day's ledger (R1); 2ffac6dd was REFUSED by step A after clip 1 (NOT_OWN_SINCERE, REFERENT_OUTSIDE: it reports
+  the NSA debrief's view).
+- Round 2, the last of the owner's two (Swan 2ad87158, Pompliano 001d5223, TFTC 7a8ea45f): its lock's Scribe calls were
+  refused by the stopped ledger: INDETERMINATE at the lock; the one retry the same; the reserve line-up was not tried (an
+  infrastructure failure never moves to the reserve). Restore: PRODUCTION AS BEFORE.
+- Learned for the next choice: an opener must stand alone for a stranger (the hook bar's 'alone' is 4); a supporting
+  clip must be the speaker's own claim, not a report of someone else's view; a part must end where the speaker's
+  sentence ends IN THE AUDIO.
+
 | Episode | Build | Story | Channels | Outcome | Elapsed | Spend | Flags | Telegram | Commits |
 |---|---|---|---|---|---|---|---|---|---|
 | 1 (attempt 1) | 190 | Experts say Bitcoin's cryptography is not broken (12 h) | Strategy (MicroStrategy), Swan Bitcoin, Yahoo Finance | INFRASTRUCTURE FAILURE at the seal (lock): the builder's lock pre-check DECODER still named the pre-186b decoder 9326604699a7 while the lock service filed its answers under e72c2b85b4c8, so the seal read no answer in 1216 s; stopped by the execution owner (SIGTERM, restored) | 24.8 min | $0.2608 capped; $0.0000 in-house | none (no video) | START 68792, END 68793 | ran 0a54ec645; fixed 26c2e13e2; guarded 491c88311 |

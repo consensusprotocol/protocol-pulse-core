@@ -1,4 +1,21 @@
-FAILED: acceptance episode 1 not delivered yet (0 of 3; attempts 12 of 15 used); JOB 1, the owner's hand route (PBX 10 Dec 07:43 ET), in progress: the line-up chosen by hand (the freeze-Satoshi's-coins debate: Swan Bitcoin, Bankless, Altcoin Daily; a reserve line-up beside it), the blind clips-alone verdict paid first, then build 203 by hand; build 202 (episode 1, attempt 13) still launches at 21:10 ET
+BLOCKED: the D20261209 spend ledger is STOPPED since 08:59 ET (an xAI step-A call of build 203's seal was abandoned at its 96.5 s deadline; its late answer is now booked at xAI's own figure, nothing held): ONLY THE OWNER CLEARS IT (spend_ceiling.clear_stop). Build 203 (the owner's hand route) ended INFRASTRUCTURE FAILURE at the seal's lock, nothing delivered; the acceptance 0 of 3 (12 of 15 attempts); without the clear the hand route runs right after 21:10 ET on the new day's ledger, ahead of build 202 (episode 1)
+## BLOCKED AT 09:12 ET: THE SPEND LEDGER IS STOPPED (the owner's step to clear)
+- What: /home/ultron/pp_spend/SPEND_D20261209.json carries stop {why: 'a xai:grok-4.20-0309-reasoning call was
+  abandoned at its 96.5 s deadline (context_verdict): its cost is unknown', at 2026-12-10T13:59:08Z (08:59 ET), key
+  4122027:328fc398b8}. The call was step A's first family on clip 1 (Bankless 38225670, asked after the opener) in build
+  203's seal: Heimdall's deepseek answered HTTP 503, then xAI gave no answer inside 96 s (ruling 102: the clip HELD,
+  unmeasured, never refused). Rule R1 keeps an abandoned capped call's reservation counted and stops the ledger.
+- Its cost is known now: the late answer arrived and settled the kept reservation at xAI's own reported figure (xAI's
+  61 calls of the day all carry a reported cost; nothing is held). The day: $3.4643 of $5.00 spent, room $1.5357.
+- The effect: every paid call refused since 08:59 ET; build 203's round-2 lock (its Scribe) was refused, so its seal
+  ended INDETERMINATE at the lock twice (the one retry), not on any check.
+- THE CLEAR (spend_ceiling.clear_stop's own words: 'the owner's step, never a program's'), for the owner to run or to
+  order: `cd /home/ultron/worktrees/pp-m1 && python3 -B -c "import sys; sys.path[:0]=['pipeline']; import
+  spend_ceiling as SC; SC.clear_stop('<the owner>', 'build 203: the abandoned xAI context_verdict call of 08:59 ET
+  answered late and is booked at its reported cost; nothing held', path='/home/ultron/pp_spend/SPEND_D20261209.json')"`.
+- Without it: Job 2 continues (free); the hand route's next attempt runs right after 21:10 ET on the new spend day's
+  ledger, ahead of build 202 (the order's own rule for a day that cannot carry an attempt).
+
 ## JOB 1, THE HAND ROUTE (the owner, PBX 10 Dec 2026 07:43 ET; the execution owner's order 07:50 ET), written 08:17 ET
 MONEY, STATED BEFORE THE FIRST PAID CALL: the D20261209 spend day's room on the ceiling's basis is $1.6674 (spent
 $3.3326 of $5.00, nothing held) until 21:10 ET. This route has no screen and no editor call, so rule G's $2.90 is not its
