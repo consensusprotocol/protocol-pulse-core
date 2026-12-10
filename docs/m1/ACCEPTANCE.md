@@ -4,8 +4,8 @@ The owner (PBX, 3 Dec 2026 00:59 ET): "Produce three consecutive fresh, usable e
 intervention in routine editorial or engineering decisions." An INFRASTRUCTURE FAILURE that does not recover inside its
 own run restarts the count; an EDITORIAL ABSTENTION is no delivery and is recorded separately.
 
-Consecutive DELIVERED episodes: 0 of 3 (after build 197; first written at 8 Dec 2026 15:10 ET). The acceptance's
-own attempts: 8 used of 12 (raised from 9 by the execution owner, 9 Dec 2026 20:40 ET; pp-m1 6f8e8575e).
+Consecutive DELIVERED episodes: 0 of 3 (after build 198; first written at 8 Dec 2026 15:10 ET). The acceptance's
+own attempts: 9 used of 12 (raised from 9 by the execution owner, 9 Dec 2026 20:40 ET; pp-m1 6f8e8575e).
 
 | Episode | Build | Story | Channels | Outcome | Elapsed | Spend | Flags | Telegram | Commits |
 |---|---|---|---|---|---|---|---|---|---|
@@ -17,6 +17,37 @@ own attempts: 8 used of 12 (raised from 9 by the execution owner, 9 Dec 2026 20:
 | 1 (attempt 6) | 195 | none (stopped in the free enumeration) | none | STOPPED by the execution owner for spend room (SIGTERM 17:18:36 ET); not an editorial result; restored, production as before | 1.7 min | $0.0000 | none (no video) | START 70128, END 70129 | ran 569884a5d |
 | 1 (attempt 7) | 196 | 12 h and 24 h: Bitcoin cryptography under AI and quantum threat; 48 h: Developers and industry rally to fix quantum threat; 72 h: AI and quantum threats to Bitcoin encryption | the 12 h seal: Simply Bitcoin, Bitcoin Magazine, Swan Bitcoin; the 72 h seal: CoinDesk, Anthony Pompliano, Simply Bitcoin | EDITORIAL ABSTENTION: four line-ups, each lost at its deciding slot to a check proper (below); two defects of the mode found on the way and corrected, neither the cause of a loss | 124.3 min | $2.2811 on the ceiling's basis (reported + unreported; reconciled in STATUS); $0.0049 in-house | none (no video) | START 70178, END 70229 | ran c3a9d8f99; corrected d40fd8ee4, 9bf44578b; the owner's 22:50 ET items 114581e7e, 8a5a4e0fe and m1-release 37a4819b8 |
 | 1 (attempt 8) | 197 | 12 h: Bitcoin developers accelerate post-quantum security upgrades; 24 h: none judged | the 12 h seal: Bitcoin Magazine, Bitcoin Magazine (one video), Altcoin Daily | INFRASTRUCTURE FAILURE at the editor (24 h): the day's ceiling refused the editor's call before it was sent (spend $2.66 + its upper bound $2.70 > $5.00); the 12 h line-up was lost to the mode's own defect (the screen paired two cuts of one video; the seal refused it at L-y 4, free; corrected 04621ea94) | 26.6 min | $0.3759 on the ceiling's basis (the day $2.6570); $0.0002 in-house | none (no video) | START 70230, END 70232 | ran 0ab2a4bf2; corrected 04621ea94 |
+| 1 (attempt 9) | 198 | 24 h: Quantum and AI cryptography threat rattles Bitcoin; 48 and 72 h: Quantum and AI threats to Bitcoin cryptography; 12 h: none (no line-up lands the runtime) | the 24 h seal: Bloomberg Television, Scott Melker, Yahoo Finance | EDITORIAL ABSTENTION: every line-up fell to a check proper, none to the mode (24 h, sealed: the opener and clip 2 at ruling 93's 9:16 crop, clip 1 at step A REFERENT_OUTSIDE asked after the opener; 48 and 72 h, at the screen: no opener candidate left) | 87.1 min | $2.1015 on the ceiling's basis (the day $2.1044 of $5.00, room $2.8956); $0.0029 in-house | none (no video) | START 70506, END 70537 | ran fa74d7c4a |
+
+## Build 198: the line-ups and why each fell (from its seal and screen records; written 9 Dec 2026 22:39 ET)
+Launched 21:10:33 ET on the new spend day (D20261209, $5.00); every precondition passed; the Heimdall health read
+plan_b and ruling 87's probe (free) brought it to heimdall_first. The editor answered all three windows it reached
+under the new cap (24 h $0.3773, 48 h $0.4424, 72 h $0.5531; each reserved about $1.2 before it was sent, at the old
+cap $2.70). Every lost line-up fell to a check proper (class (c)); no defect of the mode surfaced:
+- 12 h: no line-up lands the runtime (free; the pool too thin at 12 h).
+- 24 h, "Quantum and AI cryptography threat rattles Bitcoin" (the editor's one choice). The screen (1,052 s): the
+  opener pick 348248330 and the alternate c9581ed0 refused at step A (judged alone, as an opener is), Bloomberg
+  Television 64375f0a passed; clip 1's pick 47da84be not cuttable (the second listen), its alternate Scott Melker
+  2c5c3b2b passed (asked after the screen's slot-0 pick); clip 2 Yahoo Finance 9d443ea7 passed; two alternates held by
+  the lock. THE SEAL (312 s) asked all three, each after the clip actually before it, and refused all three: the opener
+  Bloomberg 64375f0a at ruling 93 (the 9:16 crop would cut two lower thirds mid-word: 'RBNZ RESUMES RATE-HIKES',
+  'CRYPTOGRAPHY BREAKING BAD?'; xai_vision grok-4.7); clip 1 Scott Melker 2c5c3b2b at step A REFERENT_OUTSIDE asked
+  after the opener (the reading applied: the opener's words do not supply what "this" refers to); clip 2 Yahoo
+  Finance 9d443ea7 at ruling 93 (the 'yahoo/finance' bug cut mid-word; heimdall qwen vision). Re-screened free: no
+  opener candidate left.
+- 48 h, "Quantum and AI threats to Bitcoin cryptography". The screen (1,036 s): the opener slot emptied: Simply
+  Bitcoin 42651be3 held by the render's lock (ruling 143 (3): the two audio readings disagree on ['ok', 'okay'], which
+  ruling 143 (1) counts as material because "OK" written in capitals reads as a ticker; the rule is conservative by
+  design and was not changed: recorded for the owner), Bitcoin Magazine 0a6fbfcc at step A NOT_OWN_SINCERE, Simply
+  Bitcoin a19d0f65 held at ruling 162 (1) (it ends mid-sentence, 'okay'). The supporting slots had survivors (Fox
+  Business bacd6922, Scott Melker 167c47af, Bitcoin Magazine d38837cd and c9581ed0: the last refused at 24 h as an
+  opener only, passed here as a supporting clip: the 22:50 ET scoping live).
+- 72 h, the same story. The screen (754 s): the opener slot emptied: Bitcoin Magazine 5716f33c at step A
+  REFERENT_OUTSIDE (alone), Bankless d123fd20 held by the lock (['sha', 'shaw']: two different words), Scott Melker
+  618d1030 held at ruling 162 (1) (ends mid-sentence, 'technology'). Survivors in the supporting slots (Simply Bitcoin
+  2ffac6dd, Scott Melker aaf7e0d9 and 4e280eac, Bankless 35dbb965); Fox Business bacd6922 refused NOT_OWN_SINCERE.
+- The trial (the supporting-clip reading): no delivery, so no listing. Live evidence: Scott Melker 2c5c3b2b passed
+  step A after one opener (the screen's) and was refused after another (the seal's): the check reads the words before.
 
 ## Build 197: what happened (from its records)
 - 12 h, Bitcoin developers accelerate post-quantum security upgrades (Anthony Pompliano, Swan Bitcoin, Altcoin Daily;

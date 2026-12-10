@@ -1,18 +1,26 @@
-FAILED: acceptance episode 1 not delivered yet (0 of 3): build 198 (episode 1, attempt 9 of 12) RUNNING since 21:10:33 ET on the new spend day D20261209 ($5.00 of room at its start; Telegram START 70506); the owner's decisions of 20:37/20:40 ET applied (the editor's reservation $1.20, was $2.70; the attempt limit 12; the supporting-clip reading on trial, its listing at every delivery)
+FAILED: acceptance episode 1 not delivered yet (0 of 3; attempts 9 of 12 used): build 198 EDITORIAL ABSTENTION (22:37 ET; every lost line-up a check proper; $2.1044 of the day's $5.00, room $2.8956); NO relaunch on the old order (the execution owner, 22:40 ET): building the free pre-screen (judgment before money); build 199 only when it is proven free and the room covers it
 
-## BUILD 198 SO FAR (written 9 Dec 2026 21:42 ET)
-LAUNCHED 21:10:33 ET: build 198, acceptance episode 1, attempt 9 of 12 (the one command, --ceiling-usd 5.00); the
-claim ATTEMPT_2026-12-09.episode.198.json; Telegram START 70506; spend day D20261209 initialized at $5.0000 of room.
-Every launch precondition PASSED (decoder fd616d39386c both sides; production undisturbed). The Heimdall health read
-plan_b; ruling 87's probe (free, 3 rounds) brought it to heimdall_first.
-- 12 h: no line-up lands the runtime: the next window (free).
-- 24 h: 8,898 line-ups over 6 stories; the editor (gpt-6.1-sol) answered in 72.2 s for $0.3773, reserved under the new
-  cap (item 2 working live: at the old cap this call reserved $2.70). Its choice: "Quantum and AI cryptography threat
-  rattles Bitcoin" (title "Bitcoin weighs its response to cryptography risks"). The screen (1,052 s): the opener pick
-  348248330 refused at step A (first family; asked alone, as the opener always is), its alternate Bloomberg Television
-  64375f0a passed; clip 1's pick 47da84be refused at the second listen, its alternate Scott Melker 2c5c3b2b passed;
-  clip 2 Yahoo Finance 9d443ea7 passed; two alternates held by the render's lock. The seal of that line-up (36.04 s of
-  clips, so the length will be flagged under 60 s, never stopped) started 21:39:50 ET.
+## THE EXECUTION OWNER'S ORDER OF 9 Dec 22:40 ET (JUDGMENT BEFORE MONEY): WHERE IT STANDS (written 9 Dec 2026 22:39 ET)
+The owner's words (22:09 and 22:17 ET): "just do whatever ... needs to be done in order for me to be able to prompt
+ultron and it produce a video on our own system"; on a free pre-screen of the whole pool on the in-house models: "i
+like it". A change of ORDER inside the episode, not of any check: (1) a free pool pre-screen on the in-house
+back-ends (a rough step A, a hook pre-rating, the free checks already in the code), cached per moment; (2) opener
+viability (ruling 93's 9:16 crop) known per video and time region before any pick; (3) the editor shown only a short
+ranked list of survivors (in-house shadow answers recorded beside it, never used); (4) the seal exactly as it stands;
+(5) every paid verdict written beside the cut's pre-screen score, the agreement in the END summary. Proven free
+before any paid launch; one launch tonight only if the proof holds and the room ($2.8956) covers the episode.
+STATE: building (nothing launched since build 198).
+
+## BUILD 198: EDITORIAL ABSTENTION (21:10:33-22:37:41 ET; written 22:39 ET)
+Attempt 9 of 12; 87.1 min; $2.1015 on the ceiling's basis (the day $2.1044 of $5.00: $0.4622 vendor-reported +
+$1.6422 unreported estimates; room $2.8956), $0.0029 in-house; Telegram START 70506, END 70537; restored by itself
+(the guard: nothing to do). The editor answered at 24, 48 and 72 h under the new cap ($0.3773, $0.4424, $0.5531).
+Every lost line-up fell to a check proper (class (c)), none to the mode: 24 h sealed and refused (the opener Bloomberg
+and clip 2 Yahoo Finance at ruling 93's 9:16 crop; clip 1 Scott Melker at step A REFERENT_OUTSIDE asked after the
+opener); 48 and 72 h emptied at the screen's opener slot (lock holds on ['ok','okay'] and ['sha','shaw'], step A
+NOT_OWN_SINCERE and REFERENT_OUTSIDE judged alone, ruling 162 (1) mid-sentence ends). Details: docs/m1/ACCEPTANCE.md
+"Build 198". The 'ok'/'okay' hold: ruling 143 (1) counts "OK" in capitals as a ticker (conservative by design); not
+changed, recorded for the owner.
 
 ## THE EXECUTION OWNER'S ORDERS OF 9 Dec 20:37 AND 20:40 ET: WHAT WAS DONE, AND THE PLAN (written 9 Dec 2026 20:43 ET)
 - Open item 1 (the supporting-clip reading): ANSWERED. The owner, 20:35 ET: "go with your expertise and careful
