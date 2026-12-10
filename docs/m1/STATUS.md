@@ -1,4 +1,47 @@
-FAILED: acceptance episode 1 not delivered yet (0 of 3; attempts 9 of 12 used): NO PAID LAUNCH TONIGHT: the execution owner's 22:50 ET amendment, H, is not met: A, D and G are done with tests and free proof, but on the fair replay (E) no mode offers build 186's line-up D (its clips run 35.3 s, under the enumerator's 36.7 s floor, which is stricter than the owner's 44.3 s rule); the day's room $2.8956
+FAILED: acceptance episode 1 not delivered yet (0 of 3; attempts 9 of 12 used): NO PAID LAUNCH: H's anchor cannot be met as written: build 186's line-up D crosses stories (its opener is in no story of the pool at 186's clock) and the episode mode builds line-ups inside one story; the owner's decision is needed; (1)-(3) done, free; the day's room $2.8956
+
+## THE EXECUTION OWNER'S ORDER OF 9 Dec 23:30 ET ((1) the floor, (2) the ranking, (3) the controls): WHERE IT STANDS (written 23:55 ET)
+- QUESTION FOR THE OWNER (H cannot be met as written): build 186's line-up D (Simply Bitcoin 31185916 / Stephan
+  Livera 842e687c / Swan e767562f) CROSSES STORIES. At 186's own clock its opener's moment (ledger 589501bf) is in
+  the pool but in NO story of the 48 h story files; its two supports sit together in four quantum stories (Livera's in
+  a fifth too). The episode mode builds every line-up inside one story, so it can never offer D, at any floor, in
+  either mode; 186 was hand-built across the pool. Free diagnostics: /home/ultron/pp_m1_out/replays/20261209_E_fair/
+  diag_186_opener.log, diag_186_story.log. The closest the candidate offers at 186's window is a COMPLETE line-up
+  (every check on record and passed) of D's two supports with another opener of D's opener's own video (Simply
+  Bitcoin 0bfe80ed, 63.7-71.6 s of XqjS9fGZz2c: "The low in Bitcoin came days before Elon's replies to an AI threat
+  about cracking encryption. The selling came first, the story came second."), in two stories; the baseline offers no
+  complete line-up there. Either (a) the anchor is "a complete line-up of D's material" and the candidate meets it,
+  or (b) a line-up may take a clip from outside its story (a change of the mode's editorial unit: not made). No paid
+  launch until the owner says which.
+- (1) THE FLOOR: DONE (pp-m1 acfe08b38). m1/lineups.py enumerates clips at or above RUNTIME_FLOOR_S less the tail
+  (30.0 s; one definition with m1/episode), and flags a line-up under 36.7 s (short_flag: under 60 s even with the
+  longest host line). Every recorded window rebuilt free at its own frozen clock (only the clock frozen; the delivered
+  pins as they stood): /home/ultron/pp_m1_out/replays/20261209_E2_floor (GAINS.json). Line-ups, recorded (old floor)
+  -> rebuilt (owner's floor), every recorded one kept but 2 at 196-48h/72h: 194-12h 16,816 -> 42,399; 194-24h 19,094
+  -> 130,103 (34,224 of them from three stories the decision did not have: pool drift, filtered out); 196-12h 364 ->
+  867; 196-24h 37,951 -> 84,958; 196-48h 67,623 -> 149,017; 196-72h 67,723 -> 149,212; 197-12h 1,502 -> 3,053; 197-24h
+  55,637 -> 119,240; 198-24h 18,559 -> 35,493; 198-48h 38,289 -> 76,192; 198-72h 52,626 -> 110,651; 186-48h (no record)
+  4,706 at the old floor -> 11,894. BUILD 198'S 12 h WINDOW WAS NOT EMPTY BECAUSE OF THE OLD FLOOR: it is empty at the
+  owner's floor too (12 stories, no line-up of 30 s).
+- (2) THE RANKING: DONE (pp-m1 cd0b01695). editor.ranked_candidates puts first the stories with a recorded-pass
+  line-up and, in each story, the line-ups with the most recorded passes (editor.evidence_score: each exact cut's
+  passed checks in its role, after its own predecessor), from every m1 seal and screen record clocked before the
+  decision (episode.recorded_evidence; the launcher joins each new screen and seal). It orders, it never removes.
+- (3) THE CONTROLS: DONE (pp-m1 11e9638f7). editor.control_sample draws 7 % (at most 40) of the line-ups the short
+  list leaves out, in strata of evidence band, opener channel and story, by a hash of (seed, key): frozen before any
+  label, each probability recorded (a small stratum still has a draw); the launcher records them per window; labels
+  come from recorded answers only (no paid label).
+- THE FAIR REPLAY AGAIN (baseline: the recorded old-floor enumerations, code ff8e400b7; candidate: the rebuilt
+  owner's-floor enumerations kept drift-free, code at cd0b01695+): score/FAIR_REPLAY.md in the folder above.
+  Non-refused line-ups in the list, baseline / candidate: 194-12h 3/4, 194-24h 6/11, 196-12h 4/4, 196-24h 6/15,
+  196-48h 8/16, 196-72h 8/11, 197-12h 0/2, 197-24h 8/24, 198-24h 4/7, 198-48h 8/13, 198-72h 5/21, 186-48h 22/28; a
+  COMPLETE line-up only at 186-48h, in the candidate's list alone (2, see above). Controls labelled: an estimated
+  114-529 viable line-ups a window lie below the list (each 1/p). 198-12h EMPTY in both; 194/197 48-72 h UNKNOWN.
+- FOUND AND FIXED BY THE FREE END-TO-END REPLAY of build 198's 24 h window on the new order (before any money):
+  every short-list screen manifest failed (write_manifest needs window_h and an editor record), so no screen ran and
+  the window passed as "nothing survived": an episode would have abstained on the mode's own defect (pp-m1 d08096e2e:
+  the choice carries them, naming no editor; a writer's failure is now an infrastructure failure; a test runs the real
+  writer); the replay tool now runs under the launch's $5.00 ceiling (e2ed63b11).
 
 ## THE AMENDMENT OF 9 Dec 22:50 ET (after the audit /var/tmp/PULSE_AUDIT_GPT_2026-12-09.md, read whole): PLAN AND STATE (written 9 Dec 2026 22:48 ET)
 Where the amendment and the 22:40 ET redesign order differ, the amendment wins. Order of work, each with its tests and
