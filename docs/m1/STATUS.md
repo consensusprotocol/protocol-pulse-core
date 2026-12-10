@@ -1,4 +1,31 @@
-FAILED: acceptance episode 1 not delivered yet (0 of 3; attempts 11 of 15 used): build 200 INFRASTRUCTURE FAILURE at the editor (01:53 ET), the mode's own defect, corrected (7a2b5ff7b, b1b711005); attempt 12 (build 201) waits on the free replay of 200's window with the editor's recorded replies (the execution owner, 02:05 ET); the day's room $2.1756
+FAILED: acceptance episode 1 not delivered yet (0 of 3; attempts 12 of 15 used): build 201 (episode 1, attempt 12) LAUNCHED 02:26:11 ET (pid 3093048; log run/logs/run_20261210T072612Z.log) under the execution owner's word of 02:05 ET, its condition met by the free replay of build 200's window (below); the day's room $2.1756, rule G's $2.00 met; running
+
+## THE CONDITION FOR ATTEMPT 12, MET (written 02:25 ET)
+- THE FREE REPLAY of build 200's 24 h window on the corrected code (pp-m1 14d32c165; replays/20261210_b200_e2e_replies2;
+  every socket blocked, an empty spend ledger, only recorded answers served):
+  1. the screen, on its recorded answers: round 1 passed 3 of 11 cuts, round 2 passed 3 of 5; two survivors, as in 200;
+  2. the editor, on its RECORDED RAW REPLIES put to the current rules (labels mapped through 200's own prompt on video,
+     seconds and words): reply 1 (OpenAI) USABLE; and each reply alone (free check): reply 2 (OpenAI) USABLE, reply 3
+     (gemini) USABLE with both survivors. Every slot carries two alternates (opener 6a6998c3, 4e280eac; second
+     e4ec951d, ad6fbfa8; third 34824833, 2ffac6dd); the closing line is OpenAI's own ("Bitcoin's quantum response
+     is also a coordination question, not just a debate about cryptography.");
+  3. the manifest (the real writer) and the seal (the real m1/seal_manifest.py): round 0 reused the screen's lock
+     (passed, decoder e5b24187c0e6), step A first family (after the predecessor) and the second listen, then asked
+     the out edge, which a replay cannot answer (never asked in 200; sockets blocked): UNMEASURED, so the seal took
+     each slot's first alternate (round 1), its line-up rule replaced the second slot's (L-y 4: one clip a channel
+     and a video), and the lock pre-check for the three new segments went unanswered (the replay's lock answers only
+     from file): INDETERMINATE at the lock. Every hand-off ran; the stop is where the recorded answers end, not a mode
+     error. (The replay counts an unanswered seal as a refusal so its loop goes on; live it is an infrastructure stop,
+     episode.classify_seal.)
+- LIVE CHECKS, FREE, before the launch: the out edge's only back-end, heimdall qwen3.8-27b@low, answered a one-word
+  probe in 2.8 s (qwen and glm answered too; deepseek did not in 60 s, as at 200's start; deepseek is on none of this
+  path's chains). The CMP box (192.168.1.121) answers neither ping nor ssh, but Heimdall is api-staging.heimdallm.com,
+  not that box: nothing on this path runs there. Nothing written to the day's ledger (last changed 01:53:40 ET).
+- FOR THE OWNER, flagged and NOT changed (a configuration change): the builder's verdict chains carry
+  anthropic:claude-opus-5-5 behind the API vendors (step A: grok, gemini, OpenAI, anthropic, the local judge; the
+  blind verdict: grok, gemini, OpenAI, anthropic), unchanged since 186b, and the key is on file. It is reached only
+  if every vendor before it fails (no day ledger since 29 Nov names it). The order "the Anthropic API stays unused"
+  (3 Dec 01:45 ET) was given for the editor's choice. Say if it should leave the verdict chains too.
 
 ## THE EXECUTION OWNER'S ORDER OF 10 Dec 02:05 ET: THE EDITOR'S CALLS, THE PATH WALKED, THE HAND-OFFS (written 02:12 ET)
 - THE ATTEMPT LIMIT: 15 (pp-m1 3c8bdb4e7), the reason recorded in the constant in the execution owner's words: since
