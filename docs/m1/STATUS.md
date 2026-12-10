@@ -1,4 +1,86 @@
-FAILED: acceptance episode 1 not delivered yet (0 of 3; attempts 12 of 15 used): build 201 carried the mode cleanly through the screen, the editor and a full seal; its 24 h line-up an EDITORIAL REFUSAL (the opener's out edge; clip 2's lower third in 9:16), then a SPEND-ROOM STOP by rule G at 48 h (room $1.6716), not a defect; no launch before the new spend day (21:10 ET); free work under the execution owner's order of 03:30 ET
+FAILED: acceptance episode 1 not delivered yet (0 of 3; attempts 12 of 15 used): build 201 carried the mode through a full seal, its line-up an EDITORIAL REFUSAL (the opener's out edge; clip 2's lower third in 9:16), then a SPEND-ROOM STOP by rule G, not a defect; the 03:30 ET order's items 1-4 done and proven (the out edge and the visual check now asked in the screen); build 202 (episode 1, attempt 13) launches at 21:10 ET, the new spend day
+## MORNING SUMMARY FOR THE OWNER (10 Dec 2026, written 04:36 ET)
+NOTHING DELIVERED: 0 of 3 acceptance episodes; 12 of 15 attempts used; the day's room $1.6674 of $5.00 (no launch before
+the new spend day at 21:10 ET).
+
+THE LAST SIX BUILDS (what stopped each; its cost on the ceiling's basis):
+- 196: EDITORIAL ABSTENTION: four line-ups, each lost to a check proper (12 h at the seal: the hook bar; 24 and 48 h:
+  step A judged alone; 72 h at the seal: ruling 93, CoinDesk's lower third); two mode defects corrected on the way. $2.2811.
+- 197: INFRASTRUCTURE FAILURE at the editor: the day's ceiling refused the editor's call before it was sent. $0.3759.
+- 198: EDITORIAL ABSTENTION: every line-up to a check proper (24 h sealed: opener and clip 2 at ruling 93's 9:16 crop,
+  clip 1 at step A after the opener; 48 and 72 h: no opener left at the screen). $2.1015.
+- 199: INFRASTRUCTURE FAILURE at the screen: the mode's own defect (a started screen given the budget's end as its
+  deadline), corrected. $0.2129.
+- 200: INFRASTRUCTURE FAILURE at the editor: the mode's own defect (the survivors reached the editor with no alternate),
+  corrected. $0.5100.
+- 201: the first run the mode carried cleanly through the screen, the editor and a full seal: the 24 h line-up an
+  EDITORIAL REFUSAL at the seal (the opener's out edge; clip 2's BMTV lower third in 9:16), then a SPEND-ROOM STOP by
+  rule G at 48 h, not a defect. $0.5040.
+
+WHAT NOW WORKS END TO END (live in 201): the free line-ups, the ranked short list, the screen in rank order (the lock,
+step A after the clip before it, the second listen), the editor's ONE call with alternates in every slot, the manifest,
+a full seal. Not yet reached by the new order: the render after a seal (its path is unchanged since 186b).
+
+THE WALL: the seal-only checks refuse line-ups the screen passed (201: the out edge and ruling 93 in 9:16; 198: ruling
+93 twice; 196: the hook bar and ruling 93). Item 1 moved the out edge and the visual check INTO the screen. Replayed on
+201's own answers (free, offline), the new screen refuses both of 201's survivors before the editor (167c47af at the out
+edge, d38837cd at the visual check): the editor's $0.27 and the seal are not spent on them, and with no other answer on
+record the episode closes as INFRASTRUCTURE FAILURE 'screen (unanswered)', never as an editorial abstention.
+
+THE ORDER OF 03:30 ET, ITEM BY ITEM:
+1. DONE (pp-m1 660635d0c, d0c283274, 780b6836f, 46975061e; tests/m1 + lock + ruling 105: 300 passed; 14 mutations, all
+   killed; the replays below). (a) the out edge's FREE part is computed for every candidate (sentence end, window record,
+   extendable): it decides nothing in m1, because every cut of today's pool is a window record (120 of 120 at 24 h, 261
+   of 261 at 48 h: none extendable) and the m1 seal admits no extension; on the record (100 verdicts) only 4 ran on and
+   nothing free predicted them; so the out edge's own answer (heimdall qwen@low, priced: $0 against the cap) is asked in
+   the screen. (b) every recorded out-edge, visual and hook verdict for the exact cut counts in evidence_score; recorded
+   verdicts are used first by the audit's rules (exact span; the visual verdict only on the very sheet bytes judged, its
+   rule version and sheet parameters in its key; the record frozen at the run's clock; never an unmeasured answer).
+   (c) the visual check (ruling 93; ruling 70 for an opener, an opener-only refusal) is asked in the screen per slot, at
+   most 2 paid a slot, stopping at the first pass; rule G's screen reserve is now $1.10 ($2.90 from the screen on). The
+   editor sees only the screen's survivors, so every slot it sees carries a passing or non-failing visual and out-edge
+   record. Also: a survivor goes back to the screen only for a refused PICK (201 screened its survivor a second time,
+   821.6 s, for a refused alternate).
+   SHARES OF TODAY'S POOL (clock 03:51 ET): 24 h: 68,274 line-ups on 120 cuts: (a) leaves 100%; (b) the registry leaves
+   8,259 (12.1%), with passing visual AND out-edge records in all three slots: 0; (c) by the record's per-channel pass
+   rates, about 17% of those would pass the visual check in all three slots (an estimate, never a verdict); short list
+   15. 48 h: 145,966 on 261 cuts: (a) 100%; (b) 37,828 (25.9%), all three passing: 0; (c) about 26%; short list 32.
+2. RULING 93 IN 9:16 BY CHANNEL (every visual record on the machine that asked the crop question; 73 records, 17 not
+   tied to a channel): Simply Bitcoin 13 met, 12 passed; BITCOIN MAGAZINE 6 met, 1 passed (5 failed: its BMTV lower
+   third and ticker); Altcoin Daily 5/5; Scott Melker 5, 3 passed (bugs); Strategy 5/5; Natalie Brunell 4, 2 passed;
+   YAHOO FINANCE 4, 2 passed (bugs); Coin Bureau 3/3; BTC Sessions 2/2; Stephan Livera 2/2; Pompliano 1/1; Blockware 1/1;
+   Swan 1/1; BLOOMBERG 1, 0 passed; COINDESK 1, 0 passed; Digital Asset News 1, 0 (ticker); What Bitcoin Did 1, 0; CNBC:
+   none on record. Bitcoin Magazine fails nearly always; the other banner channels have too few records to say. A
+   question for you (the rule is yours); nothing changed. (/home/ultron/pp_m1_out/replays/20261210_item3_bench and the
+   table in the scratch analysis: visual_table.json.)
+3. HEIMDALL (probed 04:0x ET through the day's ledger): answered, PRICED, booked $0 against the cap: qwen@low (2.3 s),
+   qwen (3.7 s), gpt-oss-20b (3.0 s), nemotron-3.5-super-vl (4.6 s), gemma-4-31b-it (8.6 s). NO ANSWER in 60 s, each
+   booked at its prompt tokens against the cap: deepseek (503 since 3 Dec), minimax, glm (+$0.0042 in all). On every day
+   ledger since 24 Nov an UNPRICED reply is booked at the model's reported rate or list price (glm 2 of 34, gemma 1 of 4).
+   So, as you ruled, NO in-house scoring at pool scale. THE BENCHMARK (ranking-only, recorded data only, priced route
+   only): nemotron-3.5-super-vl asked ruling 93's own question on all 73 recorded contact sheets (the same bytes Grok
+   judged), $0.000000 against the cap: of the 64 it answered readably it agrees with Grok on 52 (81%); it catches 7 of
+   Grok's 17 refusals, and 7 of its 9 refusals are Grok's too (2 false alarms in 47 passes); 9 unread. A modest ranking
+   signal, never a check; not wired in. (replays/20261210_item3_bench/VISION_BENCH.json.)
+4. BUILD 201's WINDOWS REPLAYED (fair replay rules: replays/20261210_item4_fair; and end to end on HEAD, free:
+   replays/20261210_b201_e2e_head): NO line-up of either window has passing records in all three slots (0 of 15 at 24 h,
+   0 of 32 at 48 h), so none would have reached the editor on passing records. At 24 h the new screen refuses 6 of the
+   15 by its new checks (both of 201's survivors among them), 2 by step A as before, and 7 have no answer on record; at
+   48 h 19 are refused by step A in the screen and 13 have no answer on record.
+
+OPEN QUESTIONS FOR YOU: (1) the banner channels in 9:16 (item 2); (2) line-ups across stories (186's line-up D; GAPS 1);
+(3) Heimdall's cost booking (unpriced and abandoned calls count against the cap); (4) deepseek 503 since 3 Dec (minimax
+and glm also silent at 04:0x ET); (5) ingestion's Heimdall key: 401 'Missing or invalid API key' still, on every probe
+route and on its qwen27b calls, in its last hour to 09:00Z (mimo, gemma and gpt-oss answer); (6) a line-up under 36.7 s
+of clips with a closing line (02:05 ET); (7) anthropic in the verdict chains (02:2x ET).
+
+THE LAUNCH: build 202 as episode 1 at 21:10 ET (the new spend day) with the one command, items 1 and 4 being done and
+proven. Its risks, stated: the screen's visual check has ONE back-end (xai_vision; its breaker has opened four times on
+runaway outputs), and the out edge now in the screen needs heimdall qwen@low: an outage of either leaves the screen
+unanswered, which closes the episode as an infrastructure failure, never an editorial one.
+DISCLOSED: the one-word Heimdall probes of 02:2x ET ran without the ceiling's hook, so those four calls (uncapped, under
+$0.001 at list) were never booked; the 04:0x probes were booked.
+
 
 ## THE CONDITION FOR ATTEMPT 12, MET (written 02:25 ET)
 - THE FREE REPLAY of build 200's 24 h window on the corrected code (pp-m1 14d32c165; replays/20261210_b200_e2e_replies2;
