@@ -32,6 +32,31 @@ def cuts_of(lineups, story):
     return out
 
 
+def cross_story(lineups, ch, cuts):
+    """Job 2 (the execution owner, 10 Dec 2026 07:50 ET: the manifest of a cross-story choice "must stay valid for
+    m1/seal_manifest.py (read_manifest) and name its stories truthfully"): a choice of a cross-story group (m1/lineups.py's
+    stories entry marked "cross") -> (the story its headline is taken from, [{"id", "headline", "holds": [the picks
+    whose moment it holds], "beside": [an opener no story holds whose own video's neighbouring moments it holds]}]),
+    from the picks as chosen (a refill included); or None for a one-story choice. Its headline: the story holding the
+    most picks (beside counted), then the most it holds itself, then the largest in the pool, then the first named."""
+    stories = lineups.get("stories") or {}
+    if not (stories.get(ch["story"]) or {}).get("cross"):
+        return None
+    held, near, order = {}, {}, []
+    for s in ch["slots"]:
+        c = cuts[s["pick"]]
+        for z, into in [(z, held) for z in c.get("stories") or []] + [(z, near) for z in c.get("passage") or []]:
+            into.setdefault(z, []).append(c["id"])
+            if z not in order:
+                order.append(z)
+    if not order:
+        return None
+    primary = min(order, key=lambda z: (-(len(held.get(z, [])) + len(near.get(z, []))), -len(held.get(z, [])),
+                                        -int((stories.get(z) or {}).get("moments_in_pool") or 0), order.index(z)))
+    return primary, [{"id": z, "headline": (stories.get(z) or {}).get("headline") or z, "holds": held.get(z, []),
+                      **({"beside": near[z]} if z in near else {})} for z in order]
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--choice", required=True)
@@ -58,8 +83,12 @@ def main(argv=None):
         slots.append({"role": "hook" if i == 0 else "clip", "pick": dict(p, channel=c["channel"]),
                       "alternates": [dict(x, channel=y["channel"]) for x, y in alts]})
         rows.append((c, [y for _, y in alts]))
-    man = {"schema": SCHEMA, "story": {"id": ch["story"], "headline": cuts[ch["slots"][0]["pick"]]["headline"],
-                                       "why": ch["why"]},
+    cx = cross_story(lu, ch, cuts)                     # Job 2: a cross-story choice names every story it draws on
+    story = {"id": ch["story"], "headline": cuts[ch["slots"][0]["pick"]]["headline"], "why": ch["why"]}
+    if cx:
+        story.update(headline=(lu["stories"].get(cx[0]) or {}).get("headline") or story["headline"], cross=True,
+                     headline_from=cx[0], stories=cx[1])
+    man = {"schema": SCHEMA, "story": story,
            "editor": ch.get("editor") or {"by": "Claude Opus 5.5 (the pp-m1 execution session), the owner's editor "
                                                 "for milestone 1", "vendor": "anthropic", "family": "claude"},
            #   (an episode's choice names its model editor, m1/editor.py: every verdict avoids that vendor and family)
@@ -77,6 +106,10 @@ def main(argv=None):
              f"{ch['window_h']:g} h, below). Ages are at that read; the render's clock adds the time to launch. Driver "
              f"input: docs/m1/MANIFEST_TODAY.json (manifest sha256 {SM.manifest_sha(man)[:16]}).", "",
              f"## The story: {man['story']['headline']}", f"Story id {ch['story']}. {ch['why']}",
+             *([f"Cross-story (no one story holds all its clips; the headline is {cx[0]}'s): " + "; ".join(
+                 f"{z['id']} \"{z['headline']}\" holds {', '.join(z['holds']) or 'none of the picks'}"
+                 + (f" (beside the opener {', '.join(z['beside'])} in its own video)" if z.get("beside") else "")
+                 for z in cx[1])] if cx else []),
              f"Editor: {man['editor']['by']}.", "",
              f"## The clips, in play order ({len(rows)} channels, {secs:.2f} s of clips)"]
     for i, (c, alts) in enumerate(rows):
