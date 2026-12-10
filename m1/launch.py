@@ -968,7 +968,10 @@ def _screen_short_list(o, ep, p, build_no, base_id, w, wrec, lj, lu, env, sh_, p
     wrec["controls"] = ED.control_sample(lu, refused, cands, seed=f"{build_no}-{w:g}-{lu.get('clock')}")   # (3) F:
     #   drawn now, before any label; labelled later from recorded answers only (no paid label is asked)
     survivors, finals = [], {}
-    budget_end = min(o.clock() + EP.SCREEN_BUDGET_S, sh_["build_at"] - EP.SEAL_NEED_S - EP.EDITOR_NEED_S)
+    screen_end = sh_["build_at"] - EP.SEAL_NEED_S - EP.EDITOR_NEED_S     # a STARTED screen's own deadline: the build
+    budget_end = min(o.clock() + EP.SCREEN_BUDGET_S, screen_end)          # share less the editor and a seal (build
+    #   199, 10 Dec 2026: the budget's end given to a screen cut it off before it wrote its answers, and two screens
+    #   without answers ended the episode); the budget only gates STARTING a screen
     for c in cands:
         if len(survivors) >= EP.SURVIVORS_WANTED:
             break
@@ -986,8 +989,12 @@ def _screen_short_list(o, ep, p, build_no, base_id, w, wrec, lj, lu, env, sh_, p
         k = f"r{c['n']}"
         try:
             final, why = _screen_choice(o, ep, p, build_no, base_id, w, k, pre, lj, lu, env,
-                                        dict(sh_, build_at=budget_end), pins, refused)
+                                        dict(sh_, build_at=screen_end), pins, refused)
         except _ScreenFailed as e:
+            if "exit 124" in str(e):                    # cut off by its deadline: unfinished, never the episode's
+                wrec["screen_stopped"] = (f"a screen ran out of the build's time before it wrote its answers "
+                                          f"({str(e)[:200]}): unfinished, neither a survivor nor a refusal")
+                break
             _infra(ep, "screen", str(e)[:600], f"the line-ups at {w:g} h in {ep['dir']}; every recorded answer",
                    _resume_episode(build_no))
             return None, None

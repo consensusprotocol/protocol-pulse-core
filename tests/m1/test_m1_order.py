@@ -7,6 +7,7 @@ a refusal; the editor is shown the survivors as screened (a filler-completed one
 screened is sealed without another screen, while a retry or another order is screened again."""
 import json
 import os
+import tempfile
 import unittest
 from unittest import mock
 
@@ -141,3 +142,56 @@ class TheRealManifest(unittest.TestCase):
         with mock.patch.object(T.Fake, "__call__", failing):
             fake, ep = h.go({24: T.enum("S1", ["a", "b", "c"])}, {})
         self.assertEqual((ep["outcome"], ep["stage"]), (EP.INFRA, "screen manifest"))
+
+
+class TheBudget(T.TheEpisode):
+    """Build 199 (10 Dec 2026, 00:52 ET): line-up #2's screen was given the screen budget's end as its deadline (743 s),
+    was cut off by timeout (exit 124) before it wrote its answers, ran once more with 71 s, and two screens without
+    answers ended the episode as an infrastructure failure. Held: the budget only gates STARTING a screen; a started
+    screen's deadline is the build share less the editor and a seal; a screen cut off by its deadline leaves the
+    window unfinished (neither a survivor nor a refusal) and the episode goes on; any other screen that answers nothing
+    twice is still an infrastructure failure."""
+
+    def run_with(self, seal):
+        with mock.patch.object(ML, "seal_stage", seal):
+            return self.go({24: T.enum("S1", ["a", "b", "c"]) + T.enum("S2", ["d", "e", "f"]),
+                            48: T.enum("S3", ["g", "h", "i"])}, {})
+
+    def test_a_started_screen_has_the_build_share_less_the_editor_and_a_seal(self):
+        seen = []
+
+        def seal(o, p, build_no, build_id, manifest, sh_, env, delivered=None, screen=False):
+            seen.append(sh_["build_at"])
+            return self.fake_seal(o, p, build_no, build_id, manifest, sh_, env, delivered, screen)
+        fake, ep = self.run_with(seal)
+        want = ML.EPISODE["build_at"] - EP.SEAL_NEED_S - EP.EDITOR_NEED_S
+        self.assertTrue(seen)
+        self.assertTrue(all(abs(x - want) < 1e-6 for x in seen), (seen, want))
+
+    def test_a_screen_cut_off_by_its_deadline_leaves_the_window_unfinished_and_the_episode_goes_on(self):
+        def seal(o, p, build_no, build_id, manifest, sh_, env, delivered=None, screen=False):
+            if screen and "S1" in json.dumps(json.load(open(manifest))["choice"].get("story")):
+                d = tempfile.mkdtemp(prefix="screen_", dir=self.tmp)
+                json.dump({"now": "2026-12-10T05:00:00+00:00", "run": {}}, open(os.path.join(d, "M1_RECORD.json"), "w"))
+                return 124, d, 743.0                  # cut off: no SCREEN.json
+            return self.fake_seal(o, p, build_no, build_id, manifest, sh_, env, delivered, screen)
+        fake, ep = self.run_with(seal)
+        self.assertNotEqual(ep["outcome"], EP.INFRA, ep.get("why"))
+        w24 = next(x for x in ep["windows"] if x["window_h"] == 24)
+        self.assertIn("ran out of the build's time", w24["screen_stopped"])
+        self.assertTrue(any(x["window_h"] == 48 for x in ep["windows"]))   # the episode went on to the next window
+        self.assertEqual(fake.excludes.get(24, {}).get("keys", []), [])     # unfinished: never a refusal
+
+    def test_a_screen_that_answers_nothing_twice_for_another_reason_is_still_an_infrastructure_failure(self):
+        def seal(o, p, build_no, build_id, manifest, sh_, env, delivered=None, screen=False):
+            if screen:
+                d = tempfile.mkdtemp(prefix="screen_", dir=self.tmp)
+                json.dump({"now": "2026-12-10T05:00:00+00:00", "run": {}}, open(os.path.join(d, "M1_RECORD.json"), "w"))
+                return 3, d, 12.0
+            return self.fake_seal(o, p, build_no, build_id, manifest, sh_, env, delivered, screen)
+        fake, ep = self.run_with(seal)
+        self.assertEqual((ep["outcome"], ep["stage"]), (EP.INFRA, "screen"))
+
+
+for _name in [n for n in dir(T.TheEpisode) if n.startswith("test_")]:
+    setattr(TheBudget, _name, None)
