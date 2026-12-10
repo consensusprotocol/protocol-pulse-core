@@ -16,6 +16,7 @@ from __future__ import annotations
 import hashlib
 import json
 import logging
+from services.nostr_feed_worker import get_cached_events, get_stats as get_feed_worker_stats
 import math
 import random
 import re
@@ -324,29 +325,41 @@ def _time_label(minutes_ago: int) -> str:
 def get_feed(limit: int = 30, classification: Optional[str] = None) -> Dict:
     """
     Get the current signal feed.
-
-    Returns mix of real Nostr data (if available) and demo signals.
+    
+    Priority: live feed worker cache → DB → demo signals.
     """
     _init_db()
     now = datetime.utcnow()
 
-    # Try to load real signals from DB first
+    # PRIORITY 1: Try live signals from feed worker memory cache
     real_signals = []
     try:
-        conn = sqlite3.connect(DB_PATH)
-        conn.row_factory = sqlite3.Row
-        cutoff = (now - timedelta(hours=24)).isoformat()
-        q = "SELECT * FROM signals WHERE created_at > ? AND is_demo=0"
-        params = [cutoff]
-        if classification:
-            q += " AND classification=?"
-            params.append(classification.upper())
-        q += " ORDER BY confidence_score DESC LIMIT ?"
-        params.append(limit)
-        real_signals = [dict(r) for r in conn.execute(q, params).fetchall()]
-        conn.close()
+        live_signals = get_live_signals_from_feed_worker(limit=limit)
+        if live_signals and classification:
+            live_signals = [s for s in live_signals if s.get("classification") == classification.upper()]
+        if live_signals:
+            real_signals = live_signals
+            logger.info(f"[NOSTR] Got {len(live_signals)} live signals from feed worker")
     except Exception as e:
-        logger.warning(f"DB read error: {e}")
+        logger.warning(f"Live feed error: {e}")
+    
+    # PRIORITY 2: Fall back to DB if no live signals
+    if not real_signals:
+        try:
+            conn = sqlite3.connect(DB_PATH)
+            conn.row_factory = sqlite3.Row
+            cutoff = (now - timedelta(hours=24)).isoformat()
+            q = "SELECT * FROM signals WHERE created_at > ? AND is_demo=0"
+            params = [cutoff]
+            if classification:
+                q += " AND classification=?"
+                params.append(classification.upper())
+            q += " ORDER BY confidence_score DESC LIMIT ?"
+            params.append(limit)
+            real_signals = [dict(r) for r in conn.execute(q, params).fetchall()]
+            conn.close()
+        except Exception as e:
+            logger.warning(f"DB read error: {e}")
 
     # If we have real signals, use them; otherwise use demo
     if real_signals:
@@ -522,3 +535,85 @@ def ingest_from_relay(notes: List[Dict]) -> int:
 
     logger.info(f"Ingested {stored} new signals from relay")
     return stored
+
+
+# ── LIVE FEED BRIDGE (Session 10) ──────────────────────────────────────────
+def get_live_signals_from_feed_worker(limit: int = 30) -> List[Dict]:
+    """
+    Pull raw events from nostr_feed_worker memory cache,
+    score them against OG roster, return as signals.
+    """
+    try:
+        raw_events = get_cached_events(limit=limit * 2)  # get more, filter down
+        if not raw_events:
+            return []
+        
+        scored = []
+        for event in raw_events:
+            pubkey = event.get("pubkey", "")
+            content = event.get("content", "")
+            created_at = event.get("created_at", 0)
+            
+            # Skip empty
+            if not content or len(content) < 20:
+                continue
+            
+            # Check if from OG roster
+            og_match = None
+            og_tier = 3
+            for og in OG_ROSTER:
+                if og.get("pubkey") == pubkey or og.get("npub") == pubkey:
+                    og_match = og
+                    og_tier = og.get("tier", 3)
+                    break
+            
+            # Score based on OG tier and content length
+            base_score = 30
+            if og_match:
+                tier_bonus = {1: 50, 2: 35, 3: 20}.get(og_tier, 10)
+                base_score += tier_bonus
+            
+            # Content quality bonuses
+            if len(content) > 100:
+                base_score += 10
+            if any(kw in content.lower() for kw in ["bitcoin", "btc", "sats", "lightning", "halving"]):
+                base_score += 15
+            
+            # Classify
+            if base_score >= 80:
+                classification = "ALPHA"
+            elif base_score >= 60:
+                classification = "SIGNAL"
+            elif base_score >= 40:
+                classification = "WATCH"
+            else:
+                classification = "NOISE"
+            
+            # Format timestamp
+            if isinstance(created_at, (int, float)):
+                ts_str = datetime.utcfromtimestamp(created_at).isoformat() + "Z"
+            else:
+                ts_str = str(created_at)
+            
+            scored.append({
+                "id": event.get("id", ""),
+                "og_id": pubkey,
+                "og_name": og_match.get("name", "unknown") if og_match else "anon",
+                "og_tier": og_tier,
+                "content": content,
+                "score": base_score,
+                "confidence_score": base_score,
+                "sentiment_score": 0,
+                "classification": classification,
+                "category": "bitcoin",
+                "created_at": ts_str,
+                "is_demo": 0,
+                "is_live": True,
+            })
+        
+        # Sort by score, return top
+        scored.sort(key=lambda x: x["score"], reverse=True)
+        return scored[:limit]
+    except Exception as e:
+        logger.warning(f"Live feed bridge error: {e}")
+        return []
