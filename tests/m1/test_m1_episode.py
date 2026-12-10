@@ -118,7 +118,8 @@ class TheEpisode(unittest.TestCase):
                    mock.patch.object(ML, "render_deliver", self.fake_render),
                    mock.patch.object(EP, "EP_ROOT", os.path.join(self.tmp, "episodes")),
                    mock.patch.object(EP, "DELIVERED_FILE", os.path.join(self.tmp, "episodes", "DELIVERED.json")),
-                   mock.patch.dict(os.environ, {"PP_SPEND_LEDGER_DIR": os.path.join(self.tmp, "spend")})):
+                   mock.patch.dict(os.environ, {"PP_SPEND_LEDGER_DIR": os.path.join(self.tmp, "spend"),
+                                                "PP_SPEND_CAP_USD": "5.00"})):   # the launch's --ceiling-usd 5.00
             pt.start()
             self.addCleanup(pt.stop)
         self.seal_results, self.render_results = [], []

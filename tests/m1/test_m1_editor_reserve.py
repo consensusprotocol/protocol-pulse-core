@@ -115,6 +115,17 @@ class TheEditorsReservation(unittest.TestCase):
         self.assertEqual(d["reserved"], {})                   # settled after the answer
         self.assertLessEqual(SC.spent(d), CEILING)
 
+    def test_near_the_cap_the_call_is_refused_before_any_request_and_the_fallback_is_not_asked(self):
+        """G (9 Dec 2026 22:50 ET: "test near-cap retry and fallback"): with $1.00 of room (below gpt-6.1-sol's
+        reservation, above gemini-2.5-pro's $0.12) the OpenAI call is refused before it is sent and the fallback is
+        NOT tried (the owner, 9 Dec 20:40 ET: "No failover change"); the launcher asks once more and stops (its own
+        guard, launch._room_to_finish, keeps the editor from being asked below $1.80 at all)."""
+        SC.seed({"builder:pp-m1": CEILING - 1.00}, path=self.path, now=NOW)
+        rc, rec = self.run_editor()
+        self.assertEqual(rc, 3, rec)
+        self.assertEqual(self.sent, [])                             # neither OpenAI nor Gemini was sent anything
+        self.assertIn("SpendLimit", rec["error"])
+
     def test_with_the_old_cap_the_same_call_is_refused_before_any_request(self):
         with mock.patch.object(ED, "MAX_TOKENS", 16000):
             rc, rec = self.run_editor()

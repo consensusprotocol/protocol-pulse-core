@@ -718,7 +718,7 @@ def launch_episode(o, build_no, deadline_s, t0=None, episode_no=None, windows=EP
                "verdicts": EP.recorded_verdicts()}                            # item 4 (8 Dec 22:50 ET): shown
     ep["recorded_refusals"] = len(refused["moments"])
     ep["screens"], ep["fallbacks"] = [], []
-    seals, short = 0, None
+    seals, short, money = 0, None, None
     for w in windows:
         wrec = {"window_h": w}
         ep["windows"].append(wrec)
@@ -759,10 +759,17 @@ def launch_episode(o, build_no, deadline_s, t0=None, episode_no=None, windows=EP
         survivors, finals = _screen_short_list(o, ep, p, build_no, base_id, w, wrec, lj, lu, env, sh_, pins, refused)
         if survivors is None:
             return _ep_finish(o, ep, None)
+        if wrec.get("money") and not survivors:            # G: no further screen could be finished: stop here
+            money = wrec["money"]
+            break
         if not survivors:
             o.say(f"  {w:g} h: no line-up of the short list passed the screen before the editor "
                   f"({wrec.get('screen_stopped') or 'every one screened'}): the next window, no editor call")
             continue
+        ok, room, need = _room_to_finish(o, "editor")
+        if not ok:
+            money = wrec["stopped"] = _money_why("editor", room, need)
+            break
         EP.write(exf, dict(refused, survivors=[finals[json.dumps(k_)] for k_ in survivors]))   # D: the editor's
         #   one call on what survived the screen, as screened (a filler-completed line-up included)
         for tries in (1, 2):                              # a call with no answer is asked once more
@@ -827,6 +834,10 @@ def launch_episode(o, build_no, deadline_s, t0=None, episode_no=None, windows=EP
                 refused["notes"].append(EP.refusal_note(choice, {"stage": "the manifest", "why":
                                                                  f"m1/write_manifest.py exit {rc}"}))
                 continue
+            ok, room, need = _room_to_finish(o, "seal")
+            if not ok:
+                money = wrec["stopped"] = _money_why("seal", room, need)
+                break
             for attempt in (1, 2):
                 seals += 1
                 bid = base_id if seals == 1 else f"{base_id}-s{seals}"
@@ -866,7 +877,7 @@ def launch_episode(o, build_no, deadline_s, t0=None, episode_no=None, windows=EP
                 again = dict(final, again_after=res)        # B: the same story once more: its refused cuts out, an
                 ch["choices"].insert(k, again)              #   exhausted supporting slot filled from the story
                 o.say(f"  the seal refused cuts of choice {k}: the same choice once more, without them (B)")
-        if seals >= EP.MAX_SEALS or short:
+        if seals >= EP.MAX_SEALS or short or money:
             break
     whys = []
     for x in ep["windows"]:
@@ -875,7 +886,10 @@ def launch_episode(o, build_no, deadline_s, t0=None, episode_no=None, windows=EP
             "no line-up lands the runtime" if not x.get("lineups") else
             f"the editor abstained ({e.get('why')})" if e.get("decision") == "abstain" else
             f"{len([s for s in ep['seals'] if s['window_h'] == x['window_h']])} line-up(s) refused by the checks")))
-    if short and not ep["seals"]:
+    if money:
+        _infra(ep, "spend room", money, f"the episode folder {ep_dir}; every recorded answer",
+               _resume_episode(build_no))
+    elif short and not ep["seals"]:
         _infra(ep, "build share", f"the deadline's build share ran out before a seal: {short}",
                f"the episode folder {ep_dir}", _resume_episode(build_no))
     else:
@@ -901,6 +915,34 @@ def _label(i):
     return "the opener" if i == 0 else f"clip_{i:02d}"
 
 
+FINISH_USD = {"screen": 0.20, "editor": 0.60, "seal": 0.60, "render": 0.60}   # G (the execution owner, 9 Dec 2026
+#   22:50 ET: "protect enough room to finish the selected line-up through seal and render"): each step's dollars, from
+#   the records and the stated bounds: a screen $0.170-0.184 (build 198), the editor $0.21-0.55 (13 answers; its call
+#   reserves about $1.20 first, which $1.80 covers), a seal $0.197 for one round (198; up to three rounds), the render's
+#   chargeable calls at their stated bounds (spend_ceiling: the sign-off $0.05, an xAI vision call $0.50, Scribe $0.012
+#   a minute)
+FINISH_ORDER = ("screen", "editor", "seal", "render")
+
+
+def _room_to_finish(o, stage):
+    """G: may this stage start? The day's room on the ceiling's own basis (the cap less everything spent, reported and
+    estimated: _ledger) against this stage and every one after it (a screen before the editor: the screen, the
+    editor, a seal and the render; the editor: itself, a seal and the render; a seal: itself and the render) -> (ok,
+    room, need). A dry run never stops here."""
+    import spend_ceiling as SC
+    if o.dry:
+        return True, None, None
+    need = round(sum(FINISH_USD[x] for x in FINISH_ORDER[FINISH_ORDER.index(stage):]), 2)
+    room = round(SC.cap_usd() - _ledger()[0], 4)
+    return room >= need, room, need
+
+
+def _money_why(stage, room, need):
+    return (f"the day's room ${room:.4f} cannot finish a line-up from the {stage} on (needs ${need:.2f}: "
+            f"{', '.join(f'{x} ${FINISH_USD[x]:.2f}' for x in FINISH_ORDER[FINISH_ORDER.index(stage):])}): G, no "
+            f"paid step started that could not be finished")
+
+
 def _screen_short_list(o, ep, p, build_no, base_id, w, wrec, lj, lu, env, sh_, pins, refused):
     """D (the execution owner, 9 Dec 2026 22:50 ET: "free filters and ranking -> screen on the short list using
     recorded evidence first -> the editor's one call on what survives -> seal"): the enumeration's short list
@@ -922,6 +964,10 @@ def _screen_short_list(o, ep, p, build_no, base_id, w, wrec, lj, lu, env, sh_, p
         if o.clock() >= budget_end or len(ep["screens"]) >= EP.MAX_SCREENS - 2:
             wrec["screen_stopped"] = ("the screen's time budget" if o.clock() >= budget_end else
                                       f"{EP.MAX_SCREENS - 2} screens before the editor (two kept for its choice)")
+            break
+        ok, room, need = _room_to_finish(o, "screen")
+        if not ok:
+            wrec["screen_stopped"] = wrec["money"] = _money_why("screen", room, need)
             break
         pre = EP.choice_of(c)
         if pre is None:
