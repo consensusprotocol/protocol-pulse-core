@@ -1,4 +1,4 @@
-FAILED: acceptance episode 1 not delivered yet (0 of 3; attempts 9 of 12 used): build 199 (episode 1, attempt 10 of 12) launching now on the execution owner's order of 00:15 ET (H met: the anchor taken as a complete line-up of line-up D's material, which the candidate offers); the day's room $2.8956
+FAILED: acceptance episode 1 not delivered yet (0 of 3): build 199 (episode 1, attempt 10 of 12) RUNNING since 00:12:51 ET on the new order (the short list screened before the editor's one call), the $5.00 ceiling, the day's room $2.8956 at its start; H met on the execution owner's 00:15 ET decision
 
 ## THE EXECUTION OWNER'S ORDER OF 9 Dec 23:30 ET ((1) the floor, (2) the ranking, (3) the controls): WHERE IT STANDS (written 23:55 ET)
 - ANSWERED (the execution owner, 10 Dec 2026 00:15 ET, written 00:12 ET): "(a). The anchor is 'a complete line-up of
