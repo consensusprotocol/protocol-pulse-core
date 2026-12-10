@@ -28,9 +28,52 @@ import package_pin as PPN  # noqa: E402
 STORIES = "/home/ultron/pulse_intel/stories"
 TAIL = PK.FINAL_TAIL_S
 LINE = lambda w: w / PK.R4_WPS + PK.R4_PREROLL_S          # noqa: E731  one VO line of w words, R4's estimate
-LO_S = PK.RUNTIME_S[0] - TAIL - LINE(PK.LY_TAKEAWAY_MAX_WORDS)    # clips that a 20-word line lands at 60 s
+LINE_60_S = PK.RUNTIME_S[0] - TAIL - LINE(PK.LY_TAKEAWAY_MAX_WORDS)   # clips that a 20-word line lands at 60 s (36.7 s:
+#   the floor until 9 Dec 2026; under it the video runs under 60 s even with the longest host line: flagged)
+from m1.episode import RUNTIME_FLOOR_S  # noqa: E402  the owner, 2 Dec 2026 (ruling 148 (1)): 44.3-60 s ships with the
+#   runtime flag (one definition: the fillers and the screen's selector use it too)
+LO_S = RUNTIME_FLOOR_S - TAIL      # THE EXECUTION OWNER, 9 Dec 2026 23:30 ET: the enumerator's floor at the owner's length
+#   rule: clips at or above the floor less the tail (30.0 s; a host line only lengthens it), under 60 s flagged. Build
+#   186's delivered line-up D (35.28 s of clips) was never enumerated under the 36.7 s floor (the fair replay, 9 Dec)
 HI_S = PK.RUNTIME_S[1] - TAIL - LINE(PK.LY_TAKEAWAY_MIN_WORDS)    # clips that an 8-word line keeps under 70 s
 NO_LINE_S = PK.RUNTIME_S[0] - TAIL                                 # clips alone at 60 s
+
+
+def cut_of(m, spec, now):
+    """One cut as the episode's editor reads it: its source moment (a sentence part's own moment), its span, its age
+    (the execution owner, 3 Dec: overlapping spans of one moment count as the same thing)."""
+    return {"id": m["moment_id"], "source": (spec or {}).get("moment_id") or m["moment_id"],
+            "channel": m["channel_name"], "video": m["video_id"], "start": m.get("start"), "end": m.get("end"),
+            "age_h": None if E.age_hours(m["published_at"], now) is None else
+            round(E.age_hours(m["published_at"], now), 1), "s": m["duration_s"], "text": m["text"]}
+
+
+def story_lineups(st, hooks, clips, ks, now, specs):
+    """One story's line-ups: each opener (hooks) with every k-set of supporting clips (clips) in every order, every
+    channel and every video distinct (L-y 4), the clips' seconds inside [LO_S, HI_S] (the owner's floor, 9 Dec 2026
+    23:30 ET); a line-up under LINE_60_S carries short_flag (it runs under 60 s even with the longest host line: the
+    render's runtime flag, ruling 148 (1)) -> [line-up]."""
+    out = []
+    for h in hooks:
+        for k in ks:
+            for cs in itertools.combinations([c for c in clips if c["channel_id"] != h["channel_id"]], k):
+                segs = [h, *cs]
+                if len({m["channel_id"] for m in segs}) != len(segs) or len({m["video_id"] for m in segs}) != \
+                        len(segs):
+                    continue                           # (one cut a video: two parts of one moment never play together)
+                secs = sum(m["duration_s"] for m in segs)
+                if not LO_S <= secs <= HI_S:
+                    continue
+                for order in itertools.permutations(cs):
+                    lu = [h, *order]
+                    ages = [E.age_hours(m["published_at"], now) for m in lu]
+                    out.append({"story": st.get("story_id"), "headline": st.get("headline"),
+                                "ids": [m["moment_id"] for m in lu], "channels": len(lu), "seconds": round(secs, 2),
+                                "no_line_ok": secs >= NO_LINE_S, "short_flag": secs < LINE_60_S,
+                                "oldest_h": round(max(ages), 1), "rank": sum(m.get("rank_score") or 0 for m in lu),
+                                "clips": [dict(cut_of(m, specs.get(m["moment_id"]), now), spec=specs.get(m["moment_id"]))
+                                          for m in lu]})
+    return out
 
 
 def newest_stories(now):
@@ -169,13 +212,6 @@ def main(argv=None):
         stories = [x for x in stories if x.get("story_id") in keep]
     out, story_rec = [], {}
 
-    def cut_of(m, spec):
-        """One cut as the episode's editor reads it: its source moment (a sentence part's own moment), its span, its
-        age (the execution owner, 3 Dec: overlapping spans of one moment count as the same thing)."""
-        return {"id": m["moment_id"], "source": (spec or {}).get("moment_id") or m["moment_id"],
-                "channel": m["channel_name"], "video": m["video_id"], "start": m.get("start"), "end": m.get("end"),
-                "age_h": None if E.age_hours(m["published_at"], now) is None else
-                round(E.age_hours(m["published_at"], now), 1), "s": m["duration_s"], "text": m["text"]}
     for st in stories:
         ids = [x for x in st.get("moment_ids") or [] if x in by]
         ms = [by[x] for x in ids]
@@ -193,32 +229,14 @@ def main(argv=None):
             "headline": st.get("headline"), "file": f, "generated_at": gen,
             "moments_in_pool": len(ms), "channels_in_pool": len({m["channel_id"] for m in ms}),
             "cuts": len(cand), "can_open": len(hooks), "can_play": len(clips),
-            "playable": [dict(cut_of(x, specs.get(x["moment_id"])), spec=specs.get(x["moment_id"])) for x in clips]}
+            "playable": [dict(cut_of(x, specs.get(x["moment_id"]), now), spec=specs.get(x["moment_id"])) for x in clips]}
         print(f"\nSTORY {st.get('story_id')} '{st.get('headline')}' ({files.get(st.get('story_id'))}): {len(ms)} in "
               f"the pool, {len({m['channel_id'] for m in ms})} channels; {len(cand)} cuts (whole moments and "
               f"sentence parts); {len(hooks)} can open, {len(clips)} can play, on "
               f"{len({m['channel_id'] for m in hooks + clips})} channels")
-        n_lu = 0
-        for h in hooks:
-            for k in a.clips:
-                for cs in itertools.combinations([c for c in clips if c["channel_id"] != h["channel_id"]], k):
-                    segs = [h, *cs]
-                    if len({m["channel_id"] for m in segs}) != len(segs) or len({m["video_id"] for m in segs}) != \
-                            len(segs):
-                        continue                       # (one cut a video: two parts of one moment never play together)
-                    secs = sum(m["duration_s"] for m in segs)
-                    if not LO_S <= secs <= HI_S:
-                        continue
-                    for order in itertools.permutations(cs):
-                        lu = [h, *order]
-                        ages = [E.age_hours(m["published_at"], now) for m in lu]
-                        out.append({"story": st.get("story_id"), "headline": st.get("headline"),
-                                    "ids": [m["moment_id"] for m in lu], "channels": len(lu), "seconds": round(secs, 2),
-                                    "no_line_ok": secs >= NO_LINE_S, "oldest_h": round(max(ages), 1),
-                                    "rank": sum(m.get("rank_score") or 0 for m in lu),
-                                    "clips": [dict(cut_of(m, specs.get(m["moment_id"])), spec=specs.get(m["moment_id"]))
-                                              for m in lu]})
-                        n_lu += 1
+        got = story_lineups(st, hooks, clips, a.clips, now, specs)
+        out += got
+        n_lu = len(got)
         story_rec[st.get("story_id")]["lineups"] = n_lu
         print(f"   line-ups landing the runtime: {n_lu}")
     out.sort(key=lambda x: (-x["channels"] if x["channels"] == 3 else -2.5, x["oldest_h"], not x["no_line_ok"],
@@ -241,7 +259,8 @@ def main(argv=None):
     if a.json:
         with open(a.json, "w") as f:
             json.dump({"clock": now.isoformat(), "window_h": w, "stories_file": sf, "tail_s": TAIL,
-                       "no_line_s": NO_LINE_S, "band": [round(LO_S, 2), round(HI_S, 2)], "stories": story_rec,
+                       "no_line_s": NO_LINE_S, "band": [round(LO_S, 2), round(HI_S, 2)],
+                       "line_60_s": round(LINE_60_S, 2), "stories": story_rec,
                        "lineups": out}, f, indent=1, ensure_ascii=False)
     return 0
 
