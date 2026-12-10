@@ -906,7 +906,8 @@ def launch_episode(o, build_no, deadline_s, t0=None, episode_no=None, windows=EP
         _infra(ep, "screen (unanswered)",                # the execution owner's rule (9 Dec 22:50 ET, E): never turn
                f"no line-up reached the editor, and {len(unfinished)} line-up(s) of the short list were left "  # an
                f"unfinished for want of answers (no answer is never a refusal): " +              # infrastructure
-               "; ".join(f"{u['key'][1][:8]}: {', '.join(u['unanswered'])}" for u in unfinished[:4]),   # outcome into
+               "; ".join(f"the line-up opened by {u['key'][1][:8]}: {', '.join(u['unanswered'])}"     # outcome into
+                         for u in unfinished[:4]),
                f"the episode folder {ep_dir}; every recorded answer", _resume_episode(build_no))  # a refusal (10 Dec:
         #   the out edge (Heimdall) and the paid visual check now run in the screen, so an outage there ends here)
     else:
