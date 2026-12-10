@@ -41,7 +41,7 @@ THE ORDER OF 03:30 ET, ITEM BY ITEM:
    editor sees only the screen's survivors, so every slot it sees carries a passing or non-failing visual and out-edge
    record. Also: a survivor goes back to the screen only for a refused PICK (201 screened its survivor a second time,
    821.6 s, for a refused alternate).
-   SHARES OF TODAY'S POOL (clock 03:51 ET): 24 h: 68,274 line-ups on 120 cuts: (a) leaves 100%; (b) the registry leaves
+   SHARES OF TODAY'S POOL (clock 03:51 ET; replays/20261210_pool/SHARES.txt and its script): 24 h: 68,274 line-ups on 120 cuts: (a) leaves 100%; (b) the registry leaves
    8,259 (12.1%), with passing visual AND out-edge records in all three slots: 0; (c) by the record's per-channel pass
    rates, about 17% of those would pass the visual check in all three slots (an estimate, never a verdict); short list
    15. 48 h: 145,966 on 261 cuts: (a) 100%; (b) 37,828 (25.9%), all three passing: 0; (c) about 26%; short list 32.
@@ -51,8 +51,8 @@ THE ORDER OF 03:30 ET, ITEM BY ITEM:
    YAHOO FINANCE 4, 2 passed (bugs); Coin Bureau 3/3; BTC Sessions 2/2; Stephan Livera 2/2; Pompliano 1/1; Blockware 1/1;
    Swan 1/1; BLOOMBERG 1, 0 passed; COINDESK 1, 0 passed; Digital Asset News 1, 0 (ticker); What Bitcoin Did 1, 0; CNBC:
    none on record. Bitcoin Magazine fails nearly always; the other banner channels have too few records to say. A
-   question for you (the rule is yours); nothing changed. (/home/ultron/pp_m1_out/replays/20261210_item3_bench and the
-   table in the scratch analysis: visual_table.json.)
+   question for you (the rule is yours); nothing changed. (The table and its script:
+   /home/ultron/pp_m1_out/replays/20261210_item2_table/VISUAL_BY_CHANNEL.json.)
 3. HEIMDALL (probed 04:0x ET through the day's ledger): answered, PRICED, booked $0 against the cap: qwen@low (2.3 s),
    qwen (3.7 s), gpt-oss-20b (3.0 s), nemotron-3.5-super-vl (4.6 s), gemma-4-31b-it (8.6 s). NO ANSWER in 60 s, each
    booked at its prompt tokens against the cap: deepseek (503 since 3 Dec), minimax, glm (+$0.0042 in all). On every day
