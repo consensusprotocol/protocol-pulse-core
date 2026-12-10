@@ -159,13 +159,17 @@ def ranked_candidates(lu, exclude=None, per_story=PER_STORY, max_stories=MAX_STO
     is one opener with one set of supporting clips (its first enumerated order) whose EVERY slot has an alternate from
     another moment (the owner: a manifest without alternates is refused before any paid step; such line-ups are
     counted, never shown); per story at most per_story, distinct openers first. Left out: refused line-up keys, every
-    line-up holding a refused cut, its source moment or an overlapping span (refused_index), and every line-up of a
+    line-up holding a cut refused in its role after the clip before it (refused_index, A.2: the exact cut), every line-up
+    outside exclude["only"] when it is given (D, 9 Dec 2026 22:50 ET: the screen's survivors), and every line-up of a
     story this acceptance already delivered (assignment Phase 3: each episode on a different current story; the
     pool's story id, exclude["delivered"] entries marked "acceptance"). Stories in order of their
     size in the pool, then their recency (the execution owner, 3 Dec, D: size and recency shown, never a rule). sets
     holds every enumerated key: alternates are computed over all of them, shown or not."""
     exclude = exclude or {}
+    if exclude.get("survivors") is not None:              # D: the screen's survivors, as screened
+        return survivor_candidates(lu, exclude["survivors"], exclude)
     keys_ex = {(k[0], k[1], frozenset(k[2])) for k in exclude.get("keys") or []}
+    only = {(k[0], k[1], frozenset(k[2])) for k in exclude.get("only") or []}   # D: the screen's survivors only
     idx = refused_index(exclude)
     series = {x.get("story_id") for x in exclude.get("delivered") or [] if x.get("acceptance") and x.get("story_id")}
     sets, cuts, rankpos, by_story, order = set(), {}, {}, {}, []
@@ -175,7 +179,7 @@ def ranked_candidates(lu, exclude=None, per_story=PER_STORY, max_stories=MAX_STO
         for c in x["clips"]:
             cuts.setdefault(c["id"], dict(c, story=x["story"], headline=x["headline"]))
             rankpos.setdefault(c["id"], len(rankpos))
-        if key in keys_ex or x["story"] in series or lineup_refused(x["clips"], idx):
+        if key in keys_ex or x["story"] in series or lineup_refused(x["clips"], idx) or (only and key not in only):
             continue                                      # series: a story this acceptance already delivered
         if x["story"] not in by_story:
             by_story[x["story"]] = {}
@@ -209,6 +213,38 @@ def ranked_candidates(lu, exclude=None, per_story=PER_STORY, max_stories=MAX_STO
                         "support": list(x["ids"][1:]), "seconds": x["seconds"], "oldest_h": x["oldest_h"],
                         "no_line_ok": x["no_line_ok"], "rank": x["rank"], "alts": al})
     return out, cuts, sets, rankpos, without
+
+
+def survivor_candidates(lu, survivors, exclude=None):
+    """D (the execution owner, 9 Dec 2026 22:50 ET: "the editor's one call on what survives"): the line-ups the screen
+    passed before the editor was asked (launch._screen_short_list: every pick PASSED; a slot may hold a cut of the
+    story's playable ones put in by the fillers, which no enumerated line-up holds) as the editor's candidates, each
+    with the alternates the screen kept for it -> ranked_candidates' tuple (candidates, cuts, sets, rankpos, 0); a
+    survivor of a story this acceptance already delivered, or holding a cut unknown to the enumeration, is left out."""
+    exclude = exclude or {}
+    series = {x.get("story_id") for x in exclude.get("delivered") or [] if x.get("acceptance") and x.get("story_id")}
+    cuts, rankpos = {}, {}
+    for x in lu.get("lineups") or []:
+        for c in x["clips"]:
+            cuts.setdefault(c["id"], dict(c, story=x["story"], headline=x["headline"]))
+            rankpos.setdefault(c["id"], len(rankpos))
+    for sid, st in (lu.get("stories") or {}).items():
+        for c in st.get("playable") or []:
+            cuts.setdefault(c["id"], dict(c, story=sid, headline=st.get("headline")))
+            rankpos.setdefault(c["id"], len(rankpos))
+    out = []
+    for ch in survivors:
+        ids = [s_["pick"] for s_ in ch["slots"]]
+        if ch.get("story") in series or not ids or any(x not in cuts for x in ids):
+            continue
+        alts = {"opener": list(ch["slots"][0].get("alternates") or [])}
+        for s_ in ch["slots"][1:]:
+            alts[s_["pick"]] = list(s_.get("alternates") or [])
+        out.append({"n": len(out) + 1, "story": ch["story"], "headline": ch.get("headline") or cuts[ids[0]].get("headline"),
+                    "hook": ids[0], "support": ids[1:], "seconds": round(sum(float(cuts[x].get("s") or 0) for x in ids), 2),
+                    "oldest_h": max(float(cuts[x].get("age_h") or 0) for x in ids), "no_line_ok": False, "rank": 0,
+                    "alts": alts, "screened": True})
+    return out, cuts, set(), rankpos, 0
 
 
 def lineup_refused(clips, idx):

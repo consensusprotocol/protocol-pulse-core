@@ -657,8 +657,11 @@ def render_cause(said):
 
 def launch_episode(o, build_no, deadline_s, t0=None, episode_no=None, windows=EP.WINDOWS):
     """THE EPISODE (lean_ops.launch's place in `episode` mode): the live pool's line-ups at the narrowest window of
-    `windows` that has any (m1/lineups.py, free; never a delivered clip: episode.delivered_pins), the editor's choice
-    (m1/editor.py: one model call; up to three ranked line-ups, alternates for every slot), each choice's manifest
+    `windows` that has any (m1/lineups.py, free; never a delivered clip: episode.delivered_pins); THE ORDER OF PAID
+    STEPS (the execution owner, 9 Dec 2026 22:50 ET, D): the free filters and the deterministic ranking
+    (editor.ranked_candidates), the screen on that short list inside its own time budget (_screen_short_list: recorded
+    answers first), and only when a line-up survived it, the editor's one call on the survivors as screened
+    (m1/editor.py: up to three ranked line-ups, alternates for every slot), each choice's manifest
     (m1/write_manifest.py), the seal (m1/seal_manifest.py: a refused clip falls to its alternate there), and for the
     first SEALED pin the proven path unchanged (render_deliver: the release's render and final gates, the fidelity
     guard, the Telegram review delivery). Recovery: a refused line-up falls to the editor's next choice, then to the next
@@ -731,9 +734,9 @@ def launch_episode(o, build_no, deadline_s, t0=None, episode_no=None, windows=EP
                   what=f"the line-ups at {w:g} h (free)")
         wrec["lineups_exit"] = rc
         if o.dry:
-            o.say("  DRY RUN: then the editor (m1/editor.py, one model call), each choice's shortlist screened (the "
-                  "lock and step A only), its manifest (m1/write_manifest.py), the seal, and the render of the first "
-                  "sealed pin:")
+            o.say("  DRY RUN: then the short list (free) screened in rank order inside the screen's budget (the lock, "
+                  "step A and the second listen), the editor (m1/editor.py, one model call) on what survived, its "
+                  "manifest (m1/write_manifest.py), the seal, and the render of the first sealed pin:")
             seal_stage(o, p, build_no, f"{base_id}-scr1", "<the choice's shortlist manifest>", sh_, env, delivered=pins,
                        screen=True)
             seal_stage(o, p, build_no, base_id, "<the editor's manifest>", sh_, env, delivered=pins)
@@ -753,7 +756,15 @@ def launch_episode(o, build_no, deadline_s, t0=None, episode_no=None, windows=EP
             continue
         cj = os.path.join(ep_dir, f"choices_w{w:g}.json")
         exf = os.path.join(ep_dir, f"refused_w{w:g}.json")
-        EP.write(exf, refused)
+        survivors, finals = _screen_short_list(o, ep, p, build_no, base_id, w, wrec, lj, lu, env, sh_, pins, refused)
+        if survivors is None:
+            return _ep_finish(o, ep, None)
+        if not survivors:
+            o.say(f"  {w:g} h: no line-up of the short list passed the screen before the editor "
+                  f"({wrec.get('screen_stopped') or 'every one screened'}): the next window, no editor call")
+            continue
+        EP.write(exf, dict(refused, survivors=[finals[json.dumps(k_)] for k_ in survivors]))   # D: the editor's
+        #   one call on what survived the screen, as screened (a filler-completed line-up included)
         for tries in (1, 2):                              # a call with no answer is asked once more
             left = min(sh_["build_at"] - o.clock(), 900)
             rc = o.do(["timeout", "--signal=TERM", "--kill-after=10", f"{max(1, int(left))}", "python3", "-B",
@@ -786,9 +797,16 @@ def launch_episode(o, build_no, deadline_s, t0=None, episode_no=None, windows=EP
             if left < EP.SEAL_NEED_S:
                 short = wrec["stopped"] = f"{left:.0f} s left of the build's share (a seal needs {EP.SEAL_NEED_S} s)"
                 break
-            try:
-                final, why = _screen_choice(o, ep, p, build_no, base_id, w, k, choice, lj, lu, env, sh_, pins,
-                                            refused)
+            same = finals.get(json.dumps(EP.survivor_key(choice)))
+            if same and (choice.get("again_after") or
+                         [s_["pick"] for s_ in same["slots"]] != [s_["pick"] for s_ in choice["slots"]] or
+                         EP.slots_refused(same["slots"], lu, refused)):
+                same = None                             # a retry, another order, or a cut refused since: screened
+            try:                                        # D: the survivor itself when the editor kept it as screened
+                final, why = (dict(choice, slots=same["slots"], screened_before_the_editor=True,
+                                   **{x: same[x] for x in ("supply_exception", "filled_from_story") if same.get(x)}),
+                              None) if same else \
+                    _screen_choice(o, ep, p, build_no, base_id, w, k, choice, lj, lu, env, sh_, pins, refused)
             except _ScreenFailed as e:
                 _infra(ep, "screen", str(e)[:600], f"the line-ups and choices at {w:g} h in {ep_dir}; every recorded "
                        f"answer", _resume_episode(build_no))
@@ -881,6 +899,53 @@ def _merge_verdicts(refused, d):
 
 def _label(i):
     return "the opener" if i == 0 else f"clip_{i:02d}"
+
+
+def _screen_short_list(o, ep, p, build_no, base_id, w, wrec, lj, lu, env, sh_, pins, refused):
+    """D (the execution owner, 9 Dec 2026 22:50 ET: "free filters and ranking -> screen on the short list using
+    recorded evidence first -> the editor's one call on what survives -> seal"): the enumeration's short list
+    (editor.ranked_candidates: the free filters (recorded refusals by exact cut, role and predecessor; delivered
+    stories; an alternate for every slot) and its deterministic ranking), each line-up screened in rank order with its
+    alternates (_screen_choice: the recorded answers first, then the lock, step A and the second listen), inside the
+    screen's own time budget (episode.SCREEN_BUDGET_S, and never into the time the editor and a seal need), until
+    SURVIVORS_WANTED line-ups have every pick PASSED. A line-up the screen did not finish (unmeasured, the budget, the
+    episode's screens) is neither a survivor nor a refusal. -> ([survivor key], {key json: screened choice}), or
+    (None, None) after an infrastructure failure (the episode recorded it)."""
+    from m1 import editor as ED
+    cands, _cuts, _sets, _rank, without = ED.ranked_candidates(lu, refused)
+    wrec["short_list"] = {"candidates": len(cands), "without_alternates": without}
+    survivors, finals = [], {}
+    budget_end = min(o.clock() + EP.SCREEN_BUDGET_S, sh_["build_at"] - EP.SEAL_NEED_S - EP.EDITOR_NEED_S)
+    for c in cands:
+        if len(survivors) >= EP.SURVIVORS_WANTED:
+            break
+        if o.clock() >= budget_end or len(ep["screens"]) >= EP.MAX_SCREENS - 2:
+            wrec["screen_stopped"] = ("the screen's time budget" if o.clock() >= budget_end else
+                                      f"{EP.MAX_SCREENS - 2} screens before the editor (two kept for its choice)")
+            break
+        pre = EP.choice_of(c)
+        if pre is None:
+            continue
+        k = f"r{c['n']}"
+        try:
+            final, why = _screen_choice(o, ep, p, build_no, base_id, w, k, pre, lj, lu, env,
+                                        dict(sh_, build_at=budget_end), pins, refused)
+        except _ScreenFailed as e:
+            _infra(ep, "screen", str(e)[:600], f"the line-ups at {w:g} h in {ep['dir']}; every recorded answer",
+                   _resume_episode(build_no))
+            return None, None
+        passed = {x for s_ in ep["screens"] if s_["window_h"] == w and s_["choice"] == k for x in s_["passed"]}
+        if final is not None and all(s_["pick"] in passed for s_ in final["slots"]):
+            key = EP.survivor_key(final)
+            if json.dumps(key) not in finals:
+                survivors.append(key)
+                finals[json.dumps(key)] = final
+            o.say(f"  {w:g} h: short-list line-up #{c['n']} passed the screen: {[s_['pick'][:8] for s_ in final['slots']]}")
+        elif final is None and not str(why).startswith(("the episode's", "m1/write_manifest.py")):
+            refused["keys"].append(EP.exclude_key(pre))
+            refused["notes"].append(EP.refusal_note(pre, {"stage": "the screen", "why": why}))
+    wrec["survivors"] = survivors
+    return survivors, finals
 
 
 def _screen_choice(o, ep, p, build_no, base_id, w, k, choice, lj, lu, env, sh_, pins, refused):

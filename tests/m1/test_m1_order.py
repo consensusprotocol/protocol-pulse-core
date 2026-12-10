@@ -1,0 +1,101 @@
+"""THE ORDER OF PAID STEPS (the execution owner, 9 Dec 2026 22:50 ET, D; the audit read launch.py as paying the editor
+BEFORE the shortlist screen, which the code confirmed): free filters and ranking -> the screen on the short list
+(recorded evidence first) inside its own time budget -> the editor's one call on what survives, as screened -> the
+seal. Held on test_m1_episode's harness (every stage stubbed at its seam; no socket): the screen runs before any
+editor call; with no survivor the editor is never asked; a line-up the screen did not finish is neither a survivor nor
+a refusal; the editor is shown the survivors as screened (a filler-completed one included) and a survivor kept as
+screened is sealed without another screen, while a retry or another order is screened again."""
+import json
+import os
+import unittest
+from unittest import mock
+
+from m1 import launch as ML  # noqa: F401  (first: it puts tests/package and its lean/ folder on the path)
+from m1 import editor as ED
+from m1 import episode as EP
+
+import test_m1_episode as T
+
+
+class TheOrder(T.TheEpisode):
+    def editor_calls(self, fake):
+        return [i for i, (s_, _) in enumerate(fake.calls) if "m1/editor.py" in s_]
+
+    def test_the_screen_runs_before_the_editor_and_the_editor_sees_only_the_survivors(self):
+        self.seal_results = [("SEALED", "seal")]
+        self.render_results = [dict(self.OK)]
+        fake, ep = self.go({24: T.enum("S1", ["a", "b", "c"])},
+                           {24: {"decision": "choose", "choices": [T.choice("S1", ["a", "b", "c"])]}})
+        first_editor = self.editor_calls(fake)[0]
+        manifests = [i for i, (s_, _) in enumerate(fake.calls) if "m1/write_manifest.py" in s_]
+        self.assertLess(manifests[0], first_editor)                  # the short list's screen manifest came first
+        self.assertTrue(self.screens and all(x["choice"].get("screen_only") for x in self.screens))
+        surv = fake.excludes[24]["survivors"]
+        self.assertEqual([[s_["pick"] for s_ in x["slots"]] for x in surv], [["a", "b", "c"]])
+        self.assertEqual(len(self.screens), 1)                       # kept as screened: sealed without another screen
+        self.assertTrue(self.seals[0]["choice"].get("screened_before_the_editor"))
+        self.assertEqual(ep["outcome"], EP.DELIVERED)
+
+    def test_with_no_survivor_the_editor_is_never_asked(self):
+        self.screen_status = {"a": "FAIL", "a_alt": "FAIL"}
+        fake, ep = self.go({24: T.enum("S1", ["a", "b", "c"]), 48: T.enum("S1", ["a", "b", "c"])},
+                           {24: {"decision": "choose", "choices": [T.choice("S1", ["a", "b", "c"])]}})
+        self.assertEqual(self.editor_calls(fake), [])
+        self.assertEqual(self.seals, [])
+        self.assertEqual(ep["outcome"], EP.ABSTENTION)
+        w24 = next(x for x in ep["windows"] if x["window_h"] == 24)
+        self.assertEqual((w24["short_list"]["candidates"], w24["survivors"]), (1, []))
+
+    def test_an_unfinished_screen_is_neither_a_survivor_nor_a_refusal(self):
+        self.screen_status = {"b": "UNMEASURED", "b_alt": "UNMEASURED"}
+        fake, ep = self.go({24: T.enum("S1", ["a", "b", "c"]) + T.enum("S2", ["d", "e", "f"])}, {})
+        w24 = next(x for x in ep["windows"] if x["window_h"] == 24)
+        self.assertNotIn("S1", {k[0] for k in w24["survivors"]})
+        self.assertIn(["S2", "d", ["e", "f"]], w24["survivors"])
+        self.assertNotIn(["S1", "a", ["b", "c"]], fake.excludes[24]["keys"])   # unknown is never a refusal
+
+    def test_the_screens_time_budget_stops_the_screen_and_refuses_nothing(self):
+        with mock.patch.object(EP, "SCREEN_BUDGET_S", 0):
+            fake, ep = self.go({24: T.enum("S1", ["a", "b", "c"])},
+                               {24: {"decision": "choose", "choices": [T.choice("S1", ["a", "b", "c"])]}})
+        self.assertEqual((self.screens, self.editor_calls(fake), self.seals), ([], [], []))
+        w24 = next(x for x in ep["windows"] if x["window_h"] == 24)
+        self.assertEqual(w24["screen_stopped"], "the screen's time budget")
+        self.assertEqual(ep["outcome"], EP.ABSTENTION)
+
+    def test_another_order_than_the_screened_one_is_screened_again(self):
+        self.seal_results = [("SEALED", "seal")]
+        self.render_results = [dict(self.OK)]
+        fake, ep = self.go({24: T.enum("S1", ["a", "b", "c"])},
+                           {24: {"decision": "choose", "choices": [T.choice("S1", ["a", "c", "b"])]}})
+        self.assertEqual(len(self.screens), 2)                        # the survivor, then the editor's other order
+        self.assertFalse(self.seals[0]["choice"].get("screened_before_the_editor"))
+
+
+for _name in [n for n in dir(T.TheEpisode) if n.startswith("test_")]:      # the harness only, not its tests twice
+    setattr(TheOrder, _name, None)
+
+
+class TheSurvivorCandidates(unittest.TestCase):
+    def test_a_filler_completed_survivor_is_shown_with_its_screened_alternates(self):
+        lu = {"clock": "2026-12-10T03:00:00+00:00", "window_h": 24, "tail_s": 7.6, "band": [36.7, 51.5],
+              "lineups": [T.lineup("S1", ["a", "b", "c"])],
+              "stories": {"S1": {"headline": "h", "playable": [T.cut("f_third", channel="f", video="vf")]}}}
+        surv = [{"story": "S1", "headline": "h", "slots": [{"pick": "a", "alternates": []},
+                                                           {"pick": "f_third", "alternates": ["b"]},
+                                                           {"pick": "c", "alternates": []}]}]
+        cands, cuts, sets, rankpos, without = ED.ranked_candidates(lu, {"survivors": surv})
+        self.assertEqual([(c["hook"], c["support"], c["alts"]["f_third"]) for c in cands],
+                         [("a", ["f_third", "c"], ["b"])])
+        prompt, labels, alts = ED.prompt_of(lu, cands, cuts, rankpos, {"survivors": surv})
+        self.assertIn("the words of f_third", prompt)
+
+    def test_a_survivor_of_a_story_this_acceptance_delivered_is_left_out(self):
+        lu = {"lineups": [T.lineup("S1", ["a", "b", "c"])], "stories": {}}
+        surv = [{"story": "S1", "slots": [{"pick": x, "alternates": []} for x in ("a", "b", "c")]}]
+        cands, *_ = ED.ranked_candidates(lu, {"survivors": surv, "delivered": [{"story_id": "S1", "acceptance": True}]})
+        self.assertEqual(cands, [])
+
+
+if __name__ == "__main__":
+    unittest.main()

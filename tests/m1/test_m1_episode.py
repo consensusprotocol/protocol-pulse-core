@@ -40,6 +40,13 @@ def lineup(story, ids):
             "no_line_ok": False, "oldest_h": 5.0, "rank": 1, "clips": [cut(x) for x in ids]}
 
 
+def enum(story, ids):
+    """D (9 Dec 2026 22:50 ET): the enumeration as m1/lineups.py writes it for one line-up whose every slot has an
+    alternate (ids[j] + "_alt" in its place makes an enumerated line-up too), so the short list can screen it before
+    the editor is asked."""
+    return [lineup(story, ids)] + [lineup(story, ids[:j] + [ids[j] + "_alt"] + ids[j + 1:]) for j in range(len(ids))]
+
+
 def choice(story, ids):
     return {"story": story, "headline": f"headline {story}", "slots": [{"pick": x, "alternates": [x + "_alt"]}
                                                                          for x in ids],
@@ -184,7 +191,7 @@ class TheEpisode(unittest.TestCase):
     def test_a_refused_lineup_falls_to_the_next_choice_and_only_the_sealed_pin_is_rendered(self):
         self.seal_results = [("HARD_REJECTED", "medley"), ("SEALED", "seal")]
         self.render_results = [dict(self.OK)]
-        fake, ep = self.go({24: [lineup("S1", ["a", "b", "c"])]},
+        fake, ep = self.go({24: enum("S1", ["a", "b", "c"])},
                            {24: {"decision": "choose", "choices": [choice("S1", ["a", "b", "c"]),
                                                                    choice("S2", ["d", "e", "f"])]}})
         self.assertEqual([os.path.basename(s["manifest"]) for s in self.seals],
@@ -200,11 +207,14 @@ class TheEpisode(unittest.TestCase):
 
     def test_every_refusal_reaches_the_next_windows_editor_excluded_and_named(self):
         self.seal_results = [("HARD_REJECTED", "clips"), ("HARD_REJECTED", "lines")]
-        fake, ep = self.go({24: [lineup("S1", ["a", "b", "c"])], 48: [lineup("S1", ["a", "b", "c"])]},
+        fake, ep = self.go({24: enum("S1", ["a", "b", "c"]),             # D: 48 h holds another story, so its
+                            48: enum("S1", ["a", "b", "c"]) + enum("S3", ["d", "e", "f"])},   # editor is asked
                            {24: {"decision": "choose", "choices": [choice("S1", ["a", "b", "c"]),
                                                                    choice("S1", ["a", "c", "b"])]}})
-        self.assertEqual({k: v for k, v in fake.excludes[24].items() if k != "delivered"},
-                         {"keys": [], "notes": [], "moments": [], "verdicts": {}})
+        first = fake.excludes[24]
+        self.assertEqual((first["keys"], first["notes"], first["moments"]), ([], [], []))
+        self.assertIn(["a", "b", "c"], [[s_["pick"] for s_ in x["slots"]] for x in first["survivors"]])   # D: the
+        #   editor's one call is on what the screen passed, as screened
         self.assertIsInstance(fake.excludes[24]["delivered"], list)            # the editor is shown what was delivered
         self.assertEqual(fake.excludes[48]["keys"], [["S1", "a", ["b", "c"]], ["S1", "a", ["b", "c"]]])
         self.assertEqual(len(fake.excludes[48]["notes"]), 2)
@@ -215,7 +225,7 @@ class TheEpisode(unittest.TestCase):
 
     def test_an_infrastructure_failure_at_the_seal_runs_the_same_manifest_once_more_then_stops(self):
         self.seal_results = [("INDETERMINATE", "lock"), ("INDETERMINATE", "lock")]
-        fake, ep = self.go({24: [lineup("S1", ["a", "b", "c"])]},
+        fake, ep = self.go({24: enum("S1", ["a", "b", "c"])},
                            {24: {"decision": "choose", "choices": [choice("S1", ["a", "b", "c"]),
                                                                    choice("S2", ["d", "e", "f"])]}})
         self.assertEqual(len(self.seals), 2)
@@ -227,7 +237,7 @@ class TheEpisode(unittest.TestCase):
     def test_a_transient_seal_failure_then_a_seal_is_delivered(self):
         self.seal_results = [("INDETERMINATE", "lock"), ("SEALED", "seal")]
         self.render_results = [dict(self.OK)]
-        fake, ep = self.go({24: [lineup("S1", ["a", "b", "c"])]},
+        fake, ep = self.go({24: enum("S1", ["a", "b", "c"])},
                            {24: {"decision": "choose", "choices": [choice("S1", ["a", "b", "c"])]}})
         self.assertEqual((len(self.seals), len(self.renders), ep["outcome"]), (2, 1, EP.DELIVERED))
 
@@ -242,7 +252,7 @@ class TheEpisode(unittest.TestCase):
         self.seal_results = [("SEALED", "seal")]
         self.render_results = [{"stage": "render", "ok": False, "exit": -9, "run_dir": None, "log": "x\ny\n"},
                                dict(self.OK)]
-        fake, ep = self.go({24: [lineup("S1", ["a", "b", "c"])]},
+        fake, ep = self.go({24: enum("S1", ["a", "b", "c"])},
                            {24: {"decision": "choose", "choices": [choice("S1", ["a", "b", "c"])]}})
         self.assertEqual(len(self.renders), 2)
         self.assertEqual(ep["outcome"], EP.DELIVERED)
@@ -251,7 +261,7 @@ class TheEpisode(unittest.TestCase):
         self.seal_results = [("SEALED", "seal")]
         hold = "=== VERDICT: HOLD | RELEASE STATE: HOLD_FOR_HUMAN_APPROVAL ===\n  HOLD: gates G17_onset_tail: FAIL\n"
         self.render_results = [{"stage": "render", "ok": False, "exit": 3, "run_dir": "/r/x", "log": hold}]
-        fake, ep = self.go({24: [lineup("S1", ["a", "b", "c"])]},
+        fake, ep = self.go({24: enum("S1", ["a", "b", "c"])},
                            {24: {"decision": "choose", "choices": [choice("S1", ["a", "b", "c"])]}})
         self.assertEqual(len(self.renders), 1)
         self.assertEqual((ep["outcome"], ep["stage"]), (EP.INFRA, "render"))
@@ -268,7 +278,7 @@ class TheEpisode(unittest.TestCase):
 
     def test_the_dry_run_runs_nothing(self):
         with mock.patch.object(ML, "seal_stage", REAL_SEAL), mock.patch.object(ML, "render_deliver", REAL_RENDER):
-            fake, ep = self.go({24: [lineup("S1", ["a", "b", "c"])]}, {}, dry=True)
+            fake, ep = self.go({24: enum("S1", ["a", "b", "c"])}, {}, dry=True)
         self.assertEqual(fake.calls, [])
         self.assertFalse(os.path.exists(EP.EP_ROOT))
 
@@ -276,7 +286,7 @@ class TheEpisode(unittest.TestCase):
         self.seal_results = [("SEALED", "seal")]
         self.render_results = [dict(self.OK)]
         before = os.path.exists(REAL_DELIVERED) and open(REAL_DELIVERED).read()
-        self.go({24: [lineup("S1", ["a", "b", "c"])]},
+        self.go({24: enum("S1", ["a", "b", "c"])},
                 {24: {"decision": "choose", "choices": [choice("S1", ["a", "b", "c"])]}})
         self.assertEqual(len(EP.read_delivered()), 1)
         self.assertEqual(os.path.exists(REAL_DELIVERED) and open(REAL_DELIVERED).read(), before)
@@ -287,7 +297,7 @@ class TheEpisode(unittest.TestCase):
     def test_c_recorded_refusals_reach_the_very_first_editor_call(self):
         self.recorded = [{"cut": "zz", "source": "src_zz", "video": "vz", "start": 1.0, "end": 9.0,
                           "check": "step A, first family", "why": "recorded"}]
-        fake, ep = self.go({24: [lineup("S1", ["a", "b", "c"])]}, {})
+        fake, ep = self.go({24: enum("S1", ["a", "b", "c"])}, {})
         self.assertEqual(fake.excludes[24]["moments"], self.recorded)
         self.assertEqual(ep["recorded_refusals"], 1)
 
@@ -295,20 +305,23 @@ class TheEpisode(unittest.TestCase):
         self.screen_status = {"a": "FAIL", "a_alt": "FAIL"}
         self.seal_results = [("SEALED", "seal")]
         self.render_results = [dict(self.OK)]
-        fake, ep = self.go({24: [lineup("S1", ["a", "b", "c"])]},
+        fake, ep = self.go({24: enum("S1", ["a", "b", "c"]) + enum("S2", ["d", "e", "f"])},
                            {24: {"decision": "choose", "choices": [choice("S1", ["a", "b", "c"]),
                                                                    choice("S2", ["d", "e", "f"])]}})
-        self.assertEqual([x["choice"]["story"] for x in self.screens], ["S1", "S2"])
-        self.assertEqual([x["choice"]["story"] for x in self.seals], ["S2"])
+        self.assertEqual([x["choice"]["story"] for x in self.screens][0], "S1")      # D: the short list first
+        self.assertNotIn("S1", {x["story"] for x in fake.excludes[24]["survivors"]})  # the dead opener's story never
+        self.assertEqual([x["choice"]["story"] for x in self.seals], ["S2"])         # reaches the editor's survivors
         self.assertEqual(ep["outcome"], EP.DELIVERED)
         self.assertIn("a", {c for c, _ in ep["screens"][0]["refused"]})
 
     def test_a_a_seal_refusal_reaches_the_next_window_with_its_moment_and_the_choice_is_cleared_of_it(self):
         self.seal_results = [("HARD_REJECTED", "clips"), ("HARD_REJECTED", "clips")]
         self.seal_refuses = [["b"], ["b_alt"]]
-        fake, ep = self.go({24: [lineup("S1", ["a", "b", "c"])], 48: [lineup("S1", ["a", "b", "c"])]},
+        fake, ep = self.go({24: enum("S1", ["a", "b", "c"]), 48: enum("S1", ["a", "b", "c"]) + enum("S3", ["d", "e", "f"])},
                            {24: {"decision": "choose", "choices": [choice("S1", ["a", "b", "c"])]}})
         self.assertEqual([x["choice"]["slots"][1]["pick"] for x in self.seals], ["b", "b_alt"])
+        w48 = next(x for x in ep["windows"] if x["window_h"] == 48)
+        self.assertNotIn("S1", {x["story"] for x in fake.excludes[48]["survivors"]})   # D: no S1 line-up survives
         moments = fake.excludes[48]["moments"]
         self.assertEqual({(x["cut"], x["source"]) for x in moments}, {("b", "src_b"), ("b_alt", "src_b_alt")})
         self.assertTrue(all(x["check"] == "step A, first family" for x in moments))
@@ -320,8 +333,8 @@ class TheEpisode(unittest.TestCase):
         self.render_results = [dict(self.OK)]
         play = [cut("c_other", channel="c", video="vc2"), cut("a_more", channel="a", video="va2"),
                 cut("f_third", channel="f", video="vf")]
-        fake, ep = self.go({24: [lineup("S1", ["a", "b", "c"])]},
-                           {24: {"decision": "choose", "choices": [choice("S1", ["a", "b", "c"])]}},
+        fake, ep = self.go({24: enum("S1", ["a", "b", "c"])},            # D: the editor is shown the screened
+                           {24: {"decision": "choose", "choices": [choice("S1", ["a", "f_third", "c"])]}},   # survivor
                            stories={24: {"S1": {"headline": "headline S1", "playable": play}}})
         slot = self.seals[0]["choice"]["slots"][1]
         self.assertEqual((slot["pick"], slot["alternates"]), ("f_third", ["a_more"]))
@@ -340,7 +353,7 @@ class TheEpisode(unittest.TestCase):
         ch["slots"][0]["alternates"] = ["x_shared", "y_shared"]      # the opener's alternates, playable as clips too
         play = [cut("x_shared", channel="x", video="vx"), cut("y_shared", channel="y", video="vy"),
                 cut("f_third", channel="f", video="vf")]
-        fake, ep = self.go({24: [lineup("S1", ["a", "b", "c"])]}, {24: {"decision": "choose", "choices": [ch]}},
+        fake, ep = self.go({24: enum("S1", ["a", "b", "c"])}, {24: {"decision": "choose", "choices": [ch]}},
                            stories={24: {"S1": {"headline": "headline S1", "playable": play}}})
         slots = self.seals[0]["choice"]["slots"]
         every = [x for s_ in slots for x in [s_["pick"], *s_["alternates"]]]
@@ -405,11 +418,12 @@ class TheEpisode(unittest.TestCase):
     def test_b_with_only_the_other_clips_channel_left_the_choice_is_refused_before_any_seal(self):
         self.screen_status = {"b": "FAIL", "b_alt": "FAIL"}
         play = [cut("c_other", channel="c", video="vc2")]
-        fake, ep = self.go({24: [lineup("S1", ["a", "b", "c"])], 48: [lineup("S1", ["a", "b", "c"])]},
+        fake, ep = self.go({24: enum("S1", ["a", "b", "c"]), 48: enum("S1", ["a", "b", "c"])},
                            {24: {"decision": "choose", "choices": [choice("S1", ["a", "b", "c"])]}},
                            stories={24: {"S1": {"headline": "headline S1", "playable": play}}})
         self.assertEqual(self.seals, [])
-        self.assertIn("no other playable clip", fake.excludes[48]["notes"][0])
+        self.assertEqual([s_ for s_, _ in fake.calls if "m1/editor.py" in s_], [])   # D: nothing survived: no call
+        self.assertIn("no other playable clip", ep["why"])
 
 
 class TheSeriesRecord(unittest.TestCase):

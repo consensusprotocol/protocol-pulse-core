@@ -31,6 +31,11 @@ ACCEPTANCE_DAY_USD = 5.00         # the owner: "$5 per day, inclusive of retries
 MAX_SEALS = 4                     # seal attempts inside one episode (each line-up a seal; recorded answers reused)
 MAX_SCREENS = 8                   # shortlist screens inside one episode (the lock and step A only: cheap, then a seal)
 SEAL_NEED_S = 900                 # a seal's share: the 2 Dec seals took 62-712 s (builds 176-183)
+SCREEN_BUDGET_S = 1800            # D (the execution owner, 9 Dec 2026 22:50 ET): the screen's time a window before the
+#   editor is asked (build 198's screens took 754-1052 s each); the render's share is kept apart (lean_ops.shares)
+SURVIVORS_WANTED = 2              # D: line-ups the screen passes (every pick PASSED) before the editor's one call
+EDITOR_NEED_S = 300               # D: the editor's call (38-86 s on record; its own timeout 900 s)
+SCREEN_ONLY = "(screen only: the editor writes the host lines after the screen)"
 SEAL_ROOT = "/home/ultron/pp_m1_out"
 RULES_SINCE = "2026-12-02T23:29:00+00:00"   # the seal's decisions as they stand: pp-m1 e15bb469e (the owner's 18:25 ET
 #   ruling, committed 18:29 ET 2 Dec); a refusal recorded before it is not read as today's answer
@@ -485,6 +490,42 @@ def recorded_refusals(root=SEAL_ROOT, since=RULES_SINCE):
             continue
         out += refusals_of(d)
     return out
+
+
+def choice_of(c):
+    """D: one ranked candidate (editor.ranked_candidates) as a choice the screen can ask BEFORE the editor: its opener
+    and supporting clips in enumerated order, each slot's alternates as the editor would be offered them
+    (editor.assign_alternates: no cut in two slots), and no host line (the editor writes them after the screen; the
+    screen asks none) -> the write_manifest choice, or None when no slot-by-slot distinct alternate exists."""
+    from m1 import editor as ED
+    al = c["alts"]
+    got = ED.assign_alternates([al["opener"], *[al[y] for y in c["support"]]])
+    if got is None:
+        return None
+    ids = [c["hook"], *c["support"]]
+    return {"story": c["story"], "headline": c["headline"], "candidate": c["n"],
+            "slots": [{"pick": x, "alternates": [y for y in got[i] if y != x][:2]} for i, x in enumerate(ids)],
+            "closing": [SCREEN_ONLY], "title": SCREEN_ONLY, "caption": SCREEN_ONLY, "bridges": {},
+            "why": "screened before the editor is asked (D)", "screen_only": True}
+
+
+def slots_refused(slots, lu, refused):
+    """Does the registry now refuse any pick or alternate of these slots, each in its role after the pick before it
+    (A.2)? Used before a screened survivor is sealed without another screen (D)."""
+    from m1 import editor as ED
+    idx, by = ED.refused_index(refused), cut_index(lu)
+    picks = [s_.get("pick") for s_ in slots]
+    for i, s_ in enumerate(slots):
+        pred = ED.words_sha((by.get(picks[i - 1]) or {}).get("text")) if i else None
+        for x in [s_.get("pick"), *(s_.get("alternates") or [])]:
+            if x and x in by and ED.is_refused(by[x], idx, "opener" if i == 0 else "clip", pred):
+                return True
+    return False
+
+
+def survivor_key(choice):
+    """A screened choice's line-up as the enumeration keys it: [story, opener, sorted supporting clips]."""
+    return exclude_key(choice)
 
 
 def runtime_band(lu):
