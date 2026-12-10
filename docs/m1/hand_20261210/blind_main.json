@@ -1,0 +1,41 @@
+[
+ {
+  "candidate": "MAIN",
+  "ids": [
+   "0dfa1780026c18d0d71a",
+   "38225670884616c06d58",
+   "21fa01df93020d5b8d1c"
+  ],
+  "seconds": 36.32,
+  "passes": false,
+  "verdict": {
+   "through_line": "none",
+   "clips": {
+    "clip_01": 1,
+    "clip_02": 1
+   },
+   "joins": {
+    "hook -> clip_01": {
+     "followable": true,
+     "why": "both discuss freezing or restricting bitcoin coins"
+    },
+    "clip_01 -> clip_02": {
+     "followable": false,
+     "why": "no link from coin freezing to quantum qubits"
+    }
+   },
+   "flagged": [
+    "clip_01 -> clip_02"
+   ],
+   "backend": "xai:grok-4.20-0309-reasoning",
+   "measured": true,
+   "bar": "calibrated",
+   "floors": {
+    "clip": 3
+   },
+   "cached": false,
+   "replayed": false,
+   "error": null
+  }
+ }
+]

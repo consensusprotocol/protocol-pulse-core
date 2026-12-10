@@ -1,0 +1,41 @@
+[
+ {
+  "candidate": "RESERVE",
+  "ids": [
+   "2ad871589a4c8177ff26",
+   "7a8ea45f2404ed4394bc",
+   "2ffac6dd1f9de1dd381f"
+  ],
+  "seconds": 32.38,
+  "passes": true,
+  "verdict": {
+   "through_line": "Bitcoiners should not rush quantum protection upgrades because the threat is not imminent.",
+   "clips": {
+    "clip_01": 4,
+    "clip_02": 5
+   },
+   "joins": {
+    "hook -> clip_01": {
+     "followable": false,
+     "why": "Hook addresses quantum protection without expiration; clip_01 jumps to general advice on not rushing with no explicit link."
+    },
+    "clip_01 -> clip_02": {
+     "followable": true,
+     "why": "Clip_01 warns against rushing in Bitcoin; clip_02 directly supports by stating the threat is years away."
+    }
+   },
+   "flagged": [
+    "hook -> clip_01"
+   ],
+   "backend": "xai:grok-4.20-0309-reasoning",
+   "measured": true,
+   "bar": "calibrated",
+   "floors": {
+    "clip": 3
+   },
+   "cached": false,
+   "replayed": false,
+   "error": null
+  }
+ }
+]

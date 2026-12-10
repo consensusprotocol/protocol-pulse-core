@@ -1,0 +1,39 @@
+[
+ {
+  "candidate": "A3",
+  "ids": [
+   "c1de0bd4ebae3b3d69e8",
+   "38225670884616c06d58",
+   "0add4dfb9933eee0cc52"
+  ],
+  "seconds": 37.27,
+  "passes": true,
+  "verdict": {
+   "through_line": "Debating freezing old Bitcoin coins vulnerable to quantum theft, with perspective on current quantum computing limitations.",
+   "clips": {
+    "clip_01": 4,
+    "clip_02": 3
+   },
+   "joins": {
+    "hook -> clip_01": {
+     "followable": true,
+     "why": "Hook argues for freeze over quantum theft; clip01 cites Saylor supporting freeze to stop stealing old coins"
+    },
+    "clip_01 -> clip_02": {
+     "followable": true,
+     "why": "After freezing to stop stealing, clip02 gives perspective on quantum tech needed for such an attack"
+    }
+   },
+   "flagged": [],
+   "backend": "xai:grok-4.20-0309-reasoning",
+   "measured": true,
+   "bar": "calibrated",
+   "floors": {
+    "clip": 3
+   },
+   "cached": false,
+   "replayed": false,
+   "error": null
+  }
+ }
+]

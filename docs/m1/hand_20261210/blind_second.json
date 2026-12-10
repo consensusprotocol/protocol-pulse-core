@@ -1,0 +1,39 @@
+[
+ {
+  "candidate": "A2",
+  "ids": [
+   "c1de0bd4ebae3b3d69e8",
+   "38225670884616c06d58",
+   "21fa01df93020d5b8d1c"
+  ],
+  "seconds": 33.89,
+  "passes": true,
+  "verdict": {
+   "through_line": "Quantum threats could let thieves steal old Bitcoin via recovered keys, prompting freeze proposals like Saylor's, though current quantum tech is far from capable.",
+   "clips": {
+    "clip_01": 4,
+    "clip_02": 3
+   },
+   "joins": {
+    "hook -> clip_01": {
+     "followable": true,
+     "why": "both discuss freezing old coins to stop theft"
+    },
+    "clip_01 -> clip_02": {
+     "followable": true,
+     "why": "gives perspective on quantum feasibility of the implied attack"
+    }
+   },
+   "flagged": [],
+   "backend": "xai:grok-4.20-0309-reasoning",
+   "measured": true,
+   "bar": "calibrated",
+   "floors": {
+    "clip": 3
+   },
+   "cached": false,
+   "replayed": false,
+   "error": null
+  }
+ }
+]
