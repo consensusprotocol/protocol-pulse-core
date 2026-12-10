@@ -1,5 +1,17 @@
 FAILED: acceptance episode 1 not delivered yet (0 of 3): build 199 (episode 1, attempt 10 of 12) RUNNING since 00:12:51 ET on the new order (the short list screened before the editor's one call), the $5.00 ceiling, the day's room $2.8956 at its start; H met on the execution owner's 00:15 ET decision
 
+## BUILD 199 SO FAR (written 10 Dec 2026 00:41 ET)
+LAUNCHED 00:12:51 ET: build 199, acceptance episode 1, attempt 10 of 12, the one command (--ceiling-usd 5.00
+--deadline-s 12600 --telegram); the claim ATTEMPT_2026-12-09.episode.199.json; Telegram START 70542. Every launch
+precondition PASSED (the release copy moved to m1-release f43d09c6c; DECODER e5b24187c0e6 in lockstep on all three;
+room $2.8985). The first live run of the new order (the short list screened before the editor's one call).
+- 12 h: no line-up lands the runtime (as in every recent run).
+- 24 h: 16,297 line-ups over 6 stories at the owner's floor; the short list 15 (evidence 7, 6, 6, 6, 6, 6, 5, 4, then
+  0); 40 controls drawn. Screen of line-up #1 (1,044 s): refused the opener a53341c9 (the render's lock), 2ffac6dd,
+  96f29542 and 5613a567 (step A), 38ad512b (the second listen); passed 167c47af, 2c5c3b2b (Scott Melker, refused in
+  198 only after Bloomberg's opener: A.2's scope live), 35dbb965, d38837cd. Not a survivor; line-up #2 screening from
+  00:40:38 ET inside the window's 30-minute budget. Spend so far $0.15 ($2.2477 on the ceiling's basis; room $2.75).
+
 ## THE EXECUTION OWNER'S ORDER OF 9 Dec 23:30 ET ((1) the floor, (2) the ranking, (3) the controls): WHERE IT STANDS (written 23:55 ET)
 - ANSWERED (the execution owner, 10 Dec 2026 00:15 ET, written 00:12 ET): "(a). The anchor is 'a complete line-up of
   line-up D's material at 186's own clock', and the candidate meets it where the baseline offers none. (b), a line-up
