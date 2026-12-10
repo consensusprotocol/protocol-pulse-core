@@ -58,6 +58,70 @@ CLOSING_TRIES = 3                            # the line as written + two rewrite
 MAX_ALTERNATES = 2
 PASS, FAIL, UNMEASURED = "PASS", "FAIL", "UNMEASURED"
 OUT_ROOT = "/home/ultron/pp_m1_out"
+
+
+def recorded_caches(root, kind, now, here=None):
+    """RECORDED VERDICTS FIRST (the execution owner, 10 Dec 2026 03:30 ET, item 1, by the audit's rules): every m1 seal
+    and screen folder's <KIND>_CACHE.json under root clocked before now (a replay's decision clock sees nothing recorded
+    later), the newest first -> {key: measured verdict}. A key carries the exact span and the rule version (the visual
+    check's also the sheet's parameters and the words, its verdict used only on the very sheet bytes judged:
+    Run.recorded_visual; the out edge's the rules file's sha and the texts asked with), so nothing recorded under another
+    span, sheet or rule is ever reused; an unmeasured verdict is never cached, so never reused."""
+    import glob
+    out = {}
+    if not root:
+        return out
+    cut = now.astimezone(timezone.utc).strftime("%Y%m%dT%H%M%SZ") if now is not None else None
+    ds = glob.glob(os.path.join(root, "seal_*")) + glob.glob(os.path.join(root, "screen_*"))
+    for d in sorted(ds, key=lambda x: os.path.basename(x).split("_", 1)[1], reverse=True):
+        if (cut and os.path.basename(d).split("_", 1)[1] >= cut) or \
+                (here and os.path.realpath(d) == os.path.realpath(here)):
+            continue
+        try:
+            with open(os.path.join(d, f"{kind.upper()}_CACHE.json")) as f:
+                got = json.load(f)
+        except (OSError, ValueError):
+            continue
+        for k, v in (got.items() if isinstance(got, dict) else []):
+            if isinstance(v, dict) and v.get("measured") is True:
+                out.setdefault(k, v)
+    return out
+
+
+def edge_free(m, sources, CI=None):
+    """ITEM 1 (a), THE OUT EDGE's FREE PART (the execution owner, 10 Dec 2026 03:30 ET), from the transcript and the window
+    record alone, nothing asked -> {"ends_sentence": the cut's last word ends a sentence of its source, "window": its
+    source is a window record, "extendable": out_edge.around would offer an extension (whole sentences on a source of its
+    own), "next": how many of the source's following sentences the question would read (out_edge.AFTER_N at most)} or
+    None when its word record is not here. The m1 seal admits no extension (out_edge.pool without admit), so a thought
+    that runs on is refused whether or not it is extendable: this part orders nothing by itself (recorded for the audit)."""
+    import out_edge as OE
+    if CI is None:
+        import context_integrity as CI
+    try:
+        src = CI.source_for(m, sources)
+        k0, k1 = m["sentences"]
+        w0, w1 = m["words"]
+        S = src.sentences
+        win = getattr(src, "window", None) is not None
+        return {"ends_sentence": w1 == S[k1][1], "window": win,
+                "extendable": w0 == S[k0][0] and w1 == S[k1][1] and not win,
+                "next": max(0, min(OE.AFTER_N, len(S) - 1 - k1))}
+    except Exception:                                  # noqa: BLE001 (no word record here: unknown, never a refusal)
+        return None
+
+
+def visual_block(v, opener):
+    """The seal's own refusal of a measured visual record (ask_clip): ruling 93's items, a 16:9-only record (milestone 1
+    delivers both formats) -> ("the visual check", why); for an opener also ruling 70's third person (the hook's own
+    check, an opener only) -> ("the hook", why); else (None, None)."""
+    import visual_pin as VP
+    why = VP.layout_block(v) or ("16:9 only: milestone 1 delivers both formats" if v.get("formats") == ["16x9"] else None)
+    if why:
+        return "the visual check", why
+    if opener and VP.hook_block(v):
+        return "the hook", VP.hook_block(v)
+    return None, None
 PIN_NAME = "MOMENTS_PIN_M1.json"
 PROOF_PIN_NAME = "PROOF_PIN_M1.json"         # an offline proof's pin (the launcher and the render read PIN_NAME only)
 JOIN_NAMES = ("hook -> clip_01", "clip_01 -> clip_02", "clip_02 -> clip_03", "clip_03 -> clip_04")
@@ -412,7 +476,7 @@ class Run:
     """One manifest's checks. router: the build's providers.Router; editor: (vendors, families) every verdict avoids."""
 
     def __init__(self, manifest, router, moments, sources, ctx, delivered, work_dir, out_dir, lock_check, say,
-                 optout=frozenset()):
+                 optout=frozenset(), records_root=None):
         self.man, self.router, self.sources, self.ctx = manifest, router, sources, ctx
         self.delivered, self.work_dir, self.out, self.lock_check, self.say = delivered, work_dir, out_dir, lock_check, say
         self.optout = optout
@@ -423,6 +487,13 @@ class Run:
                                                                                        "visual")}
         import visual_pin as VP
         self.vcache = VP.load_cache(self.caches["visual"])
+        if records_root:                        # RECORDED VERDICTS FIRST (10 Dec 2026 03:30 ET, item 1): the m1 record's
+            for k_, v_ in recorded_caches(records_root, "visual", ctx.now, out_dir).items():   # visual verdicts and
+                self.vcache.setdefault(k_, v_)                                                 # out-edge answers
+            seed = recorded_caches(records_root, "out_edge", ctx.now, out_dir)
+            if seed:
+                import out_edge as OE
+                OE.save_cache(self.caches["out_edge"], {**seed, **OE.load_cache(self.caches["out_edge"])})
         self.tru, self.exc, self.hk = {}, {}, {}
         self.settled = {}                       # moment id -> its second-listen record as the lock settled it
         self.a_first, self.a_two = {}, {}
@@ -519,7 +590,7 @@ class Run:
         if e.get("verdict") != "keep":
             return done(FAIL)
         import visual_pin as VP
-        v = VP.visual_for(self.router, m, self.work_dir, self.vcache)
+        v = self.recorded_visual(m) or VP.visual_for(self.router, m, self.work_dir, self.vcache)
         m["visual"] = v
         checks["visual"] = {k: v.get(k) for k in ("measured", "flags", "formats", "backend", "why")}
         if not v.get("measured"):
@@ -646,8 +717,88 @@ class Run:
                     out[k].update(status=FAIL, stage="the second listen", why=(
                         f"ok {t.get('ok')}, cuttable {edges.get('cuttable')}: in: {(edges.get('in') or {}).get('why')}"
                         f"; out: {(edges.get('out') or {}).get('why')}")[:400])
+        self.screen_edges(out, heard)               # THE EXECUTION OWNER, 10 Dec 2026 03:30 ET (item 1): the seal-only
+        self.screen_visual(out, heard, len(cands))  # checks are the wall: what can be known before the editor is asked
         self.rec["screen"] = out
         return out
+
+    def recorded_visual(self, m):
+        """A RECORDED visual verdict on this exact cut (visual_pin.key: its span, the rule version, the sheet's parameters
+        and its words), used only where its contact sheet is still on disk with the very bytes judged (the audit's rule:
+        the shared work folder, else the path the verdict recorded) -> the verdict as visual_pin.current() reads it
+        today, free, or None (then visual_for: cached, rebuilt to the same bytes, or asked)."""
+        import visual_pin as VP
+        hit = self.vcache.get(VP.key(m))
+        if not (isinstance(hit, dict) and hit.get("measured") is True):
+            return None
+        sh = hit.get("sheet") or {}
+        for path in (os.path.join(self.work_dir, "visual", sh.get("name") or "-"), sh.get("path")):
+            if path and sh.get("sha256") and VP._sha_of(path) == sh.get("sha256"):
+                return dict(VP.current(hit), cached=True, usd=0.0, usd_basis="recorded", sheet=dict(sh, path=path))
+        return None
+
+    def screen_edges(self, out, heard):
+        """ITEM 1 (a): THE OUT EDGE (ruling 162 (1)) in the screen, on every candidate the screen passed so far: the
+        seal's own question and settings (out_edge.pool, recover=False, no extension admitted: a thought that runs on is
+        refused here as at the seal), recorded answers first (the merged cache); heimdall qwen3.8-27b@low, whose replies
+        come priced and uncapped ($0 against the cap). No answer is UNMEASURED, never a refusal. Its free part is
+        recorded for every candidate: whether the cut ends a sentence of its source, and whether it could be extended at
+        all (whole sentences on a source of its own, out_edge.around)."""
+        import context_integrity as CI
+        import out_edge as OE
+        ks = [k for k in heard if out[k]["status"] == PASS]
+        for k in heard:
+            out[k]["edge_free"] = edge_free(heard[k], self.sources, CI)
+        if not ks:
+            return
+        ms = list({heard[k]["moment_id"]: heard[k] for k in ks}.values())
+        _, oe = OE.pool(self.router, ms, self.sources, self.ctx, cache_path=self.caches["out_edge"], log=self.say,
+                        recover=False)
+        for k in ks:
+            mid = heard[k]["moment_id"]
+            if mid in (oe.get("refused") or {}):
+                out[k].update(status=FAIL, stage="the out edge", why=str(oe["refused"][mid])[:400], out_edge="FAIL")
+            elif mid in (oe.get("unverified") or {}):
+                out[k].update(status=UNMEASURED, stage="the out edge", why=str(oe["unverified"][mid])[:400])
+            elif mid in (oe.get("complete") or []):
+                out[k]["out_edge"] = "PASS"
+
+    def screen_visual(self, out, heard, n_slots):
+        """ITEM 1 (c): THE VISUAL CHECK in the screen (ruling 93; for an opener also ruling 70, the hook's own), PAID
+        (xai_vision; inside the screen's cost and rule G: launch.FINISH_USD): per slot, in the slot's order, on the
+        candidates the screen passed so far, a recorded verdict first (free), at most episode.VISUAL_PER_SLOT asked, stopping at
+        the first that passes. The seal's own reasons refuse (visual_block); no answer is UNMEASURED, never a refusal; a
+        candidate after the slot's first pass is not asked (the seal asks it only if it ever plays)."""
+        import visual_pin as VP
+        from m1 import episode as EP
+
+        def slot(i):
+            got, asked = [], 0
+            for k in sorted((k for k in heard if k.split(".")[0] == str(i) and out[k]["status"] == PASS),
+                            key=lambda k: int(k.split(".")[1])):
+                v = self.recorded_visual(heard[k])
+                if v is None:
+                    if asked >= EP.VISUAL_PER_SLOT:
+                        break
+                    asked += 1
+                    v = VP.visual_for(self.router, heard[k], self.work_dir, self.vcache)
+                got.append((k, v))
+                if v.get("measured") and visual_block(v, i == 0) == (None, None):
+                    break
+            return got
+        with ThreadPoolExecutor(max_workers=max(1, n_slots)) as ex:
+            res = list(ex.map(slot, range(n_slots)))
+        for got in res:
+            for k, v in got:
+                out[k]["visual_record"] = {x: v.get(x) for x in ("measured", "flags", "formats", "backend", "why",
+                                                                 "cached", "replayed", "usd")}
+                stage, why = visual_block(v, k.startswith("0.")) if v.get("measured") else (None, None)
+                if not v.get("measured"):
+                    out[k].update(status=UNMEASURED, stage="the visual check", why=str(v.get("why"))[:300])
+                elif stage:
+                    out[k].update(status=FAIL, stage=stage, why=str(why)[:400], visual="FAIL")
+                else:
+                    out[k]["visual"] = "PASS"
 
     def lock(self, lineup):
         """The render's lock on the line-up in play order -> ({slot: row}, pre). A clip it corrects is swapped for the
@@ -1104,6 +1255,8 @@ def main(argv=None):
     ap.add_argument("--delivered", nargs="*", default=[], metavar="PIN")
     ap.add_argument("--since", default="2026-11-13T03:01:09Z")
     ap.add_argument("--work-dir", default=None, help="the audio and picture windows (default: <out>/work)")
+    ap.add_argument("--records-root", default=OUT_ROOT, help="the m1 seal and screen folders whose recorded verdicts "
+                    "are used first (clocked before this run's clock; '' for none)")
     ap.add_argument("--routing", default="heimdall_first")
     ap.add_argument("--lock-precheck", choices=("on", "off"), default="on")
     ap.add_argument("--lock-requests", default=None, help="the lock service's requests folder (default: the module's)")
@@ -1188,10 +1341,14 @@ def main(argv=None):
         os.makedirs(work, exist_ok=True)
         run = Run(man, router, moments, sources, ctx, delivered, work, out_dir,
                   lock_for(a.lock_precheck, out_dir, say, a.deadline_at, a.lock_requests, a.lock_timeout_s), say,
-                  optout=M.optout_ids())
+                  optout=M.optout_ids(), records_root=a.records_root)
         rec["run"] = run.rec
         if a.screen:                                           # the episode's shortlist screen: never a seal
-            scr = run.screen()
+            try:
+                scr = run.screen()
+            finally:                                           # its visual verdicts, for the seal and the record
+                import visual_pin as VP
+                VP.save_cache(run.caches["visual"], run.vcache)
             with open(os.path.join(out_dir, "SCREEN.json"), "w") as f:
                 json.dump({"manifest_sha256": rec["manifest_sha256"], "now": rec["now"], "candidates": scr}, f, indent=1,
                           ensure_ascii=False, default=str)

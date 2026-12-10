@@ -210,13 +210,16 @@ def main(argv=None):
     if a.story_ids:
         keep = set(a.story_ids.split(","))
         stories = [x for x in stories if x.get("story_id") in keep]
-    out, story_rec = [], {}
+    out, story_rec, edge = [], {}, {}
+    from m1 import seal_manifest as SM
 
     for st in stories:
         ids = [x for x in st.get("moment_ids") or [] if x in by]
         ms = [by[x] for x in ids]
         cand = [(spec, x) for m in ms for spec, x in parts(m, by, sources, ctx)]
         specs = {x["moment_id"]: spec for spec, x in cand}
+        for _, x in cand:                           # ITEM 1 (a), 10 Dec 2026 03:30 ET: the out edge's free part, every
+            edge.setdefault(x["moment_id"], SM.edge_free(x, sources))   # candidate (seal_manifest.edge_free)
         hooks = [x for _, x in cand if not free_why(x, "hook", ctx, delivered, sources, optout)]
         clips = [x for _, x in cand if not free_why(x, "clip", ctx, delivered, sources, optout)]
         f = files.get(st.get("story_id"))
@@ -260,7 +263,7 @@ def main(argv=None):
         with open(a.json, "w") as f:
             json.dump({"clock": now.isoformat(), "window_h": w, "stories_file": sf, "tail_s": TAIL,
                        "no_line_s": NO_LINE_S, "band": [round(LO_S, 2), round(HI_S, 2)],
-                       "line_60_s": round(LINE_60_S, 2), "stories": story_rec,
+                       "line_60_s": round(LINE_60_S, 2), "stories": story_rec, "edge_free": edge,
                        "lineups": out}, f, indent=1, ensure_ascii=False)
     return 0
 

@@ -35,6 +35,10 @@ SEAL_NEED_S = 900                 # a seal's share: the 2 Dec seals took 62-712 
 SCREEN_BUDGET_S = 1800            # D (the execution owner, 9 Dec 2026 22:50 ET): the screen's time a window before the
 #   editor is asked (build 198's screens took 754-1052 s each); the render's share is kept apart (lean_ops.shares)
 SURVIVORS_WANTED = 2              # D: line-ups the screen passes (every pick PASSED) before the editor's one call
+VISUAL_PER_SLOT = 2     # THE EXECUTION OWNER, 10 Dec 2026 03:30 ET (item 1 (c)): the screen asks the visual check, paid
+#   (xai_vision: $0.08-0.14 a call as xAI reports it, the day ledgers of 7-9 Dec), on at most this many candidates of a
+#   slot, in the slot's order, stopping at the first that passes (recorded verdicts first, free): the editor then sees
+#   each slot with a passing or at least a non-failing visual record; the seal asks the rest only if it reaches them
 EDITOR_NEED_S = 300               # D: the editor's call (38-86 s on record; its own timeout 900 s)
 SCREEN_ONLY = "(screen only: the editor writes the host lines after the screen)"
 SEAL_ROOT = "/home/ultron/pp_m1_out"
@@ -518,6 +522,11 @@ def evidence_of(d):
         sl = x.get("second_listen") or {}
         if sl.get("cuttable") is not None:
             put(mid, "cuttable", "PASS" if sl.get("ok") and sl.get("cuttable") is True else "FAIL")
+        for chk in ("out_edge", "visual"):              # the screen's out edge and visual check (the execution owner,
+            if x.get(chk) in ("PASS", "FAIL"):          # 10 Dec 2026 03:30 ET, item 1): answered verdicts only
+                put(mid, chk, x[chk])
+        if x.get("status") == "FAIL" and x.get("stage") == "the hook":
+            put(mid, "hook", "FAIL")
     return ev
 
 
@@ -603,18 +612,28 @@ def choice_of(c, window_h):
                        "vendor": "none", "family": "none"}}     # no back-end has them: no verdict is steered
 
 
-def slots_refused(slots, lu, refused):
-    """Does the registry now refuse any pick or alternate of these slots, each in its role after the pick before it
-    (A.2)? Used before a screened survivor is sealed without another screen (D)."""
+def slots_refused(slots, lu, refused, picks_only=False):
+    """Does the registry now refuse any pick (or, unless picks_only, any alternate) of these slots, each in its role
+    after the pick before it (A.2)? With picks_only it decides whether a screened survivor is sealed without another
+    screen (D): build 201 screened its survivor a second time (821.6 s) only because a screened opener ALTERNATE had been
+    refused since; a refused alternate leaves the fallbacks (live_alternates), it never sends the picks back."""
     from m1 import editor as ED
     idx, by = ED.refused_index(refused), cut_index(lu)
     picks = [s_.get("pick") for s_ in slots]
     for i, s_ in enumerate(slots):
         pred = ED.words_sha((by.get(picks[i - 1]) or {}).get("text")) if i else None
-        for x in [s_.get("pick"), *(s_.get("alternates") or [])]:
+        for x in [s_.get("pick"), *([] if picks_only else (s_.get("alternates") or []))]:
             if x and x in by and ED.is_refused(by[x], idx, "opener" if i == 0 else "clip", pred):
                 return True
     return False
+
+
+def live_alternates(alts, i, picks, lu, refused):
+    """Slot i's alternates the registry does not refuse in that slot's role after the pick before it (A.2) -> [cut]."""
+    from m1 import editor as ED
+    idx, by = ED.refused_index(refused), cut_index(lu)
+    pred = ED.words_sha((by.get(picks[i - 1]) or {}).get("text")) if i else None
+    return [x for x in alts if not (x in by and ED.is_refused(by[x], idx, "opener" if i == 0 else "clip", pred))]
 
 
 def survivor_key(choice):

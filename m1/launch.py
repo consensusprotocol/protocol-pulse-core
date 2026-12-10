@@ -808,14 +808,15 @@ def launch_episode(o, build_no, deadline_s, t0=None, episode_no=None, windows=EP
             same = finals.get(json.dumps(EP.survivor_key(choice)))
             if same and (choice.get("again_after") or
                          [s_["pick"] for s_ in same["slots"]] != [s_["pick"] for s_ in choice["slots"]] or
-                         EP.slots_refused(same["slots"], lu, refused)):
-                same = None                             # a retry, another order, or a cut refused since: screened
+                         EP.slots_refused(same["slots"], lu, refused, picks_only=True)):
+                same = None                             # a retry, another order, or a PICK refused since: screened
             if same:                                    # the seal's fallbacks: the screened alternates first, then
-                same = dict(same, slots=[                   # the editor's (build 200: a screened slot can have none)
-                    {"pick": ss["pick"], "alternates": list(dict.fromkeys(
+                picks = [x["pick"] for x in same["slots"]]  # the editor's (build 200: a screened slot can have none),
+                same = dict(same, slots=[                   # each refused since left out (build 201)
+                    {"pick": ss["pick"], "alternates": EP.live_alternates(list(dict.fromkeys(
                         [a for a in list(ss.get("alternates") or []) + list(cs.get("alternates") or [])
-                         if a not in {x["pick"] for x in same["slots"]}]))[:2]}
-                    for ss, cs in zip(same["slots"], choice["slots"])])
+                         if a not in set(picks)])), i, picks, lu, refused)[:2]}
+                    for i, (ss, cs) in enumerate(zip(same["slots"], choice["slots"]))])
             try:                                        # D: the survivor itself when the editor kept it as screened
                 final, why = (dict(choice, slots=same["slots"], screened_before_the_editor=True,
                                    **{x: same[x] for x in ("supply_exception", "filled_from_story") if same.get(x)}),
@@ -929,9 +930,13 @@ def _label(i):
     return "the opener" if i == 0 else f"clip_{i:02d}"
 
 
-FINISH_USD = {"screen": 0.20, "editor": 0.60, "seal": 0.60, "render": 0.60}   # G (the execution owner, 9 Dec 2026
+VISION_USD = 0.15       # one visual check as xAI reports it: $0.082-0.136 a call (the day ledgers of 7-9 Dec 2026)
+FINISH_USD = {"screen": round(0.20 + 3 * EP.VISUAL_PER_SLOT * VISION_USD, 2), "editor": 0.60, "seal": 0.60,
+              "render": 0.60}   # G (the execution owner, 9 Dec 2026
 #   22:50 ET: "protect enough room to finish the selected line-up through seal and render"): each step's dollars, from
-#   the records and the stated bounds: a screen $0.170-0.184 (build 198), the editor $0.21-0.55 (13 answers; its call
+#   the records and the stated bounds: a screen $0.170-0.184 (build 198) and, since item 1 of 10 Dec 03:30 ET ("the
+#   visual check asked in the screen ... inside the screen's cost and rule G"), up to VISUAL_PER_SLOT visual checks for
+#   each of its three slots at VISION_USD each, the editor $0.21-0.55 (13 answers; its call
 #   reserves about $1.20 first, which $1.80 covers), a seal $0.197 for one round (198; up to three rounds), the render's
 #   chargeable calls at their stated bounds (spend_ceiling: the sign-off $0.05, an xAI vision call $0.50, Scribe $0.012
 #   a minute)

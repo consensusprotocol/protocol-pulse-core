@@ -276,3 +276,30 @@ class TheSealsFallbacks(T.TheEpisode):
 
 for _name in [n for n in dir(T.TheEpisode) if n.startswith("test_")]:
     setattr(TheSealsFallbacks, _name, None)
+
+
+class TheShortcutsRefusals(unittest.TestCase):
+    """Build 201 (10 Dec 2026): its survivor was screened a second time (821.6 s) only because a screened opener
+    ALTERNATE had been refused by the second survivor's screen. A survivor goes back to the screen only when a PICK is
+    refused since (episode.slots_refused, picks_only); a refused alternate leaves the seal's fallbacks
+    (episode.live_alternates), in its slot's role after the pick before it (A.2)."""
+
+    def setUp(self):
+        self.lu = {"lineups": T.enum("S1", ["a", "b", "c"]), "stories": {}}
+        self.slots = [{"pick": "a", "alternates": ["a_alt"]}, {"pick": "b", "alternates": ["b_alt"]},
+                      {"pick": "c", "alternates": ["c_alt"]}]
+
+    def test_a_refused_alternate_never_sends_the_picks_back(self):
+        refused = {"moments": [{"cut": "a_alt", "scope": "any"}]}
+        self.assertTrue(EP.slots_refused(self.slots, self.lu, refused))            # the rule as 201 ran it
+        self.assertFalse(EP.slots_refused(self.slots, self.lu, refused, picks_only=True))
+        self.assertEqual(EP.live_alternates(["a_alt", "b_alt"], 0, ["a", "b", "c"], self.lu, refused), ["b_alt"])
+
+    def test_a_refused_pick_still_does(self):
+        refused = {"moments": [{"cut": "b", "scope": "any"}]}
+        self.assertTrue(EP.slots_refused(self.slots, self.lu, refused, picks_only=True))
+
+    def test_an_opener_only_refusal_leaves_a_supporting_alternate_in_place(self):
+        refused = {"moments": [{"cut": "b_alt", "scope": "opener"}]}
+        self.assertEqual(EP.live_alternates(["b_alt"], 1, ["a", "b", "c"], self.lu, refused), ["b_alt"])
+        self.assertEqual(EP.live_alternates(["b_alt"], 0, ["a", "b", "c"], self.lu, refused), [])

@@ -25,15 +25,24 @@ class TheRoom(T.TheEpisode):
     def editor_calls(self, fake):
         return [s_ for s_, _ in fake.calls if "m1/editor.py" in s_]
 
+    NEED = round(sum(ML.FINISH_USD.values()), 2)                 # from the screen on (its visual checks included)
+    AFTER = round(sum(ML.FINISH_USD[x] for x in ("editor", "seal", "render")), 2)   # from the editor on
+
     def test_no_screen_starts_when_the_room_could_not_finish_a_line_up(self):
-        fake, ep = self.go_spent(lambda: 3.2, lineups={24: T.enum("S1", ["a", "b", "c"])}, choices={})
+        fake, ep = self.go_spent(lambda: 5.0 - (self.NEED - 0.01), lineups={24: T.enum("S1", ["a", "b", "c"])},
+                                 choices={})
         self.assertEqual((self.screens, self.editor_calls(fake), self.seals), ([], [], []))
         self.assertEqual((ep["outcome"], ep["stage"]), (EP.INFRA, "spend room"))
-        self.assertIn("$1.8000", ep["why"])                     # the room, then what the screen on needs: $2.00
-        self.assertIn("needs $2.00", ep["why"])
+        self.assertIn(f"${self.NEED - 0.01:.4f}", ep["why"])         # the room, then what the screen on needs
+        self.assertIn(f"needs ${self.NEED:.2f}", ep["why"])
+
+    def test_a_visual_check_in_the_screen_is_inside_the_screens_reserve(self):
+        self.assertGreaterEqual(ML.FINISH_USD["screen"], 0.20 + 3 * EP.VISUAL_PER_SLOT * 0.136)   # the dearest
+        #   visual check xAI reported (8 Dec: $0.1359), for every one the screen may ask (10 Dec 03:30 ET, item 1 (c))
 
     def test_the_editor_is_not_asked_when_the_screens_left_too_little_room(self):
-        fake, ep = self.go_spent(lambda: 2.9 + 0.35 * len(self.screens), lineups={24: T.enum("S1", ["a", "b", "c"])},
+        fake, ep = self.go_spent(lambda: 5.0 - self.NEED - 0.05 + (self.NEED - self.AFTER + 0.10) * len(self.screens),
+                                 lineups={24: T.enum("S1", ["a", "b", "c"])},
                                  choices={24: {"decision": "choose", "choices": [T.choice("S1", ["a", "b", "c"])]}})
         self.assertTrue(self.screens)
         self.assertEqual(self.editor_calls(fake), [])
@@ -41,7 +50,8 @@ class TheRoom(T.TheEpisode):
         self.assertIn("from the editor on", ep["why"])
 
     def test_no_seal_starts_without_room_for_the_seal_and_the_render(self):
-        fake, ep = self.go_spent(lambda: 3.9 if self.edited() else 2.0, lineups={24: T.enum("S1", ["a", "b", "c"])},
+        fake, ep = self.go_spent(lambda: 3.9 if self.edited() else 5.0 - self.NEED - 0.05,
+                                 lineups={24: T.enum("S1", ["a", "b", "c"])},
                                  choices={24: {"decision": "choose", "choices": [T.choice("S1", ["a", "b", "c"])]}})
         self.assertTrue(self.editor_calls(fake))                  # the editor was asked while the room held
         self.assertEqual(self.seals, [])
@@ -51,7 +61,7 @@ class TheRoom(T.TheEpisode):
     def test_with_the_room_every_step_runs_as_before(self):
         self.seal_results = [("SEALED", "seal")]
         self.render_results = [dict(self.OK)]
-        fake, ep = self.go_spent(lambda: 2.0, lineups={24: T.enum("S1", ["a", "b", "c"])},
+        fake, ep = self.go_spent(lambda: 5.0 - self.NEED - 0.05, lineups={24: T.enum("S1", ["a", "b", "c"])},
                                  choices={24: {"decision": "choose", "choices": [T.choice("S1", ["a", "b", "c"])]}})
         self.assertEqual(ep["outcome"], EP.DELIVERED)
 

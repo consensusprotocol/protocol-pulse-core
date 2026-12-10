@@ -17,6 +17,7 @@ import eligibility as E
 import proof_saved_runs as PS
 
 from m1 import seal_manifest as SM
+from m1 import episode as EP
 import test_m1_seal as T                       # the stubbed world of the seal's own tests
 import lock_precheck as LP                     # the builder's (pipeline/ on the path through test_m1_seal)
 
@@ -42,7 +43,7 @@ class TheScreen(unittest.TestCase):
         run, calls = run_of(world, man or T.manifest(), moments or T.pool())
         return run.screen(), run, calls
 
-    def test_it_asks_the_lock_then_step_a_on_what_the_lock_passed_and_nothing_else(self):
+    def test_it_asks_the_lock_then_step_a_then_the_out_edge_and_the_visual_check_on_what_passed(self):
         w = T.World(fail={"c1": ("step_a", "FAIL")}, lock={"a1": "hold"})
         got, run, calls = self.screen(w)
         st = {x["moment_id"]: (x["status"], x["stage"]) for x in got.values()}
@@ -51,8 +52,9 @@ class TheScreen(unittest.TestCase):
         self.assertEqual(st["a1"], ("FAIL", "lock"))
         self.assertEqual(st["c2"][0], "PASS")
         self.assertNotIn("a1", w.asked["step_a"])                  # held at the lock: step A never asked
-        self.assertEqual(w.asked["visual"], [])                    # nothing past step A is asked
-        self.assertEqual(w.asked["value"], [])
+        self.assertEqual(sorted(w.asked["out_edge"]), ["a2", "c2", "h1", "h2"])   # 10 Dec 03:30 ET (item 1): every
+        self.assertEqual(sorted(w.asked["visual"]), ["c2", "h1"])  # candidate that passed; the visual check on each
+        self.assertEqual(w.asked["value"], [])                     # slot's first that passed, nothing for slot 1
         self.assertEqual(sorted(c[0] for c in calls), ["h1", "h2"])   # each opener candidate first in its own request
         self.assertEqual(run.rec["screen"], got)
         self.assertEqual(run.rec["lineups"], [])                   # no line-up was ever built: nothing sealed
@@ -70,7 +72,9 @@ class TheScreen(unittest.TestCase):
         st = {x["moment_id"]: (x["status"], x["stage"]) for x in got.values()}
         self.assertEqual(st["c2"], ("FAIL", "the second listen"))
         self.assertEqual(st["c1"][0], "PASS")
-        self.assertEqual(w.asked["visual"], [])
+        self.assertNotIn("c2", w.asked["out_edge"])                # refused before them: neither is asked of it
+        self.assertNotIn("c2", w.asked["visual"])
+        self.assertIn("a2", w.asked["visual"])                     # its slot's next candidate is
 
     def test_an_unanswered_lock_is_unmeasured_never_a_pass(self):
         w = T.World(lock={"c2": "error"})
@@ -223,3 +227,145 @@ class TheSupplyException(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TheSealOnlyChecksInTheScreen(unittest.TestCase):
+    """THE EXECUTION OWNER, 10 Dec 2026 03:30 ET, item 1: "the seal-only checks are now the wall ... bring what can be
+    known earlier into ... the screen, by the audit's rules (exact span, sheet hash, crop, format, rule version; unknown
+    never a refusal; recorded verdicts first)". The screen asks the seal's own out edge (ruling 162 (1)) of every
+    candidate it passed, then the visual check (ruling 93, and ruling 70 for an opener) per slot in order, at most
+    episode.VISUAL_PER_SLOT paid, stopping at the first pass; a recorded verdict whose contact sheet is on disk with the
+    very bytes judged is used and nothing is paid."""
+
+    def screen(self, world, run_hook=None):
+        [p.start() for p in world.patches()]
+        self.addCleanup(mock.patch.stopall)
+        run, calls = run_of(world, T.manifest(), T.pool())
+        if run_hook:
+            run_hook(run)
+        return run.screen(), run
+
+    @staticmethod
+    def st(got):
+        return {x["moment_id"]: (x["status"], x["stage"]) for x in got.values()}
+
+    def test_a_ruling_93_block_refuses_the_cut_and_the_slot_s_next_candidate_is_asked(self):
+        w = T.World(fail={"c1": ("visual", "FAIL")})
+        got, run = self.screen(w)
+        st = self.st(got)
+        self.assertEqual(st["c1"], ("FAIL", "the visual check"))
+        self.assertIn("9:16 crop would cut through mid-word", got["1.0"]["why"])
+        self.assertEqual(got["1.1"]["visual"], "PASS")
+        self.assertEqual([x for x in w.asked["visual"] if x in ("c1", "a1")], ["c1", "a1"])
+        rf = {x["cut"]: x["scope"] for x in EP.refusals_of(self.folder(run, got))}
+        self.assertEqual(rf, {"c1": "any"})                        # a visual refusal refuses the cut in every role
+
+    def test_at_most_the_slot_s_limit_is_paid_and_the_rest_wait_for_the_seal(self):
+        w = T.World(fail={"c1": ("visual", "FAIL")})
+        with mock.patch.object(EP, "VISUAL_PER_SLOT", 1):
+            got, run = self.screen(w)
+        self.assertEqual(self.st(got)["a1"], ("PASS", "screen"))   # never asked: not refused, no visual record
+        self.assertNotIn("a1", w.asked["visual"])
+        self.assertNotIn("visual", got["1.1"])
+
+    def test_an_openers_third_person_refuses_it_as_an_opener_only(self):
+        w = T.World(fail={"h1": ("visual", "HOOK"), "c1": ("visual", "HOOK")})
+        got, run = self.screen(w)
+        st = self.st(got)
+        self.assertEqual(st["h1"], ("FAIL", "the hook"))           # ruling 70: the opener's own check
+        self.assertEqual(st["c1"][0], "PASS")                      # a supporting clip may show the third person
+        rf = {x["cut"]: x["scope"] for x in EP.refusals_of(self.folder(run, got))}
+        self.assertEqual(rf, {"h1": "opener"})
+
+    def test_an_out_edge_refusal_is_refused_before_any_visual_is_paid(self):
+        w = T.World(fail={"h1": ("out_edge", "FAIL")})
+        got, run = self.screen(w)
+        self.assertEqual(self.st(got)["h1"], ("FAIL", "the out edge"))
+        self.assertNotIn("h1", w.asked["visual"])
+        self.assertIn("h2", w.asked["visual"])
+        self.assertEqual(got["0.1"]["out_edge"], "PASS")
+
+    def test_no_answer_is_unmeasured_never_a_refusal(self):
+        w = T.World(fail={"h1": ("out_edge", "UNMEASURED"), "c1": ("visual", "UNMEASURED")})
+        got, run = self.screen(w)
+        st = self.st(got)
+        self.assertEqual(st["h1"], ("UNMEASURED", "the out edge"))
+        self.assertEqual(st["c1"], ("UNMEASURED", "the visual check"))
+        self.assertIn("a1", w.asked["visual"])                     # the slot's next candidate is asked
+        self.assertEqual(EP.refusals_of(self.folder(run, got)), [])
+
+    def test_a_recorded_verdict_on_the_very_sheet_bytes_is_used_and_nothing_is_paid(self):
+        import visual_pin as VP
+        w = T.World()
+
+        def seed(run, data=b"the judged sheet"):
+            os.makedirs(os.path.join(run.work_dir, "visual"), exist_ok=True)
+            with open(os.path.join(run.work_dir, "visual", "c1.jpg"), "wb") as f:
+                f.write(data)
+            m = run.by_id["c1"]
+            run.vcache[VP.key(m)] = {**w.visual(None, m, None, None), "sheet": {
+                "name": "c1.jpg", "sha256": __import__("hashlib").sha256(b"the judged sheet").hexdigest()}}
+            w.asked["visual"].clear()
+        got, run = self.screen(w, seed)
+        self.assertNotIn("c1", w.asked["visual"])                  # recorded, its sheet's bytes on disk: free
+        self.assertEqual(got["1.0"]["visual"], "PASS")
+        self.assertEqual(got["1.0"]["visual_record"]["usd"], 0.0)
+        w2 = T.World()
+        got2, run2 = self.screen(w2, lambda r: seed(r, b"other bytes"))
+        self.assertIn("c1", w2.asked["visual"])                    # another sheet: the verdict is never reused
+
+    def test_the_screens_answers_become_evidence_for_the_exact_cut(self):
+        w = T.World(fail={"c1": ("visual", "FAIL")})
+        got, run = self.screen(w)
+        ev = EP.evidence_of(self.folder(run, got))
+        self.assertIn({"check": "visual", "verdict": "FAIL", "after": None, "codes": []}, ev["c1"])
+        self.assertIn({"check": "visual", "verdict": "PASS", "after": None, "codes": []}, ev["h1"])
+        self.assertIn({"check": "out_edge", "verdict": "PASS", "after": None, "codes": []}, ev["h1"])
+
+    @staticmethod
+    def folder(run, got):
+        """The screen's folder as main() leaves it: SCREEN.json and M1_RECORD.json."""
+        with open(os.path.join(run.out, "SCREEN.json"), "w") as f:
+            json.dump({"now": T.NOW.isoformat(), "candidates": got}, f, default=str)
+        with open(os.path.join(run.out, "M1_RECORD.json"), "w") as f:
+            json.dump({"now": T.NOW.isoformat(), "run": run.rec}, f, default=str)
+        return run.out
+
+
+class TheRecordedCaches(unittest.TestCase):
+    """seal_manifest.recorded_caches: the record frozen at the run's clock, never this run's own folder, never an
+    unmeasured answer; the newest folder's verdict first."""
+
+    def test_frozen_at_the_clock(self):
+        from datetime import datetime, timezone
+        root = tempfile.mkdtemp(prefix="m1_records_")
+        self.addCleanup(__import__("shutil").rmtree, root, True)
+
+        def folder(name, cache):
+            os.makedirs(os.path.join(root, name))
+            with open(os.path.join(root, name, "VISUAL_CACHE.json"), "w") as f:
+                json.dump(cache, f)
+        folder("seal_20261209T010000Z", {"k1": {"measured": True, "v": "old"}, "k2": {"measured": True, "v": "a"}})
+        folder("screen_20261209T020000Z", {"k1": {"measured": True, "v": "new"}, "k3": {"measured": False}})
+        folder("seal_20261210T030000Z", {"k4": {"measured": True, "v": "later"}})
+        folder("seal_20261209T015900Z", {"k5": {"measured": True, "v": "mine"}})
+        now = datetime(2026, 12, 10, 2, 0, tzinfo=timezone.utc)
+        got = SM.recorded_caches(root, "visual", now, here=os.path.join(root, "seal_20261209T015900Z"))
+        self.assertEqual({k: v["v"] for k, v in got.items()}, {"k1": "new", "k2": "a"})
+
+
+class TheFreeEdge(unittest.TestCase):
+    """seal_manifest.edge_free: the out edge's free part from the transcript and the window record (nothing asked)."""
+
+    def test_facts(self):
+        import types
+        src = types.SimpleNamespace(sentences=[(0, 3), (4, 9), (10, 14), (15, 20)], tokens=[], window=None)
+        m = {"moment_id": "x", "sentences": [1, 1], "words": [4, 9]}
+        with mock.patch("context_integrity.source_for", lambda m_, s_: src):
+            self.assertEqual(SM.edge_free(m, {}), {"ends_sentence": True, "window": False, "extendable": True,
+                                                   "next": 2})
+            src.window = {"start_s": 0}
+            self.assertEqual(SM.edge_free(m, {})["extendable"], False)
+            self.assertEqual(SM.edge_free(dict(m, words=[4, 7]), {})["ends_sentence"], False)
+        self.assertIsNone(SM.edge_free(m, {}))                     # no word record here: unknown
+

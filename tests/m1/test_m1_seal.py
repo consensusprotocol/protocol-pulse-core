@@ -103,7 +103,7 @@ class World:
     def __init__(self, fail=None, flagged=(), value_ok=None, lock=None, medley_low=()):
         self.fail, self.flagged, self.value_ok = dict(fail or {}), list(flagged), dict(value_ok or {})
         self.lock_v, self.medley_low = dict(lock or {}), set(medley_low)
-        self.asked = {"step_a": [], "lock": [], "value": [], "visual": []}
+        self.asked = {"step_a": [], "lock": [], "value": [], "visual": [], "out_edge": []}
         self.router = types.SimpleNamespace(backends={GROK: types.SimpleNamespace(vendor="xai", family="grok"),
                                                       DEEP: types.SimpleNamespace(vendor="heimdall", family="deepseek")},
                                             down={}, chain=lambda *a, **k: [GROK], deadline_at=None)
@@ -130,21 +130,36 @@ class World:
                 "speakers": {"turn_change_inside": False}}
 
     def out_edge(self, router, ms, sources, ctx, **k):
+        self.asked["out_edge"] += [m["moment_id"] for m in ms]
         keep = [dict(m, out_edge={"measured": True, "complete": True, "backend": "heimdall:qwen/qwen3.8-27b@low",
                                   "version": "v", "sha256": "s", "why": "ends"})
                 for m in ms if self.st(m["moment_id"], "out_edge") is None]
         refused = {m["moment_id"]: "runs on" for m in ms if self.st(m["moment_id"], "out_edge") == "FAIL"}
-        return keep, {"complete": [m["moment_id"] for m in keep], "refused": refused, "unverified": {}}
+        unverified = {m["moment_id"]: "no answer from the out-edge model (test)" for m in ms
+                      if self.st(m["moment_id"], "out_edge") == "UNMEASURED"}
+        return keep, {"complete": [m["moment_id"] for m in keep], "refused": refused, "unverified": unverified}
 
     def exclusion(self, router, m, sources, cache, seed=7):
         return {"verdict": "keep", "measured": True, "replayed": False, "backend": DEEP, "why": "editorial"}
 
     def visual(self, router, m, work_dir, cache, seed=7, log=print):
+        """fail (m, "visual"): "FAIL" a lower third the 9:16 crop cuts mid-word (ruling 93); "HOOK" a third person shown
+        (ruling 70: the opener's own); "UNMEASURED" no contact sheet."""
         self.asked["visual"].append(m["moment_id"])
-        return {"version": VP.VERSION, "measured": True, "flags": [], "burned_in": [], "advertising": [],
-                "third_person": {"shown": False, "how": None, "words_negative": False, "finding": "",
-                                 "name_on_screen": None},
-                "on_screen_text": [], "lower_third": None, "backend": "xai_vision:grok-4.7", "replayed": False}
+        s = self.st(m["moment_id"], "visual")
+        if s == "UNMEASURED":
+            return {"version": VP.VERSION, "measured": False, "why": "no contact sheet (test)"}
+        rec = {"version": VP.VERSION, "measured": True, "flags": [], "burned_in": [], "advertising": [],
+               "third_person": {"shown": False, "how": None, "words_negative": False, "finding": "",
+                                "name_on_screen": None},
+               "on_screen_text": [], "lower_third": None, "backend": "xai_vision:grok-4.7", "replayed": False}
+        if s == "FAIL":
+            rec["burned_in"] = [{"kind": "lower_third", "text": "LIVE ON BMTV: A NAME / A TITLE", "whole_in_16x9": True,
+                                 "in_9x16": "cut", "covers_speaker": False}]
+        if s == "HOOK":
+            rec["flags"] = [{"kind": "third_person", "text": "a still of another person while the words accuse him",
+                             "name_on_screen": None}]
+        return rec
 
     def onset(self, m, sources, work_dir, cache):
         return {"pass": True, "measured": True, "lead_ms": 140, "cut_in": float(m["start"]) - 0.2, "why": "ok"}
