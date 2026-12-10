@@ -67,6 +67,9 @@ RELATED_MAX = 60        # the supporting clips combined with one opener at most 
 CROSS_MAX = 400         # cross-story line-up keys (an opener and a set of supporting clips) kept a window, ranked: 1,330
 #   found at build 186's 48 h clock (56,921 at build 196's 48 h, 63,537 at its 72 h), against 23,788 one-story line-ups
 #   at 186 (each key is kept in every play order)
+CROSS_ON = True         # THE SWITCH (the execution owner, 10 Dec 2026 10:40 ET: the merge "kept behind a switch"): False,
+#   and main() makes the one-story line-ups only, as --no-cross does, so the episode's editor, refills and manifest never
+#   see a cross-story group
 TOPIC_STOP = frozenset("""a about above across actually after again against ago all almost along already also although
 always am among an and another any anybody anyone anything anyway anyways are aren around as at away back basically be
 became because become becomes been before being below between both but by call called came can cannot cause certain
@@ -602,7 +605,7 @@ def main(argv=None):
     out.sort(key=lambda x: (-x["channels"] if x["channels"] == 3 else -2.5, x["oldest_h"], not x["no_line_ok"],
                             -x["rank"]))
     t_one = time.time() - t_start
-    if not a.no_cross:                              # then the cross-story line-ups, after every one-story one
+    if CROSS_ON and not a.no_cross:                 # then the cross-story line-ups, after every one-story one
         x_hooks, x_clips, x_specs = cross_inputs(stories, moments, cuts_of_moment, why)
         cross, rec = cross_lineups(Topics(moments, stories), x_hooks, x_clips, a.clips, now, x_specs,
                                    frozenset(tuple(x["ids"]) for x in out), generated=gens)

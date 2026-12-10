@@ -171,7 +171,11 @@ def ranked_candidates(lu, exclude=None, per_story=PER_STORY, max_stories=MAX_STO
     top"): m1/lineups.py puts them under one story key of their own (lineups.CROSS, a stories entry marked "cross"),
     so the group counts as ONE story of max_stories and shows at most per_story line-ups, ordered, ranked and given
     alternates like any other story; its alternates are kept related (related_only), and a cross-story line-up that
-    draws on a story this acceptance already delivered is left out like that story's own line-ups."""
+    draws on a story this acceptance already delivered is left out like that story's own line-ups. ITS PLACE (the
+    execution owner, 10 Dec 2026 10:40 ET: "the CROSS group must only ADD, never displace"): after EVERY one-story story,
+    whatever its evidence, so it fills only a story slot the one-story stories leave free under max_stories, never one
+    beyond it (the short list and the request never grow); the one-story stories, their order and their line-ups are
+    what they would be without it."""
     exclude = exclude or {}
     if exclude.get("survivors") is not None:              # D: the screen's survivors, as screened
         return survivor_candidates(lu, exclude["survivors"], exclude)
@@ -199,7 +203,9 @@ def ranked_candidates(lu, exclude=None, per_story=PER_STORY, max_stories=MAX_STO
     score = {k: evidence_score([k[1], *x["ids"][1:]], ev) for st in by_story for k, x in by_story[st].items()} \
         if ev else {}
     best = {st: max((score.get(k, 0) for k in by_story[st]), default=0) for st in by_story}
-    order.sort(key=lambda st: (-best.get(st, 0),          # (2), 9 Dec 23:30 ET: a story with recorded passes first
+    order.sort(key=lambda st: (st in rel,                 # 10 Dec 10:40 ET: a cross-story group after every one-story
+                               #   story (it fills only a slot they leave free)
+                               -best.get(st, 0),          # (2), 9 Dec 23:30 ET: a story with recorded passes first
                                -int((stats.get(st) or {}).get("moments_in_pool") or 0),
                                -_epoch((stats.get(st) or {}).get("generated_at"))))
     index = set_index(sets)                               # once: never a scan of every key for every line-up
