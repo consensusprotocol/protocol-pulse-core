@@ -56,6 +56,31 @@ still carries a seal and the render ($1.20): `m1/launch.py hand` refuses any sea
 Numbering: tonight's episode keeps the number the owner gave it (build 202 at 21:10 ET); the hand route launches as
 build 203.
 
+THE NEXT HAND ATTEMPT (written 11:12 ET; nothing paid since 08:59 ET, the ledger is stopped). It runs as build 204, as
+soon as the owner clears the stop, else right after 21:10 ET on the new spend day's ledger and ahead of build 202. The
+choice, re-made for free from build 203's refusals on the pool read at 10:55 ET
+(/home/ultron/pp_m1_out/inputs/hand_20261210/pool_72_1055.json; re-read about 20:30 ET before any paid call):
+- the same point, freezing old coins against a quantum thief that is years away;
+- an opener that names the scare itself (Swan Bitcoin 569a922e, "When the quantum scare hit last week ... Some freeze
+  chain advocates quickly used that opening ..."), so the link to quantum comes first; build 203's first ordering was
+  refused for lacking it, and build 203's opener c1de0bd4 failed the hook bar 2/2/3;
+- supports that are the speakers' own claims, not reports of others' views (step A refused 2ffac6dd NOT_OWN_SINCERE after
+  Bankless's report of Saylor's view): TFTC 9c1de87d (the threat is modest; "a heart transplant ... can be trivially
+  avoided"), then Altcoin Daily 21fa01df (105 qubits against the hundreds of thousands an attack needs);
+- parts that end where the audio ends a sentence (the lock held 0add4dfb on "crypto,").
+Alternates per slot, from other moments: Swan 0dfa1780 and 2ad87158; TFTC 3178db46 and 7a8ea45f; Simply Bitcoin
+972db206 and 2ffac6dd. All three channels pass the crop (Swan 1/1, Altcoin Daily 5/5) or have no record (TFTC); no
+banner source.
+Paid first, in this order:
+- ruling 87's probe;
+- the hook bar on the three Swan openers (m1/tools/hooks_first.py's pattern, one call each);
+- the blind clips-alone verdict on the orderings, a few cents each.
+The manifests are then written, and the seal runs.
+MONEY ON THE NEW DAY (D20261210, $5.00): the hand attempt runs under --ceiling-usd 2.10. That covers the paid checks
+(at most $0.10), the main seal $0.60, the reserve's seal $0.60 and the render $0.60, at their stated bounds, so build
+202 keeps at least $2.90, its own G. If the owner clears the stop first, the attempt runs on today's room ($1.5357):
+one full attempt ($1.20 plus the checks); the reserve's seal only if the first seal's real cost leaves $1.20.
+
 ## MORNING SUMMARY FOR THE OWNER (10 Dec 2026, written 04:36 ET)
 NOTHING DELIVERED: 0 of 3 acceptance episodes; 12 of 15 attempts used; the day's room $1.6674 of $5.00 (no launch before
 the new spend day at 21:10 ET).
