@@ -810,6 +810,12 @@ def launch_episode(o, build_no, deadline_s, t0=None, episode_no=None, windows=EP
                          [s_["pick"] for s_ in same["slots"]] != [s_["pick"] for s_ in choice["slots"]] or
                          EP.slots_refused(same["slots"], lu, refused)):
                 same = None                             # a retry, another order, or a cut refused since: screened
+            if same:                                    # the seal's fallbacks: the screened alternates first, then
+                same = dict(same, slots=[                   # the editor's (build 200: a screened slot can have none)
+                    {"pick": ss["pick"], "alternates": list(dict.fromkeys(
+                        [a for a in list(ss.get("alternates") or []) + list(cs.get("alternates") or [])
+                         if a not in {x["pick"] for x in same["slots"]}]))[:2]}
+                    for ss, cs in zip(same["slots"], choice["slots"])])
             try:                                        # D: the survivor itself when the editor kept it as screened
                 final, why = (dict(choice, slots=same["slots"], screened_before_the_editor=True,
                                    **{x: same[x] for x in ("supply_exception", "filled_from_story") if same.get(x)}),

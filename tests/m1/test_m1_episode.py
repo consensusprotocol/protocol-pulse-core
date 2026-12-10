@@ -339,7 +339,8 @@ class TheEpisode(unittest.TestCase):
                            {24: {"decision": "choose", "choices": [choice("S1", ["a", "f_third", "c"])]}},   # survivor
                            stories={24: {"S1": {"headline": "headline S1", "playable": play}}})
         slot = self.seals[0]["choice"]["slots"][1]
-        self.assertEqual((slot["pick"], slot["alternates"]), ("f_third", ["a_more"]))
+        self.assertEqual((slot["pick"], slot["alternates"][0]), ("f_third", "a_more"))   # the screened fallback first,
+        #   then the editor's (the sealed survivor's fallbacks, build 200)
         self.assertIn("a may play once more", self.seals[0]["choice"]["supply_exception"].replace("(", "").replace(")", ""))
         self.assertNotIn("c_other", [slot["pick"], *slot["alternates"]])
         self.assertEqual(len(self.screens), 2)

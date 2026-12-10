@@ -227,3 +227,24 @@ class TheSurvivorsAlternates(unittest.TestCase):
         got, why = ED.check_choice(answer, cands, labels, alts, 24, ED.EDITORS["openai:gpt-6.1-sol"])
         self.assertIsNotNone(got, why)
         self.assertTrue(all(s_["alternates"] for s_ in got["slots"]))
+
+
+class TheSealsFallbacks(T.TheEpisode):
+    """A survivor kept as screened is sealed with fallbacks: its screened alternates first, then the editor's (build 200:
+    a screened slot can have none, and the seal's later checks then had nothing to fall back on)."""
+
+    def test_the_sealed_survivor_carries_the_editors_alternates_where_the_screen_left_none(self):
+        self.screen_status = {"a_alt": "FAIL", "b_alt": "FAIL", "c_alt": "FAIL"}
+        self.seal_results = [("SEALED", "seal")]
+        self.render_results = [dict(self.OK)]
+        ch = T.choice("S1", ["a", "b", "c"])
+        for s_, alt in zip(ch["slots"], ("x1", "x2", "x3")):
+            s_["alternates"] = [alt]                        # the editor's (enumeration) alternates
+        fake, ep = self.go({24: T.enum("S1", ["a", "b", "c"])}, {24: {"decision": "choose", "choices": [ch]}})
+        sealed = self.seals[0]["choice"]
+        self.assertTrue(sealed.get("screened_before_the_editor"))
+        self.assertEqual([s_["alternates"] for s_ in sealed["slots"]], [["x1"], ["x2"], ["x3"]])
+
+
+for _name in [n for n in dir(T.TheEpisode) if n.startswith("test_")]:
+    setattr(TheSealsFallbacks, _name, None)
