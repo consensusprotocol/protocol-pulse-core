@@ -130,6 +130,9 @@ class Offline:
                 got.append(dict(x, replay="the recorded answer, checked by the current rules"))
             else:
                 notes.append(f"the recorded choice {[p[:8] for p in picks]}: {why}")
+        if not got and not self.a.today:            # the editor's RECORDED RAW REPLIES (choices_w*.json.answerN.txt):
+            got, more = self.raw_replies(w, lj, cands, cuts, labels, alts)   # its labels mapped through its recorded
+            notes += more                                                     # prompt; never a stand-in
         if not got and cands:                       # a STAND-IN: the best-ranked current line-up of the recorded story
             story = (recorded[0]["story"] if recorded else None)
             c = next((c for c in cands if c["story"] == story), None) or cands[0]
@@ -156,6 +159,55 @@ class Offline:
                            "refusals_known": len(ex.get("moments") or []), "notes": notes,
                            "choices": [[s_["pick"] for s_ in x["slots"]] for x in got]})
         return 0
+
+    def raw_replies(self, w, lj, cands, cuts, labels, alts):
+        """The execution owner, 10 Dec 2026 02:05 ET: the editor's own recorded replies, put to the current rules: each
+        recorded answer file of this window (its call record names the back-end), its labels mapped to cut ids through
+        the recorded prompt's own label lines, then to the current prompt's labels, then editor.check_choice. ->
+        ([choice], [note]); a reply whose labels cannot all be mapped is named, never guessed."""
+        base = os.path.join(self.a.episode, f"choices_w{w:g}.json")
+        try:
+            calls = json.load(open(base)).get("calls") or []
+            old_prompt = open(base + ".prompt.txt", encoding="utf-8").read()
+        except (OSError, ValueError):
+            return [], []
+        old_lab = {}
+        for m in re.finditer(r'\[(A\d+)\] [^"]*?"([^"]+)"', old_prompt):
+            hit = [k for k, v in cuts.items() if str(v.get("text") or "").startswith(m.group(2)[:80])]
+            if hit:
+                old_lab[m.group(1)] = hit[0]
+        new_lab = {v: k for k, v in labels.items()}
+        old_hook = {int(m.group(1)): old_lab.get(m.group(2)) for m in re.finditer(r"#(\d+): (A\d+), then", old_prompt)}
+        got, notes = [], []
+        for n, call in enumerate(calls, 1):
+            try:
+                ans = json.load(open(f"{base}.answer{n}.txt", encoding="utf-8"))
+            except (OSError, ValueError):
+                continue
+            for ch in ans.get("choices") or []:
+                try:
+                    order = [new_lab[old_lab[x]] for x in ch.get("order") or []]
+                    given = {("opener" if k == "opener" else new_lab[old_lab[k]]):
+                             [new_lab[old_lab[y]] for y in v if y in old_lab and old_lab[y] in new_lab]
+                             for k, v in (ch.get("alternates") or {}).items()}
+                except KeyError as e:
+                    notes.append(f"the recorded reply {n} ({call.get('backend')}): label {e} not mappable")
+                    continue
+                c = next((c for c in cands if c["hook"] == old_hook.get(ch.get("lineup")) and
+                          set(c["support"]) == {old_lab.get(x) for x in ch.get("order") or []}), None)
+                if c is None:
+                    notes.append(f"the recorded reply {n} ({call.get('backend')}): its line-up is not shown now")
+                    continue
+                x, why = ED.check_choice(dict(ch, lineup=c["n"], order=order, alternates=given), cands, labels, alts,
+                                         w, ED.EDITORS.get(call.get("backend")) or ED.EDITORS["openai:gpt-6.1-sol"])
+                if x:
+                    got.append(dict(x, replay=f"the recorded reply {n} ({call.get('backend')}), checked by the "
+                                              f"current rules"))
+                else:
+                    notes.append(f"the recorded reply {n} ({call.get('backend')}): {why}")
+            if got:
+                break
+        return got, notes
 
     def seal(self, cmd, env, timeout, log):
         man = cmd[cmd.index("--manifest") + 1]

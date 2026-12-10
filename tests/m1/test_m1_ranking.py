@@ -83,3 +83,19 @@ class TheCutoff(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TheShortOnes(unittest.TestCase):
+    """The walk of the path (10 Dec 2026 02:05 ET): a line-up under 36.7 s of clips (short_flag) seals only with no
+    closing line (the owner's 2 Dec rule as the seal applies it: a closing line still lands 60-70 s), so within its
+    story it comes after the line-ups that can carry one; it is never removed."""
+
+    def test_a_short_line_up_comes_after_one_that_can_carry_a_closing_line(self):
+        lu = lu_of(("S1", ["a", "b", "c"]))
+        lu["lineups"] += T.enum("S1", ["g", "h", "i"])
+        for x in lu["lineups"]:
+            if x["ids"][0] in ("a", "a_alt"):
+                x["short_flag"] = True
+        got, *_ = ED.ranked_candidates(lu, {})
+        self.assertEqual(got[0]["hook"], "g")
+        self.assertIn("a", [c["hook"] for c in got])                   # still offered, after

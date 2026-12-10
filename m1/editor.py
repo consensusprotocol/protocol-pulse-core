@@ -201,7 +201,10 @@ def ranked_candidates(lu, exclude=None, per_story=PER_STORY, max_stories=MAX_STO
         if len({c["story"] for c in out}) >= max_stories:
             break
         ok = []
-        for k, x in sorted(by_story[s].items(), key=lambda kx: -score.get(kx[0], 0)):   # (2): recorded passes first
+        for k, x in sorted(by_story[s].items(), key=lambda kx: (bool(kx[1].get("short_flag")),  # the walk (10 Dec
+                                                                 -score.get(kx[0], 0))):  # 02:05 ET): a line-up under
+            #   36.7 s of clips seals only with no closing line (the owner's 2 Dec rule as the seal applies it), so it
+            #   comes after the ones that can carry one; (2): recorded passes first
             al = alternates(sets, rankpos, s, k[1], list(x["ids"][1:]), cuts, idx, index=index)
             if assign_alternates([al["opener"], *[al[y] for y in x["ids"][1:]]]) is not None:
                 ok.append((k, x, al))

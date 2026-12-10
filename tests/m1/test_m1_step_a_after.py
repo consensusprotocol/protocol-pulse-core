@@ -185,3 +185,50 @@ class TheRecord(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TheSecondFamily(unittest.TestCase):
+    """The execution owner's walk of the path (10 Dec 2026 02:05 ET): the seal asks step A's SECOND family on the whole
+    line-up in one batch (package.second_screen, batch = its size): the opener alone and each support after the clip
+    before it. The real second_screen and prescreen, a router that captures each prompt and answers nothing (free):
+    no batch ever mixes the two forms (context_integrity.step_a refuses that), the opener is asked alone and each
+    support in the support form after its own predecessor's words."""
+
+    def test_the_second_family_asks_the_opener_alone_and_each_support_after_its_predecessor(self):
+        import providers as P
+        prompts = []
+
+        class R:
+            def __init__(self):
+                self.backends = {T.GROK: types.SimpleNamespace(vendor="xai", family="grok", name=T.GROK),
+                                 T.DEEP: types.SimpleNamespace(vendor="heimdall", family="deepseek", name=T.DEEP)}
+                self.down, self.deadline_at, self.replay = {}, None, False
+
+            def chain(self, *a, **k):
+                return [T.GROK, T.DEEP]
+
+            def call(self, role, prompt, max_tokens=2000, seed=7, **k):
+                prompts.append(prompt)
+                raise P.ProviderError("captured: no call is made")
+
+            def __getattr__(self, name):
+                return None
+        pool = {m["moment_id"]: m for m in T.pool()}
+        h, c1, c2 = pool["h1"], pool["c1"], pool["c2"]
+        segs = [h, dict(c1, preceding=SM.preceding(h)), dict(c2, preceding=SM.preceding(c1))]
+        ctx = __import__("eligibility").Context(T.NOW, __import__("proof_saved_runs").REG)
+        from unittest import mock as _m                                  # only the source window is stood in for
+        with _m.patch.object(PK, "src_of", lambda m, sources: types.SimpleNamespace(title="a video")), \
+                _m.patch.object(CI, "_window_text", lambda src, k0, k1, *w, selected=None: ("the window's words", [0, 9])):
+            two, fails = PK.second_screen(R(), {m["moment_id"]: m for m in segs},
+                                          {m["moment_id"]: {"backend": T.GROK} for m in segs}, {}, ctx,
+                                          log=lambda *a: None, cache=None, batch=len(segs))
+        self.assertEqual(two, {}, fails)                                 # nothing answered: nothing passes
+        self.assertFalse(any("ValueError" in str(v) or "mix" in str(v) for v in fails.values()), fails)
+        alone = [p for p in prompts if "<preceding>" not in p]
+        after = [p for p in prompts if "<preceding>" in p]
+        self.assertTrue(alone and after, (len(alone), len(after)))
+        self.assertTrue(all("<preceding>" not in p for p in alone))     # one form a call: the opener alone
+        self.assertTrue(any(f"<preceding>{T.TEXTS['h1']}</preceding>" in p for p in after))
+        self.assertTrue(any(f"<preceding>{T.TEXTS['c1']}</preceding>" in p for p in after))
+        self.assertTrue(all("SUPPORTING" in p for p in after))
