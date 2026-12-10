@@ -369,3 +369,30 @@ class TheFreeEdge(unittest.TestCase):
             self.assertEqual(SM.edge_free(dict(m, words=[4, 7]), {})["ends_sentence"], False)
         self.assertIsNone(SM.edge_free(m, {}))                     # no word record here: unknown
 
+
+
+class TheSealUsesTheScreensVisual(unittest.TestCase):
+    """The seal's own visual check (ask_clip) uses a recorded verdict on the very sheet bytes judged (the screen's, in
+    the shared work folder): the clip is not asked again and nothing is paid twice."""
+
+    def test_the_seal_does_not_pay_twice(self):
+        import hashlib
+        import visual_pin as VP
+        w = T.World()
+        out = tempfile.mkdtemp(prefix="m1_seal_rec_")
+        ctx = E.Context(T.NOW, PS.REG)
+        [p.start() for p in w.patches()]
+        self.addCleanup(mock.patch.stopall)
+        run = SM.Run(T.manifest(), w.router, T.pool(), {}, ctx, [], out, out, w.lock_check, lambda *_: None)
+        os.makedirs(os.path.join(out, "visual"), exist_ok=True)
+        with open(os.path.join(out, "visual", "c1.jpg"), "wb") as f:
+            f.write(b"judged")
+        run.vcache[VP.key(run.by_id["c1"])] = {**w.visual(None, run.by_id["c1"], None, None), "sheet": {
+            "name": "c1.jpg", "sha256": hashlib.sha256(b"judged").hexdigest()}}
+        w.asked["visual"].clear()
+        try:
+            run.run()
+        except SM.Stop:
+            pass
+        self.assertNotIn("c1", w.asked["visual"])
+        self.assertIn("h1", w.asked["visual"])
