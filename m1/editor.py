@@ -166,10 +166,16 @@ def ranked_candidates(lu, exclude=None, per_story=PER_STORY, max_stories=MAX_STO
     story this acceptance already delivered (assignment Phase 3: each episode on a different current story; the
     pool's story id, exclude["delivered"] entries marked "acceptance"). Stories in order of their
     size in the pool, then their recency (the execution owner, 3 Dec, D: size and recency shown, never a rule). sets
-    holds every enumerated key: alternates are computed over all of them, shown or not."""
+    holds every enumerated key: alternates are computed over all of them, shown or not. THE CROSS-STORY LINE-UPS (Job 2,
+    the execution owner, 10 Dec 2026 07:50 ET: "cross candidates compete INSIDE PER_STORY and MAX_STORIES, never on
+    top"): m1/lineups.py puts them under one story key of their own (lineups.CROSS, a stories entry marked "cross"),
+    so the group counts as ONE story of max_stories and shows at most per_story line-ups, ordered, ranked and given
+    alternates like any other story; its alternates are kept related (related_only), and a cross-story line-up that
+    draws on a story this acceptance already delivered is left out like that story's own line-ups."""
     exclude = exclude or {}
     if exclude.get("survivors") is not None:              # D: the screen's survivors, as screened
         return survivor_candidates(lu, exclude["survivors"], exclude)
+    rel = cross_related(lu)                               # Job 2: {cross story key: {opener: {related supports}}}
     keys_ex = {(k[0], k[1], frozenset(k[2])) for k in exclude.get("keys") or []}
     only = {(k[0], k[1], frozenset(k[2])) for k in exclude.get("only") or []}   # D: the screen's survivors only
     idx = refused_index(exclude)
@@ -181,7 +187,8 @@ def ranked_candidates(lu, exclude=None, per_story=PER_STORY, max_stories=MAX_STO
         for c in x["clips"]:
             cuts.setdefault(c["id"], dict(c, story=x["story"], headline=x["headline"]))
             rankpos.setdefault(c["id"], len(rankpos))
-        if key in keys_ex or x["story"] in series or lineup_refused(x["clips"], idx) or (only and key not in only):
+        if key in keys_ex or x["story"] in series or lineup_refused(x["clips"], idx) or (only and key not in only) or \
+                (x.get("cross") and series & set(x["cross"].get("stories") or ())):
             continue                                      # series: a story this acceptance already delivered
         if x["story"] not in by_story:
             by_story[x["story"]] = {}
@@ -206,6 +213,8 @@ def ranked_candidates(lu, exclude=None, per_story=PER_STORY, max_stories=MAX_STO
             #   36.7 s of clips seals only with no closing line (the owner's 2 Dec rule as the seal applies it), so it
             #   comes after the ones that can carry one; (2): recorded passes first
             al = alternates(sets, rankpos, s, k[1], list(x["ids"][1:]), cuts, idx, index=index)
+            if s in rel:                                  # Job 2: a cross-story line-up's alternates stay related
+                al = related_only(al, k[1], rel[s])
             if assign_alternates([al["opener"], *[al[y] for y in x["ids"][1:]]]) is not None:
                 ok.append((k, x, al))
             else:
@@ -222,8 +231,27 @@ def ranked_candidates(lu, exclude=None, per_story=PER_STORY, max_stories=MAX_STO
             out.append({"n": len(out) + 1, "story": s, "headline": x["headline"], "hook": x["ids"][0],
                         "support": list(x["ids"][1:]), "seconds": x["seconds"], "oldest_h": x["oldest_h"],
                         "no_line_ok": x["no_line_ok"], "rank": x["rank"], "alts": al,
-                        "evidence": score.get(k, 0), "short_flag": bool(x.get("short_flag"))})
+                        "evidence": score.get(k, 0), "short_flag": bool(x.get("short_flag")),
+                        **({"cross": x["cross"]} if x.get("cross") else {})})
     return out, cuts, sets, rankpos, without
+
+
+def cross_related(lu):
+    """Job 2: the enumeration's cross-story groups (m1/lineups.py: a stories entry marked "cross", its "related" map:
+    each kept opener and the supporting clips its condition relates to it) -> {story key: {opener: {support ids}}}."""
+    return {sid: {o: set(v or ()) for o, v in (st.get("related") or {}).items()}
+            for sid, st in (lu.get("stories") or {}).items() if isinstance(st, dict) and st.get("cross")}
+
+
+def related_only(al, hook, related):
+    """Job 2: a cross-story line-up's alternates, kept related. An opener alternate already makes an enumerated
+    cross-story line-up with the picks (each pick is related to it); a supporting slot keeps only the alternates
+    related to EVERY opener candidate (the pick and each opener alternate: related[opener], m1/lineups.py's condition),
+    so whichever candidates play, every opener-to-support pair meets the condition -> the alternates, filtered."""
+    ok = None
+    for o in [hook, *(al.get("opener") or [])]:
+        ok = set(related.get(o) or ()) if ok is None else ok & set(related.get(o) or ())
+    return {k: (list(v) if k == "opener" else [y for y in v if y in (ok or set())]) for k, v in al.items()}
 
 
 def _merged(screened, enumerated, picks):
@@ -254,6 +282,7 @@ def survivor_candidates(lu, survivors, exclude=None):
             rankpos.setdefault(c["id"], len(rankpos))
     sets = {(x["story"], x["ids"][0], frozenset(x["ids"][1:])) for x in lu.get("lineups") or []}
     index, idx = set_index(sets), refused_index(exclude)
+    rel = cross_related(lu)
     out = []
     for ch in survivors:
         ids = [s_["pick"] for s_ in ch["slots"]]
@@ -267,6 +296,8 @@ def survivor_candidates(lu, survivors, exclude=None):
         alts = {"opener": _merged(ch["slots"][0].get("alternates"), enum.get("opener"), ids)}
         for s_ in ch["slots"][1:]:
             alts[s_["pick"]] = _merged(s_.get("alternates"), enum.get(s_["pick"]), ids)
+        if ch["story"] in rel:                            # Job 2: a cross-story survivor's alternates stay related
+            alts = related_only(alts, ids[0], rel[ch["story"]])
         out.append({"n": len(out) + 1, "story": ch["story"], "headline": ch.get("headline") or cuts[ids[0]].get("headline"),
                     "hook": ids[0], "support": ids[1:], "seconds": round(sum(float(cuts[x].get("s") or 0) for x in ids), 2),
                     "oldest_h": max(float(cuts[x].get("age_h") or 0) for x in ids), "no_line_ok": False, "rank": 0,
@@ -552,6 +583,12 @@ def prompt_of(lu, cands, cuts, rankpos, exclude=None):
                 f"{st.get('lineups')} line-ups land the runtime; its story file is "
                 f"{max(0.0, (_epoch(lu['clock']) - _epoch(st.get('generated_at'))) / 3600):.1f} h older than this read"
                 if st.get("generated_at") else "its size in the pool not recorded")
+        if st.get("cross"):                        # Job 2: the cross-story group's own size, truthfully
+            size = (f"its line-ups use {st.get('moments_in_pool')} moments of the pool from {st.get('channels_in_pool')} "
+                    f"channels, drawn from {len(st.get('stories') or [])} stories; {st.get('lineups')} cross-story "
+                    f"line-ups land the runtime" + (f"; the newest story file they draw on is "
+                                                    f"{max(0.0, (_epoch(lu['clock']) - _epoch(st['generated_at'])) / 3600):.1f}"
+                                                    f" h older than this read" if st.get("generated_at") else ""))
         parts += ["", f"STORY {letter}: {cs[0]['headline']} ({size})",
                   "  Cuts (label: channel, video, age, seconds, words; then what the checks already answered for it, "
                   "when they have: on record):"]
@@ -569,6 +606,8 @@ def prompt_of(lu, cands, cuts, rankpos, exclude=None):
             parts.append(f"  #{c['n']}: {by_cut[c['hook']]}, then {' and '.join(by_cut[x] for x in c['support'])} "
                          f"({c['seconds']} s of clips, about {c['seconds'] + tail:.0f} s with no closing line); "
                          f"alternates {alt_s}")
+            if st.get("cross"):                    # Job 2: the editor is told it is cross-story, and why
+                parts.append("  " + cross_note(c, by_cut, lu, cuts))
     done = (exclude or {}).get("delivered") or []
     if done:
         parts += ["", "ALREADY DELIVERED TO THE OWNER (most recent first; a different current story is usually worth "
@@ -589,6 +628,42 @@ def prompt_of(lu, cands, cuts, rankpos, exclude=None):
         parts += [f"- {x}" for x in notes]
     parts += ["", INSTRUCTIONS]
     return "\n".join(parts), labels, {n: {k: [by_cut[x] for x in v] for k, v in a.items()} for n, a in alts.items()}
+
+
+CROSS_STORIES_SHOWN, CROSS_TERMS_SHOWN = 3, 6    # Job 2: a cross-story line-up's line names at most this many stories
+#   (then how many more) and at most this many shared words a supporting clip
+
+
+def cross_note(c, by_cut, lu, cuts):
+    """Job 2 (the execution owner, 10 Dec 2026 07:50 ET: "The editor is told which line-ups are cross-story and why they
+    belong together"): one line under a cross-story line-up of the prompt: the stories its clips come from, where its
+    opener comes from (a story, or no story and the stories of the moments beside it in its own video), the words each
+    supporting clip shares with the opener (m1/lineups.py's relatedness condition, read from the enumeration's "related"
+    record), and how far apart they were published."""
+    stories = lu.get("stories") or {}
+    grp = stories.get(c["story"]) or {}
+    rel = (grp.get("related") or {}).get(c["hook"]) or {}
+    where = lambda y: (grp.get("cut_stories") or {}).get(y) or cuts.get(y) or {}   # noqa: E731  (the group's own
+    #   record first: a cut's record in `cuts` may be a one-story line-up's, which names no stories)
+    h = where(c["hook"])
+    head = lambda z: (stories.get(z) or {}).get("headline") or z          # noqa: E731
+    sids = []
+    for x in [list(h.get("stories") or []), *[list(where(y).get("stories") or []) for y in c["support"]]]:
+        sids += [z for z in x if z not in sids]
+    named = "; ".join(f'"{head(z)}"' for z in sids[:CROSS_STORIES_SHOWN]) + (
+        f" and {len(sids) - CROSS_STORIES_SHOWN} more" if len(sids) > CROSS_STORIES_SHOWN else "")
+    beside = list(h.get("passage") or [])
+    opener = ("its opener is in " + ("one of them" if len(h["stories"]) == 1 else f"{len(h['stories'])} of them")
+              if h.get("stories") else "its opener is in no story" + (
+                  f" (the moments beside it in its own video are in \"{head(beside[0])}\"" +
+                  (f" and {len(beside) - 1} more)" if len(beside) > 1 else ")") if beside else ""))
+    shares = "; ".join(f"{by_cut[y]} shares \"{', '.join(((rel.get(y) or {}).get('terms') or [])[:CROSS_TERMS_SHOWN])}\""
+                       for y in c["support"])
+    hours = [(rel.get(y) or {}).get("h") for y in c["support"]]
+    span = (f"every clip was published within {max(hours):.1f} h of the opener" if hours and None not in hours else
+            "their publication hours not recorded")
+    return (f"#{c['n']} is CROSS-STORY: no one story holds all its clips. Its clips come from {named}; {opener}. "
+            f"With the opener, {shares}; {span}.")
 
 
 def parse_answer(text):

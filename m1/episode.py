@@ -744,10 +744,20 @@ def fillers(lu, story, slots, i, refused_idx, limit=3):
     candidate of the other supporting slot (the release's edl_rules R5, fail closed: two clips from two channels, so
     never one channel); a third channel first, then an opener candidate's (two channels: the supply exception);
     the clips' seconds kept between the owner's floor and the enumerator's band; the enumerator's order within each.
-    -> [cut], at most `limit`."""
+    A CROSS-STORY line-up (Job 2, the execution owner, 10 Dec 2026 07:50 ET: "a slot of a cross-story line-up is refilled
+    only from cuts that meet the same relatedness condition with the line-up's opener (and every rule), never from an
+    unrelated story"): its story key's playable cuts are the supporting clips related to some opener (m1/lineups.py's
+    stories[CROSS]), and a filler must be related to EVERY opener candidate of slot 0 (the pick and its alternates:
+    the record's "related"), so whichever opener plays, the pair meets the condition; no opener candidate in the
+    record: no filler. -> [cut], at most `limit`."""
     from m1 import editor as ED
     st = (lu.get("stories") or {}).get(story) or {}
     play = st.get("playable") or []
+    if st.get("cross"):                                 # Job 2: related to every opener candidate, or no filler
+        rel = st.get("related") or {}
+        ops = [x for x in [slots[0]["pick"], *(slots[0].get("alternates") or [])] if x]
+        ok = set.intersection(*[set(rel.get(o) or ()) for o in ops]) if ops else set()
+        play = [c for c in play if c["id"] in ok]
     by = cut_index(lu)
     others = [slots[k]["pick"] for k in range(len(slots)) if k != i and slots[k]["pick"]]
     oc = [by[x] for x in others if x in by]
