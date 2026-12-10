@@ -69,13 +69,16 @@ def shortlists(a):
             continue
         lu = json.load(open(w["lineups"]))
         refusals = frozen_refusals(EP, lu["clock"])
-        ex = {"keys": [], "notes": [], "moments": refusals, "delivered": [], "verdicts": {}}
+        ev = EP.recorded_evidence(until=lu["clock"]) if hasattr(EP, "recorded_evidence") else {}   # the ranking's
+        ex = {"keys": [], "notes": [], "moments": refusals, "delivered": [], "verdicts": {}, "evidence": ev}   # (2)
         cands, cuts, sets, rankpos, without = ED.ranked_candidates(lu, ex)
         row.update(status="EMPTY" if not lu["lineups"] else "LISTED", clock=lu["clock"],
                    enumerated=len({(x["story"], x["ids"][0], frozenset(x["ids"][1:])) for x in lu["lineups"]}),
                    refusals_frozen=len(refusals), without_alternates=without,
+                   evidence_cuts=len(ev),
                    short_list=[{"n": c["n"], "story": c["story"], "headline": c["headline"], "hook": c["hook"],
-                                "support": c["support"], "alts": c["alts"]} for c in cands],
+                                "support": c["support"], "alts": c["alts"], "evidence": c.get("evidence"),
+                                "short_flag": c.get("short_flag")} for c in cands],
                    cuts={k: {x: v.get(x) for x in ("channel", "video", "start", "end", "s", "text", "source")}
                          for k, v in cuts.items() if any(k == c["hook"] or k in c["support"] or
                                                           any(k in y for y in c["alts"].values()) for c in cands)},

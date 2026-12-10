@@ -111,6 +111,7 @@ class TheEpisode(unittest.TestCase):
         for pt in (mock.patch.object(LO, "preconditions", lambda *a, **k: True),
                    mock.patch.object(EP, "recorded_refusals", lambda *a, **k: list(self.recorded)),
                    mock.patch.object(EP, "recorded_verdicts", lambda *a, **k: {}),
+                   mock.patch.object(EP, "recorded_evidence", lambda *a, **k: {}),
                    mock.patch.object(LO, "finish", lambda o, record, d: 0),
                    mock.patch.object(ML, "_ledger", lambda: (0.0, 0.0)),
                    mock.patch.object(ML, "ytdlp_shim", lambda p, write=True: os.path.join(p["run"], "bin")),

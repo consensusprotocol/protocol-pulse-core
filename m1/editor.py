@@ -188,7 +188,12 @@ def ranked_candidates(lu, exclude=None, per_story=PER_STORY, max_stories=MAX_STO
             order.append(x["story"])
         by_story[x["story"]].setdefault(key, x)
     stats = lu.get("stories") or {}
-    order.sort(key=lambda st: (-int((stats.get(st) or {}).get("moments_in_pool") or 0),
+    ev = exclude.get("evidence") or {}
+    score = {k: evidence_score([k[1], *x["ids"][1:]], ev) for st in by_story for k, x in by_story[st].items()} \
+        if ev else {}
+    best = {st: max((score.get(k, 0) for k in by_story[st]), default=0) for st in by_story}
+    order.sort(key=lambda st: (-best.get(st, 0),          # (2), 9 Dec 23:30 ET: a story with recorded passes first
+                               -int((stats.get(st) or {}).get("moments_in_pool") or 0),
                                -_epoch((stats.get(st) or {}).get("generated_at"))))
     index = set_index(sets)                               # once: never a scan of every key for every line-up
     out, without = [], 0
@@ -196,7 +201,7 @@ def ranked_candidates(lu, exclude=None, per_story=PER_STORY, max_stories=MAX_STO
         if len({c["story"] for c in out}) >= max_stories:
             break
         ok = []
-        for k, x in by_story[s].items():
+        for k, x in sorted(by_story[s].items(), key=lambda kx: -score.get(kx[0], 0)):   # (2): recorded passes first
             al = alternates(sets, rankpos, s, k[1], list(x["ids"][1:]), cuts, idx, index=index)
             if assign_alternates([al["opener"], *[al[y] for y in x["ids"][1:]]]) is not None:
                 ok.append((k, x, al))
@@ -213,7 +218,8 @@ def ranked_candidates(lu, exclude=None, per_story=PER_STORY, max_stories=MAX_STO
         for k, x, al in pick:
             out.append({"n": len(out) + 1, "story": s, "headline": x["headline"], "hook": x["ids"][0],
                         "support": list(x["ids"][1:]), "seconds": x["seconds"], "oldest_h": x["oldest_h"],
-                        "no_line_ok": x["no_line_ok"], "rank": x["rank"], "alts": al})
+                        "no_line_ok": x["no_line_ok"], "rank": x["rank"], "alts": al,
+                        "evidence": score.get(k, 0), "short_flag": bool(x.get("short_flag"))})
     return out, cuts, sets, rankpos, without
 
 
@@ -247,6 +253,28 @@ def survivor_candidates(lu, survivors, exclude=None):
                     "oldest_h": max(float(cuts[x].get("age_h") or 0) for x in ids), "no_line_ok": False, "rank": 0,
                     "alts": alts, "screened": True})
     return out, cuts, set(), rankpos, 0
+
+
+def evidence_score(ids, evidence):
+    """THE RANKING'S EVIDENCE (the execution owner, 9 Dec 2026 23:30 ET, (2): "a line-up with recorded passing evidence
+    reaches the short list"): per cut of the line-up (ids, opener first), the checks recorded as PASSED for that exact
+    cut in its role (the hook bar for the opener only; step A alone for the opener, alone or after this line-up's own
+    predecessor for a supporting clip), counted once each -> int. It orders; it never removes (removal is the
+    registry's, A.2). evidence: episode.recorded_evidence."""
+    score = 0
+    for i, x in enumerate(ids):
+        got = set()
+        for r in (evidence or {}).get(x) or []:
+            if r.get("verdict") != "PASS":
+                continue
+            c = r.get("check")
+            if c == "hook" and i:
+                continue
+            if c == "step_a" and r.get("after") and (i == 0 or r["after"] != ids[i - 1]):
+                continue
+            got.add(c)
+        score += len(got)
+    return score
 
 
 def lineup_refused(clips, idx):

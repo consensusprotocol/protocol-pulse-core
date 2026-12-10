@@ -451,6 +451,97 @@ def trial_messages(ep):
     return msgs + [cur]
 
 
+CHECKS_OF_A_CUT = ("lock", "step_a", "cuttable", "out_edge", "exclusion", "visual")   # every role; "hook": the opener's
+
+
+def evidence_of(d):
+    """One seal or screen folder's recorded answers per exact cut ('~heard' read as its cut) -> {cut: [{check,
+    verdict ("PASS" | "FAIL"), after, codes}]}: the render's lock, step A's first family (with the predecessor it was
+    asked after), the second listen's cuttability, the out edge, the exclusion check, the visual check and the hook
+    bar. Nothing is asked."""
+    import ast
+    ev = {}
+
+    def put(cut, check, verdict, after=None, codes=None):
+        if cut:
+            ev.setdefault(str(cut).split("~")[0], []).append({"check": check, "verdict": verdict,
+                                                              "after": str(after or "").split("~")[0] or None,
+                                                              "codes": list(codes or [])})
+    try:
+        with open(os.path.join(d, "M1_RECORD.json")) as f:
+            run = json.load(f).get("run") or {}
+    except (OSError, ValueError, TypeError, AttributeError):
+        run = {}
+    for lk in run.get("lock") or []:
+        for mid, sg in zip(lk.get("lineup") or [], lk.get("segments") or []):
+            if sg.get("verdict") in ("pass", "adopt"):
+                put(mid, "lock", "PASS")
+            elif sg.get("verdict") == "hold":
+                put(mid, "lock", "FAIL")
+    for c in (run.get("candidates") or {}).values():
+        mid, ch = c.get("moment_id"), c.get("checks") or {}
+        a = ch.get("step_a_first") or {}
+        if a.get("backend"):
+            put(mid, "step_a", "FAIL" if a.get("fails") else "PASS", a.get("after"), a.get("fails"))
+        if ch.get("cuttable") is not None:
+            put(mid, "cuttable", "PASS" if ch.get("cuttable") is True else "FAIL")
+        if ch.get("out_edge"):
+            put(mid, "out_edge", "FAIL" if (ch.get("out_edge") or {}).get("refused") else "PASS")
+        if (ch.get("exclusion") or {}).get("verdict"):
+            put(mid, "exclusion", "PASS" if ch["exclusion"]["verdict"] == "keep" else "FAIL")
+        vi = ch.get("visual") or {}
+        if vi.get("measured") or vi.get("block"):
+            put(mid, "visual", "FAIL" if vi.get("block") else "PASS")
+        own = (ch.get("hook") or {}).get("own") or {}
+        if own.get("passes") is not None:
+            put(mid, "hook", "PASS" if own["passes"] else "FAIL")
+    try:
+        with open(os.path.join(d, "SCREEN.json")) as f:
+            scr = json.load(f).get("candidates") or {}
+    except (OSError, ValueError, TypeError, AttributeError):
+        scr = {}
+    for x in scr.values():
+        mid = x.get("moment_id")
+        if x.get("lock") in ("pass", "adopt"):
+            put(mid, "lock", "PASS")
+        if x.get("status") == "FAIL" and x.get("stage") == "lock":
+            put(mid, "lock", "FAIL")
+        if x.get("step_a_backend"):
+            put(mid, "step_a", "PASS", x.get("step_a_after"))
+        elif x.get("status") == "FAIL" and x.get("stage") == "step A, first family":
+            try:
+                codes = [str(y) for y in ast.literal_eval(str(x.get("why")))]
+            except (ValueError, SyntaxError):
+                codes = [str(x.get("why"))]
+            put(mid, "step_a", "FAIL", x.get("step_a_after"), codes)
+        sl = x.get("second_listen") or {}
+        if sl.get("cuttable") is not None:
+            put(mid, "cuttable", "PASS" if sl.get("ok") and sl.get("cuttable") is True else "FAIL")
+    return ev
+
+
+def recorded_evidence(root=None, since=None, until=None):
+    """Every m1 seal and screen folder's recorded answers (evidence_of), from folders clocked in [since, until) ->
+    {cut: [answer]}. The ranking's evidence (the execution owner, 9 Dec 2026 23:30 ET, (2): "a line-up with recorded
+    passing evidence reaches the short list"): it orders, it never removes (removal is the registry's, A.2). until: a
+    replay's decision clock (nothing recorded later is read)."""
+    import glob
+    root, out = root or SEAL_ROOT, {}
+    lo = datetime.fromisoformat(since) if since else None
+    hi = datetime.fromisoformat(str(until).replace("Z", "+00:00")) if until else None
+    for d in sorted(glob.glob(os.path.join(root, "seal_*")) + glob.glob(os.path.join(root, "screen_*"))):
+        try:
+            with open(os.path.join(d, "M1_RECORD.json")) as f:
+                t = datetime.fromisoformat(str(json.load(f).get("now")).replace("Z", "+00:00"))
+        except (OSError, ValueError, TypeError):
+            continue
+        if (lo and t < lo) or (hi and t >= hi):
+            continue
+        for cut, rows in evidence_of(d).items():
+            out.setdefault(cut, []).extend(rows)
+    return out
+
+
 def recorded_verdicts(root=SEAL_ROOT, since=RULES_SINCE, limit=4):
     """verdicts_of every m1 seal and screen folder clocked under the seal's present rules -> {cut id: [note]}, at most
     `limit` notes a cut (the newest folders' first)."""

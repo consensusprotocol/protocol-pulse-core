@@ -715,7 +715,8 @@ def launch_episode(o, build_no, deadline_s, t0=None, episode_no=None, windows=EP
             ep["heimdall_health"] = None
     refused = {"keys": [], "notes": [], "moments": EP.recorded_refusals(),    # C: recorded answers first (free)
                "delivered": EP.delivered_stories(pins),                       # what the owner has already had
-               "verdicts": EP.recorded_verdicts()}                            # item 4 (8 Dec 22:50 ET): shown
+               "verdicts": EP.recorded_verdicts(),                            # item 4 (8 Dec 22:50 ET): shown
+               "evidence": EP.recorded_evidence()}                            # (2), 9 Dec 23:30 ET: it orders
     ep["recorded_refusals"] = len(refused["moments"])
     ep["screens"], ep["fallbacks"] = [], []
     seals, short, money = 0, None, None
@@ -869,6 +870,7 @@ def launch_episode(o, build_no, deadline_s, t0=None, episode_no=None, windows=EP
             new = EP.refusals_of(d)                     # A: what the seal refused is never offered again
             refused["moments"] += new
             _merge_verdicts(refused, d)
+            _merge_evidence(refused, d)
             refused["keys"].append(EP.exclude_key(final))
             refused["notes"].append(EP.refusal_note(final, res))
             mine = {c for s_ in final["slots"] for c in [s_["pick"], *s_.get("alternates", [])]}
@@ -901,6 +903,12 @@ def launch_episode(o, build_no, deadline_s, t0=None, episode_no=None, windows=EP
 
 class _ScreenFailed(Exception):
     """The screen answered nothing twice (no SCREEN.json): an infrastructure failure, never a refusal."""
+
+
+def _merge_evidence(refused, d):
+    """(2): one new seal's or screen's recorded answers joined to the ranking's evidence (episode.evidence_of)."""
+    for cut, rows in EP.evidence_of(d).items():
+        refused.setdefault("evidence", {}).setdefault(cut, []).extend(rows)
 
 
 def _merge_verdicts(refused, d):
@@ -1065,6 +1073,7 @@ def _screen_choice(o, ep, p, build_no, base_id, w, k, choice, lj, lu, env, sh_, 
         refused["moments"] += new
         if d:
             _merge_verdicts(refused, d)
+            _merge_evidence(refused, d)
         idx = ED.refused_index(refused)
         ep["screens"].append({"window_h": w, "choice": k, "round": rnd, "dir": d, "exit": rc, "seconds": secs,
                               "refused": [(x["cut"], x["check"]) for x in new],
