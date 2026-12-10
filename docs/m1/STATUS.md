@@ -1,7 +1,12 @@
-FAILED: acceptance episode 1 not delivered yet (0 of 3; attempts 9 of 12 used): NO PAID LAUNCH: H's anchor cannot be met as written: build 186's line-up D crosses stories (its opener is in no story of the pool at 186's clock) and the episode mode builds line-ups inside one story; the owner's decision is needed; (1)-(3) done, free; the day's room $2.8956
+FAILED: acceptance episode 1 not delivered yet (0 of 3; attempts 9 of 12 used): build 199 (episode 1, attempt 10 of 12) launching now on the execution owner's order of 00:15 ET (H met: the anchor taken as a complete line-up of line-up D's material, which the candidate offers); the day's room $2.8956
 
 ## THE EXECUTION OWNER'S ORDER OF 9 Dec 23:30 ET ((1) the floor, (2) the ranking, (3) the controls): WHERE IT STANDS (written 23:55 ET)
-- QUESTION FOR THE OWNER (H cannot be met as written): build 186's line-up D (Simply Bitcoin 31185916 / Stephan
+- ANSWERED (the execution owner, 10 Dec 2026 00:15 ET, written 00:12 ET): "(a). The anchor is 'a complete line-up of
+  line-up D's material at 186's own clock', and the candidate meets it where the baseline offers none. (b), a line-up
+  taking a clip from outside its story, is NOT made now: record it in STATUS and GAPS as a known limit of the episode
+  mode against the hand route ... H is therefore met ... Launch build 199 now as episode 1 (attempt 10 of 12)".
+  Recorded in docs/m1/GAPS.md (1). Build 199 launches now.
+- THE QUESTION AS IT WAS PUT (H could not be met as written): build 186's line-up D (Simply Bitcoin 31185916 / Stephan
   Livera 842e687c / Swan e767562f) CROSSES STORIES. At 186's own clock its opener's moment (ledger 589501bf) is in
   the pool but in NO story of the 48 h story files; its two supports sit together in four quantum stories (Livera's in
   a fifth too). The episode mode builds every line-up inside one story, so it can never offer D, at any floor, in
