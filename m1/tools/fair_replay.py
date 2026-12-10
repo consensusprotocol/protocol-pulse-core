@@ -60,22 +60,58 @@ def drift_free(lu, rec):
     owner, 9 Dec 2026 23:30 ET: "rebuild each window's enumeration at its frozen clock"; the ledger's adapter selects
     rows by their own time, so a rebuild can hold moments ingested later): a story whose pool counts (moments, cuts,
     openers, playable clips) equal the recorded enumeration's keeps every rebuilt line-up; a story that drifted keeps
-    only the line-ups whose cuts all appear in the recorded enumeration; a story the record never had is dropped ->
-    (the kept enumeration, {kept, dropped, drifted stories})."""
+    only the line-ups whose cuts all appear in the recorded enumeration; a story the record never had is dropped.
+    A CROSS-STORY line-up (Job 2; m1/lineups.py's group marked "cross", which a record made before it never has) is kept
+    when the decision could have seen each of its cuts (seen_cut): one the record holds, one of a story that did not
+    drift, or one of a moment no story holds that was mined at or before the window's clock; the group's record keeps
+    its seen playable cuts and its seen openers' related ones -> (the kept enumeration, {kept, dropped, drifted
+    stories, cross kept and dropped})."""
     known = {c["id"] for x in rec["lineups"] for c in x["clips"]} | \
         {c["id"] for st in (rec.get("stories") or {}).values() for c in st.get("playable") or []}
     rs = rec.get("stories") or {}
     same = {sid for sid, st in (lu.get("stories") or {}).items() if sid in rs and
             all(st.get(k) == rs[sid].get(k) for k in POOL_COUNTS)}
-    kept, dropped = [], 0
+    cross = {sid for sid, st in (lu.get("stories") or {}).items() if isinstance(st, dict) and st.get("cross")}
+    seen = lambda c: seen_cut(c, known, same, lu.get("clock"))   # noqa: E731
+    kept, dropped, xk, xd = [], 0, 0, 0
     for x in lu["lineups"]:
-        if x["story"] in same or (x["story"] in rs and all(c["id"] in known for c in x["clips"])):
+        if x["story"] in cross:
+            ok = all(seen(c) for c in x["clips"])
+            xk, xd = xk + ok, xd + (not ok)
+        else:
+            ok = x["story"] in same or (x["story"] in rs and all(c["id"] in known for c in x["clips"]))
+        if ok:
             kept.append(x)
         else:
             dropped += 1
-    out = dict(lu, lineups=kept, stories={k: v for k, v in (lu.get("stories") or {}).items() if k in rs})
+    stories = {k: v for k, v in (lu.get("stories") or {}).items() if k in rs}
+    for k in cross:
+        st = lu["stories"][k]
+        play = [c for c in st.get("playable") or [] if seen(c)]
+        ok_ids = {c["id"] for c in play}
+        ops = {c["id"] for x in kept if x["story"] == k for c in x["clips"][:1]}
+        stories[k] = dict(st, playable=play, related={o: {y: v for y, v in r.items() if y in ok_ids}
+                                                      for o, r in (st.get("related") or {}).items() if o in ops})
+    out = dict(lu, lineups=kept, stories=stories)
     return out, {"kept": len(kept), "dropped": dropped,
-                 "drifted_stories": sorted(k for k in (lu.get("stories") or {}) if k not in same)}
+                 "drifted_stories": sorted(k for k in (lu.get("stories") or {}) if k not in same and k not in cross),
+                 "cross_kept": xk, "cross_dropped": xd}
+
+
+def seen_cut(c, known, same, clock):
+    """Job 2: could the decision at `clock` have seen this cross-story line-up's cut? One the recorded enumeration holds;
+    one of a moment a story holds whose pool counts did not drift; one of a moment no story holds (c["stories"] empty:
+    the record lists no such cut) mined at or before the clock (c["mined_at"], the miner's own record)."""
+    from datetime import datetime
+    if c["id"] in known or any(z in same for z in c.get("stories") or ()):
+        return True
+    if c.get("stories") or not c.get("mined_at") or not clock:
+        return False
+    try:
+        return datetime.fromisoformat(str(c["mined_at"]).replace("Z", "+00:00")) <= \
+            datetime.fromisoformat(str(clock).replace("Z", "+00:00"))
+    except (TypeError, ValueError):
+        return False
 
 
 def shortlists(a):
