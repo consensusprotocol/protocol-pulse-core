@@ -4,7 +4,8 @@ The owner (PBX, 3 Dec 2026 00:59 ET): "Produce three consecutive fresh, usable e
 intervention in routine editorial or engineering decisions." An INFRASTRUCTURE FAILURE that does not recover inside its
 own run restarts the count; an EDITORIAL ABSTENTION is no delivery and is recorded separately.
 
-Consecutive DELIVERED episodes: 0 of 3 (after build 197; first written at 8 Dec 2026 15:10 ET).
+Consecutive DELIVERED episodes: 0 of 3 (after build 197; first written at 8 Dec 2026 15:10 ET). The acceptance's
+own attempts: 8 used of 12 (raised from 9 by the execution owner, 9 Dec 2026 20:40 ET; pp-m1 6f8e8575e).
 
 | Episode | Build | Story | Channels | Outcome | Elapsed | Spend | Flags | Telegram | Commits |
 |---|---|---|---|---|---|---|---|---|---|

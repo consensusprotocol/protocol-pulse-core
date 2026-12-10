@@ -41,12 +41,14 @@ cd /home/ultron/worktrees/pp-m1 && python3 -B m1/launch.py episode --build-no <N
 - Spend: the spend day's ledger /home/ultron/pp_spend/SPEND_D<YYYYMMDD>.json (21:10 ET to 21:10 ET). The owner's cap is
   on what is actually spent (the execution owner, 8 Dec 22:50 ET): the ceiling's own basis, spend_ceiling.spent() =
   every capped vendor's reported dollars + every unreported estimate (metered or list) + held reservations (the
-  launcher's preflight prints it: "the one ledger ... room $X"). EVERY EDITOR CALL needs $2.70 of that room at the
-  moment it is asked (the router reserves a call's upper bound before sending it: gpt-6.1-sol at max_tokens 16000;
-  build 197's 24 h editor was refused at room $2.34 and the episode closed as an infrastructure failure), and an
-  episode asks the editor once a window it reaches. So launch only when the room covers $2.70 plus what the episode
-  spends before its last editor call: in practice the spend day's first episode (build 196 used $2.28 on four
-  windows). usd_estimate (the router's list price for every call, xAI's about 9x what xAI reports) is shown, never the
+  launcher's preflight prints it: "the one ledger ... room $X"). EVERY EDITOR CALL needs about $1.05-1.22 of that room
+  at the moment it is asked (the router reserves a call's upper bound before sending it: gpt-6.1-sol at max_tokens 6000
+  since 9 Dec 20:40 ET, the execution owner's item 2 (b): $1.0516 on a 23,653-character prompt, $1.1956 on build 197's
+  24 h prompt of 46,691, $1.2192 on the largest on record, 50,478; it was $2.70 at max_tokens 16000, and build 197's
+  24 h editor was refused at room $2.34), and an episode asks the editor once a window it reaches; the reservation is
+  released and the call settled at its real cost when it answers (13 calls on record: $0.21-0.49). So launch only
+  when the room covers about $1.25 plus what the episode spends before its last editor call (build 196 used $2.28 on
+  four windows at the old cap). usd_estimate (the router's list price for every call, xAI's about 9x what xAI reports) is shown, never the
   cap. Never raise the cap; never edit or reset a ledger.
 - The deadline must end inside the spend day (`--deadline-s 12600` is 3.5 h).
 - No other run (RUN.lock), no production build or render; tests/m1 passing; the dry run passing all but what start
