@@ -1,4 +1,53 @@
-FAILED: acceptance episode 1 not delivered yet (0 of 3; attempts 11 of 12 used): build 200 INFRASTRUCTURE FAILURE at the editor (01:53 ET): the mode's own defect (the survivors reached the editor with no alternates, which its rule refuses); correcting it free; NO attempt 12 without the execution owner's word; the day's room $2.1756
+FAILED: acceptance episode 1 not delivered yet (0 of 3; attempts 11 of 15 used): build 200 INFRASTRUCTURE FAILURE at the editor (01:53 ET), the mode's own defect, corrected (7a2b5ff7b, b1b711005); attempt 12 (build 201) waits on the free replay of 200's window with the editor's recorded replies (the execution owner, 02:05 ET); the day's room $2.1756
+
+## THE EXECUTION OWNER'S ORDER OF 10 Dec 02:05 ET: THE EDITOR'S CALLS, THE PATH WALKED, THE HAND-OFFS (written 02:12 ET)
+- THE ATTEMPT LIMIT: 15 (pp-m1 3c8bdb4e7), the reason recorded in the constant in the execution owner's words: since
+  the order of paid steps changed, the failures are the mode's own defects surfacing one stage further each time (199
+  at the screen, $0.21; 200 at the editor, $0.51), each corrected and proven, none an editorial refusal; the $5.00 day
+  and rule G are the real limits. 11 of 15 used.
+- WHY GEMINI ANSWERED IN BUILD 200 (plainly): it did not answer three times. The editor made THREE calls, as it is
+  built to while no answer is usable: OpenAI gpt-6.1-sol at seed 7 ($0.1508, 34 s), OpenAI again at seed 11 ($0.1613,
+  37 s), then the fallback ALONE, google gemini-2.5-pro at seed 7 ($0.0503, 28 s). OpenAI was NOT refused by the
+  near-cap rule (no refusal before either call; the room was about $2.38): it answered twice. All three answers chose
+  the same line-up (survivor #1, the same order) with a closing line, title and caption, and each was refused by the
+  editor's own rule because no slot had an alternate (the mode's defect); "answered_by" names the LAST back-end that
+  answered, which is why the record reads gemini. ($0.3624 for the three.)
+- THE PATH WALKED ON PAPER, against what build 200 produced, each hand-off with its free test:
+  1. the short list -> the screen -> survivors: ran live in 199/200 (the budget corrected: 75693e3b4, TheBudget).
+  2. survivors -> the editor: each survivor slot now carries its screened alternates first, then the enumeration's,
+     never a cut refused in that role after its predecessor (7a2b5ff7b; TheSurvivorsAlternates). Build 200's own
+     record with the editor's recorded answer: USABLE, two alternates a slot (replays/20261210_b200_alternates).
+  3. the editor's choice -> a survivor kept as screened: sealed without another screen, its fallbacks the screened
+     alternates then the editor's, at most two (b1b711005; TheSealsFallbacks); another order or a retry is screened.
+  4. -> the manifest: the REAL m1/write_manifest.py writes a short-list choice (TheRealManifest) and a filler-completed
+     line-up (its cut from the story's playable list: cuts_of reads it).
+  5. -> the seal, per clip: the lock under e5b24187c0e6 (the survivor's spans were decoded and filed under it by the
+     screen: reused); step A's first family after the very clip that plays before it (asked so by the screen for
+     survivor #1: reused; recorded with its words' hash and template version); the second listen (reused); the out
+     edge (Heimdall qwen@low, free); the exclusion check; the visual check (ruling 93) for every slot in both formats
+     and the hook bar for the opener: the seal's own code, unchanged, never yet reached by the new order.
+  6. -> the line-up checks: step A's SECOND family on the whole line-up asks the opener alone and each support in the
+     support form after its own predecessor, one form a call (the real second_screen and prescreen: TheSecondFamily);
+     the blind clips-alone verdict (unchanged); the closing line and its rewrites.
+  7. -> the pin -> the render hand-off (the pin's format unchanged; the release copy at f43d09c6c, decoder
+     e5b24187c0e6 in lockstep, the launcher's guard) -> the render's lock and G18 with the narrowed comparator (the
+     release's comparison suites: 198 passed; the 72 recorded holds unchanged but for the approved variants) -> the
+     fidelity guard (m1/fidelity.py compares canon.canon_tokens, which A.1 did not change; test_m1_fidelity passes)
+     -> Telegram (the review delivery, the trial's listing and the END card: tested).
+- THE NEW HAND-OFFS TO THE OLD CODE (as asked): (a) a survivor kept as screened: tested (3); (b) alternates from the
+  screen: tested (2); (c) a filler-completed line-up: shown to the editor and written by the real writer (tested);
+  (d) a line-up under 36.7 s of clips (short_flag): ONE CONFLICT, BELOW; (e) the decoder e5b24187c0e6: lockstep
+  guarded, comparator tested in both trees, lock answers under it filed by 199/200 and reused.
+- QUESTION FOR THE EXECUTION OWNER, (d): the owner's 2 Dec length rule AS THE SEAL APPLIES IT (m1_short; test_m1_seal's
+  must-fail "a closing line under 60 s is still refused, never flagged") lets a package run 44.3-60 s only with NO
+  closing line, and the seal omits a line only when it fails on its merits: a line-up under 36.7 s of clips with a
+  closing line that passes runs 53-60 s and is refused at "lines" ("every closing line failed only the length rules"),
+  after its clip checks were paid. Your 23:30 ET words for (1) were "a host line allowed, under 60 s flagged", which
+  the release's ruling 148 (1) and the builder's package.runtime_short both support (a medley of 30 s or more of clips
+  under 60 s seals its runtime row FLAGGED, with or without a closing line; the render's G5 then accepts 44.3-72 s).
+  Changing the seal to flag rather than refuse would flip that must-fail test: a check's change, not made without your
+  word. Meanwhile such a line-up ranks after the ones that can carry a closing line (603d2981c), never removed; build
+  200's survivors ran 48.49 s and 36.75 s of clips (neither under 36.7 s).
 
 ## BUILD 199: INFRASTRUCTURE FAILURE AT THE SCREEN, THE MODE'S OWN DEFECT (00:12:51-00:52:31 ET; written 00:53 ET)
 Attempt 10 of 12; 39.5 min; $0.2129 on the ceiling's basis (the day $2.3144 of $5.00, room $2.6856); START 70542,
