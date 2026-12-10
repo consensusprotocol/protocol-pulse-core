@@ -1,4 +1,4 @@
-FAILED: acceptance episode 1 not delivered yet (0 of 3; attempts 9 of 12 used): build 198 EDITORIAL ABSTENTION (22:37 ET); NO launch until the execution owner's 22:50 ET amendment is met: A done (A.1 both trees with lockstep, A.2, A.3, tests and free proof); D, B, C, E in progress; the day's room $2.8956
+FAILED: acceptance episode 1 not delivered yet (0 of 3; attempts 9 of 12 used): build 198 EDITORIAL ABSTENTION (22:37 ET); NO launch until the execution owner's 22:50 ET amendment is met: A and D done (tests, free proof); E (the fair replay, baseline vs candidate, 186 as the anchor) in progress; the day's room $2.8956
 
 ## THE AMENDMENT OF 9 Dec 22:50 ET (after the audit /var/tmp/PULSE_AUDIT_GPT_2026-12-09.md, read whole): PLAN AND STATE (written 9 Dec 2026 22:48 ET)
 Where the amendment and the 22:40 ET redesign order differ, the amendment wins. Order of work, each with its tests and
@@ -29,12 +29,30 @@ free proof; no paid attempt before H:
   (a few dozen) for the best WHOLE line-up (distinct cuts; no shared video or channel, the supply exception kept; the
   runtime band) before any slot is declared empty. Tests: test_m1_selector.py (5; the audit's fixture selects B, C, D
   from ONE screen at the launcher), 4 fail on the old selector. tests/m1 + lock + ruling 105: 243 passed.
-- D THE ORDER OF PAID STEPS (free ranking -> screen on the short list, recorded evidence first -> the editor's one call
-  on survivors -> seal; a screen time budget; render time reserved): after A.
-- B THE PRE-SCREEN, RANKING-ONLY (no hard removal on a model score; deterministic facts only remove; Heimdall text
-  models benchmarked against a deterministic baseline), C THE VISUAL CACHE (exact span, sheet hash, crop, format, rule
-  version; supports too; unknown never a refusal), E THE FAIR REPLAY (baseline ff8e400b vs candidate on time-frozen
-  windows 194/196/197/198, 186 as the anchor, an empty window), F CONTROLS AND FEEDBACK, G MONEY.
+- D THE ORDER OF PAID STEPS: DONE (pp-m1 a64f61cc5; 23:08 ET). The code confirmed the audit (line-ups -> editor -> per
+  choice: screen -> seal). Now per window: the free filters and the deterministic ranking (editor.ranked_candidates)
+  -> the screen on that short list in rank order inside its own budget (SCREEN_BUDGET_S 1800 s a window, never into
+  the editor's and a seal's time; the render's share apart as before) until 2 line-ups have every pick PASSED -> only
+  then the editor's ONE call, shown the survivors as screened (a filler-completed one included) -> the seal (a
+  survivor kept as screened is sealed without another screen). No survivor: no editor call. Unfinished is never a
+  refusal. Tests: test_m1_order.py (7; 6 fail on the editor-first code); the episode harness follows the new order.
+  tests/m1 + lock + ruling 105: 250 passed.
+- B THE PRE-SCREEN, RANKING-ONLY: AS IT STANDS the short list's order is the deterministic baseline (the
+  enumerator's rank, the story's size and recency; distinct openers first) and only deterministic facts remove
+  (freshness, duplicates, line-up rules, delivered stories, exact-cut recorded refusals scoped by A.2): no model score
+  removes anything. NOT BUILT tonight: the in-house model scoring and its benchmark. Found (read only): Heimdall is
+  "free" only as uncapped; a reply without usage.cost is booked at list price into the cap's unreported estimate
+  (providers.py), so a pool-wide pre-screen could spend the day's room unseen; deepseek v4.1 flash has answered 503
+  since 3 Dec; ingestion's Heimdall key gets 401 since 20:48Z while this tree's answered at 02:45Z; the hook bar
+  counts Grok only (qwen is a shadow). The benchmark comes after those are settled, ranking-only.
+- C THE VISUAL CACHE: no video-level cache was introduced. The seal's visual cache is keyed by the exact span plus the
+  sheet settings and hits only on the same sheet bytes (visual_pin); supports are checked in the seal (198's clip 2).
+  NOT BUILT tonight: the opener viability before the pick (Grok vision's breaker is open after runaway outputs; the
+  qwen fallback is not benchmarked blind as the audit asks). Its cache, when built, is by exact span, sheet hash, crop,
+  format and rule version, unknown never a refusal; recorded verdicts count.
+- E THE FAIR REPLAY (baseline ff8e400b vs candidate on time-frozen windows 194/196/197/198, build 186's line-up D
+  (Simply Bitcoin 31185916, Stephan Livera 842e687c, Swan e767562f; seal_20261202T233731Z, 48 h) as the anchor, an
+  empty window): IN PROGRESS. Then F CONTROLS AND FEEDBACK, G MONEY.
 - H: build 199 (attempt 10 of 12) only after A passes in both trees, the candidate keeps build 186's line-up and the
   corrected cases on the fair replay, and the path leaves time and budget for seal and render. Not to have launched.
 
