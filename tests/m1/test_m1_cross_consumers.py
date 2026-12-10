@@ -172,10 +172,11 @@ class TheManifest(unittest.TestCase):
         man = SM.read_manifest(out)
         st = man["story"]
         self.assertEqual(st["id"], L.CROSS)
-        self.assertTrue(st["cross"])
-        self.assertEqual(st["headline_from"], "S-Q2")                  # holds q3, and o1's passage: two picks
+        self.assertTrue(st.get("cross"))
+        self.assertEqual(st.get("headline_from"), "S-Q2")              # holds q3, and o1's passage: two picks
         self.assertEqual(st["headline"], STORIES[1]["headline"])
-        named = {z["id"]: z for z in st["stories"]}
+        named = {z["id"]: z for z in st.get("stories") or []}
+        self.assertEqual(sorted(named), ["S-Q2", "S-Q3"])
         self.assertEqual(named["S-Q2"]["holds"], ["q3"])
         self.assertEqual(named["S-Q2"]["beside"], ["o1"])
         self.assertEqual(named["S-Q3"]["holds"], ["q4"])
