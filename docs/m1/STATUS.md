@@ -1,4 +1,33 @@
-FAILED: acceptance episode 1 not delivered yet (0 of 3; attempts 9 of 12 used): build 198 EDITORIAL ABSTENTION (22:37 ET; every lost line-up a check proper; $2.1044 of the day's $5.00, room $2.8956); NO relaunch on the old order (the execution owner, 22:40 ET): building the free pre-screen (judgment before money); build 199 only when it is proven free and the room covers it
+FAILED: acceptance episode 1 not delivered yet (0 of 3; attempts 9 of 12 used): build 198 EDITORIAL ABSTENTION (22:37 ET); NO launch until the execution owner's 22:50 ET amendment is met (A.1 done in both trees with lockstep; A.2, A.3, D, B, C, E in progress); the day's room $2.8956
+
+## THE AMENDMENT OF 9 Dec 22:50 ET (after the audit /var/tmp/PULSE_AUDIT_GPT_2026-12-09.md, read whole): PLAN AND STATE (written 9 Dec 2026 22:48 ET)
+Where the amendment and the 22:40 ET redesign order differ, the amendment wins. Order of work, each with its tests and
+free proof; no paid attempt before H:
+- A.1 THE WORD COMPARATOR: DONE. canon.same_words narrowed (with a digit on either side only one written token split
+  or not at a digit/letter boundary is the same: '256 k1' = '256k1', '1 am' = '1am' = '1 a.m.'; '5G rates' is not '5
+  grates'; changed digits, a negation and '10 5' / '105' differ). m1-release f43d09c6c + pp-m1 8fbd9dda9 (canon.py
+  byte-identical; DECODER fd616d39386c -> e5b24187c0e6 in the same commit; the lockstep guard untouched and passing).
+  The acceptance test in both trees, must-fail on the 8 Dec rule. Suites: the release's comparison suites 198 passed
+  (+1) with the 4 pre-existing GPU-lease errors; tests/m1 + lock + ruling 105: 229 passed. Proof (free,
+  /home/ultron/pp_m1_out/replays/20261209_A1_narrow/A1_REPLAY.md): the 72 lock holds on record (63 on 8 Dec + builds
+  197-198): none was lifted by the wide rule alone; the one lifted ('1am' / '1 am') is lifted by the narrow rule too;
+  29 hold under all three rules. 26 controls (16 meaning-changing, 10 approved variants): the narrow rule right on all.
+  Since 8a5a4e0fe / 37a4819b8: 25 lock results that did not hold were filed under the wide rule's decoder; none has a
+  digit-bearing difference between the texts it compared, so NO seal or screen passed a pair only because of the wide
+  rule (and nothing was delivered). Ruling 135 (b) (letters only, every space removed) is the owner's ruling and not
+  part of this finding: unchanged; it shares the property ('a cross' = 'across'): recorded for the owner.
+- A.2 THE REFUSAL SCOPE (exact cut, role, predecessor word hash, rule version, reason; a support refused after A is
+  unmeasured after C; unknown predecessor words unmeasured, never refused; unconditional refusals global to the exact
+  cut): IN PROGRESS.
+- A.3 THE SELECTOR (search whole line-ups before fillers or another window): next.
+- D THE ORDER OF PAID STEPS (free ranking -> screen on the short list, recorded evidence first -> the editor's one call
+  on survivors -> seal; a screen time budget; render time reserved): after A.
+- B THE PRE-SCREEN, RANKING-ONLY (no hard removal on a model score; deterministic facts only remove; Heimdall text
+  models benchmarked against a deterministic baseline), C THE VISUAL CACHE (exact span, sheet hash, crop, format, rule
+  version; supports too; unknown never a refusal), E THE FAIR REPLAY (baseline ff8e400b vs candidate on time-frozen
+  windows 194/196/197/198, 186 as the anchor, an empty window), F CONTROLS AND FEEDBACK, G MONEY.
+- H: build 199 (attempt 10 of 12) only after A passes in both trees, the candidate keeps build 186's line-up and the
+  corrected cases on the fair replay, and the path leaves time and budget for seal and render. Not to have launched.
 
 ## THE EXECUTION OWNER'S ORDER OF 9 Dec 22:40 ET (JUDGMENT BEFORE MONEY): WHERE IT STANDS (written 9 Dec 2026 22:39 ET)
 The owner's words (22:09 and 22:17 ET): "just do whatever ... needs to be done in order for me to be able to prompt
