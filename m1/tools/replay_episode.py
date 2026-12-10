@@ -211,6 +211,9 @@ def main(argv=None):
                          "slots": choice.get("slots")})
         ep.update(outcome="REPLAY: WOULD SEAL", stage="the pin", why=f"the proof's pin {pin}")
         return 0
+    import spend_ceiling as SC
+    os.environ[SC.CAP_ENV] = "5.00"                      # the acceptance launch's --ceiling-usd (lean_ops puts it in
+    #   the launcher's own environment): the room-to-finish guard (G) reads it; the replay's own ledger is empty
     ex = Offline(a, out)
     p = LO.paths(os.path.join(out, "run"))
     p["work"] = os.path.join(LIVE_RUN, "work")
