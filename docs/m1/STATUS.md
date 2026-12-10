@@ -1,4 +1,4 @@
-FAILED: acceptance episode 1 not delivered yet (0 of 3; attempts 10 of 12 used): build 199 INFRASTRUCTURE FAILURE at the screen (00:52 ET), the mode's own defect, CORRECTED free (pp-m1 75693e3b4: the screen budget only gates starting a screen) and proven on 199's own record; NO relaunch tonight (the execution owner, 00:15 ET); the day's room $2.6856
+FAILED: acceptance episode 1 not delivered yet (0 of 3; attempts 10 of 12 used): build 200 (episode 1, attempt 11 of 12) launching now on the execution owner's order of 01:25 ET (build 199's defect corrected in 75693e3b4 and proven on its own record); the day's room $2.6856
 
 ## BUILD 199: INFRASTRUCTURE FAILURE AT THE SCREEN, THE MODE'S OWN DEFECT (00:12:51-00:52:31 ET; written 00:53 ET)
 Attempt 10 of 12; 39.5 min; $0.2129 on the ceiling's basis (the day $2.3144 of $5.00, room $2.6856); START 70542,
