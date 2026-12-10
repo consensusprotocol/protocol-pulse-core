@@ -14,9 +14,24 @@ Pipeline:
 import os
 import logging
 import random
+import re
 import requests
 import feedparser
 from services.story_dedup import is_topic_oversaturated_v2
+
+# Nostr OG signal intelligence (free, no X API budget)
+try:
+    from services.nostr_radar_bridge import get_article_priority_topic as get_nostr_topic, get_feed_status as get_nostr_status
+    NOSTR_BRIDGE_AVAILABLE = True
+except ImportError:
+    NOSTR_BRIDGE_AVAILABLE = False
+    get_nostr_topic = lambda: None
+    get_nostr_status = lambda: {}
+
+# A Nostr event id is 32 bytes as lowercase hex (NIP-01). Live relay events carry one;
+# demo signals and signal-DB rows carry an integer row id instead.
+_NOSTR_EVENT_ID = re.compile(r"[0-9a-f]{64}")
+
 from datetime import datetime, timedelta
 from typing import Dict, Optional, List
 from openai import OpenAI
@@ -374,8 +389,53 @@ class RealNewsArticleGenerator:
 
         return articles
 
+    def _nostr_og_source(self) -> Optional[Dict]:
+        """The bridge's top Nostr OG signal as an article source, or None.
+
+        get_article_priority_topic() returns {"topic", "source_signal", "reasoning", "priority"};
+        source_signal holds the get_hot_nostr_signals() fields (id, content, author_id,
+        author_name, author_tier, score). Only a signal with a real Nostr event id is used:
+        the article cites its URL, and demo signals or signal-DB rows have no event to cite.
+        """
+        topic = get_nostr_topic(min_score=40.0, hours=24)
+        if not topic:
+            return None
+        sig = topic.get('source_signal') or {}
+        event_id = str(sig.get('id') or '')
+        og_name = sig.get('author_name') or 'unknown'
+        if not _NOSTR_EVENT_ID.fullmatch(event_id):
+            logger.warning(f"[NOSTR] Skipping signal from {og_name}: id '{event_id[:16]}' is not a Nostr event id (demo or DB row), nothing to cite")
+            return None
+        url = f"https://primal.net/e/{event_id}"
+        if url in self.used_urls:
+            logger.info(f"[NOSTR] Skipping already-used signal: {url}")
+            return None
+        title = topic.get('topic', '')
+        logger.info(f"[NOSTR] Found OG signal from {og_name}: {title[:50]}...")
+        return {
+            'type': 'nostr_og_signal',
+            'title': title,
+            'url': url,
+            'summary': (sig.get('content') or '')[:300],
+            'source': f"Nostr OG: {og_name}",
+            'pubkey': sig.get('author_id', ''),
+            'score': sig.get('score', 0),
+            'tier': sig.get('author_tier', 3),
+            'priority': 0,
+        }
+
     def select_best_source(self) -> Optional[Dict]:
         """Select the best source for the next article"""
+        
+        # PRIORITY 0: Check Nostr OG signals first
+        if NOSTR_BRIDGE_AVAILABLE:
+            try:
+                source = self._nostr_og_source()
+                if source:
+                    logger.info(f"Selected source: {source['title'][:50]}... from {source['source']}")
+                    return source
+            except Exception as e:
+                logger.warning(f"[NOSTR] Bridge error: {e}")
 
         # Gather all sources
         sources = []
