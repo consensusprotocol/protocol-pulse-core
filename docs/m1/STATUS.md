@@ -1,4 +1,4 @@
-FAILED: acceptance episode 1 not delivered yet (0 of 3; attempts 9 of 12 used): build 198 EDITORIAL ABSTENTION (22:37 ET); NO launch until the execution owner's 22:50 ET amendment is met (A.1 done in both trees with lockstep; A.2, A.3, D, B, C, E in progress); the day's room $2.8956
+FAILED: acceptance episode 1 not delivered yet (0 of 3; attempts 9 of 12 used): build 198 EDITORIAL ABSTENTION (22:37 ET); NO launch until the execution owner's 22:50 ET amendment is met: A done (A.1 both trees with lockstep, A.2, A.3, tests and free proof); D, B, C, E in progress; the day's room $2.8956
 
 ## THE AMENDMENT OF 9 Dec 22:50 ET (after the audit /var/tmp/PULSE_AUDIT_GPT_2026-12-09.md, read whole): PLAN AND STATE (written 9 Dec 2026 22:48 ET)
 Where the amendment and the 22:40 ET redesign order differ, the amendment wins. Order of work, each with its tests and
@@ -16,10 +16,19 @@ free proof; no paid attempt before H:
   digit-bearing difference between the texts it compared, so NO seal or screen passed a pair only because of the wide
   rule (and nothing was delivered). Ruling 135 (b) (letters only, every space removed) is the owner's ruling and not
   part of this finding: unchanged; it shares the property ('a cross' = 'across'): recorded for the owner.
-- A.2 THE REFUSAL SCOPE (exact cut, role, predecessor word hash, rule version, reason; a support refused after A is
-  unmeasured after C; unknown predecessor words unmeasured, never refused; unconditional refusals global to the exact
-  cut): IN PROGRESS.
-- A.3 THE SELECTOR (search whole line-ups before fillers or another window): next.
+- A.2 THE REFUSAL SCOPE: DONE (pp-m1 8babf6ca1). A refusal refuses the EXACT cut (never its source moment or an
+  overlapping span: the 3 Dec (A) rule superseded) in the scope its check judged: step A failing only on a referent or
+  a condition refuses the cut as an opener only when judged alone, and only after THOSE words (editor.words_sha of the
+  predecessor) when judged after a predecessor; every other refusal (NOT_OWN_SINCERE, RETRACTION, lock holds, out edge,
+  cuttability, visual) in every role. Unknown predecessor words: no refusal (unmeasured). A step-A refusal under
+  another template version: not applied. The seal records each verdict's predecessor words and template version; the
+  screen asks a support after the first lock-confirmed candidate of the slot before it, and with none leaves it
+  UNMEASURED, unasked. Tests: test_m1_refusal_scope.py (9; the audit's B-after-A-and-after-C case), 8 fail on the old
+  code; two older tests moved to the amendment's rule.
+- A.3 THE SELECTOR: DONE (pp-m1 6aeab9860). episode.screened searches every combination of the slots' kept candidates
+  (a few dozen) for the best WHOLE line-up (distinct cuts; no shared video or channel, the supply exception kept; the
+  runtime band) before any slot is declared empty. Tests: test_m1_selector.py (5; the audit's fixture selects B, C, D
+  from ONE screen at the launcher), 4 fail on the old selector. tests/m1 + lock + ruling 105: 243 passed.
 - D THE ORDER OF PAID STEPS (free ranking -> screen on the short list, recorded evidence first -> the editor's one call
   on survivors -> seal; a screen time budget; render time reserved): after A.
 - B THE PRE-SCREEN, RANKING-ONLY (no hard removal on a model score; deterministic facts only remove; Heimdall text
