@@ -487,17 +487,31 @@ def recorded_refusals(root=SEAL_ROOT, since=RULES_SINCE):
     return out
 
 
-def screened(choice, screen):
+def runtime_band(lu):
+    """The clips' seconds a line-up of this enumeration may run (the owner's floor less the tail, the enumerator's
+    band's top), as episode.fillers reads them -> (lo, hi)."""
+    return (RUNTIME_FLOOR_S - float(lu.get("tail_s") or 0), float((lu.get("band") or [0, 10 ** 6])[1]))
+
+
+def screened(choice, screen, band=None):
     """A screen's answers on one choice -> (the choice's slots with the passing candidates first, then the unmeasured
     ones, each slot at most a pick and two alternates, no cut in two slots; [the slot indexes left with none]). A
     refused candidate never stays (the seal would refuse it again: nothing is paid twice). From the screen's own record
-    of each candidate's channel and video, a supporting slot never takes a cut that shares a video or a channel with an
-    earlier slot's pick (the seal's line-up rule L-y 4; the opener's channel once more only under the choice's supply
-    exception), and no alternate shares one with another slot's pick: build 197's 12 h screen made the opener's
-    alternate the opener and left clip 1 one cut of the same Bitcoin Magazine video, and the seal refused the line-up
-    at its rules. A slot left with nothing is empty here, so the same story's fillers are tried (episode.fillers)."""
+    of each candidate's channel and video, no two picks share a video, nor a channel (the seal's line-up rule L-y 4; the
+    opener's channel once more only under the choice's supply exception), and no alternate shares one with another
+    slot's pick (build 197). THE EXECUTION OWNER, 9 Dec 2026 22:50 ET (the audit's finding A.3): the picks are the
+    best WHOLE line-up among every combination of the slots' kept candidates (at most a pick and two alternates a
+    slot, so a few dozen combinations), never a slot-by-slot first choice that can leave a slot empty with a valid
+    line-up in hand (openers A or B, supports C and D, A sharing C's video: B, C, D). A combination is valid when its
+    cuts are distinct, the rule above holds for every pair and, when band (lo, hi) is given, the clips' seconds lie in
+    it; the best is the one with the most slots filled, then the most PASSED candidates, then the most supports whose
+    step A was judged after the very cut that now plays before them, then the editor's order. A slot left with nothing
+    is empty here, so the same story's fillers are tried (episode.fillers)."""
+    import itertools
     cands = screen.get("candidates") or {}
     info = {c["moment_id"]: (c.get("channel"), c.get("video_id")) for c in cands.values() if c.get("moment_id")}
+    secs = {c["moment_id"]: float(c["end"]) - float(c["start"]) for c in cands.values()
+            if c.get("moment_id") and c.get("start") is not None and c.get("end") is not None}
     supply = bool(str(choice.get("supply_exception") or "").strip())
 
     def clash(x, others, i):
@@ -509,18 +523,37 @@ def screened(choice, screen):
             if ch and ch == och and not (supply and 0 in (i, j) and i != j):   # the opener's channel, once more
                 return True
         return False
-    kept = []
+    kept, status, after = [], {}, {}
     for i, s in enumerate(choice["slots"]):
         ids = [s["pick"]] + list(s.get("alternates") or [])
-        st = [(cands.get(f"{i}.{j}") or {}).get("status") for j in range(len(ids))]
-        kept.append([x for x, t in zip(ids, st) if t == "PASS"] + [x for x, t in zip(ids, st) if t == "UNMEASURED"])
-    used, picks = set(), []                             # build 194: each cut in ONE slot: the picks first, in slot
-    for i, keep in enumerate(kept):                     #   order, then the alternates in slot order
-        p = next((x for x in keep if x not in used and not clash(x, [(j, q) for j, q in enumerate(picks) if q], i)),
-                 None)
-        picks.append(p)
-        if p:
-            used.add(p)
+        recs = [(cands.get(f"{i}.{j}") or {}) for j in range(len(ids))]
+        for x, r in zip(ids, recs):
+            status[(i, x)] = r.get("status")
+            after[(i, x)] = str(r.get("step_a_after") or "").split("~")[0] or None
+        kept.append([x for x, r in zip(ids, recs) if r.get("status") == "PASS"] +
+                    [x for x, r in zip(ids, recs) if r.get("status") == "UNMEASURED"])
+
+    def valid(combo):
+        got = [(i, x) for i, x in enumerate(combo) if x]
+        if len({x for _, x in got}) != len(got):
+            return False
+        if any(clash(x, [(j, y) for j, y in got if j < i], i) for i, x in got):
+            return False
+        if band and len(got) == len(combo) and all(x in secs for _, x in got):
+            total = sum(secs[x] for _, x in got)
+            if not band[0] <= total <= band[1]:
+                return False
+        return True
+
+    def score(combo):
+        filled = sum(1 for x in combo if x)
+        passed = sum(1 for i, x in enumerate(combo) if x and status.get((i, x)) == "PASS")
+        context = sum(1 for i, x in enumerate(combo) if i and x and combo[i - 1] and after.get((i, x)) == combo[i - 1])
+        order = tuple(kept[i].index(x) if x else len(kept[i]) for i, x in enumerate(combo))
+        return (-filled, -passed, -context, order)
+    combos = [c for c in itertools.product(*[k + [None] for k in kept]) if valid(c)]
+    picks = list(min(combos, key=score)) if combos else [None] * len(kept)
+    used = {x for x in picks if x}
     slots, empty = [], []
     for i, keep in enumerate(kept):
         if not picks[i]:

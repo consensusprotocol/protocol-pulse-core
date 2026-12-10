@@ -962,7 +962,7 @@ def _screen_choice(o, ep, p, build_no, base_id, w, k, choice, lj, lu, env, sh_, 
         _ep_save(ep)
         if scr is None:
             raise _ScreenFailed(f"the screen of choice {k} at {w:g} h wrote no answers twice (exit {rc}, {d})")
-        slots, empty = EP.screened(cur, scr)
+        slots, empty = EP.screened(cur, scr, band=EP.runtime_band(lu))   # A.3: the best whole line-up
         cur["slots"] = slots
         if not empty:
             return cur, None
