@@ -23,7 +23,8 @@ A SCORED replay of what each mode hands its chooser, free and offline (no model,
       lost; unknowns by cause; the seconds each list took. The chooser itself is not replayed: the candidate's editor
       is asked a new question (the survivors only) with no recorded answer, so its choice is UNKNOWN here, never a
       stand-in.
-SPEC (JSON): [{"name", "lineups" (path), "note"}]."""
+SPEC (JSON): [{"name", "lineups" | "baseline_lineups" + "candidate_lineups" (paths), "known_from" (the recorded
+enumeration a rebuilt one is kept drift-free against), "note"}]."""
 import argparse
 import glob
 import json
@@ -51,6 +52,32 @@ def frozen_refusals(EP, clock):
     return out
 
 
+POOL_COUNTS = ("moments_in_pool", "cuts", "can_open", "can_play")
+
+
+def drift_free(lu, rec):
+    """A window's enumeration rebuilt at its frozen clock, kept to what the decision could have seen (the execution
+    owner, 9 Dec 2026 23:30 ET: "rebuild each window's enumeration at its frozen clock"; the ledger's adapter selects
+    rows by their own time, so a rebuild can hold moments ingested later): a story whose pool counts (moments, cuts,
+    openers, playable clips) equal the recorded enumeration's keeps every rebuilt line-up; a story that drifted keeps
+    only the line-ups whose cuts all appear in the recorded enumeration; a story the record never had is dropped ->
+    (the kept enumeration, {kept, dropped, drifted stories})."""
+    known = {c["id"] for x in rec["lineups"] for c in x["clips"]} | \
+        {c["id"] for st in (rec.get("stories") or {}).values() for c in st.get("playable") or []}
+    rs = rec.get("stories") or {}
+    same = {sid for sid, st in (lu.get("stories") or {}).items() if sid in rs and
+            all(st.get(k) == rs[sid].get(k) for k in POOL_COUNTS)}
+    kept, dropped = [], 0
+    for x in lu["lineups"]:
+        if x["story"] in same or (x["story"] in rs and all(c["id"] in known for c in x["clips"])):
+            kept.append(x)
+        else:
+            dropped += 1
+    out = dict(lu, lineups=kept, stories={k: v for k, v in (lu.get("stories") or {}).items() if k in rs})
+    return out, {"kept": len(kept), "dropped": dropped,
+                 "drifted_stories": sorted(k for k in (lu.get("stories") or {}) if k not in same)}
+
+
 def shortlists(a):
     root = os.path.abspath(a.code_root)
     sys.path[:0] = [root, os.path.join(root, "pipeline"), os.path.join(root, "tests", "package"),
@@ -62,12 +89,15 @@ def shortlists(a):
     out = {"code_root": root, "windows": []}
     for w in spec:
         t0 = time.time()
-        row = {"name": w["name"], "note": w.get("note"), "lineups": w["lineups"]}
-        if not os.path.exists(w["lineups"]):
+        path = w.get(f"{a.role}_lineups") or w.get("lineups")
+        row = {"name": w["name"], "note": w.get("note"), "lineups": path}
+        if not path or not os.path.exists(path):
             row.update(status="UNKNOWN", why="no recorded enumeration (the episode never reached this window)")
             out["windows"].append(row)
             continue
-        lu = json.load(open(w["lineups"]))
+        lu = json.load(open(path))
+        if a.role == "candidate" and w.get("known_from") and os.path.exists(w["known_from"]):
+            lu, row["drift"] = drift_free(lu, json.load(open(w["known_from"])))
         refusals = frozen_refusals(EP, lu["clock"])
         ev = EP.recorded_evidence(until=lu["clock"]) if hasattr(EP, "recorded_evidence") else {}   # the ranking's
         ex = {"keys": [], "notes": [], "moments": refusals, "delivered": [], "verdicts": {}, "evidence": ev}   # (2)
@@ -76,6 +106,7 @@ def shortlists(a):
                    enumerated=len({(x["story"], x["ids"][0], frozenset(x["ids"][1:])) for x in lu["lineups"]}),
                    refusals_frozen=len(refusals), without_alternates=without,
                    evidence_cuts=len(ev),
+                   controls=ED.control_sample(lu, ex, cands, seed=lu["clock"]) if hasattr(ED, "control_sample") else [],
                    short_list=[{"n": c["n"], "story": c["story"], "headline": c["headline"], "hook": c["hook"],
                                 "support": c["support"], "alts": c["alts"], "evidence": c.get("evidence"),
                                 "short_flag": c.get("short_flag")} for c in cands],
@@ -214,7 +245,7 @@ def score(a):
     for wb, wc in zip(b["windows"], c["windows"]):
         assert wb["name"] == wc["name"]
         row = {"name": wb["name"], "note": wb.get("note"), "status": wc["status"], "why": wc.get("why"),
-               "clock": wc.get("clock"), "enumerated": wc.get("enumerated")}
+               "clock": wc.get("clock"), "enumerated": wc.get("enumerated"), "enumerated_b": wb.get("enumerated")}
         for tag, w in (("baseline", wb), ("candidate", wc)):
             lst = w.get("short_list") or []
             labelled = []
@@ -230,6 +261,15 @@ def score(a):
                         "complete_or_partial": any(y["label"] != "REFUSED" for y in labelled),
                         "unknown_by_cause": dict(Counter(u for y in labelled for u in y["unknown"])),
                         "line_ups": labelled}
+        ctl = []
+        for x in wc.get("controls") or []:
+            st, why, unk = label(x["ids"], ev)
+            ctl.append(dict(x, label=st, unknown=unk))
+        row["controls"] = {"drawn": len(ctl), "labels": dict(Counter(x["label"] for x in ctl)),
+                           "lost_viable_estimate": round(sum(1 / x["p"] for x in ctl if x["label"] != "REFUSED"), 1),
+                           "lost_complete_estimate": round(sum(1 / x["p"] for x in ctl if x["label"] == "COMPLETE"), 1),
+                           "drawn_line_ups": ctl}
+        row["drift"] = wc.get("drift")
         kb = {json.dumps(y["key"]): y for y in row["baseline"]["line_ups"]}
         kc = {json.dumps(y["key"]): y for y in row["candidate"]["line_ups"]}
         row["recovered"] = [kc[k] for k in kc if k not in kb and kc[k]["label"] != "REFUSED"]
@@ -253,19 +293,21 @@ def score(a):
          f"Baseline code: {b['code_root']}; candidate code: {c['code_root']}. Every chooser input frozen at the "
          f"window's decision clock; production's caps; labels from every recorded answer (later ones score, never "
          f"choose). The chooser is not replayed (the candidate's editor question has no recorded answer: UNKNOWN).", "",
-         "| window | status | enumerated | baseline list (complete/partial/refused) | candidate list (complete/partial/refused) | "
-         "complete kept: base / cand | recovered | lost | candidate unknowns by cause | seconds b / c |",
-         "|---|---|---|---|---|---|---|---|---|---|"]
+         "| window | status | enumerated b / c | baseline list (complete/partial/refused) | candidate list (complete/partial/refused) | "
+         "complete kept: base / cand | recovered | lost | controls drawn (labels; lost viable est.) | drift dropped | seconds b / c |",
+         "|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in rows:
         if r["status"] == "UNKNOWN":
             L.append(f"| {r['name']} | UNKNOWN | - | - | - | - | - | - | {r['why']} | - |")
             continue
         fb, fc = r["baseline"], r["candidate"]
-        L.append(f"| {r['name']} | {r['status']} | {r['enumerated']} | {fb['size']} "
+        cx = r.get("controls") or {}
+        L.append(f"| {r['name']} | {r['status']} | {r.get('enumerated_b')} / {r['enumerated']} | {fb['size']} "
                  f"({fb['labels'].get('COMPLETE', 0)}/{fb['labels'].get('PARTIAL', 0)}/{fb['labels'].get('REFUSED', 0)}) | "
                  f"{fc['size']} ({fc['labels'].get('COMPLETE', 0)}/{fc['labels'].get('PARTIAL', 0)}/"
                  f"{fc['labels'].get('REFUSED', 0)}) | {fb['complete']} / {fc['complete']} | {len(r['recovered'])} | "
-                 f"{len(r['lost'])} | {fc['unknown_by_cause']} | {fb['seconds']} / {fc['seconds']} |")
+                 f"{len(r['lost'])} | {cx.get('drawn')} ({cx.get('labels')}; {cx.get('lost_viable_estimate')}) | "
+                 f"{(r.get('drift') or {}).get('dropped')} | {fb['seconds']} / {fc['seconds']} |")
     for r in rows:
         for name, an in r.get("anchors", {}).items():
             L += ["", f"ANCHOR {name} ({r['name']}): {an['ids']}: in the baseline's list {an['in_baseline']}, in the "
@@ -289,6 +331,9 @@ def main(argv=None):
     s1.add_argument("--code-root", required=True)
     s1.add_argument("--spec", required=True)
     s1.add_argument("--out", required=True)
+    s1.add_argument("--role", choices=("baseline", "candidate"), default="candidate",
+                    help="which enumeration of a window to read (<role>_lineups, else lineups); the candidate's is "
+                         "kept drift-free against known_from")
     s2 = sub.add_parser("score")
     s2.add_argument("--baseline", required=True)
     s2.add_argument("--candidate", required=True)

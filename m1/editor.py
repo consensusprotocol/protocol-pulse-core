@@ -277,6 +277,44 @@ def evidence_score(ids, evidence):
     return score
 
 
+CONTROL_RATE, CONTROL_MAX = 0.07, 40     # (3), the execution owner, 9 Dec 2026 22:50 ET (F): 5-10 % of the line-ups
+#   the short list left out, frozen before any label, the probabilities recorded
+
+
+def control_sample(lu, exclude, cands, seed, rate=CONTROL_RATE, cap=CONTROL_MAX):
+    """THE CONTROLS (F: "sample 5-10 percent of low-ranked candidates across score bands, channels and roles, draw
+    frozen before labels, sampling probabilities recorded, so lost viable clips can be estimated"): every line-up the
+    registry leaves standing (A.2) that the short list (cands) does not show, in strata of evidence band (0, 1-4, 5+),
+    opener channel and story; each drawn by a hash of (seed, its key) below its stratum's probability (rate, or one in
+    the stratum's size when that is more: a small stratum still has a draw), so the draw is the same whenever it is
+    asked and never depends on a label. -> [{key, story, ids, band, channel, p}] (at most cap, the lowest hashes first:
+    their probabilities stay as drawn). Labels come later and only from recorded answers (no paid label is asked)."""
+    exclude = exclude or {}
+    idx, ev = refused_index(exclude), exclude.get("evidence") or {}
+    keys_ex = {(k[0], k[1], frozenset(k[2])) for k in exclude.get("keys") or []}
+    shown = {(c["story"], c["hook"], frozenset(c["support"])) for c in cands}
+    pop, seen = {}, set()
+    for x in lu.get("lineups") or []:
+        key = (x["story"], x["ids"][0], frozenset(x["ids"][1:]))
+        if key in seen or key in shown or key in keys_ex or lineup_refused(x["clips"], idx):
+            continue
+        seen.add(key)
+        sc = evidence_score(x["ids"], ev)
+        band = "0" if sc == 0 else "1-4" if sc < 5 else "5+"
+        pop.setdefault((band, x["clips"][0].get("channel"), x["story"]), []).append((key, x, band))
+    drawn = []
+    for stratum, items in pop.items():
+        p = min(1.0, max(rate, 1.0 / len(items)))
+        for key, x, band in items:
+            h = int(hashlib.sha256(json.dumps([seed, key[0], key[1], sorted(key[2])]).encode()).hexdigest()[:12], 16)
+            u = h / float(16 ** 12)
+            if u < p:
+                drawn.append((u, {"key": [key[0], key[1], sorted(key[2])], "story": x["story"], "ids": x["ids"],
+                                  "band": band, "channel": x["clips"][0].get("channel"), "p": round(p, 6)}))
+    drawn.sort(key=lambda t: t[0])
+    return [d for _, d in drawn[:cap]]
+
+
 def lineup_refused(clips, idx):
     """A.2: a line-up (its cuts in play order) holds a refused cut: the opener in the opener's role, each supporting
     clip after the words of the clip before it."""

@@ -963,7 +963,10 @@ def _screen_short_list(o, ep, p, build_no, base_id, w, wrec, lj, lu, env, sh_, p
     (None, None) after an infrastructure failure (the episode recorded it)."""
     from m1 import editor as ED
     cands, _cuts, _sets, _rank, without = ED.ranked_candidates(lu, refused)
-    wrec["short_list"] = {"candidates": len(cands), "without_alternates": without}
+    wrec["short_list"] = {"candidates": len(cands), "without_alternates": without,
+                          "evidence": [c.get("evidence") for c in cands]}
+    wrec["controls"] = ED.control_sample(lu, refused, cands, seed=f"{build_no}-{w:g}-{lu.get('clock')}")   # (3) F:
+    #   drawn now, before any label; labelled later from recorded answers only (no paid label is asked)
     survivors, finals = [], {}
     budget_end = min(o.clock() + EP.SCREEN_BUDGET_S, sh_["build_at"] - EP.SEAL_NEED_S - EP.EDITOR_NEED_S)
     for c in cands:
