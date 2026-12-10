@@ -35,13 +35,20 @@ FAILED: acceptance episode 1 not delivered yet (0 of 3; attempts 9 of 12 used): 
   owner's-floor enumerations kept drift-free, code at cd0b01695+): score/FAIR_REPLAY.md in the folder above.
   Non-refused line-ups in the list, baseline / candidate: 194-12h 3/4, 194-24h 6/11, 196-12h 4/4, 196-24h 6/15,
   196-48h 8/16, 196-72h 8/11, 197-12h 0/2, 197-24h 8/24, 198-24h 4/7, 198-48h 8/13, 198-72h 5/21, 186-48h 22/28; a
-  COMPLETE line-up only at 186-48h, in the candidate's list alone (2, see above). Controls labelled: an estimated
-  114-529 viable line-ups a window lie below the list (each 1/p). 198-12h EMPTY in both; 194/197 48-72 h UNKNOWN.
+  COMPLETE line-up only at 186-48h, in the candidate's list alone (2, see above). Controls labelled from the record:
+  none of the drawn ones COMPLETE; the line-ups below the list that no recorded check refuses (mostly UNKNOWN:
+  unasked) are estimated at 114-529 a window (each 1/p): an estimate of what is unmeasured there, not of proven viable
+  line-ups lost. 198-12h EMPTY in both; 194/197 48-72 h UNKNOWN.
 - FOUND AND FIXED BY THE FREE END-TO-END REPLAY of build 198's 24 h window on the new order (before any money):
   every short-list screen manifest failed (write_manifest needs window_h and an editor record), so no screen ran and
   the window passed as "nothing survived": an episode would have abstained on the mode's own defect (pp-m1 d08096e2e:
   the choice carries them, naming no editor; a writer's failure is now an infrastructure failure; a test runs the real
-  writer); the replay tool now runs under the launch's $5.00 ceiling (e2ed63b11).
+  writer); the replay tool now runs under the launch's $5.00 ceiling (e2ed63b11). Rerun on d08096e2e
+  (replays/20261209_smoke_neworder3): the short list (12, evidence 11 down to 0) written and screened by the real
+  seal code (6 screens, exit 0, about 32 s each offline), the stop at 6 screens before the editor held; every
+  candidate UNMEASURED, none refused: the recorded lock answers are filed under the old decoder (fd616d39386c) and
+  the lock service reads only the decoder in force (e5b24187c0e6, A.1), so a live screen asks fresh lock decodes
+  (Scribe about $0.01 a span) inside its 30-minute budget. Unknown stayed unknown, never a refusal.
 
 ## THE AMENDMENT OF 9 Dec 22:50 ET (after the audit /var/tmp/PULSE_AUDIT_GPT_2026-12-09.md, read whole): PLAN AND STATE (written 9 Dec 2026 22:48 ET)
 Where the amendment and the 22:40 ET redesign order differ, the amendment wins. Order of work, each with its tests and
