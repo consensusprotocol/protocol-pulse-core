@@ -102,6 +102,31 @@ cd /home/ultron/worktrees/pp-m1 && python3 -B m1/launch.py episode --build-no <N
   has moved).
 
 
+## THE HAND ROUTE (the owner, PBX 10 Dec 2026 07:43 ET: "Deliver me a video with this new route you're describing")
+Build 186's route, through the episode's own seal, render, delivery and END card; the session is the editor, no editor
+model call, and it is NOT counted toward the three autonomous episodes (pp-m1 bdd5e230e):
+```
+cd /home/ultron/worktrees/pp-m1 && python3 -B m1/launch.py hand --build-no <N> --manifest <the hand manifest> --reserve <a reserve line-up's manifest> --window-h <12|24|48|72> --deadline-s 10800 --ceiling-usd 5.00 --owner-order "<the owner's words>" --telegram
+```
+- The manifests: m1/write_manifest.py from a choice JSON and a cut file (the session's free reads of the whole pool:
+  docs/m1/hand_20261210/pool_now.py and its README). The blind clips-alone verdict may be paid first on candidate
+  orderings (m1/tools/clips_alone_first.py, the build stage's environment), as on 2 Dec: the seal asks it only after every
+  per-clip check, and a host line must sit exactly at a join it flags.
+- The attempt: ATTEMPT_<spend day>.hand.<build>.json, marked hand_route with the owner's words, never acceptance; the
+  campaign's stop after two failures at one stage still refuses it, and so does a ceiling above $5.00 (why_not_hand).
+- G for this route: no seal starts unless the day's room carries a seal and the render (FINISH_USD: $0.60 + $0.60).
+- Each manifest in turn: the seal (a refused clip falls to its alternate there; an infrastructure failure runs the same
+  manifest once more); the first SEALED pin goes to the render, the fidelity guard and the delivery under the route's
+  note ('Line-up chosen by the pipeline session by hand (the build 186 route), on the owner's order of 10 Dec 07:43 ET.
+  Not counted toward the three autonomous episodes.'), then the paste-ready caption, the first comment, the trial's
+  listing and the END card. Its record: /home/ultron/pp_m1_out/episodes/hand_b<N>_<UTC stamp>/EPISODE.json; a delivery is
+  written to DELIVERED.json with route "hand" (its clips are never offered again; never an acceptance episode).
+- `--pin <a sealed MOMENTS_PIN_M1.json>` with hand: the render of that pin again, nothing sealed.
+- Before a launch: Heimdall's health (tests/package/proof/HEIMDALL_HEALTH.json) must read heimdall_first, or the out edge
+  and step A's second family are not asked: the episode runs ruling 87's probe itself at its start, the hand route does
+  not, so run `m1/tools/heimdall_probe.py` in the build stage's environment first (10 Dec 08:33 ET: plan_b, then
+  heimdall_first after one round).
+
 Written 2026-12-03 00:40 ET. Facts only: the commands, inputs, settings and manual interventions, in order. Every commit hash below
 was read from git when this file was written; every count and dollar figure from the records (campaign
 /home/ultron/pp_m1_out/run/attempts, data/builds/outcomes.jsonl, the ledgers in /home/ultron/pp_spend). The session's own command log
