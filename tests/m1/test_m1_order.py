@@ -129,6 +129,34 @@ class TheRealManifest(unittest.TestCase):
         self.assertEqual([s_["pick"]["moment_id"] for s_ in got["slots"]], ["a", "b", "c"])
         self.assertIn("no editor yet", got["editor"]["by"])
 
+    def test_a_filler_completed_line_up_is_written_by_the_real_manifest_writer(self):
+        """A survivor whose slot the fillers completed (a cut only the story's playable list holds, in no enumerated
+        line-up) is written by the real writer, its pick's words taken from that list (cuts_of)."""
+        import tempfile
+        import shutil
+        from m1 import write_manifest as WM
+        tmp = tempfile.mkdtemp(prefix="m1_realman_fill_")
+        self.addCleanup(shutil.rmtree, tmp, True)
+        filler = dict(T.cut("f_third", channel="f", video="vf"), spec={"moment_id": "f_third", "text": "the words of f_third"})
+        lu = {"clock": "2026-12-10T03:00:00+00:00", "window_h": 24, "tail_s": 14.3, "band": [30.0, 51.5],
+              "lineups": T.enum("S1", ["a", "b", "c"]),
+              "stories": {"S1": {"headline": "headline S1", "moments_in_pool": 4, "playable": [filler]}}}
+        lj = os.path.join(tmp, "lu.json")
+        json.dump(lu, open(lj, "w"))
+        ch = {"story": "S1", "headline": "headline S1", "slots": [{"pick": "a", "alternates": ["a_alt"]},
+                                                                  {"pick": "f_third", "alternates": ["b"]},
+                                                                  {"pick": "c", "alternates": ["c_alt"]}],
+              "closing": ["A closing line long enough to stand here as written."], "title": "t", "caption": "c",
+              "why": "w", "bridges": {}, "window_h": 24.0,
+              "editor": {"by": "test", "vendor": "openai", "family": "gpt"}}
+        chf, man = os.path.join(tmp, "c.json"), os.path.join(tmp, "m.json")
+        json.dump(ch, open(chf, "w"))
+        self.assertEqual(WM.main(["--choice", chf, "--lineups", lj, "--out-json", man, "--out-md", man[:-5] + ".md"]),
+                         0)
+        got = json.load(open(man))
+        self.assertEqual(got["slots"][1]["pick"]["moment_id"], "f_third")
+        self.assertEqual(got["slots"][1]["pick"]["text"], "the words of f_third")
+
     def test_a_manifest_failure_in_the_short_list_screen_is_an_infrastructure_failure(self):
         h = TheOrder("test_the_screen_runs_before_the_editor_and_the_editor_sees_only_the_survivors")
         h.setUp()
