@@ -179,11 +179,16 @@ class TheCondition(unittest.TestCase):
                    for s in STORIES]
         by = {m["moment_id"]: m for m in pool}
         with mock.patch.dict(os.environ, {"PP_WINDOW_H": "48"}):
-            why = lambda x, role: L.free_why(x, role, ctx, {"q4"}, {}, frozenset())   # noqa: E731  q4 delivered
+            why = lambda x, role: L.free_why(x, role, ctx, {"q4", "o3", "n1"}, {}, frozenset())   # noqa: E731
             hooks, clips, specs = L.cross_inputs(stories, pool, lambda m: L.parts(m, by, {}, ctx), why)
             self.assertIn("delivered", why(by["q4"], "clip"))
             self.assertIn("over the window", why(by["q8"], "clip"))
+            self.assertIn("delivered", why(by["o3"], "hook"))
+            self.assertIsNone(L.free_why(by["n1"], "hook", ctx, set(), {}, frozenset()))   # n1 could open
         self.assertIn("o1", [x["moment_id"] for x in hooks])            # a pool moment no story holds can open
+        self.assertNotIn("o3", [x["moment_id"] for x in hooks])         # delivered: never an opener (no story)
+        self.assertNotIn("n1", [x["moment_id"] for x in hooks])         # delivered: never an opener (story-held)
+        self.assertNotIn("n1", [x["moment_id"] for x in clips])
         self.assertNotIn("q4", [x["moment_id"] for x in clips])
         self.assertNotIn("q8", [x["moment_id"] for x in clips])
         self.assertNotIn("o1", [x["moment_id"] for x in clips])         # a support is a cut of a story-held moment
