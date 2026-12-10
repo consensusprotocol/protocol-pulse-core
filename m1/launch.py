@@ -980,7 +980,7 @@ def _screen_short_list(o, ep, p, build_no, base_id, w, wrec, lj, lu, env, sh_, p
         if not ok:
             wrec["screen_stopped"] = wrec["money"] = _money_why("screen", room, need)
             break
-        pre = EP.choice_of(c)
+        pre = EP.choice_of(c, w)
         if pre is None:
             continue
         k = f"r{c['n']}"
@@ -989,6 +989,10 @@ def _screen_short_list(o, ep, p, build_no, base_id, w, wrec, lj, lu, env, sh_, p
                                         dict(sh_, build_at=budget_end), pins, refused)
         except _ScreenFailed as e:
             _infra(ep, "screen", str(e)[:600], f"the line-ups at {w:g} h in {ep['dir']}; every recorded answer",
+                   _resume_episode(build_no))
+            return None, None
+        if final is None and str(why).startswith("m1/write_manifest.py"):   # the mode's own failure: never silent
+            _infra(ep, "screen manifest", str(why)[:600], f"the line-ups at {w:g} h in {ep['dir']}",
                    _resume_episode(build_no))
             return None, None
         passed = {x for s_ in ep["screens"] if s_["window_h"] == w and s_["choice"] == k for x in s_["passed"]}

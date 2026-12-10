@@ -583,7 +583,7 @@ def recorded_refusals(root=SEAL_ROOT, since=RULES_SINCE):
     return out
 
 
-def choice_of(c):
+def choice_of(c, window_h):
     """D: one ranked candidate (editor.ranked_candidates) as a choice the screen can ask BEFORE the editor: its opener
     and supporting clips in enumerated order, each slot's alternates as the editor would be offered them
     (editor.assign_alternates: no cut in two slots), and no host line (the editor writes them after the screen; the
@@ -597,7 +597,9 @@ def choice_of(c):
     return {"story": c["story"], "headline": c["headline"], "candidate": c["n"],
             "slots": [{"pick": x, "alternates": [y for y in got[i] if y != x][:2]} for i, x in enumerate(ids)],
             "closing": [SCREEN_ONLY], "title": SCREEN_ONLY, "caption": SCREEN_ONLY, "bridges": {},
-            "why": "screened before the editor is asked (D)", "screen_only": True}
+            "why": "screened before the editor is asked (D)", "screen_only": True, "window_h": window_h,
+            "editor": {"by": "no editor yet: the ranked short list, screened before the editor is asked (D)",
+                       "vendor": "none", "family": "none"}}     # no back-end has them: no verdict is steered
 
 
 def slots_refused(slots, lu, refused):

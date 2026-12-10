@@ -99,3 +99,45 @@ class TheSurvivorCandidates(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TheRealManifest(unittest.TestCase):
+    """The free end-to-end replay of build 198's 24 h window (9 Dec 2026) found every pre-editor screen manifest
+    failing (write_manifest needs the choice's window_h), so no screen ran and the window passed as 'nothing
+    survived': the harness's fake executor never runs the real writer. Held with the REAL m1/write_manifest.py: a
+    short-list choice (episode.choice_of) is written, names no editor as its author, and a writer's failure in the
+    short-list screen is an infrastructure failure, never a silent skip."""
+
+    def test_a_short_list_choice_is_written_by_the_real_manifest_writer(self):
+        import tempfile
+        import shutil
+        from m1 import write_manifest as WM
+        tmp = tempfile.mkdtemp(prefix="m1_realman_")
+        self.addCleanup(shutil.rmtree, tmp, True)
+        lu = {"clock": "2026-12-10T03:00:00+00:00", "window_h": 24, "tail_s": 14.3, "band": [30.0, 51.5],
+              "lineups": T.enum("S1", ["a", "b", "c"]), "stories": {"S1": {"moments_in_pool": 3, "playable": []}}}
+        lj = os.path.join(tmp, "lu.json")
+        json.dump(lu, open(lj, "w"))
+        cands, *_ = ED.ranked_candidates(lu, {})
+        ch = EP.choice_of(cands[0], 24.0)
+        chf, man = os.path.join(tmp, "c.json"), os.path.join(tmp, "m.json")
+        json.dump(ch, open(chf, "w"))
+        self.assertEqual(WM.main(["--choice", chf, "--lineups", lj, "--out-json", man, "--out-md", man[:-5] + ".md"]),
+                         0)
+        got = json.load(open(man))
+        self.assertEqual([s_["pick"]["moment_id"] for s_ in got["slots"]], ["a", "b", "c"])
+        self.assertIn("no editor yet", got["editor"]["by"])
+
+    def test_a_manifest_failure_in_the_short_list_screen_is_an_infrastructure_failure(self):
+        h = TheOrder("test_the_screen_runs_before_the_editor_and_the_editor_sees_only_the_survivors")
+        h.setUp()
+        self.addCleanup(h.doCleanups)
+        orig = T.Fake.__call__
+
+        def failing(fself, cmd, env, timeout, log):
+            if "m1/write_manifest.py" in " ".join(map(str, cmd)):
+                return 1
+            return orig(fself, cmd, env, timeout, log)
+        with mock.patch.object(T.Fake, "__call__", failing):
+            fake, ep = h.go({24: T.enum("S1", ["a", "b", "c"])}, {})
+        self.assertEqual((ep["outcome"], ep["stage"]), (EP.INFRA, "screen manifest"))
