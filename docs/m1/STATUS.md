@@ -1,4 +1,4 @@
-BLOCKED: the D20261209 spend ledger is STOPPED since 08:59 ET (an xAI step-A call of build 203's seal was abandoned at its 96.5 s deadline; its late answer is now booked at xAI's own figure, nothing held): ONLY THE OWNER CLEARS IT (spend_ceiling.clear_stop). Build 203 (the owner's hand route) ended INFRASTRUCTURE FAILURE at the seal's lock, nothing delivered; the acceptance 0 of 3 (12 of 15 attempts); without the clear the hand route runs right after 21:10 ET on the new day's ledger, ahead of build 202 (episode 1)
+BLOCKED: the D20261209 spend ledger is STOPPED since 08:59 ET (an xAI step-A call of build 203's seal was abandoned at its 96.5 s deadline; its late answer is now booked at xAI's own figure, nothing held): ONLY THE OWNER CLEARS IT (spend_ceiling.clear_stop). Build 203 (the owner's hand route) ended INFRASTRUCTURE FAILURE at the seal's lock, nothing delivered; the acceptance 0 of 3 (12 of 15 attempts); without the clear the hand route runs right after 21:10 ET on the new day's ledger, ahead of build 202 (episode 1), which runs with the cross-story line-ups (Job 2 merged; proven free: 0 lost, 11 recovered over the 20 windows)
 ## BLOCKED AT 09:12 ET: THE SPEND LEDGER IS STOPPED (the owner's step to clear)
 - What: /home/ultron/pp_spend/SPEND_D20261209.json carries stop {why: 'a xai:grok-4.20-0309-reasoning call was
   abandoned at its 96.5 s deadline (context_verdict): its cost is unknown', at 2026-12-10T13:59:08Z (08:59 ET), key
@@ -15,6 +15,35 @@ BLOCKED: the D20261209 spend ledger is STOPPED since 08:59 ET (an xAI step-A cal
   answered late and is booked at its reported cost; nothing held', path='/home/ultron/pp_spend/SPEND_D20261209.json')"`.
 - Without it: Job 2 continues (free); the hand route's next attempt runs right after 21:10 ET on the new spend day's
   ledger, ahead of build 202 (the order's own rule for a day that cannot carry an attempt).
+
+## JOB 2 MERGED: CROSS-STORY LINE-UPS FOR BUILD 202 (the execution owner's decision of 10 Dec 10:40 ET), written 10:53 ET
+- REVIEWED AND MERGED pp-m1b (git diff e53102b79..pp-m1b: the code read in full, lineups.py, editor.py, episode.py
+  fillers, write_manifest.py, fair_replay.py; its 24 tests listed and run; its REPORT.md read whole): e09b3e350, no conflict (episode.py:
+  the hand route's END card and the related refills merge apart); on the merge tests/m1 267 passed (20 subtests) and the
+  lock suites 54 passed, rc=0 each.
+- THE PLACE, my choice of the two the order allows: ONLY A SLOT THE ONE-STORY STORIES LEAVE FREE, never one extra slot
+  beyond MAX_STORIES (d19675fa0: editor.ranked_candidates sorts every cross group after every one-story story, whatever
+  its evidence). Why: Job 2's own order keeps the short list and the editor's request from growing (an extra slot makes 36
+  line-ups and a longer request; the group added 5.8-33.4 % to the prompts pp-m1b measured, REPORT.md 6), and the one-story
+  list is then exactly what it was, so nothing can be lost by construction. Its cost: the group is never shown where 8
+  one-story stories fill the list (186-48h loses the 4 cross line-ups pp-m1b's placement recovered there; D was not among
+  them).
+- THE SWITCH: m1/lineups.py CROSS_ON, True; False makes the one-story line-ups only (as --no-cross), so the editor, the
+  refills and the manifest never see a cross group.
+- THE PROOF, all free: (a) the fair replay over the same 20 windows (pp-m1b's rebuilds at their frozen clocks, the same
+  baseline lists): 0 LOST; 11 RECOVERED (196-24h 4, 197-24h 4, 198-24h 3: cross-story, PARTIAL); the one-story part of
+  every list equal to the baseline's in all 20 windows; COMPLETE line-ups preserved (186-48h: 2 in both, none elsewhere
+  in either); the group listed in 4 windows (16 line-ups: PARTIAL 11, REFUSED 5). (b) tests/m1/test_m1_cross_placement.py
+  (3 tests); mutations: the place, the "one extra slot" design and the switch, each broken alone, each KILLED by an
+  assertion. (c) tests/m1 rc=0, 270 passed, 20 subtests; the lock suites rc=0, 54 passed. Records:
+  /home/ultron/pp_m1_out/replays/20261210_job2_cross/placed/ (README.md, SUMMARY.md, score_AP/, score_BP/,
+  MUTATIONS_PLACE.json).
+- SO BUILD 202 RUNS ON IT at 21:10 ET (after the hand route, if the ledger is not cleared before: the order's rule). D
+  (186-48h) is offered but still not short-listed (no opener alternate; short): REPORT.md section 4.3.
+- NOT BUILT (REPORT.md section 11, as written): opener alternates from one-story line-ups, the walk's treatment of short
+  line-ups, K2. OPEN QUESTION FOR THE EXECUTION OWNER, in GAPS.md section 4: the scorer and the short list disagree on a
+  step A FAIL judged alone on a referent or a condition (the short list refuses it as an opener only; the replay's label
+  counts it against a supporting clip too).
 
 ## JOB 1, THE HAND ROUTE (the owner, PBX 10 Dec 2026 07:43 ET; the execution owner's order 07:50 ET), written 08:17 ET
 MONEY, STATED BEFORE THE FIRST PAID CALL: the D20261209 spend day's room on the ceiling's basis is $1.6674 (spent

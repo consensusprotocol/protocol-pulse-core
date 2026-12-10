@@ -25,7 +25,10 @@ cd /home/ultron/worktrees/pp-m1 && python3 -B m1/launch.py episode --build-no <N
    decoder_sha (build 190); the lock queue holding no other run's request (build 192); nothing scheduled.
 4. When the router's Heimdall health reads plan_b: ruling 87's own probe (m1/tools/heimdall_probe.py).
 5. For the windows 12, 24, 48, 72 h in turn: the line-ups (m1/lineups.py: every legal three-clip line-up of the live
-   pool; never a delivered clip; recorded refusals excluded; two distinct alternates per slot), then the editor (one
+   pool; never a delivered clip; recorded refusals excluded; two distinct alternates per slot; since 10 Dec 2026 also
+   the cross-story group, CROSS: at most 400 keys a window related by shared topic terms and the news day, shown only in
+   a story slot the one-story stories leave free, each with one line telling the editor why it belongs together; the
+   switch is m1/lineups.py's CROSS_ON, False for the one-story line-ups only; GAPS.md section 4), then the editor (one
    model call: openai:gpt-6.1-sol, google:gemini-2.5-pro the fallback; shown each story's size and recency, the stories
    already delivered, the refused moments and line-ups; it may abstain), then for each of its choices: the screen
    (free rules, the render's lock per moment, step A's first family, the second listen), a slot refilled from the same

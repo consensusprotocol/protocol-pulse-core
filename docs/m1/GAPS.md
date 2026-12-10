@@ -16,6 +16,8 @@ mode has by design today, not a defect being corrected; none is changed until th
   passed), the baseline none.
 - NOT MADE: letting a line-up take a clip from outside its story (a change of the mode's editorial unit, the story).
   For the owner to weigh after the acceptance, against the hand route.
+- UPDATE 10 Dec 2026: MADE since, on the owner's order of 07:43 ET and the execution owner's decision of 10:40 ET: the
+  cross-story line-ups (section 4). D itself is offered by the enumeration but not short-listed (section 4).
 
 ## 2. Other open items recorded tonight (details: docs/m1/STATUS.md, top)
 - The in-house pre-screen (B) runs no model: Heimdall replies without usage.cost are booked at list price into the
@@ -54,3 +56,35 @@ mode has by design today, not a defect being corrected; none is changed until th
   behind the API vendors (the builder's configuration since 186b); never reached on any day ledger; the 3 Dec order kept
   the Anthropic API out of the editor's choice.
 
+## 4. Cross-story line-ups (Job 2), merged under the execution owner's decision of 10 Dec 2026 10:40 ET (written 10:44 ET)
+- WHAT THE MODE DOES NOW: m1/lineups.py also makes cross-story line-ups (pp-m1b's Job 2, merged at e09b3e350; its report
+  /home/ultron/pp_m1_out/replays/20261210_job2_cross/REPORT.md): an opener of any pool moment (one that no story holds
+  included) with supporting clips of other stories, under the relatedness condition (shared topic terms weighing 12 or
+  more, pool-common words never counted; every clip within 24 h of the opener; every existing rule), ranked by the weakest
+  link and capped at 400 keys a window, under one story key, CROSS. Since d19675fa0 the group is placed AFTER every
+  one-story story, whatever its evidence: it fills only a story slot the one-story stories leave free under MAX_STORIES
+  (8), never a slot beyond it, so the one-story list is what it was and the list never grows past 8 x 4. The switch:
+  lineups.CROSS_ON (False: the one-story line-ups only, as --no-cross).
+- LINE-UP D AT 186's CLOCK: offered (rank 42 of the 400 kept keys), not short-listed: (a) no opener alternate (no other
+  kept cross key has D's two supports; the owner's rule: no manifest without alternates), (b) short (35.28 s of clips,
+  under 36.7 s: the walk puts it after the line-ups that can carry a closing line). With the placement it is not listed
+  either: 186's 48 h list is full with 8 one-story stories.
+- OPEN QUESTION FOR THE EXECUTION OWNER (pre-existing; both rules unchanged): THE SCORER AND THE SHORT LIST DISAGREE ON A
+  STEP A FAIL JUDGED ALONE ON A REFERENT OR A CONDITION ONLY (REFERENT_OUTSIDE, CONDITION_OUTSIDE). The short list refuses
+  such a cut as an OPENER only (editor.refused_index's "opener" scope: the owner's A.2 of 9 Dec 22:50 ET; a supporting clip
+  is judged after the words before it), while the fair replay's label (m1/tools/fair_replay.py, label(): a supporting
+  clip's step A rows are those asked alone OR after its own predecessor) counts that same alone row against a supporting
+  clip in any position and labels the line-up REFUSED. So the short list shows line-ups the replay calls REFUSED: the
+  report's section 7.5 counts 16 cross line-ups of that kind on record at their clocks, and many one-story ones (201-48h:
+  14 in both the baseline's list and the candidate's). Which rule should the replay's label follow for a supporting clip:
+  the short list's (unmeasured after its predecessor, so PARTIAL) or the scorer's (REFUSED)? Nothing is changed until you
+  rule.
+- NOT BUILT (the report's section 11, left as written under the 10:40 ET decision): opener alternates for a cross line-up
+  drawn from the one-story line-ups of a story that holds all of its supports (D's case); the walk's treatment of short
+  line-ups; K2 (pipeline/package_pin.py writes a pin's story_id as "moments-{run}-{sha8}", so the acceptance-series rule
+  and its cross version never match a pool story id in production); the group placed by the best evidence of the
+  line-ups it can show (superseded by the placement after every one-story story).
+- WHAT THE CONDITION GUARANTEES, AND NOT: the topic (through the story files' clustering: a cut's topic terms include its
+  stories' headlines, for a moment no story holds those of its passage; D is related through headlines only, word for
+  word its clips share only the pool-common "bitcoin") and the news day; never that the sequence holds when heard: that
+  stays the seal's blind clips-alone verdict, unchanged.
