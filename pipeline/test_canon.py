@@ -227,6 +227,22 @@ class TestAligned(unittest.TestCase):
                          [("up", 0), ("81000", 1), ("dollars", 2), ("today", 3)])  # spoken 'dollars' follows word 2
 
 
+class TestTokenBoundary(unittest.TestCase):
+    """The execution owner, 9 Dec 2026 22:50 ET (the audit's finding A.1; the same case in m1-release's test_canon.py):
+    with a digit on either side, only one written token split or not at a digit/letter boundary is the same words."""
+
+    def same(self, x, y):
+        return C.same_words(C.canon_tokens(x), C.canon_tokens(y))
+
+    def test_a_letter_never_crosses_a_word_boundary_beside_a_digit(self):
+        for a, b in (("256 k1", "256k1"), ("1 am", "1am"), ("1 a.m.", "1am"), ("1 a.m.", "1 am"),
+                     ("secp 256 k1", "secp256k1"), ("5 g rates", "5g rates"), ("covid 19", "covid19")):
+            self.assertTrue(self.same(a, b), (a, b))
+        for a, b in (("5G rates", "5 grates"), ("10 5", "105"), ("24 7", "247"), ("256 k1", "256k2"),
+                     ("1 am", "2am"), ("1 am", "1 pm"), ("it is 5g", "it is not 5g"), ("scp256k1", "secp256k1")):
+            self.assertFalse(self.same(a, b), (a, b))
+
+
 class TestSites(unittest.TestCase):
     """Every comparison site goes through canon (orchestrator 21:10 'a grep test failing any site not using it'):
     no ad-hoc normaliser in the pipeline's code (pipeline/*.py except tests, segment_v1/qa_gates.py). Allowed:

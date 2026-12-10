@@ -337,9 +337,12 @@ def word_form(x, y):
 
 def same_words(x, y, stray=()):
     """RULING 135: the two sides of a differing pair (lists of canon tokens) are the same words. Both sides in comparison
-    form (a, c), fillers left out (d); equal tokens, or equal letters and digits once every space and hyphen is gone
-    (b: 'itrust capital's' = 'I trust capital's' = 'iTrustCapital's', names too; '256 k1' = '256k1', '1 am' = '1am':
-    the execution owner, 8 Dec 2026 22:50 ET), never where two digit groups meet ('10 5' is not '105'). A single consonant
+    form (a, c), fillers left out (d); equal tokens, or, when neither side holds a digit, equal letters once every space
+    and hyphen is gone (b: 'itrust capital's' = 'I trust capital's' = 'iTrustCapital's', names too). With a digit on
+    either side, only ONE WRITTEN TOKEN SPLIT OR NOT AT A DIGIT/LETTER BOUNDARY is the same ('256 k1' = '256k1', '1 am'
+    = '1am' = '1 a.m.'; the execution owner, 8 Dec 2026 22:50 ET, narrowed 9 Dec 22:50 ET after the audit): a letter
+    never crosses a word boundary ('5G rates' is not '5 grates') and digit groups never join ('10 5' is not '105';
+    _boundary_merged). A single consonant
     is a stray sound only on a side named in `stray` ("x" / "y"): the side the caller knows ONE reading alone hears
     (ruling 72's second recogniser against the lock, G18's final decode); in the lock itself a lone letter is a token
     and the vote of three readings decides it (Heimdall batch 104 c2: a letter two readings hear is a word). Still a
@@ -357,16 +360,25 @@ def same_words(x, y, stray=()):
     b = [t for t in cy if not nonlexical(t, "y" in stray)]
     if a == b:
         return True
-    if "".join(a).replace("-", "") != "".join(b).replace("-", ""):
-        return False
-    return not (_digits_meet(a) or _digits_meet(b))
+    if any(ch.isdigit() for t in a + b for ch in t):
+        return _boundary_merged(a) == _boundary_merged(b)
+    return "".join(a).replace("-", "") == "".join(b).replace("-", "")
 
 
-def _digits_meet(tokens):
-    """Two digit groups side by side ('10 5'): written together they make another number ('105'), so the joined
-    comparison never takes them for one token. A digit beside letters is one written token split or not ('256 k1' =
-    '256k1', '1 am' = '1am': the execution owner, 8 Dec 2026 22:50 ET, build 196's lock record)."""
-    return any(x[-1:].isdigit() and y[:1].isdigit() for x, y in zip(tokens, tokens[1:]))
+def _boundary_merged(tokens):
+    """The tokens with each pair of neighbours joined where one ends in a digit and the next begins with a letter, or
+    one ends in a letter and the next begins with a digit: one written token split or not ('256 k1' -> '256k1', '1 am'
+    -> '1am', 'secp 256 k1' -> 'secp256k1'). Nothing else joins: two letters never ('5g rates' stays two tokens, so it
+    is not '5 grates' -> '5grates'), two digit groups never ('10 5' is not '105'). The execution owner, 9 Dec 2026
+    22:50 ET (the audit's acceptance case): limited token-boundary rules, not every space deleted."""
+    out = []
+    for t in tokens:
+        if out and out[-1] and t and (out[-1][-1].isdigit() != t[0].isdigit()) and \
+                (out[-1][-1].isalnum() and t[0].isalnum()):
+            out[-1] += t
+        else:
+            out.append(t)
+    return out
 
 
 def canon(text):

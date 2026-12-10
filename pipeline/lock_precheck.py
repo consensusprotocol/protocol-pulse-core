@@ -63,7 +63,7 @@ RULES = ("ruling 17 + ruling 72 + ruling 73 + ruling 84 + ruling 103 + ruling 10
 #   targeted re-listen joins the rules (the integrator's message of 14:3x Nov 14); entries under the old RULES are never
 #   read. RULING 84 (orchestrator 20:41 Nov 13): the integrator's
 #   RULES string (its message of 20:4x Nov 13). RULING 73 (live 18:43:08 Nov 13, merged 585b6da5 on the integrator's
-DECODER = "fd616d39386c"                      # side): the render's own cut placement joins the pre-check (a passing
+DECODER = "e5b24187c0e6"                      # side): the render's own cut placement joins the pre-check (a passing
 #   entry carries "cut"; a span the render cannot cut holds: "ruling 73: the render cannot cut this span: ..."). RULING
 #   84 changed the render's adjudicate_lock (pinned.py), so the decoder_sha changed: 962353613cb0e065008ab0405ca8550111ddd3ca3ba70f0ae65b4b77ab1876d8
 #   (ruling 73's was 8a101f222598a4f725e7cf85626e90fb2fae35df8d81d3ff430469728114e1a7). RULING 90 (the integrator's
@@ -96,6 +96,9 @@ DECODER = "fd616d39386c"                      # side): the render's own cut plac
 #   THE EXECUTION OWNER, 8 Dec 2026 22:50 ET (item 1): canon.same_words compares a written token split or not with digits
 #   too ('256 k1' = '256k1', '1 am' = '1am'; never two digit groups: '10 5' is not '105'); canon.py is a decoder file
 #   (m1-release, the commit after 31869f24c; builder canon.py byte-identical): fd616d39386c0c02d9db10a008437b99c545d456445c2f488cd400283c432866
+#   THE EXECUTION OWNER, 9 Dec 2026 22:50 ET (the audit's finding A.1): that rule narrowed: with a digit on either side
+#   only one written token split or not at a digit/letter boundary is the same ('5G rates' is not '5 grates'); canon.py
+#   (m1-release f43d09c6c; builder canon.py byte-identical): e5b24187c0e6ba414432e05590e6fde71345807e122d74e98fc33f1868602c11
 RESULTS = os.environ.get("PP_LOCK_PRECHECK_RESULTS") or \
     "/home/ultron/protocol_pulse/data/lock_precheck/results"                # the integrator's; read only. R2 (build 172):
 #   the lean launch points it at its experimental lock service's results (unset: the integrator's, as before)
