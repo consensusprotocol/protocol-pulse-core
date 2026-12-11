@@ -50,6 +50,15 @@ FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used);
     check again.
   - NOW, PAID (stated before paying): the blind clips-alone verdict (the seal's own call) on both orders, about $0.01
     each. Then, if they pass, the launch of build 205 (hand) is stated here before it starts.
+- THE BLIND VERDICTS (01:56 ET, $0.0139): MAIN passes, but it flags the join Altcoin Daily -> TFTC ('an abrupt shift to
+  general rushing advice'). RESERVE reads well (clips 5/4, no join flagged) but fails package._line_ok: its through-line
+  begins 'There is no urgent need ...', and the check's NO_LINE pattern takes any line beginning 'there is no' for 'no
+  through-line'. That is a quirk of the check, recorded here for the owner; the check is not changed.
+- NOW (01:59 ET), PAID, stated before paying: the blind verdict on two more orders, about $0.016:
+  - M2: Swan 2ad87158 -> Altcoin Daily 1f90addd -> Bankless 365a9543, 39.97 s;
+  - M4: the main reordered, Swan 2ad87158 -> TFTC 7a8ea45f -> Altcoin Daily 1f90addd, 42.65 s.
+  The aim is a line-up whose joins a viewer follows with no bridge. A bridge offered at a join the seal's own verdict
+  does not flag refuses the whole seal.
 - WHEN FRESH MATERIAL ARRIVES, in the order's order, each stated here before paying: (1) the hook bar on fresh openers
   (cents), (2) the hand route by the build 186 route on a line-up I believe in, (3) the episode mode, attempt 14 of 15,
   only with rule G's room.
