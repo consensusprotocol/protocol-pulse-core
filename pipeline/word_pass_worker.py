@@ -31,7 +31,10 @@ One cycle:
    not the moment's: no row is written, the fetches not yet started are cancelled, the cycle ends "blocked" and the
    worker sleeps. If the control answers, the failure is that video's (an age gate, a sign-in-only video) and is
    written as before, with control_ok. A BLOCK failure row without control_ok (written before this check) is
-   retried once.
+   retried once. An acquisition failure with "HTTP Error 403" is the same platform refusal (11 Dec 2026: YouTube
+   answered 403 on the media URLs of the cookie session from 01:59 ET, and 224 moments were written off by 12:50
+   ET): it is in BLOCK, and its control asks for MEDIA (the first bytes of the control video's audio), since a 403
+   refuses the media while the metadata still answers.
 7. The cycle's report goes to STORE/moments/word_pass_cycles.jsonl: minutes, the GPU1 peak MiB, counts, the channels,
    and the age of the newest sentence-ready moment.
 Usage: CUDA_VISIBLE_DEVICES=1 python3 pipeline/word_pass_worker.py [--once] [--limit N] [--sleep S]"""
@@ -66,17 +69,26 @@ FETCH_WORKERS = 4         # order '02:46': audio fetched in parallel, ahead of t
 PER_CHANNEL = math.ceil(PER_CYCLE / MIN_CHANNELS)
 OWNER = "word-pass worker (integrator, GPU1)"
 LEASE_WAIT_S = 1800
-BLOCK = re.compile(r"Sign in to confirm|--cookies for the authentication", re.I)   # YouTube's sign-in wording
+BLOCK = re.compile(r"Sign in to confirm|--cookies for the authentication|HTTP Error 403", re.I)   # YouTube refusing:
+#   its sign-in wording, or HTTP 403 on the media (the execution owner's order of 11 Dec 2026 12:55 ET)
+MEDIA_403 = re.compile(r"HTTP Error 403", re.I)          # the media refused: its control asks for media
 CONTROL_VIDEO = "wdk5JZ9hPzs"     # the approved medley reference's own source: public, known to download
 
 
-def control_ok():
-    """True when YouTube answers a metadata request for CONTROL_VIDEO (the store's own yt-dlp call and cookies)."""
+def control_ok(media=False):
+    """True when YouTube answers CONTROL_VIDEO through the store's own yt-dlp call: a metadata request; with media, the
+    first bytes of its audio too (yt-dlp's --test: about 10 KB, no fixup of the cut file, to a temporary folder
+    removed after)."""
     try:
-        r = ts._ytdlp(["--skip-download", "--print", "id", ts.canonical_url(CONTROL_VIDEO)], timeout=60)
+        if not media:
+            r = ts._ytdlp(["--skip-download", "--print", "id", ts.canonical_url(CONTROL_VIDEO)], timeout=60)
+            return r.returncode == 0 and CONTROL_VIDEO in (r.stdout or "")
+        with tempfile.TemporaryDirectory(prefix="word_pass_control_") as d:
+            r = ts._ytdlp(["-f", "bestaudio[ext=m4a]/bestaudio", "--test", "--fixup", "never",
+                           "-o", os.path.join(d, "control.%(ext)s"), ts.canonical_url(CONTROL_VIDEO)], timeout=180)
+            return r.returncode == 0 and any(os.path.getsize(os.path.join(d, f)) > 0 for f in os.listdir(d))
     except Exception:
         return False
-    return r.returncode == 0 and CONTROL_VIDEO in (r.stdout or "")
 
 _ROWS = """
 import json, sys
@@ -135,7 +147,8 @@ def passed_ids(rows_file=None):
 
 
 def blocked_failure(why):
-    """An acquisition failure in YouTube's sign-in wording: the platform's or the video's (control_ok decides)."""
+    """An acquisition failure in YouTube's refusal wording (BLOCK: sign-in, or HTTP 403): the platform's or the video's
+    (control_ok decides)."""
     return isinstance(why, str) and why.startswith("acquisition:") and bool(BLOCK.search(why))
 
 
@@ -413,18 +426,20 @@ def cycle(now=None, limit=PER_CYCLE):
                         if not blocked_failure(why):
                             _fail(r, report, why)
                             continue
-                        if "control_ok" not in verdict:                   # ONE control request per cycle
-                            verdict["control_ok"] = control_ok()
-                            if not verdict["control_ok"]:
+                        media = bool(MEDIA_403.search(why))               # a 403: the control asks for media,
+                        key = "media_ok" if media else "control_ok"       # each time (a pass is never stale); the
+                        if False not in verdict.values() and (media or key not in verdict):   # sign-in wording: ONE
+                            verdict[key] = control_ok(media=True) if media else control_ok()   # control per cycle
+                            if not verdict[key]:
                                 report["blocked"] = f"YouTube refuses the control video {CONTROL_VIDEO} too: {why[:200]}"
                                 log(f"  platform block, the cycle stops: {report['blocked']}")
                                 for p in pending:
                                     p.cancel()                            # only fetches not yet started stop
-                        if verdict["control_ok"]:
+                        if False in verdict.values():                     # a cycle once blocked stays blocked
+                            report["blocked_rows"] += 1                   # the platform's: no row, retried later
+                        else:
                             _fail(r, report, why, control_ok=True)        # that video's own failure
                             hold.clear()                                  # the platform answers: fetches go on
-                        else:
-                            report["blocked_rows"] += 1                   # the platform's: no row, retried later
                 if len(ready) >= BATCH or (ready and not pending):
                     busy = gpu_batch(ready[:BATCH])                       # the lease per batch, left after it
                     if busy:                                              # another owner's turn: no row, retried

@@ -23,6 +23,7 @@ Acquisition policy (acquire()):
 Chunks: deterministic windows over the canonical transcript, id '<video_id>:<start_ms>-<end_ms>',
 each chunk inheriting the full source identity + transcript_sha256.
 """
+import fcntl
 import glob
 import hashlib
 import html
@@ -41,6 +42,24 @@ TRANSCRIPTS_DIR = os.path.join(STORE_DIR, "transcripts")
 MEDIA_DIR = os.path.join(STORE_DIR, "media_tmp")
 STATE_DIR = os.path.join(STORE_DIR, "state")
 COOKIES = os.path.join(REPO, "data", "yt_cookies.txt")
+# THE STORE'S yt-dlp, ONE SETTING (the execution owner's order of 11 Dec 2026 12:55 ET, the owner's word 12:48 ET): the
+# shared ~/.local/bin/yt-dlp 2026.08.19 (Python 3.10, no JavaScript runtime, cookies always) was refused by YouTube:
+# "Sign in to confirm you're not a bot" without a runtime, HTTP 403 on the media URLs for the cookie session (from
+# 01:59 ET 11 Dec: the word pass wrote off 224 moments by 12:50 ET). PP_YTDLP names the yt-dlp; the default is the
+# fixed downloader pp-m1 built (2026.12.6 in its private Python 3.12 venv), run with deno, WITHOUT the cookies first,
+# the cookies the last resort, paced by the lock pp-m1 and pp-ingest share. A PP_YTDLP that is not an executable file
+# (PP_YTDLP=yt-dlp: the rollback), or a missing venv, is the old call exactly.
+YTDLP = os.environ.get("PP_YTDLP") or "/home/ultron/pp_m1_out/run/venvs/ytdlp-2026.12.6/bin/yt-dlp"
+DENO = "/home/ultron/.deno/bin/deno"                     # yt-dlp's documented JavaScript runtime (--js-runtimes)
+PACE_LOCK = "/home/ultron/pp_m1_out/run/bin/.yt_pace.lock"   # pp-m1's shim and pp-ingest's r127: flock, then the
+PACE_STAMP = "/home/ultron/pp_m1_out/run/bin/.yt_pace"       # last call's start; at least PACE_GAP_S between the
+PACE_GAP_S = 4.0                                             # starts of any two YouTube calls of the three
+TRIES = 3                  # calls WITHOUT cookies on a failure, RETRY_PAUSE_S apart; then the cookies, once. The word
+RETRY_PAUSE_S = 15.0       # pass's shim (11 Dec, to 14:28 ET): 4 of 20 first calls failed in 3-6 s, all passed 15 s
+                           # later; one re-run at 14:22 ET was the bot check. pp-m1's shim tries any failure again too
+AGE_GATE = re.compile(r"confirm your age|age-restricted|inappropriate for some users", re.I)   # needs the cookies
+THROTTLED = re.compile(r"HTTP Error 429|Too Many Requests", re.I)   # a caption call: fetch_captions backs off
+CAPTION_ARGS = ("--write-subs", "--write-auto-subs")
 
 SCHEMA = 1
 WHISPER_MODEL = "distil-large-v3"           # editorial understanding (49x realtime batched)
@@ -111,11 +130,82 @@ def _log_attempt(video_id, **kw):
 
 # ── metadata ──
 
-def _ytdlp(args, timeout=120):
+def _pace(wait_s=60.0):
+    """Wait for this call's turn on the shared pace (PACE_LOCK / PACE_STAMP, as pp-m1's shim keeps them). A lock not had
+    within wait_s (a holder that hangs), or a lock or stamp that fails, paces nothing: the call goes on."""
+    try:
+        fd = os.open(PACE_LOCK, os.O_RDWR | os.O_CREAT, 0o664)
+    except OSError:
+        return
+    try:
+        deadline = time.monotonic() + wait_s
+        while True:
+            try:
+                fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                break
+            except BlockingIOError:
+                if time.monotonic() >= deadline:
+                    return
+                time.sleep(0.05)
+        try:
+            with open(PACE_STAMP) as f:
+                last = float(f.read().split()[0])
+        except (OSError, ValueError, IndexError):
+            last = 0.0
+        wait = min(max(0.0, last + PACE_GAP_S - time.time()), PACE_GAP_S)   # a stamp in the future: one gap at most
+        if wait > 0:
+            time.sleep(wait)
+        with open(PACE_STAMP, "w") as f:
+            f.write(f"{time.time():.9f}\n")
+    except OSError:
+        return
+    finally:
+        os.close(fd)                                     # closing the descriptor releases the lock
+
+
+def _legacy(args, timeout):
+    """The old call: the shared yt-dlp by name, the cookies always."""
     cmd = ["yt-dlp", "--no-warnings"]
     if os.path.exists(COOKIES):
         cmd += ["--cookies", COOKIES]
     return subprocess.run(cmd + args, capture_output=True, text=True, timeout=timeout)
+
+
+def _ytdlp(args, timeout=120):
+    """yt-dlp with these arguments -> the last call's CompletedProcess; `timeout` bounds the whole (a call still running
+    at the end raises TimeoutExpired, as before). YTDLP with deno, WITHOUT the cookies; a failure is tried again
+    without them, up to TRIES calls RETRY_PAUSE_S apart (as pp-m1's shim does), then ONE call with the cookies, the
+    last resort. An age gate (AGE_GATE) goes to the cookies at once; a caption call's 429 is answered at once
+    (fetch_captions backs off). Each call is paced (_pace). A PP_YTDLP that is not an executable file, or one that
+    cannot run: the old call."""
+    if not os.access(YTDLP, os.X_OK):                    # PP_YTDLP=yt-dlp, or no venv: the old call, exactly
+        return _legacy(args, timeout)
+    cmd = [YTDLP, "--no-warnings"] + (["--js-runtimes", f"deno:{DENO}"] if os.access(DENO, os.X_OK) else [])
+    captions = any(a in CAPTION_ARGS for a in args)
+    end = time.monotonic() + timeout
+
+    def call(extra):
+        _pace(min(60.0, timeout / 4))                    # a hung pace never eats the caller's whole budget
+        return subprocess.run(cmd + extra + args, capture_output=True, text=True,
+                              timeout=max(1.0, end - time.monotonic()))
+    try:
+        r = call([])
+        for _ in range(TRIES - 1):
+            err = r.stderr or ""
+            if r.returncode == 0 or AGE_GATE.search(err) or (captions and THROTTLED.search(err)):
+                break
+            if time.monotonic() + 2 * RETRY_PAUSE_S > end:   # too little time left for a pause and a call
+                return r
+            time.sleep(RETRY_PAUSE_S)
+            r = call([])
+        if r.returncode == 0 or (captions and THROTTLED.search(r.stderr or "")) or not os.path.exists(COOKIES):
+            return r
+        if time.monotonic() + RETRY_PAUSE_S > end:
+            return r
+        return call(["--cookies", COOKIES])               # the last resort
+    except OSError as e:                                  # the private yt-dlp cannot run (its interpreter is gone)
+        print(f"transcript_store: the private yt-dlp cannot run ({type(e).__name__}): the old call", file=sys.stderr)
+        return _legacy(args, timeout)
 
 
 def _release_iso(x):
