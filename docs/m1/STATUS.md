@@ -169,7 +169,7 @@ BLOCKED: BUILT AND RUNNING: the banker (tmux pipeline_pp_bank; today down to the
 - The writer's titles: "An Optional Quantum Upgrade for Bitcoin" / "Bitcoin Quantum Protection Without Forced Upgrades". Not used for 211b: build 211's approved title and
   caption stay.
 
-## R4: BOTH HALVES BUILT AND TESTED; NOT LANDED TONIGHT (written 16:50 ET)
+## R4: BOTH HALVES BUILT AND TESTED; NOT LANDED TONIGHT (written 16:40 ET)
 - THE RENDERER, branch m1-release-r4 (/home/ultron/worktrees/pp-m1-release-r4; record docs/audits/R4_RENDERER_2026-12-11.md):
   - commits ee08103c3, e3e62c70c and 7b9129fa0, with tests de9fb1cb5 to 270cd0ad1 and the record 227c2660a;
   - decisions 1-3 as decided: chin 0.5; headroom 0.5 clamped into the speaker's picture box down to 0.25 (none
@@ -201,6 +201,9 @@ BLOCKED: BUILT AND RUNNING: the banker (tmux pipeline_pp_bank; today down to the
       needs full renders through an R4 release copy, about 50 GPU minutes each for today's renderer and R4's.
   - So, as ordered: TONIGHT RUNS WITHOUT R4, and nothing is half-landed. pp-m1 and m1-release are unchanged by R4;
     both branches wait.
+- WHY NOT THE FULL RENDERS BEFORE 20:30 ET: the only path is a hand-route --pin render through the launcher, recorded
+  as a campaign attempt. Two test renders ending without a delivery would be "two consecutive failures at one stage",
+  which stops the campaign (only the owner clears it) and so refuses tonight's attempt 14. Not worth that risk tonight.
 - TO LAND (when you say (b)'s full renders are to run, or that the per-clip comparison suffices):
   1. the full test renders;
   2. merge pp-m1-r4-visual into pp-m1, and run tests/m1 and the lock suites;
