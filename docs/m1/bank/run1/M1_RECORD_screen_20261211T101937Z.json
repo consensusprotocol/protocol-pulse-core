@@ -1,0 +1,709 @@
+{
+ "kind": "bank",
+ "argv": [
+  "/home/ultron/pp_m1_out/inputs/hand_20261211/bank_cands_run4.json",
+  "--budget-usd",
+  "0.98",
+  "--keep-usd",
+  "1.20"
+ ],
+ "window_h": 72.0,
+ "now": "2026-12-11T10:19:37.472282+00:00",
+ "run": {
+  "rounds": [],
+  "amendments": [],
+  "candidates": {
+   "0.0": {
+    "spec": {
+     "moment_id": "ccf5f6c08cbb59bda3f3",
+     "k": [
+      15,
+      17
+     ],
+     "text": "What's going to happen to Satoshi's coins? Are we going to freeze them? Are we going to try to actually crack them and then do something with them?"
+    },
+    "cut": "001d52231f6675cd04a8",
+    "channel": "Anthony Pompliano",
+    "video": "y1a3_sic0tU",
+    "resolved": true,
+    "moment_id": "001d52231f6675cd04a8",
+    "status": "PASS",
+    "stage": "banked",
+    "why": null,
+    "banked": [
+     "clip"
+    ],
+    "checks": {
+     "free": {
+      "hook": null,
+      "clip": null
+     },
+     "edge_free": {
+      "ends_sentence": true,
+      "window": true,
+      "extendable": false,
+      "next": 3
+     },
+     "lock": {
+      "verdict": "pass",
+      "why": null
+     },
+     "second_listen": {
+      "ok": true,
+      "model": "elevenlabs_stt:scribe_v1",
+      "disagree": {
+       "numbers": [],
+       "negations": [],
+       "names": []
+      },
+      "error": null,
+      "word_check": null
+     },
+     "cuttable": true,
+     "out_edge": {
+      "complete": [
+       "001d52231f6675cd04a8"
+      ],
+      "refused": {},
+      "unverified": {}
+     },
+     "hook": {
+      "onset": {
+       "pass": true,
+       "measured": true,
+       "why": "ok",
+       "lead_ms": 260
+      },
+      "rating": {
+       "scroll": 3,
+       "alone": 5,
+       "setup": 4,
+       "rating": 3,
+       "why": "first seconds lack immediate punch to stop scroll",
+       "backend": "xai:grok-4.20-0309-reasoning",
+       "rule": "the lowest of scroll / alone, cached (ruling 61); 'sets up what follows' is judged at the hook -> clip_01 join",
+       "cached": false,
+       "replayed": false
+      },
+      "own": {
+       "scroll": 3,
+       "alone": 5,
+       "setup": 4,
+       "rating": 3,
+       "passes": true,
+       "short": null,
+       "bar": "the calibrated hook bar (ruling 115): scroll >= 3, alone >= 4, setup >= 3, on xai:grok-4.20-0309-reasoning asked alone at seed 7 (calibration 6978392df37e)",
+       "source": "the hook's cached own-job rating (ruling 61), on the calibrated bar (ruling 115)",
+       "rule": "the lowest of scroll / alone, cached (ruling 61); 'sets up what follows' is judged at the hook -> clip_01 join"
+      }
+     },
+     "step_a_first": {
+      "backend": "xai:grok-4.20-0309-reasoning",
+      "fails": [
+       "NOT_OWN_SINCERE",
+       "REFERENT_OUTSIDE",
+       "CONDITION_OUTSIDE"
+      ],
+      "after": null,
+      "after_words": null,
+      "rule": "9d43580c729b",
+      "ruling_a": "71f888e00f97"
+     },
+     "opener": {
+      "status": "FAIL",
+      "stage": "step A, first family",
+      "why": "['NOT_OWN_SINCERE', 'REFERENT_OUTSIDE', 'CONDITION_OUTSIDE']"
+     },
+     "visual": {
+      "measured": true,
+      "flags": [
+       {
+        "kind": "burned_in",
+        "text": "idcast",
+        "item": "bug",
+        "in_9x16": "out"
+       }
+      ],
+      "formats": null,
+      "backend": "heimdall:qwen/qwen3.8-27b",
+      "why": null,
+      "cached": false,
+      "usd": 0.000334
+     },
+     "exclusion": {
+      "verdict": "keep",
+      "why": "Hypothetical questions on potential actions regarding Satoshi's BTC in network scenarios.",
+      "backend": "xai:grok-4.20-0309-reasoning",
+      "measured": true
+     }
+    },
+    "start": 810.562,
+    "end": 816.222,
+    "published_at": "2026-12-08T22:00:17+00:00",
+    "text": "What's going to happen to Satoshi's coins? Are we going to freeze them? Are we going to try to actually crack them and then do something with them?",
+    "seconds": 5.66
+   },
+   "1.0": {
+    "spec": {
+     "moment_id": "14b9249be1d7c0816021",
+     "k": [
+      9,
+      10
+     ],
+     "text": "We have seen discussions about reallocating Satoshi's Bitcoin to miners as rewards. First of all, That's ridiculous."
+    },
+    "cut": "75a15891e2910d4deab3",
+    "channel": "Digital Asset News",
+    "video": "7LLaIAA4qaE",
+    "resolved": true,
+    "moment_id": "75a15891e2910d4deab3",
+    "status": "FAIL",
+    "stage": "the visual check",
+    "why": "16:9 only: milestone 1 delivers both formats",
+    "banked": [],
+    "checks": {
+     "free": {
+      "hook": null,
+      "clip": null
+     },
+     "edge_free": {
+      "ends_sentence": true,
+      "window": true,
+      "extendable": false,
+      "next": 3
+     },
+     "lock": {
+      "verdict": "pass",
+      "why": null
+     },
+     "second_listen": {
+      "ok": true,
+      "model": "elevenlabs_stt:scribe_v1",
+      "disagree": {
+       "numbers": [],
+       "negations": [],
+       "names": []
+      },
+      "error": null,
+      "word_check": null
+     },
+     "cuttable": true,
+     "out_edge": {
+      "complete": [
+       "75a15891e2910d4deab3"
+      ],
+      "refused": {},
+      "unverified": {}
+     },
+     "hook": {
+      "onset": {
+       "pass": true,
+       "measured": true,
+       "why": "ok",
+       "lead_ms": 250
+      },
+      "rating": {
+       "scroll": 2,
+       "alone": 4,
+       "setup": 4,
+       "rating": 2,
+       "why": "passive opening fails to stop scrolls",
+       "backend": "xai:grok-4.20-0309-reasoning",
+       "rule": "the lowest of scroll / alone, cached (ruling 61); 'sets up what follows' is judged at the hook -> clip_01 join",
+       "cached": false,
+       "replayed": false
+      },
+      "own": {
+       "scroll": 2,
+       "alone": 4,
+       "setup": 4,
+       "rating": 2,
+       "passes": false,
+       "short": "scroll 2 < 3",
+       "bar": "the calibrated hook bar (ruling 115): scroll >= 3, alone >= 4, setup >= 3, on xai:grok-4.20-0309-reasoning asked alone at seed 7 (calibration 6978392df37e)",
+       "source": "the hook's cached own-job rating (ruling 61), on the calibrated bar (ruling 115)",
+       "rule": "the lowest of scroll / alone, cached (ruling 61); 'sets up what follows' is judged at the hook -> clip_01 join"
+      }
+     },
+     "opener": {
+      "status": "FAIL",
+      "stage": "the hook",
+      "why": "the hook bar: {'scroll': 2, 'alone': 4, 'setup': 4, 'rating': 2, 'passes': False, 'short': 'scroll 2 < 3', 'bar': 'the calibrated hook bar (ruling 115): scroll >= 3, alone >= 4, setup >= 3, on xai:grok-4.20-0309-reasoning asked alone at seed 7 (calibration 6978392df37e)', 'source': \"the hook's cached own-job rating (ruling 61), on the calibrated bar (ruling 115)\", 'rule': \"the lowest of scroll / a"
+     },
+     "visual": {
+      "measured": true,
+      "flags": [
+       {
+        "kind": "third_person",
+        "text": "The screen shows a tweet graphic authored by Max Keiser while the speaker calls the reallocation discussion 'ridiculous'.",
+        "name_on_screen": "Max Keiser"
+       },
+       {
+        "kind": "on_screen_text",
+        "text": "TRADE CRYPTOS & STOCKS IN 190+ COUNTRIES — KRAKEN — $25 SIGN UP BONUS, ESTABLISHED 2011",
+        "why": "Promotional banner about trading and a sign-up bonus, unrelated to the spoken claim about Bitcoin reallocation."
+       },
+       {
+        "kind": "on_screen_text",
+        "text": "CRYPTO IRA IT'S ALL GONE 100% SCAMS 0% EXCHANGE 100% LEVERAGE YOUR PROFIT",
+        "why": "Side-panel graphic promoting a crypto IRA product, not stated in the spoken words."
+       },
+       {
+        "kind": "burned_in",
+        "text": "Digital Asset News (RA)",
+        "item": "lower_third",
+        "in_9x16": "out"
+       }
+      ],
+      "formats": [
+       "16x9"
+      ],
+      "backend": "heimdall:qwen/qwen3.8-27b",
+      "why": null,
+      "cached": false,
+      "usd": 0.001167,
+      "block": "16:9 only: milestone 1 delivers both formats"
+     }
+    },
+    "start": 520.607,
+    "end": 529.257,
+    "published_at": "2026-12-08T21:36:23+00:00",
+    "text": "We have seen discussions about reallocating Satoshi's Bitcoin to miners as rewards. First of all, That's ridiculous.",
+    "seconds": 8.65
+   },
+   "2.0": {
+    "spec": {
+     "moment_id": "0dfa1780026c18d0d71a",
+     "text": "I own Bitcoin too, and I'd rather see every coin attributed to Satoshi hit the market tomorrow than to tell the world that Bitcoin holders can cut off somebody else is right to move their coins because some people think it will drive a higher price."
+    },
+    "cut": "0dfa1780026c18d0d71a",
+    "channel": "Swan Bitcoin",
+    "video": "Kqc2cptD07w",
+    "resolved": true,
+    "moment_id": "0dfa1780026c18d0d71a~heard",
+    "status": "FAIL",
+    "stage": "the second listen",
+    "why": "ok True, cuttable False: in: a sentence ends before the clip; out: the recogniser's sentence continues past the clip",
+    "banked": [],
+    "checks": {
+     "free": {
+      "hook": null,
+      "clip": null
+     },
+     "edge_free": {
+      "ends_sentence": true,
+      "window": true,
+      "extendable": false,
+      "next": 3
+     },
+     "lock": {
+      "verdict": "adopt",
+      "why": null
+     },
+     "second_listen": {
+      "ok": true,
+      "model": "elevenlabs_stt:scribe_v1",
+      "disagree": {
+       "numbers": [],
+       "negations": [],
+       "names": []
+      },
+      "error": null,
+      "word_check": null
+     },
+     "cuttable": false
+    },
+    "start": 416.195,
+    "end": 429.665,
+    "published_at": "2026-12-09T22:18:43+00:00",
+    "text": "I own Bitcoin too, and I'd rather see every coin attributed to Satoshi hit the market tomorrow than to tell the world that Bitcoin holders can cut off somebody else's right to move their coins because some people think it will drive a higher price.",
+    "seconds": 13.47
+   },
+   "3.0": {
+    "spec": {
+     "moment_id": "47da84be481b74797071",
+     "text": "There's been no concrete information or evidence indicating that elliptic curve cryptography is actually broken. We don't want to make an unforced error where we get scared into doing something really dramatic when the actual threat as it relates to Bitcoin is pretty modest. It's a heart transplant, man. It's an engine rebuild. It should not be done if it can be avoided and it can be trivially avoided."
+    },
+    "cut": "47da84be481b74797071",
+    "channel": "TFTC",
+    "video": "Bxy2JaV5SRw",
+    "resolved": true,
+    "moment_id": "47da84be481b74797071",
+    "status": "FAIL",
+    "stage": "the second listen",
+    "why": "ok True, cuttable False: in: the clip opens on the file's first spoken word (the window reaches the file head and holds no word before it, ruling 38); out: the window ends at the clip: no word after it",
+    "banked": [],
+    "checks": {
+     "free": {
+      "hook": "the render's STAND_ALONE hook rule: hook opens on the pronoun 'there' and no clip-scorer verdict is available (fail closed)",
+      "clip": null
+     },
+     "edge_free": {
+      "ends_sentence": true,
+      "window": true,
+      "extendable": false,
+      "next": 3
+     },
+     "lock": {
+      "verdict": "pass",
+      "why": null
+     },
+     "second_listen": {
+      "ok": true,
+      "model": "elevenlabs_stt:scribe_v1",
+      "disagree": {
+       "numbers": [],
+       "negations": [],
+       "names": []
+      },
+      "error": null,
+      "word_check": null
+     },
+     "cuttable": false
+    },
+    "start": 0.0,
+    "end": 19.88,
+    "published_at": "2026-12-09T15:00:12+00:00",
+    "text": "There's been no concrete information or evidence indicating that elliptic curve cryptography is actually broken. We don't want to make an unforced error where we get scared into doing something really dramatic when the actual threat as it relates to Bitcoin is pretty modest. It's a heart transplant, man. It's an engine rebuild. It should not be done if it can be avoided and it can be trivially avoided.",
+    "seconds": 19.88
+   },
+   "4.0": {
+    "spec": {
+     "moment_id": "2871d5b8a1a82a650334",
+     "text": "If they don't have to do anything with Satoshi coins because number one, it would be a mistake and would break the ideology of why people want it there. I get that. But at the same point, I actually don't think there's any incentive for anyone to hack into that and take it."
+    },
+    "cut": "2871d5b8a1a82a650334",
+    "channel": "Natalie Brunell",
+    "video": "tooSowbbXHs",
+    "resolved": true,
+    "moment_id": "2871d5b8a1a82a650334",
+    "status": "PASS",
+    "stage": "banked",
+    "why": null,
+    "banked": [
+     "clip"
+    ],
+    "checks": {
+     "free": {
+      "hook": null,
+      "clip": null
+     },
+     "edge_free": {
+      "ends_sentence": true,
+      "window": true,
+      "extendable": false,
+      "next": 3
+     },
+     "lock": {
+      "verdict": "pass",
+      "why": null
+     },
+     "second_listen": {
+      "ok": true,
+      "model": "elevenlabs_stt:scribe_v1",
+      "disagree": {
+       "numbers": [],
+       "negations": [],
+       "names": []
+      },
+      "error": null,
+      "word_check": null
+     },
+     "cuttable": true,
+     "out_edge": {
+      "complete": [
+       "2871d5b8a1a82a650334"
+      ],
+      "refused": {},
+      "unverified": {}
+     },
+     "hook": {
+      "onset": {
+       "pass": true,
+       "measured": true,
+       "why": "ok",
+       "lead_ms": 250
+      },
+      "rating": {
+       "scroll": 2,
+       "alone": 2,
+       "setup": 3,
+       "rating": 2,
+       "why": "mid-thought start lacks immediate hook or context",
+       "backend": "xai:grok-4.20-0309-reasoning",
+       "rule": "the lowest of scroll / alone, cached (ruling 61); 'sets up what follows' is judged at the hook -> clip_01 join",
+       "cached": false,
+       "replayed": false
+      },
+      "own": {
+       "scroll": 2,
+       "alone": 2,
+       "setup": 3,
+       "rating": 2,
+       "passes": false,
+       "short": "scroll 2 < 3; alone 2 < 4",
+       "bar": "the calibrated hook bar (ruling 115): scroll >= 3, alone >= 4, setup >= 3, on xai:grok-4.20-0309-reasoning asked alone at seed 7 (calibration 6978392df37e)",
+       "source": "the hook's cached own-job rating (ruling 61), on the calibrated bar (ruling 115)",
+       "rule": "the lowest of scroll / alone, cached (ruling 61); 'sets up what follows' is judged at the hook -> clip_01 join"
+      }
+     },
+     "opener": {
+      "status": "FAIL",
+      "stage": "the hook",
+      "why": "the hook bar: {'scroll': 2, 'alone': 2, 'setup': 3, 'rating': 2, 'passes': False, 'short': 'scroll 2 < 3; alone 2 < 4', 'bar': 'the calibrated hook bar (ruling 115): scroll >= 3, alone >= 4, setup >= 3, on xai:grok-4.20-0309-reasoning asked alone at seed 7 (calibration 6978392df37e)', 'source': \"the hook's cached own-job rating (ruling 61), on the calibrated bar (ruling 115)\", 'rule': \"the lowest "
+     },
+     "visual": {
+      "measured": true,
+      "flags": [
+       {
+        "kind": "burned_in",
+        "text": "NATALIE BUNNELL",
+        "item": "lower_third",
+        "in_9x16": "out"
+       }
+      ],
+      "formats": null,
+      "backend": "heimdall:qwen/qwen3.8-27b",
+      "why": null,
+      "cached": false,
+      "usd": 0.000605
+     },
+     "exclusion": {
+      "verdict": "keep",
+      "why": "Speaker opines on Satoshi coins, ideology, and lack of hack incentive in BTC context",
+      "backend": "xai:grok-4.20-0309-reasoning",
+      "measured": true
+     }
+    },
+    "start": 2144.206,
+    "end": 2157.646,
+    "published_at": "2026-12-10T22:50:44+00:00",
+    "text": "If they don't have to do anything with Satoshi coins because number one, it would be a mistake and would break the ideology of why people want it there. I get that. But at the same point, I actually don't think there's any incentive for anyone to hack into that and take it.",
+    "seconds": 13.44
+   },
+   "5.0": {
+    "spec": {
+     "moment_id": "11b797e4388a834956cb",
+     "k": [
+      13,
+      16
+     ],
+     "text": "In the face of maybe potentially one of Bitcoin's biggest tests, not only are we seeing that developers are taking very seriously the post quantum threat. There's been proposals already. There's been a conversation around the proposal. We're going to get an official one in about a month or so."
+    },
+    "cut": "63d4eb7f11877b23af1d",
+    "channel": "Simply Bitcoin",
+    "video": "EBP-lyQUSTk",
+    "resolved": true,
+    "moment_id": "63d4eb7f11877b23af1d~heard",
+    "status": "PASS",
+    "stage": "banked",
+    "why": null,
+    "banked": [
+     "clip"
+    ],
+    "checks": {
+     "free": {
+      "hook": null,
+      "clip": null
+     },
+     "edge_free": {
+      "ends_sentence": true,
+      "window": true,
+      "extendable": false,
+      "next": 3
+     },
+     "lock": {
+      "verdict": "adopt",
+      "why": null
+     },
+     "second_listen": {
+      "ok": true,
+      "model": "elevenlabs_stt:scribe_v1",
+      "disagree": {
+       "numbers": [],
+       "negations": [],
+       "names": []
+      },
+      "error": null,
+      "word_check": null
+     },
+     "cuttable": true,
+     "out_edge": {
+      "complete": [
+       "63d4eb7f11877b23af1d~heard"
+      ],
+      "refused": {},
+      "unverified": {}
+     },
+     "hook": {
+      "onset": {
+       "pass": true,
+       "measured": true,
+       "why": "ok",
+       "lead_ms": 90
+      },
+      "rating": {
+       "scroll": 2,
+       "alone": 4,
+       "setup": 3,
+       "rating": 2,
+       "why": "rambling hesitant start",
+       "backend": "xai:grok-4.20-0309-reasoning",
+       "rule": "the lowest of scroll / alone, cached (ruling 61); 'sets up what follows' is judged at the hook -> clip_01 join",
+       "cached": false,
+       "replayed": false
+      },
+      "own": {
+       "scroll": 2,
+       "alone": 4,
+       "setup": 3,
+       "rating": 2,
+       "passes": false,
+       "short": "scroll 2 < 3",
+       "bar": "the calibrated hook bar (ruling 115): scroll >= 3, alone >= 4, setup >= 3, on xai:grok-4.20-0309-reasoning asked alone at seed 7 (calibration 6978392df37e)",
+       "source": "the hook's cached own-job rating (ruling 61), on the calibrated bar (ruling 115)",
+       "rule": "the lowest of scroll / alone, cached (ruling 61); 'sets up what follows' is judged at the hook -> clip_01 join"
+      }
+     },
+     "opener": {
+      "status": "FAIL",
+      "stage": "the hook",
+      "why": "the hook bar: {'scroll': 2, 'alone': 4, 'setup': 3, 'rating': 2, 'passes': False, 'short': 'scroll 2 < 3', 'bar': 'the calibrated hook bar (ruling 115): scroll >= 3, alone >= 4, setup >= 3, on xai:grok-4.20-0309-reasoning asked alone at seed 7 (calibration 6978392df37e)', 'source': \"the hook's cached own-job rating (ruling 61), on the calibrated bar (ruling 115)\", 'rule': \"the lowest of scroll / a"
+     },
+     "visual": {
+      "measured": true,
+      "flags": [
+       {
+        "kind": "burned_in",
+        "text": "Loot",
+        "item": "bug",
+        "in_9x16": "out"
+       }
+      ],
+      "formats": null,
+      "backend": "heimdall:qwen/qwen3.8-27b",
+      "why": null,
+      "cached": false,
+      "usd": 0.000439
+     },
+     "exclusion": {
+      "verdict": "keep",
+      "why": "Discusses Bitcoin devs seriously addressing post-quantum threat with proposals",
+      "backend": "xai:grok-4.20-0309-reasoning",
+      "measured": true
+     }
+    },
+    "start": 1759.392,
+    "end": 1778.382,
+    "published_at": "2026-12-09T17:52:58+00:00",
+    "text": "In the face of maybe potentially one of biggest or one of Bitcoin's biggest tests, not only are we seeing that developers are taking very seriously the post quantum threat. There's been proposals already. There's been a conversation around the proposal. We're going to get an official one in about a month or so.",
+    "seconds": 18.99
+   }
+  },
+  "lock": [
+   {
+    "lineup": [
+     "0dfa1780026c18d0d71a"
+    ],
+    "ok": true,
+    "request_id": null,
+    "error": null,
+    "segments": [
+     {
+      "video_id": "Kqc2cptD07w",
+      "start": 416.195,
+      "end": 429.665,
+      "verdict": "adopt",
+      "outcome": "adopt_spoken",
+      "why": ""
+     }
+    ]
+   },
+   {
+    "lineup": [
+     "001d52231f6675cd04a8",
+     "47da84be481b74797071"
+    ],
+    "ok": true,
+    "request_id": "pp-m1.screen_20261211T101937Z.1",
+    "error": null,
+    "segments": [
+     {
+      "video_id": "y1a3_sic0tU",
+      "start": 810.562,
+      "end": 816.222,
+      "verdict": "pass",
+      "outcome": "no_difference",
+      "why": ""
+     },
+     {
+      "video_id": "Bxy2JaV5SRw",
+      "start": 0.0,
+      "end": 19.88,
+      "verdict": "pass",
+      "outcome": "no_difference",
+      "why": ""
+     }
+    ]
+   },
+   {
+    "lineup": [
+     "75a15891e2910d4deab3"
+    ],
+    "ok": true,
+    "request_id": "pp-m1.screen_20261211T101937Z.2",
+    "error": null,
+    "segments": [
+     {
+      "video_id": "7LLaIAA4qaE",
+      "start": 520.607,
+      "end": 529.257,
+      "verdict": "pass",
+      "outcome": "no_difference",
+      "why": ""
+     }
+    ]
+   },
+   {
+    "lineup": [
+     "2871d5b8a1a82a650334"
+    ],
+    "ok": true,
+    "request_id": "pp-m1.screen_20261211T101937Z.4",
+    "error": null,
+    "segments": [
+     {
+      "video_id": "tooSowbbXHs",
+      "start": 2144.206,
+      "end": 2157.646,
+      "verdict": "pass",
+      "outcome": "no_difference",
+      "why": ""
+     }
+    ]
+   },
+   {
+    "lineup": [
+     "63d4eb7f11877b23af1d"
+    ],
+    "ok": true,
+    "request_id": "pp-m1.screen_20261211T101937Z.5",
+    "error": null,
+    "segments": [
+     {
+      "video_id": "EBP-lyQUSTk",
+      "start": 1759.392,
+      "end": 1778.382,
+      "verdict": "adopt",
+      "outcome": "adopt_spoken",
+      "why": ""
+     }
+    ]
+   }
+  ],
+  "lineups": [],
+  "lines": [],
+  "seal": null
+ },
+ "bank_usd": 0.088643
+}

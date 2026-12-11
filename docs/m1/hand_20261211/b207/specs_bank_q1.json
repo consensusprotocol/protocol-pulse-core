@@ -1,0 +1,22 @@
+{
+ "2ad87158": {
+  "moment_id": "2ad871589a4c8177ff26",
+  "text": "I should be able to add quantum protection to my Bitcoin without setting an expiration date on your ability to spend yours."
+ },
+ "365a9543": {
+  "moment_id": "ce8be57698e0c4ad4cd9",
+  "k": [
+   15,
+   18
+  ],
+  "text": "If you don't want to use the new post -quantum signature scheme, you don't have to. That's the beautiful thing. We're just creating a new option for people. And I think that's important for people who want to store their Bitcoin for another decade and not have to look at it again."
+ },
+ "63d4eb7f": {
+  "moment_id": "11b797e4388a834956cb",
+  "k": [
+   13,
+   16
+  ],
+  "text": "In the face of maybe potentially one of Bitcoin's biggest tests, not only are we seeing that developers are taking very seriously the post quantum threat. There's been proposals already. There's been a conversation around the proposal. We're going to get an official one in about a month or so."
+ }
+}

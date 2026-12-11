@@ -1,0 +1,36 @@
+{
+ "story": "S-hand-20261211-quantum-optional",
+ "editor": {
+  "by": "hand: the pipeline_pp_m1 session, 11 Dec (Claude Opus 5.5, the owner's editor by hand under the owner's order of 10 Dec 07:43 ET and the execution owner's order of 11 Dec 03:00 ET: assembled only from the bank)",
+  "vendor": "anthropic",
+  "family": "claude"
+ },
+ "window_h": 72,
+ "slots": [
+  {
+   "pick": "2ad871589a4c8177ff26",
+   "alternates": []
+  },
+  {
+   "pick": "365a954321672117a850",
+   "alternates": [
+    "2871d5b8a1a82a650334",
+    "d74a9a0b4e3ba5fd6fac"
+   ]
+  },
+  {
+   "pick": "63d4eb7f11877b23af1d",
+   "alternates": []
+  }
+ ],
+ "bridges": {},
+ "closing": [
+  "Developers expect an official post-quantum proposal in about a month, and using the new signature scheme is optional.",
+  "Holders who want quantum protection can opt in, and those storing coins for a decade can leave them untouched.",
+  "The quantum fix Bitcoin developers are building is an option for each holder, not an order to upgrade."
+ ],
+ "title": "A quantum upgrade Bitcoin holders can choose",
+ "caption": "bitcoin developers expect an official post quantum proposal in about a month, and using the new signature scheme is your choice.",
+ "why": "THE POINT (one current point): Bitcoin is answering the quantum threat with an OPTIONAL upgrade: developers are taking it seriously and an official proposal is about a month away, yet nobody is forced onto the new signature scheme, so long-term holders can leave their coins untouched. ORDER: Swan 2ad87158 opens with the speaker's own stake (quantum protection for my coins without an expiration date on yours); Bankless 365a9543 ADDS that the new post-quantum scheme is optional, a new option for people storing coins for a decade (on the words the render's lock adopted: 'right? Like'); Simply Bitcoin 63d4eb7f ADDS where it stands (developers taking the threat very seriously, proposals already, an official one in about a month; on the lock's adopted words). Three channels, 39.43 s of clips. ALL FROM THE BANK (the execution owner's order of 11 Dec 03:00 ET, item 2): every clip passed every per-clip check on single clips (docs/m1/bank/BANK.json: 2ad87158 screen_20261211T081435Z as opener and support; 365a9543 screen_20261211T081435Z; 63d4eb7f screen_20261211T101937Z; alternates 2871d5b8 screen_20261211T101937Z, d74a9a0b screen_20261211T092424Z). THE PAIR CHECKS, PAID BEFORE THE SEAL (05:30-05:36 ET): the render's lock on this play order (2ad87158 hook pass; 63d4eb7f and 365a9543 adopted); step A after the predecessor 2ad87158 -> 365a9543 PASS (from the record), 365a9543 -> 63d4eb7f PASS ($0.0467 with the refused order below); the blind clips-alone verdict PASSES 5/4, both joins followable: 'Bitcoin developers are creating optional post-quantum signature schemes to address quantum threats while preserving user choice for long-term holders.' ($0.0054). ALTERNATES (banked; their pair checks are the seal's if it needs them): clip 1: Natalie Brunell 2871d5b8 (Satoshi's coins should be left alone; no incentive to hack them), Altcoin Daily d74a9a0b (Satoshi is probably gone; the most decentralized coin moves slowest); each keeps 36.7 s of clips and three channels (41.35 s, 42.77 s). No banked clip qualifies for the opener or clip 2 (another channel, 36.7 s kept). WHAT THE REFUSALS TAUGHT (05:00-05:36 ET): the blind verdict refused 2ad87158 -> d74a9a0b -> 51f80353 and 2ad87158 -> 51f80353 -> 7a8ea45f (no through-line: quantum, Satoshi and AI-code are three points); step A refused 2ad87158 -> 63d4eb7f (RETRACTION), so 63d4eb7f plays last; Pompliano 001d5223 cannot open (step A alone: NOT_OWN_SINCERE, outside ruling A); Swan 0dfa1780 and TFTC 47da84be are not CUTTABLE; DAN 75a15891 is 16:9 only. RUNTIME: the closing lines have 18-19 words: 61.9-62.3 s, 63.9-65.7 s with an alternate.",
+ "notes_md": ""
+}

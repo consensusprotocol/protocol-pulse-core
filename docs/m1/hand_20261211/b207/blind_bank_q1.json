@@ -1,0 +1,39 @@
+[
+ {
+  "candidate": "Q1",
+  "ids": [
+   "2ad871589a4c8177ff26",
+   "365a954321672117a850",
+   "63d4eb7f11877b23af1d"
+  ],
+  "seconds": 39.43,
+  "passes": true,
+  "verdict": {
+   "through_line": "Bitcoin developers are creating optional post-quantum signature schemes to address quantum threats while preserving user choice for long-term holders.",
+   "clips": {
+    "clip_01": 5,
+    "clip_02": 4
+   },
+   "joins": {
+    "hook -> clip_01": {
+     "followable": true,
+     "why": "both discuss optional quantum protection without forcing upgrades"
+    },
+    "clip_01 -> clip_02": {
+     "followable": true,
+     "why": "both address post-quantum Bitcoin development and long-term safety"
+    }
+   },
+   "flagged": [],
+   "backend": "xai:grok-4.20-0309-reasoning",
+   "measured": true,
+   "bar": "calibrated",
+   "floors": {
+    "clip": 3
+   },
+   "cached": false,
+   "replayed": false,
+   "error": null
+  }
+ }
+]

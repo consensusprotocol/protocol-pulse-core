@@ -1,0 +1,1030 @@
+{
+ "kind": "bank",
+ "argv": [
+  "/home/ultron/pp_m1_out/inputs/hand_20261211/bank_cands_run2.json",
+  "--budget-usd",
+  "1.48",
+  "--keep-usd",
+  "1.20"
+ ],
+ "window_h": 72.0,
+ "now": "2026-12-11T09:24:24.859227+00:00",
+ "run": {
+  "rounds": [],
+  "amendments": [],
+  "candidates": {
+   "0.0": {
+    "spec": {
+     "moment_id": "7a8ea45f2404ed4394bc",
+     "text": "Everybody's being forced to act swiftly without taking the time to zoom out and really calibrate and discern what's going on. And in Bitcoin, you never want to rush, rush things."
+    },
+    "cut": "7a8ea45f2404ed4394bc",
+    "channel": "TFTC",
+    "video": "Bxy2JaV5SRw",
+    "resolved": true,
+    "moment_id": "7a8ea45f2404ed4394bc~heard",
+    "status": "PASS",
+    "stage": "banked",
+    "why": null,
+    "banked": [
+     "clip"
+    ],
+    "checks": {
+     "free": {
+      "hook": null,
+      "clip": null
+     },
+     "edge_free": {
+      "ends_sentence": true,
+      "window": true,
+      "extendable": false,
+      "next": 3
+     },
+     "lock": {
+      "verdict": "adopt",
+      "why": "uJzmtGeMXzM 1488.121-1507.791: no verdict: outcome 'error' the source window did not download (before the lease); dDzawJu_u3Q 577.197-594.457: no verdict: outcome 'error' the source window did not download (before the lease); 5QKiwABRRX8 123.546-142.136: no verdict: outcome 'error' the source window did not download (before the lease); eVgiDqYMqhU 135.912-152.572: no verdict: outcome 'error' the source window did not download (before the lease); 7LLaIAA4qaE 1841.032-1856.212: no verdict: outcome 'error' the source window did not download (before the lease)"
+     },
+     "second_listen": {
+      "ok": true,
+      "model": "elevenlabs_stt:scribe_v1",
+      "disagree": {
+       "numbers": [],
+       "negations": [],
+       "names": []
+      },
+      "error": null,
+      "word_check": null
+     },
+     "cuttable": true,
+     "out_edge": {
+      "complete": [
+       "7a8ea45f2404ed4394bc~heard"
+      ],
+      "refused": {},
+      "unverified": {}
+     },
+     "hook": {
+      "onset": {
+       "pass": true,
+       "measured": true,
+       "why": "ok",
+       "lead_ms": 250
+      },
+      "rating": {
+       "scroll": 2,
+       "alone": 4,
+       "setup": 3,
+       "rating": 2,
+       "why": "first seconds lack punch to stop scroll",
+       "backend": "xai:grok-4.20-0309-reasoning",
+       "rule": "the lowest of scroll / alone, cached (ruling 61); 'sets up what follows' is judged at the hook -> clip_01 join",
+       "cached": false,
+       "replayed": false
+      },
+      "own": {
+       "scroll": 2,
+       "alone": 4,
+       "setup": 3,
+       "rating": 2,
+       "passes": false,
+       "short": "scroll 2 < 3",
+       "bar": "the calibrated hook bar (ruling 115): scroll >= 3, alone >= 4, setup >= 3, on xai:grok-4.20-0309-reasoning asked alone at seed 7 (calibration 6978392df37e)",
+       "source": "the hook's cached own-job rating (ruling 61), on the calibrated bar (ruling 115)",
+       "rule": "the lowest of scroll / alone, cached (ruling 61); 'sets up what follows' is judged at the hook -> clip_01 join"
+      }
+     },
+     "opener": {
+      "status": "FAIL",
+      "stage": "the hook",
+      "why": "the hook bar: {'scroll': 2, 'alone': 4, 'setup': 3, 'rating': 2, 'passes': False, 'short': 'scroll 2 < 3', 'bar': 'the calibrated hook bar (ruling 115): scroll >= 3, alone >= 4, setup >= 3, on xai:grok-4.20-0309-reasoning asked alone at seed 7 (calibration 6978392df37e)', 'source': \"the hook's cached own-job rating (ruling 61), on the calibrated bar (ruling 115)\", 'rule': \"the lowest of scroll / a"
+     },
+     "visual": {
+      "measured": true,
+      "flags": [],
+      "formats": null,
+      "backend": "xai_vision:grok-4.7",
+      "why": null,
+      "cached": true,
+      "usd": 0.0
+     },
+     "exclusion": {
+      "verdict": "keep",
+      "why": "Advice against rushing in Bitcoin with no flagged risks like accusations or trading imperatives.",
+      "backend": "xai:grok-4.20-0309-reasoning",
+      "measured": true
+     }
+    },
+    "start": 159.592,
+    "end": 173.792,
+    "published_at": "2026-12-09T15:00:12+00:00",
+    "text": "Everybody's being forced to to act swiftly without taking the time to zoom out and really calibrate and discern what's going on. And in Bitcoin, you never want to rush, rush things.",
+    "seconds": 14.2
+   },
+   "1.0": {
+    "spec": {
+     "moment_id": "173fa752a514b9049f6b",
+     "k": [
+      8,
+      10
+     ],
+     "text": "We don't know where or who Satoshi is. Satoshi's probably dead, unlike a lot of these other coins, which have active founders, which can help lead your ecosystem in a certain direction. Because Bitcoin is the most decentralized, it will probably take the longest."
+    },
+    "cut": "d74a9a0b4e3ba5fd6fac",
+    "channel": "Altcoin Daily",
+    "video": "FWkW7jDjDlc",
+    "resolved": true,
+    "moment_id": "d74a9a0b4e3ba5fd6fac",
+    "status": "PASS",
+    "stage": "banked",
+    "why": null,
+    "banked": [
+     "clip"
+    ],
+    "checks": {
+     "free": {
+      "hook": null,
+      "clip": null
+     },
+     "edge_free": {
+      "ends_sentence": true,
+      "window": true,
+      "extendable": false,
+      "next": 3
+     },
+     "lock": {
+      "verdict": "pass",
+      "why": "Bxy2JaV5SRw 0.0-13.7: no verdict: outcome 'error' the source window did not download (before the lease)"
+     },
+     "second_listen": {
+      "ok": true,
+      "model": "elevenlabs_stt:scribe_v1",
+      "disagree": {
+       "numbers": [],
+       "negations": [],
+       "names": []
+      },
+      "error": null,
+      "word_check": null
+     },
+     "cuttable": true,
+     "out_edge": {
+      "complete": [
+       "d74a9a0b4e3ba5fd6fac"
+      ],
+      "refused": {},
+      "unverified": {}
+     },
+     "hook": {
+      "onset": {
+       "pass": false,
+       "measured": true,
+       "why": "0 ms of genuine quiet before the hook's first onset < 90 ms (G17a's 80 ms + one 10 ms frame)",
+       "lead_ms": 0
+      },
+      "rating": {
+       "scroll": 2,
+       "alone": 4,
+       "setup": 3,
+       "rating": 2,
+       "why": "first seconds too neutral to stop scroll",
+       "backend": "xai:grok-4.20-0309-reasoning",
+       "rule": "the lowest of scroll / alone, cached (ruling 61); 'sets up what follows' is judged at the hook -> clip_01 join",
+       "cached": false,
+       "replayed": false
+      },
+      "own": {
+       "scroll": 2,
+       "alone": 4,
+       "setup": 3,
+       "rating": 2,
+       "passes": false,
+       "short": "scroll 2 < 3",
+       "bar": "the calibrated hook bar (ruling 115): scroll >= 3, alone >= 4, setup >= 3, on xai:grok-4.20-0309-reasoning asked alone at seed 7 (calibration 6978392df37e)",
+       "source": "the hook's cached own-job rating (ruling 61), on the calibrated bar (ruling 115)",
+       "rule": "the lowest of scroll / alone, cached (ruling 61); 'sets up what follows' is judged at the hook -> clip_01 join"
+      }
+     },
+     "opener": {
+      "status": "FAIL",
+      "stage": "the hook",
+      "why": "0 ms of genuine quiet before the hook's first onset < 90 ms (G17a's 80 ms + one 10 ms frame)"
+     },
+     "visual": {
+      "measured": true,
+      "flags": [
+       {
+        "kind": "on_screen_text",
+        "text": "Cryptocurrency Prices by Market Cap",
+        "why": "The page title says the screen is ranking cryptocurrency prices by market cap, which the spoken words about Satoshi and Bitcoin's decentralization never say."
+       }
+      ],
+      "formats": null,
+      "backend": "xai_vision:grok-4.7",
+      "why": null,
+      "cached": true,
+      "usd": 0.0
+     },
+     "exclusion": {
+      "verdict": "keep",
+      "why": "Discusses Bitcoin's decentralization, unknown Satoshi and slower upgrades vs other coins.",
+      "backend": "xai:grok-4.20-0309-reasoning",
+      "measured": true
+     }
+    },
+    "start": 194.376,
+    "end": 209.236,
+    "published_at": "2026-12-10T02:09:32+00:00",
+    "text": "We don't know where or who Satoshi is. Satoshi's probably dead, unlike a lot of these other coins, which have active founders, which can help lead your ecosystem in a certain direction. Because Bitcoin is the most decentralized, it will probably take the longest.",
+    "seconds": 14.86
+   },
+   "2.0": {
+    "spec": {
+     "moment_id": "e89540df1b1961c16ffb",
+     "k": [
+      13,
+      13
+     ],
+     "text": "Michael Saylor has been pretty clear in stating that he thinks something should be done to stop the stealing of these old coins by freezing them."
+    },
+    "cut": "38225670884616c06d58",
+    "channel": "Bankless",
+    "video": "oJcENOj6a4o",
+    "resolved": true,
+    "moment_id": "38225670884616c06d58",
+    "status": "UNMEASURED",
+    "stage": "the second listen",
+    "why": "DownloadFailed: the downloader failed 3 tries: exit 1: ERROR: ffmpeg exited with code 1 | exit 1: ERROR: ffmpeg exited with code 1 | exit 1: ERROR: ffmpeg exited with code 1",
+    "banked": [],
+    "checks": {
+     "free": {
+      "hook": null,
+      "clip": null
+     },
+     "edge_free": {
+      "ends_sentence": true,
+      "window": true,
+      "extendable": false,
+      "next": 3
+     },
+     "lock": {
+      "verdict": "pass",
+      "why": null
+     },
+     "second_listen": {
+      "ok": false,
+      "model": null,
+      "disagree": null,
+      "error": "DownloadFailed: the downloader failed 3 tries: exit 1: ERROR: ffmpeg exited with code 1 | exit 1: ERROR: ffmpeg exited with code 1 | exit 1: ERROR: ffmpeg exited with code 1",
+      "word_check": null
+     },
+     "cuttable": null
+    },
+    "start": 2734.658,
+    "end": 2741.858,
+    "published_at": "2026-12-09T11:30:09+00:00",
+    "text": "Michael Saylor has been pretty clear in stating that he thinks something should be done to stop the stealing of these old coins by freezing them.",
+    "seconds": 7.2
+   },
+   "3.0": {
+    "spec": {
+     "moment_id": "05ef110994f5768bfb99",
+     "text": "Now there is a concerted effort to upgrade Bitcoin to be post quantum proof."
+    },
+    "cut": "05ef110994f5768bfb99",
+    "channel": "Simply Bitcoin",
+    "video": "uJzmtGeMXzM",
+    "resolved": true,
+    "moment_id": "05ef110994f5768bfb99",
+    "status": "UNMEASURED",
+    "stage": "lock",
+    "why": "error: no verdict: outcome 'error' the source window did not download (before the lease)",
+    "banked": [],
+    "checks": {
+     "free": {
+      "hook": null,
+      "clip": null
+     },
+     "edge_free": {
+      "ends_sentence": true,
+      "window": true,
+      "extendable": false,
+      "next": 3
+     },
+     "lock": {
+      "verdict": "error",
+      "why": "no verdict: outcome 'error' the source window did not download (before the lease)"
+     }
+    }
+   },
+   "4.0": {
+    "spec": {
+     "moment_id": "81aebc9a240cf5e716a5",
+     "k": [
+      16,
+      19
+     ],
+     "text": "They're trying to say Bitcoin broke. You know, don't save in Bitcoin. And at the very same time, we're seeing these attacks actually hit the traditional banking infrastructure. And further, like the comment said, also this push towards maybe this Hegelian dialectic of, hey, here's a problem."
+    },
+    "cut": "b2143a5a5d3efab3cbbc",
+    "channel": "Simply Bitcoin",
+    "video": "uJzmtGeMXzM",
+    "resolved": true,
+    "moment_id": "b2143a5a5d3efab3cbbc",
+    "status": "UNMEASURED",
+    "stage": "lock",
+    "why": "error: no verdict: outcome 'error' the source window did not download (before the lease)",
+    "banked": [],
+    "checks": {
+     "free": {
+      "hook": "the render's STAND_ALONE hook rule: hook opens on the pronoun 'they' and no clip-scorer verdict is available (fail closed)",
+      "clip": null
+     },
+     "edge_free": {
+      "ends_sentence": true,
+      "window": true,
+      "extendable": false,
+      "next": 3
+     },
+     "lock": {
+      "verdict": "error",
+      "why": "no verdict: outcome 'error' the source window did not download (before the lease)"
+     }
+    }
+   },
+   "5.0": {
+    "spec": {
+     "moment_id": "1f90adddbda2b6b64917",
+     "k": [
+      6,
+      8
+     ],
+     "text": "My perspective on the matter is that there was a lot of fear around something that I don't think people needed to be so up in arms about. to begin with. But it was very timely that we actually discovered you can transact in a quantum safe way on Bitcoin today."
+    },
+    "cut": "6c251094d36433dadfa4",
+    "channel": "Altcoin Daily",
+    "video": "KCypRygDJh8",
+    "resolved": true,
+    "moment_id": "6c251094d36433dadfa4",
+    "status": "UNMEASURED",
+    "stage": "lock",
+    "why": "error: no verdict: outcome 'error' the source window did not download (before the lease)",
+    "banked": [],
+    "checks": {
+     "free": {
+      "hook": null,
+      "clip": null
+     },
+     "edge_free": {
+      "ends_sentence": true,
+      "window": true,
+      "extendable": false,
+      "next": 3
+     },
+     "lock": {
+      "verdict": "error",
+      "why": "no verdict: outcome 'error' the source window did not download (before the lease)"
+     }
+    }
+   },
+   "6.0": {
+    "spec": {
+     "moment_id": "47da84be481b74797071",
+     "k": [
+      0,
+      1
+     ],
+     "text": "There's been no concrete information or evidence indicating that elliptic curve cryptography is actually broken. We don't want to make an unforced error where we get scared into doing something really dramatic when the actual threat as it relates to Bitcoin is pretty modest."
+    },
+    "cut": "0cf7ff96adfebc23c71a",
+    "channel": "TFTC",
+    "video": "Bxy2JaV5SRw",
+    "resolved": true,
+    "moment_id": "0cf7ff96adfebc23c71a",
+    "status": "UNMEASURED",
+    "stage": "lock",
+    "why": "error: no verdict: outcome 'error' the source window did not download (before the lease)",
+    "banked": [],
+    "checks": {
+     "free": {
+      "hook": "the render's STAND_ALONE hook rule: hook opens on the pronoun 'there' and no clip-scorer verdict is available (fail closed)",
+      "clip": null
+     },
+     "edge_free": {
+      "ends_sentence": true,
+      "window": true,
+      "extendable": false,
+      "next": 3
+     },
+     "lock": {
+      "verdict": "error",
+      "why": "no verdict: outcome 'error' the source window did not download (before the lease)"
+     }
+    }
+   },
+   "7.0": {
+    "spec": {
+     "moment_id": "877c7572927e3a403922",
+     "k": [
+      12,
+      15
+     ],
+     "text": "That year, somebody using the name Satoshi Nakamoto published the Bitcoin White Paper and then wrote the first working version of the software. Satoshi Nakamoto was a pseudonym. Nobody could check ACV because there was no real name to check it against, right? The only thing we could inspect was the work."
+    },
+    "cut": "3873a2b780e1adb8819c",
+    "channel": "Coin Bureau",
+    "video": "dDzawJu_u3Q",
+    "resolved": true,
+    "moment_id": "3873a2b780e1adb8819c",
+    "status": "UNMEASURED",
+    "stage": "lock",
+    "why": "error: no verdict: outcome 'error' the source window did not download (before the lease)",
+    "banked": [],
+    "checks": {
+     "free": {
+      "hook": "the render's STAND_ALONE hook rule: hook opens on the pronoun 'that' and no clip-scorer verdict is available (fail closed)",
+      "clip": null
+     },
+     "edge_free": {
+      "ends_sentence": true,
+      "window": true,
+      "extendable": false,
+      "next": 3
+     },
+     "lock": {
+      "verdict": "error",
+      "why": "no verdict: outcome 'error' the source window did not download (before the lease)"
+     }
+    }
+   },
+   "8.0": {
+    "spec": {
+     "moment_id": "0bc11bbff7cc48d9bb23",
+     "k": [
+      7,
+      8
+     ],
+     "text": "It's either an opportunity for Bitcoin to put this issue to rest and to sort of survive as a concept and as a technology. Or, as you've said, you know, if it's something that cripples the confidence, because any currency, any store of value is based on confidence."
+    },
+    "cut": "bacd6922038a316c369a",
+    "channel": "Fox Business",
+    "video": "5QKiwABRRX8",
+    "resolved": true,
+    "moment_id": "bacd6922038a316c369a",
+    "status": "UNMEASURED",
+    "stage": "lock",
+    "why": "error: no verdict: outcome 'error' the source window did not download (before the lease)",
+    "banked": [],
+    "checks": {
+     "free": {
+      "hook": "the render's STAND_ALONE hook rule: hook opens on the pronoun 'it' and no clip-scorer verdict is available (fail closed)",
+      "clip": null
+     },
+     "edge_free": {
+      "ends_sentence": true,
+      "window": true,
+      "extendable": false,
+      "next": 3
+     },
+     "lock": {
+      "verdict": "error",
+      "why": "no verdict: outcome 'error' the source window did not download (before the lease)"
+     }
+    }
+   },
+   "9.0": {
+    "spec": {
+     "moment_id": "99984774f107c9d22ce0",
+     "k": [
+      16,
+      16
+     ],
+     "text": "For those Bitcoin that have been lost, the thing about quantum computing and AI being able to crack into it, mostly specifically quantum computing, is that those wallets, they have to have spent or moved that Bitcoin in some way, shape, or form."
+    },
+    "cut": "6806e890aa1ccd116318",
+    "channel": "Digital Asset News",
+    "video": "7LLaIAA4qaE",
+    "resolved": true,
+    "moment_id": "6806e890aa1ccd116318",
+    "status": "UNMEASURED",
+    "stage": "lock",
+    "why": "error: no verdict: outcome 'error' the source window did not download (before the lease)",
+    "banked": [],
+    "checks": {
+     "free": {
+      "hook": null,
+      "clip": null
+     },
+     "edge_free": {
+      "ends_sentence": true,
+      "window": true,
+      "extendable": false,
+      "next": 3
+     },
+     "lock": {
+      "verdict": "error",
+      "why": "no verdict: outcome 'error' the source window did not download (before the lease)"
+     }
+    }
+   },
+   "10.0": {
+    "spec": {
+     "moment_id": "ad70b83dd4e0c43510fe",
+     "k": [
+      5,
+      6
+     ],
+     "text": "They're not allowing you to use the Satoshi curve. They're forcing you to use P521, which comes as a result of a recommendation that came from the NSA, I think last week, that said all 256 -bit... elliptic curves are now weak."
+    },
+    "cut": "d8cccd2ea8aefb864a40",
+    "channel": "Bitcoin Mechanic",
+    "video": "eVgiDqYMqhU",
+    "resolved": true,
+    "moment_id": "d8cccd2ea8aefb864a40",
+    "status": "UNMEASURED",
+    "stage": "lock",
+    "why": "error: no verdict: outcome 'error' the source window did not download (before the lease)",
+    "banked": [],
+    "checks": {
+     "free": {
+      "hook": "the render's STAND_ALONE hook rule: hook opens on the pronoun 'they' and no clip-scorer verdict is available (fail closed)",
+      "clip": null
+     },
+     "edge_free": {
+      "ends_sentence": true,
+      "window": true,
+      "extendable": false,
+      "next": 3
+     },
+     "lock": {
+      "verdict": "error",
+      "why": "no verdict: outcome 'error' the source window did not download (before the lease)"
+     }
+    }
+   },
+   "11.0": {
+    "spec": {
+     "moment_id": "61361b19abed322f1bd2",
+     "k": [
+      8,
+      9
+     ],
+     "text": "If we want to use the Satoshi Curve, we'll use a Satoshi Curve. If it turns out to be insecure, then that's up to us to combine it with the post -Quantum Algo as well, and as long as both of them aren't insecure, we'll be fine."
+    },
+    "cut": "a93b67a624f3b8510975",
+    "channel": "Bitcoin Mechanic",
+    "video": "eVgiDqYMqhU",
+    "resolved": true,
+    "moment_id": "a93b67a624f3b8510975",
+    "status": "UNMEASURED",
+    "stage": "lock",
+    "why": "error: no verdict: outcome 'error' the source window did not download (before the lease)",
+    "banked": [],
+    "checks": {
+     "free": {
+      "hook": null,
+      "clip": null
+     },
+     "edge_free": {
+      "ends_sentence": true,
+      "window": true,
+      "extendable": false,
+      "next": 3
+     },
+     "lock": {
+      "verdict": "error",
+      "why": "no verdict: outcome 'error' the source window did not download (before the lease)"
+     }
+    }
+   },
+   "12.0": {
+    "spec": {
+     "moment_id": "4e938cdd9294c398ba00",
+     "text": "I think once Bitcoin and the entire blockchain shows that it's much easier to update a new system without all the spaghetti, and you have the new technology versus the old. There will be a panic in the other way."
+    },
+    "cut": "4e938cdd9294c398ba00",
+    "channel": "Natalie Brunell",
+    "video": "tooSowbbXHs",
+    "resolved": true,
+    "moment_id": "4e938cdd9294c398ba00",
+    "status": "UNMEASURED",
+    "stage": "lock",
+    "why": "error: no verdict: outcome 'error' the source window did not download (before the lease)",
+    "banked": [],
+    "checks": {
+     "free": {
+      "hook": null,
+      "clip": null
+     },
+     "edge_free": {
+      "ends_sentence": true,
+      "window": true,
+      "extendable": false,
+      "next": 3
+     },
+     "lock": {
+      "verdict": "error",
+      "why": "no verdict: outcome 'error' the source window did not download (before the lease)"
+     }
+    }
+   },
+   "13.0": {
+    "spec": {
+     "moment_id": "21d3e7d901b63661c492",
+     "k": [
+      10,
+      12
+     ],
+     "text": "I think they should stay out there. And that's a debate that goes on inside the community. And I made that decision a while ago because for my belief in Bitcoin and what I think it represents, again, I start from the end game of the traditional finance world, which is this leverage has to end."
+    },
+    "cut": "3680755828a8980f7795",
+    "channel": "Natalie Brunell",
+    "video": "tooSowbbXHs",
+    "resolved": true,
+    "moment_id": "3680755828a8980f7795",
+    "status": "UNMEASURED",
+    "stage": "lock",
+    "why": "error: no verdict: outcome 'error' the source window did not download (before the lease)",
+    "banked": [],
+    "checks": {
+     "free": {
+      "hook": null,
+      "clip": null
+     },
+     "edge_free": {
+      "ends_sentence": true,
+      "window": true,
+      "extendable": false,
+      "next": 3
+     },
+     "lock": {
+      "verdict": "error",
+      "why": "no verdict: outcome 'error' the source window did not download (before the lease)"
+     }
+    }
+   },
+   "14.0": {
+    "spec": {
+     "moment_id": "14b9249be1d7c0816021",
+     "k": [
+      9,
+      11
+     ],
+     "text": "We have seen discussions about reallocating Satoshi's Bitcoin to miners as rewards. First of all, That's ridiculous. So you're telling me that people are actually saying themselves, you know what?"
+    },
+    "cut": "0f0555d10c630a9567ed",
+    "channel": "Digital Asset News",
+    "video": "7LLaIAA4qaE",
+    "resolved": true,
+    "moment_id": "0f0555d10c630a9567ed",
+    "status": "UNMEASURED",
+    "stage": "lock",
+    "why": "error: no verdict: outcome 'error' the source window did not download (before the lease)",
+    "banked": [],
+    "checks": {
+     "free": {
+      "hook": null,
+      "clip": null
+     },
+     "edge_free": {
+      "ends_sentence": true,
+      "window": true,
+      "extendable": false,
+      "next": 3
+     },
+     "lock": {
+      "verdict": "error",
+      "why": "no verdict: outcome 'error' the source window did not download (before the lease)"
+     }
+    }
+   },
+   "15.0": {
+    "spec": {
+     "moment_id": "dec30bea43d0052dadb5",
+     "k": [
+      9,
+      12
+     ],
+     "text": "It can happen very slowly over years. But you're talking about selling one million Bitcoin. And then the next thing is this, is this, who has the money to do that? And if they have the money to do that, then we probably know who that is."
+    },
+    "cut": "339d0d6a8379a6bd2b28",
+    "channel": "Digital Asset News",
+    "video": "7LLaIAA4qaE",
+    "resolved": true,
+    "moment_id": "339d0d6a8379a6bd2b28",
+    "status": "UNMEASURED",
+    "stage": "lock",
+    "why": "error: no verdict: outcome 'error' the source window did not download (before the lease)",
+    "banked": [],
+    "checks": {
+     "free": {
+      "hook": "the render's STAND_ALONE hook rule: hook opens on the pronoun 'it' and no clip-scorer verdict is available (fail closed)",
+      "clip": null
+     },
+     "edge_free": {
+      "ends_sentence": true,
+      "window": true,
+      "extendable": false,
+      "next": 3
+     },
+     "lock": {
+      "verdict": "error",
+      "why": "no verdict: outcome 'error' the source window did not download (before the lease)"
+     }
+    }
+   },
+   "16.0": {
+    "spec": {
+     "moment_id": "b49efa8e3c57803096a9",
+     "k": [
+      15,
+      17
+     ],
+     "text": "People have the fake misconception. It's another fake news that Satoshi has one wallet. and they're scared that eventually when quantum computers are able to break Bitcoin, which we will soft fork by then and escape out of that disaster, that quantum computers will just break into one wallet and they'll have access to 1.1 million Bitcoin."
+    },
+    "cut": "0747e603188f833be6ee",
+    "channel": "CoinTelegraph",
+    "video": "LXokzjX5NTE",
+    "resolved": true,
+    "moment_id": "0747e603188f833be6ee",
+    "status": "UNMEASURED",
+    "stage": "lock",
+    "why": "error: no verdict: outcome 'error' the source window did not download (before the lease)",
+    "banked": [],
+    "checks": {
+     "free": {
+      "hook": null,
+      "clip": null
+     },
+     "edge_free": {
+      "ends_sentence": true,
+      "window": true,
+      "extendable": false,
+      "next": 3
+     },
+     "lock": {
+      "verdict": "error",
+      "why": "no verdict: outcome 'error' the source window did not download (before the lease)"
+     }
+    }
+   }
+  },
+  "lock": [
+   {
+    "lineup": [
+     "d74a9a0b4e3ba5fd6fac",
+     "0cf7ff96adfebc23c71a"
+    ],
+    "ok": false,
+    "request_id": "pp-m1.screen_20261211T092424Z.2",
+    "error": "Bxy2JaV5SRw 0.0-13.7: no verdict: outcome 'error' the source window did not download (before the lease)",
+    "segments": [
+     {
+      "video_id": "FWkW7jDjDlc",
+      "start": 194.376,
+      "end": 209.236,
+      "verdict": "pass",
+      "outcome": "adopted",
+      "why": ""
+     },
+     {
+      "video_id": "Bxy2JaV5SRw",
+      "start": 0.0,
+      "end": 13.7,
+      "verdict": "error",
+      "outcome": "error",
+      "why": "no verdict: outcome 'error' the source window did not download (before the lease)"
+     }
+    ]
+   },
+   {
+    "lineup": [
+     "7a8ea45f2404ed4394bc",
+     "b2143a5a5d3efab3cbbc",
+     "3873a2b780e1adb8819c",
+     "bacd6922038a316c369a",
+     "d8cccd2ea8aefb864a40",
+     "339d0d6a8379a6bd2b28"
+    ],
+    "ok": false,
+    "request_id": "pp-m1.screen_20261211T092424Z.1",
+    "error": "uJzmtGeMXzM 1488.121-1507.791: no verdict: outcome 'error' the source window did not download (before the lease); dDzawJu_u3Q 577.197-594.457: no verdict: outcome 'error' the source window did not download (before the lease); 5QKiwABRRX8 123.546-142.136: no verdict: outcome 'error' the source window did not download (before the lease); eVgiDqYMqhU 135.912-152.572: no verdict: outcome 'error' the source window did not download (before the lease); 7LLaIAA4qaE 1841.032-1856.212: no verdict: outcome 'error' the source window did not download (before the lease)",
+    "segments": [
+     {
+      "video_id": "Bxy2JaV5SRw",
+      "start": 159.592,
+      "end": 173.792,
+      "verdict": "adopt",
+      "outcome": "adopt_spoken",
+      "why": ""
+     },
+     {
+      "video_id": "uJzmtGeMXzM",
+      "start": 1488.121,
+      "end": 1507.791,
+      "verdict": "error",
+      "outcome": "error",
+      "why": "no verdict: outcome 'error' the source window did not download (before the lease)"
+     },
+     {
+      "video_id": "dDzawJu_u3Q",
+      "start": 577.197,
+      "end": 594.457,
+      "verdict": "error",
+      "outcome": "error",
+      "why": "no verdict: outcome 'error' the source window did not download (before the lease)"
+     },
+     {
+      "video_id": "5QKiwABRRX8",
+      "start": 123.546,
+      "end": 142.136,
+      "verdict": "error",
+      "outcome": "error",
+      "why": "no verdict: outcome 'error' the source window did not download (before the lease)"
+     },
+     {
+      "video_id": "eVgiDqYMqhU",
+      "start": 135.912,
+      "end": 152.572,
+      "verdict": "error",
+      "outcome": "error",
+      "why": "no verdict: outcome 'error' the source window did not download (before the lease)"
+     },
+     {
+      "video_id": "7LLaIAA4qaE",
+      "start": 1841.032,
+      "end": 1856.212,
+      "verdict": "error",
+      "outcome": "error",
+      "why": "no verdict: outcome 'error' the source window did not download (before the lease)"
+     }
+    ]
+   },
+   {
+    "lineup": [
+     "05ef110994f5768bfb99"
+    ],
+    "ok": false,
+    "request_id": "pp-m1.screen_20261211T092424Z.4",
+    "error": "uJzmtGeMXzM 711.55-717.13: no verdict: outcome 'error' the source window did not download (before the lease)",
+    "segments": [
+     {
+      "video_id": "uJzmtGeMXzM",
+      "start": 711.55,
+      "end": 717.13,
+      "verdict": "error",
+      "outcome": "error",
+      "why": "no verdict: outcome 'error' the source window did not download (before the lease)"
+     }
+    ]
+   },
+   {
+    "lineup": [
+     "38225670884616c06d58"
+    ],
+    "ok": true,
+    "request_id": "pp-m1.screen_20261211T092424Z.3",
+    "error": null,
+    "segments": [
+     {
+      "video_id": "oJcENOj6a4o",
+      "start": 2734.658,
+      "end": 2741.858,
+      "verdict": "pass",
+      "outcome": "no_difference",
+      "why": ""
+     }
+    ]
+   },
+   {
+    "lineup": [
+     "6806e890aa1ccd116318"
+    ],
+    "ok": false,
+    "request_id": "pp-m1.screen_20261211T092424Z.6",
+    "error": "7LLaIAA4qaE 1729.316-1747.426: no verdict: outcome 'error' the source window did not download (before the lease)",
+    "segments": [
+     {
+      "video_id": "7LLaIAA4qaE",
+      "start": 1729.316,
+      "end": 1747.426,
+      "verdict": "error",
+      "outcome": "error",
+      "why": "no verdict: outcome 'error' the source window did not download (before the lease)"
+     }
+    ]
+   },
+   {
+    "lineup": [
+     "6c251094d36433dadfa4"
+    ],
+    "ok": false,
+    "request_id": "pp-m1.screen_20261211T092424Z.5",
+    "error": "KCypRygDJh8 613.258-631.008: no verdict: outcome 'error' the source window did not download (before the lease)",
+    "segments": [
+     {
+      "video_id": "KCypRygDJh8",
+      "start": 613.258,
+      "end": 631.008,
+      "verdict": "error",
+      "outcome": "error",
+      "why": "no verdict: outcome 'error' the source window did not download (before the lease)"
+     }
+    ]
+   },
+   {
+    "lineup": [
+     "a93b67a624f3b8510975"
+    ],
+    "ok": false,
+    "request_id": "pp-m1.screen_20261211T092424Z.7",
+    "error": "eVgiDqYMqhU 826.696-839.996: no verdict: outcome 'error' the source window did not download (before the lease)",
+    "segments": [
+     {
+      "video_id": "eVgiDqYMqhU",
+      "start": 826.696,
+      "end": 839.996,
+      "verdict": "error",
+      "outcome": "error",
+      "why": "no verdict: outcome 'error' the source window did not download (before the lease)"
+     }
+    ]
+   },
+   {
+    "lineup": [
+     "4e938cdd9294c398ba00"
+    ],
+    "ok": false,
+    "request_id": "pp-m1.screen_20261211T092424Z.8",
+    "error": "tooSowbbXHs 815.054-828.444: no verdict: outcome 'error' the source window did not download (before the lease)",
+    "segments": [
+     {
+      "video_id": "tooSowbbXHs",
+      "start": 815.054,
+      "end": 828.444,
+      "verdict": "error",
+      "outcome": "error",
+      "why": "no verdict: outcome 'error' the source window did not download (before the lease)"
+     }
+    ]
+   },
+   {
+    "lineup": [
+     "3680755828a8980f7795"
+    ],
+    "ok": false,
+    "request_id": "pp-m1.screen_20261211T092424Z.9",
+    "error": "tooSowbbXHs 2096.099-2112.179: no verdict: outcome 'error' the source window did not download (before the lease)",
+    "segments": [
+     {
+      "video_id": "tooSowbbXHs",
+      "start": 2096.099,
+      "end": 2112.179,
+      "verdict": "error",
+      "outcome": "error",
+      "why": "no verdict: outcome 'error' the source window did not download (before the lease)"
+     }
+    ]
+   },
+   {
+    "lineup": [
+     "0f0555d10c630a9567ed"
+    ],
+    "ok": false,
+    "request_id": "pp-m1.screen_20261211T092424Z.10",
+    "error": "7LLaIAA4qaE 520.607-532.817: no verdict: outcome 'error' the source window did not download (before the lease)",
+    "segments": [
+     {
+      "video_id": "7LLaIAA4qaE",
+      "start": 520.607,
+      "end": 532.817,
+      "verdict": "error",
+      "outcome": "error",
+      "why": "no verdict: outcome 'error' the source window did not download (before the lease)"
+     }
+    ]
+   },
+   {
+    "lineup": [
+     "0747e603188f833be6ee"
+    ],
+    "ok": false,
+    "request_id": "pp-m1.screen_20261211T092424Z.11",
+    "error": "LXokzjX5NTE 181.637-199.177: no verdict: outcome 'error' the source window did not download (before the lease)",
+    "segments": [
+     {
+      "video_id": "LXokzjX5NTE",
+      "start": 181.637,
+      "end": 199.177,
+      "verdict": "error",
+      "outcome": "error",
+      "why": "no verdict: outcome 'error' the source window did not download (before the lease)"
+     }
+    ]
+   }
+  ],
+  "lineups": [],
+  "lines": [],
+  "seal": null
+ },
+ "bank_usd": 0.008661
+}

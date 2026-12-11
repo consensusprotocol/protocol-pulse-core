@@ -1,0 +1,101 @@
+{
+ "clock": "2026-12-11T09:24:26.884062+00:00",
+ "window_h": 72.0,
+ "tail_s": 14.3,
+ "stories": {
+  "S-hand-20261211-quantum-optional": {
+   "headline": "Bitcoin's post-quantum upgrade stays optional",
+   "playable": [
+    {
+     "id": "2ad871589a4c8177ff26",
+     "source": "2ad871589a4c8177ff26",
+     "channel": "Swan Bitcoin",
+     "video": "Kqc2cptD07w",
+     "start": 498.937,
+     "end": 507.857,
+     "age_h": 35.1,
+     "s": 8.92,
+     "text": "I should be able to add quantum protection to my Bitcoin without setting an expiration date on your ability to spend yours.",
+     "spec": {
+      "moment_id": "2ad871589a4c8177ff26",
+      "text": "I should be able to add quantum protection to my Bitcoin without setting an expiration date on your ability to spend yours."
+     }
+    },
+    {
+     "id": "365a954321672117a850",
+     "source": "ce8be57698e0c4ad4cd9",
+     "channel": "Bankless",
+     "video": "oJcENOj6a4o",
+     "start": 638.069,
+     "end": 649.589,
+     "age_h": 45.9,
+     "s": 11.52,
+     "text": "If you don't want to use the new post -quantum signature scheme, you don't have to. That's the beautiful thing. We're just creating a new option for people. And I think that's important for people who want to store their Bitcoin for another decade and not have to look at it again.",
+     "spec": {
+      "moment_id": "ce8be57698e0c4ad4cd9",
+      "k": [
+       15,
+       18
+      ],
+      "text": "If you don't want to use the new post -quantum signature scheme, you don't have to. That's the beautiful thing. We're just creating a new option for people. And I think that's important for people who want to store their Bitcoin for another decade and not have to look at it again."
+     }
+    },
+    {
+     "id": "63d4eb7f11877b23af1d",
+     "source": "11b797e4388a834956cb",
+     "channel": "Simply Bitcoin",
+     "video": "EBP-lyQUSTk",
+     "start": 1759.392,
+     "end": 1778.382,
+     "age_h": 39.5,
+     "s": 18.99,
+     "text": "In the face of maybe potentially one of Bitcoin's biggest tests, not only are we seeing that developers are taking very seriously the post quantum threat. There's been proposals already. There's been a conversation around the proposal. We're going to get an official one in about a month or so.",
+     "spec": {
+      "moment_id": "11b797e4388a834956cb",
+      "k": [
+       13,
+       16
+      ],
+      "text": "In the face of maybe potentially one of Bitcoin's biggest tests, not only are we seeing that developers are taking very seriously the post quantum threat. There's been proposals already. There's been a conversation around the proposal. We're going to get an official one in about a month or so."
+     }
+    },
+    {
+     "id": "2871d5b8a1a82a650334",
+     "source": "2871d5b8a1a82a650334",
+     "channel": "Natalie Brunell",
+     "video": "tooSowbbXHs",
+     "start": 2144.206,
+     "end": 2157.646,
+     "age_h": 10.6,
+     "s": 13.44,
+     "text": "If they don't have to do anything with Satoshi coins because number one, it would be a mistake and would break the ideology of why people want it there. I get that. But at the same point, I actually don't think there's any incentive for anyone to hack into that and take it.",
+     "spec": {
+      "moment_id": "2871d5b8a1a82a650334",
+      "text": "If they don't have to do anything with Satoshi coins because number one, it would be a mistake and would break the ideology of why people want it there. I get that. But at the same point, I actually don't think there's any incentive for anyone to hack into that and take it."
+     }
+    },
+    {
+     "id": "d74a9a0b4e3ba5fd6fac",
+     "source": "173fa752a514b9049f6b",
+     "channel": "Altcoin Daily",
+     "video": "FWkW7jDjDlc",
+     "start": 194.376,
+     "end": 209.236,
+     "age_h": 31.2,
+     "s": 14.86,
+     "text": "We don't know where or who Satoshi is. Satoshi's probably dead, unlike a lot of these other coins, which have active founders, which can help lead your ecosystem in a certain direction. Because Bitcoin is the most decentralized, it will probably take the longest.",
+     "spec": {
+      "moment_id": "173fa752a514b9049f6b",
+      "k": [
+       8,
+       10
+      ],
+      "text": "We don't know where or who Satoshi is. Satoshi's probably dead, unlike a lot of these other coins, which have active founders, which can help lead your ecosystem in a certain direction. Because Bitcoin is the most decentralized, it will probably take the longest."
+     }
+    }
+   ],
+   "note": "THE HAND ROUTE (10 Dec 2026): the session's hand choice across the whole pool; the cuts' own stories: see the manifest's why"
+  }
+ },
+ "lineups": []
+}

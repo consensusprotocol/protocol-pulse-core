@@ -1,4 +1,53 @@
-FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used); the execution owner's order of 11 Dec 03:00 ET: the bank holds 10 clips (2 openers, 7 channels; runs 1-3 $0.5138); two bank line-ups refused at the blind verdict (no through-line) after passing step A ($0.1652 of pair checks); next (stated 05:30 ET): bank run 4 on 6 same-point clips (Satoshi's coins and the freeze), at most $0.98 more, keeping $1.20; the day $2.6041 of $5.00; the D20261209 ledger stays STOPPED (only the owner clears it)
+FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used); the hand route's build 207 (NOT counted toward the three) launches right after this commit (written 05:40 ET): Swan 2ad87158 -> Bankless 365a9543 -> Simply Bitcoin 63d4eb7f, assembled only from the bank, every per-clip and pair check PASS (step A after the predecessor PASS, PASS; the blind verdict PASSES 5/4); the day $2.7448 of $5.00, room $2.2552 (rule G needs $1.20); the D20261209 ledger stays STOPPED (only the owner clears it)
+## BUILD 207, THE HAND ROUTE, FROM THE BANK (stated 05:40 ET, before it starts; NOT counted toward the three)
+- BANK RUN 4 (05:19-05:29 ET, screen_20261211T101937Z): 6 same-point candidates, $0.0886.
+  - 3 PASS as supports: Anthony Pompliano 001d5223, Natalie Brunell 2871d5b8, Simply Bitcoin 63d4eb7f.
+  - 001d5223 cannot open: step A alone gave NOT_OWN_SINCERE, REFERENT_OUTSIDE, CONDITION_OUTSIDE; NOT_OWN_SINCERE is
+    outside the owner's ruling A.
+  - 3 FAIL: Swan 0dfa1780 and TFTC 47da84be (not CUTTABLE); DAN 75a15891 (16:9 only).
+  - The bank now holds 13 clips on 8 channels. Its openers: Swan 2ad87158; Simply Bitcoin 16c571e2 (too short to make
+    36.7 s).
+- THE CHOICE (my editorial judgment; ONE point: Bitcoin's answer to the quantum threat is OPTIONAL; an official
+  proposal is about a month away, and nobody is forced onto the new scheme):
+  - Swan 2ad87158 (opener): "I should be able to add quantum protection to my Bitcoin without setting an expiration
+    date on your ability to spend yours."
+  - Bankless 365a9543: "If you don't want to use the new post -quantum signature scheme, you don't have to. right?
+    Like That's the beautiful thing. We're just creating a new option for people ..." (the lock's adopted words).
+  - Simply Bitcoin 63d4eb7f: "... developers are taking very seriously the post quantum threat. There's been
+    proposals already ... We're going to get an official one in about a month or so." (the lock's adopted words).
+  - 39.43 s of clips, three channels.
+  - Alternates, banked, clip 1 only: Natalie Brunell 2871d5b8, Altcoin Daily d74a9a0b. Each keeps 36.7 s and three
+    channels. No banked clip qualifies for the opener or clip 2.
+  - No reserve line-up: Q1 is the only line-up whose every answer is PASS (the order: only such a line-up goes).
+- EVERY ANSWER PASS before the seal:
+  - per clip: the bank (BANK.json: runs screen_20261211T081435Z and screen_20261211T101937Z);
+  - the render's lock in this play order (free, 05:30 ET);
+  - step A after the predecessor: 2ad87158 -> 365a9543 PASS (from the record), 365a9543 -> 63d4eb7f PASS;
+  - the blind clips-alone verdict, on the heard words: PASSES 5/4, both joins followable. Its through-line: "Bitcoin
+    developers are creating optional post-quantum signature schemes to address quantum threats while preserving user
+    choice for long-term holders."
+  - The other order, 2ad87158 -> 63d4eb7f -> 365a9543, was refused at step A (2ad87158 -> 63d4eb7f: RETRACTION).
+  - Pair checks since 04:45 ET: $0.0337 + $0.1003 (main), $0.0227 + $0.0086 (f), $0.0467 + $0.0054 (Q).
+- THE LINES, house style clean. Closing (18-19 words; 61.9-62.3 s, 63.9-65.7 s with an alternate):
+  - "Developers expect an official post-quantum proposal in about a month, and using the new signature scheme is
+    optional."
+  - Then its two rewrites.
+  - Title: "A quantum upgrade Bitcoin holders can choose".
+  - Caption: "bitcoin developers expect an official post quantum proposal in about a month, and using the new signature
+    scheme is your choice."
+- THE MONEY:
+  - The bank's runs: $0.6024 of the order's $1.50 (runs 1-4: $0.0153, $0.0087, $0.4898, $0.0886).
+  - The day: $2.7448 of $5.00, room $2.2552. Rule G needs $1.20.
+- THE DRY RUN (free, 05:38 ET): 29 PASS. 3 FAIL only for what the launch's start creates (the lock service, the scorer,
+  PRODUCTION_BEFORE).
+- Records: docs/m1/hand_20261211/b207/.
+- THE LAUNCH: cd /home/ultron/worktrees/pp-m1 && python3 -B m1/launch.py hand --build-no 207 --manifest
+  /home/ultron/pp_m1_out/inputs/hand_20261211/MANIFEST_HAND_207_main.json --window-h 72 --deadline-s 10800
+  --ceiling-usd 5.00 --owner-order "PBX 10 Dec 2026 07:43 ET: Deliver me a video with this new route you're
+  describing. Regarding the 186 lineup crossed stories that automation can't: go ahead and allow it, whatever
+  discernment and your best judgment." --telegram
+- No commits in pp-m1 while it runs.
+
 ## BANK RUN 3, THE PAIR CHECKS, AND BANK RUN 4 (written 05:30 ET; stated before paying)
 - THE LINE-UP'S LOCK (04:41 ET, free): Swan 2ad87158 (hook) no_difference; Altcoin Daily d74a9a0b (clip) adopted (the
   approved words stand); Coin Bureau 51f80353 (clip) no_difference. Every answer was already on file.
