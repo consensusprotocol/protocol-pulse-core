@@ -1,4 +1,23 @@
-FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used); why there is still no video, in numbers: docs/m1/WHY_NO_VIDEO_2026-12-10.md (written 00:06 ET 11 Dec; this line 00:06 ET; free work only, the execution owner's order of 10 Dec 23:50 ET); nothing launches until the execution owner says; the next spend day opens 21:10 ET 11 Dec; the D20261209 ledger stays STOPPED (only the owner clears it)
+FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used); the owner's rulings of 11 Dec 00:55 ET: B landed (0593800ea), A landed (33a6ea565), A's paid proof (fresh step A on the 13 openers, at most $0.30) runs now (written 01:16 ET), C next; the pool still stale (no moment newer than the 20:16 ET read; checked every 30 min); the day $1.2553 of $5.00; the D20261209 ledger stays STOPPED (only the owner clears it)
+## THE EXECUTION OWNER'S ORDER OF 11 Dec 01:05 ET: THE OWNER'S RULINGS A, B, C (written 01:16 ET, updated as each lands)
+- The owner's words and each ruling as implemented: docs/m1/OWNER_RULES_2026-12-11.md.
+- RULING B, LANDED (pp-m1 0593800ea): a line-up under 36.7 s of clips is too short.
+  - The floor is one number, episode.CLIPS_FLOOR_S = lineups.LINE_60_S, for the enumerator, the fillers and the
+    screen's band. The 30 s floor of 9 Dec is withdrawn, and question (d) is closed.
+  - Tonight's pools as build 202 enumerated them: 48 h 19,116 → 10,512 line-ups, 72 h 100,214 → 49,528 (every play
+    order).
+- RULING A, LANDED (pp-m1 33a6ea565; m1/owner_rulings.py, ruling 71f888e00f97): an opener judged alone that states a
+  complete claim in its own words passes REFERENT_OUTSIDE / CONDITION_OUTSIDE by the ruling.
+  - It passes only when its outside words are the speaker, the listener or people in general, and its outside
+    conditions are the setting around the clip.
+  - Recorded as PASS_BY_RULING with the raw codes.
+  - On the 13 openers' recorded verdicts: #13 passes; #1, #2, #4, #5, #6, #8, #10 and #11 stay refused; #3 and #7 stay
+    refused (NOT_OWN_SINCERE); #9 and #12 pass.
+- NOW, PAID (stated before paying): the order's proof of ruling A. Step A is asked fresh on the 13 openers
+  (m1/tools/ruling_a_proof.py), at most $0.30, under a stage cap of $1.55 (the day's $1.2553 + $0.30).
+- NEXT: ruling C (the ledger stop clears itself when the abandoned call's answer is booked), its tests and mutations,
+  then the mutations of A and B. The pool is checked every 30 min (free); nothing launches on stale material.
+
 ## THE EXECUTION OWNER'S ORDER OF 10 Dec 23:50 ET (FREE WORK ONLY): WHY NO VIDEO (written 11 Dec 00:06 ET)
 - Items 1-4 and 6: docs/m1/WHY_NO_VIDEO_2026-12-10.md (the numbers first, about two pages of prose plus tables).
   - Its tables come from the records only, via docs/m1/why_no_video/why_tables.py: 835 recorded answers (139 from
