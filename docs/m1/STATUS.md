@@ -1,4 +1,38 @@
 FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used); the bank (13 clips) cannot make a line-up whose every answer passes from the pool as it stands (no new video since 04:24 ET); as the order says: a free pool check every 30 min and the bank on new videos, never a seal on unscreened clips; the day $2.8242 of $5.00, room $2.1758 ($1.20 kept for a seal and render); the D20261209 ledger stays STOPPED (only the owner clears it)
+## HANDOFF NOW (updated 06:05 ET 11 Dec; read this first. The full HANDOFF of 02:53 ET is further down)
+- THE ORDER IN FORCE: the execution owner's of 11 Dec 03:00 ET. Change how we spend, never what checks decide.
+  - Items 3 and 4 are done.
+  - Item 1, the bank: docs/m1/bank/BANK.json holds 13 clips, 2 openers, 8 channels; spent $0.6310 of $1.50.
+  - Item 2: assemble only from the bank; a line-up goes to the seal only when every answer is PASS.
+- IN FLIGHT: a free pool check, the order's every-30-minutes one. It waits 30 min, then lists new videos:
+  /home/ultron/pp_m1_out/inputs/hand_20261211/pool_check.sh 1800 PREV.json. The latest read is pool_72_0547.json.
+  No new video had arrived since 04:24 ET.
+- THE TOOLS, IN ORDER:
+  1. Choose candidates: m1/tools/bank_select.py POOL CANDS (free), then curate.
+  2. Bank them: inputs/hand_20261211/bank_run.sh CANDS NAME BUDGET (start, then m1/tools/bank.py, then restore).
+  3. List line-ups: m1/tools/bank_lineups.py (free).
+  4. The lock in play order: inputs/hand_20261211/lineup_lock.py A,B,C (free), with the lock service up:
+     `launch.py start` before, `restore` after.
+  5. Step A, BOTH families, as the seal asks them: m1/tools/step_a_after.py OUT A,B,C. Run it in the stage env:
+     inputs/hand_20261210/tonight/stage_env.sh NAME 5.00 env PP_WINDOW_H=72 python3 -B ...
+  6. The blind verdict: m1/tools/clips_alone_first.py SPECS OUT NAME:A,B,C plus the --heard args from
+     inputs/hand_20261211/bank_specs.py SPECS A B C.
+  7. The manifest:
+     - inputs/hand_20261210/hand_file.py POOL LINEUPS SPECS STORY HEADLINE --open --play --window-h 72;
+     - then a choice JSON, then m1/write_manifest.py --choice --lineups --out-json --out-md;
+     - check it with seal_manifest.read_manifest and house_style.lint.
+  8. The launch: as build 207's (docs/m1/hand_20261211/b207/). Dry-run first. No commits while it runs.
+- WHAT FAILS, AND WHERE:
+  - CUTTABLE: the commonest refusal.
+  - Self-corrections in a clip's heard words: step A RETRACTION (63d4eb7f, 7a8ea45f).
+  - "they"/"it" a predecessor does not supply: REFERENT_OUTSIDE.
+  - Joins across sub-topics: the blind verdict ("one narrow point").
+  - The hook bar's scroll score: only Swan 2ad87158 opens and reaches 36.7 s.
+- THE DOWNLOADER: YouTube refuses the cookie session (403). The run's shim retries without cookies (c629cc672).
+  `launch.py start` does not rewrite the shim; a launch does.
+- MONEY: the day D20261210 stands at $2.8242 of $5.00. Keep $1.20 for a seal and its render (rule G). The D20261209
+  ledger stays STOPPED: the owner's step only.
+
 ## WAITING FOR NEW VIDEOS (06:00 ET)
 - THE POOL at 05:47 ET (free): 825 moments, 4331 cuts. No video new since the 04:24 read.
 - A search for long same-point supports for the bank's other opener (Simply Bitcoin 16c571e2: "nobody has cracked a
@@ -181,23 +215,6 @@ FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used);
   4. Restore.
   Then, paid and small: step A after the predecessor for both joins, and the blind verdict. Only all-PASS goes to
   `m1/launch.py hand`.
-
-## HANDOFF NOW (04:25 ET 11 Dec; the full HANDOFF of 02:53 ET is further down)
-- IN FLIGHT:
-  - bank run 2: /home/ultron/pp_m1_out/screen_20261211T092424Z. Log:
-    /home/ultron/pp_m1_out/inputs/hand_20261211/bank_run2.log. The lock service comes up for it and goes down
-    after (bank_run.sh's EXIT trap runs `m1/launch.py restore`).
-  - a free pool read: /home/ultron/pp_m1_out/inputs/hand_20261211/pool_72_<HHMM>.json, for fresh candidates.
-- THE BANK: docs/m1/bank/BANK.json (banked, refused, runs). After any bank run:
-  1. `python3 -B m1/tools/bank_lineups.py` (free).
-  2. `m1/tools/step_a_after.py` for each join, then the blind verdict (clips_alone_first.py). Both are paid.
-  3. Only an all-PASS line-up goes to `m1/launch.py hand`.
-- THE BANK SO FAR (run 1):
-  - Swan 2ad87158 (opener and support, 8.92 s);
-  - Swan c1de0bd4 (support, 11.04 s);
-  - Bankless 365a9543 (support, 11.52 s);
-  - Coin Bureau 51f80353 (support, 15.10 s; it reaches a render only until 07:30 ET).
-  - Refused: Swan b281a3dc (the exclusion screen: an accusation against a named outlet).
 
 ## THE BANK, RUN 1: THE OUTCOME (03:14:29-04:17:36 ET; screen_20261211T081435Z)
 - 26 candidates. RESULT: 4 PASS (banked), 1 FAIL, 21 UNMEASURED, 0 NOT_ASKED. The bank spent $0.0153 (the run's
