@@ -1,4 +1,15 @@
-FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used); the hand route's build 207 (NOT counted) was refused at step A's SECOND family (05:40 ET, $0.0221: clip 2 RETRACTION on its heard self-correction), a pair check the pair tool had not asked: it now asks both families as the seal does (5053616da, 5 of 5 mutations killed); bank run 5 on two clean clip-2 candidates is running (05:42 ET); the day $2.7669 of $5.00, room $2.2331; the D20261209 ledger stays STOPPED (only the owner clears it)
+FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used); the hand route's build 207 (NOT counted) was refused at step A's second family (clip 2 RETRACTION); the pair tool now asks both families; bank run 5 refused both clip-2 candidates at CUTTABLE ($0.0286; the bank $0.6310 of the order's $1.50); a fresh pool read runs (05:48 ET) for new videos; the day $2.7955 of $5.00, room $2.2045; the D20261209 ledger stays STOPPED (only the owner clears it)
+## BANK RUN 5 (05:42:54-05:47:01 ET, screen_20261211T104300Z; $0.0286)
+- Both candidates passed the render's lock (no_difference) and were refused at the second listen (CUTTABLE):
+  - Natalie Brunell 0995fea4, in: the recogniser runs on into the clip ('innovation,' 80 ms before it);
+  - Anthony Pompliano 837c5ddf, out: the recogniser's sentence continues past the clip.
+- The bank holds 13 clips. With Swan 2ad87158 the only opener reaching 36.7 s, what is left:
+  - joins the blind verdict has already refused (quantum -> Satoshi's identity; quantum -> AI-code);
+  - or Natalie 2871d5b8 after the opener, which opens on an unanchored "If they don't have to do anything with Satoshi
+    coins" (a likely REFERENT refusal);
+  - or the two clips whose heard words carry a self-correction (63d4eb7f, 7a8ea45f).
+- So, as the order says: keep banking as new videos arrive. A fresh pool read began at 05:48 ET (free).
+
 ## BUILD 207: THE OUTCOME (05:39:04-05:40:40 ET; NOT counted toward the three)
 - EDITORIAL ABSTENTION, $0.0221 in the run. Telegram END 70701. Services restored; production as before.
 - The seal reused every answer paid before it: the lock, the per-clip checks, and the opener's hook and step A (PASS by

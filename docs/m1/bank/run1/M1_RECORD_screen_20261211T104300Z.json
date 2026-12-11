@@ -1,0 +1,151 @@
+{
+ "kind": "bank",
+ "argv": [
+  "/home/ultron/pp_m1_out/inputs/hand_20261211/bank_cands_run5.json",
+  "--budget-usd",
+  "0.85",
+  "--keep-usd",
+  "1.20"
+ ],
+ "window_h": 72.0,
+ "now": "2026-12-11T10:43:00.963341+00:00",
+ "run": {
+  "rounds": [],
+  "amendments": [],
+  "candidates": {
+   "0.0": {
+    "spec": {
+     "moment_id": "355c3b6c8e8cb01605ee",
+     "k": [
+      11,
+      13
+     ],
+     "text": "I'm a Ray Kurzweil guy. So I believe that we'd always go faster than what humans would predict and there'd be solutions along the way, that there was an easy enough story for me with the Satoshi coins. There was an easy enough story of how they could upgrade and how everyone could make the choice that I don't want to be hacked."
+    },
+    "cut": "0995fea476cb47b3822c",
+    "channel": "Natalie Brunell",
+    "video": "tooSowbbXHs",
+    "resolved": true,
+    "moment_id": "0995fea476cb47b3822c",
+    "status": "FAIL",
+    "stage": "the second listen",
+    "why": "ok True, cuttable False: in: the recogniser runs on into the clip ('innovation,', 80 ms before it); out: a sentence ends at the clip's last word",
+    "banked": [],
+    "checks": {
+     "free": {
+      "hook": null,
+      "clip": null
+     },
+     "edge_free": {
+      "ends_sentence": true,
+      "window": true,
+      "extendable": false,
+      "next": 3
+     },
+     "lock": {
+      "verdict": "pass",
+      "why": null
+     },
+     "second_listen": {
+      "ok": true,
+      "model": "elevenlabs_stt:scribe_v1",
+      "disagree": {
+       "numbers": [],
+       "negations": [],
+       "names": []
+      },
+      "error": null,
+      "word_check": null
+     },
+     "cuttable": false
+    },
+    "start": 1047.256,
+    "end": 1063.956,
+    "published_at": "2026-12-10T22:50:44+00:00",
+    "text": "I'm a Ray Kurzweil guy. So I believe that we'd always go faster than what humans would predict and there'd be solutions along the way, that there was an easy enough story for me with the Satoshi coins. There was an easy enough story of how they could upgrade and how everyone could make the choice that I don't want to be hacked.",
+    "seconds": 16.7
+   },
+   "1.0": {
+    "spec": {
+     "moment_id": "837c5ddfe85a29508052",
+     "text": "They put down whatever they were doing and a bunch of them came together and they raised their hands and they said, we are going to make this our number one priority. We are going to upgrade Bitcoin. so that it becomes quantum safe. And we are going to ensure that these threats that everyone is worried about are not actually going to harm this project."
+    },
+    "cut": "837c5ddfe85a29508052",
+    "channel": "Anthony Pompliano",
+    "video": "y1a3_sic0tU",
+    "resolved": true,
+    "moment_id": "837c5ddfe85a29508052",
+    "status": "FAIL",
+    "stage": "the second listen",
+    "why": "ok False, cuttable False: in: a sentence ends before the clip; out: the recogniser's sentence continues past the clip",
+    "banked": [],
+    "checks": {
+     "free": {
+      "hook": "the render's STAND_ALONE hook rule: hook opens on the pronoun 'they' and no clip-scorer verdict is available (fail closed)",
+      "clip": null
+     },
+     "edge_free": {
+      "ends_sentence": true,
+      "window": true,
+      "extendable": false,
+      "next": 3
+     },
+     "lock": {
+      "verdict": "pass",
+      "why": null
+     },
+     "second_listen": {
+      "ok": false,
+      "model": "elevenlabs_stt:scribe_v1",
+      "disagree": {
+       "numbers": [],
+       "negations": [],
+       "names": []
+      },
+      "error": null,
+      "word_check": null
+     },
+     "cuttable": false
+    },
+    "start": 1081.282,
+    "end": 1100.432,
+    "published_at": "2026-12-08T22:00:17+00:00",
+    "text": "They put down whatever they were doing and a bunch of them came together and they raised their hands and they said, we are going to make this our number one priority. We are going to upgrade Bitcoin. so that it becomes quantum safe. And we are going to ensure that these threats that everyone is worried about are not actually going to harm this project.",
+    "seconds": 19.15
+   }
+  },
+  "lock": [
+   {
+    "lineup": [
+     "0995fea476cb47b3822c",
+     "837c5ddfe85a29508052"
+    ],
+    "ok": true,
+    "request_id": "pp-m1.screen_20261211T104300Z.1",
+    "error": null,
+    "segments": [
+     {
+      "video_id": "tooSowbbXHs",
+      "start": 1047.256,
+      "end": 1063.956,
+      "verdict": "pass",
+      "outcome": "no_difference",
+      "why": ""
+     },
+     {
+      "video_id": "y1a3_sic0tU",
+      "start": 1081.282,
+      "end": 1100.432,
+      "verdict": "pass",
+      "outcome": "no_difference",
+      "why": ""
+     }
+    ]
+   }
+  ],
+  "lineups": [],
+  "lines": [],
+  "seal": null
+ },
+ "bank_usd": 0.028584
+}

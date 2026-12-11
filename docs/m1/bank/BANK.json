@@ -812,6 +812,38 @@
    "at": "2026-12-11T10:19:37+00:00",
    "stage": "the second listen",
    "why": "ok True, cuttable False: in: the clip opens on the file's first spoken word (the window reaches the file head and holds no word before it, ruling 38); out: the window ends at the clip: no word after it"
+  },
+  "0995fea476cb47b3822c": {
+   "run": "screen_20261211T104300Z",
+   "key": "0.0",
+   "moment_id": "0995fea476cb47b3822c",
+   "spec": {
+    "moment_id": "355c3b6c8e8cb01605ee",
+    "k": [
+     11,
+     13
+    ],
+    "text": "I'm a Ray Kurzweil guy. So I believe that we'd always go faster than what humans would predict and there'd be solutions along the way, that there was an easy enough story for me with the Satoshi coins. There was an easy enough story of how they could upgrade and how everyone could make the choice that I don't want to be hacked."
+   },
+   "channel": "Natalie Brunell",
+   "video": "tooSowbbXHs",
+   "at": "2026-12-11T10:43:00+00:00",
+   "stage": "the second listen",
+   "why": "ok True, cuttable False: in: the recogniser runs on into the clip ('innovation,', 80 ms before it); out: a sentence ends at the clip's last word"
+  },
+  "837c5ddfe85a29508052": {
+   "run": "screen_20261211T104300Z",
+   "key": "1.0",
+   "moment_id": "837c5ddfe85a29508052",
+   "spec": {
+    "moment_id": "837c5ddfe85a29508052",
+    "text": "They put down whatever they were doing and a bunch of them came together and they raised their hands and they said, we are going to make this our number one priority. We are going to upgrade Bitcoin. so that it becomes quantum safe. And we are going to ensure that these threats that everyone is worried about are not actually going to harm this project."
+   },
+   "channel": "Anthony Pompliano",
+   "video": "y1a3_sic0tU",
+   "at": "2026-12-11T10:43:00+00:00",
+   "stage": "the second listen",
+   "why": "ok False, cuttable False: in: a sentence ends before the clip; out: the recogniser's sentence continues past the clip"
   }
  },
  "runs": [
@@ -851,6 +883,16 @@
    "counts": {
     "PASS": 3,
     "FAIL": 3,
+    "UNMEASURED": 0,
+    "NOT_ASKED": 0
+   }
+  },
+  {
+   "run": "screen_20261211T104300Z",
+   "at": "2026-12-11T10:43:00+00:00",
+   "counts": {
+    "PASS": 0,
+    "FAIL": 2,
     "UNMEASURED": 0,
     "NOT_ASKED": 0
    }

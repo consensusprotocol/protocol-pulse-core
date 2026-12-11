@@ -1,0 +1,41 @@
+[
+ {
+  "id": "0995fea476cb47b3822c",
+  "spec": {
+   "moment_id": "355c3b6c8e8cb01605ee",
+   "k": [
+    11,
+    13
+   ],
+   "text": "I'm a Ray Kurzweil guy. So I believe that we'd always go faster than what humans would predict and there'd be solutions along the way, that there was an easy enough story for me with the Satoshi coins. There was an easy enough story of how they could upgrade and how everyone could make the choice that I don't want to be hacked."
+  },
+  "channel": "Natalie Brunell",
+  "video": "tooSowbbXHs",
+  "published_at": "2026-12-10T22:50:44+00:00",
+  "s": 16.7,
+  "roles": [
+   "hook",
+   "clip"
+  ],
+  "text": "I'm a Ray Kurzweil guy. So I believe that we'd always go faster than what humans would predict and there'd be solutions along the way, that there was an easy enough story for me with the Satoshi coins. There was an easy enough story of how they could upgrade and how everyone could make the choice that I don't want to be hacked.",
+  "start": 1047.256,
+  "end": 1063.956
+ },
+ {
+  "id": "837c5ddfe85a29508052",
+  "spec": {
+   "moment_id": "837c5ddfe85a29508052",
+   "text": "They put down whatever they were doing and a bunch of them came together and they raised their hands and they said, we are going to make this our number one priority. We are going to upgrade Bitcoin. so that it becomes quantum safe. And we are going to ensure that these threats that everyone is worried about are not actually going to harm this project."
+  },
+  "channel": "Anthony Pompliano",
+  "video": "y1a3_sic0tU",
+  "published_at": "2026-12-08T22:00:17+00:00",
+  "s": 19.15,
+  "roles": [
+   "clip"
+  ],
+  "text": "They put down whatever they were doing and a bunch of them came together and they raised their hands and they said, we are going to make this our number one priority. We are going to upgrade Bitcoin. so that it becomes quantum safe. And we are going to ensure that these threats that everyone is worried about are not actually going to harm this project.",
+  "start": 1081.282,
+  "end": 1100.432
+ }
+]
