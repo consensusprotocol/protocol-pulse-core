@@ -1,36 +1,35 @@
 FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used); the hand route DELIVERED build 211 for the owner's review (NOT counted; Telegram 70710-70718); STORIES ARE BACK (since 03:50 ET): the episode mode lists 0 / 112 / 236 / 15152 line-ups at 12 / 24 / 48 / 72 h (08:49 ET); my 06:30 and 08:16 ET 'no story' came from my own pool reader's id bug (fixed); attempt 14 runs right after 21:10 ET on the new spend day; the day $3.0693 of $5.00; the D20261209 ledger stays STOPPED (only the owner clears it)
-## HANDOFF NOW (updated 06:05 ET 11 Dec; read this first. The full HANDOFF of 02:53 ET is further down)
-- THE ORDER IN FORCE: the execution owner's of 11 Dec 03:00 ET. Change how we spend, never what checks decide.
-  - Items 3 and 4 are done.
-  - Item 1, the bank: docs/m1/bank/BANK.json holds 13 clips, 2 openers, 8 channels; spent $0.6310 of $1.50.
-  - Item 2: assemble only from the bank; a line-up goes to the seal only when every answer is PASS.
-- IN FLIGHT: a free pool check, the order's every-30-minutes one. It waits 30 min, then lists new videos:
-  /home/ultron/pp_m1_out/inputs/hand_20261211/pool_check.sh 1800 PREV.json. The latest read is pool_72_0547.json.
-  No new video had arrived since 04:24 ET.
-- THE TOOLS, IN ORDER:
-  1. Choose candidates: m1/tools/bank_select.py POOL CANDS (free), then curate.
-  2. Bank them: inputs/hand_20261211/bank_run.sh CANDS NAME BUDGET (start, then m1/tools/bank.py, then restore).
-  3. List line-ups: m1/tools/bank_lineups.py (free).
-  4. The lock in play order: inputs/hand_20261211/lineup_lock.py A,B,C (free), with the lock service up:
-     `launch.py start` before, `restore` after.
-  5. Step A, BOTH families, as the seal asks them: m1/tools/step_a_after.py OUT A,B,C. Run it in the stage env:
-     inputs/hand_20261210/tonight/stage_env.sh NAME 5.00 env PP_WINDOW_H=72 python3 -B ...
-  6. The blind verdict: m1/tools/clips_alone_first.py SPECS OUT NAME:A,B,C plus the --heard args from
-     inputs/hand_20261211/bank_specs.py SPECS A B C.
-  7. The manifest:
-     - inputs/hand_20261210/hand_file.py POOL LINEUPS SPECS STORY HEADLINE --open --play --window-h 72;
-     - then a choice JSON, then m1/write_manifest.py --choice --lineups --out-json --out-md;
-     - check it with seal_manifest.read_manifest and house_style.lint.
-  8. The launch: as build 207's (docs/m1/hand_20261211/b207/). Dry-run first. No commits while it runs.
-- WHAT FAILS, AND WHERE:
-  - CUTTABLE: the commonest refusal.
-  - Self-corrections in a clip's heard words: step A RETRACTION (63d4eb7f, 7a8ea45f).
-  - "they"/"it" a predecessor does not supply: REFERENT_OUTSIDE.
-  - Joins across sub-topics: the blind verdict ("one narrow point").
-  - The hook bar's scroll score: only Swan 2ad87158 opens and reaches 36.7 s.
-- THE DOWNLOADER: YouTube refuses the cookie session (403). The run's shim retries without cookies (c629cc672).
-  `launch.py start` does not rewrite the shim; a launch does.
-- MONEY: the day D20261210 stands at $2.8242 of $5.00. Keep $1.20 for a seal and its render (rule G). The D20261209
+## HANDOFF NOW (updated 08:51 ET 11 Dec; read this first)
+- DELIVERED: the hand route's build 211, at 08:15 ET, is with the owner for review (NOT counted toward the three).
+  Acceptance: 0 of 3; attempts 13 of 15 used.
+- TONIGHT, ATTEMPT 14 (the execution owner's order of 08:40 ET, item 3), right after 21:10 ET (the new spend day
+  D20261211, $5.00):
+  1. Check first (free):
+     - the stories: `ls -t /home/ultron/pulse_intel/stories/2026-12-1*/ | head`;
+     - the enumeration at 12/24 h: docs/m1/stories_20261211/'s command, or the episode's own;
+     - the word pass: today's new videos refused, see "STORIES" below;
+     - nothing else running; the D20261209 stop is the owner's.
+  2. Launch:
+     `cd /home/ultron/worktrees/pp-m1 && python3 -B m1/launch.py episode --build-no 212 --ceiling-usd 5.00
+     --deadline-s 10800 --telegram`. The dry run (08:4x ET) shows only the three FAILs its own start creates. The
+     launch inits the new day's ledger itself.
+  3. The episode lists line-ups at 12/24/48/72 h. At 08:40 ET: 0 / 112 / 236 / 15152. The bank's answers are evidence
+     (episode.recorded_evidence / recorded_refusals read every screen_* folder; episode.refusals_of reads the bank's
+     opener refusals, 30cffbefd).
+- THE BANK: docs/m1/bank/BANK.json (12 banked before run 6). Tools as below. Bank run 6 (six story cuts) runs now.
+- THE TOOLS, IN ORDER (unchanged): bank_select.py, then bank_run.sh, bank_lineups.py, lineup_lock.py,
+  m1/tools/step_a_after.py (BOTH step-A families, the RETRACTION rulings mirrored), clips_alone_first.py with
+  bank_specs.py's --heard, hand_file.py, write_manifest.py, launch.py hand (dry-run first; no commits while it runs).
+- RULINGS OF 11 DEC IN FORCE:
+  - A: 71f888e00f97;
+  - B: the 36.7 s floor;
+  - C;
+  - the narrow ruling on 63d4eb7f: 10c9afad2ac3;
+  - Resolution D, pure disfluencies: feca17c1da26.
+- THE DOWNLOADER: YouTube refuses the cookie session with 403 since about 03:15 ET, and the call without cookies
+  intermittently with its bot check. The run's shim tries cookies, then up to 3 calls without, 15 s apart (3f9534b46).
+  The word pass (the integrator's) has no such retry and refuses whole videos.
+- MONEY: the day D20261210 stands at $3.0693 of $5.00 before bank run 6 (at most $0.45, keeping $1.20). The D20261209
   ledger stays STOPPED: the owner's step only.
 
 ## BANK RUN 6 FOR TONIGHT'S EPISODE (stated 08:50 ET, before paying)
