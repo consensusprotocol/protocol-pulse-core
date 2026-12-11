@@ -68,8 +68,10 @@ class ARealChangeOfClaimNeverPasses(unittest.TestCase):
         self.assertFalse(passes(t, "The speaker says 'Actually no' and withdraws the claim"))
 
     def test_must_fail_a_changed_name_or_who_did_what(self):
-        t = "Saylor said or Saylor and Back said that coins should be frozen."
-        self.assertFalse(passes(t, "'Saylor said or Saylor and Back said'"))
+        t = "Saylor said or Saylor and Szabo said that coins should be frozen."      # a second name, no marker word
+        self.assertFalse(passes(t, "'Saylor said or Saylor and Szabo said'"))
+        t2 = "Saylor or Szabo said that coins should be frozen."                   # a name swapped: no self-repair
+        self.assertFalse(passes(t2, "'Saylor or Szabo said'"))
 
     def test_must_fail_a_date_added_by_the_restart(self):
         t = "We get the proposal or we get the proposal in January from developers."
