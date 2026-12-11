@@ -1,4 +1,4 @@
-FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used); the owner's rulings A, B, C of 11 Dec 00:55 ET landed and proven (tests/m1 296 and the lock suites 54, rc=0; 21 of 21 mutations killed; A's fresh proof $0.1668: #13 passes, the eight that must stay refused do); waiting for fresh material: the pool holds no moment newer than the 20:16 ET read (checked every 30 min), so nothing launches on stale material (written 01:32 ET); the day $1.4221 of $5.00; the D20261209 ledger stays STOPPED (only the owner clears it)
+FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used); the owner's rulings A, B, C of 11 Dec 00:55 ET landed and proven; FRESH MATERIAL since 01:40 ET (7 new moments, one Altcoin Daily video published 18:49 ET 10 Dec; ingestion catching up: 1,869 ledger rows against 1,331 at 01:09 ET); step (1) of the order, the hook bar on the fresh openers (cents), next, stated here before paying (written 01:41 ET); the day $1.4221 of $5.00; the D20261209 ledger stays STOPPED (only the owner clears it)
 ## THE EXECUTION OWNER'S ORDER OF 11 Dec 01:05 ET: THE OWNER'S RULINGS A, B, C, LANDED AND PROVEN (written 01:32 ET)
 - The owner's words and each ruling as implemented, with the proof: docs/m1/OWNER_RULES_2026-12-11.md.
 - B (pp-m1 0593800ea): a line-up under 36.7 s of clips is too short.
@@ -25,6 +25,11 @@ FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used);
 - NOW: the order's condition for any further paid step is material newer than the 20:16 ET read. The free probe (every
   30 min, /home/ultron/pp_m1_out/inputs/hand_20261211/fresh_probe.log) reads it STALE (719 moments, newest video 10 Dec
   12:30 ET; the story builder 0 claims). No attempt is spent on stale material.
+- FRESH MATERIAL (01:41 ET): the free probe read the pool FRESH at 01:40 ET: 726 moments (719 before); 7 new, all
+  from one Altcoin Daily video published 10 Dec 23:49Z (18:49 ET); the ledger's rows 1,869 (1,331 at 01:09 ET), so
+  ingestion is catching up and more moments are likely. A full pool read (free) runs now. STEP (1), PAID NEXT, stated
+  before paying: the hook bar (hooks_first.py, the seal's own call and bar, at the 72 h window) on the new moments'
+  free openers, about $0.005 each, under the day's $5.00 cap.
 - WHEN FRESH MATERIAL ARRIVES, in the order's order, each stated here before paying: (1) the hook bar on fresh openers
   (cents), (2) the hand route by the build 186 route on a line-up I believe in, (3) the episode mode, attempt 14 of 15,
   only with rule G's room.
