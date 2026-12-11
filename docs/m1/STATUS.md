@@ -1,11 +1,21 @@
 BLOCKED: BUILT AND RUNNING: the banker (tmux pipeline_pp_bank; today down to the $0.40 floor, on the line-ups that can become entirely banked), the bank-first route with its own $0.40 rule and a bank-only same-day mode, our words' writer and the title fallbacks, the stage clock, the chain with its hold, and the word pass restarted on Ultron (218 sentence-ready rows); STILL EMPTY: no bank line-up yet at any window (9 at 72 h can become whole and are being banked now) and every 24/48 h line-up holds a refused clip, so attempt 14 (build 214) waits for material: today on the bank route alone the moment the bank makes a line-up and its pair checks pass, else right after 21:10 ET; 211b dropped; acceptance 0 of 3, 13 of 30; the day $3.6313 of $5.00
 <!-- BANKER:BEGIN (m1/tools/banker.py rewrites this section once an hour: the execution owner's order of 11 Dec 2026 12:55 ET, R1) -->
-## THE BANKER (R1: m1/tools/banker.py in tmux pipeline_pp_bank; this section written 13:44 ET)
-- THE MONEY, spend day D20261210: the bank $0.0000 of its $0.45, keeping $1.20 of the day's room (the rest of spend day D20261210 (to 21:10 ET 11 Dec): the execution owner's 11:15 and 12:45 ET orders, at most $0.45 for the bank, $1.20 of the room kept (granted at 11:15 ET: the bank's spend counts from then; runs 1-6b before it were the 03:00 ET order's)).
+## THE BANKER (R1: m1/tools/banker.py in tmux pipeline_pp_bank; this section written 14:33 ET)
+- THE MONEY, spend day D20261210: the bank $0.2313 of its $0.45, keeping $1.20 of the day's room (the rest of spend day D20261210 (to 21:10 ET 11 Dec): the execution owner's 11:15 and 12:45 ET orders, at most $0.45 for the bank, $1.20 of the room kept (granted at 11:15 ET: the bank's spend counts from then; runs 1-6b before it were the 03:00 ET order's)).
 - THE STOCK inside 48 h: 3 openers, 9 supports on 6 channels (target 4 / 12 / 6): SHORT: openers 3 of 4; supports 9 of 12.
-- THE LAST PASS (2026-12-11T18:24:28+00:00): banked 1, refused 3, unmeasured 0, not asked 1; $0.1963 (bank exit 0, restore exit 0)
-- Passes since the banker started: 1 (1 paid). Next pass about 13:44 ET.
+- THE LAST PASS (2026-12-11T19:13:03+00:00): free pass: the day's room $1.3687 would fall under the $1.20 kept (rule G: an episode's need)
+- Passes since the banker started: 1 (0 paid). Next pass about 14:33 ET.
 <!-- BANKER:END -->
+## THE WORD PASS SINCE 14:39 ET: production's own fix (the second session, pipeline_pp_m1b; noted 15:02 ET)
+- The second session (the 12:55 ET order gave it the production downloader) landed the code fix in production as
+  local commit a8a7fba11 at 14:35 ET:
+  - "HTTP Error 403" is in the worker's block guard, and the control check downloads media, so a platform 403 writes
+    no row and is retried;
+  - the store resolves yt-dlp through PP_YTDLP.
+- It restarted the worker at 14:39 ET as PID 2559874, with no shim on its PATH. My operational fix of 12:51 ET (the
+  shim, PID 1414336) is superseded; its record and rollback stay in /home/ultron/pp_wordpass_bin/ROLLBACK.md.
+- Not mine to touch: I change nothing there.
+
 ## THE WORD PASS, REPAIRED ON ULTRON (the execution owner's order of 12:45 ET, with the owner's word; written 13:25 ET)
 - WHAT CHANGED IN PRODUCTION'S OPERATION (and nothing else):
   1. THE WORKER'S yt-dlp, BY PATH ONLY. The word-pass worker (production pipeline/word_pass_worker.py, tmux
