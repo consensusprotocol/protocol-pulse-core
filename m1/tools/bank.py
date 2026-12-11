@@ -39,6 +39,37 @@ EDITOR = {"by": "the bank (m1/tools/bank.py; the execution owner's order of 11 D
           "vendor": "anthropic", "family": "claude"}        # the hand route's editor: every verdict avoids it
 STEP_USD = 0.20               # the most one paid step reserves (a vision call reserves about 0.178 of list)
 LOCK_SESSION = "pipeline_lean_lockcheck"
+M1_RUN = "/home/ultron/pp_m1_out/run"
+LOCK_START = os.path.join(M1_RUN, "ns", "lockcheck.start.sh")   # what the lock service's tmux session runs
+
+
+def service_requests(start_script=None, run_root=None):
+    """The folder the RUNNING lock service reads requests from: PP_LOCK_PRECHECK_EXTRA in the start script the service's
+    session runs (written by `m1/launch.py start`, whose own process names it RUN/lock_requests/<its UTC stamp>; the
+    service globs it on every poll, so the folder is made here). BANK RUN 1 (11 Dec 03:14 ET) wrote its 13 requests into
+    lean_ops' default folder (tests/package/proof/lock_requests), which no m1 lock service reads: all 13 timed out
+    unanswered (UNMEASURED at the lock, never a verdict). -> (folder, None), or (None, why not)."""
+    import shlex
+    start_script, run_root = start_script or LOCK_START, run_root or M1_RUN
+    try:
+        lines = open(start_script).read().splitlines()
+    except OSError as e:
+        return None, f"the lock service's start script cannot be read: {type(e).__name__}: {e}"
+    found = []
+    for ln in lines:
+        try:
+            toks = shlex.split(ln)
+        except ValueError:
+            continue
+        found += [t.split("=", 1)[1] for t in toks if t.startswith("PP_LOCK_PRECHECK_EXTRA=")]
+    if len(set(found)) != 1:
+        return None, f"the start script {start_script} names {len(set(found))} request folders (one is needed)"
+    d = os.path.realpath(found[0])
+    under = os.path.realpath(os.path.join(run_root, "lock_requests")) + os.sep
+    if not d.startswith(under):
+        return None, f"the service's request folder {d} is not this run's (under {under})"
+    os.makedirs(d, exist_ok=True)
+    return d, None
 
 
 class Budget:
@@ -306,6 +337,10 @@ def main(argv=None):
     if subprocess.run(["tmux", "has-session", "-t", f"={LOCK_SESSION}"], capture_output=True).returncode != 0:
         print(f"REFUSED: the lock service ({LOCK_SESSION}) is not up: `m1/launch.py start` first, `restore` after")
         return 2
+    requests_dir, why = service_requests()
+    if requests_dir is None:
+        print(f"REFUSED: {why}")
+        return 2
     cands = json.load(open(a.cands))
     window = PPN.window_h()
     now = datetime.now(timezone.utc)
@@ -330,12 +365,13 @@ def main(argv=None):
                                           ledger_store=os.path.join(LB.INGEST_ROOT, "data", "editorial"),
                                           word_pass_refused=wp_rep.get("refused") or [])
     delivered, _last, _pins = PLD.delivered_pins(list(LO.DELIVERED))
-    say(f"  pool: {len(rows)} rows, {len(moments)} moments")
+    say(f"  pool: {len(rows)} rows, {len(moments)} moments; the lock's requests go to {requests_dir} (the running "
+        f"service's, {LOCK_START})")
     router = PLD.build_router("heimdall_first", None, None)
     work = os.path.join(SM.OUT_ROOT, "run", "work")              # the launches' shared work folder (their sheets)
     man = {"editor": EDITOR, "slots": [], "story": {"id": "BANK", "headline": "the bank"}}
     run = SM.Run(man, router, moments, sources, ctx, delivered, work, out_dir,
-                 SM.lock_for("on", out_dir, say, None, LO.REQUESTS, None), say, optout=M.optout_ids(),
+                 SM.lock_for("on", out_dir, say, None, requests_dir, None), say, optout=M.optout_ids(),
                  records_root=SM.OUT_ROOT)
     rec = {"kind": "bank", "argv": sys.argv[1:], "window_h": window, "now": now.isoformat(), "run": run.rec}
     try:

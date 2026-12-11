@@ -1,0 +1,197 @@
+{
+ "banked": {
+  "2ad871589a4c8177ff26": {
+   "run": "screen_20261211T081435Z",
+   "key": "1.0",
+   "moment_id": "2ad871589a4c8177ff26",
+   "spec": {
+    "moment_id": "2ad871589a4c8177ff26",
+    "text": "I should be able to add quantum protection to my Bitcoin without setting an expiration date on your ability to spend yours."
+   },
+   "channel": "Swan Bitcoin",
+   "video": "Kqc2cptD07w",
+   "at": "2026-12-11T08:14:35+00:00",
+   "roles": [
+    "clip",
+    "hook"
+   ],
+   "words": "I should be able to add quantum protection to my Bitcoin without setting an expiration date on your ability to spend yours.",
+   "seconds": 8.92,
+   "start": 498.937,
+   "end": 507.857,
+   "published_at": "2026-12-09T22:18:43+00:00",
+   "expires_at": "2026-12-12T20:48:43+00:00",
+   "checks": {
+    "lock": "PASS",
+    "second_listen": "PASS",
+    "cuttable": "PASS",
+    "out_edge": "PASS",
+    "hook": "PASS",
+    "step_a_first": "PASS",
+    "visual": "PASS",
+    "exclusion": "PASS"
+   },
+   "opener_refused": null
+  },
+  "365a954321672117a850": {
+   "run": "screen_20261211T081435Z",
+   "key": "2.0",
+   "moment_id": "365a954321672117a850~heard",
+   "spec": {
+    "moment_id": "ce8be57698e0c4ad4cd9",
+    "k": [
+     15,
+     18
+    ],
+    "text": "If you don't want to use the new post -quantum signature scheme, you don't have to. That's the beautiful thing. We're just creating a new option for people. And I think that's important for people who want to store their Bitcoin for another decade and not have to look at it again."
+   },
+   "channel": "Bankless",
+   "video": "oJcENOj6a4o",
+   "at": "2026-12-11T08:14:35+00:00",
+   "roles": [
+    "clip"
+   ],
+   "words": "If you don't want to use the new post -quantum signature scheme, you don't have to. right? Like That's the beautiful thing. We're just creating a new option for people. And I think that's important for people who want to store their Bitcoin for another decade and not have to look at it again.",
+   "seconds": 11.52,
+   "start": 638.069,
+   "end": 649.589,
+   "published_at": "2026-12-09T11:30:09+00:00",
+   "expires_at": "2026-12-12T10:00:09+00:00",
+   "checks": {
+    "lock": "PASS",
+    "second_listen": "PASS",
+    "cuttable": "PASS",
+    "out_edge": "PASS",
+    "hook": "PASS",
+    "opener": {
+     "status": "FAIL",
+     "stage": "the hook",
+     "why": "the hook bar: {'scroll': 2, 'alone': 4, 'setup': 3, 'rating': 2, 'passes': False, 'short': 'scroll 2 < 3', 'bar': 'the calibrated hook bar (ruling 115): scroll >= 3, alone >= 4, setup >= 3, on xai:grok-4.20-0309-reasoning asked alone at seed 7 (calibration 6978392df37e)', 'source': \"the hook's cached own-job rating (ruling 61), on the calibrated bar (ruling 115)\", 'rule': \"the lowest of scroll / a"
+    },
+    "visual": "PASS",
+    "exclusion": "PASS"
+   },
+   "opener_refused": {
+    "status": "FAIL",
+    "stage": "the hook",
+    "why": "the hook bar: {'scroll': 2, 'alone': 4, 'setup': 3, 'rating': 2, 'passes': False, 'short': 'scroll 2 < 3', 'bar': 'the calibrated hook bar (ruling 115): scroll >= 3, alone >= 4, setup >= 3, on xai:grok-4.20-0309-reasoning asked alone at seed 7 (calibration 6978392df37e)', 'source': \"the hook's cached own-job rating (ruling 61), on the calibrated bar (ruling 115)\", 'rule': \"the lowest of scroll / a"
+   }
+  },
+  "c1de0bd4ebae3b3d69e8": {
+   "run": "screen_20261211T081435Z",
+   "key": "4.0",
+   "moment_id": "c1de0bd4ebae3b3d69e8",
+   "spec": {
+    "moment_id": "e5708744bd4d793a1fb5",
+    "k": [
+     7,
+     7
+    ],
+    "text": "The best argument for a freeze is that if a quantum computer can recover an early miner's private key, Bitcoin can't tell his signature from a thief's."
+   },
+   "channel": "Swan Bitcoin",
+   "video": "Kqc2cptD07w",
+   "at": "2026-12-11T08:14:35+00:00",
+   "roles": [
+    "clip"
+   ],
+   "words": "The best argument for a freeze is that if a quantum computer can recover an early miner's private key, Bitcoin can't tell his signature from a thief's.",
+   "seconds": 11.04,
+   "start": 44.85,
+   "end": 55.89,
+   "published_at": "2026-12-09T22:18:43+00:00",
+   "expires_at": "2026-12-12T20:48:43+00:00",
+   "checks": {
+    "lock": "PASS",
+    "second_listen": "PASS",
+    "cuttable": "PASS",
+    "out_edge": "PASS",
+    "hook": "PASS",
+    "opener": {
+     "status": "FAIL",
+     "stage": "the hook",
+     "why": "the hook bar: {'scroll': 2, 'alone': 2, 'setup': 3, 'rating': 2, 'passes': False, 'short': 'scroll 2 < 3; alone 2 < 4', 'bar': 'the calibrated hook bar (ruling 115): scroll >= 3, alone >= 4, setup >= 3, on xai:grok-4.20-0309-reasoning asked alone at seed 7 (calibration 6978392df37e)', 'source': \"the hook's cached own-job rating (ruling 61), on the calibrated bar (ruling 115)\", 'rule': \"the lowest "
+    },
+    "visual": "PASS",
+    "exclusion": "PASS"
+   },
+   "opener_refused": {
+    "status": "FAIL",
+    "stage": "the hook",
+    "why": "the hook bar: {'scroll': 2, 'alone': 2, 'setup': 3, 'rating': 2, 'passes': False, 'short': 'scroll 2 < 3; alone 2 < 4', 'bar': 'the calibrated hook bar (ruling 115): scroll >= 3, alone >= 4, setup >= 3, on xai:grok-4.20-0309-reasoning asked alone at seed 7 (calibration 6978392df37e)', 'source': \"the hook's cached own-job rating (ruling 61), on the calibrated bar (ruling 115)\", 'rule': \"the lowest "
+   }
+  },
+  "51f80353a29f73001307": {
+   "run": "screen_20261211T081435Z",
+   "key": "25.0",
+   "moment_id": "51f80353a29f73001307",
+   "spec": {
+    "moment_id": "51f80353a29f73001307",
+    "text": "AI doesn't need to crack Bitcoin's cryptography to steal billions of dollars worth of crypto, because there's plenty of vulnerable code out there already. A lesson the crypto industry keeps learning on an almost daily basis."
+   },
+   "channel": "Coin Bureau",
+   "video": "IGEM3SCdpUI",
+   "at": "2026-12-11T08:14:35+00:00",
+   "roles": [
+    "clip"
+   ],
+   "words": "AI doesn't need to crack Bitcoin's cryptography to steal billions of dollars worth of crypto, because there's plenty of vulnerable code out there already. A lesson the crypto industry keeps learning on an almost daily basis.",
+   "seconds": 15.1,
+   "start": 856.534,
+   "end": 871.634,
+   "published_at": "2026-12-08T14:00:28+00:00",
+   "expires_at": "2026-12-11T12:30:28+00:00",
+   "checks": {
+    "lock": "PASS",
+    "second_listen": "PASS",
+    "cuttable": "PASS",
+    "out_edge": "PASS",
+    "hook": "PASS",
+    "opener": {
+     "status": "FAIL",
+     "stage": "the hook",
+     "why": "60 ms of genuine quiet before the hook's first onset < 90 ms (G17a's 80 ms + one 10 ms frame)"
+    },
+    "visual": "PASS",
+    "exclusion": "PASS"
+   },
+   "opener_refused": {
+    "status": "FAIL",
+    "stage": "the hook",
+    "why": "60 ms of genuine quiet before the hook's first onset < 90 ms (G17a's 80 ms + one 10 ms frame)"
+   }
+  }
+ },
+ "refused": {
+  "b281a3dc14db002a8ebb": {
+   "run": "screen_20261211T081435Z",
+   "key": "3.0",
+   "moment_id": "b281a3dc14db002a8ebb",
+   "spec": {
+    "moment_id": "01b49dac86cc4b27545e",
+    "k": [
+     8,
+     8
+    ],
+    "text": "The journal told readers that Bitcoin's defenses had been breached without showing a single Bitcoin key that anyone had cracked."
+   },
+   "channel": "Swan Bitcoin",
+   "video": "L9LvsoAdp6w",
+   "at": "2026-12-11T08:14:35+00:00",
+   "stage": "the exclusion screen",
+   "why": "['accusation']: Accusation of misleading reporting against named outlet WSJ on Bitcoin breach claim."
+  }
+ },
+ "runs": [
+  {
+   "run": "screen_20261211T081435Z",
+   "at": "2026-12-11T08:14:35+00:00",
+   "counts": {
+    "PASS": 4,
+    "FAIL": 1,
+    "UNMEASURED": 21,
+    "NOT_ASKED": 0
+   }
+  }
+ ]
+}

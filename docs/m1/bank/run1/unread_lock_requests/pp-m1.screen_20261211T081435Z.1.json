@@ -1,0 +1,54 @@
+{
+ "request_id": "pp-m1.screen_20261211T081435Z.1",
+ "segments": [
+  {
+   "video_id": "EBP-lyQUSTk",
+   "start": 197.657,
+   "end": 206.917,
+   "role": "hook",
+   "approved_text": "Even from the NSA debrief, we learned that this isn't an imminent threat, that there is no threat to Bitcoin tomorrow. It's in a few years."
+  },
+  {
+   "video_id": "uJzmtGeMXzM",
+   "start": 1488.121,
+   "end": 1507.791,
+   "role": "clip",
+   "approved_text": "They're trying to say Bitcoin broke. You know, don't save in Bitcoin. And at the very same time, we're seeing these attacks actually hit the traditional banking infrastructure. And further, like the comment said, also this push towards maybe this Hegelian dialectic of, hey, here's a problem."
+  },
+  {
+   "video_id": "Bxy2JaV5SRw",
+   "start": 0.0,
+   "end": 13.7,
+   "role": "clip",
+   "approved_text": "There's been no concrete information or evidence indicating that elliptic curve cryptography is actually broken. We don't want to make an unforced error where we get scared into doing something really dramatic when the actual threat as it relates to Bitcoin is pretty modest."
+  },
+  {
+   "video_id": "dDzawJu_u3Q",
+   "start": 577.197,
+   "end": 594.457,
+   "role": "clip",
+   "approved_text": "That year, somebody using the name Satoshi Nakamoto published the Bitcoin White Paper and then wrote the first working version of the software. Satoshi Nakamoto was a pseudonym. Nobody could check ACV because there was no real name to check it against, right? The only thing we could inspect was the work."
+  },
+  {
+   "video_id": "5QKiwABRRX8",
+   "start": 123.546,
+   "end": 142.136,
+   "role": "clip",
+   "approved_text": "It's either an opportunity for Bitcoin to put this issue to rest and to sort of survive as a concept and as a technology. Or, as you've said, you know, if it's something that cripples the confidence, because any currency, any store of value is based on confidence."
+  },
+  {
+   "video_id": "eVgiDqYMqhU",
+   "start": 135.912,
+   "end": 152.572,
+   "role": "clip",
+   "approved_text": "They're not allowing you to use the Satoshi curve. They're forcing you to use P521, which comes as a result of a recommendation that came from the NSA, I think last week, that said all 256 -bit... elliptic curves are now weak."
+  },
+  {
+   "video_id": "7LLaIAA4qaE",
+   "start": 1841.032,
+   "end": 1856.212,
+   "role": "clip",
+   "approved_text": "It can happen very slowly over years. But you're talking about selling one million Bitcoin. And then the next thing is this, is this, who has the money to do that? And if they have the money to do that, then we probably know who that is."
+  }
+ ]
+}

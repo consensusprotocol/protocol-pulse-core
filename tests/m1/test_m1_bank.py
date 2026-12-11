@@ -212,5 +212,88 @@ class TheReadersTakeTheBanksAnswers(unittest.TestCase):
             self.assertIn(key, SM.recorded_caches(root, "visual", later))
 
 
+class TheLockRequestsGoWhereTheRunningServiceReads(unittest.TestCase):
+    """BANK RUN 1 (11 Dec 03:14 ET): the bank wrote its 13 lock requests into lean_ops' default folder, which no m1 lock
+    service reads, and every one timed out unanswered. Here main() runs with everything around the lock stubbed and the
+    lock check it hands the seal's Run is asked once: the request lands in the folder the service's start script names
+    (PP_LOCK_PRECHECK_EXTRA); a script naming none, or a folder not this run's, is refused before any folder is made."""
+
+    def go(self, root, script_line):
+        import ledger_build as LB
+        import lock_precheck as LP
+        import moments as MM
+        import proof_ledger as PLD
+        import proof_saved_runs as PS
+        import spend_ceiling as SC
+        import visual_pin as VP
+        start = os.path.join(root, "run", "ns", "lockcheck.start.sh")
+        os.makedirs(os.path.dirname(start))
+        with open(start, "w") as f:
+            f.write("#!/bin/bash\n" + script_line + "\n")
+        cands = os.path.join(root, "cands.json")
+        with open(cands, "w") as f:
+            json.dump([], f)
+        got = {}
+
+        class FakeRun:
+            def __init__(self, man, router, moments, sources, ctx, delivered, work, out_dir, lock, say, **k):
+                got["lock"], self.rec, self.caches, self.vcache = lock, {}, {"visual": None}, {}
+        tmux = mock.Mock(return_value=mock.Mock(returncode=0))
+        ps = [mock.patch.dict(os.environ, {"PP_SPEND_CEILING": "1"}),
+              mock.patch.object(B, "LOCK_START", start), mock.patch.object(B, "M1_RUN", os.path.join(root, "run")),
+              mock.patch.object(B.subprocess, "run", tmux),
+              mock.patch.object(SC, "peek", lambda: {"exists": True, "spent": 0.0, "held": 0.0, "room": 5.0}),
+              mock.patch.object(SM, "OUT_ROOT", root), mock.patch.object(SM, "Run", FakeRun),
+              mock.patch.object(PS, "ledger_entries", lambda: []),
+              mock.patch.object(LB, "rows", lambda *a, **k: ([], {})),
+              mock.patch.object(LB, "word_pass_index", lambda *a, **k: ({}, {})),
+              mock.patch.object(LB, "build_inputs", lambda *a, **k: ([], {}, None)),
+              mock.patch.object(PLD, "delivered_pins", lambda *a, **k: ([], None, None)),
+              mock.patch.object(PLD, "build_router", lambda *a, **k: object()),
+              mock.patch.object(MM, "optout_ids", lambda: set()),
+              mock.patch.object(B, "bank", lambda *a, **k: ({}, set())),
+              mock.patch.object(VP, "save_cache", lambda *a, **k: None),
+              mock.patch.object(LP, "TIMEOUT_S", 0.0),                 # asked once, never waited on
+              mock.patch.object(LP, "answer", lambda *a, **k: None)]   # no answer on file (nothing read from disk)
+        for p in ps:
+            p.start()
+        try:
+            rc = B.main([cands, "--bank", os.path.join(root, "BANK.json")])
+            if "lock" in got:
+                got["result"] = got["lock"]([dict(OPENER)])
+        finally:
+            for p in reversed(ps):
+                p.stop()
+        return rc, got
+
+    def test_the_request_lands_in_the_folder_the_service_reads(self):
+        with tempfile.TemporaryDirectory() as root:
+            want = os.path.join(root, "run", "lock_requests", "20261211T081429Z")
+            rc, got = self.go(root, f"env --unset=PP_X PP_LOCK_PRECHECK_DIR={root}/run/lock_precheck "
+                                    f"PP_LOCK_PRECHECK_EXTRA={want} bash -c 'exec python3 -B serve.py'")
+            self.assertEqual(rc, 0)
+            sent = [f for f in os.listdir(want) if f.endswith(".json")]
+            self.assertEqual(len(sent), 1, sent)
+            self.assertTrue(sent[0].startswith("pp-m1.screen_"), sent)
+            with open(os.path.join(want, sent[0])) as f:
+                self.assertEqual([s["video_id"] for s in json.load(f)["segments"]], [OPENER["video_id"]])
+            self.assertFalse(got["result"]["ok"])                       # unanswered: no verdict, never a pass
+
+    def test_a_script_naming_no_folder_is_refused_before_anything_is_made(self):
+        with tempfile.TemporaryDirectory() as root:
+            rc, got = self.go(root, f"env PP_LOCK_PRECHECK_DIR={root}/run/lock_precheck bash -c 'exec python3 serve.py'")
+            self.assertEqual(rc, 2)
+            self.assertNotIn("lock", got)
+            self.assertEqual([d for d in os.listdir(root) if d.startswith("screen_")], [])
+
+    def test_a_folder_not_this_runs_is_refused(self):
+        with tempfile.TemporaryDirectory() as root:
+            other = os.path.join(root, "tests", "package", "proof", "lock_requests")
+            rc, got = self.go(root, f"env PP_LOCK_PRECHECK_EXTRA={other} bash -c 'exec python3 serve.py'")
+            self.assertEqual(rc, 2)
+            self.assertNotIn("lock", got)
+            self.assertFalse(os.path.exists(other))
+
+
 if __name__ == "__main__":
     unittest.main()
