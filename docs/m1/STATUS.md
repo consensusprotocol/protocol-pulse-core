@@ -1,4 +1,4 @@
-FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used); the hand route DELIVERED build 211 for the owner's review (NOT counted; Telegram 70710-70718); stories are back (the episode lists 0/112/236/15152 line-ups at 12/24/48/72 h at 08:40 ET); YOUTUBE NOW REFUSES THIS MACHINE (09:00 ET: the bot check on every call without cookies, 403 with them), so attempt 14 tonight needs that lifted or fresh cookies; the day $3.0693 of $5.00; the D20261209 ledger stays STOPPED (only the owner clears it)
+FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used); the hand route DELIVERED build 211 for the owner's review (NOT counted; Telegram 70710-70718); YOUTUBE: the bot check was the MISSING JAVASCRIPT RUNTIME (measured); pp-m1's downloader now runs yt-dlp 2026.12.6 with deno, without cookies first, paced (ecf36e7b6; proven on 6 videos and in the render's namespace, 09:35 ET); bank run 6 re-runs; attempt 14 right after 21:10 ET; the day $3.0693 of $5.00; the D20261209 ledger stays STOPPED (only the owner clears it)
 ## HANDOFF NOW (updated 08:51 ET 11 Dec; read this first)
 - DELIVERED: the hand route's build 211, at 08:15 ET, is with the owner for review (NOT counted toward the three).
   Acceptance: 0 of 3; attempts 13 of 15 used.
@@ -31,6 +31,79 @@ FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used);
   The word pass (the integrator's) has no such retry and refuses whole videos.
 - MONEY: the day D20261210 stands at $3.0693 of $5.00 before bank run 6 (at most $0.45, keeping $1.20). The D20261209
   ledger stays STOPPED: the owner's step only.
+
+## YOUTUBE: DIAGNOSED AND FIXED FOR pp-m1 (the execution owner's order of 09:25 ET; written 09:35 ET)
+- (a) THE VERSION AND THE RUNTIME:
+  - The shim ran yt-dlp 2026.10.21 (yt-dlp-ejs 0.8.0, Python 3.10) with no JavaScript runtime. deno 2.7.11 was installed
+    at ~/.deno/bin but not on its PATH: the warning of 02:5x ET.
+  - Current: yt-dlp 2026.12.6 and yt-dlp-ejs 0.9.0, both needing Python >= 3.11.
+  - MEASURED (09:20 ET, the same video, the same minute):
+    - no runtime: "Sign in to confirm you're not a bot";
+    - with deno (yt-dlp's documented --js-runtimes): the default clients read it;
+    - a 40 s section downloaded WITHOUT cookies;
+    - WITH the cookies the media still answer 403. The cookie session itself is refused.
+- (b) THE VOLUME, LAST 12 H (read-only; estimates with their basis):
+  - pp-ingest's watch cycle: 68 cycles x 64 channels by yt-dlp --flat-playlist, about 4,350 youtube.com listings,
+    plus about 41 new videos' metadata and captions. Its own yt-dlp gate: 3 at once, a breaker of 10-60 min on bot
+    checks; it logged an outage and switched to RSS mode at 06:15 ET.
+  - Production's transcript_ingest cron (every 30 min, 24 runs): most videos cached; RSS feeds per channel (about
+    1,400 requests) and a few metadata calls a run.
+  - The word pass: audio for the new videos.
+  - pp-m1, everything: about 180 calls (the lock service, six bank runs, two renders, my diagnostics).
+  - So pp-m1 is about 3% of the machine's YouTube calls; pp-ingest's listing is about three quarters. Our volume may
+    weigh on the IP's standing, but the bot check measured here is the missing runtime: the same minute, the same
+    video, it passes with deno.
+- (c) PER CLIENT (documented --extractor-args youtube:player_client=..., with deno, no cookies):
+  - default: ok; android_vr: ok (format 18);
+  - web, web_safari, mweb, tv_simply, web_embedded, ios: "Requested format is not available";
+  - tv: "The page needs to be reloaded".
+  Not a block on every client of this IP.
+- THE FIX, ours, reversible (pp-m1 ecf36e7b6; tell after, as ordered):
+  - yt-dlp 2026.12.6 + yt-dlp-ejs 0.9.0 in a private Python 3.12 venv (uv), at
+    /home/ultron/pp_m1_out/run/venvs/ytdlp-2026.12.6, outside the repo and production.
+  - THE ROLLBACK: the 2026.10.21 venv is untouched at /home/ultron/worktrees/pp-m1/.venv; PP_M1_YTDLP=<its yt-dlp>
+    rolls the shim back.
+  - The shim passes --js-runtimes deno:~/.deno/bin/deno.
+  - WITHOUT COOKIES FIRST (up to 3 tries, 15 s apart). Then ONE call with a fresh private copy of the cookies, the
+    last resort.
+  - A SHARED PACING GUARD: at least 4 s between two pp-m1 YouTube calls (RUN/bin/.yt_pace under flock), across the
+    bank's workers, the lock service and the render.
+  - The release's own private routes (post_live_prefetch, PP_YTDLP) go through the shim too.
+  - Tests: tests/m1/test_m1_ytdlp_shim.py (8, the real script under /bin/sh), the launch's downloader test updated;
+    tests/m1 365 pass. 4 of 4 mutations killed: no runtime; cookies first again; no pacing; the release's routes not
+    through the shim.
+  - Not used, as ordered: proxies, IP rotation, token generators. Nothing built to defeat the bot check: deno is
+    yt-dlp's documented runtime for YouTube's player.
+- THE PROOF (09:31-09:32 ET), through the live shim, --simulate:
+  - build 211's three sources: Swan Kqc2cptD07w, Bankless oJcENOj6a4o, Simply Bitcoin EBP-lyQUSTk;
+  - three of today's videos: Bankless h2Aq8jsx0ak, Bitcoin Mechanic eVgiDqYMqhU, Kitco WsA16GKA-TI;
+  - all six read, 57 s with the pacing.
+  - In the RENDER'S OWN NAMESPACE (09:33 ET), the release's private route (PP_YTDLP = the shim) downloaded the
+    EBP-lyQUSTk window that held build 210's render: 38 s, 49 s of picture and sound.
+- (3) FOR pp-ingest'S SESSION (its tree untouched; what it needs, exactly):
+  - ITS DOWNLOADER: pipeline/transcript_store._ytdlp runs `yt-dlp` by name, the shared ~/.local/bin/yt-dlp 2026.08.19,
+    with NO JavaScript runtime and ALWAYS --cookies <its data>/yt_cookies.txt. Every listing, probe, caption and
+    metadata call of pp-ingest's gate (watch.YouTubeGate.run -> config.ts()._ytdlp) goes through it.
+  - IT NEEDS:
+    1. The runtime: --js-runtimes deno:/home/ultron/.deno/bin/deno, or deno on the service's PATH (yt-dlp enables
+       deno by default when it finds it).
+    2. A current yt-dlp (2026.12.6 needs Python >= 3.11): its own private venv as pp-m1's, never the shared
+       ~/.local/bin one.
+    3. Cookies NOT first: the cookie session gets 403 on media with the runtime too, and calls without cookies work.
+       Its yt-dlp also writes the cookie jar back into the file it is given: it should work on a private copy.
+    4. ITS OWN PACING: 64 listings every ~10 min (about 384 an hour, 3 processes at once) is the largest YouTube load
+       on this machine. A minimum gap between calls, or RSS for listing (it has an RSS mode), would lighten it.
+  - THE WORD PASS (the integrator's worker, audio downloads) needs the same runtime and order. The videos it refused
+    today (Bankless h2Aq8jsx0ak, Kitco WsA16GKA-TI, ...) stay refused unless re-queued, because refused rows are
+    never re-worked.
+- (4) THE "LEDN" LOGO: already answered and recorded at 08:46 ET (pp-m1 99c562a74), in this file under "BUILD 211:
+  DELIVERED ...", REVIEW FLAGS, and in docs/m1/ACCEPTANCE.md's row 211. In short:
+  - ruling 161: visible sponsor material is information, never a refusal; only sponsor words or an ad-read segment
+    refuse;
+  - ruling 93: a logo whole in the 16:9 and out of the 9:16 is eligible, sealed as a flag;
+  - asked: question 4 listed it as a channel "bug" misread "Loot"; question 5 (advertising) answered none; the
+    exclusion check judges words;
+  - the flag stayed on the visual gate, so the owner's card did not show it.
 
 ## BANK RUN 6, AND YOUTUBE NOW REFUSES THIS MACHINE (written 09:00 ET)
 - BANK RUN 6 (08:50-08:59 ET, screen_20261211T135044Z): all six UNMEASURED at the lock. $0.0000 spent. In the lock
