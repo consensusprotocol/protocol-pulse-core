@@ -58,6 +58,9 @@ TRIES = 3                  # calls WITHOUT cookies on a failure, RETRY_PAUSE_S a
 RETRY_PAUSE_S = 15.0       # pass's shim (11 Dec, to 14:28 ET): 4 of 20 first calls failed in 3-6 s, all passed 15 s
                            # later; one re-run at 14:22 ET was the bot check. pp-m1's shim tries any failure again too
 AGE_GATE = re.compile(r"confirm your age|age-restricted|inappropriate for some users", re.I)   # needs the cookies
+UPCOMING = re.compile(r"This live event will begin|Premieres in", re.I)   # YouTube's word on a stream still to come:
+                                                 # its own state, which no try and no cookie changes (56 of the 57
+                                                 # metadata failures in transcript_ingest's 49 runs to 15:00 ET 11 Dec)
 THROTTLED = re.compile(r"HTTP Error 429|Too Many Requests", re.I)   # a caption call: fetch_captions backs off
 CAPTION_ARGS = ("--write-subs", "--write-auto-subs")
 
@@ -175,9 +178,9 @@ def _ytdlp(args, timeout=120):
     """yt-dlp with these arguments -> the last call's CompletedProcess; `timeout` bounds the whole (a call still running
     at the end raises TimeoutExpired, as before). YTDLP with deno, WITHOUT the cookies; a failure is tried again
     without them, up to TRIES calls RETRY_PAUSE_S apart (as pp-m1's shim does), then ONE call with the cookies, the
-    last resort. An age gate (AGE_GATE) goes to the cookies at once; a caption call's 429 is answered at once
-    (fetch_captions backs off). Each call is paced (_pace). A PP_YTDLP that is not an executable file, or one that
-    cannot run: the old call."""
+    last resort. An age gate (AGE_GATE) goes to the cookies at once; a stream still to come (UPCOMING) and a caption
+    call's 429 (fetch_captions backs off) are answered at once. Each call is paced (_pace). A PP_YTDLP that is not an
+    executable file, or one that cannot run: the old call."""
     if not os.access(YTDLP, os.X_OK):                    # PP_YTDLP=yt-dlp, or no venv: the old call, exactly
         return _legacy(args, timeout)
     cmd = [YTDLP, "--no-warnings"] + (["--js-runtimes", f"deno:{DENO}"] if os.access(DENO, os.X_OK) else [])
@@ -188,17 +191,20 @@ def _ytdlp(args, timeout=120):
         _pace(min(60.0, timeout / 4))                    # a hung pace never eats the caller's whole budget
         return subprocess.run(cmd + extra + args, capture_output=True, text=True,
                               timeout=max(1.0, end - time.monotonic()))
+
+    def at_once(err):                                    # answers no try and no cookie can change
+        return UPCOMING.search(err) or (captions and THROTTLED.search(err))
     try:
         r = call([])
         for _ in range(TRIES - 1):
             err = r.stderr or ""
-            if r.returncode == 0 or AGE_GATE.search(err) or (captions and THROTTLED.search(err)):
+            if r.returncode == 0 or AGE_GATE.search(err) or at_once(err):
                 break
             if time.monotonic() + 2 * RETRY_PAUSE_S > end:   # too little time left for a pause and a call
                 return r
             time.sleep(RETRY_PAUSE_S)
             r = call([])
-        if r.returncode == 0 or (captions and THROTTLED.search(r.stderr or "")) or not os.path.exists(COOKIES):
+        if r.returncode == 0 or at_once(r.stderr or "") or not os.path.exists(COOKIES):
             return r
         if time.monotonic() + RETRY_PAUSE_S > end:
             return r
