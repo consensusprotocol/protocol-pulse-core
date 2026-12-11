@@ -1,0 +1,121 @@
+[
+ {
+  "id": "001d52231f6675cd04a8",
+  "spec": {
+   "moment_id": "ccf5f6c08cbb59bda3f3",
+   "k": [
+    15,
+    17
+   ],
+   "text": "What's going to happen to Satoshi's coins? Are we going to freeze them? Are we going to try to actually crack them and then do something with them?"
+  },
+  "channel": "Anthony Pompliano",
+  "video": "y1a3_sic0tU",
+  "published_at": "2026-12-08T22:00:17+00:00",
+  "s": 5.66,
+  "roles": [
+   "hook",
+   "clip"
+  ],
+  "text": "What's going to happen to Satoshi's coins? Are we going to freeze them? Are we going to try to actually crack them and then do something with them?",
+  "start": 810.562,
+  "end": 816.222
+ },
+ {
+  "id": "75a15891e2910d4deab3",
+  "spec": {
+   "moment_id": "14b9249be1d7c0816021",
+   "k": [
+    9,
+    10
+   ],
+   "text": "We have seen discussions about reallocating Satoshi's Bitcoin to miners as rewards. First of all, That's ridiculous."
+  },
+  "channel": "Digital Asset News",
+  "video": "7LLaIAA4qaE",
+  "published_at": "2026-12-08T21:36:23+00:00",
+  "s": 8.65,
+  "roles": [
+   "hook",
+   "clip"
+  ],
+  "text": "We have seen discussions about reallocating Satoshi's Bitcoin to miners as rewards. First of all, That's ridiculous.",
+  "start": 520.607,
+  "end": 529.257
+ },
+ {
+  "id": "0dfa1780026c18d0d71a",
+  "spec": {
+   "moment_id": "0dfa1780026c18d0d71a",
+   "text": "I own Bitcoin too, and I'd rather see every coin attributed to Satoshi hit the market tomorrow than to tell the world that Bitcoin holders can cut off somebody else is right to move their coins because some people think it will drive a higher price."
+  },
+  "channel": "Swan Bitcoin",
+  "video": "Kqc2cptD07w",
+  "published_at": "2026-12-09T22:18:43+00:00",
+  "s": 13.47,
+  "roles": [
+   "hook",
+   "clip"
+  ],
+  "text": "I own Bitcoin too, and I'd rather see every coin attributed to Satoshi hit the market tomorrow than to tell the world that Bitcoin holders can cut off somebody else is right to move their coins because some people think it will drive a higher price.",
+  "start": 416.195,
+  "end": 429.665
+ },
+ {
+  "id": "47da84be481b74797071",
+  "spec": {
+   "moment_id": "47da84be481b74797071",
+   "text": "There's been no concrete information or evidence indicating that elliptic curve cryptography is actually broken. We don't want to make an unforced error where we get scared into doing something really dramatic when the actual threat as it relates to Bitcoin is pretty modest. It's a heart transplant, man. It's an engine rebuild. It should not be done if it can be avoided and it can be trivially avoided."
+  },
+  "channel": "TFTC",
+  "video": "Bxy2JaV5SRw",
+  "published_at": "2026-12-09T15:00:12+00:00",
+  "s": 19.88,
+  "roles": [
+   "clip"
+  ],
+  "text": "There's been no concrete information or evidence indicating that elliptic curve cryptography is actually broken. We don't want to make an unforced error where we get scared into doing something really dramatic when the actual threat as it relates to Bitcoin is pretty modest. It's a heart transplant, man. It's an engine rebuild. It should not be done if it can be avoided and it can be trivially avoided.",
+  "start": 0.0,
+  "end": 19.88
+ },
+ {
+  "id": "2871d5b8a1a82a650334",
+  "spec": {
+   "moment_id": "2871d5b8a1a82a650334",
+   "text": "If they don't have to do anything with Satoshi coins because number one, it would be a mistake and would break the ideology of why people want it there. I get that. But at the same point, I actually don't think there's any incentive for anyone to hack into that and take it."
+  },
+  "channel": "Natalie Brunell",
+  "video": "tooSowbbXHs",
+  "published_at": "2026-12-10T22:50:44+00:00",
+  "s": 13.44,
+  "roles": [
+   "hook",
+   "clip"
+  ],
+  "text": "If they don't have to do anything with Satoshi coins because number one, it would be a mistake and would break the ideology of why people want it there. I get that. But at the same point, I actually don't think there's any incentive for anyone to hack into that and take it.",
+  "start": 2144.206,
+  "end": 2157.646
+ },
+ {
+  "id": "63d4eb7f11877b23af1d",
+  "spec": {
+   "moment_id": "11b797e4388a834956cb",
+   "k": [
+    13,
+    16
+   ],
+   "text": "In the face of maybe potentially one of Bitcoin's biggest tests, not only are we seeing that developers are taking very seriously the post quantum threat. There's been proposals already. There's been a conversation around the proposal. We're going to get an official one in about a month or so."
+  },
+  "channel": "Simply Bitcoin",
+  "video": "EBP-lyQUSTk",
+  "published_at": "2026-12-09T17:52:58+00:00",
+  "s": 18.99,
+  "roles": [
+   "hook",
+   "clip"
+  ],
+  "text": "In the face of maybe potentially one of Bitcoin's biggest tests, not only are we seeing that developers are taking very seriously the post quantum threat. There's been proposals already. There's been a conversation around the proposal. We're going to get an official one in about a month or so.",
+  "start": 1759.392,
+  "end": 1778.382
+ }
+]

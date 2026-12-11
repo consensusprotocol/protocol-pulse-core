@@ -1,0 +1,42 @@
+[
+ {
+  "candidate": "F",
+  "ids": [
+   "2ad871589a4c8177ff26",
+   "51f80353a29f73001307",
+   "7a8ea45f2404ed4394bc"
+  ],
+  "seconds": 38.22,
+  "passes": false,
+  "verdict": {
+   "through_line": "none",
+   "clips": {
+    "clip_01": 1,
+    "clip_02": 1
+   },
+   "joins": {
+    "hook -> clip_01": {
+     "followable": false,
+     "why": "no link from quantum protection to AI/code vulnerabilities"
+    },
+    "clip_01 -> clip_02": {
+     "followable": false,
+     "why": "abrupt jump from vulnerabilities to not rushing in Bitcoin"
+    }
+   },
+   "flagged": [
+    "hook -> clip_01",
+    "clip_01 -> clip_02"
+   ],
+   "backend": "xai:grok-4.20-0309-reasoning",
+   "measured": true,
+   "bar": "calibrated",
+   "floors": {
+    "clip": 3
+   },
+   "cached": false,
+   "replayed": false,
+   "error": null
+  }
+ }
+]

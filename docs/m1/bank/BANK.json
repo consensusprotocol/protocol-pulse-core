@@ -160,6 +160,247 @@
     "stage": "the hook",
     "why": "60 ms of genuine quiet before the hook's first onset < 90 ms (G17a's 80 ms + one 10 ms frame)"
    }
+  },
+  "7a8ea45f2404ed4394bc": {
+   "run": "screen_20261211T092424Z",
+   "key": "0.0",
+   "moment_id": "7a8ea45f2404ed4394bc~heard",
+   "spec": {
+    "moment_id": "7a8ea45f2404ed4394bc",
+    "text": "Everybody's being forced to act swiftly without taking the time to zoom out and really calibrate and discern what's going on. And in Bitcoin, you never want to rush, rush things."
+   },
+   "channel": "TFTC",
+   "video": "Bxy2JaV5SRw",
+   "at": "2026-12-11T09:24:24+00:00",
+   "roles": [
+    "clip"
+   ],
+   "words": "Everybody's being forced to to act swiftly without taking the time to zoom out and really calibrate and discern what's going on. And in Bitcoin, you never want to rush, rush things.",
+   "seconds": 14.2,
+   "start": 159.592,
+   "end": 173.792,
+   "published_at": "2026-12-09T15:00:12+00:00",
+   "expires_at": "2026-12-12T13:30:12+00:00",
+   "checks": {
+    "lock": "PASS",
+    "second_listen": "PASS",
+    "cuttable": "PASS",
+    "out_edge": "PASS",
+    "hook": "PASS",
+    "opener": {
+     "status": "FAIL",
+     "stage": "the hook",
+     "why": "the hook bar: {'scroll': 2, 'alone': 4, 'setup': 3, 'rating': 2, 'passes': False, 'short': 'scroll 2 < 3', 'bar': 'the calibrated hook bar (ruling 115): scroll >= 3, alone >= 4, setup >= 3, on xai:grok-4.20-0309-reasoning asked alone at seed 7 (calibration 6978392df37e)', 'source': \"the hook's cached own-job rating (ruling 61), on the calibrated bar (ruling 115)\", 'rule': \"the lowest of scroll / a"
+    },
+    "visual": "PASS",
+    "exclusion": "PASS"
+   },
+   "opener_refused": {
+    "status": "FAIL",
+    "stage": "the hook",
+    "why": "the hook bar: {'scroll': 2, 'alone': 4, 'setup': 3, 'rating': 2, 'passes': False, 'short': 'scroll 2 < 3', 'bar': 'the calibrated hook bar (ruling 115): scroll >= 3, alone >= 4, setup >= 3, on xai:grok-4.20-0309-reasoning asked alone at seed 7 (calibration 6978392df37e)', 'source': \"the hook's cached own-job rating (ruling 61), on the calibrated bar (ruling 115)\", 'rule': \"the lowest of scroll / a"
+   }
+  },
+  "d74a9a0b4e3ba5fd6fac": {
+   "run": "screen_20261211T092424Z",
+   "key": "1.0",
+   "moment_id": "d74a9a0b4e3ba5fd6fac",
+   "spec": {
+    "moment_id": "173fa752a514b9049f6b",
+    "k": [
+     8,
+     10
+    ],
+    "text": "We don't know where or who Satoshi is. Satoshi's probably dead, unlike a lot of these other coins, which have active founders, which can help lead your ecosystem in a certain direction. Because Bitcoin is the most decentralized, it will probably take the longest."
+   },
+   "channel": "Altcoin Daily",
+   "video": "FWkW7jDjDlc",
+   "at": "2026-12-11T09:24:24+00:00",
+   "roles": [
+    "clip"
+   ],
+   "words": "We don't know where or who Satoshi is. Satoshi's probably dead, unlike a lot of these other coins, which have active founders, which can help lead your ecosystem in a certain direction. Because Bitcoin is the most decentralized, it will probably take the longest.",
+   "seconds": 14.86,
+   "start": 194.376,
+   "end": 209.236,
+   "published_at": "2026-12-10T02:09:32+00:00",
+   "expires_at": "2026-12-13T00:39:32+00:00",
+   "checks": {
+    "lock": "PASS",
+    "second_listen": "PASS",
+    "cuttable": "PASS",
+    "out_edge": "PASS",
+    "hook": "PASS",
+    "opener": {
+     "status": "FAIL",
+     "stage": "the hook",
+     "why": "0 ms of genuine quiet before the hook's first onset < 90 ms (G17a's 80 ms + one 10 ms frame)"
+    },
+    "visual": "PASS",
+    "exclusion": "PASS"
+   },
+   "opener_refused": {
+    "status": "FAIL",
+    "stage": "the hook",
+    "why": "0 ms of genuine quiet before the hook's first onset < 90 ms (G17a's 80 ms + one 10 ms frame)"
+   }
+  },
+  "2ffac6dd1f9de1dd381f": {
+   "run": "screen_20261211T094206Z",
+   "key": "0.0",
+   "moment_id": "2ffac6dd1f9de1dd381f~heard",
+   "spec": {
+    "moment_id": "2ffac6dd1f9de1dd381f",
+    "text": "Even from the NSA debrief, we learned that this isn't an imminent threat, that there is no threat to Bitcoin tomorrow. It's in a few years."
+   },
+   "channel": "Simply Bitcoin",
+   "video": "EBP-lyQUSTk",
+   "at": "2026-12-11T09:42:06+00:00",
+   "roles": [
+    "clip"
+   ],
+   "words": "Even from the NSA debrief, we learned that this isn't an imminent threat, that there is no you know, threat to Bitcoin tomorrow. It's in a few years.",
+   "seconds": 9.26,
+   "start": 197.657,
+   "end": 206.917,
+   "published_at": "2026-12-09T17:52:58+00:00",
+   "expires_at": "2026-12-12T16:22:58+00:00",
+   "checks": {
+    "lock": "PASS",
+    "second_listen": "PASS",
+    "cuttable": "PASS",
+    "out_edge": "PASS",
+    "hook": "PASS",
+    "opener": {
+     "status": "FAIL",
+     "stage": "the hook",
+     "why": "10 ms of genuine quiet before the hook's first onset < 90 ms (G17a's 80 ms + one 10 ms frame)"
+    },
+    "visual": "PASS",
+    "exclusion": "PASS"
+   },
+   "opener_refused": {
+    "status": "FAIL",
+    "stage": "the hook",
+    "why": "10 ms of genuine quiet before the hook's first onset < 90 ms (G17a's 80 ms + one 10 ms frame)"
+   }
+  },
+  "16c571e227f9fa56ea41": {
+   "run": "screen_20261211T094206Z",
+   "key": "1.0",
+   "moment_id": "16c571e227f9fa56ea41",
+   "spec": {
+    "moment_id": "b5fd3a19889a31610c48",
+    "k": [
+     1,
+     1
+    ],
+    "text": "AI hackers are breaking into more government systems every day, and yet nobody has cracked a single Bitcoin key."
+   },
+   "channel": "Simply Bitcoin",
+   "video": "loGLtYfcR9Y",
+   "at": "2026-12-11T09:42:06+00:00",
+   "roles": [
+    "clip",
+    "hook"
+   ],
+   "words": "AI hackers are breaking into more government systems every day, and yet nobody has cracked a single Bitcoin key.",
+   "seconds": 5.08,
+   "start": 3.18,
+   "end": 8.26,
+   "published_at": "2026-12-10T22:01:19+00:00",
+   "expires_at": "2026-12-13T20:31:19+00:00",
+   "checks": {
+    "lock": "PASS",
+    "second_listen": "PASS",
+    "cuttable": "PASS",
+    "out_edge": "PASS",
+    "hook": "PASS",
+    "step_a_first": "PASS",
+    "visual": "PASS",
+    "exclusion": "PASS"
+   },
+   "opener_refused": null
+  },
+  "05ef110994f5768bfb99": {
+   "run": "screen_20261211T094206Z",
+   "key": "4.0",
+   "moment_id": "05ef110994f5768bfb99",
+   "spec": {
+    "moment_id": "05ef110994f5768bfb99",
+    "text": "Now there is a concerted effort to upgrade Bitcoin to be post quantum proof."
+   },
+   "channel": "Simply Bitcoin",
+   "video": "uJzmtGeMXzM",
+   "at": "2026-12-11T09:42:06+00:00",
+   "roles": [
+    "clip"
+   ],
+   "words": "Now there is a concerted effort to upgrade Bitcoin to be post quantum proof.",
+   "seconds": 5.58,
+   "start": 711.55,
+   "end": 717.13,
+   "published_at": "2026-12-08T17:42:12+00:00",
+   "expires_at": "2026-12-11T16:12:12+00:00",
+   "checks": {
+    "lock": "PASS",
+    "second_listen": "PASS",
+    "cuttable": "PASS",
+    "out_edge": "PASS",
+    "hook": "PASS",
+    "opener": {
+     "status": "FAIL",
+     "stage": "the hook",
+     "why": "0 ms of genuine quiet before the hook's first onset < 90 ms (G17a's 80 ms + one 10 ms frame)"
+    },
+    "visual": "PASS",
+    "exclusion": "PASS"
+   },
+   "opener_refused": {
+    "status": "FAIL",
+    "stage": "the hook",
+    "why": "0 ms of genuine quiet before the hook's first onset < 90 ms (G17a's 80 ms + one 10 ms frame)"
+   }
+  },
+  "4e938cdd9294c398ba00": {
+   "run": "screen_20261211T094206Z",
+   "key": "14.0",
+   "moment_id": "4e938cdd9294c398ba00",
+   "spec": {
+    "moment_id": "4e938cdd9294c398ba00",
+    "text": "I think once Bitcoin and the entire blockchain shows that it's much easier to update a new system without all the spaghetti, and you have the new technology versus the old. There will be a panic in the other way."
+   },
+   "channel": "Natalie Brunell",
+   "video": "tooSowbbXHs",
+   "at": "2026-12-11T09:42:06+00:00",
+   "roles": [
+    "clip"
+   ],
+   "words": "I think once Bitcoin and the entire blockchain shows that it's much easier to update a new system without all the spaghetti, and you have the new technology versus the old. There will be a panic in the other way.",
+   "seconds": 13.39,
+   "start": 815.054,
+   "end": 828.444,
+   "published_at": "2026-12-10T22:50:44+00:00",
+   "expires_at": "2026-12-13T21:20:44+00:00",
+   "checks": {
+    "lock": "PASS",
+    "second_listen": "PASS",
+    "cuttable": "PASS",
+    "out_edge": "PASS",
+    "hook": "PASS",
+    "opener": {
+     "status": "FAIL",
+     "stage": "the hook",
+     "why": "the hook bar: {'scroll': 2, 'alone': 3, 'setup': 3, 'rating': 2, 'passes': False, 'short': 'scroll 2 < 3; alone 3 < 4', 'bar': 'the calibrated hook bar (ruling 115): scroll >= 3, alone >= 4, setup >= 3, on xai:grok-4.20-0309-reasoning asked alone at seed 7 (calibration 6978392df37e)', 'source': \"the hook's cached own-job rating (ruling 61), on the calibrated bar (ruling 115)\", 'rule': \"the lowest "
+    },
+    "visual": "PASS",
+    "exclusion": "PASS"
+   },
+   "opener_refused": {
+    "status": "FAIL",
+    "stage": "the hook",
+    "why": "the hook bar: {'scroll': 2, 'alone': 3, 'setup': 3, 'rating': 2, 'passes': False, 'short': 'scroll 2 < 3; alone 3 < 4', 'bar': 'the calibrated hook bar (ruling 115): scroll >= 3, alone >= 4, setup >= 3, on xai:grok-4.20-0309-reasoning asked alone at seed 7 (calibration 6978392df37e)', 'source': \"the hook's cached own-job rating (ruling 61), on the calibrated bar (ruling 115)\", 'rule': \"the lowest "
+   }
   }
  },
  "refused": {
@@ -180,6 +421,222 @@
    "at": "2026-12-11T08:14:35+00:00",
    "stage": "the exclusion screen",
    "why": "['accusation']: Accusation of misleading reporting against named outlet WSJ on Bitcoin breach claim."
+  },
+  "38225670884616c06d58": {
+   "run": "screen_20261211T094206Z",
+   "key": "2.0",
+   "moment_id": "38225670884616c06d58",
+   "spec": {
+    "moment_id": "e89540df1b1961c16ffb",
+    "k": [
+     13,
+     13
+    ],
+    "text": "Michael Saylor has been pretty clear in stating that he thinks something should be done to stop the stealing of these old coins by freezing them."
+   },
+   "channel": "Bankless",
+   "video": "oJcENOj6a4o",
+   "at": "2026-12-11T09:42:06+00:00",
+   "stage": "the second listen",
+   "why": "ok True, cuttable False: in: the recogniser runs on into the clip ('think', 440 ms before it); out: a sentence ends at the clip's last word"
+  },
+  "ed976cdc8e89f1b5595d": {
+   "run": "screen_20261211T094206Z",
+   "key": "3.0",
+   "moment_id": "ed976cdc8e89f1b5595d",
+   "spec": {
+    "moment_id": "3667112afeb427f6bb53",
+    "k": [
+     10,
+     11
+    ],
+    "text": "They said, hey, look, yeah, even if this, even if this is true, even if we can create the computer, the quantum computer, it would need to be 13 tied together to crack Bitcoin signatures. So not a threat, at least not the threat that should have warranted one of the biggest crashes in Bitcoin."
+   },
+   "channel": "Simply Bitcoin",
+   "video": "EBP-lyQUSTk",
+   "at": "2026-12-11T09:42:06+00:00",
+   "stage": "the second listen",
+   "why": "ok True, cuttable False: in: a sentence ends before the clip; out: the recogniser's sentence continues past the clip"
+  },
+  "b2143a5a5d3efab3cbbc": {
+   "run": "screen_20261211T094206Z",
+   "key": "5.0",
+   "moment_id": "b2143a5a5d3efab3cbbc",
+   "spec": {
+    "moment_id": "81aebc9a240cf5e716a5",
+    "k": [
+     16,
+     19
+    ],
+    "text": "They're trying to say Bitcoin broke. You know, don't save in Bitcoin. And at the very same time, we're seeing these attacks actually hit the traditional banking infrastructure. And further, like the comment said, also this push towards maybe this Hegelian dialectic of, hey, here's a problem."
+   },
+   "channel": "Simply Bitcoin",
+   "video": "uJzmtGeMXzM",
+   "at": "2026-12-11T09:42:06+00:00",
+   "stage": "the second listen",
+   "why": "ok True, cuttable False: in: a sentence ends before the clip; out: the recogniser's sentence continues past the clip"
+  },
+  "6c251094d36433dadfa4": {
+   "run": "screen_20261211T094206Z",
+   "key": "6.0",
+   "moment_id": "6c251094d36433dadfa4",
+   "spec": {
+    "moment_id": "1f90adddbda2b6b64917",
+    "k": [
+     6,
+     8
+    ],
+    "text": "My perspective on the matter is that there was a lot of fear around something that I don't think people needed to be so up in arms about. to begin with. But it was very timely that we actually discovered you can transact in a quantum safe way on Bitcoin today."
+   },
+   "channel": "Altcoin Daily",
+   "video": "KCypRygDJh8",
+   "at": "2026-12-11T09:42:06+00:00",
+   "stage": "lock",
+   "why": "hold: ruling 73: the render cannot cut this span: locked sentence edges not cuttable: OUT: no cut after the decoded end of the last locked word (ruling 73 a)"
+  },
+  "e7745b436b07f15a4bf3": {
+   "run": "screen_20261211T094206Z",
+   "key": "7.0",
+   "moment_id": "e7745b436b07f15a4bf3",
+   "spec": {
+    "moment_id": "fc57064e1e8bbd8fc086",
+    "k": [
+     8,
+     10
+    ],
+    "text": "On December 2nd, the NSA told government agencies to flag every elliptic curve in their systems, except two. P521 is one of those two. It's a government standard curve whose starting numbers were generated by the NSA, and it's the one in Bitcoin's new design proposal."
+   },
+   "channel": "Simply Bitcoin",
+   "video": "loGLtYfcR9Y",
+   "at": "2026-12-11T09:42:06+00:00",
+   "stage": "lock",
+   "why": "hold: ruling 72/84 under ruling 143: the second recogniser reads the span differently on a material word (a number, a negation, a name, a ticker or an amount) where the two audio readings disagree, at [['p521', 'p 521']] (ruling 143 (3)) | all: [['p521', 'p 521', 'material']] | lock: \"On December 2nd, the NSA told government agencies to flag every elliptic curve in their systems, except two. P521 is one"
+  },
+  "bacd6922038a316c369a": {
+   "run": "screen_20261211T094206Z",
+   "key": "10.0",
+   "moment_id": "bacd6922038a316c369a",
+   "spec": {
+    "moment_id": "0bc11bbff7cc48d9bb23",
+    "k": [
+     7,
+     8
+    ],
+    "text": "It's either an opportunity for Bitcoin to put this issue to rest and to sort of survive as a concept and as a technology. Or, as you've said, you know, if it's something that cripples the confidence, because any currency, any store of value is based on confidence."
+   },
+   "channel": "Fox Business",
+   "video": "5QKiwABRRX8",
+   "at": "2026-12-11T09:42:06+00:00",
+   "stage": "the visual check",
+   "why": "ruling 93 (1 item(s)): a ticker ('DOW'): not eligible"
+  },
+  "6806e890aa1ccd116318": {
+   "run": "screen_20261211T094206Z",
+   "key": "11.0",
+   "moment_id": "6806e890aa1ccd116318",
+   "spec": {
+    "moment_id": "99984774f107c9d22ce0",
+    "k": [
+     16,
+     16
+    ],
+    "text": "For those Bitcoin that have been lost, the thing about quantum computing and AI being able to crack into it, mostly specifically quantum computing, is that those wallets, they have to have spent or moved that Bitcoin in some way, shape, or form."
+   },
+   "channel": "Digital Asset News",
+   "video": "7LLaIAA4qaE",
+   "at": "2026-12-11T09:42:06+00:00",
+   "stage": "the visual check",
+   "why": "ruling 93 (1 item(s)): a lower_third the 9:16 crop would cut through mid-word (\"@CoinCat66-d3x I don't understand why everyone is so concerned about Satoshi's 1\")"
+  },
+  "d8cccd2ea8aefb864a40": {
+   "run": "screen_20261211T094206Z",
+   "key": "12.0",
+   "moment_id": "d8cccd2ea8aefb864a40",
+   "spec": {
+    "moment_id": "ad70b83dd4e0c43510fe",
+    "k": [
+     5,
+     6
+    ],
+    "text": "They're not allowing you to use the Satoshi curve. They're forcing you to use P521, which comes as a result of a recommendation that came from the NSA, I think last week, that said all 256 -bit... elliptic curves are now weak."
+   },
+   "channel": "Bitcoin Mechanic",
+   "video": "eVgiDqYMqhU",
+   "at": "2026-12-11T09:42:06+00:00",
+   "stage": "the second listen",
+   "why": "ok True, cuttable False: in: a sentence ends before the clip; out: the recogniser's sentence continues past the clip"
+  },
+  "a93b67a624f3b8510975": {
+   "run": "screen_20261211T094206Z",
+   "key": "13.0",
+   "moment_id": "a93b67a624f3b8510975",
+   "spec": {
+    "moment_id": "61361b19abed322f1bd2",
+    "k": [
+     8,
+     9
+    ],
+    "text": "If we want to use the Satoshi Curve, we'll use a Satoshi Curve. If it turns out to be insecure, then that's up to us to combine it with the post -Quantum Algo as well, and as long as both of them aren't insecure, we'll be fine."
+   },
+   "channel": "Bitcoin Mechanic",
+   "video": "eVgiDqYMqhU",
+   "at": "2026-12-11T09:42:06+00:00",
+   "stage": "lock",
+   "why": "hold: ruling 162 (1): the span ends while the speaker is still mid-sentence (its OUT edge is not the end of a sentence: 'fine' does not end a sentence); the render holds it: extend the out point to the sentence's end (ruling 104's tail)"
+  },
+  "0f0555d10c630a9567ed": {
+   "run": "screen_20261211T094206Z",
+   "key": "16.0",
+   "moment_id": "0f0555d10c630a9567ed",
+   "spec": {
+    "moment_id": "14b9249be1d7c0816021",
+    "k": [
+     9,
+     11
+    ],
+    "text": "We have seen discussions about reallocating Satoshi's Bitcoin to miners as rewards. First of all, That's ridiculous. So you're telling me that people are actually saying themselves, you know what?"
+   },
+   "channel": "Digital Asset News",
+   "video": "7LLaIAA4qaE",
+   "at": "2026-12-11T09:42:06+00:00",
+   "stage": "lock",
+   "why": "hold: ruling 162 (1): the span ends while the speaker is still mid-sentence (its OUT edge is not the end of a sentence: 'what,' does not end a sentence); the render holds it: extend the out point to the sentence's end (ruling 104's tail)"
+  },
+  "339d0d6a8379a6bd2b28": {
+   "run": "screen_20261211T094206Z",
+   "key": "17.0",
+   "moment_id": "339d0d6a8379a6bd2b28",
+   "spec": {
+    "moment_id": "dec30bea43d0052dadb5",
+    "k": [
+     9,
+     12
+    ],
+    "text": "It can happen very slowly over years. But you're talking about selling one million Bitcoin. And then the next thing is this, is this, who has the money to do that? And if they have the money to do that, then we probably know who that is."
+   },
+   "channel": "Digital Asset News",
+   "video": "7LLaIAA4qaE",
+   "at": "2026-12-11T09:42:06+00:00",
+   "stage": "the out edge",
+   "why": "{'339d0d6a8379a6bd2b28': \"the thought runs on past its last word and the clip cannot be extended (cut inside a sentence, or a window record) (The clip ends with 'we probably know who that is,' which sets up an identification that sentence [0] delivers by naming the Lazarus group / nation state.)\"}"
+  },
+  "0747e603188f833be6ee": {
+   "run": "screen_20261211T094206Z",
+   "key": "18.0",
+   "moment_id": "0747e603188f833be6ee",
+   "spec": {
+    "moment_id": "b49efa8e3c57803096a9",
+    "k": [
+     15,
+     17
+    ],
+    "text": "People have the fake misconception. It's another fake news that Satoshi has one wallet. and they're scared that eventually when quantum computers are able to break Bitcoin, which we will soft fork by then and escape out of that disaster, that quantum computers will just break into one wallet and they'll have access to 1.1 million Bitcoin."
+   },
+   "channel": "CoinTelegraph",
+   "video": "LXokzjX5NTE",
+   "at": "2026-12-11T09:42:06+00:00",
+   "stage": "lock",
+   "why": "hold: ruling 72/84 under ruling 143: the second recogniser reads the span differently on a material word (a number, a negation, a name, a ticker or an amount) where the two audio readings disagree, at [['', '1']] (ruling 143 (3)) | all: [['', '1', 'material']] | lock: \"People have the fake misconception, it's another fake news, that Satoshi has one wallet. And they're scared that eventually when quantum"
   }
  },
  "runs": [
@@ -190,6 +647,26 @@
     "PASS": 4,
     "FAIL": 1,
     "UNMEASURED": 21,
+    "NOT_ASKED": 0
+   }
+  },
+  {
+   "run": "screen_20261211T092424Z",
+   "at": "2026-12-11T09:24:24+00:00",
+   "counts": {
+    "PASS": 2,
+    "FAIL": 0,
+    "UNMEASURED": 15,
+    "NOT_ASKED": 0
+   }
+  },
+  {
+   "run": "screen_20261211T094206Z",
+   "at": "2026-12-11T09:42:06+00:00",
+   "counts": {
+    "PASS": 4,
+    "FAIL": 12,
+    "UNMEASURED": 3,
     "NOT_ASKED": 0
    }
   }

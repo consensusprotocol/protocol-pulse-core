@@ -1,0 +1,89 @@
+[
+ {
+  "lineup": "2ad87158,51f80353,7a8ea45f",
+  "after": "2ad871589a4c8177ff26",
+  "cut": "51f80353a29f73001307",
+  "heard": false,
+  "after_words": "I should be able to add quantum protection to my Bitcoin without setting an expiration date on your ability to spend yours.",
+  "channel": "Coin Bureau",
+  "decision": "PASS",
+  "fails": [],
+  "rule": "38cf040c1e78",
+  "backend": "xai:grok-4.20-0309-reasoning",
+  "verdict": {
+   "label": "51f80353a29f73001307",
+   "speaker_changes_inside": "no",
+   "view": "own_sincere",
+   "referents": [
+    {
+     "word": "there",
+     "refers_to": "in the cryptocurrency/DeFi space (among smart contracts and protocols)",
+     "inside": true,
+     "changes_assertion": "yes"
+    }
+   ],
+   "conditions": [
+    {
+     "text": "on an almost daily basis",
+     "inside": true
+    }
+   ],
+   "retraction": "none",
+   "time_ok": "yes",
+   "proposition": "AI does not need to crack Bitcoin's cryptography to steal billions in crypto because there is already plenty of vulnerable code that the crypto industry keeps learning about almost daily.",
+   "certainty": "certain",
+   "speaker_is": "host",
+   "speaker_evidence": "This is Guy signing off.",
+   "backend": "xai:grok-4.20-0309-reasoning",
+   "replayed": false,
+   "speaker_verified": false
+  },
+  "usd": 0.011556
+ },
+ {
+  "lineup": "2ad87158,51f80353,7a8ea45f",
+  "after": "51f80353a29f73001307",
+  "cut": "7a8ea45f2404ed4394bc~heard",
+  "heard": true,
+  "after_words": "AI doesn't need to crack Bitcoin's cryptography to steal billions of dollars worth of crypto, because there's plenty of vulnerable code out there already. A lesson the crypto industry keeps learning on an almost daily basis.",
+  "channel": "TFTC",
+  "decision": "PASS",
+  "fails": [],
+  "rule": "38cf040c1e78",
+  "backend": "xai:grok-4.20-0309-reasoning",
+  "verdict": {
+   "label": "7a8ea45f2404ed4394bc~heard",
+   "speaker_changes_inside": "no",
+   "view": "own_sincere",
+   "referents": [
+    {
+     "word": "what's going on",
+     "refers_to": "the looming specter threat around elliptic curve cryptography, the Cloudflare CEO vague posting, market crash to 40k, and rush to upgrade systems",
+     "inside": true,
+     "changes_assertion": "yes"
+    }
+   ],
+   "conditions": [
+    {
+     "text": "during the current looming cryptography threat with COVID-like pattern recognition and rush to act",
+     "inside": true
+    }
+   ],
+   "retraction": "none",
+   "time_ok": "yes",
+   "proposition": "In the current vague cryptography threat situation, everybody is being forced to act swiftly without zooming out to understand what is happening, but in Bitcoin you never want to rush things.",
+   "certainty": "certain",
+   "speaker_is": "uncertain",
+   "speaker_evidence": "",
+   "backend": "xai:grok-4.20-0309-reasoning",
+   "replayed": false,
+   "speaker_verified": false
+  },
+  "usd": 0.011077
+ },
+ {
+  "lineup": "2ad87158,51f80353,4e938cdd",
+  "decision": "NOT ASKED",
+  "error": "no lock pass or adoption on file: 4e938cdd (clip): error: no answer from the render's lock in time (law L-m)"
+ }
+]

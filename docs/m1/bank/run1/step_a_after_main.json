@@ -1,0 +1,97 @@
+[
+ {
+  "lineup": "2ad87158,d74a9a0b,51f80353",
+  "after": "2ad871589a4c8177ff26",
+  "cut": "d74a9a0b4e3ba5fd6fac",
+  "heard": false,
+  "after_words": "I should be able to add quantum protection to my Bitcoin without setting an expiration date on your ability to spend yours.",
+  "channel": "Altcoin Daily",
+  "decision": "PASS",
+  "fails": [],
+  "rule": "38cf040c1e78",
+  "backend": "xai:grok-4.20-0309-reasoning",
+  "verdict": {
+   "label": "d74a9a0b4e3ba5fd6fac",
+   "speaker_changes_inside": "no",
+   "view": "own_sincere",
+   "referents": [
+    {
+     "word": "these",
+     "refers_to": "Solana, Ethereum and other altcoins",
+     "inside": true,
+     "changes_assertion": "yes"
+    },
+    {
+     "word": "which",
+     "refers_to": "these other coins",
+     "inside": true,
+     "changes_assertion": "yes"
+    },
+    {
+     "word": "which",
+     "refers_to": "active founders",
+     "inside": true,
+     "changes_assertion": "yes"
+    },
+    {
+     "word": "it",
+     "refers_to": "Bitcoin (implementing post-quantum upgrades)",
+     "inside": true,
+     "changes_assertion": "yes"
+    }
+   ],
+   "conditions": [
+    {
+     "text": "Because Bitcoin is the most decentralized",
+     "inside": true
+    }
+   ],
+   "retraction": "none",
+   "time_ok": "yes",
+   "proposition": "Because Bitcoin is the most decentralized, unlike other coins with active founders that can lead development, and because we do not know who Satoshi is (who is probably dead), Bitcoin will probably take the longest to upgrade.",
+   "certainty": "speculative",
+   "speaker_is": "host",
+   "speaker_evidence": "Crypto expert Jeff Kendrick on CNBC explains that while he still sees the Bitcoin price hitting at least $250,000 per coin in the years to come, he's actually more bullish on altcoins.",
+   "backend": "xai:grok-4.20-0309-reasoning",
+   "replayed": false,
+   "speaker_verified": false
+  },
+  "usd": 0.020306
+ },
+ {
+  "lineup": "2ad87158,d74a9a0b,51f80353",
+  "after": "d74a9a0b4e3ba5fd6fac",
+  "cut": "51f80353a29f73001307",
+  "heard": false,
+  "after_words": "We don't know where or who Satoshi is. Satoshi's probably dead, unlike a lot of these other coins, which have active founders, which can help lead your ecosystem in a certain direction. Because Bitcoin is the most decentralized, it will probably take the longest.",
+  "channel": "Coin Bureau",
+  "decision": "PASS",
+  "fails": [],
+  "rule": "38cf040c1e78",
+  "backend": "xai:grok-4.20-0309-reasoning",
+  "verdict": {
+   "label": "51f80353a29f73001307",
+   "speaker_changes_inside": "no",
+   "view": "own_sincere",
+   "referents": [
+    {
+     "word": "there",
+     "refers_to": "in the cryptocurrency/DeFi ecosystem",
+     "inside": true,
+     "changes_assertion": "yes"
+    }
+   ],
+   "conditions": [],
+   "retraction": "none",
+   "time_ok": "yes",
+   "proposition": "AI does not need to crack Bitcoin's cryptography to steal billions of dollars worth of crypto because there is plenty of vulnerable code in existence already, which is a lesson the crypto industry keeps learning almost daily.",
+   "certainty": "certain",
+   "speaker_is": "host",
+   "speaker_evidence": "This is Guy signing off.",
+   "backend": "xai:grok-4.20-0309-reasoning",
+   "replayed": false,
+   "speaker_verified": false
+  },
+  "usd": 0.013357
+ }
+]

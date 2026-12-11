@@ -1,0 +1,42 @@
+[
+ {
+  "candidate": "MAIN",
+  "ids": [
+   "2ad871589a4c8177ff26",
+   "d74a9a0b4e3ba5fd6fac",
+   "51f80353a29f73001307"
+  ],
+  "seconds": 38.88,
+  "passes": false,
+  "verdict": {
+   "through_line": "none",
+   "clips": {
+    "clip_01": 1,
+    "clip_02": 1
+   },
+   "joins": {
+    "hook -> clip_01": {
+     "followable": false,
+     "why": "abrupt jump from quantum protection to Satoshi's identity"
+    },
+    "clip_01 -> clip_02": {
+     "followable": false,
+     "why": "no link from decentralization taking longest to AI vulnerabilities"
+    }
+   },
+   "flagged": [
+    "hook -> clip_01",
+    "clip_01 -> clip_02"
+   ],
+   "backend": "xai:grok-4.20-0309-reasoning",
+   "measured": true,
+   "bar": "calibrated",
+   "floors": {
+    "clip": 3
+   },
+   "cached": false,
+   "replayed": false,
+   "error": null
+  }
+ }
+]

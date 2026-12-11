@@ -1,4 +1,38 @@
-FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used); the execution owner's order of 11 Dec 03:00 ET: the bank holds 6 clips (1 opener, 6 supports, 5 channels) after runs 1-2 ($0.0240); YouTube refused the cookie session from about 03:15 ET (403 on every media URL; without cookies it downloads): the run's downloader now retries once without cookies (c629cc672, proven live 04:40 ET); next (stated 04:45 ET): the main line-up's lock, then bank run 3 on 19 clips (at most $1.47 more, keeping $1.20), then the pair checks; the day $2.0831 of $5.00; the D20261209 ledger stays STOPPED (only the owner clears it)
+FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used); the execution owner's order of 11 Dec 03:00 ET: the bank holds 10 clips (2 openers, 7 channels; runs 1-3 $0.5138); two bank line-ups refused at the blind verdict (no through-line) after passing step A ($0.1652 of pair checks); next (stated 05:30 ET): bank run 4 on 6 same-point clips (Satoshi's coins and the freeze), at most $0.98 more, keeping $1.20; the day $2.6041 of $5.00; the D20261209 ledger stays STOPPED (only the owner clears it)
+## BANK RUN 3, THE PAIR CHECKS, AND BANK RUN 4 (written 05:30 ET; stated before paying)
+- THE LINE-UP'S LOCK (04:41 ET, free): Swan 2ad87158 (hook) no_difference; Altcoin Daily d74a9a0b (clip) adopted (the
+  approved words stand); Coin Bureau 51f80353 (clip) no_difference. Every answer was already on file.
+- BANK RUN 3 (04:42-05:10 ET, screen_20261211T094206Z): 19 candidates. $0.4898.
+  - 4 PASS: Simply Bitcoin 2ffac6dd, 16c571e2 (opener and support), 05ef1109; Natalie Brunell 4e938cdd.
+  - 12 FAIL:
+    - CUTTABLE: Bankless 38225670, Simply Bitcoin ed976cdc and b2143a5a, Bitcoin Mechanic d8cccd2e;
+    - lock holds: Altcoin Daily 6c251094 (ruling 73), Simply Bitcoin e7745b43 and CoinTelegraph 0747e603 (ruling 143,
+      a material word), Bitcoin Mechanic a93b67a6 and DAN 0f0555d1 (mid-sentence);
+    - ruling 93: Fox Business bacd6922 (a DOW ticker), DAN 6806e890 (a lower third the crop cuts);
+    - the out edge: DAN 339d0d6a.
+  - 3 UNMEASURED: the lock service's window downloads failed for TFTC 0cf7ff96, Coin Bureau 3873a2b7 and Natalie
+    36807558. The same command through the shim downloads by hand in 32-42 s; likely contention against
+    select_passages' 120 s limit while the bank downloads in parallel.
+  - BANK: 10 clips, 2 openers (Swan 2ad87158; Simply Bitcoin 16c571e2, 5.08 s, too short to make 36.7 s).
+- THE PAIR CHECKS (paid, from the bank only):
+  - MAIN, Swan 2ad87158 -> Altcoin Daily d74a9a0b -> Coin Bureau 51f80353 (38.88 s): step A after the predecessor
+    PASS, PASS ($0.0337). The blind verdict REFUSED it ($0.1003): through-line "none", supports 1 and 1 under the floor
+    of 3, both joins not followable ("abrupt jump from quantum protection to Satoshi's identity").
+  - (f), 2ad87158 -> 51f80353 -> TFTC 7a8ea45f (38.22 s): step A PASS, PASS ($0.0227; 7a8ea45f on its heard words).
+    The blind verdict REFUSED it ($0.0086): "no link from quantum protection to AI/code vulnerabilities".
+  - (b), 2ad87158 -> 51f80353 -> Natalie 4e938cdd: NOT ASKED. 4e938cdd has no lock answer on file in the clip role.
+  - What it taught: the judge wants ONE narrow point with each clip answering the one before. The bank's
+    same-point clips cannot reach 36.7 s on three channels.
+- BANK RUN 4 (next): 6 unasked cuts from the 04:24 pool read, on ONE point: what happens to Satoshi's coins (freeze
+  them?).
+  - Openers: Anthony Pompliano 001d5223 ("What's going to happen to Satoshi's coins? Are we going to freeze them?");
+    DAN 75a15891 ("discussions about reallocating Satoshi's Bitcoin to miners ... That's ridiculous").
+  - Supports: Swan 0dfa1780 ("I'd rather see every coin attributed to Satoshi hit the market tomorrow than ... cut off
+    somebody else's right to move their coins"); TFTC 47da84be ("no ... evidence ... ECC is actually broken ... an
+    unforced error ... It should not be done if it can be avoided"); Natalie 2871d5b8; Simply Bitcoin 63d4eb7f.
+  - Target line-ups: 001d5223 -> 0dfa1780 -> 47da84be (39.01 s); 75a15891 -> 0dfa1780 -> 47da84be (42.00 s).
+  - Money: at most $0.98 (the order's $1.50 less $0.5138), keeping $1.20 of the day's room.
+
 ## BANK RUN 2, THE DOWNLOADER, AND WHAT IS NEXT (written 04:45 ET; stated before paying)
 - BANK RUN 2 (04:24-04:37 ET, screen_20261211T092424Z): 17 candidates. 2 PASS: TFTC 7a8ea45f and Altcoin Daily
   d74a9a0b, both as supports. Neither as an opener: the hook bar, scroll 2 < 3; and 0 ms of quiet before the hook's

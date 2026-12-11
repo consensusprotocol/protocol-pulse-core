@@ -1,0 +1,367 @@
+[
+ {
+  "id": "7a8ea45f2404ed4394bc",
+  "spec": {
+   "moment_id": "7a8ea45f2404ed4394bc",
+   "text": "Everybody's being forced to act swiftly without taking the time to zoom out and really calibrate and discern what's going on. And in Bitcoin, you never want to rush, rush things."
+  },
+  "channel": "TFTC",
+  "video": "Bxy2JaV5SRw",
+  "published_at": "2026-12-09T15:00:12+00:00",
+  "age_h": 41.1,
+  "s": 14.2,
+  "roles": [
+   "hook",
+   "clip"
+  ],
+  "crop_group": 0,
+  "recorded_passes": 9,
+  "text": "Everybody's being forced to act swiftly without taking the time to zoom out and really calibrate and discern what's going on. And in Bitcoin, you never want to rush, rush things."
+ },
+ {
+  "id": "d74a9a0b4e3ba5fd6fac",
+  "spec": {
+   "moment_id": "173fa752a514b9049f6b",
+   "k": [
+    8,
+    10
+   ],
+   "text": "We don't know where or who Satoshi is. Satoshi's probably dead, unlike a lot of these other coins, which have active founders, which can help lead your ecosystem in a certain direction. Because Bitcoin is the most decentralized, it will probably take the longest."
+  },
+  "channel": "Altcoin Daily",
+  "video": "FWkW7jDjDlc",
+  "published_at": "2026-12-10T02:09:32+00:00",
+  "age_h": 29.9,
+  "s": 14.86,
+  "roles": [
+   "hook",
+   "clip"
+  ],
+  "crop_group": 0,
+  "recorded_passes": 6,
+  "text": "We don't know where or who Satoshi is. Satoshi's probably dead, unlike a lot of these other coins, which have active founders, which can help lead your ecosystem in a certain direction. Because Bitcoin is the most decentralized, it will probably take the longest."
+ },
+ {
+  "id": "38225670884616c06d58",
+  "spec": {
+   "moment_id": "e89540df1b1961c16ffb",
+   "k": [
+    13,
+    13
+   ],
+   "text": "Michael Saylor has been pretty clear in stating that he thinks something should be done to stop the stealing of these old coins by freezing them."
+  },
+  "channel": "Bankless",
+  "video": "oJcENOj6a4o",
+  "published_at": "2026-12-09T11:30:09+00:00",
+  "age_h": 44.6,
+  "s": 7.2,
+  "roles": [
+   "hook"
+  ],
+  "crop_group": 0,
+  "recorded_passes": 4,
+  "text": "Michael Saylor has been pretty clear in stating that he thinks something should be done to stop the stealing of these old coins by freezing them."
+ },
+ {
+  "id": "05ef110994f5768bfb99",
+  "spec": {
+   "moment_id": "05ef110994f5768bfb99",
+   "text": "Now there is a concerted effort to upgrade Bitcoin to be post quantum proof."
+  },
+  "channel": "Simply Bitcoin",
+  "video": "uJzmtGeMXzM",
+  "published_at": "2026-12-08T17:42:12+00:00",
+  "age_h": 62.4,
+  "s": 5.58,
+  "roles": [
+   "hook"
+  ],
+  "crop_group": 0,
+  "recorded_passes": 2,
+  "text": "Now there is a concerted effort to upgrade Bitcoin to be post quantum proof."
+ },
+ {
+  "id": "b2143a5a5d3efab3cbbc",
+  "spec": {
+   "moment_id": "81aebc9a240cf5e716a5",
+   "k": [
+    16,
+    19
+   ],
+   "text": "They're trying to say Bitcoin broke. You know, don't save in Bitcoin. And at the very same time, we're seeing these attacks actually hit the traditional banking infrastructure. And further, like the comment said, also this push towards maybe this Hegelian dialectic of, hey, here's a problem."
+  },
+  "channel": "Simply Bitcoin",
+  "video": "uJzmtGeMXzM",
+  "published_at": "2026-12-08T17:42:12+00:00",
+  "age_h": 62.4,
+  "s": 19.67,
+  "roles": [
+   "clip"
+  ],
+  "crop_group": 0,
+  "recorded_passes": 2,
+  "text": "They're trying to say Bitcoin broke. You know, don't save in Bitcoin. And at the very same time, we're seeing these attacks actually hit the traditional banking infrastructure. And further, like the comment said, also this push towards maybe this Hegelian dialectic of, hey, here's a problem."
+ },
+ {
+  "id": "6c251094d36433dadfa4",
+  "spec": {
+   "moment_id": "1f90adddbda2b6b64917",
+   "k": [
+    6,
+    8
+   ],
+   "text": "My perspective on the matter is that there was a lot of fear around something that I don't think people needed to be so up in arms about. to begin with. But it was very timely that we actually discovered you can transact in a quantum safe way on Bitcoin today."
+  },
+  "channel": "Altcoin Daily",
+  "video": "KCypRygDJh8",
+  "published_at": "2026-12-10T23:49:11+00:00",
+  "age_h": 8.3,
+  "s": 17.75,
+  "roles": [
+   "hook",
+   "clip"
+  ],
+  "crop_group": 0,
+  "recorded_passes": 0,
+  "text": "My perspective on the matter is that there was a lot of fear around something that I don't think people needed to be so up in arms about. to begin with. But it was very timely that we actually discovered you can transact in a quantum safe way on Bitcoin today."
+ },
+ {
+  "id": "0cf7ff96adfebc23c71a",
+  "spec": {
+   "moment_id": "47da84be481b74797071",
+   "k": [
+    0,
+    1
+   ],
+   "text": "There's been no concrete information or evidence indicating that elliptic curve cryptography is actually broken. We don't want to make an unforced error where we get scared into doing something really dramatic when the actual threat as it relates to Bitcoin is pretty modest."
+  },
+  "channel": "TFTC",
+  "video": "Bxy2JaV5SRw",
+  "published_at": "2026-12-09T15:00:12+00:00",
+  "age_h": 41.1,
+  "s": 13.7,
+  "roles": [
+   "clip"
+  ],
+  "crop_group": 0,
+  "recorded_passes": 0,
+  "text": "There's been no concrete information or evidence indicating that elliptic curve cryptography is actually broken. We don't want to make an unforced error where we get scared into doing something really dramatic when the actual threat as it relates to Bitcoin is pretty modest."
+ },
+ {
+  "id": "3873a2b780e1adb8819c",
+  "spec": {
+   "moment_id": "877c7572927e3a403922",
+   "k": [
+    12,
+    15
+   ],
+   "text": "That year, somebody using the name Satoshi Nakamoto published the Bitcoin White Paper and then wrote the first working version of the software. Satoshi Nakamoto was a pseudonym. Nobody could check ACV because there was no real name to check it against, right? The only thing we could inspect was the work."
+  },
+  "channel": "Coin Bureau",
+  "video": "dDzawJu_u3Q",
+  "published_at": "2026-12-09T14:00:04+00:00",
+  "age_h": 42.1,
+  "s": 17.26,
+  "roles": [
+   "clip"
+  ],
+  "crop_group": 0,
+  "recorded_passes": 0,
+  "text": "That year, somebody using the name Satoshi Nakamoto published the Bitcoin White Paper and then wrote the first working version of the software. Satoshi Nakamoto was a pseudonym. Nobody could check ACV because there was no real name to check it against, right? The only thing we could inspect was the work."
+ },
+ {
+  "id": "bacd6922038a316c369a",
+  "spec": {
+   "moment_id": "0bc11bbff7cc48d9bb23",
+   "k": [
+    7,
+    8
+   ],
+   "text": "It's either an opportunity for Bitcoin to put this issue to rest and to sort of survive as a concept and as a technology. Or, as you've said, you know, if it's something that cripples the confidence, because any currency, any store of value is based on confidence."
+  },
+  "channel": "Fox Business",
+  "video": "5QKiwABRRX8",
+  "published_at": "2026-12-09T16:00:07+00:00",
+  "age_h": 40.1,
+  "s": 18.59,
+  "roles": [
+   "clip"
+  ],
+  "crop_group": 1,
+  "recorded_passes": 10,
+  "text": "It's either an opportunity for Bitcoin to put this issue to rest and to sort of survive as a concept and as a technology. Or, as you've said, you know, if it's something that cripples the confidence, because any currency, any store of value is based on confidence."
+ },
+ {
+  "id": "6806e890aa1ccd116318",
+  "spec": {
+   "moment_id": "99984774f107c9d22ce0",
+   "k": [
+    16,
+    16
+   ],
+   "text": "For those Bitcoin that have been lost, the thing about quantum computing and AI being able to crack into it, mostly specifically quantum computing, is that those wallets, they have to have spent or moved that Bitcoin in some way, shape, or form."
+  },
+  "channel": "Digital Asset News",
+  "video": "7LLaIAA4qaE",
+  "published_at": "2026-12-08T21:36:23+00:00",
+  "age_h": 58.5,
+  "s": 18.11,
+  "roles": [
+   "clip"
+  ],
+  "crop_group": 1,
+  "recorded_passes": 4,
+  "text": "For those Bitcoin that have been lost, the thing about quantum computing and AI being able to crack into it, mostly specifically quantum computing, is that those wallets, they have to have spent or moved that Bitcoin in some way, shape, or form."
+ },
+ {
+  "id": "d8cccd2ea8aefb864a40",
+  "spec": {
+   "moment_id": "ad70b83dd4e0c43510fe",
+   "k": [
+    5,
+    6
+   ],
+   "text": "They're not allowing you to use the Satoshi curve. They're forcing you to use P521, which comes as a result of a recommendation that came from the NSA, I think last week, that said all 256 -bit... elliptic curves are now weak."
+  },
+  "channel": "Bitcoin Mechanic",
+  "video": "eVgiDqYMqhU",
+  "published_at": "2026-12-11T07:10:20+00:00",
+  "age_h": 0.9,
+  "s": 16.66,
+  "roles": [
+   "clip"
+  ],
+  "crop_group": 1,
+  "recorded_passes": 0,
+  "text": "They're not allowing you to use the Satoshi curve. They're forcing you to use P521, which comes as a result of a recommendation that came from the NSA, I think last week, that said all 256 -bit... elliptic curves are now weak."
+ },
+ {
+  "id": "a93b67a624f3b8510975",
+  "spec": {
+   "moment_id": "61361b19abed322f1bd2",
+   "k": [
+    8,
+    9
+   ],
+   "text": "If we want to use the Satoshi Curve, we'll use a Satoshi Curve. If it turns out to be insecure, then that's up to us to combine it with the post -Quantum Algo as well, and as long as both of them aren't insecure, we'll be fine."
+  },
+  "channel": "Bitcoin Mechanic",
+  "video": "eVgiDqYMqhU",
+  "published_at": "2026-12-11T07:10:20+00:00",
+  "age_h": 0.9,
+  "s": 13.3,
+  "roles": [
+   "clip"
+  ],
+  "crop_group": 1,
+  "recorded_passes": 0,
+  "text": "If we want to use the Satoshi Curve, we'll use a Satoshi Curve. If it turns out to be insecure, then that's up to us to combine it with the post -Quantum Algo as well, and as long as both of them aren't insecure, we'll be fine."
+ },
+ {
+  "id": "4e938cdd9294c398ba00",
+  "spec": {
+   "moment_id": "4e938cdd9294c398ba00",
+   "text": "I think once Bitcoin and the entire blockchain shows that it's much easier to update a new system without all the spaghetti, and you have the new technology versus the old. There will be a panic in the other way."
+  },
+  "channel": "Natalie Brunell",
+  "video": "tooSowbbXHs",
+  "published_at": "2026-12-10T22:50:44+00:00",
+  "age_h": 9.2,
+  "s": 13.39,
+  "roles": [
+   "clip"
+  ],
+  "crop_group": 1,
+  "recorded_passes": 0,
+  "text": "I think once Bitcoin and the entire blockchain shows that it's much easier to update a new system without all the spaghetti, and you have the new technology versus the old. There will be a panic in the other way."
+ },
+ {
+  "id": "3680755828a8980f7795",
+  "spec": {
+   "moment_id": "21d3e7d901b63661c492",
+   "k": [
+    10,
+    12
+   ],
+   "text": "I think they should stay out there. And that's a debate that goes on inside the community. And I made that decision a while ago because for my belief in Bitcoin and what I think it represents, again, I start from the end game of the traditional finance world, which is this leverage has to end."
+  },
+  "channel": "Natalie Brunell",
+  "video": "tooSowbbXHs",
+  "published_at": "2026-12-10T22:50:44+00:00",
+  "age_h": 9.2,
+  "s": 16.08,
+  "roles": [
+   "clip"
+  ],
+  "crop_group": 1,
+  "recorded_passes": 0,
+  "text": "I think they should stay out there. And that's a debate that goes on inside the community. And I made that decision a while ago because for my belief in Bitcoin and what I think it represents, again, I start from the end game of the traditional finance world, which is this leverage has to end."
+ },
+ {
+  "id": "0f0555d10c630a9567ed",
+  "spec": {
+   "moment_id": "14b9249be1d7c0816021",
+   "k": [
+    9,
+    11
+   ],
+   "text": "We have seen discussions about reallocating Satoshi's Bitcoin to miners as rewards. First of all, That's ridiculous. So you're telling me that people are actually saying themselves, you know what?"
+  },
+  "channel": "Digital Asset News",
+  "video": "7LLaIAA4qaE",
+  "published_at": "2026-12-08T21:36:23+00:00",
+  "age_h": 58.5,
+  "s": 12.21,
+  "roles": [
+   "clip"
+  ],
+  "crop_group": 1,
+  "recorded_passes": 0,
+  "text": "We have seen discussions about reallocating Satoshi's Bitcoin to miners as rewards. First of all, That's ridiculous. So you're telling me that people are actually saying themselves, you know what?"
+ },
+ {
+  "id": "339d0d6a8379a6bd2b28",
+  "spec": {
+   "moment_id": "dec30bea43d0052dadb5",
+   "k": [
+    9,
+    12
+   ],
+   "text": "It can happen very slowly over years. But you're talking about selling one million Bitcoin. And then the next thing is this, is this, who has the money to do that? And if they have the money to do that, then we probably know who that is."
+  },
+  "channel": "Digital Asset News",
+  "video": "7LLaIAA4qaE",
+  "published_at": "2026-12-08T21:36:23+00:00",
+  "age_h": 58.5,
+  "s": 15.18,
+  "roles": [
+   "clip"
+  ],
+  "crop_group": 1,
+  "recorded_passes": 0,
+  "text": "It can happen very slowly over years. But you're talking about selling one million Bitcoin. And then the next thing is this, is this, who has the money to do that? And if they have the money to do that, then we probably know who that is."
+ },
+ {
+  "id": "0747e603188f833be6ee",
+  "spec": {
+   "moment_id": "b49efa8e3c57803096a9",
+   "k": [
+    15,
+    17
+   ],
+   "text": "People have the fake misconception. It's another fake news that Satoshi has one wallet. and they're scared that eventually when quantum computers are able to break Bitcoin, which we will soft fork by then and escape out of that disaster, that quantum computers will just break into one wallet and they'll have access to 1.1 million Bitcoin."
+  },
+  "channel": "CoinTelegraph",
+  "video": "LXokzjX5NTE",
+  "published_at": "2026-12-08T17:30:13+00:00",
+  "age_h": 62.6,
+  "s": 17.54,
+  "roles": [
+   "clip"
+  ],
+  "crop_group": 1,
+  "recorded_passes": 0,
+  "text": "People have the fake misconception. It's another fake news that Satoshi has one wallet. and they're scared that eventually when quantum computers are able to break Bitcoin, which we will soft fork by then and escape out of that disaster, that quantum computers will just break into one wallet and they'll have access to 1.1 million Bitcoin."
+ }
+]
