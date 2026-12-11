@@ -76,10 +76,17 @@ FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used);
   - clip 2, Simply Bitcoin 63d4eb7f~heard: RETRACTION from google:gemini-2.5-pro;
   - the opener and clip 1 passed both families (xai:grok-4.20 and gemini-2.5-pro);
   - no alternate for clip 2's slot.
-- WHY: the lock adopted 63d4eb7f's spoken words "In the face of maybe potentially one of biggest or one of Bitcoin's
-  biggest tests". The speaker corrects himself, which is a retraction on its face. The first family refused the same
-  clip after the opener too (2ad87158 -> 63d4eb7f, 05:32 ET). TFTC 7a8ea45f's RETRACTIONs fit the same pattern
-  ("to to act", "rush, rush").
+- WHY (CORRECTED 06:30 ET; the first version of this paragraph was my guess, written as fact, and it was WRONG):
+  - I wrote that the RETRACTION pointed at 63d4eb7f's self-repair ("one of biggest or one of Bitcoin's biggest tests")
+    and that TFTC 7a8ea45f's pointed at "to to act" / "rush, rush". I had not read the verdicts' retraction fields.
+  - They quote LATER words in the source that qualify the clip:
+    - 63d4eb7f, gemini-2.5-pro (seal 207): "The speaker clarifies that the upcoming official road map is not coming
+      from Bitcoin Core per se, but rather from various Bitcoin developers."
+    - 63d4eb7f, grok (after 2ad87158, 05:32 ET): "not not an official road map coming from Bitcoin Core per se, but an
+      official road map coming from various Bitcoin developers".
+    - 7a8ea45f, grok (twice): "Granted, there could be a potential scenario where we do need to move fast, but it's
+      like how do you make the right decisions in that space?"
+  - The execution owner's order of 06:20 ET (Resolution D) was written on my wrong note.
 - MY MISS: the second family is a pair-dependent check (asked in context, one batch on the line-up), and
   m1/tools/step_a_after.py asked only the first.
   - FIXED (pp-m1 5053616da, 684feb24a): seal_step_a asks both families as the seal does. First: the opener alone under
