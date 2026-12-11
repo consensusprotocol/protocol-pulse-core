@@ -69,6 +69,23 @@ FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used);
   - "No closing line: our writers did not produce one that adds value."
   - "In the 16:9 version, the vision check doubted that a watermark is visible on the clips."
   - The 63d4eb7f clarification, as the execution owner ordered at 06:55 ET.
+  - ADDED 08:37 ET (the execution owner looked at the finals): the Simply Bitcoin clip shows a "Ledn" sponsor logo top-left
+    in the 16:9 for its whole length; the 9:16 crop removes it. No rule is changed; the report follows.
+    - THE RULES: ruling 161 (PBX, 24 Nov 07:28 ET: "If there's a sponsor banner or something flashes on the screen,
+      that's totally fine ... So long as it is not actually an ad that the entire segment is being cut from") makes
+      sponsor material that is only VISIBLE information on the pin, never a refusal and never a flag. What refuses a
+      clip for a sponsor is its WORDS or its SEGMENT: moments.ad_read_marker, the exclusion model's ad_read risk, step
+      A's AD_READ code. Ruling 93 makes a logo ("bug") that sits whole in the 16:9 and wholly out of the 9:16 eligible,
+      sealed as a "burned_in" flag.
+    - ASKED, AND WHAT IT ANSWERED (the visual check, qwen3.8-27b, confirmed by grok-4.7 vision; every seal and bank
+      record of 63d4eb7f the same):
+      - question 4 (burned-in items) listed it as a channel "bug" with its text misread as "Loot", in every frame,
+        whole in the 16:9, "out" of the 9:16, not covering the speaker;
+      - question 5 (advertising: "an advertiser's name or logo shown AS AN AD ... IF YOU ARE UNSURE ... LIST IT")
+        answered NO advertising. It did not recognise the logo as a sponsor's.
+      - The exclusion check judges words and segments, not pictures; it kept the clip.
+    - WHY THE OWNER'S CARD DID NOT SHOW IT: the flag was sealed on the pin's visual gate, as status PASS with flags. The
+      pin's review_flags take only rows marked FLAGGED (ruling 137), so the logo never reached the END card.
 - TELEGRAM: the finals and review messages 70710-70714; the paste-ready caption 70715; the first comment 70716; the
   trial listing 70717; the END card 70718. Each carries the hand-route label: "Not counted toward the three autonomous
   episodes. FOR OWNER REVIEW (pp-m1 / m1-release). Not published anywhere."
