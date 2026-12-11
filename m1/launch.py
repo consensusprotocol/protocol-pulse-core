@@ -145,7 +145,11 @@ def ytdlp_shim(p, write=True):
     release's own downloader passes the cookies and was not refused). RUN/bin holds `yt-dlp`, first on the build
     stage's PATH: it runs the private downloader by its explicit path with a FRESH copy of the cookies for each call
     (yt-dlp writes its cookie jar back into that call's own copy: never into the live tree, never into a file another
-    call reads). -> the folder."""
+    call reads). THE COOKIE SESSION REFUSED (11 Dec 2026, from about 03:15 ET): with the cookies every media URL
+    answered HTTP 403 (the checks' 480p sheet, their audio windows, the lock service's every route, the render's own
+    137+140), a fresh copy of the live cookies the same, and the same calls WITHOUT cookies downloaded: a call that
+    fails with the cookies is made ONCE more without any (the shim's and the caller's own --cookies removed); the
+    cookies stay first, as build 178 needs. -> the folder."""
     d = os.path.join(p["run"], "bin")
     if not write:
         return d
@@ -155,9 +159,16 @@ def ytdlp_shim(p, write=True):
     if have:
         shutil.copyfile(LIVE_COOKIES, ck)
         os.chmod(ck, 0o600)
+    exe_q = shlex.quote(YTDLP_PRIVATE)
+    without = ("skip=0\nfor a in \"$@\"; do\n  shift\n  if [ $skip -eq 1 ]; then skip=0; continue; fi\n"
+               "  case \"$a\" in --cookies) skip=1; continue;; --cookies=*) continue;; esac\n"
+               "  set -- \"$@\" \"$a\"\ndone\n")
     body = ("#!/bin/sh\n" + ("ck=$(mktemp)\n" f"cp {shlex.quote(ck)} \"$ck\"\n"
-                             f"{shlex.quote(YTDLP_PRIVATE)} --cookies \"$ck\" \"$@\"\nrc=$?\nrm -f \"$ck\"\nexit $rc\n"
-                             if have else f"exec {shlex.quote(YTDLP_PRIVATE)} \"$@\"\n"))
+                             f"{exe_q} --cookies \"$ck\" \"$@\"\nrc=$?\nrm -f \"$ck\"\n"
+                             "[ $rc -eq 0 ] && exit 0\n"
+                             "echo \"yt-dlp (the run's shim): exit $rc with the cookies; the same call once without "
+                             "them\" >&2\n" + without + f"exec {exe_q} \"$@\"\n"
+                             if have else f"exec {exe_q} \"$@\"\n"))
     exe = os.path.join(d, "yt-dlp")
     with open(exe + ".tmp", "w") as f:
         f.write(body)
