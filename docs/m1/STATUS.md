@@ -1,4 +1,4 @@
-FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used); hand build 210 (NOT counted) SEALED (503585744d9b4810) and its render HELD on a source download (YouTube's intermittent bot check); build 211 (NOT counted) renders that sealed pin right after this commit (written 07:26 ET) with the downloader's new retries; the day $3.0693 of $5.00, room $1.9307 (the render needs $0.60); the D20261209 ledger stays STOPPED (only the owner clears it)
+FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used); the HAND ROUTE (NOT counted toward the three) DELIVERED build 211 for the owner's review at 08:15 ET: 'A quantum upgrade Bitcoin holders can choose' (Swan Bitcoin, Bankless, Simply Bitcoin; 54 s; Telegram 70710-70718); the day $3.0693 of $5.00, room $1.9307; stories not back (episode attempt 14 cannot run today under rule G); the D20261209 ledger stays STOPPED (only the owner clears it)
 ## HANDOFF NOW (updated 06:05 ET 11 Dec; read this first. The full HANDOFF of 02:53 ET is further down)
 - THE ORDER IN FORCE: the execution owner's of 11 Dec 03:00 ET. Change how we spend, never what checks decide.
   - Items 3 and 4 are done.
@@ -32,6 +32,38 @@ FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used);
   `launch.py start` does not rewrite the shim; a launch does.
 - MONEY: the day D20261210 stands at $2.8242 of $5.00. Keep $1.20 for a seal and its render (rule G). The D20261209
   ledger stays STOPPED: the owner's step only.
+
+## BUILD 211: DELIVERED FOR THE OWNER'S REVIEW (07:26:45-08:15:20 ET; the hand route, NOT counted toward the three)
+- Build 210's sealed pin (503585744d9b4810) rendered, with no new build. The render took 2867 s and acquired all
+  three sources, EBP-lyQUSTk included, with the downloader's retries.
+- VERDICT: CANDIDATE FOR HUMAN REVIEW WITH FLAGS | RELEASE STATE: HOLD_FOR_HUMAN_APPROVAL. Nothing is published
+  anywhere.
+- THE VIDEO: "A quantum upgrade Bitcoin holders can choose", 54 s, both formats (16:9 and 9:16). Assembled only from
+  the bank:
+  - Swan Bitcoin 2ad87158;
+  - Bankless 365a9543;
+  - Simply Bitcoin 63d4eb7f.
+- Caption: "Bitcoin developers expect to publish a post quantum proposal in about a month, and using the new signature
+  scheme is your choice." First comment: "credits: @Swan_Bitcoin @Bankless @SimplyBitcoin".
+- REVIEW FLAGS (the END card):
+  - "This video runs 54 seconds, shorter than usual."
+  - "No closing line: our writers did not produce one that adds value."
+  - "In the 16:9 version, the vision check doubted that a watermark is visible on the clips."
+  - The 63d4eb7f clarification, as the execution owner ordered at 06:55 ET.
+- TELEGRAM: the finals and review messages 70710-70714; the paste-ready caption 70715; the first comment 70716; the
+  trial listing 70717; the END card 70718. Each carries the hand-route label: "Not counted toward the three autonomous
+  episodes. FOR OWNER REVIEW (pp-m1 / m1-release). Not published anywhere."
+- THE MONEY:
+  - nothing more on the capped ledger (no voice: no closing line);
+  - the day $3.0693 of $5.00, room $1.9307;
+  - the hand route's builds 207-211 cost $0.2314;
+  - the bank $0.6310; the pair checks $0.3348.
+- EPISODE ATTEMPT 14 (the order of 06:20 ET: "with stories back, state ... whether the episode mode (attempt 14) can run
+  today under rule G or runs right after 21:10 ET"):
+  - Stories are NOT back: no cut of the pool reads through 06:30 ET sits in any story. The story builder still waits
+    on the owner's word about its key, which is not ours to touch.
+  - Rule G needs $2.45 of room for an episode; the day has $1.9307. So attempt 14 CANNOT run today.
+  - It runs right after 21:10 ET (the new spend day's $5.00), if the stories are back by then.
 
 ## BUILD 210 SEALED, ITS RENDER HELD; BUILD 211 RENDERS THE PIN (written 07:26 ET, before 211 starts; NOT counted)
 - BUILD 210 (07:12:47-07:20:11 ET): SEALED, 503585744d9b4810.
