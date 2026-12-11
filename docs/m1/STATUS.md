@@ -1,4 +1,4 @@
-FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used); the bank (13 clips) cannot make a line-up whose every answer passes from the pool as it stands (no new video since 04:24 ET); as the order says: a free pool check every 30 min and the bank on new videos, never a seal on unscreened clips; the day $2.8242 of $5.00, room $2.1758 ($1.20 kept for a seal and render); the D20261209 ledger stays STOPPED (only the owner clears it)
+FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used); the hand route's build 208 (NOT counted toward the three) launches right after this commit (written 07:25 ET): build 207's line-up (Swan 2ad87158 -> Bankless 365a9543 -> Simply Bitcoin 63d4eb7f), its one refusal passed by the execution owner's narrow ruling on 63d4eb7f (06:55 ET, ruling 10c9afad2ac3), our words carrying its clarification; step A both families PASS, the blind verdict 5/4; the day $2.8600 of $5.00, room $2.1400 (rule G needs $1.20); the D20261209 ledger stays STOPPED (only the owner clears it)
 ## HANDOFF NOW (updated 06:05 ET 11 Dec; read this first. The full HANDOFF of 02:53 ET is further down)
 - THE ORDER IN FORCE: the execution owner's of 11 Dec 03:00 ET. Change how we spend, never what checks decide.
   - Items 3 and 4 are done.
@@ -32,6 +32,50 @@ FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used);
   `launch.py start` does not rewrite the shim; a launch does.
 - MONEY: the day D20261210 stands at $2.8242 of $5.00. Keep $1.20 for a seal and its render (rule G). The D20261209
   ledger stays STOPPED: the owner's step only.
+
+## BUILD 208: BUILD 207's LINE-UP RELAUNCHED (stated 07:25 ET, before it starts; NOT counted toward the three)
+- THE EXECUTION OWNER'S DECISION (06:55 ET, verbatim in docs/m1/OWNER_RULES_2026-12-11.md):
+  - (a) a NARROW RULING on Simply Bitcoin 63d4eb7f only: the later sentence "is not coming from Bitcoin Core per se, but
+    rather from various Bitcoin developers" is an elaboration, not a retraction;
+  - (b) our own words carry the clarification;
+  - (c) TFTC 7a8ea45f stays refused;
+  - then relaunch 207's line-up; Resolution D (pure disfluencies) afterwards, lower priority.
+- THE RULING (pp-m1 f8e0df503; ruling 10c9afad2ac3; m1/owner_rulings.by_ruling_63d4):
+  - Like ruling A, in step A's first family (any role) and its second family; the pair tool mirrors the seal.
+  - That clip only, RETRACTION the only code, and the retraction field holding exactly the recorded clarification.
+  - PASS_BY_EXECUTION_OWNER_RULING_63D4 and the raw words in the records; an amendment in the seal's record.
+  - Its sentence goes into the delivery's review flags (m1/episode.ruling_flags).
+  - Tests: tests/m1/test_m1_ruling_63d4.py (11, on the real recorded verdicts and synthetic real changes). tests/m1:
+    342 pass.
+  - Mutations: R1, R3, R4 killed; R2 and R5 equivalent alone and killed together
+    (docs/m1/rulings_20261211/mutations_63d4.json).
+- THE PROOF, with the real router (07:2x ET):
+  - Step A, both families, as the seal asks them, on 2ad87158 -> 365a9543 -> 63d4eb7f: PASS, every answer served from
+    the record ($0.0000). 63d4eb7f's second-family RETRACTION passes by the ruling.
+  - TFTC 7a8ea45f's two recorded refusals stay refused.
+- NO RESERVE: the reordered line-up 2ad87158 -> 63d4eb7f -> 365a9543 ($0.0358) passes the first family (the ruling).
+  - Its second family refuses 63d4eb7f in a NEW wording of the same clarification: "clarifies that the upcoming
+    official proposal is not an official roadmap from Bitcoin Core per se, but an official roadmap from various Bitcoin
+    developers".
+  - Its words "roadmap" and "proposal" are outside the ruling's recorded words, so it fails closed.
+  - FOR THE EXECUTION OWNER: widening the ruling to that paraphrase is yours to decide.
+- THE LINES (condition (b): no "official" in our voice; the proposal is from Bitcoin developers). House style clean.
+  - Closing: "Bitcoin developers expect to publish a post-quantum proposal in about a month, and using the new
+    signature scheme is optional." (the execution owner's own example, 20 words, 62.73 s).
+  - Rewrites: "Bitcoin developers are building quantum protection as an option, so holders storing coins for a decade can
+    leave them untouched."; "The quantum fix Bitcoin developers are building is an option for each holder, not an
+    order to upgrade."
+  - Title: "An optional quantum upgrade from Bitcoin developers".
+  - Caption: "bitcoin developers expect to publish a post quantum proposal in about a month, and using the new signature
+    scheme is your choice."
+  - Runtime 61.9-62.7 s; 63.9-66.1 s with an alternate.
+  - The blind verdict (5/4, clips alone) is unaffected by the lines.
+- THE MONEY: the day $2.8600 of $5.00, room $2.1400. Rule G needs $1.20.
+- Records: docs/m1/hand_20261211/b208/.
+- THE LAUNCH: cd /home/ultron/worktrees/pp-m1 && python3 -B m1/launch.py hand --build-no 208 --manifest
+  /home/ultron/pp_m1_out/inputs/hand_20261211/MANIFEST_HAND_208_main.json --window-h 72 --deadline-s 10800
+  --ceiling-usd 5.00 --owner-order "PBX 10 Dec 2026 07:43 ET: ..." --telegram
+- No commits in pp-m1 while it runs.
 
 ## WAITING FOR NEW VIDEOS (06:00 ET)
 - THE POOL at 05:47 ET (free): 825 moments, 4331 cuts. No video new since the 04:24 read.

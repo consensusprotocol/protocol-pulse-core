@@ -1,0 +1,8 @@
+{"ruling": "the execution owner's narrow ruling on 63d4eb7f (11 Dec 2026 06:55 ET)", "tests": "tests/m1/test_m1_ruling_63d4.py",
+ "mutations": [
+  {"id": "R1", "what": "any clip (the cut check removed)", "result": "KILLED (2 failed)"},
+  {"id": "R2", "what": "other codes beside RETRACTION let through the first guard", "result": "EQUIVALENT alone (the ruled copy's re-check refuses the same verdicts); KILLED with R5"},
+  {"id": "R3", "what": "any word beside the clarification (a number, a negation, a withdrawal)", "result": "KILLED (1 failed)"},
+  {"id": "R4", "what": "the clarification itself not required", "result": "KILLED (1 failed)"},
+  {"id": "R5", "what": "the ruled copy not re-checked", "result": "EQUIVALENT alone (the first guard refuses the same verdicts); KILLED with R2"},
+  {"id": "R2+R5", "what": "both code guards removed", "result": "KILLED (1 failed)"}]}

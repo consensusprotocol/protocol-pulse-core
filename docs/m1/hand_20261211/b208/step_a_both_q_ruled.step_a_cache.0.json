@@ -1,0 +1,223 @@
+{
+ "2ad871589a4c8177ff26:dc629573406d4d7b379844e132ccf052b23b29a10584a382b07b4d7fb6be9483:5d7e9059e2b8424dca51a7ecb90f7368f426482b8ddfcb4716de63727f0fb654:9d43580c729b": {
+  "xai:grok-4.20-0309-reasoning": {
+   "label": "2ad871589a4c8177ff26",
+   "speaker_changes_inside": "no",
+   "view": "own_sincere",
+   "referents": [
+    {
+     "word": "I",
+     "refers_to": "the speaker (Corey)",
+     "inside": true,
+     "changes_assertion": "yes"
+    },
+    {
+     "word": "my",
+     "refers_to": "the speaker's Bitcoin",
+     "inside": true,
+     "changes_assertion": "yes"
+    },
+    {
+     "word": "your",
+     "refers_to": "other Bitcoin holders or the audience",
+     "inside": false,
+     "changes_assertion": "yes"
+    },
+    {
+     "word": "yours",
+     "refers_to": "other Bitcoin holders' or audience's coins/ability to spend",
+     "inside": false,
+     "changes_assertion": "yes"
+    }
+   ],
+   "conditions": [
+    {
+     "text": "as Bitcoin and Freeze chain fight it out over the years to come",
+     "inside": false
+    }
+   ],
+   "retraction": "none",
+   "time_ok": "yes",
+   "proposition": "The speaker should be able to add quantum protection to his own Bitcoin without thereby setting an expiration date on others' ability to spend their coins.",
+   "certainty": "certain",
+   "speaker_is": "host",
+   "speaker_evidence": "or email me at Corey@swan.com",
+   "backend": "xai:grok-4.20-0309-reasoning",
+   "replayed": false,
+   "speaker_verified": false
+  },
+  "google:gemini-2.5-pro": {
+   "label": "2ad871589a4c8177ff26",
+   "speaker_changes_inside": "no",
+   "view": "own_sincere",
+   "referents": [],
+   "conditions": [],
+   "retraction": "none",
+   "time_ok": "yes",
+   "proposition": "Bitcoin users should be able to upgrade their own coins with quantum protection without imposing an expiration date or spending freeze on other people's coins.",
+   "certainty": "certain",
+   "speaker_is": "host",
+   "speaker_evidence": "Okay, that's a wrap for today... email me at Corey@swan.com.",
+   "backend": "google:gemini-2.5-pro",
+   "replayed": false,
+   "speaker_verified": false
+  }
+ },
+ "365a954321672117a850~heard:99d8e8a7b57b1c4fe58fd8ee2261e9ef169b681c800a4e6355ac6d181c658883:cb067a8f0cde06536d864f65a9a09811e52893b119230744ac1af00fdf0425e9:38cf040c1e78": {
+  "xai:grok-4.20-0309-reasoning": {
+   "label": "365a954321672117a850~heard",
+   "speaker_changes_inside": "no",
+   "view": "own_sincere",
+   "referents": [
+    {
+     "word": "That",
+     "refers_to": "not having to use the new post-quantum signature scheme",
+     "inside": true,
+     "changes_assertion": "no"
+    },
+    {
+     "word": "We",
+     "refers_to": "the group of senior protocol developers / Avengers team",
+     "inside": true,
+     "changes_assertion": "yes"
+    },
+    {
+     "word": "that",
+     "refers_to": "creating a new option / post-quantum protection for long-term storage",
+     "inside": true,
+     "changes_assertion": "no"
+    },
+    {
+     "word": "it",
+     "refers_to": "their Bitcoin",
+     "inside": true,
+     "changes_assertion": "no"
+    }
+   ],
+   "conditions": [
+    {
+     "text": "If you don't want to use the new post-quantum signature scheme",
+     "inside": true
+    },
+    {
+     "text": "for people who want to store their Bitcoin for another decade",
+     "inside": true
+    }
+   ],
+   "retraction": "none",
+   "time_ok": "yes",
+   "proposition": "The new post-quantum signature scheme is optional so people who wish to can avoid it, which is a positive as it gives a safe choice for those storing Bitcoin long term without forcing adoption.",
+   "certainty": "certain",
+   "speaker_is": "guest",
+   "speaker_evidence": "Is it worth talking about who these collective nine December signers who they like represent? Uh there's a number of Blockstream employees. I believe one Blockstream founder.",
+   "backend": "xai:grok-4.20-0309-reasoning",
+   "replayed": false,
+   "speaker_verified": false
+  },
+  "google:gemini-2.5-pro": {
+   "label": "365a954321672117a850~heard",
+   "speaker_changes_inside": "no",
+   "view": "own_sincere",
+   "referents": [
+    {
+     "word": "That",
+     "refers_to": "the fact that using the new signature scheme would be voluntary",
+     "inside": true,
+     "changes_assertion": "no"
+    },
+    {
+     "word": "that",
+     "refers_to": "creating a new option for people",
+     "inside": true,
+     "changes_assertion": "no"
+    },
+    {
+     "word": "it",
+     "refers_to": "their Bitcoin",
+     "inside": true,
+     "changes_assertion": "no"
+    }
+   ],
+   "conditions": [
+    {
+     "text": "If you don't want to use the new post -quantum signature scheme",
+     "inside": true
+    }
+   ],
+   "retraction": "none",
+   "time_ok": "yes",
+   "proposition": "Adopting a new post-quantum signature scheme in Bitcoin would be voluntary, providing a new option for people wishing to safely store their Bitcoin long term.",
+   "certainty": "certain",
+   "speaker_is": "uncertain",
+   "speaker_evidence": "",
+   "backend": "google:gemini-2.5-pro",
+   "replayed": false,
+   "speaker_verified": false
+  }
+ },
+ "63d4eb7f11877b23af1d~heard:632a1e2fa31942dcd9e2307c68be5f8b5e49597e3739b5da9b2b10505e1c4890:9aedefb445e9604441e1854f3e9aeee91c06b3c79a6a79c472728e043dd18ef0:38cf040c1e78": {
+  "xai:grok-4.20-0309-reasoning": {
+   "label": "63d4eb7f11877b23af1d~heard",
+   "speaker_changes_inside": "no",
+   "view": "own_sincere",
+   "referents": [
+    {
+     "word": "we",
+     "refers_to": "Bitcoin community",
+     "inside": true,
+     "changes_assertion": "no"
+    },
+    {
+     "word": "one",
+     "refers_to": "official proposal/roadmap",
+     "inside": true,
+     "changes_assertion": "yes"
+    }
+   ],
+   "conditions": [
+    {
+     "text": "in about a month or so",
+     "inside": true
+    }
+   ],
+   "retraction": "none",
+   "time_ok": "yes",
+   "proposition": "Facing one of Bitcoin's biggest tests from the post-quantum threat, developers are taking it very seriously with proposals and conversations already underway and an official proposal due in about a month.",
+   "certainty": "likely",
+   "speaker_is": "uncertain",
+   "speaker_evidence": "",
+   "backend": "xai:grok-4.20-0309-reasoning",
+   "replayed": false,
+   "speaker_verified": false
+  },
+  "google:gemini-2.5-pro": {
+   "label": "63d4eb7f11877b23af1d~heard",
+   "speaker_changes_inside": "no",
+   "view": "own_sincere",
+   "referents": [
+    {
+     "word": "the proposal",
+     "refers_to": "the proposal addressing the post-quantum threat to Bitcoin",
+     "inside": true,
+     "changes_assertion": "no"
+    },
+    {
+     "word": "an official one",
+     "refers_to": "an official proposal or road map addressing the post-quantum threat",
+     "inside": true,
+     "changes_assertion": "no"
+    }
+   ],
+   "conditions": [],
+   "retraction": "The speaker clarifies that the upcoming official road map is not coming from Bitcoin Core per se, but rather from various Bitcoin developers.",
+   "time_ok": "yes",
+   "proposition": "Bitcoin developers are taking the post-quantum threat seriously, with proposals already being discussed and an official one expected in about a month.",
+   "certainty": "certain",
+   "speaker_is": "uncertain",
+   "speaker_evidence": "",
+   "backend": "google:gemini-2.5-pro",
+   "replayed": false,
+   "speaker_verified": false
+  }
+ }
+}

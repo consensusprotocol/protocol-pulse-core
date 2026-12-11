@@ -199,7 +199,8 @@ def main(argv=None):
                         after_words={m["moment_id"]: m["preceding"].get("text") for m in asks(heard)}))
         for row in r["first"]:
             print(f"{lu}: first family  {str(row['after'] or '(alone)')[:8]:8} -> {row['cut'][:8]}: {row['decision']}; "
-                  f"codes {row['fails']}{'; by ruling A' if row['ruled'] else ''}; {str(row['proposition'])[:120]!r}",
+                  f"codes {row['fails']}{'; by ' + str(row['ruled'].get('why'))[:70] if row['ruled'] else ''}; "
+                  f"{str(row['proposition'])[:120]!r}",
                   flush=True)
         for row in r["second"] or []:
             print(f"{lu}: second family {row['cut'][:8]}: {row['decision']}; codes {row['fails']}"
