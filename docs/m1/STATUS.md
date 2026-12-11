@@ -1,4 +1,4 @@
-FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used); hand build 208 (NOT counted) passed 63d4eb7f by the narrow ruling and was refused at the lines (the value check refused the 3 closing lines; fidelity refused the title alone, $0.0792); build 209 (NOT counted) launches right after this commit (written 07:07 ET): the same line-up and words, a new title carrying one attributed claim; the day $2.9392 of $5.00, room $2.0608 (rule G needs $1.20); the D20261209 ledger stays STOPPED (only the owner clears it)
+FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used); hand build 209 (NOT counted) was refused at the context gate (FALSE_RELATION from its title, $0.0462); build 210 (NOT counted) launches right after this commit (written 07:12 ET): the same line-up and words with the execution owner's 06:20 ET title; the day $2.9854 of $5.00, room $2.0146 (rule G needs $1.20); the D20261209 ledger stays STOPPED (only the owner clears it)
 ## HANDOFF NOW (updated 06:05 ET 11 Dec; read this first. The full HANDOFF of 02:53 ET is further down)
 - THE ORDER IN FORCE: the execution owner's of 11 Dec 03:00 ET. Change how we spend, never what checks decide.
   - Items 3 and 4 are done.
@@ -32,6 +32,23 @@ FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used);
   `launch.py start` does not rewrite the shim; a launch does.
 - MONEY: the day D20261210 stands at $2.8242 of $5.00. Keep $1.20 for a seal and its render (rule G). The D20261209
   ledger stays STOPPED: the owner's step only.
+
+## BUILD 209: THE OUTCOME, AND BUILD 210 (written 07:12 ET, before 210 starts; NOT counted toward the three)
+- BUILD 209 (07:08:15-07:11:27 ET): EDITORIAL ABSTENTION at the context gate. $0.0462 in the run. Telegram END 70705.
+  - The value check again refused the three closing lines (from the record), so the video had no closing line.
+  - FIDELITY PASSED the new title "Bitcoin developers expect a quantum proposal soon".
+  - THE CONTEXT GATE refused it: FALSE_RELATION on hook+clip_01, "the package makes them look agreeing; they are not
+    one conversation". The title groups the Swan and Bankless speakers as "Bitcoin developers" who expect. In 208, with
+    the same caption and clips, the context gate passed.
+- BUILD 210: the title the execution owner named at 06:20 ET, "A quantum upgrade Bitcoin holders can choose".
+  - One claim (365a9543: the new scheme is optional), grouping no speakers, with no "official".
+  - The attribution to Bitcoin developers stays in the CAPTION, which passed fidelity and the context gate in 208.
+  - The clarification is in the delivery's review flags.
+  - For the owner's review: no attributed title has passed (one failed fidelity, one the context gate), so condition
+    (b)'s attribution is carried by the caption and the flags, not the title.
+- THE MONEY: the day $2.9854 of $5.00, room $2.0146. Rule G needs $1.20.
+- Records: docs/m1/hand_20261211/b210/.
+- THE LAUNCH: as build 209's, with --build-no 210 --manifest .../MANIFEST_HAND_210_main.json.
 
 ## BUILD 208: THE OUTCOME, AND BUILD 209 (written 07:07 ET, before 209 starts; NOT counted toward the three)
 - BUILD 208 (06:59:38-07:05:14 ET): EDITORIAL ABSTENTION at the lines. $0.0792 in the run. Telegram END 70703.
