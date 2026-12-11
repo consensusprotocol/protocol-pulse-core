@@ -208,16 +208,22 @@ def step_a_rule(after):
     return hashlib.sha256((CI.STEP_A_SUPPORT if after else CI.STEP_A).encode()).hexdigest()[:12]
 
 
-def _scoped(entry, after, pred_text, pred_sha, rule):
+def _scoped(entry, after, pred_text, pred_sha, rule, ruling_a=None):
     """A.2: one refusal with its predecessor and rule version -> the entry, or None when it refuses nothing now: an
     "after" refusal whose predecessor words are unknown (unmeasured for that pair, never refused), or a step-A verdict
-    asked under a template version that is no longer the one asked (a stale rule: unmeasured)."""
+    asked under a template version that is no longer the one asked (a stale rule: unmeasured). THE OWNER'S RULING A
+    (PBX, 11 Dec 2026 00:55 ET, m1/owner_rulings): an opener refused ALONE only for a referent or a condition outside
+    (scope "opener"), judged before the ruling (its record carries no ruling_a), refuses nothing now: unmeasured, asked
+    again under the ruling. Every other refusal stands as before."""
     from m1 import editor as ED
+    from m1 import owner_rulings as OR
     sc = entry["scope"]
     if entry.get("check") == "step A, first family" and rule:
         now = step_a_rule(after)
         if now and rule != now:
             return None
+    if entry.get("check") == "step A, first family" and not after and sc == "opener" and ruling_a != OR.RULING_A_ID:
+        return None
     if sc == "after":
         pred = pred_sha or ED.words_sha(pred_text)
         if not pred:
@@ -267,7 +273,7 @@ def refusals_of(d):
                          "check": chk, "why": why, "at": at, "seal": os.path.basename(d),
                          "role": "opener" if str(key).startswith("0.") else "clip",
                          "scope": scope_of(chk, why, after)}, after, text_of(after), a.get("after_words"),
-                        a.get("rule"))
+                        a.get("rule"), a.get("ruling_a"))
             if e:
                 out.append(e)
     for x in out:                                           # a lock hold's source and words from the candidate's spec
@@ -289,7 +295,7 @@ def refusals_of(d):
                          "why": x.get("why"), "at": at, "seal": os.path.basename(d),
                          "role": "opener" if str(key).startswith("0.") else "clip",
                          "scope": scope_of(x.get("stage"), x.get("why"), after)}, after, text_of(after),
-                        x.get("step_a_after_words"), x.get("step_a_rule"))
+                        x.get("step_a_after_words"), x.get("step_a_rule"), x.get("step_a_ruling_a"))
             if e:
                 out.append(e)
     return out

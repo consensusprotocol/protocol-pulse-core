@@ -95,11 +95,21 @@ class TheScope(unittest.TestCase):
             self.assertEqual([(x["cut"], x["scope"]) for x in got], [("B", "any")], checks)
 
     def test_an_opener_only_refusal_refuses_the_exact_cut_as_an_opener_only(self):
+        from m1 import owner_rulings as OR                              # judged under the owner's ruling A (11 Dec)
         d = self.seal("seal_1", {"0.0": cand("B", "FAIL", B_TEXT, step_a_first={"backend": "g",
-                                                                                 "fails": ["REFERENT_OUTSIDE"]})})
+                                                                                 "fails": ["REFERENT_OUTSIDE"],
+                                                                                 "ruling_a": OR.RULING_A_ID})})
         idx = self.index_of(d)
         self.assertTrue(ED.is_refused(B, idx, "opener"))
         self.assertFalse(ED.lineup_refused([A, B, X], idx))         # as a support: asked after its predecessor
+
+    def test_an_opener_only_refusal_from_before_the_owners_ruling_a_is_asked_again(self):
+        d = self.seal("seal_1", {"0.0": cand("B", "FAIL", B_TEXT, step_a_first={"backend": "g",
+                                                                                 "fails": ["REFERENT_OUTSIDE"]})})
+        self.assertFalse(ED.is_refused(B, self.index_of(d), "opener"))   # no ruling_a: unmeasured, asked again
+        d2 = self.seal("seal_2", {"0.0": cand("B", "FAIL", B_TEXT, step_a_first={"backend": "g", "fails": [
+            "NOT_OWN_SINCERE", "REFERENT_OUTSIDE"]})})
+        self.assertTrue(ED.is_refused(B, self.index_of(d2), "opener"))   # another code: refused as ever, any role
 
     def test_a_refusal_under_another_step_a_template_is_not_applied(self):
         now = EP.step_a_rule("A")

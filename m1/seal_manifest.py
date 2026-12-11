@@ -160,6 +160,24 @@ def lock_groups(hooks, clips, span):
     return out, left
 
 
+def owner_rulings():
+    """m1/owner_rulings (THE OWNER'S RULING A, PBX 11 Dec 2026 00:55 ET), importable when the seal runs as a script."""
+    if REPO not in sys.path:
+        sys.path.insert(0, REPO)
+    from m1 import owner_rulings as OR
+    return OR
+
+
+def opener_ruling_a(m, a, f):
+    """THE OWNER'S RULING A on the OPENER judged alone (the caller asks it only there) -> (a, f, ruled) where ruled is
+    {"why", "raw_fails"} when the verdict passes by the ruling (a: the ruled copy, f: []), else None (a, f unchanged)."""
+    OR = owner_rulings()
+    got = OR.opener_by_ruling_a(m, a) if (isinstance(a, dict) and f) else None
+    if not got:
+        return a, f, None
+    return got[1], [], {"why": got[0], "raw_fails": list(f)}
+
+
 def words_sha(text):
     """editor.words_sha (one definition): the predecessor's words as a refusal in context is keyed (A.2)."""
     if REPO not in sys.path:
@@ -498,6 +516,7 @@ class Run:
         self.settled = {}                       # moment id -> its second-listen record as the lock settled it
         self.a_first, self.a_two = {}, {}
         self.ruled = {}                       # the owner's ruling of 2 Dec 18:25 ET: {moment id: both verdicts, why}
+        self.ruled_a = {}                     # the owner's ruling A of 11 Dec 00:55 ET: {moment id: {family, why, ...}}
         self.clip_rec = {}                      # moment id -> {"status", "checks", "moment"}
         self.rec = {"rounds": [], "amendments": [], "candidates": {}, "lock": [], "lineups": [], "lines": [],
                     "seal": None}
@@ -564,6 +583,13 @@ class Run:
                                   "after": (m.get("preceding") or {}).get("of"),
                                   "after_words": words_sha((m.get("preceding") or {}).get("text")),
                                   "rule": step_a_rule(m)}
+        if role == "hook" and not (m.get("preceding") or {}).get("text") and a is not None:
+            checks["step_a_first"]["ruling_a"] = owner_rulings().RULING_A_ID      # judged under the owner's ruling A
+            a, f, ruled = opener_ruling_a(m, a, f)
+            if ruled:
+                checks["step_a_first"].update(fails=[], verdict=owner_rulings().PASS_BY_RULING, **ruled)
+                self.ruled_a[mid] = dict(ruled, family="first", label="hook", backend=a.get("backend"))
+                self.say(f"  hook {mid}: {ruled['why']}")
         if a is None or f:
             return done(UNMEASURED if (a is None or PK.is_held(f)) else FAIL)
         self.a_first[mid] = a
@@ -688,7 +714,14 @@ class Run:
             a_by, fails, _, _ = PK.prescreen(self.router, [m], self.sources, self.ctx, self.wv, self.wf, store=None,
                                              log=self.say, cache=self.caches["step_a"], kind="step_a_first",
                                              **PK.first_bounds(self.router))
-            return k, a_by.get(m["moment_id"]), fails.get(m["moment_id"])
+            a, f = a_by.get(m["moment_id"]), fails.get(m["moment_id"])
+            if i == 0 and a is not None:             # THE OWNER'S RULING A: the opener judged alone
+                out[k]["step_a_ruling_a"] = owner_rulings().RULING_A_ID
+                a, f, ruled = opener_ruling_a(m, a, f)
+                if ruled:
+                    out[k].update(step_a_verdict=owner_rulings().PASS_BY_RULING, step_a_raw_fails=ruled["raw_fails"],
+                                  step_a_ruling_why=ruled["why"])
+            return k, a, f
         with ThreadPoolExecutor(max_workers=max(1, min(8, len(heard)))) as ex:
             for k, a, f in ex.map(step_a, list(heard)):
                 if a == "no predecessor":
@@ -926,6 +959,16 @@ class Run:
                                    "why": why, "ruling": OWNER_RULING_1825, "refused_by": f2.pop(mid),
                                    "first": self.a_first.get(mid), "second": second}
                 self.say(f"  {labels[i]}: {why}")
+        if segs and segs[0]["moment_id"] not in two and f2.get(segs[0]["moment_id"]) and \
+                not set(f2[segs[0]["moment_id"]]) - owner_rulings().CODES:   # THE OWNER'S RULING A: the opener alone
+            mid = segs[0]["moment_id"]
+            second = self.second_raw(mid)
+            second2, f_2, ruled = opener_ruling_a(segs[0], second, list(f2[mid]))
+            if ruled and isinstance(self.a_first.get(mid), dict):
+                two[mid] = [self.a_first[mid], second2]
+                self.ruled_a[mid] = dict(ruled, family="second", label=labels[0], backend=(second or {}).get("backend"),
+                                         refused_by=f2.pop(mid))
+                self.say(f"  {labels[0]}: {ruled['why']}")
         self.rec["second_family"] = {"pass": {k: [x.get("backend") for x in v] for k, v in two.items()},
                                      "fail": f2}
         bad = [i for i, m in enumerate(segs) if m["moment_id"] not in two]
@@ -1154,6 +1197,14 @@ class Run:
             self.rec["amendments"].append({"kind": "step A's second family overruled by the owner's ruling (PBX, 2 Dec "
                                                    "2026 18:25 ET): a conditional the speaker asserts",
                                            "clips": {mid: r["why"] for mid, r in self.ruled.items()}})
+        if self.ruled_a and any(sg["moment_id"] in self.ruled_a for sg in pk["segments"]):
+            OR = owner_rulings()
+            got = {mid: r for mid, r in self.ruled_a.items() if any(sg["moment_id"] == mid for sg in pk["segments"])}
+            self.rec["owner_ruling_a"] = {"ruling": OR.RULING_A_ID, "decision": OR.DECISION_A,
+                                          "words": OR.RULING_A_WORDS, "clips": got}
+            self.rec["amendments"].append({"kind": f"the opener's step A passed by the owner's ruling A (PBX, 11 Dec 2026 "
+                                                   f"00:55 ET; ruling {OR.RULING_A_ID}): its own complete claim",
+                                           "clips": {mid: r["why"] for mid, r in got.items()}})
         if why2:
             raise Stop("HARD_REJECTED", "seal", why2)
         SP.attribute_package(self.router, pk, self.sources, log=self.say)

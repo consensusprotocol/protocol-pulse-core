@@ -137,20 +137,26 @@ def cand(mid, status, **checks):
 
 class TheScope(unittest.TestCase):
     def test_what_judged_a_cut_as_an_opener_only_refuses_it_as_an_opener_only(self):
-        d = tempfile.mkdtemp(prefix="m1_scope_")
-        record(d, {"0.0": cand("hk", "FAIL", step_a_first={"backend": "x", "fails": []},
-                               hook={"own": {"passes": False, "short": "scroll 2 < 3"}}),
-                   "1.0": cand("ra", "FAIL", step_a_first={"backend": "x", "fails": ["REFERENT_OUTSIDE"]}),
-                   "1.1": cand("rb", "FAIL", step_a_first={"backend": "x", "fails": ["REFERENT_OUTSIDE"],
-                                                           "after": "hk"}),
-                   "2.0": cand("ns", "FAIL", step_a_first={"backend": "x", "fails": ["NOT_OWN_SINCERE",
-                                                                                      "REFERENT_OUTSIDE"]})},
-               screen={"2.1": {"moment_id": "cx", "status": "FAIL", "stage": "step A, first family",
-                               "why": "['CONDITION_OUTSIDE']"}})
-        got = {x["cut"]: x for x in EP.refusals_of(d)}
-        self.assertEqual({k: x["scope"] for k, x in got.items()},          # A.2 (9 Dec 22:50 ET): rb after hk only
-                         {"hk": "opener", "ra": "opener", "rb": "after", "ns": "any", "cx": "opener"})
-        self.assertEqual(got["rb"]["pred"], ED.words_sha("words hk"))
+        from m1 import owner_rulings as OR
+        for ruled in (True, False):                                     # judged under the owner's ruling A or before it
+            mark = {"ruling_a": OR.RULING_A_ID} if ruled else {}
+            d = tempfile.mkdtemp(prefix="m1_scope_")
+            record(d, {"0.0": cand("hk", "FAIL", step_a_first={"backend": "x", "fails": []},
+                                   hook={"own": {"passes": False, "short": "scroll 2 < 3"}}),
+                       "1.0": cand("ra", "FAIL", step_a_first={"backend": "x", "fails": ["REFERENT_OUTSIDE"], **mark}),
+                       "1.1": cand("rb", "FAIL", step_a_first={"backend": "x", "fails": ["REFERENT_OUTSIDE"],
+                                                               "after": "hk"}),
+                       "2.0": cand("ns", "FAIL", step_a_first={"backend": "x", "fails": ["NOT_OWN_SINCERE",
+                                                                                          "REFERENT_OUTSIDE"]})},
+                   screen={"2.1": {"moment_id": "cx", "status": "FAIL", "stage": "step A, first family",
+                                   "why": "['CONDITION_OUTSIDE']",
+                                   **({"step_a_ruling_a": OR.RULING_A_ID} if ruled else {})}})
+            got = {x["cut"]: x for x in EP.refusals_of(d)}
+            want = {"hk": "opener", "ra": "opener", "rb": "after", "ns": "any", "cx": "opener"}
+            if not ruled:                       # alone, only outside, before the ruling: asked again (unmeasured)
+                want = {k: v for k, v in want.items() if k not in ("ra", "cx")}
+            self.assertEqual({k: x["scope"] for k, x in got.items()}, want, ruled)   # A.2: rb after hk only
+            self.assertEqual(got["rb"]["pred"], ED.words_sha("words hk"))
 
     def test_the_editor_keeps_an_opener_only_refusal_as_a_supporting_clip(self):
         lu = __import__("test_m1_editor").enumeration2()
