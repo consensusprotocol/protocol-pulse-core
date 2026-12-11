@@ -1,4 +1,59 @@
-FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used); build 206 (hand) ended EDITORIAL ABSTENTION at 02:50 ET (both seals refused at the clips: the new opener's visual check UNMEASURED, a transient yt-dlp failure, and the supports' own failures), nothing delivered, $0.2052 in the run; build 205 likewise at 02:17 ET; a fourth hand choice is being read from what they taught (written 02:52 ET); the day $2.0591 of $5.00; the D20261209 ledger stays STOPPED (only the owner clears it)
+FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used); hand builds 205 and 206 ended EDITORIAL ABSTENTION (02:17, 02:50 ET), nothing delivered; working the execution owner's order of 11 Dec 03:00 ET (the bank: per-clip checks on single clips first, then line-ups only from it; first the retry of a transient tool failure) (written 02:53 ET); nothing running; the day $2.0591 of $5.00; the D20261209 ledger stays STOPPED (only the owner clears it)
+## HANDOFF (written 02:53 ET 11 Dec, before a context compaction; read this first)
+- THE STATE:
+  - 0 of 3 acceptance episodes delivered; 13 of 15 attempts used.
+  - Hand builds 203, 204, 205 and 206 all ended without a video. The hand route is never counted toward the three.
+  - Nothing is running. The day D20261210 (21:10 ET 10 Dec to 21:10 ET 11 Dec) stands at $2.0591 of $5.00, room
+    $2.9409. The D20261209 ledger is STOPPED: the owner's step only, never cleared by us.
+- THE OWNER'S RULINGS A, B, C (11 Dec 00:55 ET) landed and are proven: docs/m1/OWNER_RULES_2026-12-11.md; pp-m1
+  0593800ea (B), 33a6ea565 (A), 497eb93da (C); 21 of 21 mutations killed (docs/m1/rulings_20261211/). Hook bar and ruling
+  93 not ruled.
+- THE ORDER IN FORCE: the execution owner's of 11 Dec 03:00 ET. Change how we spend, not what checks decide; no check,
+  bar, prompt or threshold changes.
+  - (3) FIRST, tests and a mutation: a check UNMEASURED by a transient tool failure (build 206: the visual's yt-dlp
+    contact sheet) is retried 3 times with backoff; still unmeasured after that, it stays fail-closed.
+  - (1) THE BANK: docs/m1/bank/BANK.json.
+    - Fresh pool, 72 h, newest and best-evidence first.
+    - Skip the channels whose crop failed: Bitcoin Magazine, CoinDesk, Bloomberg, Yahoo Finance, What Bitcoin Did,
+      Scott Melker.
+    - Every per-clip check on SINGLE clips, cheapest first, stopping at the first refusal: free filters -> lock
+      pre-check + CUTTABLE + the out edge's free part -> second listen -> out edge -> hook bar (openers) -> step A alone
+      (openers, ruling A) -> visual 9:16 -> exclusion.
+    - Aim: >=3 openers and >=8 supports on >=5 channels.
+    - Budget: up to $1.50, the running cost stated here every ~$0.30; always keep $1.20 for one seal and render.
+  - (2) ASSEMBLE ONLY FROM THE BANK: 3 clips, 3 channels, >=36.7 s, one point. Pay only step A after the predecessor
+    (each join) and the blind verdict. Only an all-PASS line-up goes to `m1/launch.py hand`. Otherwise keep banking,
+    with a free pool check every 30 min; never seal unscreened clips again.
+  - (4) the episode's screen reads BANK.json's passes as evidence (confirm with a test, change nothing else). The
+    story builder waits on the owner's word about its key: not ours to touch.
+  - (5) this block.
+- PATHS AND TOOLS:
+  - Pool reads: /home/ultron/pp_m1_out/inputs/hand_20261211/pool_72_HHMM.json. The latest is 0218: 833 moments.
+    Written by docs/m1/hand_20261210/pool_now.py OUT 72 3 (free, ~8 min).
+  - fresh_probe.py, fresh_openers.py (same folder).
+  - The paid single-clip tools run in the build stage:
+    /home/ultron/pp_m1_out/inputs/hand_20261210/tonight/stage_env.sh RUN CAP env PP_WINDOW_H=72 python3 -B <tool>.
+    - the hook bar: /home/ultron/pp_m1_out/inputs/hand_20261210/hooks_first.py SPECS OUT ID... --all;
+    - step A alone: m1/tools/step_a_opener.py SPECS OUT ID...;
+    - the blind verdict: m1/tools/clips_alone_first.py SPECS OUT NAME:id,id,id.
+  - The hand launch: as build 206's section below (--window-h 72 --deadline-s 10800 --ceiling-usd 5.00 --owner-order
+    ... --telegram). No commits in pp-m1 while a run is live.
+- WHAT THE RECORDS SAY PER CUT (the seals and screens of 8-11 Dec):
+  - PASSES EVERY CHECK: Coin Bureau 51f80353 (support); Swan 2ad87158 (every opener check; step A by ruling A);
+    Bankless 365a9543 (support after 2ad87158).
+  - FAILS:
+    - not CUTTABLE: Altcoin Daily 1f90addd and 6c251094's moment, TFTC 49891e12, TFTC 9c1de87d;
+    - step A in context: TFTC 7a8ea45f (RETRACTION after 2ad87158 and after 2ffac6dd); What Bitcoin Did a2e4b273 after
+      Simply Bitcoin 16c571e2;
+    - the lock mid-sentence: TFTC 12e09f11;
+    - hook onset: Simply Bitcoin 51c83944;
+    - ruling 93 bug: What Bitcoin Did ddaefc12;
+    - step A hypothetical: Altcoin Daily 8e16c30f.
+  - UNMEASURED (transient): Simply Bitcoin 16c571e2's visual (its hook 3/5/4, step A plain, CUTTABLE and out edge
+    passed).
+- STANDING RULES: local commits only, nothing pushed, production untouched. The stop hook's complaint about
+  production's three files: no action. Never print .env or keys. Telegram review delivery only.
+
 ## BUILD 206: EDITORIAL ABSTENTION (02:39:02-02:50:14 ET; written 02:52 ET)
 - Nothing delivered; 11.2 min; Telegram END 70696; the launcher restored itself, production as before. Records:
   seal_20261211T073913Z (the main), seal_20261211T074904Z (the reserve).
