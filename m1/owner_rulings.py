@@ -308,8 +308,9 @@ def self_repairs(text):
                         pi += 1
                     else:
                         added.append(toks[j + 1 + qi])
-                name_in_p = any(x[:1].isupper() and x.lower() != "i" for x in toks[p0:j][1:]) or \
-                    (toks[p0][:1].isupper() and p0 > 0 and toks[p0 - 1][-1:] not in ".?!")
+                name_in_p = any(x[:1].isupper() and x.lower() != "i" for x in toks[p0:j])   # fail closed: a
+                #   capital anywhere in the reparandum counts as a name, a sentence's first word too ("Saylor said or
+                #   Saylor and Szabo said" adds a second name: who did what)
                 bad = [(a, _claimish(a, not name_in_p)) for a in added if _claimish(a, not name_in_p)]
                 if bad:
                     return None
