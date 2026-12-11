@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""STEP A ON EACH SUPPORT AFTER ITS PREDECESSOR (the execution owner's order of 11 Dec 2026 03:00 ET, item 2: "pay only
-the pair-dependent checks: step A after the predecessor for each join"), asked EXACTLY as the seal asks it
+"""STEP A ON THE LINE-UP, BOTH FAMILIES (the execution owner's order of 11 Dec 2026 03:00 ET, item 2: "pay only
+the pair-dependent checks: step A after the predecessor for each join"; build 207 showed the second family is one of
+them: seal_step_a), asked EXACTLY as the seal asks it
 (m1/seal_manifest.Run, the line-up's round): each clip on the words the render's lock adopted for it (package.heard,
 ruling 163 (2): under its id + HEARD, on the audio's words), then each supporting clip with the clip before it, as
 heard, as its preceding words (seal_manifest.preceding), through package.prescreen's first family with the hand route's
@@ -48,6 +49,85 @@ def heard_lineup(ms, answer=None):
 def asks(heard):
     """Each supporting clip with the clip before it (as heard) as its preceding words, as the seal asks it."""
     return [dict(m, preceding=SM.preceding(heard[i - 1])) for i, m in enumerate(heard) if i > 0]
+
+
+def second_raw(cache_path, a_first, mid):
+    """The second family's own verdict on this clip as second_screen recorded it in the step-A cache (the verdict off
+    the first verdict's back-end), or None: seal_manifest.Run.second_raw on this tool's cache."""
+    try:
+        with open(cache_path) as f:
+            d = json.load(f)
+    except (OSError, ValueError, TypeError):
+        return None
+    first = (a_first.get(mid) or {}).get("backend")
+    for key, by_backend in d.items():
+        if str(key).split(":")[0] == mid and isinstance(by_backend, dict):
+            for backend, v in by_backend.items():
+                if backend != first and isinstance(v, dict):
+                    return dict(v, backend=v.get("backend") or backend)
+    return None
+
+
+def decision(a, f):
+    return "PASS" if a is not None and not f else "NO ANSWER" if a is None or PK.is_held(f) else "REFUSED"
+
+
+def seal_step_a(router, heard, sources, ctx, cache_path, log=lambda *_: None):
+    """STEP A ON THE LINE-UP AS THE SEAL ASKS IT, BOTH FAMILIES (BUILD 207, 11 Dec 05:40 ET: the seal reused every
+    answer paid before it, then refused clip 2 at "step A, second family", which this tool had not asked):
+    1. the FIRST family on each clip (seal_manifest.Run.ask_clip): the opener alone, under the owner's ruling A
+       (seal_manifest.opener_ruling_a); each support after the clip before it, as heard (asks);
+    2. only when every clip passed the first: the SECOND family on the whole line-up in ONE batch
+       (Run.lineup_checks: package.second_screen(..., batch=len(line-up))), then the owner's two rulings exactly
+       where the seal applies them (seal_manifest.conditional_by_ruling on a lone NOT_OWN_SINCERE;
+       seal_manifest.opener_ruling_a on the opener when every code is the ruling's).
+    -> {"first": [row per clip], "second": [row per clip] or None (not asked), "decision": PASS | REFUSED | NO ANSWER}."""
+    lineup = [heard[0]] + asks(heard)
+    a_first, first = {}, []
+    for i, m in enumerate(lineup):
+        mid = m["moment_id"]
+        a_by, fails, _, _ = PK.prescreen(router, [m], sources, ctx, {EDITOR[0]}, {EDITOR[1]}, store=None, log=log,
+                                         cache=cache_path, kind="step_a_first", **PK.first_bounds(router))
+        a, f, ruled = a_by.get(mid), fails.get(mid), None
+        if i == 0 and a is not None:
+            a, f, ruled = SM.opener_ruling_a(m, a, f)
+        first.append({"cut": mid, "after": (m.get("preceding") or {}).get("of"), "decision": decision(a, f),
+                      "fails": f, "ruled": ruled, "backend": (a or {}).get("backend"),
+                      "proposition": (a or {}).get("proposition")})
+        if a is not None and not f:
+            a_first[mid] = a
+    if len(a_first) < len(lineup):                     # the seal replaces the clip before any second family
+        worst = "REFUSED" if any(r["decision"] == "REFUSED" for r in first) else "NO ANSWER"
+        return {"first": first, "second": None, "decision": worst}
+    two, f2 = PK.second_screen(router, {m["moment_id"]: m for m in lineup}, a_first, sources, ctx, log=log,
+                               cache=cache_path, batch=len(lineup))
+    ruled2 = {}
+    for m in lineup:                                   # THE OWNER'S RULING (2 Dec 18:25 ET), as the seal applies it
+        mid = m["moment_id"]
+        if mid in two or list(f2.get(mid) or []) != ["NOT_OWN_SINCERE"]:
+            continue
+        second = second_raw(cache_path, a_first, mid)
+        why = SM.conditional_by_ruling(m, a_first.get(mid), second)
+        if why:
+            two[mid] = [a_first[mid], dict(second, owner_ruling=why)]
+            ruled2[mid] = {"why": why, "refused_by": f2.pop(mid)}
+    mid0 = lineup[0]["moment_id"]                      # THE OWNER'S RULING A on the opener, as the seal applies it
+    if mid0 not in two and f2.get(mid0) and not set(f2[mid0]) - SM.owner_rulings().CODES:
+        second = second_raw(cache_path, a_first, mid0)
+        second2, _f, ruled = SM.opener_ruling_a(lineup[0], second, list(f2[mid0]))
+        if ruled and isinstance(a_first.get(mid0), dict):
+            two[mid0] = [a_first[mid0], second2]
+            ruled2[mid0] = dict(ruled, refused_by=f2.pop(mid0))
+    rows = []
+    for m in lineup:
+        mid = m["moment_id"]
+        got = two.get(mid)
+        rows.append({"cut": mid, "decision": "PASS" if got else ("NO ANSWER" if PK.is_held(f2.get(mid)) else "REFUSED"),
+                     "fails": f2.get(mid), "ruled": ruled2.get(mid),
+                     "backend": (got[1] or {}).get("backend") if got else None})
+    bad = [r["decision"] for r in rows if r["decision"] != "PASS"]
+    return {"first": first, "second": rows,
+            "decision": "PASS" if not bad else "REFUSED" if "REFUSED" in bad else "NO ANSWER"}
 
 
 def main(argv=None):
@@ -99,23 +179,24 @@ def main(argv=None):
             out.append({"lineup": lu, "decision": "NOT ASKED", "error": why})
             print(f"{lu}: NOT ASKED: {why}", flush=True)
             continue
-        for m in asks(heard):
-            s0 = SC.spent(SC.read(L))
-            a_by, fails, _, _ = PK.prescreen(router, [m], sources, ctx, {EDITOR[0]}, {EDITOR[1]}, store=None,
-                                             log=lambda *_: None, cache=None, kind="step_a_first",
-                                             **PK.first_bounds(router))
-            v, f = a_by.get(m["moment_id"]), fails.get(m["moment_id"])
-            decision = "PASS" if v is not None and not f else "NO ANSWER" if v is None or PK.is_held(f) else "REFUSED"
-            cost = round(SC.spent(SC.read(L)) - s0, 6)
-            ch = (sources.get(m.get("source_key")) or None)
-            out.append({"lineup": lu, "after": m["preceding"].get("of"), "cut": m["moment_id"],
-                        "heard": bool(m.get("heard")), "after_words": m["preceding"].get("text"),
-                        "channel": getattr(ch, "channel_name", None), "decision": decision, "fails": f,
-                        "rule": SM.step_a_rule(m), "backend": (v or {}).get("backend"), "verdict": v, "usd": cost})
-            print(f"{lu}: {m['preceding'].get('of', '')[:8]} -> {m['moment_id'][:8]}{' (heard)' if m.get('heard') else ''}"
-                  f": {decision}; codes {f}; proposition {str((v or {}).get('proposition'))[:160]!r}; ${cost:.4f}",
+        s0 = SC.spent(SC.read(L))
+        cache_path = f"{os.path.splitext(a.out)[0]}.step_a_cache.{len(out)}.json"    # this line-up's own (no other
+        r = seal_step_a(router, heard, sources, ctx, cache_path)                       # context answers for it)
+        cost = round(SC.spent(SC.read(L)) - s0, 6)
+        out.append(dict(r, lineup=lu, usd=cost,
+                        after_words={m["moment_id"]: m["preceding"].get("text") for m in asks(heard)}))
+        for row in r["first"]:
+            print(f"{lu}: first family  {str(row['after'] or '(alone)')[:8]:8} -> {row['cut'][:8]}: {row['decision']}; "
+                  f"codes {row['fails']}{'; by ruling A' if row['ruled'] else ''}; {str(row['proposition'])[:120]!r}",
                   flush=True)
-            json.dump(out, open(a.out, "w"), indent=1, ensure_ascii=False, default=str)
+        for row in r["second"] or []:
+            print(f"{lu}: second family {row['cut'][:8]}: {row['decision']}; codes {row['fails']}"
+                  f"{'; by ruling ' + str(row['ruled'].get('why'))[:80] if row['ruled'] else ''}; {row['backend']}",
+                  flush=True)
+        print(f"{lu}: STEP A, BOTH FAMILIES AS THE SEAL ASKS THEM: {r['decision']}"
+              f"{'' if r['second'] is not None else ' (the second family not asked: the first refused)'}; "
+              f"${cost:.4f}", flush=True)
+        json.dump(out, open(a.out, "w"), indent=1, ensure_ascii=False, default=str)
     d1 = SC.read(L)
     print(f"ledger after: spent ${SC.spent(d1):.6f} (these asks ${SC.spent(d1) - SC.spent(d0):.6f})", flush=True)
     json.dump(out, open(a.out, "w"), indent=1, ensure_ascii=False, default=str)

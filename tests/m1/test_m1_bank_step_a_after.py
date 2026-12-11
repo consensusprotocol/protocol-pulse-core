@@ -83,5 +83,106 @@ class TheSealsOwnAsks(unittest.TestCase):
         self.assertEqual(SA.asks(heard)[1]["preceding"], {"of": S1["moment_id"], "text": S1["text"]})
 
 
+class Families:
+    """package.prescreen and package.second_screen stood in for, each call recorded; the two ruling helpers stood in
+    for (each is tested where it lives). first: {(cut, after or None): fails}; second: {cut: fails} (absent: passes)."""
+
+    def __init__(self, first=None, second=None, cond=None, cache_dir=None):
+        self.first, self.second, self.cond = first or {}, second or {}, cond or {}
+        self.calls, self.second_calls = [], []
+
+    def patches(self):
+        import json as J
+        from unittest import mock
+
+        def prescreen(router, ms, sources, ctx, wv, wf, store=None, log=None, cache=None, kind=None, **k):
+            m = ms[0]
+            after = (m.get("preceding") or {}).get("of")
+            self.calls.append((m["moment_id"], after, kind, (wv, wf)))
+            f = self.first.get((m["moment_id"], after), [])
+            return {m["moment_id"]: {"backend": "xai:grok", "proposition": "p"}}, {m["moment_id"]: f}, 0, 0
+
+        def second_screen(router, cleared, a_by, sources, ctx, log=None, cache=None, batch=None):
+            self.second_calls.append(([(mid, (m.get("preceding") or {}).get("of")) for mid, m in cleared.items()],
+                                      batch))
+            raw = {f"{mid}:k": {"google:gemini": {"codes": self.second.get(mid, [])}} for mid in cleared}
+            with open(cache, "w") as f:                           # as second_screen records the raw second verdict
+                J.dump(raw, f)
+            two = {mid: [a_by[mid], {"backend": "google:gemini"}] for mid in cleared if not self.second.get(mid)}
+            return two, {mid: list(self.second[mid]) for mid in cleared if self.second.get(mid)}
+
+        class OR:
+            CODES = {"REFERENT_OUTSIDE", "CONDITION_OUTSIDE"}
+
+        def opener_ruling_a(m, a, f):
+            if isinstance(a, dict) and f and not set(f) - OR.CODES:
+                return dict(a, ruled=True), [], {"why": "ruling A", "raw_fails": list(f)}
+            return a, f, None
+
+        def conditional_by_ruling(m, first, second):
+            return self.cond.get(m["moment_id"]) if isinstance(second, dict) else None
+        return [mock.patch.object(PK, "prescreen", prescreen), mock.patch.object(PK, "first_bounds", lambda r: {}),
+                mock.patch.object(PK, "second_screen", second_screen),
+                mock.patch.object(SA.SM, "opener_ruling_a", opener_ruling_a),
+                mock.patch.object(SA.SM, "owner_rulings", lambda: OR),
+                mock.patch.object(SA.SM, "conditional_by_ruling", conditional_by_ruling)]
+
+    def run(self, heard):
+        import tempfile as T
+        ps = self.patches()
+        for p in ps:
+            p.start()
+        try:
+            with T.TemporaryDirectory() as d:
+                return SA.seal_step_a(object(), heard, {}, None, os.path.join(d, "cache.json"))
+        finally:
+            for p in ps:
+                p.stop()
+
+
+class TheSealsBothFamilies(unittest.TestCase):
+    """BUILD 207 (11 Dec 05:40 ET): the seal refused clip 2 at step A's SECOND family, which the pair tool had not
+    asked. seal_step_a asks both families exactly where and how the seal does."""
+
+    def test_the_second_family_is_one_batch_on_the_whole_lineup_after_every_first_passes(self):
+        fam = Families()
+        r = fam.run([O, S1, S2])
+        self.assertEqual(r["decision"], "PASS")
+        self.assertEqual([(c[0], c[1], c[2]) for c in fam.calls],              # the opener alone, each support after
+                         [(O["moment_id"], None, "step_a_first"), (S1["moment_id"], O["moment_id"], "step_a_first"),
+                          (S2["moment_id"], S1["moment_id"], "step_a_first")])
+        self.assertEqual([c[3] for c in fam.calls], [({"anthropic"}, {"claude"})] * 3)   # the hand editor's vendor
+        self.assertEqual(fam.second_calls, [([(O["moment_id"], None), (S1["moment_id"], O["moment_id"]),
+                                              (S2["moment_id"], S1["moment_id"])], 3)])
+
+    def test_a_second_family_refusal_refuses_the_lineup(self):
+        r = Families(second={S2["moment_id"]: ["RETRACTION"]}).run([O, S1, S2])
+        self.assertEqual(r["decision"], "REFUSED")
+        self.assertEqual([x["decision"] for x in r["first"]], ["PASS", "PASS", "PASS"])
+        self.assertEqual([(x["cut"], x["decision"]) for x in r["second"]],
+                         [(O["moment_id"], "PASS"), (S1["moment_id"], "PASS"), (S2["moment_id"], "REFUSED")])
+
+    def test_a_first_family_refusal_asks_no_second_family(self):
+        fam = Families(first={(S1["moment_id"], O["moment_id"]): ["REFERENT_OUTSIDE"]})
+        r = fam.run([O, S1, S2])
+        self.assertEqual((r["decision"], r["second"], fam.second_calls), ("REFUSED", None, []))
+
+    def test_ruling_a_applies_to_the_opener_alone_in_both_families_and_to_nothing_else(self):
+        codes = ["REFERENT_OUTSIDE"]
+        r = Families(first={(O["moment_id"], None): codes}, second={O["moment_id"]: codes}).run([O, S1, S2])
+        self.assertEqual(r["decision"], "PASS")
+        self.assertTrue(r["first"][0]["ruled"] and r["second"][0]["ruled"])
+        r = Families(first={(S1["moment_id"], O["moment_id"]): codes}).run([O, S1, S2])
+        self.assertEqual(r["decision"], "REFUSED")                              # a support: never by ruling A
+        r = Families(second={O["moment_id"]: ["RETRACTION"]}).run([O, S1, S2])
+        self.assertEqual(r["decision"], "REFUSED")                              # a code outside the ruling
+
+    def test_a_lone_not_own_sincere_passes_only_by_the_conditional_ruling(self):
+        nos = {S1["moment_id"]: ["NOT_OWN_SINCERE"]}
+        self.assertEqual(Families(second=nos, cond={S1["moment_id"]: "a conditional the speaker asserts"})
+                         .run([O, S1, S2])["decision"], "PASS")
+        self.assertEqual(Families(second=nos).run([O, S1, S2])["decision"], "REFUSED")
+
+
 if __name__ == "__main__":
     unittest.main()
