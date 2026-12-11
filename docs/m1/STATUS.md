@@ -1,4 +1,29 @@
-FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used); the hand route's build 207 (NOT counted toward the three) launches right after this commit (written 05:40 ET): Swan 2ad87158 -> Bankless 365a9543 -> Simply Bitcoin 63d4eb7f, assembled only from the bank, every per-clip and pair check PASS (step A after the predecessor PASS, PASS; the blind verdict PASSES 5/4); the day $2.7448 of $5.00, room $2.2552 (rule G needs $1.20); the D20261209 ledger stays STOPPED (only the owner clears it)
+FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used); the hand route's build 207 (NOT counted) was refused at step A's SECOND family (05:40 ET, $0.0221: clip 2 RETRACTION on its heard self-correction), a pair check the pair tool had not asked: it now asks both families as the seal does (5053616da, 5 of 5 mutations killed); bank run 5 on two clean clip-2 candidates is running (05:42 ET); the day $2.7669 of $5.00, room $2.2331; the D20261209 ledger stays STOPPED (only the owner clears it)
+## BUILD 207: THE OUTCOME (05:39:04-05:40:40 ET; NOT counted toward the three)
+- EDITORIAL ABSTENTION, $0.0221 in the run. Telegram END 70701. Services restored; production as before.
+- The seal reused every answer paid before it: the lock, the per-clip checks, and the opener's hook and step A (PASS by
+  ruling A). It then refused the line-up at "step A, second family":
+  - clip 2, Simply Bitcoin 63d4eb7f~heard: RETRACTION from google:gemini-2.5-pro;
+  - the opener and clip 1 passed both families (xai:grok-4.20 and gemini-2.5-pro);
+  - no alternate for clip 2's slot.
+- WHY: the lock adopted 63d4eb7f's spoken words "In the face of maybe potentially one of biggest or one of Bitcoin's
+  biggest tests". The speaker corrects himself, which is a retraction on its face. The first family refused the same
+  clip after the opener too (2ad87158 -> 63d4eb7f, 05:32 ET). TFTC 7a8ea45f's RETRACTIONs fit the same pattern
+  ("to to act", "rush, rush").
+- MY MISS: the second family is a pair-dependent check (asked in context, one batch on the line-up), and
+  m1/tools/step_a_after.py asked only the first.
+  - FIXED (pp-m1 5053616da, 684feb24a): seal_step_a asks both families as the seal does. First: the opener alone under
+    ruling A, then each support after its heard predecessor. Then the second family on the whole line-up in one
+    package.second_screen batch, with the owner's two rulings exactly where the seal applies them.
+  - Tests: 9 in tests/m1/test_m1_bank_step_a_after.py. 5 of 5 mutations killed: the second family not asked; not one
+    batch; ruling A on supports; ruling A on any code; NOT_OWN_SINCERE always passing.
+- The campaign is not stopped. Hand builds 204-207 each ended as EDITORIAL ABSTENTION ("refused by the checks").
+- NEXT: bank run 5 (05:42 ET) on two clean clip-2 candidates for 2ad87158 -> 365a9543 -> X, where X is at least
+  16.26 s on a third channel:
+  - Natalie Brunell 0995fea4 (16.70 s: "how everyone could make the choice", the same opt-in point);
+  - Anthony Pompliano 837c5ddf (19.15 s: an upgrade so Bitcoin "becomes quantum safe").
+  Then both step-A families and the blind verdict before any seal.
+
 ## BUILD 207, THE HAND ROUTE, FROM THE BANK (stated 05:40 ET, before it starts; NOT counted toward the three)
 - BANK RUN 4 (05:19-05:29 ET, screen_20261211T101937Z): 6 same-point candidates, $0.0886.
   - 3 PASS as supports: Anthony Pompliano 001d5223, Natalie Brunell 2871d5b8, Simply Bitcoin 63d4eb7f.
