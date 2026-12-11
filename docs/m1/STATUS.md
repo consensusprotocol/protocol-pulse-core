@@ -14,6 +14,14 @@ FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used);
   - 163a391c (KYC for the math itself);
   - Digital Asset News 9f24bc45 (two red years in a row).
 
+- THE HOOK BAR (02:27-02:29 ET, $0.0282; inputs/hand_20261211/hooks_fresh_b.json): four new openers PASS: 16c571e2
+  3/5/4, 51c83944 3/5/4, 6a88cc67 3/5/4, 163a391c 3/4/4; 6e06a8c9 2/3/4 and 9f24bc45 2/4/3 fail.
+- NOW (02:30 ET), PAID, stated before paying (about $0.035):
+  - step A alone on 16c571e2 and 51c83944 (m1/tools/step_a_opener.py);
+  - the blind verdict on Simply Bitcoin 16c571e2 -> What Bitcoin Did a2e4b273 -> Coin Bureau 51f80353 (39.0 s; both
+    supports pass every per-clip check on record). The point: AI breaks into government systems, yet nobody has
+    cracked a Bitcoin key; a key costs millions to crack; AI steals through vulnerable code instead.
+
 ## BUILD 205: EDITORIAL ABSTENTION (02:02:49-02:17:03 ET; written 02:17 ET)
 - Nothing delivered; Telegram START 70693, END 70694; 13.8 min; the launcher restored itself, production as before.
   Records: seal_20261211T070301Z (the main), seal_20261211T071119Z (the reserve), episodes/hand_b205_20261211T070250Z.
