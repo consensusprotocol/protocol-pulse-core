@@ -1,0 +1,81 @@
+{
+ "control": {
+  "rc": 0,
+  "last": "11 passed in 0.65s"
+ },
+ "mutations": [
+  {
+   "id": "R1",
+   "what": "one try only: no retry",
+   "file": "pipeline/transcript_truth.py",
+   "rc": 1,
+   "last": "1 failed in 0.44s",
+   "verdict": "KILLED"
+  },
+  {
+   "id": "R2",
+   "what": "no wait between the tries",
+   "file": "pipeline/transcript_truth.py",
+   "rc": 1,
+   "last": "1 failed in 0.39s",
+   "verdict": "KILLED"
+  },
+  {
+   "id": "R3",
+   "what": "fail open: the last failure swallowed",
+   "file": "pipeline/transcript_truth.py",
+   "rc": 1,
+   "last": "1 failed, 3 passed in 0.42s",
+   "verdict": "KILLED"
+  },
+  {
+   "id": "R4",
+   "what": "a timeout is not tried again",
+   "file": "pipeline/transcript_truth.py",
+   "rc": 1,
+   "last": "1 failed, 3 passed in 0.45s",
+   "verdict": "KILLED"
+  },
+  {
+   "id": "R5",
+   "what": "a missing program is tried again too",
+   "file": "pipeline/transcript_truth.py",
+   "rc": 1,
+   "last": "1 failed, 2 passed in 0.50s",
+   "verdict": "KILLED"
+  },
+  {
+   "id": "R6",
+   "what": "the frame sheet's section download not retried",
+   "file": "pipeline/visual_pin.py",
+   "rc": 1,
+   "last": "1 failed, 5 passed in 0.49s",
+   "verdict": "KILLED"
+  },
+  {
+   "id": "R7",
+   "what": "the word checks' audio window not retried",
+   "file": "pipeline/transcript_truth.py",
+   "rc": 1,
+   "last": "1 failed, 6 passed in 0.48s",
+   "verdict": "KILLED"
+  },
+  {
+   "id": "R8",
+   "what": "a post_live whole stream not retried",
+   "file": "pipeline/transcript_truth.py",
+   "rc": 1,
+   "last": "1 failed, 4 passed in 0.49s",
+   "verdict": "KILLED"
+  },
+  {
+   "id": "R9",
+   "what": "the record loses the downloader's reason",
+   "file": "pipeline/transcript_truth.py",
+   "rc": 1,
+   "last": "1 failed, 3 passed in 0.53s",
+   "verdict": "KILLED"
+  }
+ ],
+ "tree_clean_after": true
+}

@@ -10,7 +10,13 @@ FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used);
   93 not ruled.
 - THE ORDER IN FORCE: the execution owner's of 11 Dec 03:00 ET. Change how we spend, not what checks decide; no check,
   bar, prompt or threshold changes.
-  - (3) FIRST, tests and a mutation: a check UNMEASURED by a transient tool failure (build 206: the visual's yt-dlp
+  - (3) DONE (pp-m1 8115e48df; 9 of 9 mutations KILLED, docs/m1/order_20261211_0300/mutations_retry.json):
+    every downloader call behind a per-clip check (the frame sheet's section, the word checks' audio window,
+    a post_live whole stream) goes through transcript_truth.download: 3 tries, 30 s then 90 s between them;
+    only a non-zero exit or a timeout is tried again; after the last try it fails closed as before, and the
+    record names each try's exit and the downloader's ERROR line. CAVEAT: build 206's failures were about 8
+    minutes apart on the same section, so these retries would probably NOT have saved its opener. The
+    order as written: a check UNMEASURED by a transient tool failure (build 206: the visual's yt-dlp
     contact sheet) is retried 3 times with backoff; still unmeasured after that, it stays fail-closed.
   - (1) THE BANK: docs/m1/bank/BANK.json.
     - Fresh pool, 72 h, newest and best-evidence first.
@@ -59,9 +65,11 @@ FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used);
   seal_20261211T073913Z (the main), seal_20261211T074904Z (the reserve).
 - THE MAIN (Simply Bitcoin 16c571e2 -> What Bitcoin Did a2e4b273 -> Coin Bureau 51f80353): HARD_REJECTED at clips.
   - THE OPENER 16c571e2: step A, CUTTABLE and the out edge passed. Its 9:16 visual check was UNMEASURED: yt-dlp could
-    not fetch the video's section for the contact sheet. That is transient: the same command fetched it at 02:51 ET,
-    and yt-dlp warns that, with no JavaScript runtime, 'some formats may be missing'. It is an environment matter, left
-    as it is tonight (no new dependency).
+    not fetch the video's section for the contact sheet. CORRECTED at 03:01 ET: my 02:51 ET fetch used the shell's yt-dlp 2026.08.19 with no cookies, not
+    the run's. The run's OWN downloader (RUN/bin/yt-dlp: the private 2026.10.21 with a fresh copy of the cookies)
+    fetched the same section at 02:54 ET. Inside the run, another section of the same video (51c83944's) downloaded at
+    02:46:45, between the two failures. The downloader's stderr was captured but never recorded, so the cause is not
+    known; it is recorded from now on (item 3 below).
   - Its alternate 51c83944 passed the visual and the hook bar (3/5/4) but failed the hook ONSET (G17a: 30 ms of quiet
     before the first word, under 90 ms).
   - What Bitcoin Did a2e4b273 failed step A after the opener (REFERENT_OUTSIDE, CONDITION_OUTSIDE: its 'each bit').
