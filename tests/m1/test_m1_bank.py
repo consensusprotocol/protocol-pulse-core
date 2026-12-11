@@ -233,7 +233,13 @@ class TheLockRequestsGoWhereTheRunningServiceReads(unittest.TestCase):
         cands = os.path.join(root, "cands.json")
         with open(cands, "w") as f:
             json.dump([], f)
-        got = {}
+        got = {"sent_to": []}
+        real_send, inside = LP.send, os.path.realpath(root) + os.sep
+
+        def send(segments, request_id, requests_dir=None):
+            got["sent_to"].append(os.path.realpath(requests_dir or LP.REQUESTS))
+            if got["sent_to"][-1].startswith(inside):           # written only under this test's folder, whatever
+                return real_send(segments, request_id, requests_dir)   # a broken bank names (never a real one)
 
         class FakeRun:
             def __init__(self, man, router, moments, sources, ctx, delivered, work, out_dir, lock, say, **k):
@@ -253,6 +259,7 @@ class TheLockRequestsGoWhereTheRunningServiceReads(unittest.TestCase):
               mock.patch.object(MM, "optout_ids", lambda: set()),
               mock.patch.object(B, "bank", lambda *a, **k: ({}, set())),
               mock.patch.object(VP, "save_cache", lambda *a, **k: None),
+              mock.patch.object(LP, "send", send),
               mock.patch.object(LP, "TIMEOUT_S", 0.0),                 # asked once, never waited on
               mock.patch.object(LP, "answer", lambda *a, **k: None)]   # no answer on file (nothing read from disk)
         for p in ps:
@@ -272,6 +279,7 @@ class TheLockRequestsGoWhereTheRunningServiceReads(unittest.TestCase):
             rc, got = self.go(root, f"env --unset=PP_X PP_LOCK_PRECHECK_DIR={root}/run/lock_precheck "
                                     f"PP_LOCK_PRECHECK_EXTRA={want} bash -c 'exec python3 -B serve.py'")
             self.assertEqual(rc, 0)
+            self.assertEqual(got["sent_to"], [os.path.realpath(want)])
             sent = [f for f in os.listdir(want) if f.endswith(".json")]
             self.assertEqual(len(sent), 1, sent)
             self.assertTrue(sent[0].startswith("pp-m1.screen_"), sent)
