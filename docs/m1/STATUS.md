@@ -1,4 +1,4 @@
-FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used); hand build 209 (NOT counted) was refused at the context gate (FALSE_RELATION from its title, $0.0462); build 210 (NOT counted) launches right after this commit (written 07:12 ET): the same line-up and words with the execution owner's 06:20 ET title; the day $2.9854 of $5.00, room $2.0146 (rule G needs $1.20); the D20261209 ledger stays STOPPED (only the owner clears it)
+FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used); hand build 210 (NOT counted) SEALED (503585744d9b4810) and its render HELD on a source download (YouTube's intermittent bot check); build 211 (NOT counted) renders that sealed pin right after this commit (written 07:26 ET) with the downloader's new retries; the day $3.0693 of $5.00, room $1.9307 (the render needs $0.60); the D20261209 ledger stays STOPPED (only the owner clears it)
 ## HANDOFF NOW (updated 06:05 ET 11 Dec; read this first. The full HANDOFF of 02:53 ET is further down)
 - THE ORDER IN FORCE: the execution owner's of 11 Dec 03:00 ET. Change how we spend, never what checks decide.
   - Items 3 and 4 are done.
@@ -32,6 +32,26 @@ FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used);
   `launch.py start` does not rewrite the shim; a launch does.
 - MONEY: the day D20261210 stands at $2.8242 of $5.00. Keep $1.20 for a seal and its render (rule G). The D20261209
   ledger stays STOPPED: the owner's step only.
+
+## BUILD 210 SEALED, ITS RENDER HELD; BUILD 211 RENDERS THE PIN (written 07:26 ET, before 211 starts; NOT counted)
+- BUILD 210 (07:12:47-07:20:11 ET): SEALED, 503585744d9b4810.
+  - Every seal gate passed with no closing line: fidelity and the context gate passed the 06:20 title.
+  - THE RENDER (198.8 s) HELD: "pinned: pinned decision rejected: EBP-lyQUSTk: source download failed". The other two
+    sources were acquired. $0.0839 for the seal and the render. Telegram END 70707.
+  - The episode record calls it an INFRASTRUCTURE FAILURE at the render, and preserves the sealed pin and the render
+    run.
+- WHY, MEASURED IN THE RENDER'S OWN NAMESPACE (07:23-07:24 ET): the shim's cookie call got 403, and its call without
+  cookies got YouTube's bot check ("Sign in to confirm you're not a bot") in about 5 s. The same command 60 s later
+  downloaded the whole window in 37 s (49 s, picture and sound). The bot check comes and goes.
+- THE FIX (pp-m1 3f9534b46): the call without cookies is tried up to 3 times, 15 s apart. That fits inside the
+  render's 120 s window limit. Tests 6; tests/m1 344 pass; both mutations killed.
+- BUILD 211: the resume the episode record names, rendering the SEALED pin with no new build:
+  `m1/launch.py hand --build-no 211 --manifest .../MANIFEST_HAND_210_main.json --window-h 72 --deadline-s 3600
+  --ceiling-usd 5.00 --pin /home/ultron/pp_m1_out/seal_20261211T121256Z/MOMENTS_PIN_M1.json --owner-order "..."
+  --telegram`
+  - It re-acquires the sources. Build 210's HOLD stays on record; nothing is cleared or relaxed.
+  - RISK STATED: a second failure at the render would stop the campaign (two failures at one stage), and only the
+    owner clears that.
 
 ## BUILD 209: THE OUTCOME, AND BUILD 210 (written 07:12 ET, before 210 starts; NOT counted toward the three)
 - BUILD 209 (07:08:15-07:11:27 ET): EDITORIAL ABSTENTION at the context gate. $0.0462 in the run. Telegram END 70705.
