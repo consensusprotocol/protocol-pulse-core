@@ -1,4 +1,4 @@
-FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used); the hand route's build 208 (NOT counted toward the three) launches right after this commit (written 07:25 ET): build 207's line-up (Swan 2ad87158 -> Bankless 365a9543 -> Simply Bitcoin 63d4eb7f), its one refusal passed by the execution owner's narrow ruling on 63d4eb7f (06:55 ET, ruling 10c9afad2ac3), our words carrying its clarification; step A both families PASS, the blind verdict 5/4; the day $2.8600 of $5.00, room $2.1400 (rule G needs $1.20); the D20261209 ledger stays STOPPED (only the owner clears it)
+FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used); hand build 208 (NOT counted) passed 63d4eb7f by the narrow ruling and was refused at the lines (the value check refused the 3 closing lines; fidelity refused the title alone, $0.0792); build 209 (NOT counted) launches right after this commit (written 07:07 ET): the same line-up and words, a new title carrying one attributed claim; the day $2.9392 of $5.00, room $2.0608 (rule G needs $1.20); the D20261209 ledger stays STOPPED (only the owner clears it)
 ## HANDOFF NOW (updated 06:05 ET 11 Dec; read this first. The full HANDOFF of 02:53 ET is further down)
 - THE ORDER IN FORCE: the execution owner's of 11 Dec 03:00 ET. Change how we spend, never what checks decide.
   - Items 3 and 4 are done.
@@ -33,7 +33,33 @@ FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used);
 - MONEY: the day D20261210 stands at $2.8242 of $5.00. Keep $1.20 for a seal and its render (rule G). The D20261209
   ledger stays STOPPED: the owner's step only.
 
-## BUILD 208: BUILD 207's LINE-UP RELAUNCHED (stated 07:25 ET, before it starts; NOT counted toward the three)
+## BUILD 208: THE OUTCOME, AND BUILD 209 (written 07:07 ET, before 209 starts; NOT counted toward the three)
+- BUILD 208 (06:59:38-07:05:14 ET): EDITORIAL ABSTENTION at the lines. $0.0792 in the run. Telegram END 70703.
+  Services restored; production as before.
+  - The seal passed step A's second family on 63d4eb7f by the narrow ruling: "clip_02: PASS BY THE EXECUTION OWNER'S
+    NARROW RULING ON 63d4eb7f".
+  - THE VALUE CHECK refused all three closing lines: "adds: no", "no_restate: no", e.g. "a concise summary of details
+    already covered in clips 2 and 3". Only two closing lines on record have ever passed it, and both failed fidelity.
+  - WITH NO CLOSING LINE (53.73 s), FIDELITY refused only the TITLE "An optional quantum upgrade from Bitcoin
+    developers" (COMMENTARY: "fails fact"). The CAPTION passed, with its attribution: "bitcoin developers expect to
+    publish a post quantum proposal in about a month, and using the new signature scheme is your choice". The
+    context gate passed.
+- WHAT IT TAUGHT: fidelity judges our words against the CLIPS. The title fused two clips' claims (the optional scheme,
+  the developers' proposal) into one attribution the clips do not state. The caption keeps them apart.
+- BUILD 209, THE EDITOR'S FIX (the execution owner's condition (b) kept: no "official" in our voice; the proposal from
+  Bitcoin developers):
+  - Only the title changes: "Bitcoin developers expect a quantum proposal soon". It carries one claim, as the caption
+    does, attributed and framed as an expectation (no forecast stated as fact). House style clean.
+  - The line-up, the caption and the closing lines stay. The lines' recorded value verdicts are served again. With
+    none passing, the video plays no closing line: 53.73 s, flagged short (ruling 148 (1)).
+  - The clarification is in the delivery's review flags (m1/episode.ruling_flags).
+- THE MONEY: the day $2.9392 of $5.00, room $2.0608. Rule G needs $1.20.
+- Records: docs/m1/hand_20261211/b209/.
+- THE LAUNCH: as build 208's, with --build-no 209 --manifest
+  /home/ultron/pp_m1_out/inputs/hand_20261211/MANIFEST_HAND_209_main.json.
+- No commits in pp-m1 while it runs.
+
+## BUILD 208: BUILD 207's LINE-UP RELAUNCHED (stated 06:58 ET, before it starts; NOT counted toward the three; the times first typed here, 07:25 and 07:2x, were guesses: corrected from the run's own clock)
 - THE EXECUTION OWNER'S DECISION (06:55 ET, verbatim in docs/m1/OWNER_RULES_2026-12-11.md):
   - (a) a NARROW RULING on Simply Bitcoin 63d4eb7f only: the later sentence "is not coming from Bitcoin Core per se, but
     rather from various Bitcoin developers" is an elaboration, not a retraction;
@@ -49,7 +75,7 @@ FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used);
     342 pass.
   - Mutations: R1, R3, R4 killed; R2 and R5 equivalent alone and killed together
     (docs/m1/rulings_20261211/mutations_63d4.json).
-- THE PROOF, with the real router (07:2x ET):
+- THE PROOF, with the real router (06:52-06:54 ET):
   - Step A, both families, as the seal asks them, on 2ad87158 -> 365a9543 -> 63d4eb7f: PASS, every answer served from
     the record ($0.0000). 63d4eb7f's second-family RETRACTION passes by the ruling.
   - TFTC 7a8ea45f's two recorded refusals stay refused.
