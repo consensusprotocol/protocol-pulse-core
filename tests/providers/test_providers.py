@@ -1018,6 +1018,38 @@ class TestRuling123Reserve(unittest.TestCase):
                     with self.assertRaises(P.SpendLimit):
                         r.call("visual_check", prompt, 1500)
 
+    def test_every_vendor_reported_vision_cost_fits_its_reserve(self):
+        """THE EXECUTION OWNER, 11 Dec 2026 18:50 ET, item 3 ("if a vision call's estimate is simply too low, correct the
+        estimate ... so one honest call cannot stop a day"): on every recorded xai_vision call that carries the vendor's
+        own cost, the reserve the guard really holds (the configured reserve_list_fraction of the list bound, the
+        recorded prompt's images counted) is at or above that cost. Under RULING 130 (3)'s 0.6 two did not fit: $0.1942
+        on 3 Dec (booked, 8.3 % over) and $0.21051 on 11 Dec 16:38 ET (34,194 output tokens: 17.5 % over, which stopped
+        the day D20261210). Reasoning tokens are not capped by max_tokens, so the bound is in list dollars on capped
+        tokens and the bill is the vendor's dollars on all of them; the largest bills grow (28,400 output tokens on
+        16 Nov, 31,337 on 3 Dec, 34,194 on 11 Dec)."""
+        import re
+        spec = json.load(open(P.CONFIG))["backends"]["xai_vision:grok-4.7"]
+        b = P.VENDORS["xai_vision"]("xai_vision:grok-4.7", spec, env_path=os.devnull)
+        frac = float(spec.get("reserve_list_fraction", 1.0))
+        replies = os.path.join(os.path.dirname(P.CONFIG), "..", "tests", "package", "fixtures", "replies")
+        img = re.compile(r"\n\[image sha256=[0-9a-f]{64}\]")
+        n, seen = 0, set()
+        for root, _, files in os.walk(replies):
+            for f in files:
+                if not f.endswith(".json"):
+                    continue
+                with open(os.path.join(root, f)) as fh:
+                    d = json.load(fh)
+                if d.get("backend") != "xai_vision:grok-4.7" or "usd_reported" not in (d.get("usage") or {}):
+                    continue
+                prompt = {"text": img.sub("", d["prompt"]), "images": ["A"] * len(img.findall(d["prompt"]))}
+                reserve = frac * b.upper_usd(prompt, d["max_tokens"], d.get("system"))
+                self.assertLessEqual(d["usage"]["usd_reported"], reserve + 1e-9, f)
+                n += 1
+                seen.add(round(d["usage"]["usd_reported"], 6))
+        self.assertGreaterEqual(n, 95)
+        self.assertIn(0.21051, seen)                  # the call that stopped D20261210 is among them
+
     def test_only_a_back_end_that_names_the_fraction_is_reserved_below_list(self):
         with tempfile.TemporaryDirectory() as d:
             led = self.ledger(d, 0.69)

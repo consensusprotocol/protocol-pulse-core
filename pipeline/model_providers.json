@@ -126,8 +126,8 @@
    "family": "grok"
   },
   "xai_vision:grok-4.7": {
-   "reserve_list_fraction": 0.6,
-   "reserve_list_fraction_why": "RULING 130 (3) (orchestrator 23:00 ET Nov 16): priced from the real bills: every vision bill recorded in VISUAL_CACHE.json when it was set (32), the largest $0.1752, 59.1 % of the reserve's list bound ($0.2965); median 16.7 %, p90 31.4 %. The tripwire (rulings 123 (1) / 130 (3)): the first bill above what was reserved puts the reserve back to list for the rest of the day.",
+   "reserve_list_fraction": 1.0,
+   "reserve_list_fraction_why": "THE EXECUTION OWNER, 11 Dec 2026 18:50 ET, item 3 (\"if a vision call's estimate is simply too low, correct the estimate (with a test) so one honest call cannot stop a day\"): the whole list bound. RULING 130 (3)'s 0.6 (orchestrator 23:00 ET Nov 16: 32 bills, the largest $0.1752, 59.1 % of the bound) was too low: of the 95 recorded calls with the vendor's own cost (tests/package/fixtures/replies), p50 22 %, p90 46 %, p99 65 % of the bound, and two over 0.6 of it: $0.1942 on 3 Dec (65.0 %, booked 8.3 % over) and $0.21051 on 11 Dec 16:38 ET (70.5 %, 34,194 output tokens: 17.5 % over its $0.1792 reserve, above the overshoot policy's 15 %, so it STOPPED the day D20261210). Reasoning tokens are not capped by max_tokens and the largest bills grow (28,400 output tokens on 16 Nov, 31,337 on 3 Dec, 34,194 on 11 Dec); at 1.0 the largest leaves $0.0881 and a stop needs about 53,000 output tokens (the policy's 15 % or $0.03 over the bound). The tripwire (rulings 123 (1) / 130 (3)) stays: a bill above the reserve marks the day's ledger.",
    "vendor": "xai_vision",
    "model": "grok-4.7",
    "price_usd_per_1m": [
