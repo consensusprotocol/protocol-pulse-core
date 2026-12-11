@@ -1,0 +1,116 @@
+[
+ {
+  "id": "6a88cc67fae01799f045",
+  "spec": {
+   "moment_id": "6a88cc67fae01799f045",
+   "text": "On December 3rd, nine of Bitcoin's most respected developers made post -Quantum signatures their top priority."
+  },
+  "channel": "Simply Bitcoin",
+  "video": "loGLtYfcR9Y",
+  "s": 5.36,
+  "text": "On December 3rd, nine of Bitcoin's most respected developers made post -Quantum signatures their top priority.",
+  "start": 153.914,
+  "end": 159.274,
+  "roles": [
+   "hook",
+   "clip"
+  ]
+ },
+ {
+  "id": "08f43452a490b0c78d4b",
+  "spec": {
+   "moment_id": "08f43452a490b0c78d4b",
+   "text": "If you are worried about quantum computers, you can't use the Satoshi curve anymore."
+  },
+  "channel": "Bitcoin Mechanic",
+  "video": "eVgiDqYMqhU",
+  "s": 3.88,
+  "text": "If you are worried about quantum computers, you can't use the Satoshi curve anymore.",
+  "start": 319.614,
+  "end": 323.494,
+  "roles": [
+   "hook",
+   "clip"
+  ]
+ },
+ {
+  "id": "7164aebaedf4071b08c6",
+  "spec": {
+   "moment_id": "7164aebaedf4071b08c6",
+   "text": "Bitcoin users can already transact in a quantum safe way."
+  },
+  "channel": "Altcoin Daily",
+  "video": "KCypRygDJh8",
+  "s": 3.9,
+  "text": "Bitcoin users can already transact in a quantum safe way.",
+  "start": 605.827,
+  "end": 609.727,
+  "roles": [
+   "hook",
+   "clip"
+  ]
+ },
+ {
+  "id": "33968e76c5474986c5f9",
+  "spec": {
+   "moment_id": "ad70b83dd4e0c43510fe",
+   "k": [
+    5,
+    7
+   ],
+   "text": "They're not allowing you to use the Satoshi curve. They're forcing you to use P521, which comes as a result of a recommendation that came from the NSA, I think last week, that said all 256 -bit... elliptic curves are now weak. So you must migrate away from them."
+  },
+  "channel": "Bitcoin Mechanic",
+  "video": "eVgiDqYMqhU",
+  "s": 18.78,
+  "text": "They're not allowing you to use the Satoshi curve. They're forcing you to use P521, which comes as a result of a recommendation that came from the NSA, I think last week, that said all 256 -bit... elliptic curves are now weak. So you must migrate away from them.",
+  "start": 135.912,
+  "end": 154.692,
+  "roles": [
+   "hook",
+   "clip"
+  ]
+ },
+ {
+  "id": "401f4899bf383856ee6b",
+  "spec": {
+   "moment_id": "4e938cdd9294c398ba00",
+   "k": [
+    16,
+    16
+   ],
+   "text": "I think once Bitcoin and the entire blockchain shows that it's much easier to update a new system without all the spaghetti, and you have the new technology versus the old."
+  },
+  "channel": "Natalie Brunell",
+  "video": "tooSowbbXHs",
+  "s": 10.64,
+  "text": "I think once Bitcoin and the entire blockchain shows that it's much easier to update a new system without all the spaghetti, and you have the new technology versus the old.",
+  "start": 815.054,
+  "end": 825.694,
+  "roles": [
+   "hook",
+   "clip"
+  ]
+ },
+ {
+  "id": "066243f77f4ddfae3ae8",
+  "spec": {
+   "moment_id": "355c3b6c8e8cb01605ee",
+   "k": [
+    11,
+    12
+   ],
+   "text": "I'm a Ray Kurzweil guy. So I believe that we'd always go faster than what humans would predict and there'd be solutions along the way, that there was an easy enough story for me with the Satoshi coins."
+  },
+  "channel": "Natalie Brunell",
+  "video": "tooSowbbXHs",
+  "s": 11.06,
+  "text": "I'm a Ray Kurzweil guy. So I believe that we'd always go faster than what humans would predict and there'd be solutions along the way, that there was an easy enough story for me with the Satoshi coins.",
+  "start": 1047.256,
+  "end": 1058.316,
+  "roles": [
+   "hook",
+   "clip"
+  ]
+ }
+]

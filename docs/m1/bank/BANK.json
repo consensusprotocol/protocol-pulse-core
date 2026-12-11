@@ -870,6 +870,16 @@
     "UNMEASURED": 0,
     "NOT_ASKED": 0
    }
+  },
+  {
+   "run": "screen_20261211T135044Z",
+   "at": "2026-12-11T13:50:44+00:00",
+   "counts": {
+    "PASS": 0,
+    "FAIL": 0,
+    "UNMEASURED": 6,
+    "NOT_ASKED": 0
+   }
   }
  ]
 }

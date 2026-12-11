@@ -1,4 +1,4 @@
-FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used); the hand route DELIVERED build 211 for the owner's review (NOT counted; Telegram 70710-70718); STORIES ARE BACK (since 03:50 ET): the episode mode lists 0 / 112 / 236 / 15152 line-ups at 12 / 24 / 48 / 72 h (08:49 ET); my 06:30 and 08:16 ET 'no story' came from my own pool reader's id bug (fixed); attempt 14 runs right after 21:10 ET on the new spend day; the day $3.0693 of $5.00; the D20261209 ledger stays STOPPED (only the owner clears it)
+FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used); the hand route DELIVERED build 211 for the owner's review (NOT counted; Telegram 70710-70718); stories are back (the episode lists 0/112/236/15152 line-ups at 12/24/48/72 h at 08:40 ET); YOUTUBE NOW REFUSES THIS MACHINE (09:00 ET: the bot check on every call without cookies, 403 with them), so attempt 14 tonight needs that lifted or fresh cookies; the day $3.0693 of $5.00; the D20261209 ledger stays STOPPED (only the owner clears it)
 ## HANDOFF NOW (updated 08:51 ET 11 Dec; read this first)
 - DELIVERED: the hand route's build 211, at 08:15 ET, is with the owner for review (NOT counted toward the three).
   Acceptance: 0 of 3; attempts 13 of 15 used.
@@ -11,7 +11,7 @@ FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used);
      - nothing else running; the D20261209 stop is the owner's.
   2. Launch:
      `cd /home/ultron/worktrees/pp-m1 && python3 -B m1/launch.py episode --build-no 212 --ceiling-usd 5.00
-     --deadline-s 10800 --telegram`. The dry run (08:4x ET) shows only the three FAILs its own start creates. The
+     --deadline-s 10800 --telegram`. The dry run (08:40 ET; its record episode_b212_20261211T134050Z) shows only the three FAILs its own start creates. The
      launch inits the new day's ledger itself.
   3. The episode lists line-ups at 12/24/48/72 h. At 08:40 ET: 0 / 112 / 236 / 15152. The bank's answers are evidence
      (episode.recorded_evidence / recorded_refusals read every screen_* folder; episode.refusals_of reads the bank's
@@ -31,6 +31,27 @@ FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used);
   The word pass (the integrator's) has no such retry and refuses whole videos.
 - MONEY: the day D20261210 stands at $3.0693 of $5.00 before bank run 6 (at most $0.45, keeping $1.20). The D20261209
   ledger stays STOPPED: the owner's step only.
+
+## BANK RUN 6, AND YOUTUBE NOW REFUSES THIS MACHINE (written 09:00 ET)
+- BANK RUN 6 (08:50-08:59 ET, screen_20261211T135044Z): all six UNMEASURED at the lock. $0.0000 spent. In the lock
+  service every source download failed: "the window did not download (live_status None)", and the metadata read
+  failed too. BANK.json is unchanged: 12 banked.
+- MEASURED AT 09:00 ET, outside any namespace, on Bitcoin Mechanic eVgiDqYMqhU:
+  - the private yt-dlp WITHOUT cookies: "Sign in to confirm you're not a bot";
+  - the run's shim: the same on all three tries.
+  Since about 03:15 ET the cookie session gets 403 on every media URL. Now the calls without cookies are refused
+  every time too, no longer intermittently.
+- WHAT IT STOPS: everything that downloads.
+  - The lock service, the second listen, the visual check, and the render's sources.
+  - The word pass's audio (today's new videos refused whole).
+  - So: no banking, no screening, no seal of new clips and no render until it lifts.
+- FOR TONIGHT'S ATTEMPT 14: it can run only if, by 21:10 ET, YouTube lifts the block on this machine, or a fresh
+  cookie export makes the cookie session download again. The cookies are the owner's: a signed-in browser's export,
+  not a thing a program can make.
+  - The free check before launching: the shim's own metadata read,
+    `PATH=/home/ultron/pp_m1_out/run/bin:$PATH yt-dlp --simulate --print "%(id)s" <a recent video>`.
+  - Without it, the episode's lock and seal stop UNMEASURED or INFRASTRUCTURE, and nothing is delivered.
+  - No new tool or vendor is added for it (the standing order of 8 Dec): e.g. a PO-token provider.
 
 ## BANK RUN 6 FOR TONIGHT'S EPISODE (stated 08:50 ET, before paying)
 - WHY: the episode runs right after 21:10 ET on the new spend day. What the bank answers today is served to tonight's
