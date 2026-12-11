@@ -40,6 +40,10 @@ ED_CHAIN = ("openai:gpt-6.1-sol", "google:gemini-2.5-pro")    # m1/editor.py's E
 M1_RUN = "/home/ultron/pp_m1_out/run"
 M1_RELEASE_WT = "/home/ultron/worktrees/pp-m1-release"
 M1_RELEASE_BRANCH, M1_BUILDER_BRANCH = "m1-release", "pp-m1"
+APPROVAL_TAGS = ("m1-release-r4-approved-20261211",)   # THE APPROVED-TAG GUARD (the execution owner, 11 Dec 2026 15:40
+ROLLBACK_TAGS = ("m1-release-pre-r4-20261211",)        # ET, item 5): pushes stay held, so the release branch can never
+#   equal an origin (origin holds no m1-release at all); once an approval tag exists (a LOCAL ANNOTATED tag), the
+#   release's head must be exactly an approval or rollback tag's commit, and any other head is refused
 DRIVER = "m1/seal_manifest.py"
 PIN_NAME = "MOMENTS_PIN_M1.json"
 WINDOW_ENV = "PP_WINDOW_H"
@@ -372,6 +376,36 @@ def start_m1(o, run_name="build172", strict=False):
     return _orig_start(o, run_name, strict=strict)
 
 
+def annotated(root, tag):
+    """The commit of a LOCAL ANNOTATED tag, or None (absent, or a lightweight tag: never an approval)."""
+    rc, kind = LO.sh(["git", "-C", root, "cat-file", "-t", f"refs/tags/{tag}"])
+    if rc != 0 or kind.strip() != "tag":
+        return None
+    rc, sha = LO.sh(["git", "-C", root, "rev-parse", f"refs/tags/{tag}^{{commit}}"])
+    return sha.strip() if rc == 0 and sha.strip() else None
+
+
+def release_tag_guard(root=None):
+    """THE APPROVED-TAG GUARD (the execution owner, 11 Dec 2026 15:40 ET, item 5: "make the guard accept, as the equal
+    of origin, a LOCAL annotated tag ... keeping the old tag for rollback; the guard refuses any other divergence").
+    -> (ok, why). Before any approval tag exists, the release head is read as since 2 Dec (head_committed: the
+    committed branch head). Once one exists, the head must be an approval or rollback tag's commit. A lightweight tag
+    under an approval tag's name is no approval: with it present and no annotated one, the guard refuses."""
+    root = root or M1_RELEASE_WT
+    named = [t for t in APPROVAL_TAGS if LO.sh(["git", "-C", root, "rev-parse", "-q", "--verify",
+                                                 f"refs/tags/{t}"])[0] == 0]
+    if not named:
+        return True, "no approval tag yet: the release's committed head, as since 2 Dec"
+    allowed = {t: annotated(root, t) for t in APPROVAL_TAGS + ROLLBACK_TAGS}
+    if not any(allowed[t] for t in APPROVAL_TAGS):
+        return False, f"{named} exists but is not a local ANNOTATED tag: no approval"
+    head = LO.sh(["git", "-C", root, "rev-parse", "HEAD"])[1].strip()
+    hit = [t for t, sha in allowed.items() if sha and sha == head]
+    return (bool(hit), f"the release head {head[:12]} is {hit[0]}'s commit" if hit else
+            f"the release head {head[:12]} is no approved tag's commit "
+            f"({ {t: (v or '')[:12] for t, v in allowed.items()} }): an untagged divergence is refused")
+
+
 def preconditions(o, run_name, launch=True, t0=None, deadline_s=None):
     """lean_ops' own preconditions, and milestone 1's: m1/ clean and committed, the manifest readable, the window set,
     the lock pre-check's decoder in lockstep with the release (decoder_lockstep)."""
@@ -381,6 +415,9 @@ def preconditions(o, run_name, launch=True, t0=None, deadline_s=None):
     w = os.environ.get(WINDOW_ENV)
     ok &= LO.check("the admitted window set (PP_WINDOW_H, from --window-h)", bool(w), f"{w} h" if w else "unset", o.out)
     ok &= decoder_lockstep(o, o.p, copy=launch)
+    good, why = release_tag_guard()
+    ok &= LO.check("the release head is an approved tag's when an approval tag exists (the execution owner, 11 Dec "
+                   "2026 15:40 ET, item 5)", good, why, o.out)
     import glob
     q = sorted(glob.glob(os.path.join(o.p["lock"], "requests", "*.json")))
     ok &= LO.check("the lock service's own queue holds no other run's request (only this run's folder is served)",
