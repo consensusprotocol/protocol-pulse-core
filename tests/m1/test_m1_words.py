@@ -181,6 +181,31 @@ class TheWriter(unittest.TestCase):
         self.assertEqual(rec["closing"], PASSING)
         self.assertEqual(len(prompts), 1)                                 # landed in the first round
 
+    def test_a_rulings_condition_on_our_words_holds_when_its_clip_plays(self):
+        forbid, notes = W.ruled(["63d4eb7f11877b23af1d", "2ad871589a4c8177ff26"])
+        self.assertEqual(forbid, {"official"})
+        self.assertEqual(W.ruled(["2ad871589a4c8177ff26"]), (set(), []))
+        bad = "Watch whether the official proposal preserves the choice described here today."
+        a = {"closing": [bad] + PASSING, "title": "The official quantum plan", "title_alt": "Holders decide on quantum",
+             "caption": "An official proposal is coming."}
+        prompts, judged = [], []
+
+        def call(prompt, seed):
+            prompts.append(prompt)
+            return json.dumps(a), "openai:gpt-6.1-sol"
+
+        def judge(line, vendor, family):
+            judged.append(line)
+            return {"ok": True, "measured": True, "why": "ok", "backend": TS.GROK}
+        rec = W.land(None, SEGS, TS.E.Context(TS.NOW, TS.PS.REG), "h", say=lambda s: None, call=call, judge=judge,
+                     forbid=forbid, notes=notes)
+        self.assertNotIn(bad, judged)
+        self.assertEqual(rec["closing"], PASSING)
+        self.assertIsNone(rec["title"])
+        self.assertIsNone(rec["caption"])
+        self.assertEqual(rec["title_alt"], "Holders decide on quantum")
+        self.assertIn("never call it official", prompts[0])
+
     def test_none_passing_the_best_refused_go_to_the_seal_which_seals_flagged(self):
         a = {"closing": REFUSED, "title": "t", "title_alt": "u", "caption": "c"}
         rec, prompts, judged = self.run_writer([a, a])

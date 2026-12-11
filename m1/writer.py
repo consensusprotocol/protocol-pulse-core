@@ -165,7 +165,27 @@ def parse(text):
             "caption": str(got.get("caption") or "").strip()}
 
 
-def land(router, segs, ctx, headline, say=print, chain=None, call=None, judge=None):
+RULED_WORDS = {   # a ruling's condition on OUR words when its clip plays: the cut's first 8 hex -> (words never in our
+    "63d4eb7f": (("official",), "the proposal is Bitcoin developers' (never call it official)"),   # voice, the note)
+}   #   the execution owner's narrow ruling on Simply Bitcoin 63d4eb7f (11 Dec 2026 06:55 ET, owner_rulings.RULING_63D4)
+
+
+def ruled(cuts):
+    """The rulings' conditions for the clips that play -> (forbidden words, notes for the writer)."""
+    words, notes = set(), []
+    for c in cuts or []:
+        got = RULED_WORDS.get(str(c or "")[:8])
+        if got:
+            words |= set(got[0])
+            notes.append(got[1])
+    return words, notes
+
+
+def says_any(text, words):
+    return bool(words) and bool(set(_tokens(text)) & set(words))
+
+
+def land(router, segs, ctx, headline, say=print, chain=None, call=None, judge=None, forbid=(), notes=()):
     """The rounds -> {"rounds": [...every candidate and its verdict...], "closing": [<= CLOSING_TRIES], "landed": bool,
     "title", "title_alt", "caption", "editor": {by, vendor, family}}. call(prompt, seed) -> (text, backend) and
     judge(line, vendor, family) -> the value record replace the model calls in tests."""
@@ -176,6 +196,7 @@ def land(router, segs, ctx, headline, say=print, chain=None, call=None, judge=No
     note = UNTRUSTED.replace("<sentences>", "the quotes")
     negatives = "\n".join(f'- "{ln}" REFUSED: {why}' for ln, why in NEGATIVES)
     clips = clips_block(segs, ctx)
+    rule = ("\nA RULING ON OUR WORDS FOR THESE CLIPS: " + "; ".join(notes) + ".") if notes else ""
 
     def ask(prompt, seed):
         if call is not None:
@@ -191,7 +212,7 @@ def land(router, segs, ctx, headline, say=print, chain=None, call=None, judge=No
                                                  n=MIN_CANDIDATES)
         prompt = WRITE.format(note=note, clips=clips, headline=str(headline or "").replace('"', "'"), n=MIN_CANDIDATES,
                               lo=LINE_WORDS[0], hi=LINE_WORDS[1], tw=TITLE_WORDS, tc=TITLE_CHARS, negatives=negatives,
-                              retry=retry)
+                              retry=retry + rule)
         t0 = time.time()
         try:
             text, backend = ask(prompt, SEEDS[rnd])
@@ -208,11 +229,17 @@ def land(router, segs, ctx, headline, say=print, chain=None, call=None, judge=No
             rec["editor"] = {"by": f"{backend}, our own words' writer: m1/writer.py (R3, the execution owner's "
                                    f"amendment 1 of 11 Dec 2026 13:00 ET)", "vendor": who["vendor"],
                              "family": who["family"]}
-            rec.update(title=got["title"] or None, title_alt=got["title_alt"] or None, caption=got["caption"] or None)
+            rec.update(title=got["title"] if got["title"] and not says_any(got["title"], forbid) else None,
+                       title_alt=got["title_alt"] if got["title_alt"] and not says_any(got["title_alt"], forbid) else None,
+                       caption=got["caption"] if got["caption"] and not says_any(got["caption"], forbid) else None)
         cands = []
         for ln in list(dict.fromkeys(got["closing"]))[:max(MIN_CANDIDATES, 8)]:
             if not in_band(ln):
                 cands.append({"line": ln, "value": None, "why": f"{len(ln.split())} words, outside {LINE_WORDS}"})
+                continue
+            if says_any(ln, forbid):
+                cands.append({"line": ln, "value": None, "why": f"a ruling's condition: never {sorted(forbid)} in "
+                                                                 f"our voice"})
                 continue
             v = judge(ln, rec["editor"]["vendor"], rec["editor"]["family"]) if judge else \
                 PK.takeaway_value(router, segs, ctx, ln, rec["editor"]["vendor"], rec["editor"]["family"])
@@ -240,6 +267,8 @@ def main(argv=None):
     ap.add_argument("--headline", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--deadline-at", type=float, default=None)
+    ap.add_argument("--cuts", default="", help="the playing cuts' ids, comma-separated (a ruling's conditions on our "
+                    "words: RULED_WORDS)")
     a = ap.parse_args(argv)
     sys.path[:0] = [REPO, os.path.join(REPO, "pipeline"), os.path.join(REPO, "tests", "package"),
                     os.path.join(REPO, "tests", "package", "lean")]
@@ -252,7 +281,8 @@ def main(argv=None):
         PLD.arm_deadline(a.deadline_at)
     router = PLD.build_router("heimdall_first", None, None)
     ctx = E.Context(datetime.now(timezone.utc), PS.REG, ledger=PS.ledger_entries())
-    rec = land(router, segs, ctx, a.headline)
+    forbid, notes = ruled([x for x in a.cuts.split(",") if x])
+    rec = land(router, segs, ctx, a.headline, forbid=forbid, notes=notes)
     rec.update(segs=[{k: m.get(k) for k in ("channel_name", "text")} for m in segs], headline=a.headline,
                at=datetime.now(timezone.utc).isoformat(timespec="seconds"))
     with open(a.out, "w") as f:

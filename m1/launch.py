@@ -1035,8 +1035,8 @@ def _bank_words(o, ep, w, k, final, blu, env, sh_):
     left = min(sh_["build_at"] - o.clock(), 900)
     rc = o.do(["timeout", "--signal=TERM", "--kill-after=10", f"{max(1, int(left))}", "python3", "-B", "m1/writer.py",
                "--segs", sj, "--headline", str(final.get("headline") or ""), "--out", wj, "--deadline-at",
-               f"{sh_['build_at']:.0f}"], env=env, timeout=left, log=wj[:-5] + ".log",
-              what=f"our own words for {k} at {w:g} h (m1/writer.py: R3)")
+               f"{sh_['build_at']:.0f}", "--cuts", ",".join(s_["pick"] for s_ in final["slots"])], env=env,
+              timeout=left, log=wj[:-5] + ".log", what=f"our own words for {k} at {w:g} h (m1/writer.py: R3)")
     try:
         with open(wj) as f:
             got = json.load(f)
