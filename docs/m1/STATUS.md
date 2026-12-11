@@ -1,4 +1,23 @@
-FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used); hand builds 205 and 206 ended EDITORIAL ABSTENTION (02:17, 02:50 ET), nothing delivered; working the execution owner's order of 11 Dec 03:00 ET (the bank: per-clip checks on single clips first, then line-ups only from it; first the retry of a transient tool failure) (written 02:53 ET); nothing running; the day $2.0591 of $5.00; the D20261209 ledger stays STOPPED (only the owner clears it)
+FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used); the execution owner's order of 11 Dec 03:00 ET: item 3 done, the bank built (items 1, 4), its first run launches right after this commit (written 03:14 ET): 26 single clips (10 as openers, 20 as supports, 11 channels) from the 03:04 ET pool read, at most $1.50, keeping $1.20 of the day's room; the day $2.0591 of $5.00; the D20261209 ledger stays STOPPED (only the owner clears it)
+## THE BANK, RUN 1 (stated before paying, 03:14 ET)
+- WHAT: m1/tools/bank.py on 26 single clips (docs/m1/bank/run1/bank_cands_0304_final.json), cheapest first, each clip
+  stopped at its first refusal. The lock service comes up for it (m1/launch.py start) and goes down after
+  (restore, the run script's EXIT trap): docs/m1/bank/run1/bank_run.sh.
+- THE CHOICE (my editorial judgment on the free selection m1/tools/bank_select.py, 44 cuts from the 03:04 ET read):
+  - KEPT: the material on one current point, the quantum and curve debate and its Satoshi-coins side:
+    - openers: Simply Bitcoin 2ffac6dd, 16c571e2, 05ef1109; Swan 2ad87158, b281a3dc; Bankless 365a9543, 38225670;
+      TFTC 7a8ea45f; Altcoin Daily d74a9a0b, 6c251094;
+    - supports: Swan c1de0bd4; Simply Bitcoin e7745b43, ed976cdc, b2143a5a; TFTC 0cf7ff96; Fox Business bacd6922;
+      Digital Asset News 6806e890, 0f0555d1, 339d0d6a; the new Bitcoin Mechanic video (0.9 h old) d8cccd2e,
+      a93b67a6; Natalie Brunell 4e938cdd, 36807558; CoinTelegraph 0747e603; Coin Bureau 3873a2b7.
+  - ADDED BY HAND: Coin Bureau 51f80353, which passes every per-clip check on record. Its window reaches a render
+    only until about 07:30 ET.
+  - DROPPED, with the reason per cut in bank_cands_0304_dropped.json: 51c83944 (hook onset 30 ms, build 206),
+    8e16c30f and 50eff330 (step A hypothetical), and 16 off the point.
+- THE MONEY: at most $1.50 over the day's spent + held at the start. The day's room never falls under $1.20 (one seal
+  and its render). Recorded answers are served unpaid. The running cost is in the run's log line by line and is
+  stated here after the run.
+
 ## HANDOFF (written 02:53 ET 11 Dec, before a context compaction; read this first)
 - THE STATE:
   - 0 of 3 acceptance episodes delivered; 13 of 15 attempts used.
