@@ -1,4 +1,4 @@
-FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used); the owner's rulings A, B, C of 11 Dec 00:55 ET landed and proven; fresh material since 01:40 ET (one Altcoin Daily video); step (1) done: the hook bar passed Altcoin Daily 8e16c30f (4/5/3), 2 others failed ($0.0155); NOW, paid, stated before paying: step A asked alone on 8e16c30f first (one call, about a cent), then the hand route's choice (written 01:51 ET); the day $1.4375 of $5.00; the D20261209 ledger stays STOPPED (only the owner clears it)
+FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used); the owner's rulings A, B, C of 11 Dec 00:55 ET landed and proven; fresh material since 01:40 ET; step (1) done (the one fresh opener that passed the hook bar, Altcoin Daily 8e16c30f, is refused by step A alone as hypothetical); STEP (2), the hand route, chosen: Swan 2ad87158 -> Altcoin Daily 1f90addd -> TFTC 7a8ea45f (42.65 s); NOW, paid, stated before paying: the blind clips-alone verdict on it and its reserve (written 01:56 ET); the day $1.4514 of $5.00; the D20261209 ledger stays STOPPED (only the owner clears it)
 ## THE EXECUTION OWNER'S ORDER OF 11 Dec 01:05 ET: THE OWNER'S RULINGS A, B, C, LANDED AND PROVEN (written 01:32 ET)
 - The owner's words and each ruling as implemented, with the proof: docs/m1/OWNER_RULES_2026-12-11.md.
 - B (pp-m1 0593800ea): a line-up under 36.7 s of clips is too short.
@@ -37,6 +37,19 @@ FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used);
 - NOW (01:51 ET), PAID, stated before paying: step A asked alone, fresh, on 8e16c30f (m1/tools/step_a_opener.py, one
   call, about $0.012): the seal's first question of an opener, asked first because the line is ironic and
   conditional. Then the hand route's choice (step (2)), stated here before its launch.
+- STEP A ON 8e16c30f (01:52 ET, $0.0139): REFUSED, view hypothetical (NOT_OWN_SINCERE; neither owner ruling covers it).
+- STEP (2), THE HAND ROUTE, CHOSEN (01:56 ET, free; inputs/hand_20261211/choice_205_*.json, MANIFEST_HAND_205_*.md):
+  - MAIN: Swan 2ad87158 (the owner's own example: protection for me, no expiration date on your coins) -> Altcoin
+    Daily 1f90addd (new tonight: the fear was overdone; a quantum safe transaction works on Bitcoin today for about a
+    dollar) -> TFTC 7a8ea45f (everybody is forced to act swiftly; in Bitcoin you never want to rush): 42.65 s, three
+    channels. The point: protection is already an option, so no deadline on anyone's coins and no rush.
+  - RESERVE: the same opener and fact, then Simply Bitcoin 2ffac6dd (not an imminent threat; years away): 37.71 s.
+  - Every alternate keeps 36.7 s of clips; every closing line has 19-20 words (60-70 s with any alternate); both
+    manifests pass read_manifest and the house style.
+  - The opener passed the hook bar (3/4/3) and step A by the owner's ruling A on its fresh answer; the seal asks every
+    check again.
+  - NOW, PAID (stated before paying): the blind clips-alone verdict (the seal's own call) on both orders, about $0.01
+    each. Then, if they pass, the launch of build 205 (hand) is stated here before it starts.
 - WHEN FRESH MATERIAL ARRIVES, in the order's order, each stated here before paying: (1) the hook bar on fresh openers
   (cents), (2) the hand route by the build 186 route on a line-up I believe in, (3) the episode mode, attempt 14 of 15,
   only with rule G's room.
