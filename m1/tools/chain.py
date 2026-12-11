@@ -8,7 +8,7 @@ EPISODE.json:
   again (episode.delivered_stories / delivered_pins), so the next one is on a different story;
 - three delivered in a row (counting --delivered-before): the chain ends;
 - anything else (an editorial abstention, an infrastructure failure, a refused launch): the chain ends and says why;
-- the day's room short of what an episode needs under rule G (launch.FINISH_USD from the screen on: $2.45): it waits
+- the day's room short of what an episode needs under rule G (launch.FINISH_USD from the screen on: $2.90): it waits
   for the next spend day (21:10 ET) and goes on.
 - NO MATERIAL, NO ATTEMPT (the execution owner, 12:45 ET: "if the short list is still empty at 20:30 ET, HOLD attempt 14
   (do not spend it on an empty pool)"): before each launch, the episode's own enumeration at every window (free) and
@@ -34,7 +34,8 @@ for _p in (REPO, os.path.join(REPO, "pipeline")):
 OUT = os.environ.get("PP_CHAIN_HOME") or "/home/ultron/pp_m1_out/chain"
 EP_ROOT = "/home/ultron/pp_m1_out/episodes"
 CAP_USD = 5.00
-NEED_USD = 2.45            # launch.FINISH_USD from the screen on (rule G): what one episode must have room for
+NEED_USD = 2.90            # launch.FINISH_USD from the screen on (rule G): what one episode must have room for ($2.90
+#                            since 10 Dec 2026 03:30 ET, the screen's visual checks; the order quoted the earlier $2.45)
 WANTED = 3                 # three in a row
 POLL_S = 30
 HOLD_S = 1200              # a hold looks again after the banker's tick

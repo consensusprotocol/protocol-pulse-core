@@ -206,6 +206,11 @@ class TheWriter(unittest.TestCase):
         self.assertEqual(rec["title_alt"], "Holders decide on quantum")
         self.assertIn("never call it official", prompts[0])
 
+    def test_a_low_room_asks_the_cheaper_writer_first(self):
+        self.assertEqual(W.chain_for(None)[0], "openai:gpt-6.1-sol")
+        self.assertEqual(W.chain_for(1.37)[0], "openai:gpt-6.1-sol")
+        self.assertEqual(W.chain_for(0.60), ["google:gemini-2.5-pro", "openai:gpt-6.1-sol"])
+
     def test_none_passing_the_best_refused_go_to_the_seal_which_seals_flagged(self):
         a = {"closing": REFUSED, "title": "t", "title_alt": "u", "caption": "c"}
         rec, prompts, judged = self.run_writer([a, a])

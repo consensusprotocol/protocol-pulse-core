@@ -113,6 +113,29 @@ class TheBankRoute(unittest.TestCase):
         self.assertEqual(ML.stage_minutes(ep, rec, self.p),
                          {"seal": 6.0, "render": 26.0, "gates": 22.0, "Telegram": 0.3})
 
+    def test_a_bank_only_attempt_abstains_on_a_refusal_and_never_walks(self):
+        self.bank(self.full_bank())
+        self.seal_results = [("HARD_REJECTED", "medley")]
+        ML.BANK_ONLY["on"] = True
+        self.addCleanup(ML.BANK_ONLY.__setitem__, "on", False)
+        fake, ep = self.run_ep({24: T.enum("S-bank", IDS)},
+                               {24: {"decision": "choose", "choices": [T.choice("S-bank", IDS)]}})
+        self.assertEqual(self.editor_calls(fake), [])                     # no walk: the editor never asked
+        self.assertEqual((ep["outcome"], ep["stage"]), (ML.EP.ABSTENTION, "editorial"))
+        self.assertIn("bank-only", ep["why"])
+
+    def test_the_bank_route_runs_on_its_own_40_cents_where_the_walk_needs_2_45(self):
+        self.bank(self.full_bank())
+        self.seal_results = [("SEALED", "seal")]
+        self.render_results = [dict(self.OK)]
+        from unittest import mock
+        with mock.patch.object(ML, "_ledger", lambda: (4.55, 0.0)):        # $0.45 of room on the $5.00 cap
+            fake, ep = self.run_ep({24: T.enum("S-bank", IDS)}, {})
+            ok, room, need = ML._room_to_finish(T.LO.Ops(False, run=fake, p=self.p, out=lambda *_: None), "screen")
+        self.assertEqual(ep["outcome"], ML.EP.DELIVERED)
+        self.assertEqual(round(sum(ML.BANK_FINISH_USD.values()), 2), 0.40)
+        self.assertEqual((ok, room, need), (False, 0.45, 2.9))            # the walk's own rule refuses that room
+
     def test_one_support_the_bank_does_not_hold_is_not_the_banks_the_walk_as_before(self):
         e = self.full_bank()
         e.pop("bt_1")

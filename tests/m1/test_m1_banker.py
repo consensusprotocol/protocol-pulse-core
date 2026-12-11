@@ -98,7 +98,7 @@ class TheMoney(Tmp):
         self.assertEqual(BK.budget_for("D20261210")[:2], (0.45, 1.2))
         self.assertEqual(BK.budget_for("D20261211")[:2], (1.2, 2.45))          # 9.0 capped at the order's $1.20
         os.remove(os.path.join(self.tmp, "BUDGET.json"))
-        self.assertEqual(BK.budget_for("D20261211")[:2], (1.2, 2.45))
+        self.assertEqual(BK.budget_for("D20261211")[:2], (1.2, 2.9))           # rule G's need from the screen on
 
     def test_a_budget_granted_part_way_through_a_day_counts_the_bank_from_then(self):
         with open(os.path.join(self.tmp, "BUDGET.json"), "w") as f:

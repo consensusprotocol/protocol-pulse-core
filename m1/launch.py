@@ -822,6 +822,14 @@ def launch_episode(o, build_no, deadline_s, t0=None, episode_no=None, windows=EP
                           episode_no)                                                                # first
         if got is not None:
             return got
+        if BANK_ONLY["on"] and not o.dry:            # the order of 14:30 ET, 2: a same-day attempt on the bank alone
+            tried = (ep.get("bank_route") or {}).get("tried") or []
+            ep.update(outcome=EP.ABSTENTION, stage="editorial", bank_only=True,
+                      why=("a bank-only attempt (the execution owner, 11 Dec 2026 14:30 ET): " +
+                           ("; ".join(f"{t['choice']} at {t['window_h']:g} h refused: {t.get('refused')}" for t in tried)
+                            if tried else "the bank made no line-up to screen") +
+                           "; the walk is not run on this attempt (its rule G needs $2.45 of room)")[:900])
+            return _ep_finish(o, ep, None)
     seals, short, money = len(ep["seals"]), None, None
     for w in windows:
         wrec = {"window_h": w}
@@ -1137,9 +1145,9 @@ def _bank_route(o, ep, p, build_no, base_id, record, sh_, pins, refused, windows
             t = {"window_h": w, "choice": k, "story": c["story"], "picks": [s_["pick"] for s_ in pre["slots"]]}
             br["tried"].append(t)
             for stage in ("screen",):
-                ok, room, need = _room_to_finish(o, stage)
+                ok, room, need = _room_to_finish(o, stage, BANK_FINISH_USD)
                 if not ok:
-                    _infra(ep, "spend room", _money_why(stage, room, need), f"the episode folder {ep['dir']}",
+                    _infra(ep, "spend room", _money_why(stage, room, need, BANK_FINISH_USD), f"the episode folder {ep['dir']}",
                            _resume_episode(build_no))
                     return _ep_finish(o, ep, None)
             try:
@@ -1153,9 +1161,9 @@ def _bank_route(o, ep, p, build_no, base_id, record, sh_, pins, refused, windows
                 refused["keys"].append(EP.exclude_key(pre))
                 refused["notes"].append(EP.refusal_note(pre, {"stage": "the screen", "why": why}))
                 continue
-            ok, room, need = _room_to_finish(o, "editor")             # the words take the editor's place and share
+            ok, room, need = _room_to_finish(o, "editor", BANK_FINISH_USD)             # the words take the editor's place and share
             if not ok:
-                _infra(ep, "spend room", _money_why("editor", room, need), f"the episode folder {ep['dir']}",
+                _infra(ep, "spend room", _money_why("editor", room, need, BANK_FINISH_USD), f"the episode folder {ep['dir']}",
                        _resume_episode(build_no))
                 return _ep_finish(o, ep, None)
             words = _bank_words(o, ep, w, k, final, blu, env, sh_)
@@ -1180,9 +1188,9 @@ def _bank_route(o, ep, p, build_no, base_id, record, sh_, pins, refused, windows
                 _infra(ep, "manifest (the bank route)", f"m1/write_manifest.py exit {rc} on {k}",
                        f"the episode folder {ep['dir']}", _resume_episode(build_no))
                 return _ep_finish(o, ep, None)
-            ok, room, need = _room_to_finish(o, "seal")
+            ok, room, need = _room_to_finish(o, "seal", BANK_FINISH_USD)
             if not ok:
-                _infra(ep, "spend room", _money_why("seal", room, need), f"the episode folder {ep['dir']}",
+                _infra(ep, "spend room", _money_why("seal", room, need, BANK_FINISH_USD), f"the episode folder {ep['dir']}",
                        _resume_episode(build_no))
                 return _ep_finish(o, ep, None)
             for attempt in (1, 2):
@@ -1253,9 +1261,14 @@ FINISH_USD = {"screen": round(0.20 + 3 * EP.VISUAL_PER_SLOT * VISION_USD, 2), "e
 #   chargeable calls at their stated bounds (spend_ceiling: the sign-off $0.05, an xAI vision call $0.50, Scribe $0.012
 #   a minute)
 FINISH_ORDER = ("screen", "editor", "seal", "render")
+BANK_FINISH_USD = {"screen": 0.05, "editor": 0.10, "seal": 0.15, "render": 0.10}   # the bank route's G (the execution
+#   owner, 11 Dec 2026 14:30 ET: "$0.40 (a bank-route seal, pair checks and a closing line's voice)"; builds 207-211:
+#   a seal from the bank $0.02-0.08, the render no charge but the line's voice); "editor" is our words' share
+#   (m1/writer.py, which asks its cheaper model first when the room is low: writer.chain_for)
+BANK_ONLY = {"on": False}            # `episode --bank-only` (the order of 14:30 ET, 2): the bank route alone, no walk
 
 
-def _room_to_finish(o, stage):
+def _room_to_finish(o, stage, table=None):
     """G: may this stage start? The day's room on the ceiling's own basis (the cap less everything spent, reported and
     estimated: _ledger) against this stage and every one after it (a screen before the editor: the screen, the
     editor, a seal and the render; the editor: itself, a seal and the render; a seal: itself and the render) -> (ok,
@@ -1263,14 +1276,16 @@ def _room_to_finish(o, stage):
     import spend_ceiling as SC
     if o.dry:
         return True, None, None
-    need = round(sum(FINISH_USD[x] for x in FINISH_ORDER[FINISH_ORDER.index(stage):]), 2)
+    table = table or FINISH_USD
+    need = round(sum(table[x] for x in FINISH_ORDER[FINISH_ORDER.index(stage):]), 2)
     room = round(SC.cap_usd() - _ledger()[0], 4)
     return room >= need, room, need
 
 
-def _money_why(stage, room, need):
+def _money_why(stage, room, need, table=None):
+    table = table or FINISH_USD
     return (f"the day's room ${room:.4f} cannot finish a line-up from the {stage} on (needs ${need:.2f}: "
-            f"{', '.join(f'{x} ${FINISH_USD[x]:.2f}' for x in FINISH_ORDER[FINISH_ORDER.index(stage):])}): G, no "
+            f"{', '.join(f'{x} ${table[x]:.2f}' for x in FINISH_ORDER[FINISH_ORDER.index(stage):])}): G, no "
             f"paid step started that could not be finished")
 
 
@@ -1771,6 +1786,8 @@ def main(argv=None):
                     "the line-ups before it were refused by the checks (repeatable, in order)")
     ap.add_argument("--owner-order", default=None, help="hand: the owner's words ordering the hand route (on the "
                     "attempt)")
+    ap.add_argument("--bank-only", action="store_true", help="episode: the bank route alone, no walk (the execution "
+                    "owner's order of 11 Dec 2026 14:30 ET: a same-day attempt when the bank makes a line-up)")
     ap.add_argument("--windows", default=",".join(f"{w:g}" for w in EP.WINDOWS),
                     help="episode: the source windows in hours, narrowest first (default 12,24,48,72)")
     raw = list(sys.argv[1:] if argv is None else argv)
@@ -1843,6 +1860,10 @@ def main(argv=None):
         if not a.pin or not os.path.isfile(os.path.join(a.revise_of, "PINNED_DECISION.json")):
             print("REFUSED: --revise-of goes with --pin and names a delivered run dir (its PINNED_DECISION.json)")
             return 2
+    if a.bank_only and a.what != "episode":
+        print("REFUSED: --bank-only goes with episode")
+        return 2
+    BANK_ONLY["on"] = bool(a.bank_only)
     if a.what == "episode":
         configure_episode(a.build_no, a.episode_no, windows)
     elif a.what == "hand":

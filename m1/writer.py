@@ -35,6 +35,17 @@ TITLE_WORDS, TITLE_CHARS = 8, 60    # house_style.TITLE_MAX_WORDS; the editor's 
 CLOSING_TRIES = 3                   # seal_manifest.CLOSING_TRIES: the most lines a manifest carries
 MAX_TOKENS, DEADLINE_S = 4000, 300
 SEEDS = (7, 11)                     # one a round
+CHEAP_FIRST_BELOW_USD = 0.75        # under this day's room the writer asks gemini-2.5-pro first: the ceiling reserves a
+#   call's upper bound before it is sent, about $0.09 for gemini-2.5-pro (its 8000-token floor at $10/M) against about
+#   $0.52 for gpt-6.1-sol (4000 tokens at $120/M), which a room near the $0.40 floor (the execution owner, 14:30 ET)
+#   would refuse; a refused reservation ends the call, it never falls down the chain
+
+
+def chain_for(room):
+    """The writer's chain for the day's room (None: unknown, the editor's own order)."""
+    from m1 import editor as ED
+    chain = list(ED.EDITOR_CHAIN)
+    return chain if room is None or room >= CHEAP_FIRST_BELOW_USD else chain[::-1]
 NEGATIVES = (                       # the value check's own refusals (xai:grok-4.20-0309-reasoning), builds 208-211
     ("Bitcoin developers expect to publish a post-quantum proposal in about a month, and using the new signature "
      "scheme is optional.",
@@ -282,7 +293,14 @@ def main(argv=None):
     router = PLD.build_router("heimdall_first", None, None)
     ctx = E.Context(datetime.now(timezone.utc), PS.REG, ledger=PS.ledger_entries())
     forbid, notes = ruled([x for x in a.cuts.split(",") if x])
-    rec = land(router, segs, ctx, a.headline, forbid=forbid, notes=notes)
+    try:
+        import spend_ceiling as SC
+        room = float(SC.peek()["room"]) if os.environ.get("PP_SPEND_CEILING") == "1" else None
+    except Exception:                                   # noqa: BLE001  no ledger read: the editor's own order
+        room = None
+    chain = chain_for(room)
+    rec = land(router, segs, ctx, a.headline, chain=chain, forbid=forbid, notes=notes)
+    rec["chain"] = {"room": room, "order": chain}
     rec.update(segs=[{k: m.get(k) for k in ("channel_name", "text")} for m in segs], headline=a.headline,
                at=datetime.now(timezone.utc).isoformat(timespec="seconds"))
     with open(a.out, "w") as f:

@@ -53,7 +53,8 @@ TARGETS = os.path.join(REPO, "m1", "tools", "bank_targets.py")
 STATUS = os.path.join(REPO, "docs", "m1", "STATUS.md")
 PASS_S = 1200                       # every 20 min
 DAY_BUDGET_USD = 1.20               # the order's daily budget (a spend day: 21:10 ET to 21:10 ET)
-KEEP_USD = 2.45                     # the room an episode needs under rule G (launch.FINISH_USD, the screen on)
+KEEP_USD = 2.90                     # the room an episode needs under rule G: launch.FINISH_USD from the screen on, $2.90
+#   since 10 Dec 2026 03:30 ET (the screen's visual checks); the order's "$2.45" was the figure before them
 CAP_USD = 5.00                      # the day's one cap (never raised here)
 STEP_USD = 0.20                     # bank.STEP_USD: the most one paid step reserves
 MAX_CANDS = 8                       # a pass asks at most this many cuts (a launch waits for a pass: runlock.WAIT_S)
