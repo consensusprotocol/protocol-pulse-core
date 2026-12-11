@@ -397,82 +397,54 @@ BLOCKED: BUILT AND RUNNING: the banker (tmux pipeline_pp_bank; free passes only 
   - at most 8 cuts; every step checked before it is paid (bank.Budget);
   - nothing paid while a launch holds the run lock;
   - its spend written into its own section of this file once an hour.
-## HANDOFF NOW (updated 15:30 ET 11 Dec; read this first)
-- STATE AT 15:30 ET:
-  - R1-R3, R5, R6 and the 14:30 ET changes are built, tested and committed (tests/m1 433; mutations 33 of 33).
-  - The banker runs in tmux pipeline_pp_bank. Today's floor is $0.40 (BUDGET.json); from 21:10 ET it spends $1.20 a
-    day, keeping $2.90.
-  - The walk has a short list since 15:00 ET; the bank route has none. 211b is dropped.
-- R4's RENDER SIDE is built on branch m1-release-r4 (worktree /home/ultron/worktrees/pp-m1-release-r4: ffad3edbf,
-  30337591b, 2c838ac98; m1-release untouched).
-  - The contact sheets: /home/ultron/pp_m1_out/r4_sheets/.
-  - The owner's decisions are pending: the chin margin (0.5 recommended), 2-panel calls (stack recommended), screen
-    recordings, tickers, and landing (m1-release must equal its origin for a launch).
-  - The visual check's half is NOT built.
-- TONIGHT:
-  1. At 20:30 ET:
-     - tests/m1 and the lock suites;
-     - the stories; the dry enumeration and short list (attempt14_prep/enumerate_dry.py, shortlist_dry.py,
-       bank_dry.py);
-     - the downloader's --simulate;
-     - PRODUCTION'S TREE: no uncommitted .py/.sh in production's pipeline/ or video_pipeline_v3/ (else every launch is
-       refused at start).
-  2. If all pass, start the chain in tmux pipeline_pp_m1_chain:
-     `cd /home/ultron/worktrees/pp-m1 && python3 -B m1/tools/chain.py --build-no 214 --episode-no 1`
-     - It waits for the next spend day by itself (today's room is under $2.90), holds while no short list exists,
-       and launches attempt 14 at about 21:12-21:25 ET.
-  3. Same-day bank-only attempt (14:30 ET, 2): only if the bank makes a line-up before 21:10 ET. Pair pre-checks by
-     /home/ultron/pp_m1_out/inputs/attempt14_prep/pair_precheck.py, then `m1/launch.py episode --build-no 214
-     --ceiling-usd 5.00 --deadline-s 10800 --telegram --episode-no 1 --bank-only`.
-- THE ORDERS IN FORCE (execution owner, 11 Dec):
-  - 12:45: the word pass repaired on Ultron. DONE (section above).
-  - 12:55: R1-R6.
-  - 13:00: the owner's verdict on build 211 (APPROVED QUALITY) and three amendments: R3 lands a closing line; attempt
-    14 runs on the bank-first route ONLY (HOLD it if R1-R3 are not built and tested by 21:10 ET); R4 after R1-R3.
-  - 13:05: R4 replaced: the 9:16 ALWAYS ZOOMS IN on the speaker (a tighter window for banner channels; the uncropped
-    16:9 only for a multi-speaker grid, flagged); contact sheets of one banner clip and one grid clip before any
-    delivery uses either.
-- BUILT AND COMMITTED (pp-m1, local only):
-  - R1 the banker: 685632e44, 75623b4e8.
-  - R2 bank-first, R3 our words and title fallbacks, R5 attempts 30 and the chain: c0eadc906, plus e5d5bd510 (the
-    63d4eb7f "official" condition).
-  - Mutations 24 of 24 killed: 9dd19ab08.
-  - tests/m1 and the lock suites pass.
-- RUNNING:
-  - THE BANKER: tmux pipeline_pp_bank, since 13:24 ET; its log /home/ultron/pp_m1_out/bank/banker.log; heartbeat
-    /tmp/pulse_heartbeats/m1_bank.json; budget /home/ultron/pp_m1_out/bank/BUDGET.json. Stop it with
-    `tmux kill-session -t =pipeline_pp_bank` (between passes: a pass holds the run lock M1_RUN.lock).
-  - BUILD 211b = build 213 (the hand route, not counted): relaunched 13:46 ET after build 212 was refused at
-    start; it has the run lock since 13:58 ET. Its log /home/ultron/pp_m1_out/run/logs/run_20261211T184602Z.log.
-  - NO COMMITS AND NO m1/ CODE EDITS in pp-m1 while it runs.
-  - The word-pass worker runs through its shim (PID 1414336).
-- NEXT:
-  1. 211b's outcome to STATUS, with its stage minutes (R6), and commit.
-  2. R6's stage clock written into launch.py's episode record.
-  3. R4 (m1-release's crop window and the visual check's ask): its own commits, tests, mutations, the lockstep guard
-     kept true, and contact sheets for the owner first.
-  4. 20:30 ET, the free checks (PLUS, found 15:20 ET: every launch's own precondition "the live tree (the build reads
-     it) has no uncommitted code" reads production's pipeline/ and video_pipeline_v3/ .py and .sh files. Production's
-     pipeline/transcript_store.py is modified and uncommitted now, the second session's downloader work after its
-     commit a8a7fba11. Until its owner commits it, attempt 14 would be REFUSED AT START, its acceptance attempt spent.
-     So at 20:30 ET: `git -C /home/ultron/protocol_pulse status --porcelain -- pipeline video_pipeline_v3`, and if a
-     .py or .sh is listed, HOLD and say so on line 1. It is not mine to commit.):
-     - the stories: `ls -t /home/ultron/pulse_intel/stories/2026-12-1*/ | head`;
-     - the dry enumeration and short list: /home/ultron/pp_m1_out/inputs/attempt14_prep/enumerate_dry.py and
-       shortlist_dry.py;
-     - the downloader's --simulate;
-     - the banker's stock: `python3 -B m1/tools/banker.py status`.
-  5. RIGHT AFTER 21:10 ET, attempt 14 on the bank-first route, by the chain (R5), in its own tmux session:
-     `cd /home/ultron/worktrees/pp-m1 && python3 -B m1/tools/chain.py --build-no 214 --episode-no 1`
-     - The chain launches `m1/launch.py episode --build-no 214 --ceiling-usd 5.00 --deadline-s 10800 --telegram
-       --episode-no 1`.
-     - When it delivers, the next starts at once, until three in a row or the room is short.
-     - If tests/m1 or the lock suites fail at 21:10 ET, HOLD and say so on STATUS line 1.
-- MONEY:
-  - The day D20261210 $3.4000 of $5.00 (R3's proof $0.1109). The banker's $0.45 is from 11:15 ET; 211b has the rest.
-  - From 21:10 ET: the banker $1.20 a day, keeping $2.45.
-  - The D20261209 stop stays the owner's.
-- THE OUTSIDE AUDIT of R1-R3: the cost is stated above; nothing runs until the execution owner decides.
+## HANDOFF NOW (updated 18:20 ET 11 Dec; read this first)
+- STATE AT 18:20 ET:
+  - BUILT AND COMMITTED (pp-m1, local only): R1 the banker, R2 bank-first (no alternate needed on the bank route since
+    44f4d9787), R3 our words and title fallbacks, R5 attempts 30 and the chain, R6 the stage clock, the approved-tag
+    guard (inert: no approval tag exists).
+  - THE DAY'S LEDGER (D20261210) IS STOPPED since 16:38 ET (an xai_vision overshoot of 17.5% on a bank pass's visual
+    check; clearing it is the owner's step); $4.6211 of $5.00. Nothing can be paid until the new spend day at 21:10 ET,
+    which opens its own ledger (the stop does not carry over).
+  - R4 NOT LANDED; TONIGHT RUNS WITHOUT R4 (section "R4's WHOLE-PATH PROOF" above: the one proof render held on a
+    stale-file-handle error my seeder caused; not repeated; a corrected render waits for the execution owner's word).
+    The branches: renderer m1-release-r4 227c2660a (worktree /home/ultron/worktrees/pp-m1-release-r4), visual check
+    pp-m1-r4-visual 3d4698a99. m1-release stays f43d09c6c. To land later: ff m1-release to 227c2660a; annotated tags
+    m1-release-pre-r4-20261211 (f43d09c6c) and m1-release-r4-approved-20261211 (227c2660a; message drafted in
+    /home/ultron/pp_m1_out/r4_proof_20261211/TAG_APPROVED_HEAD.txt); merge pp-m1-r4-visual into pp-m1 (no conflict,
+    checked 18:05 ET); decoder e5b24187c0e6 is unchanged by R4; then tests/m1, the lock suites, the release's
+    pipeline/test_r4_vertical.py; then m1/tools/bank_r4.py for the two liftable visual refusals (paid, banker budget).
+  - THE BANK: 19 banked, no line-up; 44 enumerated line-ups lack only their opener (section "WHY THE BANK MAKES NO
+    LINE-UP" above).
+- TONIGHT, IN ORDER:
+  1. 20:30 ET, the free checks: tests/m1 and the lock suites (rc 0); the stories (`ls -t
+     /home/ultron/pulse_intel/stories/2026-12-1*/ | head`); the dry enumeration and both short lists
+     (/home/ultron/pp_m1_out/inputs/attempt14_prep/enumerate_dry.py, shortlist_dry.py, bank_dry.py); the
+     downloader's --simulate (/home/ultron/pp_m1_out/run/bin/yt-dlp); PRODUCTION'S TREE (`git -C
+     /home/ultron/protocol_pulse status --porcelain -- pipeline video_pipeline_v3`: any .py/.sh there and every
+     launch is refused at start: HOLD and say so); `python3 -B m1/tools/banker.py status`. STATUS line 1 at 20:30 ET
+     says "without R4".
+  2. ABOUT 21:08 ET: stop the banker's serve loop between passes or during a free pass (`tmux kill-session -t
+     =pipeline_pp_bank`; a free pass starts no service). Its free passes hold the run lock about 20 of every 20
+     minutes, and a launch waits at most 1800 s for that lock.
+  3. RIGHT AFTER 21:10 ET (the new day): `cd /home/ultron/worktrees/pp-m1 && python3 -B m1/tools/banker.py once
+     --cands /home/ultron/pp_m1_out/inputs/attempt14_prep/cands_two_openers.json` (19a893db Swan Bitcoin and
+     d306d926 Simply Bitcoin, both roles; money gate: the new day's $1.20, keep $2.90; about $0.60; it runs
+     launch.py start ... restore itself). Then bank_dry.py on a fresh enumeration to see the bank line-ups.
+  4. THEN THE CHAIN in tmux pipeline_pp_m1_chain (a start file with tee): `cd /home/ultron/worktrees/pp-m1 &&
+     python3 -B m1/tools/chain.py --build-no 214 --episode-no 1`. It launches `m1/launch.py episode --build-no 214
+     --ceiling-usd 5.00 --deadline-s 10800 --telegram --episode-no 1` (bank route first, then the walk); each delivery
+     starts the next at once, until three in a row or the room is short. Restart the banker (its start file
+     /home/ultron/pp_m1_out/bank/banker.start.sh, `tmux new-session -d -s pipeline_pp_bank 'bash <file>'`) only after
+     the episode holds the run lock.
+  5. NO pp-m1 .py/.sh EDITS AND NO COMMITS while a launch waits or runs. Report attempt 14's outcome with its stage
+     minutes (R6).
+- THE ORDERS IN FORCE (execution owner, 11 Dec): 12:45 (word pass: done), 12:55 R1-R6, 13:00 (211's verdict; the
+  closing-line writer; attempt 14 bank-first), 13:05 (R4 zoom), 14:30 (floor $0.40; 211b dropped), 15:40 (R4's
+  decisions and landing conditions), 17:50 (R4's proof outside the campaign; the bank in numbers; STATUS line 1 kept
+  current).
+- MONEY: D20261210 $4.6211 of $5.00, stopped. From 21:10 ET: the banker $1.20 a day keeping $2.90 (BUDGET.json
+  "default"); rule G for the walk $2.90; the bank route's own $0.40.
+- THE OUTSIDE AUDIT of R1-R3: its cost is stated above; nothing runs until the execution owner decides.
 
 ## ATTEMPT 14 PREP (the execution owner's order of 11:15 ET; written 11:29 ET; the record: docs/m1/attempt14_20261211/PREP.md)
 - THE BLOCKER: TODAY'S NEW VIDEOS NEVER REACH THE POOL.
