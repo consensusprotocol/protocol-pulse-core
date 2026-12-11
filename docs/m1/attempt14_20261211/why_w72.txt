@@ -1,0 +1,44 @@
+72 h: 3951 opener+set keys: {'refused clip': 3628, 'no alternate for a slot': 316, 'KEPT': 7}
+per story:
+   ('S-754e4d90381fb71d7d9a-1', 'Quantum and AI threats to Bitcoin cryptography') {'refused clip': 2266, 'no alternate': 5}
+   ('CROSS', 'Across stories: no one story of the pool holds all of a line') {'no alternate': 292, 'refused clip': 101, 'KEPT': 7}
+   ('S-28eeb57594213445d642-1', 'Quantum and AI cryptography threat rattles Bitcoin') {'refused clip': 366}
+   ('S-83690420804e94c4cd01-1', 'Quantum threat sparks Bitcoin post-quantum upgrade race') {'refused clip': 141}
+   ('S-04ea6e4c57bbc0871091-1', 'Quantum threat drives Bitcoin post-quantum upgrade race') {'refused clip': 141}
+   ('S-af404d0ada121ee217f4-1', 'Quantum threat sparks Bitcoin post-quantum upgrade race') {'refused clip': 141}
+   ('S-650cd2caa5f06b9c6779-1', 'Quantum threat sparks urgent Bitcoin upgrade race') {'refused clip': 123}
+   ('S-87596e1e87ca13b8c48e-1', 'Bitcoin developers race to fix quantum vulnerability') {'refused clip': 103, 'no alternate': 6}
+   ('S-7b2ec1454e819a800330-1', 'Bitcoin developers work on post-quantum security upgrades') {'refused clip': 103, 'no alternate': 6}
+   ('S-fba2db3edd6e33fc7306-1', 'Quantum threats and plans for cryptographic upgrades') {'refused clip': 78}
+   ('S-97d9a25f2b8b283b52a7-1', 'Post-quantum upgrade sparks fork debate') {'refused clip': 36}
+   ('S-404d50ad66b58bb0c56f-1', 'Bitcoin developers work on post-quantum security upgrades') {'refused clip': 15}
+   ('S-eb66fdae3258163dc4da-3', 'Post-quantum upgrade technical debate and solutions') {'refused clip': 14}
+   ('S-6e37a6cab1724f4f3d4d-1', 'GameStop sells entire Bitcoin position') {'no alternate': 4}
+   ('S-816217790f5a7ca95aa5-1', 'Bitcoin price plunges amid record bear market slump') {'no alternate': 3}
+the cuts that block the most line-ups (cut, channel, role, check):
+   587 bacd6922 Fox Business clip step A, first family
+   344 6806e890 Digital Asset News clip the visual check
+   335 9d443ea7 Yahoo Finance clip the visual check
+   314 167c47af Scott Melker clip the out edge
+   303 ed976cdc Simply Bitcoin clip step A, first family
+   287 9d443ea7 Yahoo Finance opener the visual check
+   255 9ec71085 Bitcoin Magazine clip the second listen
+   254 a19d0f65 Simply Bitcoin clip the render's lock
+   250 167c47af Scott Melker opener the out edge
+   236 d38837cd Bitcoin Magazine clip the visual check
+   220 3a9d749c Swan Bitcoin clip the second listen
+   206 0f9daf3f Bankless clip the render's lock
+   200 618d1030 Scott Melker clip the render's lock
+   181 a19d0f65 Simply Bitcoin opener the render's lock
+   176 6806e890 Digital Asset News opener the visual check
+   171 618d1030 Scott Melker opener the render's lock
+   166 5716f33c Bitcoin Magazine clip the visual check
+   166 0f9daf3f Bankless opener the render's lock
+   152 5716f33c Bitcoin Magazine opener the visual check
+   142 6363e856 Bitcoin Magazine clip the render's lock
+   135 55997825 Bankless clip the render's lock
+   130 9ec71085 Bitcoin Magazine opener the second listen
+   128 f646f954 Simply Bitcoin clip step A, first family
+   127 6363e856 Bitcoin Magazine opener the render's lock
+   122 bfdd9f7d Scott Melker opener the render's lock
+no-alternate examples: [('S-6e37a6cab1724f4f3d4d', ['c74a6608', '854a5496', 'b4601815'], {'opener': 0, '854a5496': 0, 'b4601815': 0}), ('S-6e37a6cab1724f4f3d4d', ['228d7c73', '854a5496', 'b4601815'], {'opener': 0, '854a5496': 0, 'b4601815': 0}), ('S-6e37a6cab1724f4f3d4d', ['b4601815', 'c74a6608', '854a5496'], {'opener': 0, 'c74a6608': 0, '854a5496': 0}), ('S-6e37a6cab1724f4f3d4d', ['b4601815', '228d7c73', '854a5496'], {'opener': 0, '228d7c73': 0, '854a5496': 0}), ('S-754e4d90381fb71d7d9a', ['aaf7e0d9', '7012702f', '578cc3ff'], {'opener': 0, '7012702f': 0, '578cc3ff': 0}), ('S-754e4d90381fb71d7d9a', ['aaf7e0d9', '0865b3ab', '578cc3ff'], {'opener': 0, '0865b3ab': 0, '578cc3ff': 0})]

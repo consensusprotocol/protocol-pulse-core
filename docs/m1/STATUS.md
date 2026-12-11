@@ -1,9 +1,13 @@
-FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used); the hand route DELIVERED build 211 for the owner's review (NOT counted; Telegram 70710-70718); YouTube's bot check was the missing JavaScript runtime: pp-m1's downloader fixed (ecf36e7b6) and proven in a real run (bank run 6b measured all six, $0.2198; the bank now 14 clips, 3 openers); attempt 14 right after 21:10 ET (09:50 ET); the day $3.2891 of $5.00; the D20261209 ledger stays STOPPED (only the owner clears it)
-## HANDOFF NOW (updated 08:51 ET 11 Dec; read this first)
+BLOCKED: attempt 14 (right after 21:10 ET) would abstain on today's pool: the episode's own short list is empty at 12/24/48/72 h (every line-up holds a clip refused on record or lacks an alternate), and today's new videos never reach the pool: the word pass (production's pipeline/word_pass_worker.py) still refuses them with HTTP 403 (11:29 ET: 142 moments, never retried); it needs its session's fix and the 142 re-queued (docs/m1/attempt14_20261211/PREP.md); acceptance 0 of 3, 13 of 15 attempts used; build 211 with the owner; the day $3.2891 of $5.00
+## HANDOFF NOW (updated 11:29 ET 11 Dec; read this first)
 - DELIVERED: the hand route's build 211, at 08:15 ET, is with the owner for review (NOT counted toward the three).
   Acceptance: 0 of 3; attempts 13 of 15 used.
 - TONIGHT, ATTEMPT 14 (the execution owner's order of 08:40 ET, item 3), right after 21:10 ET (the new spend day
   D20261211, $5.00):
+  0. TODAY'S VIDEOS MUST REACH THE POOL FIRST: the word pass refuses them (HTTP 403, never retried; ATTEMPT 14 PREP
+     below). Until its session fixes it and re-queues the 142, the episode's short list is empty and it abstains.
+     The free pool check runs every 30 min until 20:30 ET: its log /home/ultron/pp_m1_out/inputs/attempt14_prep/
+     pool_watch.log.
   1. Check first (free):
      - the stories: `ls -t /home/ultron/pulse_intel/stories/2026-12-1*/ | head`;
      - the enumeration at 12/24 h: docs/m1/stories_20261211/'s command, or the episode's own;
@@ -13,7 +17,9 @@ FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used);
      `cd /home/ultron/worktrees/pp-m1 && python3 -B m1/launch.py episode --build-no 212 --ceiling-usd 5.00
      --deadline-s 10800 --telegram`. The dry run (08:40 ET; its record episode_b212_20261211T134050Z) shows only the three FAILs its own start creates. The
      launch inits the new day's ledger itself.
-  3. The episode lists line-ups at 12/24/48/72 h. At 08:40 ET: 0 / 112 / 236 / 15152. The bank's answers are evidence
+  3. The episode lists line-ups at 12/24/48/72 h. At 11:10-11:19 ET: 0 / 21 / 40 / 2031 (112 / 182 / 7902 in
+     every order), and its short list is EMPTY at every window (ATTEMPT 14 PREP below): without today's videos
+     in the pool (the word pass) it abstains. The bank's answers are evidence
      (episode.recorded_evidence / recorded_refusals read every screen_* folder; episode.refusals_of reads the bank's
      opener refusals, 30cffbefd).
 - THE BANK: docs/m1/bank/BANK.json, 14 banked after bank run 6b (3 openers, 8 channels). Tools as below.
@@ -31,6 +37,40 @@ FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used);
   word pass and pp-ingest still need the same fix (written below for their sessions).
 - MONEY: the day D20261210 stands at $3.2891 of $5.00 after bank run 6b; $1.20 kept. The D20261209
   ledger stays STOPPED: the owner's step only.
+
+## ATTEMPT 14 PREP (the execution owner's order of 11:15 ET; written 11:29 ET; the record: docs/m1/attempt14_20261211/PREP.md)
+- THE BLOCKER: TODAY'S NEW VIDEOS NEVER REACH THE POOL.
+  - The word pass (production's pipeline/word_pass_worker.py, PID 3119100 since 23 Nov) downloads audio with the
+    shared ~/.local/bin/yt-dlp 2026.08.19 on Python 3.10, no JavaScript runtime, always --cookies (production's
+    transcript_store._ytdlp).
+  - Today it refused 142 moments with HTTP 403: Jack Mallers 4rRqSX8-TR4 65, Bankless h2Aq8jsx0ak 50, 3FouI-Xj4tE 18,
+    -0C2qjngZ0A 8, Kitco WsA16GKA-TI 1. The last sentence-ready row was written at 02:47 ET.
+  - Its block guard knows only the sign-in wording, so a 403 is the moment's own failure, never retried.
+  - IT NEEDS (its session; I do not touch production): the runtime (deno) on a current yt-dlp in a private Python
+    >= 3.11 venv; no cookies first; a 403 treated as the platform's failure (its control check); the 142 re-queued.
+- ITEM 1, the episode's own enumeration and short list, dry (11:10-11:19 ET):
+  - line-ups at 12/24/48/72 h: 0 / 21 / 40 / 2031 (112 / 182 / 7902 in every order);
+  - SHORT-LISTED: 0 at every window. Entirely banked: 0. Need only pair checks: 0.
+  - 24 h and 48 h: every line-up holds a clip refused on record.
+  - 72 h: 3628 of 3951 keys hold a refused clip; 316 lack an alternate; 7 cross-story keys lose theirs to the
+    related-only rule.
+  - Every refusal is an answered verdict; none is a download failure (searched).
+- ITEM 2, banking: $0 spent. Nothing is short-listed, so no never-asked clip belongs to a short-listed line-up.
+  - Skipped for their crop record: Bitcoin Magazine, Digital Asset News, Fox Business, Altcoin Daily, Scott Melker,
+    CoinDesk, Bloomberg Television, Yahoo Finance, What Bitcoin Did.
+  - The free pool check every 30 min (the episode's own two dry tools) runs until 20:30 ET. When a short list appears,
+    its never-asked clips are banked within $0.45 before 21:10 ET, the cost stated here first.
+- ITEM 3:
+  - (a) The ranking uses the bank: launch_episode reads a bank folder through episode.recorded_evidence() and screens
+    the banked line-up first (tests/m1/test_m1_bank_reuse.py, 538baa53c). On the real records, every banked clip's
+    single-clip checks are evidence; the three openers score 7 of 7.
+  - (b) Nothing is paid twice: one router record serves identical asks live, nothing sent or booked (tested). Builds
+    208-210, sealed on banked clips, wrote no new single-clip answer: they paid only the line-up's checks ($0.0792,
+    $0.0462, $0.0839). Evidence: replies_by_seal.txt.
+  - (c) The END card now lists every flag the visual check sealed (4e5fe5ca2), build 211's logo as: "Clip 2 (Simply
+    Bitcoin): a logo (the visual check read its text as "Loot") shows whole in the 16:9 version; the 9:16 crop leaves it
+    out in every frame the check looked at (ruling 93: eligible, flagged for your review)." No rule changed.
+  - tests/m1 373 passed; 11 of 11 mutations killed.
 
 ## BANK RUN 6b, ON THE FIXED DOWNLOADER (09:33-09:49 ET, screen_20261211T143318Z; written 09:50 ET)
 - All six MEASURED (0 unmeasured). The lock service acquired every window. $0.2198 (the bank's budget $0.45; the day's

@@ -1,0 +1,39 @@
+{
+ "at": "2026-12-11T16:11:50.876705+00:00",
+ "pins": [
+  "/home/ultron/worktrees/pp-m1/tests/package/proof/fresh_20261112_050611/MOMENTS_PIN.json",
+  "/home/ultron/worktrees/pp-m1/tests/package/proof/fresh_20261112_050611/MOMENTS_PIN_LY.json",
+  "/home/ultron/worktrees/pp-m1/tests/package/proof/fresh_20261111_213954/MOMENTS_PIN_BATCH_B1.json",
+  "/home/ultron/worktrees/pp-m1/tests/package/proof/ledger_20261113_073738/MOMENTS_PIN_LEDGER.json",
+  "/home/ultron/worktrees/pp-m1/tests/package/proof/ledger_20261113_183302/MOMENTS_PIN_ATTESTED.json",
+  "/home/ultron/worktrees/pp-m1/tests/package/proof/ledger_20261113_215708/MOMENTS_PIN_LEDGER.json",
+  "/home/ultron/pp_m1_out/seal_20261202T233731Z/MOMENTS_PIN_M1.json",
+  "/home/ultron/pp_m1_out/seal_20261211T121256Z/MOMENTS_PIN_M1.json"
+ ],
+ "windows": [
+  {
+   "window_h": 12.0,
+   "clock": "2026-12-11T16:10:07.903640+00:00",
+   "lineups": 0,
+   "lineups_every_order": 0,
+   "stories": 0,
+   "short_list": []
+  },
+  {
+   "window_h": 24.0,
+   "clock": "2026-12-11T16:10:23.224276+00:00",
+   "lineups": 21,
+   "lineups_every_order": 112,
+   "stories": 3,
+   "short_list": [],
+   "ranking_s": 0.0,
+   "without_alternates": 0
+  }
+ ],
+ "registry": {
+  "refusals": 181,
+  "evidence_cuts": 157,
+  "delivered_stories": 8,
+  "banked": 14
+ }
+}

@@ -1,0 +1,60 @@
+THE ROUTER'S RECORD (proof_ly.REPLIES, the bank's, the screen's and the seal's one record): every PAID answer writes a new reply file; an ask served from the record writes none. The files written while each of today's seals ran, by role and back-end (usd as each file records it; the ledger's before/after is the booked figure).
+
+seal_20261211T022011Z (21:20 ET, 1134.5 s; the ledger $0.0345 -> $0.2635); passed: ['d74a9a0b']
+   context_verdict      xai:grok-4.20-0309-reasoning              9 new  $1.1141
+   visual_check         xai_vision:grok-4.7                       1 new  $0.1151
+   exclusion_verdict    xai:grok-4.20-0309-reasoning              1 new  $0.0227
+   transcribe           elevenlabs_stt:scribe_v1                  4 new  $0.0167
+   out_edge             heimdall:qwen/qwen3.8-27b@low             1 new  $0.0079
+
+seal_20261211T023907Z (21:39 ET, 1214.6 s; the ledger $0.2635 -> $0.4375); passed: ['7a8ea45f', '2ffac6dd']
+   context_verdict      xai:grok-4.20-0309-reasoning              5 new  $0.6874
+   visual_check         xai_vision:grok-4.7                       2 new  $0.3640
+   exclusion_verdict    xai:grok-4.20-0309-reasoning              2 new  $0.0442
+   out_edge             heimdall:qwen/qwen3.8-27b@low             2 new  $0.0129
+   transcribe           elevenlabs_stt:scribe_v1                  1 new  $0.0039
+
+seal_20261211T070301Z (02:03 ET, 496.4 s; the ledger $1.4800 -> $1.6774); passed: ['2ad87158', '365a9543', 'a2e4b273', '51f80353']
+   context_verdict      xai:grok-4.20-0309-reasoning              5 new  $0.7279
+   coherence_verdict    xai:grok-4.20-0309-reasoning              2 new  $0.1538
+   visual_check         xai_vision:grok-4.7                       2 new  $0.0758
+   context_verdict      google:gemini-2.5-pro                     3 new  $0.0560
+   exclusion_verdict    xai:grok-4.20-0309-reasoning              2 new  $0.0441
+   out_edge             heimdall:qwen/qwen3.8-27b@low             2 new  $0.0148
+   transcribe           elevenlabs_stt:scribe_v1                  3 new  $0.0113
+
+seal_20261211T071119Z (02:11 ET, 315.6 s; the ledger $1.6774 -> $1.7873); passed: ['2ad87158', 'a2e4b273', '365a9543']
+   context_verdict      xai:grok-4.20-0309-reasoning              6 new  $0.7074
+   coherence_verdict    xai:grok-4.20-0309-reasoning              1 new  $0.0655
+   context_verdict      google:gemini-2.5-pro                     1 new  $0.0105
+   transcribe           elevenlabs_stt:scribe_v1                  1 new  $0.0046
+
+seal_20261211T073913Z (02:39 ET, 589.6 s; the ledger $1.8539 -> $2.0461); passed: ['51f80353']
+   context_verdict      xai:grok-4.20-0309-reasoning              4 new  $0.4948
+   visual_check         xai_vision:grok-4.7                       2 new  $0.4222
+   exclusion_verdict    xai:grok-4.20-0309-reasoning              3 new  $0.0756
+   out_edge             heimdall:qwen/qwen3.8-27b@low             3 new  $0.0225
+   transcribe           elevenlabs_stt:scribe_v1                  2 new  $0.0039
+
+seal_20261211T074904Z (02:49 ET, 69.5 s; the ledger $2.0461 -> $2.0591); passed: ['51f80353']
+   context_verdict      xai:grok-4.20-0309-reasoning              1 new  $0.1170
+
+seal_20261211T103913Z (05:39 ET, 58.5 s; the ledger $2.7448 -> $2.7669); passed: ['2ad87158', '365a9543', '63d4eb7f']
+   context_verdict      google:gemini-2.5-pro                     1 new  $0.0221
+
+seal_20261211T115948Z (06:59 ET, 306.3 s; the ledger $2.8600 -> $2.9392); passed: ['2ad87158', '365a9543', '63d4eb7f']
+   fidelity_verdict     xai:grok-4.20-0309-reasoning              1 new  $0.2245
+   viewer_takeaway      xai:grok-4.20-0309-reasoning              2 new  $0.1981
+   coherence_verdict    xai:grok-4.20-0309-reasoning              3 new  $0.1743
+   context_verdict      xai:grok-4.20-0309-reasoning              1 new  $0.1598
+
+seal_20261211T120824Z (07:08 ET, 182.5 s; the ledger $2.9392 -> $2.9854); passed: ['2ad87158', '365a9543', '63d4eb7f']
+   fidelity_verdict     xai:grok-4.20-0309-reasoning              1 new  $0.2191
+   context_verdict      xai:grok-4.20-0309-reasoning              1 new  $0.1247
+   viewer_takeaway      xai:grok-4.20-0309-reasoning              1 new  $0.0978
+
+seal_20261211T121256Z (07:12 ET, 235.6 s; the ledger $2.9854 -> $3.0693); passed: ['2ad87158', '365a9543', '63d4eb7f']
+   speaker_verdict      xai:grok-4.20-0309-reasoning              3 new  $0.2766
+   fidelity_verdict     xai:grok-4.20-0309-reasoning              1 new  $0.2201
+   context_verdict      xai:grok-4.20-0309-reasoning              1 new  $0.1947
+   viewer_takeaway      xai:grok-4.20-0309-reasoning              1 new  $0.1011

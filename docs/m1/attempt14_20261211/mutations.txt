@@ -1,0 +1,19 @@
+Mutation runs (each applied to the committed file, the named test file run, the file restored with git checkout; the
+tree clean after each run). Output as printed:
+
+mut_flags.py on tests/m1/test_m1_review_flags.py (pp-m1 4e5fe5ca2):
+F1 review_flags drops the visual check's: KILLED (2 failed, 3 passed in 0.28s)
+F2 the launch back to its old composition: KILLED (1 failed, 4 passed in 0.30s)
+F3 a logo out of the 9:16 not listed: KILLED (4 failed, 1 passed in 0.42s)
+F4 the clip's place off by one: KILLED (4 failed, 1 passed in 0.34s)
+F5 each flag not once: KILLED (1 failed, 4 passed in 0.32s)
+clean: yes
+
+mut_reuse.py on tests/m1/test_m1_bank_reuse.py (pp-m1 538baa53c):
+R1 the episode hands the ranking no evidence: KILLED (1 failed, 2 passed in 0.79s)
+R2 recorded_evidence skips the bank's screen_ folders: KILLED (1 failed, 2 passed in 0.80s)
+R3 evidence_score counts nothing: KILLED (1 failed, 2 passed in 0.81s)
+R4 the router never serves its record live: KILLED (1 failed, 2 passed in 1.24s)
+R5 the screen's seeded caches skip the bank's folders: KILLED (1 failed, 2 passed in 0.89s)
+R6 the ranking ignores the evidence in its order: KILLED (1 failed, 2 passed in 0.89s)
+clean: yes

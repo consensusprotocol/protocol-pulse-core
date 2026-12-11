@@ -1,0 +1,25 @@
+48 h: 91 opener+set keys: {'refused clip': 91}
+per story:
+   ('CROSS', 'Across stories: no one story of the pool holds all of a line') {'refused clip': 41}
+   ('S-97d9a25f2b8b283b52a7-1', 'Post-quantum upgrade sparks fork debate') {'refused clip': 36}
+   ('S-eb66fdae3258163dc4da-3', 'Post-quantum upgrade technical debate and solutions') {'refused clip': 14}
+the cuts that block the most line-ups (cut, channel, role, check):
+   27 1f90addd Altcoin Daily clip the second listen
+   24 d8cccd2e Bitcoin Mechanic clip the second listen
+   23 6c251094 Altcoin Daily clip the render's lock
+   22 33968e76 Bitcoin Mechanic clip the render's lock
+   18 a93b67a6 Bitcoin Mechanic clip the render's lock
+   17 0995fea4 Natalie Brunell clip the second listen
+   16 1f90addd Altcoin Daily opener the second listen
+   15 6c251094 Altcoin Daily opener the render's lock
+   11 0995fea4 Natalie Brunell opener the second listen
+   9 a93b67a6 Bitcoin Mechanic opener the render's lock
+   8 066243f7 Natalie Brunell clip the second listen
+   8 4e938cdd Natalie Brunell opener the hook
+   8 401f4899 Natalie Brunell clip the render's lock
+   6 066243f7 Natalie Brunell opener the second listen
+   6 401f4899 Natalie Brunell opener the render's lock
+   3 08f43452 Bitcoin Mechanic opener the hook
+   2 7164aeba Altcoin Daily clip the visual check
+   2 7164aeba Altcoin Daily opener the visual check
+no-alternate examples: []
