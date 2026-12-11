@@ -1,4 +1,28 @@
-FAILED: acceptance episode 1 not delivered yet (0 of 3; 12 of 15 attempts used); build 204, the owner's hand route (PBX 10 Dec 07:43 ET), launches right after this commit (written 21:19 ET) on the new spend day D20261210 under --ceiling-usd 2.10, its line-up chosen again tonight from the 20:16 ET pool (Swan Bitcoin, Bankless, TFTC; a reserve beside it; the hook bar and the blind clips-alone verdict passed first, $0.0345 with ruling 87's probe); build 202 (episode 1, the cross-story line-ups on) follows when it ends; the D20261209 ledger stays STOPPED (only the owner clears it), which no longer blocks the new day
+FAILED: acceptance episode 1 not delivered yet (0 of 3; 12 of 15 attempts used); build 202 (episode 1, attempt 13, the cross-story line-ups on) launches right after this commit (written 22:04 ET) on the new spend day D20261210 under --ceiling-usd 5.00 (room $4.5625); build 204, the owner's hand route, ended EDITORIAL ABSTENTION at 21:59 ET (both line-ups refused at the opener slot: step A judged alone, then CUTTABLE), nothing delivered; the D20261209 ledger stays STOPPED (only the owner clears it)
+## BUILD 204: EDITORIAL ABSTENTION (21:19:58-21:59:46 ET; written 22:04 ET)
+- Nothing delivered. Both manifests sealed nothing: HARD_REJECTED at clips after the owner's two replacement rounds
+  each (seal_20261211T022011Z, the main, $0.2290; seal_20261211T023907Z, the reserve, $0.1740). Every check's words:
+  docs/m1/ACCEPTANCE.md, 'Build 204, what each check said'.
+- WHAT REFUSED THEM: the opener Swan 2ad87158, which passed the hook bar (3/4/3), was refused by step A judged alone
+  (REFERENT_OUTSIDE, CONDITION_OUTSIDE: 'an expiration date on your ability to spend yours' names a proposal the clip
+  never explains); its alternates Swan 0dfa1780 and Bitcoin Magazine be2cb4cb passed step A and were refused as not
+  CUTTABLE (and had failed the hook bar in the paid pre-check). Bankless 365a9543 was refused by step A after the opener
+  (REFERENT_OUTSIDE), TFTC 9c1de87d as not CUTTABLE. In the reserve's last round TFTC 7a8ea45f and Simply Bitcoin 2ffac6dd
+  passed every per-clip check in that order: only the opener slot failed.
+- THE MONEY: the day $0.4375 of $5.00 (the run $0.4030; before it $0.0345); nothing held; room $4.5625. Build 204 is an
+  EDITORIAL ABSTENTION, which is not a failure under the campaign's two-at-one-stage rule (controls.FAILED): the campaign
+  is not stopped.
+- NOT CHOSEN A THIRD TIME (the order of 07:50 ET allows it while the spend rule allows; free, 22:00-22:04 ET): every
+  opener of the 20:16 ET pool on a channel whose crop passes was read again against what the refusals taught. The only
+  one that passed the hook bar is refused by step A alone; the others either fail the hook bar on record (0dfa1780,
+  365a9543, 8bd34ba1, be2cb4cb, c1de0bd4), depend on a referent outside themselves ('those coins', 'the freeze chain',
+  'all of this', 'it will probably take the longest'), never name the topic, or sit on channels whose crop fails on
+  record (Bitcoin Magazine, Scott Melker, Yahoo Finance, Bloomberg). A third paid attempt would seal nothing a stranger
+  could follow, so the evening goes to build 202 now, with its $2.90 or more.
+- NEXT: build 202 (episode 1, attempt 13), the autonomous episode with the cross-story line-ups on:
+  cd /home/ultron/worktrees/pp-m1 && python3 -B m1/launch.py episode --build-no 202 --episode-no 1 --ceiling-usd 5.00
+  --deadline-s 12600 --telegram
+
 ## BUILD 204, THE OWNER'S HAND ROUTE, TONIGHT (written 21:19 ET)
 - WHY NOW: the owner did not clear the D20261209 stop by 20:15 ET, so the hand route runs right after 21:10 ET on the new
   spend day's ledger, ahead of build 202, as this file said at 11:12 ET. The D20261209 stop is untouched (only the owner

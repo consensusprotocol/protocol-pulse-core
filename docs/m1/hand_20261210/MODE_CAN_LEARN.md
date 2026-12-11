@@ -37,3 +37,32 @@ what the mode does today, and the record that shows it.
 9. NAMED WHAT IT COMPARED AND REJECTED (the BIP 361 explainer at 62 h; Bitcoin Magazine's property-rights and
    three-options cuts; GameStop's sale through two channels whose bugs fail 9:16; the "media declares Bitcoin dead" price
    call), in the manifest's own record.
+
+## Added for build 204 (the hand route's second attempt, chosen again at 20:16-21:17 ET)
+
+10. RATED THE CANDIDATE OPENERS ON THE HOOK BAR BEFORE ANY SEAL, AND KEPT TO THE ONE THAT PASSES. Five openers for
+    $0.0202 (hooks_first.py: the seal's own call and calibrated bar): Swan 2ad87158 3/4/3 passed; Swan 0dfa1780 2/3/4,
+    Bitcoin Magazine be2cb4cb 2/3/3, Bankless 365a9543 2/3/3 and Simply Bitcoin 8bd34ba1 2/4/3 failed. Build 203's opener
+    c1de0bd4 failed the same bar (2/2/3) only at the seal, after the per-clip money. The mode's screen asks the lock and
+    step A's first family, never the hook bar; its editor picks an opener the seal may refuse on the hook alone (build
+    196's 12 h line-up). (Build 204's opener then fell at the seal to step A judged alone, REFERENT_OUTSIDE and
+    CONDITION_OUTSIDE: the hook bar does not judge whether an opener's words carry their own context, so both
+    are needed before a seal: the hook bar and step A alone.)
+11. USED THE RECORDS OF SIBLING CUTS, NOT ONLY OF THE EXACT CUT. Swan's c1de0bd4 (the same video as 2ad87158) passed the
+    lock, step A alone, CUTTABLE, the out edge, the exclusion verdict and the 9:16 crop in build 203's seal: good evidence
+    for 2ad87158's own checks. TFTC's whole moment 47da84be was refused CUTTABLE on record because it opens on the window
+    file's first spoken word (ruling 38), which tells that EVERY span of that moment from sentence 0 fails the same way,
+    so the pick plays from sentence 1 (9c1de87d). The per-channel crop record decided the alternates (Scott Melker's
+    'Wolf' bug, Bitcoin Magazine's BMTV lower third, Yahoo Finance's bug fail; Swan 2/2, Simply Bitcoin 3/3, Bankless 1/1
+    pass). The mode's evidence (fair_replay.evidence) is keyed by the exact cut: a sibling span or another moment of the
+    same video or channel gets neither credit nor debit.
+12. RE-READ THE FREE RULES AT THE RENDER'S CLOCK AFTER A DELAY, AND CHOSE AGAIN FROM WHAT THEY REFUSED. Two picks of the
+    11:12 ET choice aged out by 20:16 ET under L-v 3 (time-sensitive words only from a source at most 24 h old at the
+    render's clock): Swan 569a922e ('last week') and Altcoin Daily 21fa01df ('today'). The replacements carry no
+    time-sensitive words, so the 48 h window keeps them through the night. (The mode re-reads its free rules at its own
+    clock every run; the lesson is for any line-up held for hours before its seal.)
+13. ORDERED THE SUPPORTS SO EACH ONE'S REFERENT IS IN THE CLIP BEFORE IT. Bankless 365a9543 ('the new post-quantum
+    signature scheme') plays right after the opener that names quantum protection (its one step A FAIL on record,
+    REFERENT_OUTSIDE, was after a clip that names no scheme); Simply Bitcoin 2ffac6dd ('this isn't an imminent threat')
+    plays in the reserve right after TFTC's 'the actual threat ... is pretty modest'. Both blind verdicts then passed with
+    no join flagged, so neither line-up needs a host line.

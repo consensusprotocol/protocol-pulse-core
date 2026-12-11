@@ -14,6 +14,33 @@ record: docs/m1/hand_20261210/). Never an acceptance attempt and never an accept
 | Build | Line-up | Outcome | Elapsed | Spend | Telegram |
 |---|---|---|---|---|---|
 | 203 (10 Dec, 08:35 ET) | the freeze of Bitcoin's old coins against a quantum thief: Swan Bitcoin, Bankless, Altcoin Daily (cross-story; 48 h) | INFRASTRUCTURE FAILURE at the seal's lock: the day's ledger STOPPED at 08:59 ET by an abandoned xAI step-A call (deepseek 503, then xAI past 96 s); nothing delivered | 36.4 min | $0.0968 capped in the run; before it $0.0270 for the blind clips-alone verdicts and about $0.008 for two Heimdall probes | START 70666, END 70668 |
+| 204 (10 Dec, 21:19 ET) | optional quantum protection, no deadline on anyone's coins: Swan Bitcoin, Bankless, TFTC; reserve Swan Bitcoin, TFTC, Simply Bitcoin (cross-story; 48 h) | EDITORIAL ABSTENTION: the main and the reserve refused by the checks (both line-ups' opener slot: step A judged alone, then CUTTABLE); nothing delivered | 39.4 min | $0.4030 in the run (main seal $0.2290, reserve seal $0.1740); before it $0.0345 for the probe, the hook bar and the blind clips-alone verdicts; the day $0.4375 of $5.00 | START 70684, END 70686 |
+
+### Build 204, what each check said (written 22:04 ET, from seal_20261211T022011Z and seal_20261211T023907Z/M1_RECORD.json)
+- The choice, made again at 20:16-21:17 ET because two of the 11:12 ET picks aged out under L-v 3 (STATUS, the build
+  204 section; every reason in docs/m1/hand_20261210/b204/choice_204_*.json). Paid first ($0.0345 with ruling 87's
+  probe): the hook bar passed Swan 2ad87158 (3/4/3) and failed four other openers; the blind clips-alone verdict passed
+  the main and the reserve, no join flagged.
+- THE MAIN, round 0 (Swan 2ad87158, Bankless 365a9543, TFTC 9c1de87d): the opener REFUSED by step A judged alone
+  (REFERENT_OUTSIDE, CONDITION_OUTSIDE: 'an expiration date on your ability to spend yours' names a proposal the clip
+  never explains); clip 1 REFUSED by step A after it (REFERENT_OUTSIDE: 'the new post-quantum signature scheme'); clip 2
+  passed step A and the second listen and was REFUSED as not CUTTABLE. The lock adopted 'right? Like' in clip 1.
+- Round 1 (Swan 0dfa1780, Simply Bitcoin 2ffac6dd, TFTC 7a8ea45f): the opener passed step A and was REFUSED as not
+  CUTTABLE; 2ffac6dd REFUSED by step A after it (REFERENT_OUTSIDE); 7a8ea45f REFUSED by step A after 2ffac6dd (RETRACTION).
+- Round 2, the last of the owner's two (Bitcoin Magazine be2cb4cb, Altcoin Daily d74a9a0b, Simply Bitcoin 972db206): the
+  opener passed step A and was REFUSED as not CUTTABLE; d74a9a0b passed every per-clip check (the visual check's soft
+  flag: the screen shows 'Cryptocurrency Prices by Market Cap'); 972db206 REFUSED by step A after it (REFERENT_OUTSIDE,
+  CONDITION_OUTSIDE). STOP HARD_REJECTED at clips; $0.2290.
+- THE RESERVE (Swan 2ad87158, TFTC 9c1de87d, Simply Bitcoin 2ffac6dd): the opener's recorded refusal again; 9c1de87d not
+  CUTTABLE; round 1 (0dfa1780 not CUTTABLE); round 2 (be2cb4cb not CUTTABLE) with TFTC 7a8ea45f and Simply Bitcoin
+  2ffac6dd passing every per-clip check in that order (step A, the second listen, CUTTABLE, the out edge, the exclusion,
+  the 9:16 crop): only the opener slot failed. STOP HARD_REJECTED at clips; $0.1740. Restore: PRODUCTION AS BEFORE.
+- Learned for any next choice: the opener must carry its own context, since step A judged alone refuses an allusion to a
+  proposal it does not explain even when the hook bar passes it; a support's definite reference ('the new ... scheme')
+  must be introduced in the clip before it, word for word; three of five fresh cuts failed CUTTABLE at the second
+  listen, so a cut whose edges passed CUTTABLE on record is worth more than an unmeasured one. Not chosen a third time
+  tonight: no opener of the 20:16 ET pool on a channel that passes the crop both passes the hook bar and stands alone
+  (STATUS, the build 204 section).
 
 ### Build 203, what each check said (written 09:12 ET, from seal_20261210T133527Z/M1_RECORD.json)
 - Paid first (08:18-08:25 ET, $0.0270): the blind clips-alone verdict refused the first ordering (no through-line: 'no
