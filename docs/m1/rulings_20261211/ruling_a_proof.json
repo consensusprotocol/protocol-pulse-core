@@ -1,0 +1,747 @@
+[
+ {
+  "n": 1,
+  "cut": "348248330c20750f189a",
+  "text": "I think that it will, there's a lot of doubt, there's a lot of concern about Bitcoin being slow moving. And like I said, I think that what we're going to be looking at is it seems like in the next few months, we're going to be able to say, look, Bitcoin is AI ready. It is quantum ready.",
+  "channel": "Bitcoin Magazine",
+  "fails": [
+   "REFERENT_OUTSIDE"
+  ],
+  "decision": "REFUSED",
+  "why": null,
+  "outside_referents": [
+   "it"
+  ],
+  "outside_conditions": [],
+  "verdict": {
+   "label": "348248330c20750f189a",
+   "speaker_changes_inside": "no",
+   "view": "own_sincere",
+   "referents": [
+    {
+     "word": "it",
+     "refers_to": "Bitcoin upgrading",
+     "inside": false,
+     "changes_assertion": "yes"
+    },
+    {
+     "word": "It",
+     "refers_to": "Bitcoin",
+     "inside": true,
+     "changes_assertion": "no"
+    }
+   ],
+   "conditions": [
+    {
+     "text": "in the next few months",
+     "inside": true
+    }
+   ],
+   "retraction": "none",
+   "time_ok": "yes",
+   "proposition": "The speaker thinks that despite concerns about Bitcoin being slow-moving, in the next few months the community will be able to say Bitcoin is AI ready and quantum ready.",
+   "certainty": "speculative",
+   "speaker_is": "guest",
+   "speaker_evidence": "I mean, look, you guys made the name change at the right time, Finney Foundation for Open Technology. Now's when you got to defend Bitcoin and open source AI in DC. So looking ahead to next year, what do you expect to be the biggest win for Bitcoin?",
+   "backend": "xai:grok-4.20-0309-reasoning",
+   "replayed": false,
+   "speaker_verified": false
+  },
+  "usd": 0.010978
+ },
+ {
+  "n": 2,
+  "cut": "c9581ed03c09f1a9a718",
+  "text": "As more of these, you know, discoveries come about, I think ultimately it will just make Bitcoin a stronger system and really push upgrades that we've been contemplating for a while.",
+  "channel": "Bitcoin Magazine",
+  "fails": [
+   "REFERENT_OUTSIDE"
+  ],
+  "decision": "REFUSED",
+  "why": null,
+  "outside_referents": [
+   "these",
+   "we've"
+  ],
+  "outside_conditions": [],
+  "verdict": {
+   "label": "c9581ed03c09f1a9a718",
+   "speaker_changes_inside": "no",
+   "view": "own_sincere",
+   "referents": [
+    {
+     "word": "these",
+     "refers_to": "discoveries (about quantum threats or cryptographic breakthroughs)",
+     "inside": false,
+     "changes_assertion": "yes"
+    },
+    {
+     "word": "it",
+     "refers_to": "more of these discoveries coming about",
+     "inside": true,
+     "changes_assertion": "no"
+    },
+    {
+     "word": "we've",
+     "refers_to": "the Bitcoin community / open source developers",
+     "inside": false,
+     "changes_assertion": "yes"
+    }
+   ],
+   "conditions": [
+    {
+     "text": "as more of these discoveries come about",
+     "inside": true
+    }
+   ],
+   "retraction": "none",
+   "time_ok": "yes",
+   "proposition": "As more discoveries come about, the speaker thinks this will ultimately make Bitcoin a stronger system and push upgrades the community has been contemplating for a while.",
+   "certainty": "speculative",
+   "speaker_is": "guest",
+   "speaker_evidence": "Now Connor,",
+   "backend": "xai:grok-4.20-0309-reasoning",
+   "replayed": false,
+   "speaker_verified": false
+  },
+  "usd": 0.010636
+ },
+ {
+  "n": 3,
+  "cut": "0a6fbfcc7b01c783c69f",
+  "text": "Cracking a Bitcoin private key in about 21 seconds would take 13 linked quantum computers, which... Not even one exists today. That's according to Google Quantum AI researchers. Google says those machines would need capabilities beyond today's hardware, and the 21 second clock only starts after preparation once the public key is revealed.",
+  "channel": "Bitcoin Magazine",
+  "fails": [
+   "NOT_OWN_SINCERE"
+  ],
+  "decision": "REFUSED",
+  "why": null,
+  "outside_referents": [],
+  "outside_conditions": [],
+  "verdict": {
+   "label": "0a6fbfcc7b01c783c69f",
+   "speaker_changes_inside": "no",
+   "view": "attributed",
+   "referents": [
+    {
+     "word": "which",
+     "refers_to": "13 linked quantum computers",
+     "inside": true,
+     "changes_assertion": "no"
+    },
+    {
+     "word": "one",
+     "refers_to": "such a quantum computer",
+     "inside": true,
+     "changes_assertion": "yes"
+    },
+    {
+     "word": "That",
+     "refers_to": "cracking a Bitcoin private key in about 21 seconds would take 13 linked quantum computers none of which exist today",
+     "inside": true,
+     "changes_assertion": "no"
+    },
+    {
+     "word": "those",
+     "refers_to": "13 linked quantum computers",
+     "inside": true,
+     "changes_assertion": "no"
+    },
+    {
+     "word": "today",
+     "refers_to": "time of the report",
+     "inside": true,
+     "changes_assertion": "yes"
+    },
+    {
+     "word": "today's",
+     "refers_to": "time of the report",
+     "inside": true,
+     "changes_assertion": "yes"
+    }
+   ],
+   "conditions": [
+    {
+     "text": "once the public key is revealed",
+     "inside": true
+    },
+    {
+     "text": "if 13 linked quantum computers with capabilities beyond current hardware existed",
+     "inside": true
+    }
+   ],
+   "retraction": "none",
+   "time_ok": "yes",
+   "proposition": "According to Google Quantum AI researchers, cracking a Bitcoin private key in about 21 seconds would require 13 linked quantum computers none of which exist today that need capabilities beyond current hardware, with the 21-second clock only starting after the public key is revealed.",
+   "certainty": "certain",
+   "speaker_is": "host",
+   "speaker_evidence": "But let's get you started with today's headlines.",
+   "backend": "xai:grok-4.20-0309-reasoning",
+   "replayed": false,
+   "speaker_verified": false
+  },
+  "usd": 0.012624
+ },
+ {
+  "n": 4,
+  "cut": "5716f33cb0dd41ea3c5c",
+  "text": "Under the proposal, users could move their Bitcoin to a new type of address that supports... different security methods. One of those methods uses a stronger elliptic curve known as P521. The other uses a different mathematical approach known as hash -based signatures designed to resist quantum attacks.",
+  "channel": "Bitcoin Magazine",
+  "fails": [
+   "REFERENT_OUTSIDE"
+  ],
+  "decision": "REFUSED",
+  "why": null,
+  "outside_referents": [
+   "the proposal"
+  ],
+  "outside_conditions": [],
+  "verdict": {
+   "label": "5716f33cb0dd41ea3c5c",
+   "speaker_changes_inside": "no",
+   "view": "own_sincere",
+   "referents": [
+    {
+     "word": "the proposal",
+     "refers_to": "the BIP/developers' plan for quantum-safe Bitcoin addresses",
+     "inside": false,
+     "changes_assertion": "yes"
+    },
+    {
+     "word": "their",
+     "refers_to": "users",
+     "inside": true,
+     "changes_assertion": "yes"
+    },
+    {
+     "word": "those",
+     "refers_to": "different security methods",
+     "inside": true,
+     "changes_assertion": "yes"
+    }
+   ],
+   "conditions": [
+    {
+     "text": "Under the proposal",
+     "inside": true
+    }
+   ],
+   "retraction": "none",
+   "time_ok": "yes",
+   "proposition": "Under the proposal, users could move their Bitcoin to a new type of address supporting either the stronger elliptic curve P521 or hash-based signatures designed to resist quantum attacks.",
+   "certainty": "certain",
+   "speaker_is": "uncertain",
+   "speaker_evidence": "",
+   "backend": "xai:grok-4.20-0309-reasoning",
+   "replayed": false,
+   "speaker_verified": false
+  },
+  "usd": 0.013007
+ },
+ {
+  "n": 5,
+  "cut": "2ffac6dd1f9de1dd381f",
+  "text": "Even from the NSA debrief, we learned that this isn't an imminent threat, that there is no threat to Bitcoin tomorrow. It's in a few years.",
+  "channel": "Simply Bitcoin",
+  "fails": [
+   "REFERENT_OUTSIDE"
+  ],
+  "decision": "REFUSED",
+  "why": null,
+  "outside_referents": [
+   "this"
+  ],
+  "outside_conditions": [],
+  "verdict": {
+   "label": "2ffac6dd1f9de1dd381f",
+   "speaker_changes_inside": "no",
+   "view": "own_sincere",
+   "referents": [
+    {
+     "word": "this",
+     "refers_to": "the quantum threat to Bitcoin from recent reports/debrief",
+     "inside": false,
+     "changes_assertion": "yes"
+    },
+    {
+     "word": "It",
+     "refers_to": "the (quantum) threat to Bitcoin",
+     "inside": true,
+     "changes_assertion": "no"
+    }
+   ],
+   "conditions": [
+    {
+     "text": "the threat is in a few years (not imminent/tomorrow)",
+     "inside": true
+    }
+   ],
+   "retraction": "none",
+   "time_ok": "yes",
+   "proposition": "According to the NSA debrief, the quantum computing threat to Bitcoin is not imminent, there is no threat tomorrow, and it will occur in a few years.",
+   "certainty": "likely",
+   "speaker_is": "host",
+   "speaker_evidence": "especially since I've been kind of talking about it the last couple of days",
+   "backend": "xai:grok-4.20-0309-reasoning",
+   "replayed": false,
+   "speaker_verified": false
+  },
+  "usd": 0.010661
+ },
+ {
+  "n": 6,
+  "cut": "96f29542cb159be4254e",
+  "text": "I think that it will, there's a lot of doubt, there's a lot of concern about Bitcoin being slow moving. And like I said, I think that what we're going to be looking at is it seems like in the next few months, we're going to be able to say, look, Bitcoin is AI ready.",
+  "channel": "Bitcoin Magazine",
+  "fails": [
+   "REFERENT_OUTSIDE"
+  ],
+  "decision": "REFUSED",
+  "why": null,
+  "outside_referents": [
+   "it"
+  ],
+  "outside_conditions": [],
+  "verdict": {
+   "label": "96f29542cb159be4254e",
+   "speaker_changes_inside": "no",
+   "view": "own_sincere",
+   "referents": [
+    {
+     "word": "it",
+     "refers_to": "Bitcoin upgrading",
+     "inside": false,
+     "changes_assertion": "yes"
+    },
+    {
+     "word": "we",
+     "refers_to": "Bitcoin developers, open source community and speaker",
+     "inside": false,
+     "changes_assertion": "no"
+    }
+   ],
+   "conditions": [
+    {
+     "text": "in the next few months",
+     "inside": true
+    }
+   ],
+   "retraction": "none",
+   "time_ok": "yes",
+   "proposition": "Despite doubts about Bitcoin being slow-moving, in the next few months the speaker and community will be able to say Bitcoin is AI ready.",
+   "certainty": "speculative",
+   "speaker_is": "guest",
+   "speaker_evidence": "you guys made the name change at the right time, Finney Foundation for Open Technology. Now's when you got to defend Bitcoin and open source AI in DC. So looking ahead to next year, what do you expect to be the biggest win for Bitcoin? ›› Yeah, I I think the biggest win for Bitcoin uh is really that Bitcoin is going to upgrade. I",
+   "backend": "xai:grok-4.20-0309-reasoning",
+   "replayed": false,
+   "speaker_verified": false
+  },
+  "usd": 0.011976
+ },
+ {
+  "n": 7,
+  "cut": "5613a5677fd8dd69573f",
+  "text": "One, it's not even just a single quantum computer. They have to have 13 of these non -existent computers linked together to try to break Bitcoin signatures.",
+  "channel": "Simply Bitcoin",
+  "fails": [
+   "NOT_OWN_SINCERE",
+   "REFERENT_OUTSIDE"
+  ],
+  "decision": "REFUSED",
+  "why": null,
+  "outside_referents": [
+   "They"
+  ],
+  "outside_conditions": [],
+  "verdict": {
+   "label": "5613a5677fd8dd69573f",
+   "speaker_changes_inside": "no",
+   "view": "attributed",
+   "referents": [
+    {
+     "word": "They",
+     "refers_to": "entities attempting to break Bitcoin signatures",
+     "inside": false,
+     "changes_assertion": "yes"
+    },
+    {
+     "word": "these",
+     "refers_to": "quantum computers",
+     "inside": true,
+     "changes_assertion": "no"
+    }
+   ],
+   "conditions": [
+    {
+     "text": "to try to break Bitcoin signatures",
+     "inside": true
+    }
+   ],
+   "retraction": "none",
+   "time_ok": "yes",
+   "proposition": "According to Google, breaking Bitcoin signatures requires 13 linked non-existent quantum computers rather than just a single one.",
+   "certainty": "certain",
+   "speaker_is": "host",
+   "speaker_evidence": "This is one of those themes that I keep saying is look, we know as Bitcoiners, because we're obsessed with it. This is all we talk about that there is no eminent threat in Bitcoin.",
+   "backend": "xai:grok-4.20-0309-reasoning",
+   "replayed": false,
+   "speaker_verified": false
+  },
+  "usd": 0.013848
+ },
+ {
+  "n": 8,
+  "cut": "2c5c3b2bcdb09d8fcf22",
+  "text": "I guess the main point is that there are very serious people, these people who built Bitcoin in the first place, basically, right, who are taking this very seriously and we already have active proposals and you have some of the largest institutions on the planet already supporting, which we reported on yesterday, whatever they decide.",
+  "channel": "Scott Melker",
+  "fails": [
+   "REFERENT_OUTSIDE",
+   "STALE_TIME"
+  ],
+  "decision": "REFUSED",
+  "why": null,
+  "outside_referents": [
+   "this"
+  ],
+  "outside_conditions": [],
+  "verdict": {
+   "label": "2c5c3b2bcdb09d8fcf22",
+   "speaker_changes_inside": "no",
+   "view": "own_sincere",
+   "referents": [
+    {
+     "word": "I",
+     "refers_to": "the speaker (Scott Melker)",
+     "inside": true,
+     "changes_assertion": "no"
+    },
+    {
+     "word": "this",
+     "refers_to": "the quantum AI threat / risk / FUD",
+     "inside": false,
+     "changes_assertion": "yes"
+    },
+    {
+     "word": "we",
+     "refers_to": "Bitcoin developers and community",
+     "inside": false,
+     "changes_assertion": "no"
+    },
+    {
+     "word": "we",
+     "refers_to": "the show hosts / Scott and team",
+     "inside": false,
+     "changes_assertion": "no"
+    },
+    {
+     "word": "yesterday",
+     "refers_to": "the day before the speaking/recording date",
+     "inside": false,
+     "changes_assertion": "no"
+    },
+    {
+     "word": "they",
+     "refers_to": "the very serious people who built Bitcoin in the first place",
+     "inside": true,
+     "changes_assertion": "yes"
+    }
+   ],
+   "conditions": [
+    {
+     "text": "whatever they decide",
+     "inside": true
+    }
+   ],
+   "retraction": "none",
+   "time_ok": "no",
+   "proposition": "The main point is that very serious people who built Bitcoin are taking the quantum AI threat very seriously, with active proposals that some of the largest institutions on the planet are already supporting no matter what those people decide.",
+   "certainty": "certain",
+   "speaker_is": "host",
+   "speaker_evidence": "Yeah, I think that fact pattern's exactly right, Scott.",
+   "backend": "xai:grok-4.20-0309-reasoning",
+   "replayed": false,
+   "speaker_verified": false
+  },
+  "usd": 0.015093
+ },
+ {
+  "n": 9,
+  "cut": "4e280eac43f4c90b5ae8",
+  "text": "Clearly, GameStop sold its Bitcoin before the recent developments we've had over the past week or so. And then you have others that... have taken into account the information we got, perhaps reacted too early and exited.",
+  "channel": "Scott Melker",
+  "fails": [],
+  "decision": "PASS (plain)",
+  "why": null,
+  "outside_referents": [],
+  "outside_conditions": [],
+  "verdict": {
+   "label": "4e280eac43f4c90b5ae8",
+   "speaker_changes_inside": "no",
+   "view": "own_sincere",
+   "referents": [
+    {
+     "word": "its",
+     "refers_to": "GameStop",
+     "inside": true,
+     "changes_assertion": "yes"
+    }
+   ],
+   "conditions": [
+    {
+     "text": "before the recent developments we've had over the past week or so",
+     "inside": true
+    }
+   ],
+   "retraction": "none",
+   "time_ok": "yes",
+   "proposition": "GameStop sold its Bitcoin before the recent developments of the past week while others took the obtained information into account but perhaps reacted too early by exiting.",
+   "certainty": "speculative",
+   "speaker_is": "guest",
+   "speaker_evidence": "›› Yeah. Well, I think we kind of have two camps here.",
+   "backend": "xai:grok-4.20-0309-reasoning",
+   "replayed": false,
+   "speaker_verified": false
+  },
+  "usd": 0.017918
+ },
+ {
+  "n": 10,
+  "cut": "6a6998c39ab66ff67646",
+  "text": "Even from the NSA debrief, we learned that this isn't an imminent threat, that there is no threat to Bitcoin tomorrow.",
+  "channel": "Simply Bitcoin",
+  "fails": [
+   "REFERENT_OUTSIDE"
+  ],
+  "decision": "REFUSED",
+  "why": null,
+  "outside_referents": [
+   "this",
+   "tomorrow"
+  ],
+  "outside_conditions": [],
+  "verdict": {
+   "label": "6a6998c39ab66ff67646",
+   "speaker_changes_inside": "no",
+   "view": "own_sincere",
+   "referents": [
+    {
+     "word": "this",
+     "refers_to": "the quantum computing threat to Bitcoin (from the Cloudflare/NSA story)",
+     "inside": false,
+     "changes_assertion": "yes"
+    },
+    {
+     "word": "tomorrow",
+     "refers_to": "the day after the debrief/announcement time",
+     "inside": false,
+     "changes_assertion": "yes"
+    }
+   ],
+   "conditions": [
+    {
+     "text": "not imminent (no threat tomorrow)",
+     "inside": true
+    }
+   ],
+   "retraction": "none",
+   "time_ok": "yes",
+   "proposition": "From the NSA debrief we learned that the discussed threat to Bitcoin is not imminent and there is no threat to Bitcoin tomorrow.",
+   "certainty": "certain",
+   "speaker_is": "host",
+   "speaker_evidence": "especially since I've been kind of talking about it the last couple of days",
+   "backend": "xai:grok-4.20-0309-reasoning",
+   "replayed": false,
+   "speaker_verified": false
+  },
+  "usd": 0.011572
+ },
+ {
+  "n": 11,
+  "cut": "d271376d7411093c9a4c",
+  "text": "I don't believe that all of these folks that have exited won't come back into the space once we've proven as a as a Bitcoin community and a crypto community more broadly that this quantum AI threat is not insurmountable.",
+  "channel": "Scott Melker",
+  "fails": [
+   "REFERENT_OUTSIDE"
+  ],
+  "decision": "REFUSED",
+  "why": null,
+  "outside_referents": [
+   "these folks",
+   "this"
+  ],
+  "outside_conditions": [],
+  "verdict": {
+   "label": "d271376d7411093c9a4c",
+   "speaker_changes_inside": "no",
+   "view": "own_sincere",
+   "referents": [
+    {
+     "word": "these folks",
+     "refers_to": "Bitcoin influencers like Kawasaki and Willie Woo who have exited",
+     "inside": false,
+     "changes_assertion": "yes"
+    },
+    {
+     "word": "we've",
+     "refers_to": "the Bitcoin and crypto community",
+     "inside": true,
+     "changes_assertion": "no"
+    },
+    {
+     "word": "this",
+     "refers_to": "the quantum AI threat to Bitcoin",
+     "inside": false,
+     "changes_assertion": "yes"
+    }
+   ],
+   "conditions": [
+    {
+     "text": "once we've proven as a as a Bitcoin community and a crypto community more broadly that this quantum AI threat is not insurmountable",
+     "inside": true
+    }
+   ],
+   "retraction": "none",
+   "time_ok": "yes",
+   "proposition": "The speaker believes that the folks who exited due to the quantum AI threat will come back into the Bitcoin and crypto space once the community proves the threat is not insurmountable.",
+   "certainty": "speculative",
+   "speaker_is": "guest",
+   "speaker_evidence": "›› Yeah. Well, I think we kind of have two camps here. Clearly, GameStop sold its Bitcoin before the recent developments we've had over the past week or so. And then you have others that uh have taken into account the information we got, perhaps reacted too early and exited.",
+   "backend": "xai:grok-4.20-0309-reasoning",
+   "replayed": false,
+   "speaker_verified": false
+  },
+  "usd": 0.016571
+ },
+ {
+  "n": 12,
+  "cut": "365a954321672117a850",
+  "text": "If you don't want to use the new post -quantum signature scheme, you don't have to. That's the beautiful thing. We're just creating a new option for people. And I think that's important for people who want to store their Bitcoin for another decade and not have to look at it again.",
+  "channel": "Bankless",
+  "fails": [
+   "REFERENT_OUTSIDE"
+  ],
+  "decision": "PASS BY RULING A",
+  "why": "PASS BY OWNER RULING A (PBX, 11 Dec 2026 00:55 ET), ruling 71f888e00f97: the opener judged alone was refused only for ['REFERENT_OUTSIDE']; 'We': the speaker or the listener: its own complete claim in its own words",
+  "outside_referents": [
+   "We"
+  ],
+  "outside_conditions": [],
+  "verdict": {
+   "label": "365a954321672117a850",
+   "speaker_changes_inside": "no",
+   "view": "own_sincere",
+   "referents": [
+    {
+     "word": "That",
+     "refers_to": "not having to use the new post-quantum signature scheme if one does not want to",
+     "inside": true,
+     "changes_assertion": "no"
+    },
+    {
+     "word": "We",
+     "refers_to": "the group of senior protocol developers / Avengers team",
+     "inside": false,
+     "changes_assertion": "yes"
+    },
+    {
+     "word": "that",
+     "refers_to": "creating a new option for people / the optionality",
+     "inside": true,
+     "changes_assertion": "no"
+    },
+    {
+     "word": "it",
+     "refers_to": "their Bitcoin",
+     "inside": true,
+     "changes_assertion": "no"
+    }
+   ],
+   "conditions": [
+    {
+     "text": "If you don't want to use the new post-quantum signature scheme, you don't have to",
+     "inside": true
+    },
+    {
+     "text": "for another decade",
+     "inside": true
+    }
+   ],
+   "retraction": "none",
+   "time_ok": "yes",
+   "proposition": "The new post-quantum signature scheme is optional so users do not have to adopt it, which creates a valuable new choice for those storing Bitcoin long-term without further attention.",
+   "certainty": "certain",
+   "speaker_is": "guest",
+   "speaker_evidence": "›› Is it worth talking about who these collective nine December signers who they like represent? Uh there's a number of Blockstream employees.",
+   "backend": "xai:grok-4.20-0309-reasoning",
+   "replayed": false,
+   "speaker_verified": false
+  },
+  "usd": 0.012749
+ },
+ {
+  "n": 13,
+  "cut": "2ad871589a4c8177ff26",
+  "text": "I should be able to add quantum protection to my Bitcoin without setting an expiration date on your ability to spend yours.",
+  "channel": "Swan Bitcoin",
+  "fails": [
+   "REFERENT_OUTSIDE",
+   "CONDITION_OUTSIDE"
+  ],
+  "decision": "PASS BY RULING A",
+  "why": "PASS BY OWNER RULING A (PBX, 11 Dec 2026 00:55 ET), ruling 71f888e00f97: the opener judged alone was refused only for ['CONDITION_OUTSIDE', 'REFERENT_OUTSIDE']; 'your': the speaker or the listener; 'yours': the speaker or the listener; 'as Bitcoin and Freeze chain fight it out over the years to come': the setting around the clip, not stated in it: its own complete claim in its own words",
+  "outside_referents": [
+   "your",
+   "yours"
+  ],
+  "outside_conditions": [
+   "as Bitcoin and Freeze chain fight it out over the years to come"
+  ],
+  "verdict": {
+   "label": "2ad871589a4c8177ff26",
+   "speaker_changes_inside": "no",
+   "view": "own_sincere",
+   "referents": [
+    {
+     "word": "I",
+     "refers_to": "the speaker (Corey)",
+     "inside": true,
+     "changes_assertion": "yes"
+    },
+    {
+     "word": "my",
+     "refers_to": "the speaker's Bitcoin",
+     "inside": true,
+     "changes_assertion": "yes"
+    },
+    {
+     "word": "your",
+     "refers_to": "other Bitcoin holders or the audience",
+     "inside": false,
+     "changes_assertion": "yes"
+    },
+    {
+     "word": "yours",
+     "refers_to": "other Bitcoin holders' or audience's coins/ability to spend",
+     "inside": false,
+     "changes_assertion": "yes"
+    }
+   ],
+   "conditions": [
+    {
+     "text": "as Bitcoin and Freeze chain fight it out over the years to come",
+     "inside": false
+    }
+   ],
+   "retraction": "none",
+   "time_ok": "yes",
+   "proposition": "The speaker should be able to add quantum protection to his own Bitcoin without thereby setting an expiration date on others' ability to spend their coins.",
+   "certainty": "certain",
+   "speaker_is": "host",
+   "speaker_evidence": "or email me at Corey@swan.com",
+   "backend": "xai:grok-4.20-0309-reasoning",
+   "replayed": false,
+   "speaker_verified": false
+  },
+  "usd": 0.009164
+ }
+]

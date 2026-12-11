@@ -316,7 +316,9 @@ class TestFailClosed(Tmp):
         time.sleep(2.0)
         st = SC.status(self.path)
         self.assertEqual((late, st["held"]), ([1], 0.0))                  # the late answer's own figure settles it
-        self.assertTrue(st["stop"])                                       # the stop stays for the owner
+        self.assertFalse(st["stop"])          # THE OWNER'S RULING C (11 Dec 2026): booked at the vendor's own figure with
+        self.assertEqual(SC.read(self.path)["stops_cleared"][-1]["ruling"], "C")   # nothing held, the stop clears itself
+        #   (tests/m1/test_m1_ruling_c.py: an unreported cost, no answer, anything held: the owner's step, as before)
 
     def test_a_refused_request_is_released_without_a_stop(self):
         r = self.router(answer=P._answered(P.RequestRejected("HTTP 400"), 400))

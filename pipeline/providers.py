@@ -1156,7 +1156,9 @@ class Router:
 
     def _keep(self, key, why):
         """R1 (ceiling mode): a call whose cost is unknown after it: its reservation stays counted (never released) and
-        the ledger STOPS: no further paid call by any program until the owner clears it (spend_ceiling.clear_stop)."""
+        the ledger STOPS: no further paid call by any program until the owner clears it (spend_ceiling.clear_stop), or,
+        for a call abandoned at its deadline, until its own late answer is booked at the vendor's reported cost with
+        nothing held (THE OWNER'S RULING C, PBX 11 Dec 2026 00:55 ET: _clear_after_late)."""
         if not self.spend_path or key is None:
             return
         with self._lock():
@@ -1250,7 +1252,9 @@ class Router:
             if error is None and isinstance(value, tuple) and len(value) == 3:   # answer's own figure; no answer: it
                 try:                                                             # stays counted (the stop stays)
                     usage = dict(value[1] or {})
+                    held = self._held_of(ab["kept"])
                     self._settle(ab["kept"], b, usage, b.usd(usage), role)
+                    self._clear_after_late(ab, usage, held)              # THE OWNER'S RULING C (11 Dec 2026)
                 except Exception:                      # noqa: BLE001  the reservation then stays counted
                     pass
             return
@@ -1285,6 +1289,46 @@ class Router:
         else:
             rec["error"] = f"{type(error).__name__}: {str(error)[:200]}"
         self._log_slow(rec)
+
+    def _held_of(self, key):
+        """The dollars a reservation holds in the ledger now, or None (no ledger, no such reservation)."""
+        if not self.spend_path or key is None:
+            return None
+        with self._lock():
+            v = self._ledger()["reserved"].get(key)
+        return float(v) if _num(v) else None
+
+    def _clear_after_late(self, ab, usage, held):
+        """THE OWNER'S RULING C (PBX, 11 Dec 2026 00:55 ET, docs/m1/OWNER_RULES_2026-12-11.md): the stop a call abandoned
+        at its deadline set (_keep) clears ITSELF when that call's late answer has been booked at the vendor's own
+        reported cost with nothing held, and the ledger records who cleared it and why. It stays stopped (the owner's
+        step, spend_ceiling.clear_stop) when the answer carries no vendor figure (an unreported cost), when the stop is
+        not this call's own (any other cause), when anything is still held (this call's reservation or another's), or
+        when the bill is above what was reserved for the call (R1's overshoot rule would have stopped it). No answer at
+        all never reaches here (_late books nothing then): the stop stays. -> True when the stop was cleared."""
+        key, b = ab.get("kept"), ab["backend"]
+        rep = (usage or {}).get("usd_reported")
+        if not self.spend_path or key is None or not _num(rep):
+            return False
+        with self._lock():
+            d = self._ledger()
+            st = d.get("stop") or {}
+            held_now = sum(float(v) for v in d["reserved"].values() if _num(v))     # dollars held (spend_ceiling.held)
+            if st.get("key") != key or held_now > 0 or held is None or float(rep) > float(held) + 1e-9:
+                return False
+            now = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+            d.setdefault("stops_cleared", []).append(dict(
+                d.pop("stop"), cleared_at=now,
+                cleared_by="the router itself: the abandoned call's own late answer (the owner's ruling C, PBX 11 Dec "
+                           "2026 00:55 ET; providers.Router._clear_after_late)",
+                cleared_why=(f"the {b.name} call ({ab.get('role')}) abandoned at its {ab.get('deadline_s')} s deadline "
+                             f"answered late and was booked at the vendor's own reported ${float(rep):.6f} (reserved "
+                             f"${float(held):.6f}); nothing is held"),
+                ruling="C"))
+            self._save(d)
+        self.notices.append(f"STOP CLEARED BY RULING C: {b.name}: the abandoned call's late answer booked at the "
+                            f"vendor's ${float(rep):.6f}; nothing held")
+        return True
 
     def _replace_booking(self, b, role, booked, usage, usd, rep, booked_unreported=None):
         """RULING 83 (a): a late answer's accounting in place of its prompt-token booking, in one ledger write: its

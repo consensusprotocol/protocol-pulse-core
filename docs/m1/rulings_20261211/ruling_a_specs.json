@@ -1,0 +1,107 @@
+{
+ "348248330c20750f189a": {
+  "moment_id": "df8b7d4463400c642935",
+  "k": [
+   9,
+   11
+  ],
+  "text": "I think that it will, there's a lot of doubt, there's a lot of concern about Bitcoin being slow moving. And like I said, I think that what we're going to be looking at is it seems like in the next few months, we're going to be able to say, look, Bitcoin is AI ready. It is quantum ready.",
+  "channel": "Bitcoin Magazine"
+ },
+ "c9581ed03c09f1a9a718": {
+  "moment_id": "e2672efb491ce0cbb85f",
+  "k": [
+   11,
+   11
+  ],
+  "text": "As more of these, you know, discoveries come about, I think ultimately it will just make Bitcoin a stronger system and really push upgrades that we've been contemplating for a while.",
+  "channel": "Bitcoin Magazine"
+ },
+ "2c5c3b2bcdb09d8fcf22": {
+  "moment_id": "bc7a07373cc3a4634dd9",
+  "k": [
+   14,
+   14
+  ],
+  "text": "I guess the main point is that there are very serious people, these people who built Bitcoin in the first place, basically, right, who are taking this very seriously and we already have active proposals and you have some of the largest institutions on the planet already supporting, which we reported on yesterday, whatever they decide.",
+  "channel": "Scott Melker"
+ },
+ "0a6fbfcc7b01c783c69f": {
+  "moment_id": "0a6fbfcc7b01c783c69f",
+  "text": "Cracking a Bitcoin private key in about 21 seconds would take 13 linked quantum computers, which... Not even one exists today. That's according to Google Quantum AI researchers. Google says those machines would need capabilities beyond today's hardware, and the 21 second clock only starts after preparation once the public key is revealed.",
+  "channel": "Bitcoin Magazine"
+ },
+ "96f29542cb159be4254e": {
+  "moment_id": "df8b7d4463400c642935",
+  "k": [
+   9,
+   10
+  ],
+  "text": "I think that it will, there's a lot of doubt, there's a lot of concern about Bitcoin being slow moving. And like I said, I think that what we're going to be looking at is it seems like in the next few months, we're going to be able to say, look, Bitcoin is AI ready.",
+  "channel": "Bitcoin Magazine"
+ },
+ "5716f33cb0dd41ea3c5c": {
+  "moment_id": "123aa0911366f0584b53",
+  "k": [
+   11,
+   13
+  ],
+  "text": "Under the proposal, users could move their Bitcoin to a new type of address that supports... different security methods. One of those methods uses a stronger elliptic curve known as P521. The other uses a different mathematical approach known as hash -based signatures designed to resist quantum attacks.",
+  "channel": "Bitcoin Magazine"
+ },
+ "2ffac6dd1f9de1dd381f": {
+  "moment_id": "2ffac6dd1f9de1dd381f",
+  "text": "Even from the NSA debrief, we learned that this isn't an imminent threat, that there is no threat to Bitcoin tomorrow. It's in a few years.",
+  "channel": "Simply Bitcoin"
+ },
+ "4e280eac43f4c90b5ae8": {
+  "moment_id": "b2dd353da644a9dbffa1",
+  "k": [
+   13,
+   14
+  ],
+  "text": "Clearly, GameStop sold its Bitcoin before the recent developments we've had over the past week or so. And then you have others that... have taken into account the information we got, perhaps reacted too early and exited.",
+  "channel": "Scott Melker"
+ },
+ "5613a5677fd8dd69573f": {
+  "moment_id": "7c93820765d027609b27",
+  "k": [
+   10,
+   11
+  ],
+  "text": "One, it's not even just a single quantum computer. They have to have 13 of these non -existent computers linked together to try to break Bitcoin signatures.",
+  "channel": "Simply Bitcoin"
+ },
+ "365a954321672117a850": {
+  "moment_id": "ce8be57698e0c4ad4cd9",
+  "k": [
+   15,
+   18
+  ],
+  "text": "If you don't want to use the new post -quantum signature scheme, you don't have to. That's the beautiful thing. We're just creating a new option for people. And I think that's important for people who want to store their Bitcoin for another decade and not have to look at it again.",
+  "channel": "Bankless"
+ },
+ "6a6998c39ab66ff67646": {
+  "moment_id": "2ffac6dd1f9de1dd381f",
+  "k": [
+   13,
+   13
+  ],
+  "text": "Even from the NSA debrief, we learned that this isn't an imminent threat, that there is no threat to Bitcoin tomorrow.",
+  "channel": "Simply Bitcoin"
+ },
+ "d271376d7411093c9a4c": {
+  "moment_id": "b2dd353da644a9dbffa1",
+  "k": [
+   15,
+   15
+  ],
+  "text": "I don't believe that all of these folks that have exited won't come back into the space once we've proven as a as a Bitcoin community and a crypto community more broadly that this quantum AI threat is not insurmountable.",
+  "channel": "Scott Melker"
+ },
+ "2ad871589a4c8177ff26": {
+  "moment_id": "2ad871589a4c8177ff26",
+  "text": "I should be able to add quantum protection to my Bitcoin without setting an expiration date on your ability to spend yours.",
+  "channel": "Swan Bitcoin"
+ }
+}
