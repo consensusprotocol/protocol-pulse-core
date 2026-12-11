@@ -863,6 +863,79 @@ def ruling_flags(seal_dir):
     return [str(r["flag"])] if isinstance(r, dict) and r.get("flag") and r.get("clips") else []
 
 
+ITEM_WORDS = {"bug": "a logo", "lower_third": "a lower third"}     # visual_pin.BURNED's eligible kinds (ruling 93)
+
+
+def _frames(s, f):
+    """How much of the clip a burned-in flag covers, from the clip's sealed visual record: the frames the check looked at
+    (its sheet's times) against the frames its matching burned_in item was seen in -> words, or "" when unknown."""
+    v = s.get("visual") or {}
+    times = (v.get("sheet") or {}).get("times") or []
+    item = next((x for x in v.get("burned_in") or [] if isinstance(x, dict) and x.get("kind") == f.get("item") and
+                 str(x.get("text") or "") == str(f.get("text") or "")), None)
+    at = (item or {}).get("at") or []
+    if not times or not at:
+        return ""
+    seen = len(set(at) & set(times))
+    return " in every frame the check looked at" if seen == len(set(times)) else \
+        f" in {seen} of the {len(set(times))} frames the check looked at"
+
+
+def visual_flags(pin):
+    """THE EXECUTION OWNER'S ORDER OF 11 Dec 2026 11:15 ET, item 3 ("a logo whole in the 16:9 and outside the 9:16 is
+    listed for the owner"): every finding the visual check sealed on a clip of the pin as a FLAG (visual_pin.flags;
+    ruling 70: a finding is a flag, never a reject by itself; ruling 93: a lower third or a logo ("bug") wholly inside
+    the 16:9, not cut by the 9:16 and not covering the speaker is eligible and flagged), one plain sentence each, in
+    play order. The seal keeps them on the clip's visual record and on the pin's visual gate, whose status stays PASS,
+    and the release's review flags take FLAGGED rows only (ruling 137): before this none of them reached the END card
+    (build 211: the "Ledn" sponsor logo, read by the check as "Loot"). The check's own reading of any text is quoted as
+    its reading. -> [sentence]; [] when the pin holds none or is not a pin."""
+    out = []
+    segs = pin.get("segments") if isinstance(pin, dict) else None
+    for i, s in enumerate(segs if isinstance(segs, list) else []):
+        v = s.get("visual") if isinstance(s, dict) else None
+        if not isinstance(v, dict):
+            continue
+        who = f"{'The opener' if i == 0 else f'Clip {i}'} ({s.get('channel') or 'its channel'})"
+        for f in v.get("flags") or []:
+            if not isinstance(f, dict):
+                continue
+            kind, text, crop = f.get("kind"), str(f.get("text") or "").strip(), f.get("in_9x16")
+            read = f' (the visual check read its text as "{text}")' if text else ""
+            if kind == "burned_in":
+                what = ITEM_WORDS.get(f.get("item"), f"a burned-in {f.get('item') or 'item'}")
+                where = ("shows whole in the 16:9 version; the 9:16 crop leaves it out" if crop == "out" else
+                         "shows whole in both versions, 16:9 and 9:16" if crop == "whole" else
+                         f"shows in the 16:9 version (the 9:16 crop: {crop})")
+                out.append(f"{who}: {what}{read} {where}{_frames(s, f)} (ruling 93: eligible, flagged for your "
+                           f"review).")
+            elif kind == "burned_caption":
+                out.append(f"{who}: the source's own captions are burned into the picture{read}" +
+                           ("; the 9:16 crop cuts them, so the clip plays in the 16:9 version only" if crop == "cut"
+                            else "") + " (ruling 93 amended: flagged for your review).")
+            elif kind == "third_person":
+                out.append(f"{who}: a third person is shown as a still, a photo or a graphic while the words speak "
+                           f"negatively (ruling 70: flagged for your review): {text}")
+            elif kind == "on_screen_text":
+                out.append(f"{who}: text on the screen asserts more than the words{read}" +
+                           (f": {f['why']}" if f.get("why") else "") + " (ruling 70: flagged for your review).")
+            else:
+                out.append(f"{who}: the visual check flagged {kind or 'an item'}{read} (ruling 70: flagged for your "
+                           f"review).")
+    return out
+
+
+def review_flags(att, seal_dir, pin):
+    """The END card's review flags, each once, in this order: the attestation's (meaningful_flags), each narrow ruling
+    the seal applied (ruling_flags: the execution owner, 11 Dec 2026 06:55 ET), every finding the visual check sealed
+    as a flag (visual_flags: 11 Dec 2026 11:15 ET, item 3)."""
+    out = []
+    for x in meaningful_flags(att) + ruling_flags(seal_dir) + visual_flags(pin):
+        if x not in out:
+            out.append(x)
+    return out
+
+
 def sources(pin):
     """-> [{role, channel, link, age_h_at_seal, speaker}] in play order, from the sealed pin."""
     out = []
