@@ -1,4 +1,48 @@
-FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used); the execution owner's order of 11 Dec 03:00 ET: item 3 done, the bank built (items 1, 4), its first run launches right after this commit (written 03:14 ET): 26 single clips (10 as openers, 20 as supports, 11 channels) from the 03:04 ET pool read, at most $1.50, keeping $1.20 of the day's room; the day $2.0591 of $5.00; the D20261209 ledger stays STOPPED (only the owner clears it)
+FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used); the execution owner's order of 11 Dec 03:00 ET: bank run 1 (03:14-04:17 ET) banked 4 clips (1 opener, 4 supports, 3 channels) for $0.0153, but 19 of its 26 were never answered by the lock (the bank's own defect: its requests went to a folder no m1 lock service reads; fixed in 38e6b83ec, 3 of 3 mutations killed); bank run 2 on 17 of those 19 runs since 04:24 ET (at most $1.48 more, keeping $1.20); the day $2.0744 of $5.00; the D20261209 ledger stays STOPPED (only the owner clears it)
+## HANDOFF NOW (04:25 ET 11 Dec; the full HANDOFF of 02:53 ET is further down)
+- IN FLIGHT:
+  - bank run 2: /home/ultron/pp_m1_out/screen_20261211T092424Z. Log:
+    /home/ultron/pp_m1_out/inputs/hand_20261211/bank_run2.log. The lock service comes up for it and goes down
+    after (bank_run.sh's EXIT trap runs `m1/launch.py restore`).
+  - a free pool read: /home/ultron/pp_m1_out/inputs/hand_20261211/pool_72_<HHMM>.json, for fresh candidates.
+- THE BANK: docs/m1/bank/BANK.json (banked, refused, runs). After any bank run:
+  1. `python3 -B m1/tools/bank_lineups.py` (free).
+  2. `m1/tools/step_a_after.py` for each join, then the blind verdict (clips_alone_first.py). Both are paid.
+  3. Only an all-PASS line-up goes to `m1/launch.py hand`.
+- THE BANK SO FAR (run 1):
+  - Swan 2ad87158 (opener and support, 8.92 s);
+  - Swan c1de0bd4 (support, 11.04 s);
+  - Bankless 365a9543 (support, 11.52 s);
+  - Coin Bureau 51f80353 (support, 15.10 s; it reaches a render only until 07:30 ET).
+  - Refused: Swan b281a3dc (the exclusion screen: an accusation against a named outlet).
+
+## THE BANK, RUN 1: THE OUTCOME (03:14:29-04:17:36 ET; screen_20261211T081435Z)
+- 26 candidates. RESULT: 4 PASS (banked), 1 FAIL, 21 UNMEASURED, 0 NOT_ASKED. The bank spent $0.0153 (the run's
+  record, bank_usd). The day stands at $2.0744 of $5.00. The ledger's room printed by `restore` ($-0.5744) is
+  measured against its default $1.50 ceiling, not the day's $5.00 cap.
+- WHY 19 WERE UNMEASURED: THE BANK'S OWN DEFECT, at the lock.
+  - The bank asked the lock through lean_ops' default request folder (tests/package/proof/lock_requests).
+  - The lock service that `m1/launch.py start` brings up reads only its run's folder: PP_LOCK_PRECHECK_EXTRA, here
+    RUN/lock_requests/20261211T081429Z. That folder was never written.
+  - All 13 requests (for 19 candidates) timed out unanswered. Only 5 candidates' lock answers were already on file.
+  - FIX (pp-m1 38e6b83ec, 6e0ac980f): the bank takes the folder from the start script the service's session runs
+    (RUN/ns/lockcheck.start.sh). It refuses when the script names no folder, or one outside this run's
+    lock_requests.
+  - Tests: tests/m1/test_m1_bank.py, 11 pass. They run main() with everything around the lock stubbed; the request
+    lands where the service reads.
+  - 3 of 3 mutations killed: the original defect, any folder accepted, a refusal not stopping the run.
+  - The 13 unread requests are kept in docs/m1/bank/run1/unread_lock_requests/.
+- WHY 2 WERE UNMEASURED: a YouTube 403, not transient.
+  - Simply Bitcoin 16c571e2 (the visual's sheet) and ed976cdc (the second listen's audio), videos loGLtYfcR9Y and
+    EBP-lyQUSTk.
+  - Every download of these sections returns HTTP 403 Forbidden from googlevideo. In 16c571e2's case that is the
+    480p format yt-dlp picks (itag 397, from the visionos client).
+  - Measured at 04:19 ET with the run's downloader (RUN/bin/yt-dlp) and again with deno on PATH: the same 403.
+  - The retry (item 3) did its 3 tries; both stay fail-closed, as the order says.
+  - The lock service's own fallback (format avc1, no m3u8) fetched loGLtYfcR9Y at 02:39 ET. The per-clip checks
+    have no such route, and no check is changed (the order).
+  - These two videos' clips are left out of the bank until they download.
+
 ## THE BANK, RUN 1 (stated before paying, 03:14 ET)
 - WHAT: m1/tools/bank.py on 26 single clips (docs/m1/bank/run1/bank_cands_0304_final.json), cheapest first, each clip
   stopped at its first refusal. The lock service comes up for it (m1/launch.py start) and goes down after
