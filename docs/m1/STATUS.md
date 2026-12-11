@@ -1,4 +1,4 @@
-BLOCKED: attempt 14 (build 214) starts right after 21:10 ET on the bank-first route through the chain, which HOLDS while neither short list holds a line-up (the 12:45 ET rule): at 14:10 ET the bank makes no line-up at any window and every 24/48 h line-up holds a clip refused on record; the banker (restarted 14:13 ET) now banks the never-asked clips of the 9 line-ups at 72 h that can become entirely banked, paid from 21:10 ET (today's room is at its $1.20 floor); 211b refused by the seal's free rules: its clips are delivered (a revision needs the execution owner's word); R1-R3, R5, R6 committed and tested (30 of 30 mutations); acceptance 0 of 3, 13 of 30; the day $3.6313 of $5.00
+BLOCKED: BUILT AND RUNNING: the banker (tmux pipeline_pp_bank; today down to the $0.40 floor, on the line-ups that can become entirely banked), the bank-first route with its own $0.40 rule and a bank-only same-day mode, our words' writer and the title fallbacks, the stage clock, the chain with its hold, and the word pass restarted on Ultron (218 sentence-ready rows); STILL EMPTY: no bank line-up yet at any window (9 at 72 h can become whole and are being banked now) and every 24/48 h line-up holds a refused clip, so attempt 14 (build 214) waits for material: today on the bank route alone the moment the bank makes a line-up and its pair checks pass, else right after 21:10 ET; 211b dropped; acceptance 0 of 3, 13 of 30; the day $3.6313 of $5.00
 <!-- BANKER:BEGIN (m1/tools/banker.py rewrites this section once an hour: the execution owner's order of 11 Dec 2026 12:55 ET, R1) -->
 ## THE BANKER (R1: m1/tools/banker.py in tmux pipeline_pp_bank; this section written 13:44 ET)
 - THE MONEY, spend day D20261210: the bank $0.0000 of its $0.45, keeping $1.20 of the day's room (the rest of spend day D20261210 (to 21:10 ET 11 Dec): the execution owner's 11:15 and 12:45 ET orders, at most $0.45 for the bank, $1.20 of the room kept (granted at 11:15 ET: the bank's spend counts from then; runs 1-6b before it were the 03:00 ET order's)).
@@ -158,6 +158,31 @@ BLOCKED: attempt 14 (build 214) starts right after 21:10 ET on the bank-first ro
   dropped before any judge.
 - The writer's titles: "An Optional Quantum Upgrade for Bitcoin" / "Bitcoin Quantum Protection Without Forced Upgrades". Not used for 211b: build 211's approved title and
   caption stay.
+
+## THE EXECUTION OWNER'S DECISIONS OF 14:30 ET, CARRIED OUT (written 14:35 ET)
+1. TODAY'S FLOOR is $0.40 for the rest of spend day D20261210.
+   - The banker's budget for the day: /home/ultron/pp_m1_out/bank/BUDGET.json, $1.20 counted from 11:15 ET ($0.2313
+     spent), keep $0.40. So about $0.97 to spend NOW, read at its next pass with no restart.
+   - It goes on the never-asked clips of the 72 h line-ups that can become entirely banked first (m1/tools/
+     bank_targets.py), then the 48 h and 24 h ones as today's videos arrive, cheapest checks first (bank.py's order).
+   - Every paid step stops before the room could fall under $0.40 (it reserves up to $0.20 first).
+   - Its running cost is in its own section above, once an hour, and in each pass's line in
+     /home/ultron/pp_m1_out/bank/banker.log.
+2. A SAME-DAY ATTEMPT 14 ON THE BANK ROUTE (pp-m1 3217d9b6d):
+   - `m1/launch.py episode --bank-only` runs the bank route alone, on its own rule G of $0.40
+     (launch.BANK_FINISH_USD: screen $0.05, words $0.10, seal $0.15, render $0.10). Refused, it is an editorial
+     abstention: it never walks on a room the walk cannot finish.
+   - The writer asks gemini-2.5-pro first when the room is under $0.75. The ceiling reserves a call's upper bound
+     before sending it: about $0.52 for gpt-6.1-sol, which a room near $0.40 would refuse; a refused reservation ends
+     the call.
+   - When the bank makes a line-up before 21:10 ET, its pair checks go first (step A both families after the
+     predecessor, the blind clips-alone verdict, as for builds 207-211). If they pass within the $0.40, attempt 14
+     runs at once as an autonomous episode, and this line 1 says so.
+3. 211b: DROPPED. The rule against re-using delivered clips stands; the closing-line writer applies from the next video.
+- A FIGURE CORRECTED: an episode's rule G from the screen is $2.90, not $2.45 (launch.FINISH_USD since 10 Dec 2026 03:30
+  ET, when the screen began paying two visual checks a slot). From the new day the banker keeps $2.90 of the room,
+  and the chain waits for the next day below $2.90. The bank route alone needs $0.40.
+- Tests: tests/m1 433 pass. Mutations: 33 of 33 killed (docs/m1/r1_r5_20261211/mutations.json).
 
 ## BUILD 213 (211b): REFUSED BY THE SEAL'S FREE RULES, NOTHING PAID (13:58-13:59 ET); A QUESTION FOR THE EXECUTION OWNER
 - The seal (b213-20261211T185804Z-m1): HARD_REJECTED at the free rules, before any paid step ($0.0000). The hook,
