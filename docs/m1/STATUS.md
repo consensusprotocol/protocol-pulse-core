@@ -67,6 +67,48 @@ BLOCKED: attempt 14 (right after 21:10 ET) runs ONLY on the new bank-first route
   docs/m1/editorial/GOLD_EXAMPLES.json, as the second gold example beside 186b.
 - His one wish, a brief closing voice line, is R3's amendment 1. Build 211b follows R3 if the day's room allows.
 
+## R3's PROOF ON BUILD 211's LINE-UP, STATED BEFORE IT PAYS (the order of 13:00 ET, amendment 1; written 13:30 ET)
+- What runs: m1/writer.py on 211's three clips (Swan 2ad87158, Bankless 365a9543, Simply Bitcoin 63d4eb7f).
+  - The clips' words are taken from build 208's recorded value prompts, so 211b's seal can reuse every verdict.
+  - Round 1: the writer (gpt-6.1-sol) writes at least 5 closing lines of 8-16 words; the value check (unchanged:
+    Grok 4.20, off the writer's vendor) judges each.
+  - Round 2, only if none passes: a rewrite shown each refused line with the judge's reason.
+- Cost, at most:
+  - the writer, 2 calls: about $0.05-0.20 reported, each reserving up to its list bound first;
+  - the value check, 10 calls at about $0.007 reported each.
+  - So under $0.35 on the day's ledger. The day $3.2891 of $5.00; the banker's $0.45 stays its own.
+
+## R3's PROOF ON BUILD 211's LINE-UP: THE CANDIDATES AND THE VERDICTS (13:30-13:32 ET, $0.1109 on the day's ledger)
+- The writer: openai:gpt-6.1-sol, round 1, 101 s. It LANDED: 3 of its 5 candidates passed the value check (Grok 4.20,
+  unchanged), so no rewrite round was needed. Its words record:
+  /home/ultron/pp_m1_out/inputs/hand_20261211/r3_proof/WORDS_211.json.
+- Each candidate and the value check's verdict:
+  - [refused] "When the official proposal arrives, check what choosing not to upgrade means for spending." (14 words): adds yes, no_restate yes, missed no, short yes. The judge: "The line adds a specific call to action about checking spending implications that the clips do not state while staying concise and avoiding direct restatement."
+  - [PASSED] "For long-term storage, read the proposal through the lens of leaving your bitcoin alone." (14 words): adds yes, no_restate yes, missed yes, short yes. The judge: "The line offers a distinct recommendation on interpreting the proposal for long-term holders that builds on but does not restate the clips."
+  - [PASSED] "Watch whether the official proposal preserves the choice described here, not just quantum protection." (14 words): adds yes, no_restate yes, missed yes, short yes. The judge: "The line adds a unique call to monitor future proposals for optionality beyond what the clips state while avoiding any direct restatement or summary of them."
+  - [refused] "Distinguish the option being discussed from the details of the official proposal still to come." (15 words): adds yes, no_restate yes, missed no, short yes. The judge: "The line directs distinguishing current options from future proposals which the clips do not explicitly state while avoiding any restatement and staying under 20 words but would not be clearly missed if cut."
+  - [PASSED] "Use your ability to keep spending as the test when weighing proposed quantum protection." (14 words): adds yes, no_restate yes, missed yes, short yes. The judge: "The line adds an evaluative criterion for proposals that builds on clip themes without restating, summarizing, or cheering them directly."
+- The narrow ruling's condition (06:55 ET: no "official" in our voice when 63d4eb7f plays) leaves out the second
+  passing line ("the official proposal"). The writer's own caption also said "an official proposal": it is not used.
+  The ruling's condition is now in code (pp-m1 e5d5bd510): the writer is told it, and any of our words saying it are
+  dropped before any judge.
+- The writer's titles: "An Optional Quantum Upgrade for Bitcoin" / "Bitcoin Quantum Protection Without Forced Upgrades". Not used for 211b: build 211's approved title and
+  caption stay.
+
+## BUILD 211b, STATED BEFORE IT PAYS (the order of 13:00 ET: after R3, if today's room allows; written 13:35 ET)
+- WHAT: build 210's manifest, the owner's approved 211, with ONE change: the closing lines are the two above that
+  passed and do not say "official" (docs/m1/hand_20261211/b211b/MANIFEST_HAND_211b_main.json).
+  - A new seal; every recorded answer served: the clips' checks, the pair checks, the blind verdict, both lines' value
+    verdicts. Then the render and the Telegram review delivery.
+  - The hand route, labelled 211b, NOT counted toward the three. Build number 212; attempt 14 moves to build 213.
+- COST, at most:
+  - the seal's new asks (fidelity, context and coherence with the line): about $0.10-0.20;
+  - the render: the voice (the line and the sign-off, about 190 characters), Scribe, the sign-off check and the
+    vision check at their stated bounds: under $0.50 reported, about $0.60 reserved at most at a time.
+  - Today's room $1.6000. The banker's $0.45 stays its own, leaving $1.15 for 211b. Tonight's money is the next spend
+    day's.
+- It waits for the banker's first pass to end (the run lock). No commits while its render is live.
+
 ## THE BANKER'S MONEY, STATED BEFORE IT PAYS (R1; written 13:25 ET)
 - TODAY (spend day D20261210, to 21:10 ET): the bank's budget is the $0.45 the 11:15 and 12:45 ET orders granted.
   - It counts from 11:15 ET; bank runs 1-6b before it were the 03:00 ET order's. $0.00 of it is spent.

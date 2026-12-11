@@ -1,0 +1,72 @@
+{
+ "schema": "pp.m1.manifest/1",
+ "story": {
+  "id": "S-hand-20261211-quantum-optional",
+  "headline": "Bitcoin's post-quantum upgrade stays optional",
+  "why": "BUILD 211b (the execution owner, 13:00 ET: 'build 211 again with a closing line as 211b ... same three clips; a new seal reusing the recorded answers; hand route; not counted'; the owner, 12:54 ET: 'one brief little voice sentence at the end'): build 210's manifest (the owner's approved 211) with ONE change, the closing lines: the two of m1/writer.py's candidates on this line-up that passed the value check (Grok 4.20, unchanged) and do not say 'official' (the narrow ruling's condition); the third that passed said 'the official proposal' and is left out. BUILD 210 = BUILD 209 WITH THE TITLE OF 06:20 ET (the execution owner's own: 'A quantum upgrade Bitcoin holders can choose'). Both titles that attributed the upgrade to 'Bitcoin developers' were refused: 208's by fidelity (it fused two clips' claims), 209's by the context gate (FALSE_RELATION: it groups the Swan and Bankless speakers as developers agreeing). The CAPTION carries the attribution, and passed fidelity and the context gate in 208: 'bitcoin developers expect to publish a post quantum proposal in about a month, and using the new signature scheme is your choice'. The delivery's review flags carry the clarification. No 'official' in our voice anywhere. BUILD 209 = BUILD 208 WITH ONE CHANGE, THE TITLE (the editor's fix; the execution owner's condition (b) kept). Build 208's seal (06:59-07:05 ET) passed 63d4eb7f by the narrow ruling; the value check refused the three closing lines as restating the clips; with no closing line, fidelity refused only the TITLE 'An optional quantum upgrade from Bitcoin developers' (COMMENTARY: fails fact: it fused two clips' claims, the optional scheme and the developers' proposal), while the caption 'bitcoin developers expect to publish a post quantum proposal in about a month, and using the new signature scheme is your choice' PASSED. The new title carries ONE claim as the caption does, attributed and framed as an expectation: 'Bitcoin developers expect a quantum proposal soon' (no 'official'; from Bitcoin developers; no forecast stated a"
+ },
+ "editor": {
+  "by": "hand: the pipeline_pp_m1 session (build 210's line-up, title and caption: the owner's approved build 211), with the closing line by openai:gpt-6.1-sol through m1/writer.py (R3, the execution owner's amendment 1 of 11 Dec 2026 13:00 ET); every verdict avoids the closing line's writer",
+  "vendor": "openai",
+  "family": "gpt"
+ },
+ "slots": [
+  {
+   "role": "hook",
+   "pick": {
+    "moment_id": "2ad871589a4c8177ff26",
+    "text": "I should be able to add quantum protection to my Bitcoin without setting an expiration date on your ability to spend yours.",
+    "channel": "Swan Bitcoin"
+   },
+   "alternates": []
+  },
+  {
+   "role": "clip",
+   "pick": {
+    "moment_id": "ce8be57698e0c4ad4cd9",
+    "k": [
+     15,
+     18
+    ],
+    "text": "If you don't want to use the new post -quantum signature scheme, you don't have to. That's the beautiful thing. We're just creating a new option for people. And I think that's important for people who want to store their Bitcoin for another decade and not have to look at it again.",
+    "channel": "Bankless"
+   },
+   "alternates": [
+    {
+     "moment_id": "2871d5b8a1a82a650334",
+     "text": "If they don't have to do anything with Satoshi coins because number one, it would be a mistake and would break the ideology of why people want it there. I get that. But at the same point, I actually don't think there's any incentive for anyone to hack into that and take it.",
+     "channel": "Natalie Brunell"
+    },
+    {
+     "moment_id": "173fa752a514b9049f6b",
+     "k": [
+      8,
+      10
+     ],
+     "text": "We don't know where or who Satoshi is. Satoshi's probably dead, unlike a lot of these other coins, which have active founders, which can help lead your ecosystem in a certain direction. Because Bitcoin is the most decentralized, it will probably take the longest.",
+     "channel": "Altcoin Daily"
+    }
+   ]
+  },
+  {
+   "role": "clip",
+   "pick": {
+    "moment_id": "11b797e4388a834956cb",
+    "k": [
+     13,
+     16
+    ],
+    "text": "In the face of maybe potentially one of Bitcoin's biggest tests, not only are we seeing that developers are taking very seriously the post quantum threat. There's been proposals already. There's been a conversation around the proposal. We're going to get an official one in about a month or so.",
+    "channel": "Simply Bitcoin"
+   },
+   "alternates": []
+  }
+ ],
+ "bridges": {},
+ "closing": [
+  "For long-term storage, read the proposal through the lens of leaving your bitcoin alone.",
+  "Use your ability to keep spending as the test when weighing proposed quantum protection."
+ ],
+ "title": "A quantum upgrade Bitcoin holders can choose",
+ "caption": "bitcoin developers expect to publish a post quantum proposal in about a month, and using the new signature scheme is your choice."
+}
