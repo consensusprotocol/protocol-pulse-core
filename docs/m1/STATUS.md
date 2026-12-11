@@ -1,4 +1,19 @@
-FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used); build 205, the owner's hand route, ended EDITORIAL ABSTENTION at 02:17 ET (main refused at the blind verdict, reserve at the clips), nothing delivered, $0.3073 in the run; its opener Swan 2ad87158 passed EVERY opener check (step A by the owner's ruling A), the first since 2 Dec; a third hand choice is being read from what the refusals taught (free first, written 02:17 ET); the day $1.7873 of $5.00; the D20261209 ledger stays STOPPED (only the owner clears it)
+FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used); build 205 (hand) ended EDITORIAL ABSTENTION at 02:17 ET, its opener passing every check; ingestion caught up (833 moments at 02:18 ET, 108 new since 01:41: a new Simply Bitcoin video among them) but the story builder still writes 0 stories, so the episode (attempt 14) waits; NOW, paid, stated before paying: step (1) again, the hook bar on six new openers (about $0.03), then a third hand choice (written 02:27 ET); the day $1.7873 of $5.00; the D20261209 ledger stays STOPPED (only the owner clears it)
+## THE NEXT HAND CHOICE (written 02:27 ET)
+- THE POOL (free, 02:18 ET, inputs/hand_20261211/pool_72_0218.json): 833 moments, 108 new since 01:41 ET, 100 cuts free
+  to open. Among them is Simply Bitcoin's new video loGLtYfcR9Y (9.3 h; its channel's crop passes 3 of 3 on record).
+  The story builder still finds 0 claims, so no new story exists: the episode mode would see only the old stories,
+  and attempt 14 waits for them (the order: no attempt on stale material).
+- STEP (1) AGAIN, PAID, stated before paying (about $0.03, the seal's own call and bar, 72 h): the hook bar on six new
+  openers:
+  - Simply Bitcoin 16c571e2 'AI hackers are breaking into more government systems every day, and yet nobody has
+    cracked a single Bitcoin key.';
+  - 51c83944 'Bitcoin's curve hasn't been broken, but the pressure to replace it has never been higher.';
+  - 6e06a8c9 '... if your setup is right, you shouldn't need a deadline at all.';
+  - 6a88cc67 (nine developers made post-quantum signatures their priority);
+  - 163a391c (KYC for the math itself);
+  - Digital Asset News 9f24bc45 (two red years in a row).
+
 ## BUILD 205: EDITORIAL ABSTENTION (02:02:49-02:17:03 ET; written 02:17 ET)
 - Nothing delivered; Telegram START 70693, END 70694; 13.8 min; the launcher restored itself, production as before.
   Records: seal_20261211T070301Z (the main), seal_20261211T071119Z (the reserve), episodes/hand_b205_20261211T070250Z.
