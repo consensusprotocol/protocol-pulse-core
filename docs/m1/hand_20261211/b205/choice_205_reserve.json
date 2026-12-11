@@ -1,0 +1,41 @@
+{
+ "story": "S-eeedaab43b54ecadaa03-1",
+ "editor": {
+  "by": "hand: the pipeline_pp_m1 session, 11 Dec (Claude Opus 5.5, the owner's editor by hand under the owner's order of 10 Dec 07:43 ET and the execution owner's order of 11 Dec 01:05 ET)",
+  "vendor": "anthropic",
+  "family": "claude"
+ },
+ "window_h": 72,
+ "slots": [
+  {
+   "pick": "2ad871589a4c8177ff26",
+   "alternates": [
+    "8e16c30fce8fc8d921b7",
+    "b281a3dc14db002a8ebb"
+   ]
+  },
+  {
+   "pick": "1f90adddbda2b6b64917",
+   "alternates": [
+    "a2e4b2730c8b986a60d0",
+    "49891e12c6c45a7bb1ec"
+   ]
+  },
+  {
+   "pick": "365a954321672117a850",
+   "alternates": [
+    "7a8ea45f2404ed4394bc",
+    "2ffac6dd1f9de1dd381f"
+   ]
+  }
+ ],
+ "bridges": {},
+ "closing": [
+  "Quantum protection is already an option anyone can choose, so nobody's coins need a deadline and nobody must switch.",
+  "Bitcoin can offer quantum protection to whoever wants it while leaving every other holder's coins free of any deadline."
+ ],
+ "title": "Quantum protection as an option, not a deadline",
+ "caption": "quantum protection on bitcoin is already an option for those who want it, with no deadline forced on anyone's coins.",
+ "why": "THE RESERVE (M2), a different composition: the same opener; Altcoin Daily 1f90addd right after it (its 'the matter' heard after the opener's quantum protection: the fear was overdone, a quantum safe transaction works today for about a dollar); then Bankless 365a9543 ADDS how: the new post-quantum signature scheme is an option nobody has to use, for those who want to hold for a decade. 39.97 s. Clip 1's alternates: What Bitcoin Did a2e4b273, TFTC 49891e12 (breaking a key from the public side takes a lot of work); clip 2's: TFTC 7a8ea45f, Simply Bitcoin 2ffac6dd. RISK named: Bankless 365a9543 was refused by step A after 2ad87158 in build 204 ('We' outside); here it plays after 1f90addd, whose 'we' is the community. THE BLIND CLIPS-ALONE VERDICT, PAID FIRST (01:56-01:59 ET, $0.0286; blind_205_*.json, the seal's own call): the first draft (Swan 2ad87158 -> Altcoin Daily 1f90addd -> TFTC 7a8ea45f) passes but FLAGS the join 1f90addd -> 7a8ea45f ('an abrupt shift to general rushing advice'), and a bridge offered at a join the seal's own verdict does not flag refuses the whole seal, so it is not used; the first reserve (Swan -> Altcoin Daily -> Simply Bitcoin 2ffac6dd) reads well (5/4, no join flagged) but its through-line begins 'There is no urgent need', which the through-line check (package._line_ok, NO_LINE) takes for 'none'; the seal applies the same check, so not used. M4 (this order) PASSES: 4/5, both joins followable, 'Bitcoin should address quantum risks calmly without rushing, as affordable quantum-safe transactions are already possible today.' M2 (the reserve) PASSES: 4/5, both joins followable, 'Fears about quantum threats to Bitcoin are unnecessary as users can optionally transact in a quantum-safe way today at low cost without forcing upgrades on others.' REJECTED (records): Altcoin Daily 8e16c30f, the only fresh opener that passed the hook bar (4/5/3), is refused by step A alone as hypothetical (NOT_OWN_SINCERE, 01:52 ET; neither owner ruling covers it): listed as the opener's first alternate only as the record shows; 5aaaa137 fails the hook bar (3/2/4, its 'He says'); every other fresh cut is refused by the free rules. RULING B: each alternate alone keeps 36.7 s of clips or more; two slots replaced at once may fall under it (then the length rule refuses that line-up at 'lines'); the closing lines have 19-20 words, the 20-word one first, so each lands 60-70 s. EVIDENCE PER CUT (records only): Swan 2ad87158: the hook bar 3/4/3 PASSES (hooks_204.json, 10 Dec 21:13 ET); step A alone refused REFERENT_OUTSIDE+CONDITION_OUTSIDE on 10 Dec (its general 'your'/'yours' and the freeze debate around it) and PASSES BY THE OWNER'S RULING A on its fresh answer of 11 Dec 01:21 ET (docs/m1/rulings_20261211/ruling_a_proof.json): the owner's own example ('Yeah that opening is ok'); CUTTABLE, out edge and visual never asked (Swan's crop passes 2 of 2 on record). Altcoin Daily 1f90addd: new tonight (published 10 Dec 18:49 ET), free in both roles, no check on record; its channel's crop passes 1 of 1 on record. TFTC 7a8ea45f: the lock PASS 3 times, CUTTABLE, out edge, exclusion and visual PASS, step A after Bitcoin Magazine be2cb4cb PASS (build 204's reserve), after Simply Bitcoin 2ffac6dd FAIL (RETRACTION, build 204's main): so it plays BEFORE 2ffac6dd, never after it. Simply Bitcoin 2ffac6dd: step A after 7a8ea45f PASS (build 204's reserve); alone REFERENT_OUTSIDE ('this'), fine as a support. What Bitcoin Did a2e4b273: step A alone PASS 4 times, after Coin Bureau 51f80353 PASS; CUTTABLE, out edge, exclusion, visual PASS; the hook bar 2/2/3 (never an opener here). Coin Bureau 51f80353: step A alone PASS 16 times, after Swan b281a3dc PASS; every per-clip check PASS. Bankless 365a9543: refused by step A after 2ad87158 in build 204 ('We' outside, as a support): the last alternate.",
+ "notes_md": ""
+}

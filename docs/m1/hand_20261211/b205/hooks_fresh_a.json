@@ -1,0 +1,80 @@
+[
+ {
+  "id": "5aaaa137c353e52ee05e",
+  "text": "Bitcoin users can already transact in a quantum safe way. He says that the fear has gone further than the facts.",
+  "rating": {
+   "scroll": 3,
+   "alone": 2,
+   "setup": 4,
+   "rating": 2,
+   "why": "vague 'he' lacks context as opener",
+   "backend": "xai:grok-4.20-0309-reasoning",
+   "rule": "the lowest of scroll / alone, cached (ruling 61); 'sets up what follows' is judged at the hook -> clip_01 join",
+   "cached": false,
+   "replayed": false
+  },
+  "own": {
+   "scroll": 3,
+   "alone": 2,
+   "setup": 4,
+   "rating": 2,
+   "passes": false,
+   "short": "alone 2 < 4",
+   "bar": "the calibrated hook bar (ruling 115): scroll >= 3, alone >= 4, setup >= 3, on xai:grok-4.20-0309-reasoning asked alone at seed 7 (calibration 6978392df37e)",
+   "source": "the hook's cached own-job rating (ruling 61), on the calibrated bar (ruling 115)",
+   "rule": "the lowest of scroll / alone, cached (ruling 61); 'sets up what follows' is judged at the hook -> clip_01 join"
+  }
+ },
+ {
+  "id": "8e16c30fce8fc8d921b7",
+  "text": "If I want to destroy Bitcoin, I would just fund infinite developers who are very talented and tell them to make it better.",
+  "rating": {
+   "scroll": 4,
+   "alone": 5,
+   "setup": 3,
+   "rating": 4,
+   "why": "abstract statement doesn't strongly compel next clip",
+   "backend": "xai:grok-4.20-0309-reasoning",
+   "rule": "the lowest of scroll / alone, cached (ruling 61); 'sets up what follows' is judged at the hook -> clip_01 join",
+   "cached": false,
+   "replayed": false
+  },
+  "own": {
+   "scroll": 4,
+   "alone": 5,
+   "setup": 3,
+   "rating": 4,
+   "passes": true,
+   "short": null,
+   "bar": "the calibrated hook bar (ruling 115): scroll >= 3, alone >= 4, setup >= 3, on xai:grok-4.20-0309-reasoning asked alone at seed 7 (calibration 6978392df37e)",
+   "source": "the hook's cached own-job rating (ruling 61), on the calibrated bar (ruling 115)",
+   "rule": "the lowest of scroll / alone, cached (ruling 61); 'sets up what follows' is judged at the hook -> clip_01 join"
+  }
+ },
+ {
+  "id": "1f90adddbda2b6b64917",
+  "text": "My perspective on the matter is that there was a lot of fear around something that I don't think people needed to be so up in arms about. to begin with. But it was very timely that we actually discovered you can transact in a quantum safe way on Bitcoin today. It only costs about a dollar extra.",
+  "rating": {
+   "scroll": 2,
+   "alone": 2,
+   "setup": 3,
+   "rating": 2,
+   "why": "vague start assumes prior context",
+   "backend": "xai:grok-4.20-0309-reasoning",
+   "rule": "the lowest of scroll / alone, cached (ruling 61); 'sets up what follows' is judged at the hook -> clip_01 join",
+   "cached": false,
+   "replayed": false
+  },
+  "own": {
+   "scroll": 2,
+   "alone": 2,
+   "setup": 3,
+   "rating": 2,
+   "passes": false,
+   "short": "scroll 2 < 3; alone 2 < 4",
+   "bar": "the calibrated hook bar (ruling 115): scroll >= 3, alone >= 4, setup >= 3, on xai:grok-4.20-0309-reasoning asked alone at seed 7 (calibration 6978392df37e)",
+   "source": "the hook's cached own-job rating (ruling 61), on the calibrated bar (ruling 115)",
+   "rule": "the lowest of scroll / alone, cached (ruling 61); 'sets up what follows' is judged at the hook -> clip_01 join"
+  }
+ }
+]

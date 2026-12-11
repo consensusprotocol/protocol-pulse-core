@@ -1,0 +1,39 @@
+[
+ {
+  "candidate": "M4",
+  "ids": [
+   "2ad871589a4c8177ff26",
+   "7a8ea45f2404ed4394bc",
+   "1f90adddbda2b6b64917"
+  ],
+  "seconds": 42.65,
+  "passes": true,
+  "verdict": {
+   "through_line": "Bitcoin should address quantum risks calmly without rushing, as affordable quantum-safe transactions are already possible today.",
+   "clips": {
+    "clip_01": 4,
+    "clip_02": 5
+   },
+   "joins": {
+    "hook -> clip_01": {
+     "followable": true,
+     "why": "Clip_01's warning against rushing connects to hook's non-forcing quantum upgrade approach"
+    },
+    "clip_01 -> clip_02": {
+     "followable": true,
+     "why": "Clip_02 offers perspective on not fearing the issue and a quantum-safe solution, building on not rushing"
+    }
+   },
+   "flagged": [],
+   "backend": "xai:grok-4.20-0309-reasoning",
+   "measured": true,
+   "bar": "calibrated",
+   "floors": {
+    "clip": 3
+   },
+   "cached": false,
+   "replayed": false,
+   "error": null
+  }
+ }
+]

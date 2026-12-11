@@ -1,0 +1,180 @@
+{
+ "clock": "2026-12-11T06:41:10.860999+00:00",
+ "window_h": 72.0,
+ "tail_s": 14.3,
+ "stories": {
+  "S-eeedaab43b54ecadaa03-1": {
+   "headline": "Debate over freezing Satoshi era coins",
+   "playable": [
+    {
+     "id": "2ad871589a4c8177ff26",
+     "source": "2ad871589a4c8177ff26",
+     "channel": "Swan Bitcoin",
+     "video": "Kqc2cptD07w",
+     "start": 498.937,
+     "end": 507.857,
+     "age_h": 32.4,
+     "s": 8.92,
+     "text": "I should be able to add quantum protection to my Bitcoin without setting an expiration date on your ability to spend yours.",
+     "spec": {
+      "moment_id": "2ad871589a4c8177ff26",
+      "text": "I should be able to add quantum protection to my Bitcoin without setting an expiration date on your ability to spend yours."
+     }
+    },
+    {
+     "id": "8e16c30fce8fc8d921b7",
+     "source": "8e16c30fce8fc8d921b7",
+     "channel": "Altcoin Daily",
+     "video": "KCypRygDJh8",
+     "start": 15.8,
+     "end": 22.88,
+     "age_h": 6.9,
+     "s": 7.08,
+     "text": "If I want to destroy Bitcoin, I would just fund infinite developers who are very talented and tell them to make it better.",
+     "spec": {
+      "moment_id": "8e16c30fce8fc8d921b7",
+      "text": "If I want to destroy Bitcoin, I would just fund infinite developers who are very talented and tell them to make it better."
+     }
+    },
+    {
+     "id": "b281a3dc14db002a8ebb",
+     "source": "01b49dac86cc4b27545e",
+     "channel": "Swan Bitcoin",
+     "video": "L9LvsoAdp6w",
+     "start": 74.179,
+     "end": 81.459,
+     "age_h": 56.8,
+     "s": 7.28,
+     "text": "The journal told readers that Bitcoin's defenses had been breached without showing a single Bitcoin key that anyone had cracked.",
+     "spec": {
+      "moment_id": "01b49dac86cc4b27545e",
+      "k": [
+       8,
+       8
+      ],
+      "text": "The journal told readers that Bitcoin's defenses had been breached without showing a single Bitcoin key that anyone had cracked."
+     }
+    },
+    {
+     "id": "1f90adddbda2b6b64917",
+     "source": "1f90adddbda2b6b64917",
+     "channel": "Altcoin Daily",
+     "video": "KCypRygDJh8",
+     "start": 613.258,
+     "end": 632.788,
+     "age_h": 6.9,
+     "s": 19.53,
+     "text": "My perspective on the matter is that there was a lot of fear around something that I don't think people needed to be so up in arms about. to begin with. But it was very timely that we actually discovered you can transact in a quantum safe way on Bitcoin today. It only costs about a dollar extra.",
+     "spec": {
+      "moment_id": "1f90adddbda2b6b64917",
+      "text": "My perspective on the matter is that there was a lot of fear around something that I don't think people needed to be so up in arms about. to begin with. But it was very timely that we actually discovered you can transact in a quantum safe way on Bitcoin today. It only costs about a dollar extra."
+     }
+    },
+    {
+     "id": "a2e4b2730c8b986a60d0",
+     "source": "0179ffcb787a1e76c913",
+     "channel": "What Bitcoin Did",
+     "video": "oR7q_AmvFq4",
+     "start": 519.898,
+     "end": 538.718,
+     "age_h": 62.6,
+     "s": 18.82,
+     "text": "Each bit is a doubling, right? For those who aren't math, people, like, it is, each bit is an appreciable amount of security you are gaining if you're dealing with someone with a bunch of resources. But if it costs $20 million to run the attack to crack your key, then you can hold 10 Bitcoin in your address and you're fine, right?",
+     "spec": {
+      "moment_id": "0179ffcb787a1e76c913",
+      "k": [
+       13,
+       15
+      ],
+      "text": "Each bit is a doubling, right? For those who aren't math, people, like, it is, each bit is an appreciable amount of security you are gaining if you're dealing with someone with a bunch of resources. But if it costs $20 million to run the attack to crack your key, then you can hold 10 Bitcoin in your address and you're fine, right?"
+     }
+    },
+    {
+     "id": "51f80353a29f73001307",
+     "source": "51f80353a29f73001307",
+     "channel": "Coin Bureau",
+     "video": "IGEM3SCdpUI",
+     "start": 856.534,
+     "end": 871.634,
+     "age_h": 64.7,
+     "s": 15.1,
+     "text": "AI doesn't need to crack Bitcoin's cryptography to steal billions of dollars worth of crypto, because there's plenty of vulnerable code out there already. A lesson the crypto industry keeps learning on an almost daily basis.",
+     "spec": {
+      "moment_id": "51f80353a29f73001307",
+      "text": "AI doesn't need to crack Bitcoin's cryptography to steal billions of dollars worth of crypto, because there's plenty of vulnerable code out there already. A lesson the crypto industry keeps learning on an almost daily basis."
+     }
+    },
+    {
+     "id": "7a8ea45f2404ed4394bc",
+     "source": "7a8ea45f2404ed4394bc",
+     "channel": "TFTC",
+     "video": "Bxy2JaV5SRw",
+     "start": 159.592,
+     "end": 173.792,
+     "age_h": 39.7,
+     "s": 14.2,
+     "text": "Everybody's being forced to act swiftly without taking the time to zoom out and really calibrate and discern what's going on. And in Bitcoin, you never want to rush, rush things.",
+     "spec": {
+      "moment_id": "7a8ea45f2404ed4394bc",
+      "text": "Everybody's being forced to act swiftly without taking the time to zoom out and really calibrate and discern what's going on. And in Bitcoin, you never want to rush, rush things."
+     }
+    },
+    {
+     "id": "2ffac6dd1f9de1dd381f",
+     "source": "2ffac6dd1f9de1dd381f",
+     "channel": "Simply Bitcoin",
+     "video": "EBP-lyQUSTk",
+     "start": 197.657,
+     "end": 206.917,
+     "age_h": 36.8,
+     "s": 9.26,
+     "text": "Even from the NSA debrief, we learned that this isn't an imminent threat, that there is no threat to Bitcoin tomorrow. It's in a few years.",
+     "spec": {
+      "moment_id": "2ffac6dd1f9de1dd381f",
+      "text": "Even from the NSA debrief, we learned that this isn't an imminent threat, that there is no threat to Bitcoin tomorrow. It's in a few years."
+     }
+    },
+    {
+     "id": "365a954321672117a850",
+     "source": "ce8be57698e0c4ad4cd9",
+     "channel": "Bankless",
+     "video": "oJcENOj6a4o",
+     "start": 638.069,
+     "end": 649.589,
+     "age_h": 43.2,
+     "s": 11.52,
+     "text": "If you don't want to use the new post -quantum signature scheme, you don't have to. That's the beautiful thing. We're just creating a new option for people. And I think that's important for people who want to store their Bitcoin for another decade and not have to look at it again.",
+     "spec": {
+      "moment_id": "ce8be57698e0c4ad4cd9",
+      "k": [
+       15,
+       18
+      ],
+      "text": "If you don't want to use the new post -quantum signature scheme, you don't have to. That's the beautiful thing. We're just creating a new option for people. And I think that's important for people who want to store their Bitcoin for another decade and not have to look at it again."
+     }
+    },
+    {
+     "id": "49891e12c6c45a7bb1ec",
+     "source": "77d968d70e906e55d268",
+     "channel": "TFTC",
+     "video": "1iR3x5LFGKY",
+     "start": 578.556,
+     "end": 596.106,
+     "age_h": 63.7,
+     "s": 17.55,
+     "text": "Like all of Bitcoin, all of cryptography is based on the fact that... Verifying something is quick. Creating a proof is quick. Signing is quick. But like breaking the other direction from public to private takes a lot of work.",
+     "spec": {
+      "moment_id": "77d968d70e906e55d268",
+      "k": [
+       6,
+       9
+      ],
+      "text": "Like all of Bitcoin, all of cryptography is based on the fact that... Verifying something is quick. Creating a proof is quick. Signing is quick. But like breaking the other direction from public to private takes a lot of work."
+     }
+    }
+   ],
+   "note": "THE HAND ROUTE (10 Dec 2026): the session's hand choice across the whole pool; the cuts' own stories: see the manifest's why"
+  }
+ },
+ "lineups": []
+}

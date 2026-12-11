@@ -1,4 +1,40 @@
-FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used); the owner's rulings A, B, C of 11 Dec 00:55 ET landed and proven; fresh material since 01:40 ET; step (1) done (the one fresh opener that passed the hook bar, Altcoin Daily 8e16c30f, is refused by step A alone as hypothetical); STEP (2), the hand route, chosen: Swan 2ad87158 -> Altcoin Daily 1f90addd -> TFTC 7a8ea45f (42.65 s); NOW, paid, stated before paying: the blind clips-alone verdict on it and its reserve (written 01:56 ET); the day $1.4514 of $5.00; the D20261209 ledger stays STOPPED (only the owner clears it)
+FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used); build 205, the owner's hand route (not counted toward the three), launches right after this commit (written 02:02 ET): Swan 2ad87158 -> TFTC 7a8ea45f -> Altcoin Daily 1f90addd (42.65 s), reserve Swan -> Altcoin Daily -> Bankless 365a9543 (39.97 s), with the owner's rulings A, B, C in force, under --ceiling-usd 5.00 (room $3.52; the hand route's rule G needs $1.20); the day $1.4800 of $5.00; the D20261209 ledger stays STOPPED (only the owner clears it)
+## BUILD 205, THE OWNER'S HAND ROUTE, ON THE FIRST FRESH MATERIAL (written 02:02 ET)
+- WHY NOW: the execution owner's order of 11 Dec 01:05 ET, step (2): rulings A, B and C are proven; the pool has held
+  material newer than the 20:16 ET read since 01:40 ET (the free probe). Step (1), the hook bar on the fresh openers, is
+  done: the one that passed, Altcoin Daily 8e16c30f, is refused by step A alone as hypothetical. Not counted toward the
+  three (ACCEPTANCE's hand-route table).
+- THE CHOICE, as main: Swan 2ad87158 -> TFTC 7a8ea45f -> Altcoin Daily 1f90addd, 42.65 s of clips, three channels.
+  - THE POINT: Bitcoin can already offer quantum protection as an option (a quantum safe transaction works today for
+    about a dollar), so nobody's coins need a deadline and nobody should rush.
+  - THE OPENER: the owner's own example. It passed the hook bar at 3/4/3 and step A by ruling A on its fresh answer.
+  - Altcoin Daily 1f90addd is new tonight (published 10 Dec 18:49 ET).
+  - Closing lines of 19-20 words; title 'Quantum protection without a deadline'.
+- THE RESERVE: Swan 2ad87158 -> Altcoin Daily 1f90addd -> Bankless 365a9543 (the new scheme is an option nobody has to
+  use), 39.97 s; title 'Quantum protection as an option, not a deadline'.
+- THE RECORDS: every alternate, every rejection and the evidence per cut are in each choice's why. Records:
+  docs/m1/hand_20261211/b205/ (and the first drafts, with what refused them).
+- PAID FIRST (01:49-01:59 ET, $0.0570 in all):
+  - the hook bar on three fresh openers ($0.0155);
+  - step A alone on 8e16c30f ($0.0139);
+  - the blind clips-alone verdict on four orders ($0.0286).
+  - THE FIRST DRAFT (the Altcoin Daily clip second) flagged its last join, so it is not used: a bridge is a bet on the
+    seal's own verdict.
+  - The first reserve (with Simply Bitcoin 2ffac6dd) failed the through-line check on the words 'There is no urgent
+    need', a quirk of the check's 'none' pattern, recorded here for the owner and not changed.
+  - THE MAIN AND THE RESERVE ABOVE PASS: 4/5, every join followable, a through-line stated.
+- RULING B: each alternate alone keeps 36.7 s of clips; two slots replaced at once may not, and then the length rule
+  refuses that line-up at 'lines'.
+- THE MONEY: --ceiling-usd 5.00, the day's cap. The day is at $1.4800, room $3.52; the hand route's rule G needs $1.20
+  for a seal and the render. The episode (step (3), attempt 14 of 15) runs only if rule G's room ($2.45 from the
+  screen on) is still there after this.
+- THE LAUNCH: cd /home/ultron/worktrees/pp-m1 && python3 -B m1/launch.py hand --build-no 205 --manifest
+  /home/ultron/pp_m1_out/inputs/hand_20261211/MANIFEST_HAND_205_main.json --reserve
+  /home/ultron/pp_m1_out/inputs/hand_20261211/MANIFEST_HAND_205_reserve.json --window-h 72 --deadline-s 10800
+  --ceiling-usd 5.00 --owner-order "PBX 10 Dec 2026 07:43 ET: Deliver me a video with this new route you're
+  describing. Regarding the 186 lineup crossed stories that automation can't: go ahead and allow it, whatever
+  discernment and your best judgment." --telegram
+
 ## THE EXECUTION OWNER'S ORDER OF 11 Dec 01:05 ET: THE OWNER'S RULINGS A, B, C, LANDED AND PROVEN (written 01:32 ET)
 - The owner's words and each ruling as implemented, with the proof: docs/m1/OWNER_RULES_2026-12-11.md.
 - B (pp-m1 0593800ea): a line-up under 36.7 s of clips is too short.

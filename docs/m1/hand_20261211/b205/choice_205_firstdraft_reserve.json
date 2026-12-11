@@ -1,0 +1,41 @@
+{
+ "story": "S-eeedaab43b54ecadaa03-1",
+ "editor": {
+  "by": "hand: the pipeline_pp_m1 session, 11 Dec (Claude Opus 5.5, the owner's editor by hand under the owner's order of 10 Dec 07:43 ET and the execution owner's order of 11 Dec 01:05 ET)",
+  "vendor": "anthropic",
+  "family": "claude"
+ },
+ "window_h": 72,
+ "slots": [
+  {
+   "pick": "2ad871589a4c8177ff26",
+   "alternates": [
+    "8e16c30fce8fc8d921b7",
+    "b281a3dc14db002a8ebb"
+   ]
+  },
+  {
+   "pick": "1f90adddbda2b6b64917",
+   "alternates": [
+    "a2e4b2730c8b986a60d0",
+    "51f80353a29f73001307"
+   ]
+  },
+  {
+   "pick": "2ffac6dd1f9de1dd381f",
+   "alternates": [
+    "365a954321672117a850",
+    "7a8ea45f2404ed4394bc"
+   ]
+  }
+ ],
+ "bridges": {},
+ "closing": [
+  "Quantum protection is already an option anyone can choose, and the threat is years away, so no deadline is needed.",
+  "With a quantum safe option already working and the threat years away, nobody's coins need to face a deadline."
+ ],
+ "title": "No deadline needed for quantum protection",
+ "caption": "bitcoin can add quantum protection as an option without putting a deadline on anyone's coins. the threat is years away, not tomorrow.",
+ "why": "THE RESERVE, a different composition: the same opener and the same fresh fact, then Simply Bitcoin 2ffac6dd (this isn't an imminent threat, no threat to Bitcoin tomorrow, it's in a few years) in place of TFTC's lesson: the point becomes no deadline is needed because protection exists and the threat is years away. 37.71 s of clips. Clip 2's alternates: Bankless 365a9543, TFTC 7a8ea45f (7a8ea45f never plays after 2ffac6dd: its step A failed after it on record). REJECTED (records): Altcoin Daily 8e16c30f, the only fresh opener that passed the hook bar (4/5/3), is refused by step A alone as hypothetical (NOT_OWN_SINCERE, 01:52 ET; neither owner ruling covers it): listed as the opener's first alternate only as the record shows, it will fail again; 5aaaa137 fails the hook bar (3/2/4, its 'He says'); the 'My perspective' moment fails it as an opener (2/2/3) but plays as a support; every other fresh cut is refused by the free rules (its 'this' with no Bitcoin, a lead-in, an opening 'to begin with' / 'But'). Every opener of the older pool that passes the hook bar on record (2ad87158 only) is this one; b281a3dc (2/4/4) and the others fail it. RULING B: every line-up below holds 36.7 s of clips or more with any alternate, and every closing line has 19 or 20 words, so each lands 60-70 s with every alternate. EVIDENCE PER CUT (records only): Swan 2ad87158: the hook bar 3/4/3 PASSES (hooks_204.json, 10 Dec 21:13 ET); step A alone refused REFERENT_OUTSIDE+CONDITION_OUTSIDE on 10 Dec (its general 'your'/'yours' and the freeze debate around it) and PASSES BY THE OWNER'S RULING A on its fresh answer of 11 Dec 01:21 ET (docs/m1/rulings_20261211/ruling_a_proof.json): the owner's own example ('Yeah that opening is ok'); CUTTABLE, out edge and visual never asked (Swan's crop passes 2 of 2 on record). Altcoin Daily 1f90addd: new tonight (published 10 Dec 18:49 ET), free in both roles, no check on record; its channel's crop passes 1 of 1 on record. TFTC 7a8ea45f: the lock PASS 3 times, CUTTABLE, out edge, exclusion and visual PASS, step A after Bitcoin Magazine be2cb4cb PASS (build 204's reserve), after Simply Bitcoin 2ffac6dd FAIL (RETRACTION, build 204's main): so it plays BEFORE 2ffac6dd, never after it. Simply Bitcoin 2ffac6dd: step A after 7a8ea45f PASS (build 204's reserve); alone REFERENT_OUTSIDE ('this'), fine as a support. What Bitcoin Did a2e4b273: step A alone PASS 4 times, after Coin Bureau 51f80353 PASS; CUTTABLE, out edge, exclusion, visual PASS; the hook bar 2/2/3 (never an opener here). Coin Bureau 51f80353: step A alone PASS 16 times, after Swan b281a3dc PASS; every per-clip check PASS. Bankless 365a9543: refused by step A after 2ad87158 in build 204 ('We' outside, as a support): the last alternate.",
+ "notes_md": ""
+}

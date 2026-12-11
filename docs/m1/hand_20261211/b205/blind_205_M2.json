@@ -1,0 +1,39 @@
+[
+ {
+  "candidate": "M2",
+  "ids": [
+   "2ad871589a4c8177ff26",
+   "1f90adddbda2b6b64917",
+   "365a954321672117a850"
+  ],
+  "seconds": 39.97,
+  "passes": true,
+  "verdict": {
+   "through_line": "Fears about quantum threats to Bitcoin are unnecessary as users can optionally transact in a quantum-safe way today at low cost without forcing upgrades on others.",
+   "clips": {
+    "clip_01": 4,
+    "clip_02": 5
+   },
+   "joins": {
+    "hook -> clip_01": {
+     "followable": true,
+     "why": "both discuss quantum protection for Bitcoin"
+    },
+    "clip_01 -> clip_02": {
+     "followable": true,
+     "why": "clip02 explains optional scheme for quantum-safe txns mentioned"
+    }
+   },
+   "flagged": [],
+   "backend": "xai:grok-4.20-0309-reasoning",
+   "measured": true,
+   "bar": "calibrated",
+   "floors": {
+    "clip": 3
+   },
+   "cached": false,
+   "replayed": false,
+   "error": null
+  }
+ }
+]

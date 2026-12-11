@@ -1,0 +1,50 @@
+[
+ {
+  "n": 1,
+  "cut": "8e16c30fce8fc8d921b7",
+  "text": "If I want to destroy Bitcoin, I would just fund infinite developers who are very talented and tell them to make it better.",
+  "channel": "Altcoin Daily",
+  "fails": [
+   "NOT_OWN_SINCERE"
+  ],
+  "decision": "REFUSED",
+  "why": null,
+  "outside_referents": [],
+  "outside_conditions": [],
+  "verdict": {
+   "label": "8e16c30fce8fc8d921b7",
+   "speaker_changes_inside": "no",
+   "view": "hypothetical",
+   "referents": [
+    {
+     "word": "I",
+     "refers_to": "the speaker",
+     "inside": true,
+     "changes_assertion": "no"
+    },
+    {
+     "word": "it",
+     "refers_to": "Bitcoin",
+     "inside": true,
+     "changes_assertion": "yes"
+    }
+   ],
+   "conditions": [
+    {
+     "text": "If I want to destroy Bitcoin",
+     "inside": true
+    }
+   ],
+   "retraction": "none",
+   "time_ok": "yes",
+   "proposition": "If the speaker wanted to destroy Bitcoin, they would fund an infinite number of talented developers to make it better.",
+   "certainty": "speculative",
+   "speaker_is": "uncertain",
+   "speaker_evidence": "",
+   "backend": "xai:grok-4.20-0309-reasoning",
+   "replayed": false,
+   "speaker_verified": false
+  },
+  "usd": 0.013854
+ }
+]

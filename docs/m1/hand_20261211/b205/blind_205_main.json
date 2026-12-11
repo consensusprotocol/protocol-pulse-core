@@ -1,0 +1,41 @@
+[
+ {
+  "candidate": "MAIN",
+  "ids": [
+   "2ad871589a4c8177ff26",
+   "1f90adddbda2b6b64917",
+   "7a8ea45f2404ed4394bc"
+  ],
+  "seconds": 42.65,
+  "passes": true,
+  "verdict": {
+   "through_line": "Quantum threats to Bitcoin warrant no panic or rushed changes since affordable quantum-safe transactions are available now.",
+   "clips": {
+    "clip_01": 5,
+    "clip_02": 3
+   },
+   "joins": {
+    "hook -> clip_01": {
+     "followable": true,
+     "why": "clip01 addresses fears and quantum-safe solutions for the protection topic in hook"
+    },
+    "clip_01 -> clip_02": {
+     "followable": false,
+     "why": "abrupt shift to general rushing advice with no clear referent to prior quantum discussion"
+    }
+   },
+   "flagged": [
+    "clip_01 -> clip_02"
+   ],
+   "backend": "xai:grok-4.20-0309-reasoning",
+   "measured": true,
+   "bar": "calibrated",
+   "floors": {
+    "clip": 3
+   },
+   "cached": false,
+   "replayed": false,
+   "error": null
+  }
+ }
+]
