@@ -115,7 +115,7 @@ class TheScope(unittest.TestCase):
         lu = {"lineups": [], "stories": {"S": {"playable": [B, X]}}, "tail_s": 0, "band": [0, 10 ** 6]}
         idx = ED.refused_index({"moments": [{"cut": "B", "scope": "after", "pred": ED.words_sha(A_TEXT)}]})
         with mock.patch.object(EP, "cut_index", lambda lu_: {c["id"]: c for c in (A, B, C, X)}), \
-                mock.patch.object(EP, "RUNTIME_FLOOR_S", 0):
+                mock.patch.object(EP, "CLIPS_FLOOR_S", 0):
             after_a = EP.fillers(lu, "S", [{"pick": "A", "alternates": []}, {"pick": None, "alternates": []},
                                            {"pick": "X", "alternates": []}], 1, idx)
             after_c = EP.fillers(lu, "S", [{"pick": "C", "alternates": []}, {"pick": None, "alternates": []},

@@ -41,11 +41,11 @@ TAIL = PK.FINAL_TAIL_S
 LINE = lambda w: w / PK.R4_WPS + PK.R4_PREROLL_S          # noqa: E731  one VO line of w words, R4's estimate
 LINE_60_S = PK.RUNTIME_S[0] - TAIL - LINE(PK.LY_TAKEAWAY_MAX_WORDS)   # clips that a 20-word line lands at 60 s (36.7 s:
 #   the floor until 9 Dec 2026; under it the video runs under 60 s even with the longest host line: flagged)
-from m1.episode import RUNTIME_FLOOR_S  # noqa: E402  the owner, 2 Dec 2026 (ruling 148 (1)): 44.3-60 s ships with the
-#   runtime flag (one definition: the fillers and the screen's selector use it too)
-LO_S = RUNTIME_FLOOR_S - TAIL      # THE EXECUTION OWNER, 9 Dec 2026 23:30 ET: the enumerator's floor at the owner's length
-#   rule: clips at or above the floor less the tail (30.0 s; a host line only lengthens it), under 60 s flagged. Build
-#   186's delivered line-up D (35.28 s of clips) was never enumerated under the 36.7 s floor (the fair replay, 9 Dec)
+from m1.episode import CLIPS_FLOOR_S  # noqa: E402  the same floor for the fillers and the screen's selector
+LO_S = LINE_60_S   # THE OWNER (PBX, 11 Dec 2026 00:55 ET, ruling B: "If pulse check then that is too short"): a Pulse
+#   Check line-up under 36.7 s of clips is too short, so the enumerator's floor is LINE_60_S again and every listed
+#   line-up can carry its closing line. The 30 s floor of 9 Dec 23:30 ET (acfe08b38) is withdrawn; question (d) closes
+#   so. episode.CLIPS_FLOOR_S is the same number (test_m1_lineups)
 HI_S = PK.RUNTIME_S[1] - TAIL - LINE(PK.LY_TAKEAWAY_MIN_WORDS)    # clips that an 8-word line keeps under 70 s
 NO_LINE_S = PK.RUNTIME_S[0] - TAIL                                 # clips alone at 60 s
 
@@ -104,9 +104,8 @@ def cut_of(m, spec, now):
 
 def story_lineups(st, hooks, clips, ks, now, specs):
     """One story's line-ups: each opener (hooks) with every k-set of supporting clips (clips) in every order, every
-    channel and every video distinct (L-y 4), the clips' seconds inside [LO_S, HI_S] (the owner's floor, 9 Dec 2026
-    23:30 ET); a line-up under LINE_60_S carries short_flag (it runs under 60 s even with the longest host line: the
-    render's runtime flag, ruling 148 (1)) -> [line-up]."""
+    channel and every video distinct (L-y 4), the clips' seconds inside [LO_S, HI_S] (LO_S = LINE_60_S: the owner's
+    ruling B of 11 Dec 2026); short_flag (under LINE_60_S) is kept in the record and is never true now -> [line-up]."""
     out = []
     for h in hooks:
         for k in ks:

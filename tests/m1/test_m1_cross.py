@@ -35,7 +35,7 @@ def mk(mid, ch, vid, dur, text, h_ago=6.0, start=100.0, mined_h_ago=1.0):
 SEMI = "alpha bravo charlie delta echo foxtrot golf hotel india juliet"     # 10 words, each in 28 of the 100 moments
 POOL = [
     # the opener no story holds; its own video's moment 10 s after it (n1) is held by S-Q2
-    mk("o1", "A", "vo1", 4.9, "If someone broke the math under RSA, that is your bank and your credit card, not your "
+    mk("o1", "A", "vo1", 7.4, "If someone broke the math under RSA, that is your bank and your credit card, not your "
                               "Bitcoin."),
     mk("n1", "A", "vo1", 12.0, "Bitcoin never used RSA for its keys.", start=115.0),
     mk("q1", "B", "vq1", 14.0, "Developers are planning how Bitcoin signatures survive a quantum computer."),
@@ -48,14 +48,14 @@ POOL = [
     mk("q6", "L", "vq6", 15.2, "Bitcoin signatures are not RSA, and the quantum fear misses the mark on the math."),
     mk("q9", "D", "vq9", 15.0, "Bitcoin's math is SHA-256, not RSA, so quantum fears miss the mark."),   # q3's channel
     # a second opener no story holds (no story-held moment beside it): the cross line-ups' opener alternate
-    mk("o3", "N", "vo3", 5.0, "Quantum computing fears miss the mark: Bitcoin's math is SHA-256 and not RSA, and banks "
+    mk("o3", "N", "vo3", 7.0, "Quantum computing fears miss the mark: Bitcoin's math is SHA-256 and not RSA, and banks "
                               "face the risk."),
     mk("q7", "G", "vq4", 15.0, "Banks face the quantum risk long before Bitcoin does, and the fears miss the mark.",
        start=200.0),                                     # q4's own video, another moment
     mk("p1", "E", "vp1", 15.0, "Bitcoin slid to sixty thousand dollars, the worst month of the year, as funds sold."),
     mk("p2", "F", "vp2", 15.0, "Funds sold Bitcoin all month and the price slide made it the worst month since 2022."),
     # an opener and a support that share only pool-common words (each in more than 25% of the pool's moments)
-    mk("o2", "H", "vo2", 5.0, f"Bitcoin {SEMI}."),
+    mk("o2", "H", "vo2", 7.0, f"Bitcoin {SEMI}."),
     mk("s2", "K", "vs2", 15.0, f"Bitcoin {SEMI} again."),
     mk("s3", "P", "vs3", 15.0, f"Again Bitcoin {SEMI}."),
     # related to o1 by o1's own words only (credit, card, broke, bank): never to o3
@@ -114,7 +114,7 @@ class TheCondition(unittest.TestCase):
         self.assertTrue(set(x["cross"]["shared"]["q4"]) >= {"fear", "miss", "mark", "bank"})
         self.assertLessEqual(x["cross"]["news_day_h"], L.NEWS_DAY_H)
         self.assertGreaterEqual(x["cross"]["weakest"], L.RELATED_W)
-        self.assertEqual(x["seconds"], 35.3)
+        self.assertEqual(x["seconds"], 37.8)        # the owner's ruling B (11 Dec): over 36.7 s (the openers made longer for it)
         self.assertEqual(sorted(rec["related"]["o1"]), ["q10", "q3", "q4", "q6", "q7", "q9"])
         self.assertTrue(set(rec["related"]["o1"]["q4"]["terms"]) >= {"fear", "miss", "mark", "bank"})
         self.assertLess(t.related(t.terms(BY["o1"], "o1"), t.terms(BY["q1"], "q1"))[1], L.RELATED_W)  # 2 words
@@ -268,7 +268,7 @@ def lu_of(one_story, cross_ls, rec, stories=STORIES):
 def one_story_lineups():
     """One story's line-ups (S-Q2: n1 opens; q3, q5, q6 one channel: so two stories are made to hold enough)."""
     st = {"story_id": "S-P", "headline": STORIES[3]["headline"]}
-    hooks = [dict(mk("p0", "R", "vp0", 6.0, "Bitcoin has fallen hard this month."))]
+    hooks = [dict(mk("p0", "R", "vp0", 8.0, "Bitcoin has fallen hard this month."))]   # 38 s: over 36.7 (ruling B)
     clips = [BY["p1"], BY["p2"], dict(mk("p3", "S", "vp3", 15.0, "The worst month in four years for Bitcoin."))]
     return L.story_lineups(st, hooks, clips, [2], NOW, {})
 

@@ -45,6 +45,11 @@ SEAL_ROOT = "/home/ultron/pp_m1_out"
 RULES_SINCE = "2026-12-02T23:29:00+00:00"   # the seal's decisions as they stand: pp-m1 e15bb469e (the owner's 18:25 ET
 #   ruling, committed 18:29 ET 2 Dec); a refusal recorded before it is not read as today's answer
 RUNTIME_FLOOR_S = 44.3            # the owner, 2 Dec (ruling 148 (1)): 44.3-60 s ships with the runtime flag; under it no
+CLIPS_FLOOR_S = 36.7             # THE OWNER (PBX, 11 Dec 2026 00:55 ET, ruling B: "If pulse check then that is too short"):
+#   a Pulse Check line-up under 36.7 s of clips is too short. 36.7 s is m1/lineups.LINE_60_S (60 s less the 14.3 s tail
+#   less a 20-word host line, 9.0 s), so every line-up the enumerator lists, the fillers fill or the screen keeps can carry
+#   its closing line; the execution owner's 30 s floor of 9 Dec (pp-m1 acfe08b38) is withdrawn and question (d) closes so
+#   (docs/m1/OWNER_RULES_2026-12-11.md). test_m1_lineups pins it to lineups.LINE_60_S
 SUPPLY_WORDS = ("the owner, PBX 3 Dec 2026 00:59 ET: \"Prefer three independent channels, but use two or one when the "
                 "material and host commentary justify it\"")
 CLOSE_AS = {DELIVERED: "DELIVERED", ABSTENTION: "EDITORIAL_ABSTENTION"}    # the campaign's words (never a failure)
@@ -644,9 +649,9 @@ def survivor_key(choice):
 
 
 def runtime_band(lu):
-    """The clips' seconds a line-up of this enumeration may run (the owner's floor less the tail, the enumerator's
-    band's top), as episode.fillers reads them -> (lo, hi)."""
-    return (RUNTIME_FLOOR_S - float(lu.get("tail_s") or 0), float((lu.get("band") or [0, 10 ** 6])[1]))
+    """The clips' seconds a line-up of this enumeration may run (CLIPS_FLOOR_S, the owner's ruling B of 11 Dec 2026; the
+    enumerator's band's top), as episode.fillers reads them -> (lo, hi)."""
+    return (CLIPS_FLOOR_S, float((lu.get("band") or [0, 10 ** 6])[1]))
 
 
 def screened(choice, screen, band=None):
@@ -745,7 +750,8 @@ def fillers(lu, story, slots, i, refused_idx, limit=3):
     video of ANY candidate of another slot (pick or alternate: any may come into play); never the channel of any
     candidate of the other supporting slot (the release's edl_rules R5, fail closed: two clips from two channels, so
     never one channel); a third channel first, then an opener candidate's (two channels: the supply exception);
-    the clips' seconds kept between the owner's floor and the enumerator's band; the enumerator's order within each.
+    the clips' seconds kept between CLIPS_FLOOR_S (the owner's ruling B, 11 Dec 2026) and the enumerator's band; the
+    enumerator's order within each.
     A CROSS-STORY line-up (Job 2, the execution owner, 10 Dec 2026 07:50 ET: "a slot of a cross-story line-up is refilled
     only from cuts that meet the same relatedness condition with the line-up's opener (and every rule), never from an
     unrelated story"): its story key's playable cuts are the supporting clips related to some opener (m1/lineups.py's
@@ -773,7 +779,8 @@ def fillers(lu, story, slots, i, refused_idx, limit=3):
     videos = {c.get("video") for c in every}            # the replay of 194 (8 Dec): any of them may come into play
     sup_chans = {c.get("channel") for k in range(1, len(slots)) if k != i for c in cands(k)}   # R5: never these
     op_chans = {c.get("channel") for c in cands(0)}      # the opener's channels: a filler of one of them is the
-    lo = RUNTIME_FLOOR_S - float(lu.get("tail_s") or 0)  # supply exception (episode: recorded on the manifest)
+    lo = CLIPS_FLOOR_S                                    # supply exception (episode: recorded on the manifest); the
+    #   owner's ruling B (11 Dec 2026): never a filled line-up under 36.7 s of clips
     hi = float((lu.get("band") or [0, 10 ** 6])[1])
     base = sum(float(c.get("s") or 0) for c in oc)
     out = []
