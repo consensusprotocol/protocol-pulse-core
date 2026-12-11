@@ -114,8 +114,8 @@ class Families:
         class OR:
             CODES = {"REFERENT_OUTSIDE", "CONDITION_OUTSIDE"}
 
-        def opener_ruling_a(m, a, f):
-            if isinstance(a, dict) and f and not set(f) - OR.CODES:
+        def opener_ruling_a(m, a, f):            # rules on ANY ruling code it is shown: the caller's own guard (the
+            if isinstance(a, dict) and set(f or []) & OR.CODES:   # seal's: every code the ruling's) is what is tested
                 return dict(a, ruled=True), [], {"why": "ruling A", "raw_fails": list(f)}
             return a, f, None
 
@@ -176,6 +176,8 @@ class TheSealsBothFamilies(unittest.TestCase):
         self.assertEqual(r["decision"], "REFUSED")                              # a support: never by ruling A
         r = Families(second={O["moment_id"]: ["RETRACTION"]}).run([O, S1, S2])
         self.assertEqual(r["decision"], "REFUSED")                              # a code outside the ruling
+        r = Families(second={O["moment_id"]: ["REFERENT_OUTSIDE", "RETRACTION"]}).run([O, S1, S2])
+        self.assertEqual(r["decision"], "REFUSED")                              # not EVERY code the ruling's
 
     def test_a_lone_not_own_sincere_passes_only_by_the_conditional_ruling(self):
         nos = {S1["moment_id"]: ["NOT_OWN_SINCERE"]}
