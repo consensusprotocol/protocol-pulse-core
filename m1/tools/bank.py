@@ -320,7 +320,15 @@ def bank(run, cands, budget, say, workers=4):
 
 def merge(path, run_name, out, alive, window_h, now):
     """docs/m1/bank/BANK.json: {"banked": {cut: entry}, "refused": {cut: entry}, "runs": [...]}, merged by cut id (a
-    later answer on the same cut replaces the earlier); NOT_ASKED and UNMEASURED cuts are left to be asked again."""
+    later answer on the same cut replaces the earlier); NOT_ASKED and UNMEASURED cuts are left to be asked again.
+    Under the bank's own lock (m1/bankfile.locked), written whole (atomic: bankfile.write; the execution owner's order
+    of 11 Dec 2026 12:55 ET, R1: the banker and a hand run never lose each other's answers)."""
+    from m1 import bankfile as BF
+    with BF.locked(path):
+        return _merge(path, run_name, out, alive, window_h, now)
+
+
+def _merge(path, run_name, out, alive, window_h, now):
     try:
         with open(path) as f:
             b = json.load(f)
@@ -350,9 +358,8 @@ def merge(path, run_name, out, alive, window_h, now):
                       "counts": {s: sum(1 for x in out.values() if x["status"] == s)
                                  for s in (PASS, FAIL, UNMEASURED, NOT_ASKED)}})
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path + ".tmp", "w") as f:
-        json.dump(b, f, indent=1, ensure_ascii=False)
-    os.replace(path + ".tmp", path)
+    from m1 import bankfile as BF
+    BF.write(path, b)
     return b
 
 

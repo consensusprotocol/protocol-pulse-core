@@ -1641,6 +1641,12 @@ def main(argv=None):
         return LO.guard(o, a.pid, a.start, a.deadline_at)
     if not a.dry_run and not a.foreground:
         return LO.detach(detach_argv(raw), o.p, entry=os.path.abspath(__file__))
+    if a.what in ("run", "episode", "hand") and not a.dry_run:
+        from m1 import runlock as RL                    # R1 (the execution owner, 11 Dec 2026 12:55 ET): a launch never
+        if RL.hold(f"m1/launch.py {a.what} build {a.build_no}", say=print) is None:    # runs beside a bank pass: it
+            print(f"REFUSED: the run lock {RL.PATH} was not free within {RL.WAIT_S} s (held by {RL.holder()}): "  # waits
+                  f"nothing was started")                                                       # for the pass to end
+            return 2
     return LO.run(o, a.build_no, a.deadline_s, a.log)
 
 
