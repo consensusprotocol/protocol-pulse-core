@@ -304,7 +304,33 @@ BLOCKED: BUILT AND RUNNING: the banker (tmux pipeline_pp_bank; today down to the
   - at most 8 cuts; every step checked before it is paid (bank.Budget);
   - nothing paid while a launch holds the run lock;
   - its spend written into its own section of this file once an hour.
-## HANDOFF NOW (updated 13:40 ET 11 Dec; read this first)
+## HANDOFF NOW (updated 15:30 ET 11 Dec; read this first)
+- STATE AT 15:30 ET:
+  - R1-R3, R5, R6 and the 14:30 ET changes are built, tested and committed (tests/m1 433; mutations 33 of 33).
+  - The banker runs in tmux pipeline_pp_bank. Today's floor is $0.40 (BUDGET.json); from 21:10 ET it spends $1.20 a
+    day, keeping $2.90.
+  - The walk has a short list since 15:00 ET; the bank route has none. 211b is dropped.
+- R4's RENDER SIDE is built on branch m1-release-r4 (worktree /home/ultron/worktrees/pp-m1-release-r4: ffad3edbf,
+  30337591b, 2c838ac98; m1-release untouched).
+  - The contact sheets: /home/ultron/pp_m1_out/r4_sheets/.
+  - The owner's decisions are pending: the chin margin (0.5 recommended), 2-panel calls (stack recommended), screen
+    recordings, tickers, and landing (m1-release must equal its origin for a launch).
+  - The visual check's half is NOT built.
+- TONIGHT:
+  1. At 20:30 ET:
+     - tests/m1 and the lock suites;
+     - the stories; the dry enumeration and short list (attempt14_prep/enumerate_dry.py, shortlist_dry.py,
+       bank_dry.py);
+     - the downloader's --simulate;
+     - PRODUCTION'S TREE: no uncommitted .py/.sh in production's pipeline/ or video_pipeline_v3/ (else every launch is
+       refused at start).
+  2. If all pass, start the chain in tmux pipeline_pp_m1_chain:
+     `cd /home/ultron/worktrees/pp-m1 && python3 -B m1/tools/chain.py --build-no 214 --episode-no 1`
+     - It waits for the next spend day by itself (today's room is under $2.90), holds while no short list exists,
+       and launches attempt 14 at about 21:12-21:25 ET.
+  3. Same-day bank-only attempt (14:30 ET, 2): only if the bank makes a line-up before 21:10 ET. Pair pre-checks by
+     /home/ultron/pp_m1_out/inputs/attempt14_prep/pair_precheck.py, then `m1/launch.py episode --build-no 214
+     --ceiling-usd 5.00 --deadline-s 10800 --telegram --episode-no 1 --bank-only`.
 - THE ORDERS IN FORCE (execution owner, 11 Dec):
   - 12:45: the word pass repaired on Ultron. DONE (section above).
   - 12:55: R1-R6.
