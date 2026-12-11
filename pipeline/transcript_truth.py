@@ -15,6 +15,7 @@ import json
 import os
 import re
 import subprocess
+import time
 
 import canon
 
@@ -33,6 +34,50 @@ MIN_SECTION_SHARE = 0.5   # RULING 142 (3) on this side: a fetched section under
 POST_LIVE_CACHE = "/home/ultron/protocol_pulse/data/post_live_cache"   # the integrator's whole streams (batch 111;
 #   read only): <video_id>/audio.m4a (format 140) and video.mp4 (137), used first when they hold media
 WHOLE = {"audio": ("audio.m4a", "bestaudio[acodec^=mp4a]/bestaudio")}   # the integrator's audio format (15:5x ET)
+DOWNLOAD_TRIES = 3                   # THE EXECUTION OWNER, 11 Dec 2026 03:00 ET (3): a check left UNMEASURED by a
+DOWNLOAD_BACKOFF_S = (30.0, 90.0)    # transient tool failure is retried, 3 tries with backoff, before it can cost a
+#   clip its slot (build 206: the downloader failed the opener's frame sheet at about 02:42 and 02:50 ET; the run's own
+#   downloader fetched the same section at 02:54 ET). Still failing after the last try: the caller fails closed as
+#   before (not measured, never a pass).
+_sleep = time.sleep                  # the wait between tries (the tests replace it)
+
+
+class DownloadFailed(subprocess.CalledProcessError):
+    """The downloader failed every try: still a CalledProcessError (a caller that caught one still does), its message
+    each try's reason: its exit or timeout and its stderr's error line (the record names why, not only the command)."""
+
+    def __init__(self, cmd, reasons, returncode):
+        super().__init__(returncode, cmd)
+        self.reasons = list(reasons)
+
+    def __str__(self):
+        return f"the downloader failed {len(self.reasons)} tries: " + " | ".join(self.reasons)
+
+
+def _reason(e):
+    """One failed try -> 'exit N: <its stderr's last ERROR line, else its last line>' (or 'timed out after S s')."""
+    err = e.stderr.decode("utf-8", "replace") if isinstance(e.stderr, bytes) else str(e.stderr or "")
+    lines = [ln.strip() for ln in err.splitlines() if ln.strip()]
+    line = next((ln for ln in reversed(lines) if "ERROR" in ln), lines[-1] if lines else "")
+    head = f"timed out after {e.timeout:g} s" if isinstance(e, subprocess.TimeoutExpired) else f"exit {e.returncode}"
+    return f"{head}: {line[:160]}" if line else head
+
+
+def download(cmd, timeout):
+    """ONE downloader call (yt-dlp; check=True, its output captured), tried up to DOWNLOAD_TRIES times, waiting
+    DOWNLOAD_BACKOFF_S between the tries. Only the downloader's own failure is tried again: a non-zero exit or a timeout.
+    Anything else (no such program, a bad argument) is raised at once. -> the CompletedProcess; DownloadFailed after
+    the last try."""
+    reasons, rc = [], None
+    for i in range(DOWNLOAD_TRIES):
+        try:
+            return subprocess.run(cmd, check=True, timeout=timeout, capture_output=True)
+        except (subprocess.CalledProcessError, subprocess.TimeoutExpired) as e:
+            reasons.append(_reason(e))
+            rc = getattr(e, "returncode", None)
+            if i + 1 < DOWNLOAD_TRIES:
+                _sleep(DOWNLOAD_BACKOFF_S[min(i, len(DOWNLOAD_BACKOFF_S) - 1)])
+    raise DownloadFailed(cmd, reasons, rc)
 
 
 def media_seconds(path):
@@ -56,8 +101,8 @@ def whole_stream(video_id, fmt, out_dir, tag):
     stem = f"{video_id}.whole-{tag}"
     find = lambda: [f for f in sorted(os.listdir(out_dir)) if os.path.splitext(f)[0] == stem]
     if not find():
-        subprocess.run(["yt-dlp", "-q", "--no-playlist", "-f", fmt, "-o", os.path.join(out_dir, stem + ".%(ext)s"),
-                        f"https://www.youtube.com/watch?v={video_id}"], check=True, timeout=1800, capture_output=True)
+        download(["yt-dlp", "-q", "--no-playlist", "-f", fmt, "-o", os.path.join(out_dir, stem + ".%(ext)s"),
+                  f"https://www.youtube.com/watch?v={video_id}"], timeout=1800)
     have = find()
     if not have:
         raise OSError(f"the whole stream of {video_id} ({fmt}) was not fetched")
@@ -74,9 +119,9 @@ def audio_window(video_id, start, end, out_dir, pad=PAD_S, pad_before=PAD_BEFORE
     wav = base + ".wav"
     if os.path.exists(wav):
         return wav, a
-    subprocess.run(["yt-dlp", "-q", "--no-playlist", "-f", "bestaudio", "--download-sections", f"*{a:.2f}-{b:.2f}",
-                    "--force-keyframes-at-cuts", "-o", base + ".%(ext)s", f"https://www.youtube.com/watch?v={video_id}"],
-                   check=True, timeout=300, capture_output=True)
+    download(["yt-dlp", "-q", "--no-playlist", "-f", "bestaudio", "--download-sections", f"*{a:.2f}-{b:.2f}",
+              "--force-keyframes-at-cuts", "-o", base + ".%(ext)s", f"https://www.youtube.com/watch?v={video_id}"],
+             timeout=300)
     src = next((os.path.join(out_dir, f) for f in sorted(os.listdir(out_dir))
                 if os.path.splitext(f)[0] == stem and not f.endswith(".wav")), None)   # exact stem: never a longer id
     if src is None or media_seconds(src) < MIN_SECTION_SHARE * (b - a):   # RULING 142 (3): a post_live stream's empty

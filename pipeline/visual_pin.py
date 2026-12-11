@@ -191,10 +191,10 @@ def fetch(video_id, start, end, work_dir):
     whole_cut = lambda: os.path.exists(cut) and TT.media_seconds(cut) >= TT.MIN_SECTION_SHARE * (end - start)
     if not have and whole_cut():                                # (audit 20261117_1556 C1 qwen: never a partial one)
         return cut
-    if not have:
-        subprocess.run(["yt-dlp", "-q", "--no-playlist", "-f", FORMAT, "--download-sections",
-                        f"*{start:.2f}-{end:.2f}", "--force-keyframes-at-cuts", "-o", os.path.join(d, stem + ".%(ext)s"),
-                        f"https://www.youtube.com/watch?v={video_id}"], check=True, timeout=300, capture_output=True)
+    if not have:                                                # 3 tries with backoff (TT.download; 11 Dec 03:00 ET)
+        TT.download(["yt-dlp", "-q", "--no-playlist", "-f", FORMAT, "--download-sections",
+                     f"*{start:.2f}-{end:.2f}", "--force-keyframes-at-cuts", "-o", os.path.join(d, stem + ".%(ext)s"),
+                     f"https://www.youtube.com/watch?v={video_id}"], timeout=300)
         have = [f for f in sorted(os.listdir(d)) if os.path.splitext(f)[0] == stem and not f.endswith(".jpg")]
     path = os.path.join(d, have[0]) if have else None
     if path is not None and TT.media_seconds(path) >= TT.MIN_SECTION_SHARE * (end - start):
