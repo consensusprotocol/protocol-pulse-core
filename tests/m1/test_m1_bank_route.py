@@ -92,6 +92,35 @@ class TheBankRoute(unittest.TestCase):
         self.assertEqual(self.renders[0]["label"], ML.EPISODE_LABEL.format(n=1))      # the episode's own label
         self.assertEqual(len(self.screens), 1)                                        # the pair checks: one screen
 
+    def test_a_bank_lineup_with_no_alternate_in_the_bank_is_screened_and_sealed_without_one(self):
+        """The execution owner, 11 Dec 2026 17:50 ET, item 2: "for the bank route an alternate is not required (every
+        clip already passed every per-clip check; a failed pair check simply moves on to the next bank line-up)". Only
+        the three picks are banked (none of the enumeration's alternates): the bank route screens and seals the line-up
+        with no alternate in any slot; the walk's own rule stands (the same line-up ranked for the walk is counted
+        without alternates and never shown, and its choice is None)."""
+        e = {"bo_1": bank_entry(["hook"])}
+        for x in ("bs_1", "bt_1"):
+            e[x] = bank_entry(["clip"])
+        self.bank(e)
+        self.seal_results = [("SEALED", "seal")]
+        self.render_results = [dict(self.OK)]
+        fake, ep = self.run_ep({24: T.enum("S-bank", IDS)}, {})
+        self.assertEqual(self.editor_calls(fake), [])
+        sealed = self.seals[0]["choice"]
+        self.assertEqual([s_["pick"] for s_ in sealed["slots"]], IDS)
+        self.assertEqual([list(s_.get("alternates") or []) for s_ in sealed["slots"]], [[], [], []])
+        self.assertEqual((ep["route"], ep["outcome"]), ("bank", ML.EP.DELIVERED))
+        self.assertEqual(next(x for x in ep["bank_route"]["windows"] if x["window_h"] == 24)["without_alternates"], 1)
+        from m1 import editor as ED
+        lu = {"lineups": [T.lineup("S-bank", IDS)], "stories": {}}
+        walk, _c, _s, _r, without = ED.ranked_candidates(lu, {})
+        self.assertEqual((walk, without), ([], 1))                     # the walk: never shown without alternates
+        bank, _c, _s, _r, without = ED.ranked_candidates(lu, {}, need_alternates=False)
+        self.assertEqual(([c["hook"] for c in bank], without), (["bo_1"], 1))
+        self.assertIsNone(ML.EP.choice_of(bank[0], 24))                # the walk's choice: None as before
+        self.assertEqual([s_["alternates"] for s_ in ML.EP.choice_of(bank[0], 24, need_alternates=False)["slots"]],
+                         [[], [], []])
+
     def test_r6_every_stage_of_the_run_is_on_its_clock(self):
         self.bank(self.full_bank())
         self.seal_results = [("SEALED", "seal")]
@@ -115,12 +144,14 @@ class TheBankRoute(unittest.TestCase):
 
     def test_a_bank_only_attempt_abstains_on_a_refusal_and_never_walks(self):
         self.bank(self.full_bank())
-        self.seal_results = [("HARD_REJECTED", "medley")]
+        self.seal_results = [("HARD_REJECTED", "medley")] * ML.BANK_TRIES     # each bank line-up it tries (17:50 ET:
+        #   a refusal moves on to the next bank line-up, alternates or not)
         ML.BANK_ONLY["on"] = True
         self.addCleanup(ML.BANK_ONLY.__setitem__, "on", False)
         fake, ep = self.run_ep({24: T.enum("S-bank", IDS)},
                                {24: {"decision": "choose", "choices": [T.choice("S-bank", IDS)]}})
         self.assertEqual(self.editor_calls(fake), [])                     # no walk: the editor never asked
+        self.assertTrue(ep["bank_route"]["tried"] and all("refused" in t for t in ep["bank_route"]["tried"]))
         self.assertEqual((ep["outcome"], ep["stage"]), (ML.EP.ABSTENTION, "editorial"))
         self.assertIn("bank-only", ep["why"])
 
@@ -139,7 +170,8 @@ class TheBankRoute(unittest.TestCase):
     def test_one_support_the_bank_does_not_hold_is_not_the_banks_the_walk_as_before(self):
         e = self.full_bank()
         e.pop("bt_1")
-        self.bank(e)
+        e.pop("bt_1_alt")                                               # (17:50 ET: bo_1, bs_1, bt_1_alt would be
+        self.bank(e)                                                    #   a whole bank line-up of its own)
         self.seal_results = [("SEALED", "seal")]
         self.render_results = [dict(self.OK)]
         fake, ep = self.run_ep({24: T.enum("S-bank", IDS)},
@@ -170,7 +202,8 @@ class TheBankRoute(unittest.TestCase):
         self.assertEqual(ep["bank_route"]["windows"][1]["bank_lineups"], 0)
 
     def test_a_bank_lineup_the_seal_refuses_falls_to_the_walk_with_its_refusal_known(self):
-        self.bank(self.full_bank())
+        self.bank({"bo_1": bank_entry(["hook"]), "bs_1": bank_entry(["clip"]), "bt_1": bank_entry(["clip"])})   # the
+        #   bank's only line-up (17:50 ET: with its alternates banked too, the route moves on to them first)
         self.seal_results = [("HARD_REJECTED", "medley"), ("SEALED", "seal")]
         self.render_results = [dict(self.OK)]
         other = ["wo_1", "ws_1", "wt_1"]

@@ -620,16 +620,20 @@ def recorded_refusals(root=SEAL_ROOT, since=RULES_SINCE):
     return out
 
 
-def choice_of(c, window_h):
+def choice_of(c, window_h, need_alternates=True):
     """D: one ranked candidate (editor.ranked_candidates) as a choice the screen can ask BEFORE the editor: its opener
     and supporting clips in enumerated order, each slot's alternates as the editor would be offered them
     (editor.assign_alternates: no cut in two slots), and no host line (the editor writes them after the screen; the
-    screen asks none) -> the write_manifest choice, or None when no slot-by-slot distinct alternate exists."""
+    screen asks none) -> the write_manifest choice, or None when no slot-by-slot distinct alternate exists.
+    need_alternates=False: THE BANK ROUTE (the execution owner, 11 Dec 2026 17:50 ET, item 2): with no slot-by-slot
+    distinct alternate, every slot goes with none (a refused pair check moves the route to its next bank line-up)."""
     from m1 import editor as ED
     al = c["alts"]
     got = ED.assign_alternates([al["opener"], *[al[y] for y in c["support"]]])
     if got is None:
-        return None
+        if need_alternates:
+            return None
+        got = [[] for _ in range(1 + len(c["support"]))]
     ids = [c["hook"], *c["support"]]
     return {"story": c["story"], "headline": c["headline"], "candidate": c["n"],
             "slots": [{"pick": x, "alternates": [y for y in got[i] if y != x][:2]} for i, x in enumerate(ids)],

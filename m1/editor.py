@@ -156,11 +156,14 @@ def _epoch(iso):
         return 0.0
 
 
-def ranked_candidates(lu, exclude=None, per_story=PER_STORY, max_stories=MAX_STORIES):
+def ranked_candidates(lu, exclude=None, per_story=PER_STORY, max_stories=MAX_STORIES, need_alternates=True):
     """The enumeration (ranked by m1/lineups.py) -> (candidates, cuts, sets, rankpos, without_alternates). A candidate
     is one opener with one set of supporting clips (its first enumerated order) whose EVERY slot has an alternate from
     another moment (the owner: a manifest without alternates is refused before any paid step; such line-ups are
-    counted, never shown); per story at most per_story, distinct openers first. Left out: refused line-up keys, every
+    counted, never shown); per story at most per_story, distinct openers first. need_alternates=False: THE BANK ROUTE
+    (the execution owner, 11 Dec 2026 17:50 ET, item 2: "for the bank route an alternate is not required (every clip
+    already passed every per-clip check; a failed pair check simply moves on to the next bank line-up)"): a line-up
+    with no slot-by-slot alternate is still counted in without_alternates, and shown too. Left out: refused line-up keys, every
     line-up holding a cut refused in its role after the clip before it (refused_index, A.2: the exact cut), every line-up
     outside exclude["only"] when it is given (D, 9 Dec 2026 22:50 ET: the screen's survivors), and every line-up of a
     story this acceptance already delivered (assignment Phase 3: each episode on a different current story; the
@@ -225,6 +228,8 @@ def ranked_candidates(lu, exclude=None, per_story=PER_STORY, max_stories=MAX_STO
                 ok.append((k, x, al))
             else:
                 without += 1
+                if not need_alternates:                   # the bank route (17:50 ET): no alternate needed
+                    ok.append((k, x, al))
         seen_h, pick = set(), []
         for item in ok:                                   # distinct openers first, then the rest in rank order
             if item[0][1] not in seen_h and len(pick) < per_story:

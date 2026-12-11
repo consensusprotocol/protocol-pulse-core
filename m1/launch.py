@@ -1168,13 +1168,15 @@ def _bank_route(o, ep, p, build_no, base_id, record, sh_, pins, refused, windows
             continue
         bj = os.path.join(ep["dir"], f"bank_lineups_w{w:g}.json")
         EP.write(bj, blu)
-        cands, _c, _s, _r, without = ED.ranked_candidates(blu, refused)
+        cands, _c, _s, _r, without = ED.ranked_candidates(blu, refused, need_alternates=False)   # 17:50 ET, item 2:
+        #   no alternate is required on the bank route (each clip passed every per-clip check; a refused pair check
+        #   moves on to the next bank line-up)
         wb.update(candidates=len(cands), without_alternates=without, bank=blu["bank"])
         o.say(f"  R2 {w:g} h: {wb['bank_lineups']} line-up(s) made only of banked clips; {len(cands)} on the short list")
         for c in cands:
             if tries >= BANK_TRIES or sh_["build_at"] - o.clock() < EP.SEAL_NEED_S:
                 break
-            pre = EP.choice_of(c, w)
+            pre = EP.choice_of(c, w, need_alternates=False)
             if pre is None:
                 continue
             tries += 1
