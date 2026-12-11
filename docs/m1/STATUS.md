@@ -1,4 +1,4 @@
-FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used); the HAND ROUTE (NOT counted toward the three) DELIVERED build 211 for the owner's review at 08:15 ET: 'A quantum upgrade Bitcoin holders can choose' (Swan Bitcoin, Bankless, Simply Bitcoin; 54 s; Telegram 70710-70718); the day $3.0693 of $5.00, room $1.9307; stories not back (episode attempt 14 cannot run today under rule G); the D20261209 ledger stays STOPPED (only the owner clears it)
+FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used); the HAND ROUTE (NOT counted toward the three) DELIVERED build 211 for the owner's review at 08:15 ET (Telegram 70710-70718); after it: the episode reads the bank, Resolution D implemented (tests, mutations); no new video and no story at 08:16 ET (episode attempt 14 cannot run today under rule G; it runs right after 21:10 ET if stories are back); the day $3.0693 of $5.00; the D20261209 ledger stays STOPPED (only the owner clears it)
 ## HANDOFF NOW (updated 06:05 ET 11 Dec; read this first. The full HANDOFF of 02:53 ET is further down)
 - THE ORDER IN FORCE: the execution owner's of 11 Dec 03:00 ET. Change how we spend, never what checks decide.
   - Items 3 and 4 are done.
@@ -32,6 +32,25 @@ FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used);
   `launch.py start` does not rewrite the shim; a launch does.
 - MONEY: the day D20261210 stands at $2.8242 of $5.00. Keep $1.20 for a seal and its render (rule G). The D20261209
   ledger stays STOPPED: the owner's step only.
+
+## AFTER BUILD 211 (written 08:25 ET)
+- THE EPISODE READS THE BANK (the order of 06:20 ET; pp-m1 30cffbefd):
+  - The episode's refusal registry (episode.refusals_of) now reads the bank's opener-only refusals, with their scope
+    (the hook bar; step A alone for a referent or a condition only: scope "opener").
+  - The bank follows A.2 (the execution owner, 9 Dec): a step-A-alone refusal with any other code refuses the cut in
+    every role. Applied to BANK.json: Pompliano 001d5223 (a question: NOT_OWN_SINCERE) moved to refused. 12 clips are
+    banked.
+  - The evidence, verdict and refusal readers already walked the bank's screen_* folders (item 4 of 03:00 ET).
+  - Tests: tests/m1/test_m1_bank.py (15). 3 of 3 mutations killed.
+- RESOLUTION D (pure disfluencies; the execution owner, 06:20 ET; "lower priority", 06:55 ET): pp-m1 64723ddb6,
+  d7376e762, f2df3cefb. Recorded in docs/m1/OWNER_RULES_2026-12-11.md.
+  - Tests: tests/m1/test_m1_resolution_d.py (12): the order's three synthetic must-fail cases, a changed name, a date;
+    all five real RETRACTIONs on record stay refused.
+  - Mutations: 6 of 6 killed (docs/m1/rulings_20261211/mutations_d.json).
+  - D5 first survived. Its stronger test exposed a real defect: "Saylor said or Saylor and Szabo said" passed, because
+    a sentence's first word was not counted as a name. Fixed.
+- THE POOL (free, 08:16 ET): 4204 cuts. No video new since 04:24 ET, and no cut in any story.
+- tests/m1: 360 pass (and 68 subtests).
 
 ## BUILD 211: DELIVERED FOR THE OWNER'S REVIEW (07:26:45-08:15:20 ET; the hand route, NOT counted toward the three)
 - Build 210's sealed pin (503585744d9b4810) rendered, with no new build. The render took 2867 s and acquired all

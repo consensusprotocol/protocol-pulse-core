@@ -178,3 +178,41 @@ quoted phrases and the vocabulary below):
 - Tests: tests/m1/test_m1_ruling_63d4.py (11), on the real recorded verdicts (tests/m1/fixtures/retraction_records.json)
   and synthetic real changes that must never pass: a corrected number, a flipped negation, "actually no" and a
   different claim, a changed name, a withdrawal, any other code, any other clip.
+
+## RESOLUTION D: A SPEECH DISFLUENCY IS NOT A RETRACTION (the execution owner, 11 Dec 2026 06:20 ET)
+
+**Under** the owner's ruling of 2 Dec 18:25 ET. The execution owner, 06:55 ET: "Resolution D as written (pure
+disfluencies) is implemented afterwards with tests and mutations, lower priority."
+
+**The execution owner, verbatim (06:20 ET):** "A SPEECH DISFLUENCY IS NOT A RETRACTION. When step A (either family, any
+role) refuses a clip ONLY for RETRACTION and what it points at is a verbal self-repair that restates the same claim, the
+clip passes by this resolution: a repeated word or phrase ("to to act", "rush, rush"), or a restart that completes the
+same phrase ("one of biggest or one of Bitcoin's biggest tests"). It stays a RETRACTION, refused as now, whenever the
+repair changes or withdraws anything a viewer would take as the claim: a number, a name, a negation or polarity, a
+date, an amount, who did what, or "no / actually / I take that back / that's wrong" followed by a different claim. Any
+other fail code beside RETRACTION: refused as now. The words on screen and in the cut stay exactly the heard words the
+lock adopted; fidelity and every integrity rule are untouched."
+
+**What the record held when it was written:** none of the five RETRACTIONs on record points at a self-repair. Each
+quotes a later qualification: 63d4eb7f twice ("not ... from Bitcoin Core per se, but ... from various Bitcoin
+developers"); 7a8ea45f twice ("there could be a potential scenario where we do need to move fast"); 06f45654 ("Then he
+walked it back"). So the resolution passes none of them, and its tests use the order's synthetic cases.
+
+**As implemented** (m1/owner_rulings.by_resolution_d and self_repairs; resolution id feca17c1da26, a sha256 over the words and
+the lists):
+- WHERE: step A's first family (the seal's ask_clip, any role; the bank's opener judged alone) and its second family
+  (the seal's line-up checks). It runs through one path with the 63d4eb7f ruling (owner_rulings.retraction_ruling).
+  The pair tool mirrors the seal.
+- ONLY WHEN: RETRACTION is the only code, AND the retraction field quotes words (in double quotes, or single quotes at
+  word edges).
+- AND every quote is a whole self-repair of the clip's heard words, with at most two of the clip's own words around it.
+  The two kinds:
+  - a word or phrase said twice in a row;
+  - a phrase, a joiner ("or", "uh", "um" or none), and a restart that keeps every word in order and only adds words.
+- AND the field's other words only describe a self-repair.
+- NEVER: a repair, or the words around it, that adds a number, an amount, a date, a negation, a withdrawal or
+  correction marker ("actually", "no", "back", "wrong", "mean", ...), or a second name where the first phrase holds a
+  capitalised word. Never any other code.
+- THE RECORD: PASS_BY_RESOLUTION_D, the quoted words and the raw field in the clip's step-A record; "resolution_d" and
+  an amendment in the seal's record.
+- Tests: tests/m1/test_m1_resolution_d.py (12). Mutations: docs/m1/rulings_20261211/mutations_d.json.

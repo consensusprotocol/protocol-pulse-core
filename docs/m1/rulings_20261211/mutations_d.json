@@ -1,0 +1,8 @@
+{"resolution": "Resolution D (the execution owner, 11 Dec 2026 06:20 ET)", "tests": "tests/m1/test_m1_resolution_d.py",
+ "mutations": [
+  {"id": "D1", "what": "a repair may add a number, a negation, a date or a name", "result": "KILLED (2 failed)"},
+  {"id": "D2", "what": "a quote outside every self-repair", "result": "KILLED (2 failed)"},
+  {"id": "D3", "what": "any context word around a repair", "result": "KILLED (1 failed)"},
+  {"id": "D4", "what": "the field may say more than a self-repair", "result": "KILLED (1 failed)"},
+  {"id": "D5", "what": "a second name added", "result": "SURVIVED the first test form ('Back' is also a marker word); the second form ('Szabo') exposed a real defect (a sentence's first word was not counted as a name: 'Saylor said or Saylor and Szabo said' passed); fixed in f2df3cefb; KILLED (1 failed)"},
+  {"id": "D6", "what": "a negation added", "result": "KILLED (1 failed)"}]}
