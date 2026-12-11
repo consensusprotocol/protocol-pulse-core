@@ -837,6 +837,19 @@ def meaningful_flags(att):
     return [str(x) for x in (att or {}).get("review_flags") or []]
 
 
+def ruling_flags(seal_dir):
+    """THE EXECUTION OWNER'S ORDER OF 11 Dec 2026 06:55 ET ("Put the clarification in the delivery's flags for the
+    owner's review"): each narrow ruling the seal applied to a clip it sealed, as one plain sentence (the seal record's
+    owner_ruling_63d4 "flag"); [] when none applied or the record cannot be read (the attestation's flags stand alone)."""
+    try:
+        with open(os.path.join(str(seal_dir), "M1_RECORD.json")) as f:
+            rec = json.load(f)
+    except (OSError, ValueError, TypeError):
+        return []
+    r = (rec.get("run") or {}).get("owner_ruling_63d4") if isinstance(rec, dict) else None
+    return [str(r["flag"])] if isinstance(r, dict) and r.get("flag") and r.get("clips") else []
+
+
 def sources(pin):
     """-> [{role, channel, link, age_h_at_seal, speaker}] in play order, from the sealed pin."""
     out = []

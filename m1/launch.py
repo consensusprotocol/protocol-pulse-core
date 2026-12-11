@@ -1230,7 +1230,8 @@ def _delivered_facts(o, ep):
     ep["sources"] = EP.sources(pin)
     ep["channels"] = [s["channel"] for s in ep["sources"]]
     ep["story"] = pin.get("headline") or ep.get("story")
-    ep["flags"] = EP.meaningful_flags(att)
+    ep["flags"] = EP.meaningful_flags(att) + [x for x in EP.ruling_flags(ep.get("seal_dir"))   # the execution owner,
+                                              if x not in EP.meaningful_flags(att)]           # 11 Dec 06:55 ET
     n = EP.trial_number()                            # the execution owner, 9 Dec 2026 20:37 ET: while the supporting-
     if n <= EP.TRIAL_DELIVERIES:                     # clip reading is on trial, every delivery lists its pairings
         try:

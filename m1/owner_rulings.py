@@ -150,3 +150,59 @@ def opener_by_ruling_a(m, verdict):
            f"{'; '.join(notes)}: its own complete claim in its own words")
     ruled["owner_ruling_a"] = {"ruling": RULING_A_ID, "raw_codes": sorted(codes), "why": why}
     return why, ruled
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# THE EXECUTION OWNER'S NARROW RULING ON SIMPLY BITCOIN 63d4eb7f (11 Dec 2026 06:55 ET), under the owner's ruling of
+# 2 Dec 18:25 ET on semantic disagreements between models. Applied as narrowly as ruling A: this ONE clip, a verdict
+# whose ONLY code is RETRACTION, and a retraction field that holds this clarification and nothing else (every word of it
+# one of the two recorded verdicts' words; any other word, any other code, any other clip: refused as before).
+RULING_63D4_WORDS = (
+    "The execution owner, 11 Dec 2026 06:55 ET, under PBX's ruling of 2 Dec 18:25 ET (\"Exercise ordinary editorial "
+    "judgment. Preserve factual accuracy and the speaker's intended meaning... You do not need my permission to resolve "
+    "basic semantic disagreements between models.\"): \"NARROW RULING on Simply Bitcoin 63d4eb7f only (Grok passed it "
+    "after Bankless): the later sentence 'is not coming from Bitcoin Core per se, but rather from various Bitcoin "
+    "developers' names who writes the road map and is consistent with the clip, which says 'developers' and never names "
+    "Bitcoin Core; it is an elaboration, not a retraction.\" Conditions: our own words carry the clarification (no "
+    "'official' in our voice; the proposal attributed to Bitcoin developers) and it is flagged in the delivery for the "
+    "owner's review; TFTC 7a8ea45f stays refused.")
+RULING_63D4_CUT = "63d4eb7f11877b23af1d"                  # the cut and its heard copy (package.HEARD: "<id>~heard")
+RULING_63D4_QUOTE = ("bitcoin core per se", "from various bitcoin developers")    # both, in the retraction field
+RULING_63D4_VOCAB = frozenset({          # every word of the two recorded verdicts' retraction fields, and no other
+    "the", "speaker", "clarifies", "that", "upcoming", "official", "road", "map", "is", "not", "coming", "from",
+    "bitcoin", "core", "per", "se", "but", "rather", "various", "developers", "an"})
+PASS_BY_RULING_63D4 = "PASS_BY_EXECUTION_OWNER_RULING_63D4"
+DECISION_63D4 = "PASS BY THE EXECUTION OWNER'S NARROW RULING ON 63d4eb7f (11 Dec 2026 06:55 ET)"
+RULING_63D4_FLAG = ("Clip by Simply Bitcoin: the speaker later says the road map 'is not coming from Bitcoin Core per "
+                    "se, but rather from various Bitcoin developers'; step A's RETRACTION on it was passed by the "
+                    "execution owner's narrow ruling (11 Dec 06:55 ET) as an elaboration, and our lines say the "
+                    "proposal comes from Bitcoin developers.")
+RULING_63D4_ID = hashlib.sha256(json.dumps(
+    [RULING_63D4_WORDS, RULING_63D4_CUT, list(RULING_63D4_QUOTE), sorted(RULING_63D4_VOCAB)]).encode()).hexdigest()[:12]
+
+
+def by_ruling_63d4(m, verdict):
+    """THE EXECUTION OWNER'S NARROW RULING ON 63d4eb7f (any family, any role) -> (why, ruled copy of the verdict) when
+    it passes by the ruling, else None: never another clip, never a verdict with any code beside RETRACTION (or none),
+    never a retraction field holding anything but this clarification. The copy reads retraction "none" and carries the
+    raw field and the ruling's id; nothing else in the verdict changes."""
+    import context_integrity as CI
+    if not isinstance(verdict, dict):
+        return None
+    if str((m or {}).get("moment_id") or "").split("~")[0] != RULING_63D4_CUT:
+        return None
+    if CI.a_failures(verdict) != ["RETRACTION"]:
+        return None
+    raw = str(verdict.get("retraction") or "")
+    n = " " + _norm(raw) + " "
+    if not all(f" {q} " in n for q in RULING_63D4_QUOTE) or set(_tokens(raw)) - RULING_63D4_VOCAB:
+        return None
+    ruled = copy.deepcopy(verdict)
+    ruled["retraction"] = "none"
+    if CI.a_failures(ruled):
+        return None
+    why = (f"{DECISION_63D4}, ruling {RULING_63D4_ID}: refused only for RETRACTION, whose words are the later "
+           f"clarification {raw[:200]!r}: it names who writes the road map (various Bitcoin developers, not Bitcoin "
+           f"Core) and is consistent with the clip, which says 'developers' and never names Bitcoin Core")
+    ruled["owner_ruling_63d4"] = {"ruling": RULING_63D4_ID, "raw_retraction": raw, "why": why}
+    return why, ruled

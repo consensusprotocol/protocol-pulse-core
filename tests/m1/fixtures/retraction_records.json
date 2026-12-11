@@ -1,0 +1,139 @@
+{
+ "63d4eb7f_second_gemini": {
+  "moment_id": "63d4eb7f11877b23af1d~heard",
+  "backend": "google:gemini-2.5-pro",
+  "verdict": {
+   "label": "63d4eb7f11877b23af1d~heard",
+   "speaker_changes_inside": "no",
+   "view": "own_sincere",
+   "referents": [
+    {
+     "word": "the proposal",
+     "refers_to": "the proposal addressing the post-quantum threat to Bitcoin",
+     "inside": true,
+     "changes_assertion": "no"
+    },
+    {
+     "word": "an official one",
+     "refers_to": "an official proposal or road map addressing the post-quantum threat",
+     "inside": true,
+     "changes_assertion": "no"
+    }
+   ],
+   "conditions": [],
+   "retraction": "The speaker clarifies that the upcoming official road map is not coming from Bitcoin Core per se, but rather from various Bitcoin developers.",
+   "time_ok": "yes",
+   "proposition": "Bitcoin developers are taking the post-quantum threat seriously, with proposals already being discussed and an official one expected in about a month.",
+   "certainty": "certain",
+   "speaker_is": "uncertain",
+   "speaker_evidence": "",
+   "backend": "google:gemini-2.5-pro",
+   "replayed": false,
+   "speaker_verified": false
+  },
+  "where": "seal_20261211T103913Z/STEP_A_CACHE.json"
+ },
+ "63d4eb7f_first_grok": {
+  "moment_id": "63d4eb7f11877b23af1d~heard",
+  "backend": "xai:grok-4.20-0309-reasoning",
+  "verdict": {
+   "label": "63d4eb7f11877b23af1d~heard",
+   "speaker_changes_inside": "no",
+   "view": "own_sincere",
+   "referents": [
+    {
+     "word": "one",
+     "refers_to": "official proposal/roadmap",
+     "inside": true,
+     "changes_assertion": "yes"
+    }
+   ],
+   "conditions": [
+    {
+     "text": "in the face of maybe potentially one of Bitcoin's biggest tests",
+     "inside": true
+    },
+    {
+     "text": "in about a month or so",
+     "inside": true
+    }
+   ],
+   "retraction": "not not an official road map coming from Bitcoin Core per se, but an official road map coming from various Bitcoin developers",
+   "time_ok": "yes",
+   "proposition": "In facing what may be one of Bitcoin's biggest tests, developers are taking the post-quantum threat very seriously with proposals and conversations already occurring and an official proposal expected in about a month.",
+   "certainty": "likely",
+   "speaker_is": "uncertain",
+   "speaker_evidence": "",
+   "backend": "xai:grok-4.20-0309-reasoning",
+   "replayed": false,
+   "speaker_verified": false
+  },
+  "where": "inputs/hand_20261211/step_a_after_q.json (05:32 ET, after 2ad87158)"
+ },
+ "7a8ea45f_seal_20261211T022011Z": {
+  "moment_id": "7a8ea45f2404ed4394bc~heard",
+  "backend": "xai:grok-4.20-0309-reasoning",
+  "verdict": {
+   "label": "7a8ea45f2404ed4394bc~heard",
+   "speaker_changes_inside": "no",
+   "view": "own_sincere",
+   "referents": [
+    {
+     "word": "what's going on",
+     "refers_to": "the looming specter threat and rushed reactions to potential elliptic curve cryptography issues and Cloudflare CEO post",
+     "inside": true,
+     "changes_assertion": "yes"
+    }
+   ],
+   "conditions": [
+    {
+     "text": "in response to a looming specter threat (COVID pattern recognition)",
+     "inside": true
+    }
+   ],
+   "retraction": "Granted, there could be a potential scenario where we do need to move fast, but it's like how do you make the right decisions in that space?",
+   "time_ok": "yes",
+   "proposition": "People are being forced to act swiftly without zooming out to understand the current cryptography threat situation, and in Bitcoin you never want to rush things.",
+   "certainty": "speculative",
+   "speaker_is": "host",
+   "speaker_evidence": "Yeah, man. I think everything you're saying is right",
+   "backend": "xai:grok-4.20-0309-reasoning",
+   "replayed": false,
+   "speaker_verified": false
+  },
+  "where": "seal_20261211T022011Z/STEP_A_CACHE.json"
+ },
+ "7a8ea45f_seal_20261211T070301Z": {
+  "moment_id": "7a8ea45f2404ed4394bc~heard",
+  "backend": "xai:grok-4.20-0309-reasoning",
+  "verdict": {
+   "label": "7a8ea45f2404ed4394bc~heard",
+   "speaker_changes_inside": "no",
+   "view": "own_sincere",
+   "referents": [
+    {
+     "word": "what's going on",
+     "refers_to": "the looming specter threat of broken elliptic curve cryptography, the Cloudflare CEO postings, and the resulting rush to upgrade systems",
+     "inside": true,
+     "changes_assertion": "yes"
+    }
+   ],
+   "conditions": [
+    {
+     "text": "in Bitcoin",
+     "inside": true
+    }
+   ],
+   "retraction": "Granted, there could be a potential scenario where we do need to move fast, but it's like how do you make the right decisions in that space?",
+   "time_ok": "yes",
+   "proposition": "Everybody is being forced to act swiftly without zooming out to discern the current situation with potential ECC breaks, and in Bitcoin you never want to rush things.",
+   "certainty": "certain",
+   "speaker_is": "host",
+   "speaker_evidence": "Why you believe certain decisions were made, what you believe should be added to that that sketch and that road map, potential road map. But first, let's start in the information space.",
+   "backend": "xai:grok-4.20-0309-reasoning",
+   "replayed": false,
+   "speaker_verified": false
+  },
+  "where": "seal_20261211T070301Z/STEP_A_CACHE.json"
+ }
+}

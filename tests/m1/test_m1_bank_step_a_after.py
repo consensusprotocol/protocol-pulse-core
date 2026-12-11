@@ -111,8 +111,12 @@ class Families:
             two = {mid: [a_by[mid], {"backend": "google:gemini"}] for mid in cleared if not self.second.get(mid)}
             return two, {mid: list(self.second[mid]) for mid in cleared if self.second.get(mid)}
 
+        from m1 import owner_rulings as REAL
+
         class OR:
             CODES = {"REFERENT_OUTSIDE", "CONDITION_OUTSIDE"}
+            by_ruling_63d4 = staticmethod(REAL.by_ruling_63d4)        # the real narrow ruling (tested on its own)
+            RULING_63D4_ID = REAL.RULING_63D4_ID
 
         def opener_ruling_a(m, a, f):            # rules on ANY ruling code it is shown: the caller's own guard (the
             if isinstance(a, dict) and set(f or []) & OR.CODES:   # seal's: every code the ruling's) is what is tested

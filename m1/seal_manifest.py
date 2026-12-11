@@ -517,6 +517,7 @@ class Run:
         self.a_first, self.a_two = {}, {}
         self.ruled = {}                       # the owner's ruling of 2 Dec 18:25 ET: {moment id: both verdicts, why}
         self.ruled_a = {}                     # the owner's ruling A of 11 Dec 00:55 ET: {moment id: {family, why, ...}}
+        self.ruled_63d4 = {}                  # the execution owner's narrow ruling on 63d4eb7f (11 Dec 06:55 ET)
         self.clip_rec = {}                      # moment id -> {"status", "checks", "moment"}
         self.rec = {"rounds": [], "amendments": [], "candidates": {}, "lock": [], "lineups": [], "lines": [],
                     "seal": None}
@@ -590,6 +591,17 @@ class Run:
                 checks["step_a_first"].update(fails=[], verdict=owner_rulings().PASS_BY_RULING, **ruled)
                 self.ruled_a[mid] = dict(ruled, family="first", label="hook", backend=a.get("backend"))
                 self.say(f"  hook {mid}: {ruled['why']}")
+        if a is not None and list(f or []) == ["RETRACTION"]:   # THE EXECUTION OWNER'S NARROW RULING ON 63d4eb7f
+            got = owner_rulings().by_ruling_63d4(m, a)            # (11 Dec 06:55 ET): that clip only, any role
+            if got:
+                why, a = got
+                f = []
+                checks["step_a_first"].update(fails=[], verdict=owner_rulings().PASS_BY_RULING_63D4,
+                                              ruling_63d4=owner_rulings().RULING_63D4_ID, why=why,
+                                              raw_retraction=a["owner_ruling_63d4"]["raw_retraction"])
+                self.ruled_63d4[mid] = {"family": "first", "role": role, "why": why, "backend": a.get("backend"),
+                                        "raw_retraction": a["owner_ruling_63d4"]["raw_retraction"]}
+                self.say(f"  {role} {mid}: {why}")
         if a is None or f:
             return done(UNMEASURED if (a is None or PK.is_held(f)) else FAIL)
         self.a_first[mid] = a
@@ -969,6 +981,18 @@ class Run:
                 self.ruled_a[mid] = dict(ruled, family="second", label=labels[0], backend=(second or {}).get("backend"),
                                          refused_by=f2.pop(mid))
                 self.say(f"  {labels[0]}: {ruled['why']}")
+        for i, m in enumerate(segs):              # THE EXECUTION OWNER'S NARROW RULING ON 63d4eb7f (11 Dec 06:55 ET)
+            mid = m["moment_id"]
+            if mid in two or list(f2.get(mid) or []) != ["RETRACTION"] or not isinstance(self.a_first.get(mid), dict):
+                continue
+            got = owner_rulings().by_ruling_63d4(m, self.second_raw(mid))
+            if got:
+                why, second2 = got
+                two[mid] = [self.a_first[mid], second2]
+                self.ruled_63d4[mid] = {"family": "second", "label": labels[i], "why": why,
+                                        "backend": second2.get("backend"), "refused_by": f2.pop(mid),
+                                        "raw_retraction": second2["owner_ruling_63d4"]["raw_retraction"]}
+                self.say(f"  {labels[i]}: {why}")
         self.rec["second_family"] = {"pass": {k: [x.get("backend") for x in v] for k, v in two.items()},
                                      "fail": f2}
         bad = [i for i, m in enumerate(segs) if m["moment_id"] not in two]
@@ -1204,6 +1228,15 @@ class Run:
                                           "words": OR.RULING_A_WORDS, "clips": got}
             self.rec["amendments"].append({"kind": f"the opener's step A passed by the owner's ruling A (PBX, 11 Dec 2026 "
                                                    f"00:55 ET; ruling {OR.RULING_A_ID}): its own complete claim",
+                                           "clips": {mid: r["why"] for mid, r in got.items()}})
+        if self.ruled_63d4 and any(sg["moment_id"] in self.ruled_63d4 for sg in pk["segments"]):
+            OR = owner_rulings()
+            got = {mid: r for mid, r in self.ruled_63d4.items() if any(sg["moment_id"] == mid for sg in pk["segments"])}
+            self.rec["owner_ruling_63d4"] = {"ruling": OR.RULING_63D4_ID, "decision": OR.DECISION_63D4,
+                                             "words": OR.RULING_63D4_WORDS, "flag": OR.RULING_63D4_FLAG, "clips": got}
+            self.rec["amendments"].append({"kind": f"step A's RETRACTION passed by the execution owner's narrow ruling "
+                                                   f"on 63d4eb7f (11 Dec 2026 06:55 ET; ruling {OR.RULING_63D4_ID}): a "
+                                                   f"later clarification, not a retraction",
                                            "clips": {mid: r["why"] for mid, r in got.items()}})
         if why2:
             raise Stop("HARD_REJECTED", "seal", why2)

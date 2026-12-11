@@ -130,3 +130,51 @@ with a held or unknown cost must never self-clear)."
   - tests/package/test_ceiling.py's abandoned case now ends cleared, because its stub answer carries the vendor's
     figure.
 - MUTATIONS: 5, all KILLED (mutate_1211.py).
+
+## THE EXECUTION OWNER'S NARROW RULING ON SIMPLY BITCOIN 63d4eb7f (11 Dec 2026 06:55 ET)
+
+**Under** the owner's standing ruling of 2 Dec 18:25 ET on semantic disagreements between models ("Exercise ordinary
+editorial judgment. Preserve factual accuracy and the speaker's intended meaning... You do not need my permission to
+resolve basic semantic disagreements between models."), and the owner's order of 11 Dec ("do not stop").
+
+**The execution owner, verbatim (06:55 ET):** "NARROW RULING on Simply Bitcoin 63d4eb7f only (execution owner, under
+the owner's 2 Dec 18:25 ET ruling on semantic disagreements between models; Grok passed it after Bankless): the later
+sentence "is not coming from Bitcoin Core per se, but rather from various Bitcoin developers" names who writes the road
+map and is consistent with the clip, which says "developers" and never names Bitcoin Core; it is an elaboration, not a
+retraction. Record it with its sha and the quoted words, like ruling A. (b) OUR OWN WORDS MUST CARRY THE
+CLARIFICATION: the closing line, its rewrites, the title and the caption must not present the proposal as "official"
+in our voice and must say it comes from Bitcoin developers ... the speaker's own word "official" stays in his clip
+untouched. Put the clarification in the delivery's flags for the owner's review. (c) TFTC 7a8ea45f STAYS REFUSED: "you
+never want to rush" followed by "there could be a potential scenario where we do need to move fast" is a real limit on
+the claim."
+
+**What it resolves:** both families refused 63d4eb7f for RETRACTION, and their retraction fields quote the same LATER
+sentence in the source:
+- gemini-2.5-pro (build 207's seal, second family): "The speaker clarifies that the upcoming official road map is not
+  coming from Bitcoin Core per se, but rather from various Bitcoin developers."
+- grok-4.20 (05:32 ET, after Swan 2ad87158, first family): "not not an official road map coming from Bitcoin Core per
+  se, but an official road map coming from various Bitcoin developers".
+- Grok passed the same clip after Bankless 365a9543 (05:34 ET).
+- (Resolution D of 06:20 ET rested on my wrong note that these refusals pointed at the clip's self-repair. They do not.
+  See docs/m1/STATUS.md, build 207's outcome, corrected 06:30 ET.)
+
+**As implemented** (m1/owner_rulings.by_ruling_63d4; the ruling's id 10c9afad2ac3, a sha256 over the words, the clip, the
+quoted phrases and the vocabulary below):
+- WHERE: step A's first family (the seal's ask_clip, any role) and its second family (the seal's line-up checks).
+  m1/tools/step_a_after.py asks both exactly as the seal does.
+- ONLY THIS CLIP: cut 63d4eb7f11877b23af1d, or its heard copy "~heard". Never another clip.
+- ONLY WHEN: the verdict's ONLY code is RETRACTION, AND its retraction field holds both "Bitcoin Core per se" and
+  "from various Bitcoin developers", AND every word of the field is one of the two recorded fields' words. Anything
+  more (a number, a negation, a withdrawal, another name, another sentence) is refused as before.
+- THE RECORD: the verdict passes as a copy reading retraction "none" and carrying the raw field and the ruling's id.
+  - PASS_BY_EXECUTION_OWNER_RULING_63D4 in the clip's step-A record.
+  - "owner_ruling_63d4" and an amendment in the seal's record.
+  - The sentence below in the delivery's review flags (m1/episode.ruling_flags, the END card).
+- THE FLAG: "Clip by Simply Bitcoin: the speaker later says the road map 'is not coming from Bitcoin Core per se, but
+  rather from various Bitcoin developers'; step A's RETRACTION on it was passed by the execution owner's narrow ruling
+  (11 Dec 06:55 ET) as an elaboration, and our lines say the proposal comes from Bitcoin developers."
+- TFTC 7a8ea45f: STILL REFUSED. Its recorded fields ("Granted, there could be a potential scenario where we do need to
+  move fast ...") are a real limit; the tests prove both stay refused.
+- Tests: tests/m1/test_m1_ruling_63d4.py (11), on the real recorded verdicts (tests/m1/fixtures/retraction_records.json)
+  and synthetic real changes that must never pass: a corrected number, a flipped negation, "actually no" and a
+  different claim, a changed name, a withdrawal, any other code, any other clip.
