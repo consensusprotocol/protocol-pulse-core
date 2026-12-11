@@ -408,7 +408,7 @@ BLOCKED: BUILT AND RUNNING: the bank-first route (no alternate needed there: 44f
   - at most 8 cuts; every step checked before it is paid (bank.Budget);
   - nothing paid while a launch holds the run lock;
   - its spend written into its own section of this file once an hour.
-## HANDOFF NOW (updated 18:11 ET 11 Dec; read this first)
+## HANDOFF NOW (updated 18:11 ET 11 Dec, step 2 at 18:59 ET; read this first; the 18:50 ET order's section above)
 - STATE AT 18:11 ET:
   - BUILT AND COMMITTED (pp-m1, local only): R1 the banker, R2 bank-first (no alternate needed on the bank route since
     44f4d9787), R3 our words and title fallbacks, R5 attempts 30 and the chain, R6 the stage clock, the approved-tag
@@ -434,9 +434,9 @@ BLOCKED: BUILT AND RUNNING: the bank-first route (no alternate needed there: 44f
      /home/ultron/protocol_pulse status --porcelain -- pipeline video_pipeline_v3`: any .py/.sh there and every
      launch is refused at start: HOLD and say so); `python3 -B m1/tools/banker.py status`. STATUS line 1 at 20:30 ET
      says "without R4".
-  2. ABOUT 21:08 ET: stop the banker's serve loop between passes or during a free pass (`tmux kill-session -t
-     =pipeline_pp_bank`; a free pass starts no service). Its free passes hold the run lock about 20 of every 20
-     minutes, and a launch waits at most 1800 s for that lock.
+  2. THE BANKER'S SERVE LOOP IS ALREADY STOPPED (by hand at 18:43 ET, during a free pass: the R4 proof first, the
+     execution owner's order of 18:50 ET). Its free passes hold the run lock about 20 of every 20 minutes, and a launch
+     waits at most 1800 s for that lock, so it stays stopped until the chain's episode holds the lock (step 4).
   3. RIGHT AFTER 21:10 ET (the new day): `cd /home/ultron/worktrees/pp-m1 && python3 -B m1/tools/banker.py once
      --cands /home/ultron/pp_m1_out/inputs/attempt14_prep/cands_two_openers.json` (19a893db Swan Bitcoin and
      d306d926 Simply Bitcoin, both roles; money gate: the new day's $1.20, keep $2.90; about $0.60; it runs
