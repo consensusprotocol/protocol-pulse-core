@@ -782,7 +782,12 @@ def launch_episode(o, build_no, deadline_s, t0=None, episode_no=None, windows=EP
                "evidence": EP.recorded_evidence()}                            # (2), 9 Dec 23:30 ET: it orders
     ep["recorded_refusals"] = len(refused["moments"])
     ep["screens"], ep["fallbacks"] = [], []
-    seals, short, money = 0, None, None
+    if BANK_FIRST:                                    # R2 (the execution owner, 11 Dec 2026 12:55 ET): the bank's own
+        got = _bank_route(o, ep, p, build_no, base_id, record, sh_, pins, refused, windows, run_name,  # line-ups
+                          episode_no)                                                                # first
+        if got is not None:
+            return got
+    seals, short, money = len(ep["seals"]), None, None
     for w in windows:
         wrec = {"window_h": w}
         ep["windows"].append(wrec)
@@ -791,11 +796,7 @@ def launch_episode(o, build_no, deadline_s, t0=None, episode_no=None, windows=EP
         if left < EP.SEAL_NEED_S and not o.dry:
             short = wrec["stopped"] = f"{left:.0f} s left of the build's share (a seal needs {EP.SEAL_NEED_S} s)"
             break
-        lj = os.path.join(ep_dir, f"lineups_w{w:g}.json")
-        rc = o.do(["timeout", "--signal=TERM", "--kill-after=10", f"{max(1, int(left))}", "python3", "-B", "-u",
-                   "m1/lineups.py", "--story-hours", f"{w:g}", "--top", "0", "--json", lj, "--delivered", *pins],
-                  env=env, timeout=left, log=os.path.join(ep_dir, f"lineups_w{w:g}.log"),
-                  what=f"the line-ups at {w:g} h (free)")
+        lj, _lu0, rc = _lineups_at(o, ep, ep_dir, w, env, sh_, pins)
         wrec["lineups_exit"] = rc
         if o.dry:
             o.say("  DRY RUN: then the short list (free) screened in rank order inside the screen's budget (the lock, "
@@ -978,6 +979,203 @@ def launch_episode(o, build_no, deadline_s, t0=None, episode_no=None, windows=EP
                   why="no suitable material passed: " + "; ".join(whys) + (
                       "; refusals: " + " | ".join(refused["notes"]) if refused["notes"] else ""))
     return _ep_finish(o, ep, None)
+
+
+BANK_FIRST = True        # R2 (the execution owner, 11 Dec 2026 12:55 ET): line-ups made ENTIRELY of banked clips first
+BANK_TRIES = 3           # at most this many bank line-ups an episode (each: its screen, its words, its seal)
+
+
+def _lineups_at(o, ep, ep_dir, w, env, sh_, pins):
+    """The line-ups at w h (m1/lineups.py, free), enumerated ONCE an episode: the bank route (R2) and the walk read the
+    same file. -> (its path, the line-ups or None (a dry run, a failure), the exit code)."""
+    lj = os.path.join(ep_dir, f"lineups_w{w:g}.json")
+    done = ep.setdefault("lineups_exit", {})
+    if f"{w:g}" not in done:
+        left = sh_["build_at"] - o.clock()
+        done[f"{w:g}"] = o.do(["timeout", "--signal=TERM", "--kill-after=10", f"{max(1, int(left))}", "python3", "-B",
+                               "-u", "m1/lineups.py", "--story-hours", f"{w:g}", "--top", "0", "--json", lj,
+                               "--delivered", *pins], env=env, timeout=left,
+                              log=os.path.join(ep_dir, f"lineups_w{w:g}.log"), what=f"the line-ups at {w:g} h (free)")
+    rc = done[f"{w:g}"]
+    if rc != 0 or o.dry:
+        return lj, None, rc
+    with open(lj) as f:
+        return lj, json.load(f), rc
+
+
+def bank_lineups(lu, bank, now):
+    """R2: the enumeration's line-ups made ENTIRELY of banked clips, each in its banked role (the opener banked as an
+    opener, every support as a support), none past its expiry; the stories' playable cuts narrowed to the banked
+    ones, so a slot's alternates and any filler come from the bank too. -> the narrowed line-ups (lineups.py's
+    format), or None when the bank makes none."""
+    from m1 import bankfile as BF
+    live = {c: x for c, x in (bank.get("banked") or {}).items()
+            if BF.when(x.get("expires_at")) is None or BF.when(x.get("expires_at")) > now}
+    hook = {c for c, x in live.items() if "hook" in (x.get("roles") or [])}
+    clip = {c for c, x in live.items() if "clip" in (x.get("roles") or [])}
+    mine = [x for x in lu.get("lineups") or [] if x["ids"] and x["ids"][0] in hook and
+            all(i in clip for i in x["ids"][1:])]
+    if not mine:
+        return None
+    stories = {sid: dict(st, playable=[c for c in st.get("playable") or [] if c.get("id") in live])
+               for sid, st in (lu.get("stories") or {}).items()}
+    return dict(lu, lineups=mine, stories=stories, bank={"openers": len(hook), "supports": len(clip)})
+
+
+def _bank_words(o, ep, w, k, final, blu, env, sh_):
+    """R3 and its amendment 1: our own words for one screened bank line-up (m1/writer.py: at least five closing lines a
+    round, the value check's refusals shown, one rewrite round) -> the writer's record, or None (no usable answer)."""
+    cuts = EP.cut_index(blu)
+    segs = [{"channel_id": (cuts.get(s_["pick"]) or {}).get("channel_id"),
+             "channel_name": (cuts.get(s_["pick"]) or {}).get("channel"),
+             "text": (cuts.get(s_["pick"]) or {}).get("text")} for s_ in final["slots"]]
+    sj = os.path.join(ep["dir"], f"words_w{w:g}_{k}.segs.json")
+    wj = os.path.join(ep["dir"], f"words_w{w:g}_{k}.json")
+    EP.write(sj, segs)
+    left = min(sh_["build_at"] - o.clock(), 900)
+    rc = o.do(["timeout", "--signal=TERM", "--kill-after=10", f"{max(1, int(left))}", "python3", "-B", "m1/writer.py",
+               "--segs", sj, "--headline", str(final.get("headline") or ""), "--out", wj, "--deadline-at",
+               f"{sh_['build_at']:.0f}"], env=env, timeout=left, log=wj[:-5] + ".log",
+              what=f"our own words for {k} at {w:g} h (m1/writer.py: R3)")
+    try:
+        with open(wj) as f:
+            got = json.load(f)
+    except (OSError, ValueError):
+        return None
+    return got if rc == 0 and got.get("editor") and got.get("closing") else None
+
+
+def _bank_route(o, ep, p, build_no, base_id, record, sh_, pins, refused, windows, run_name, episode_no):
+    """R2, THE EPISODE BUILDS FROM THE BANK FIRST (the execution owner, 11 Dec 2026 12:55 ET): before the walk, at each
+    window narrowest first, the line-ups made ENTIRELY of banked clips (bank_lineups: alternates from the bank too)
+    in the deterministic ranking (editor.ranked_candidates: every recorded refusal and delivered story left out), each
+    through the screen (its single-clip answers on record: only the pair-dependent step A is paid there), our own words
+    (m1/writer.py, R3), its manifest and the seal (the second family after the predecessor, the blind clips-alone
+    verdict and the words' checks), and the first SEALED pin rendered and delivered on the proven path. Every rule
+    of the walk holds: G before each paid stage, the build's share, MAX_SEALS, an infrastructure failure ends the
+    episode. -> the episode's finish when it ended here, or None: the bank made no line-up that sealed, and the walk
+    follows (its refusals already in the registry)."""
+    from m1 import bankfile as BF
+    from m1 import editor as ED
+    br = ep["bank_route"] = {"windows": [], "tried": []}
+    if o.dry:
+        o.say("  DRY RUN: R2 first: at each window the line-ups made only of banked clips (docs/m1/bank/BANK.json), each "
+              "screened, given our own words (m1/writer.py) and sealed; only if none seals, the walk below:")
+        return None
+    tries = 0
+    for w in windows:
+        wb = {"window_h": w}
+        br["windows"].append(wb)
+        if sh_["build_at"] - o.clock() < EP.SEAL_NEED_S or tries >= BANK_TRIES or len(ep["seals"]) >= EP.MAX_SEALS:
+            wb["stopped"] = "the build's share, the bank's tries or the episode's seals"
+            break
+        env = build_env(o, p, run_name, w)
+        lj, lu, rc = _lineups_at(o, ep, ep["dir"], w, env, sh_, pins)
+        if rc != 0:
+            _infra(ep, "line-ups", f"m1/lineups.py exit {rc} at {w:g} h (its log lineups_w{w:g}.log)",
+                   f"nothing paid; the episode folder {ep['dir']}", _resume_episode(build_no))
+            return _ep_finish(o, ep, None)
+        blu = bank_lineups(lu, BF.read(BF.PATH), datetime.now(timezone.utc))
+        wb["bank_lineups"] = len((blu or {}).get("lineups") or [])
+        if not blu:
+            o.say(f"  R2 {w:g} h: the bank makes no line-up at this window")
+            continue
+        bj = os.path.join(ep["dir"], f"bank_lineups_w{w:g}.json")
+        EP.write(bj, blu)
+        cands, _c, _s, _r, without = ED.ranked_candidates(blu, refused)
+        wb.update(candidates=len(cands), without_alternates=without, bank=blu["bank"])
+        o.say(f"  R2 {w:g} h: {wb['bank_lineups']} line-up(s) made only of banked clips; {len(cands)} on the short list")
+        for c in cands:
+            if tries >= BANK_TRIES or sh_["build_at"] - o.clock() < EP.SEAL_NEED_S:
+                break
+            pre = EP.choice_of(c, w)
+            if pre is None:
+                continue
+            tries += 1
+            k = f"bank{tries}"
+            t = {"window_h": w, "choice": k, "story": c["story"], "picks": [s_["pick"] for s_ in pre["slots"]]}
+            br["tried"].append(t)
+            for stage in ("screen",):
+                ok, room, need = _room_to_finish(o, stage)
+                if not ok:
+                    _infra(ep, "spend room", _money_why(stage, room, need), f"the episode folder {ep['dir']}",
+                           _resume_episode(build_no))
+                    return _ep_finish(o, ep, None)
+            try:
+                final, why = _screen_choice(o, ep, p, build_no, base_id, w, k, pre, bj, blu, env, sh_, pins, refused)
+            except _ScreenFailed as e:
+                _infra(ep, "screen (the bank route)", str(e)[:600], f"the episode folder {ep['dir']}; every recorded "
+                       f"answer", _resume_episode(build_no))
+                return _ep_finish(o, ep, None)
+            if final is None:
+                t["refused"] = f"the screen: {why}"[:400]
+                refused["keys"].append(EP.exclude_key(pre))
+                refused["notes"].append(EP.refusal_note(pre, {"stage": "the screen", "why": why}))
+                continue
+            ok, room, need = _room_to_finish(o, "editor")             # the words take the editor's place and share
+            if not ok:
+                _infra(ep, "spend room", _money_why("editor", room, need), f"the episode folder {ep['dir']}",
+                       _resume_episode(build_no))
+                return _ep_finish(o, ep, None)
+            words = _bank_words(o, ep, w, k, final, blu, env, sh_)
+            if words is None:
+                _infra(ep, "the writer", f"m1/writer.py gave no usable answer for {k} at {w:g} h", f"the screened "
+                       f"line-up in {ep['dir']}; every recorded answer", _resume_episode(build_no))
+                return _ep_finish(o, ep, None)
+            t["words"] = {"landed": words.get("landed"), "closing": words.get("closing"), "title": words.get("title")}
+            final = dict(final, closing=list(words["closing"])[:3], title=words.get("title") or final["headline"],
+                         caption=words.get("caption") or words.get("title") or final["headline"],
+                         title_alternates=[x for x in [words.get("title_alt")] if x], bridges={},
+                         editor=words["editor"], screen_only=False, bank_route=True,
+                         why=f"the bank route (R2): a line-up made only of banked clips, its single-clip answers on "
+                             f"record; our own words by m1/writer.py ({'a closing line landed' if words.get('landed') else 'no line passed the value check before the seal'})")
+            man = os.path.join(ep["dir"], f"manifest_w{w:g}_{k}.json")
+            chf = man[:-5] + ".choice.json"
+            EP.write(chf, final)
+            rc = o.do(["python3", "-B", "m1/write_manifest.py", "--choice", chf, "--lineups", bj, "--out-json", man,
+                       "--out-md", man[:-5] + ".md"], env=env, timeout=120,
+                      log=os.path.join(ep["dir"], f"manifest_w{w:g}_{k}.log"), what=f"{k}'s manifest (free)")
+            if rc != 0:
+                _infra(ep, "manifest (the bank route)", f"m1/write_manifest.py exit {rc} on {k}",
+                       f"the episode folder {ep['dir']}", _resume_episode(build_no))
+                return _ep_finish(o, ep, None)
+            ok, room, need = _room_to_finish(o, "seal")
+            if not ok:
+                _infra(ep, "spend room", _money_why("seal", room, need), f"the episode folder {ep['dir']}",
+                       _resume_episode(build_no))
+                return _ep_finish(o, ep, None)
+            for attempt in (1, 2):
+                n = len(ep["seals"]) + 1
+                bid = base_id if n == 1 else f"{base_id}-s{n}"
+                rc, d, secs = seal_stage(o, p, build_no, bid, man, sh_, env, delivered=pins)
+                res = EP.seal_result(d)
+                kind = EP.classify_seal(res)
+                ep["seals"].append({"build_id": bid, "window_h": w, "choice": k, "manifest": man, "exit": rc,
+                                    "seconds": secs, "seal_dir": d, "result": res, "kind": kind, "bank_route": True})
+                record["stages"][f"build_{n}"] = {"exit": rc, "seconds": secs, "kind": kind}
+                o.say(f"  the seal {bid} (R2, {k}): {kind}: {(res or {}).get('outcome')} at {(res or {}).get('stage')}"
+                      f": {str((res or {}).get('why'))[:300]}")
+                _ep_save(ep)
+                if kind != "infrastructure" or attempt == 2 or len(ep["seals"]) >= EP.MAX_SEALS or \
+                        sh_["build_at"] - o.clock() < EP.SEAL_NEED_S:
+                    break
+            if kind == "sealed":
+                ep["route"] = "bank"
+                return _render_episode(o, ep, record, d, man, final, w, sh_, run_name, bid, episode_no)
+            if kind == "infrastructure":
+                _infra(ep, f"seal ({(res or {}).get('stage') or 'no record'})", f"{(res or {}).get('outcome') or rc}:"
+                       f" {(res or {}).get('why') or 'the seal wrote no record'}"[:600], f"the manifest {man}; the seal "
+                       f"folder {d}", _resume_episode(build_no))
+                return _ep_finish(o, ep, d)
+            t["refused"] = f"the seal: {(res or {}).get('stage')}: {(res or {}).get('why')}"[:400]
+            refused["moments"] += EP.refusals_of(d)
+            _merge_verdicts(refused, d)
+            _merge_evidence(refused, d)
+            refused["keys"].append(EP.exclude_key(final))
+            refused["notes"].append(EP.refusal_note(final, res))
+    br["outcome"] = "no bank line-up sealed: the walk follows"
+    o.say(f"  R2: {br['outcome']} ({len(br['tried'])} bank line-up(s) tried)")
+    return None
 
 
 class _ScreenFailed(Exception):

@@ -178,6 +178,15 @@ def opener_ruling_a(m, a, f):
     return got[1], [], {"why": got[0], "raw_fails": list(f)}
 
 
+def title_tries(man, segs):
+    """R3 (the execution owner, 11 Dec 2026 12:55 ET): the titles the seal walks, m1/writer.title_tries (one
+    definition): the manifest's, the writer's other, the opener's own words, the story's headline."""
+    if REPO not in sys.path:
+        sys.path.insert(0, REPO)
+    from m1 import writer as W
+    return W.title_tries(man, segs)
+
+
 def words_sha(text):
     """editor.words_sha (one definition): the predecessor's words as a refusal in context is keyed (A.2)."""
     if REPO not in sys.path:
@@ -268,6 +277,10 @@ def read_manifest(path):
     for k in ("title", "caption"):
         if not (isinstance(m.get(k), str) and m[k].strip()):
             bad.append(f"{k} must be a non-empty string")
+    ta = m.get("title_alternates")                     # R3: the writer's other title, walked after the title
+    if ta is not None and not (isinstance(ta, list) and len(ta) <= 2 and all(isinstance(x, str) and x.strip()
+                                                                              for x in ta)):
+        bad.append("title_alternates, when present: at most 2 non-empty strings")
     if "supply_exception" in m and not (isinstance(m["supply_exception"], str) and m["supply_exception"].strip()):
         bad.append("supply_exception, when present, says why one channel plays twice (a non-empty string)")
     if bad:
@@ -1041,19 +1054,29 @@ class Run:
             bridge = {"join": j, "after": js.index(j), "texts": [offer["text"]] +
                       ([offer["rewrite"]] if offer.get("rewrite") else []), "why": offer["why"],
                       "confirmed_by": {"join": j, "why": med["joins"][j]["why"], "backend": med.get("backend")}}
-        for b_try, b_text in enumerate((bridge or {}).get("texts") or [None]):
-            got = self.lines(segs, labels, med, ok_m, bridge, b_text, pre)
-            if got.get("package") is not None or got.get("replace") is not None:
-                return got
-            if got.get("bridge_failed") and b_try + 1 < len((bridge or {}).get("texts") or []):
-                self.rec["amendments"].append({"kind": "bridge rewritten (the manifest's one rewrite)",
-                                               "join": bridge["join"], "text": bridge["texts"][b_try + 1],
-                                               "why": got["why"][:300]})
-                continue
-            if got.get("bridge_failed"):
-                k = bridge["after"] + 1
-                return {"replace": [k], "stage": "lines", "status": FAIL,
-                        "why": f"the required bridge at {bridge['join']} failed as written and rewritten: {got['why']}"}
+        titles = title_tries(self.man, segs)     # R3 (the execution owner, 11 Dec 2026 12:55 ET): our own words never
+        for t_n, title in enumerate(titles):    # cost a video: a title the gates refuse gives way to the next
+            if t_n:
+                self.rec["amendments"].append({"kind": f"title fallback {t_n} (R3: {title['source']})",
+                                               "title": title["text"], "why": str(got.get("why"))[:300]})
+            self.title_now = title["text"]          # the manifest itself is never rewritten
+            for b_try, b_text in enumerate((bridge or {}).get("texts") or [None]):
+                got = self.lines(segs, labels, med, ok_m, bridge, b_text, pre)
+                if got.get("package") is not None or got.get("replace") is not None:
+                    return got
+                if got.get("bridge_failed") and b_try + 1 < len((bridge or {}).get("texts") or []):
+                    self.rec["amendments"].append({"kind": "bridge rewritten (the manifest's one rewrite)",
+                                                   "join": bridge["join"], "text": bridge["texts"][b_try + 1],
+                                                   "why": got["why"][:300]})
+                    continue
+                if got.get("bridge_failed"):
+                    k = bridge["after"] + 1
+                    return {"replace": [k], "stage": "lines", "status": FAIL,
+                            "why": f"the required bridge at {bridge['join']} failed as written and rewritten: "
+                                   f"{got['why']}"}
+                break
+            if got.get("title_failed") and t_n + 1 < len(titles):
+                continue                         # the same gates judge the next title (nothing relaxed)
             raise Stop("HARD_REJECTED", got.get("stage", "lines"), got.get("why", "the lines did not pass"))
         raise Stop("HARD_REJECTED", "lines", "no line passed")
 
@@ -1062,7 +1085,8 @@ class Run:
         f = {"type": "moments", "angle": self.man["story"]["headline"],
              "takeaway": {"text": takeaway, "cites": ids} if takeaway else None,
              "bridge": None, "bridge_after": None,
-             "title": {"text": self.man["title"], "cites": ids}, "caption": {"text": self.man["caption"], "cites": ids},
+             "title": {"text": getattr(self, "title_now", None) or self.man["title"], "cites": ids},
+             "caption": {"text": self.man["caption"], "cites": ids},
              "supply_exception": self.man.get("supply_exception"), "no_voice": None}
         if bridge is not None and b_text:
             k = bridge["after"]
@@ -1101,6 +1125,7 @@ class Run:
                 other = [v for v in cheap if v not in mine and v not in b_bad]
                 if other:
                     return {"bridge_failed": False, "stage": "lines",
+                            "title_failed": any(v.get("slot") == "title" for v in other),
                             "why": f"the manifest's title / caption / shape fail: {other}"[:600]}
                 if b_bad:
                     return {"bridge_failed": True, "why": f"{b_bad}"[:400]}
@@ -1129,7 +1154,8 @@ class Run:
                 if [v for v in fv if v.get("slot") in ("intro", "bridge_1")]:
                     return {"bridge_failed": True, "why": f"fidelity: {fv}"[:400]}
                 if [v for v in fv if v.get("slot") in ("title", "caption")]:
-                    return {"bridge_failed": False, "stage": "lines", "why": f"fidelity of the title / caption: {fv}"[:600]}
+                    return {"bridge_failed": False, "stage": "lines", "why": f"fidelity of the title / caption: {fv}"[:600],
+                            "title_failed": any(v.get("slot") == "title" for v in fv)}
                 if not fid.get("ok"):
                     last_why, on_merit = f"fidelity: {fv}"[:300], True
                     continue
@@ -1142,7 +1168,8 @@ class Run:
                     seg_bad = sorted({labels.index(v["segment"]) for v in vs if v.get("segment") in labels})
                     if seg_bad:
                         return {"replace": seg_bad, "stage": "context", "status": FAIL, "why": f"context: {vs}"[:600]}
-                    return {"bridge_failed": False, "stage": "context", "why": f"context: {vs}"[:600]}
+                    return {"bridge_failed": False, "stage": "context", "why": f"context: {vs}"[:600],   # R3: with no
+                            "title_failed": bool(framing) and not text}      # line playing, the framing is the title's
                 if text or (bridge and b_text):        # a VO line plays: coherence judges the package with it
                     ok_c, coh = PK.coherence(self.router, pk, self.wv, writer_family=self.wf, hook=segs[0])
                 else:

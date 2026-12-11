@@ -94,6 +94,8 @@ def main(argv=None):
            #   (an episode's choice names its model editor, m1/editor.py: every verdict avoids that vendor and family)
            "slots": slots, "bridges": ch.get("bridges") or {}, "closing": ch["closing"], "title": ch["title"],
            "caption": ch["caption"],
+           **({"title_alternates": ch["title_alternates"]} if ch.get("title_alternates") else {}),   # R3: the
+           #   writer's other title, which the seal walks after the title (seal_manifest.title_tries)
            **({"supply_exception": ch["supply_exception"]} if ch.get("supply_exception") else {})}
     from m1 import seal_manifest as SM                  # the driver's own reader: the file is what it accepts
     with open(a.out_json, "w", encoding="utf-8") as f:

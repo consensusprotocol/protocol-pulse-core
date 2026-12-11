@@ -22,7 +22,8 @@ ACCEPTANCE_ORDER = ("PBX 3 Dec 2026 00:59 ET (acceptance, the execution owner's 
                     "consecutive fresh, usable episodes without my intervention in routine editorial or engineering "
                     "decisions; $5 per spend day inclusive of retries; deliver to Telegram for review; do not "
                     "automatically publish")
-ACCEPTANCE_MAX_ATTEMPTS = 15      # the acceptance's own attempts (the m1 campaign had its 14 by 2 Dec 23:55 ET). 9 until
+ACCEPTANCE_MAX_ATTEMPTS = 30      # the acceptance's own attempts (the m1 campaign had its 14 by 2 Dec 23:55 ET). 30
+#   since the execution owner's order of 11 Dec 2026 12:55 ET, R5: "the limit of 15 was mine; it is now 30". 9 until
 #   the execution owner, 9 Dec 2026 20:40 ET (12: 8 of 9 used with none delivered, the last two lost to the mode's own
 #   defects and the spend path); 15 since the execution owner, 10 Dec 2026 02:05 ET, his decision, the owner told:
 #   "since the order of paid steps changed, the failures are the mode's own defects surfacing one stage further each

@@ -1,0 +1,138 @@
+#!/usr/bin/env python3
+"""R2, THE EPISODE BUILDS FROM THE BANK FIRST (the execution owner, 11 Dec 2026 12:55 ET), through launch_episode itself
+with test_m1_episode's stubbed seams (no process, no model, no message):
+- a line-up made ENTIRELY of banked clips (each in its banked role, none expired; its alternates banked too) is
+  screened, given our own words (m1/writer.py) and sealed BEFORE any walk: the editor is never asked, and the delivery
+  is the episode's as before (the same seal, the same render path, the same label);
+- a line-up holding one clip the bank does not hold, or an expired one, is not the bank's: the walk as before;
+- a bank line-up the seal refuses falls to the walk, its refusal already known to the walk's editor;
+- the writer with no usable answer ends the episode as an infrastructure failure (never a sealed line-up without
+  words)."""
+import json
+import os
+import unittest
+from datetime import datetime, timedelta, timezone
+
+from m1 import launch as ML                    # first: it puts tests/package and its lean/ folder on the path
+from m1 import bankfile as BF  # noqa: F401
+import test_m1_episode as T
+
+WORDS = {"closing": ["Holders can wait for the final proposal before they move any coins."], "landed": True,
+         "title": "A quantum choice for holders", "title_alt": "Holders decide on quantum", "caption": "A caption.",
+         "editor": {"by": "openai:gpt-6.1-sol, our own words' writer: m1/writer.py", "vendor": "openai",
+                    "family": "gpt"}}
+IDS = ["bo_1", "bs_1", "bt_1"]
+
+
+class Fake(T.Fake):
+    def __init__(self, *a, writer_rc=0, **k):
+        super().__init__(*a, **k)
+        self.writer_rc, self.writer_calls = writer_rc, []
+
+    def __call__(self, cmd, env, timeout, log):
+        s = " ".join(map(str, cmd))
+        if "m1/writer.py" in s:
+            self.calls.append((s, dict(env or {})))
+            with open(cmd[cmd.index("--segs") + 1]) as f:
+                self.writer_calls.append(json.load(f))
+            if self.writer_rc:
+                return self.writer_rc
+            with open(cmd[cmd.index("--out") + 1], "w") as f:
+                json.dump(WORDS, f)
+            return 0
+        return super().__call__(cmd, env, timeout, log)
+
+
+def bank_entry(roles, hours=10):
+    now = datetime.now(timezone.utc)
+    return {"roles": roles, "channel": "x", "published_at": (now - timedelta(hours=5)).isoformat(timespec="seconds"),
+            "expires_at": (now + timedelta(hours=hours)).isoformat(timespec="seconds")}
+
+
+class TheBankRoute(unittest.TestCase):
+    """launch_episode with TheEpisode's stubbed seams (its setUp, fake screen and seal, fake render), not its tests."""
+    setUp, fake_seal, fake_render, OK = (T.TheEpisode.setUp, T.TheEpisode.fake_seal, T.TheEpisode.fake_render,
+                                         T.TheEpisode.OK)
+
+    def bank(self, entries):
+        with open(BF.PATH, "w") as f:
+            json.dump({"banked": entries, "refused": {}}, f)
+
+    def full_bank(self, hours=10):
+        e = {"bo_1": bank_entry(["hook"], hours), "bo_1_alt": bank_entry(["hook"], hours)}
+        for x in ("bs_1", "bt_1", "bs_1_alt", "bt_1_alt"):
+            e[x] = bank_entry(["clip"], hours)
+        return e
+
+    def run_ep(self, lineups, choices, writer_rc=0):
+        fake = Fake(lineups, choices, writer_rc=writer_rc)
+        o = T.LO.Ops(False, run=fake, p=self.p, out=lambda *_: None)
+        ML.launch_episode(o, 301, 20000, episode_no=1)
+        return fake, ML.EPISODE
+
+    def editor_calls(self, fake):
+        return [c for c, _ in fake.calls if "m1/editor.py" in c]
+
+    def test_the_bank_lineup_is_sealed_first_and_the_editor_is_never_asked(self):
+        self.bank(self.full_bank())
+        self.seal_results = [("SEALED", "seal")]
+        self.render_results = [dict(self.OK)]
+        fake, ep = self.run_ep({24: T.enum("S-bank", IDS)}, {})
+        self.assertEqual(self.editor_calls(fake), [])
+        self.assertEqual(len(fake.writer_calls), 1)
+        self.assertEqual([m["text"] for m in fake.writer_calls[0]], [f"the words of {x}" for x in IDS])
+        sealed = self.seals[0]["choice"]
+        self.assertEqual([s_["pick"] for s_ in sealed["slots"]], IDS)
+        self.assertTrue(all(a in self.full_bank() for s_ in sealed["slots"] for a in s_.get("alternates") or []))
+        self.assertEqual((sealed["closing"], sealed["title"], sealed["editor"]["vendor"]),
+                         (WORDS["closing"], WORDS["title"], "openai"))
+        self.assertEqual(sealed["title_alternates"], [WORDS["title_alt"]])
+        self.assertEqual(ep["route"], "bank")
+        self.assertEqual(ep["outcome"], ML.EP.DELIVERED)
+        self.assertEqual(self.renders[0]["label"], ML.EPISODE_LABEL.format(n=1))      # the episode's own label
+        self.assertEqual(len(self.screens), 1)                                        # the pair checks: one screen
+
+    def test_one_support_the_bank_does_not_hold_is_not_the_banks_the_walk_as_before(self):
+        e = self.full_bank()
+        e.pop("bt_1")
+        self.bank(e)
+        self.seal_results = [("SEALED", "seal")]
+        self.render_results = [dict(self.OK)]
+        fake, ep = self.run_ep({24: T.enum("S-bank", IDS)},
+                               {24: {"decision": "choose", "choices": [T.choice("S-bank", IDS)]}})
+        self.assertEqual(fake.writer_calls, [])
+        self.assertEqual(len(self.editor_calls(fake)), 1)
+        self.assertNotEqual(ep.get("route"), "bank")
+
+    def test_expired_bank_clips_make_no_bank_lineup(self):
+        self.bank(self.full_bank(hours=-1))
+        self.seal_results = [("SEALED", "seal")]
+        self.render_results = [dict(self.OK)]
+        fake, ep = self.run_ep({24: T.enum("S-bank", IDS)},
+                               {24: {"decision": "choose", "choices": [T.choice("S-bank", IDS)]}})
+        self.assertEqual(fake.writer_calls, [])
+        self.assertEqual(ep["bank_route"]["windows"][1]["bank_lineups"], 0)
+
+    def test_a_bank_lineup_the_seal_refuses_falls_to_the_walk_with_its_refusal_known(self):
+        self.bank(self.full_bank())
+        self.seal_results = [("HARD_REJECTED", "medley"), ("SEALED", "seal")]
+        self.render_results = [dict(self.OK)]
+        other = ["wo_1", "ws_1", "wt_1"]
+        fake, ep = self.run_ep({24: T.enum("S-bank", IDS) + T.enum("S-walk", other)},
+                               {24: {"decision": "choose", "choices": [T.choice("S-walk", other)]}})
+        self.assertEqual(len(fake.writer_calls), 1)
+        self.assertEqual(len(self.editor_calls(fake)), 1)
+        ex = fake.excludes[24]
+        self.assertTrue(any("bo_1" in json.dumps(k) for k in ex["keys"]))            # known before the editor is asked
+        self.assertEqual([s_["pick"] for s_ in self.seals[1]["choice"]["slots"]], other)
+        self.assertIn("the seal", ep["bank_route"]["tried"][0]["refused"])
+
+    def test_no_words_from_the_writer_is_an_infrastructure_failure_never_a_seal_without_words(self):
+        self.bank(self.full_bank())
+        fake, ep = self.run_ep({24: T.enum("S-bank", IDS)}, {}, writer_rc=3)
+        self.assertEqual(self.seals, [])
+        self.assertEqual((ep["outcome"], ep["stage"]), (ML.EP.INFRA, "the writer"))
+
+
+if __name__ == "__main__":
+    unittest.main()
