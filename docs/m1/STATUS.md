@@ -169,6 +169,26 @@ BLOCKED: BUILT AND RUNNING: the banker (tmux pipeline_pp_bank; today down to the
 - The writer's titles: "An Optional Quantum Upgrade for Bitcoin" / "Bitcoin Quantum Protection Without Forced Upgrades". Not used for 211b: build 211's approved title and
   caption stay.
 
+## A SHORT LIST AT LAST (15:00 ET enumeration), AND ITS CLIPS BANKED (stated before paying, 15:18 ET)
+- The banker's paid pass (14:33-15:11 ET) banked 3 for $0.3717: Bankless fddcc241 and 7953b53f, CNBC Television
+  02c91d97. 3 were refused. The bank now holds 16 clips: 3 openers, 16 supports, 8 channels.
+  The day: $4.0030 of $5.00, room $0.9970.
+- ITS ENUMERATION (15:00 ET) GIVES THE WALK A SHORT LIST: 4 line-ups at each of 24, 48 and 72 h. All four are in
+  today's new story, "AI cryptography breakthrough sparks Bitcoin security panic".
+  - Every one plays What Bitcoin Did 2ea7c31b (Jack Mallers). Two also play Scott Melker. Both channels are on the
+    crop-skipped list, so the bank can never make these line-ups whole.
+  - The bank route makes no line-up (0 entirely banked).
+  - So attempt 14 has material for its walk tonight, and the 12:45 ET hold does not apply.
+- NOW, BY HAND, under the banker's own rules (the run lock, today's $0.40 floor, cheapest checks first): the 24 h short
+  list's never-asked clips on channels the bank asks (m1/tools/banker.py once --cands; the banker loop stopped during its
+  pool read, nothing paid, and restarted after):
+  - CoinTelegraph openers 3d0c0c04, 2213126b, cb196074, fcb3855e;
+  - Bankless opener 1d6ccf58;
+  - Bankless supports c9032bcf, bd91a30a.
+  - Not What Bitcoin Did or Scott Melker (crop-skipped).
+- COST: at most about $0.40. The floor stops every step that could leave under $0.40 of room. Their answers on record
+  make tonight's screen cheaper and faster.
+
 ## THE EXECUTION OWNER'S DECISIONS OF 14:30 ET, CARRIED OUT (written 14:35 ET)
 1. TODAY'S FLOOR is $0.40 for the rest of spend day D20261210.
    - The banker's budget for the day: /home/ultron/pp_m1_out/bank/BUDGET.json, $1.20 counted from 11:15 ET ($0.2313
@@ -295,7 +315,12 @@ BLOCKED: BUILT AND RUNNING: the banker (tmux pipeline_pp_bank; today down to the
   2. R6's stage clock written into launch.py's episode record.
   3. R4 (m1-release's crop window and the visual check's ask): its own commits, tests, mutations, the lockstep guard
      kept true, and contact sheets for the owner first.
-  4. 20:30 ET, the free checks:
+  4. 20:30 ET, the free checks (PLUS, found 15:20 ET: every launch's own precondition "the live tree (the build reads
+     it) has no uncommitted code" reads production's pipeline/ and video_pipeline_v3/ .py and .sh files. Production's
+     pipeline/transcript_store.py is modified and uncommitted now, the second session's downloader work after its
+     commit a8a7fba11. Until its owner commits it, attempt 14 would be REFUSED AT START, its acceptance attempt spent.
+     So at 20:30 ET: `git -C /home/ultron/protocol_pulse status --porcelain -- pipeline video_pipeline_v3`, and if a
+     .py or .sh is listed, HOLD and say so on line 1. It is not mine to commit.):
      - the stories: `ls -t /home/ultron/pulse_intel/stories/2026-12-1*/ | head`;
      - the dry enumeration and short list: /home/ultron/pp_m1_out/inputs/attempt14_prep/enumerate_dry.py and
        shortlist_dry.py;
