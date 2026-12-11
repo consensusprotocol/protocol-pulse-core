@@ -7,7 +7,7 @@ BLOCKED: BUILT AND RUNNING: the banker (tmux pipeline_pp_bank; free passes only 
 - Passes since the banker started: 4 (2 paid). Next pass about 17:18 ET.
 <!-- BANKER:END -->
 
-## R4's WHOLE-PATH PROOF (the execution owner's order of 17:50 ET, item 1): NOT PASSED, NOTHING LANDS, TONIGHT WITHOUT R4 (written 18:15 ET)
+## R4's WHOLE-PATH PROOF (the execution owner's order of 17:50 ET, item 1): NOT PASSED, NOTHING LANDS, TONIGHT WITHOUT R4 (written 18:11 ET)
 - WHAT RAN: build 210's sealed pin through m1-release-r4 at 227c2660a (a fresh shared clone, /home/ultron/pp_m1_out/r4_proof_20261211/run/release), by the release's own `scripts/pulse_check_run.sh --pinned ... --foreground --no-telegram`, in a scratch namespace made by the launcher's own helpers (m1/launch.py in_ns_file, env_instance; PP_WINDOW_H 72 and PP_SIGNOFF_FIXED as build 211), the m1 run lock held. No launcher, no campaign record, no attempt, no Telegram, no ledger line; build 211's run folder and build 210's seal folder only read. PAID: $0.00 (stated first: the render path's one paid call is the ElevenLabs sign-off, 103 characters at $0.00 by the code's own voice rate, and the day's ledger is stopped anyway; the rest is Heimdall and the local GPU). The record: /home/ultron/pp_m1_out/r4_proof_20261211 (r4_proof.py, PLAN.json, PROOF*.json, render*.log, seed*.log, probe.log).
 - THE INPUTS: build 211's own source windows, transcripts and sign-off stem (byte-identical copies) were to sit in the new run's own cache folders, where the release itself reuses them, so that any difference would be R4's code.
 - THREE STARTS, ONE RENDER, ALL BEFORE ANY R4 CODE:
@@ -18,7 +18,7 @@ BLOCKED: BUILT AND RUNNING: the banker (tmux pipeline_pp_bank; free passes only 
 - TONIGHT'S RENDERS ARE NOT AFFECTED (free probes, 18:07-18:10 ET): a rename works in a fresh mount of the same scratch namespace, in the held run's own sources folder after a re-mount, and in the LAUNCHER's own render namespace (RUN /home/ultron/pp_m1_out/run, under the run lock; the probe folder removed; build 211's folder untouched). The fault is renaming into a live overlay mount from a second process, which only my seeder did; the launcher's renders never seed.
 - FOR THE EXECUTION OWNER'S DECISION: ONE corrected render (plain copies into place with no rename, or only the sign-off stem while the release fetches its own windows: today's fetch of Kqc2cptD07w matched 211's file size exactly), about 50 minutes, $0.00, tonight before 20:45 ET or tomorrow outside the attempts. I do not run it without your word.
 
-## WHY THE BANK MAKES NO LINE-UP, IN NUMBERS (the 17:50 ET order, item 2; free; written 18:15 ET; the full table: docs/m1/bank/WHY_NO_LINEUP_20261211.md)
+## WHY THE BANK MAKES NO LINE-UP, IN NUMBERS (the 17:50 ET order, item 2; free; written 18:11 ET; the full table: docs/m1/bank/WHY_NO_LINEUP_20261211.md)
 - 19 BANKED, none expired. 3 are build 211's (delivered: 2ad87158, 365a9543, 63d4eb7f); 1 dies within the hour (02c91d97 CNBC: time-sensitive words past 24 h at the render's clock).
 - OPENERS BANKED (4): 2ad87158 (Swan Bitcoin; delivered); 16c571e2 (Simply Bitcoin, 5.08 s, in the 48/72 h pool, story "Quantum and AI fear rattles Bitcoin"); 6a88cc67 (Simply Bitcoin, 5.36 s, 48/72 h, "Post-quantum upgrade sparks fork debate"); 6d661f9d (Simply Bitcoin, 11.74 s, 24/48/72 h, "Ledger security vulnerability affects Taproot"). Each passes the free rules as an opener and opens NO enumerated line-up at any window: its own story holds no two clips on two other channels that reach the 36.7 s floor with it (6a88cc67: at most 35.36 s, 1.34 s short; 6d661f9d: 27.7 s; 16c571e2: 12.86 s), and the cross-story relation ties no banked support to any of them.
 - SUPPORTS BANKED, per channel (window / story in the table): Bankless 4 (fddcc241, 7953b53f, 71c2b977 in every window; 365a9543 delivered); Simply Bitcoin 6 (the three openers; 2ffac6dd at 72 h only; 63d4eb7f delivered); Swan Bitcoin 2 (c1de0bd4 in no story of any window; 2ad87158 delivered); Natalie Brunell 2 (4e938cdd at 48/72 h; 2871d5b8 in no story); Bitcoin Mechanic 1 (08f43452); CoinTelegraph 1 (cb196074); CNBC 1 (02c91d97, dying); The Bitcoin Layer 1 (f6fb608c); Altcoin Daily 1 (d74a9a0b, in no story); TFTC 1 (7a8ea45f, in no story).
@@ -397,8 +397,8 @@ BLOCKED: BUILT AND RUNNING: the banker (tmux pipeline_pp_bank; free passes only 
   - at most 8 cuts; every step checked before it is paid (bank.Budget);
   - nothing paid while a launch holds the run lock;
   - its spend written into its own section of this file once an hour.
-## HANDOFF NOW (updated 18:20 ET 11 Dec; read this first)
-- STATE AT 18:20 ET:
+## HANDOFF NOW (updated 18:11 ET 11 Dec; read this first)
+- STATE AT 18:11 ET:
   - BUILT AND COMMITTED (pp-m1, local only): R1 the banker, R2 bank-first (no alternate needed on the bank route since
     44f4d9787), R3 our words and title fallbacks, R5 attempts 30 and the chain, R6 the stage clock, the approved-tag
     guard (inert: no approval tag exists).
