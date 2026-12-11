@@ -78,6 +78,12 @@ M = [
      "banker", "R1: the targets never asked first"),
     ("C4", "m1/tools/chain.py", "        if not ok:\n            t = clock() + timedelta(seconds=HOLD_S)",
      "        if False:\n            t = clock() + timedelta(seconds=HOLD_S)", "chain", "R5: an attempt spent on an empty pool"),
+    ("BO1", "m1/launch.py", '        if BANK_ONLY["on"] and not o.dry:', '        if False:', "route",
+     "14:30: a bank-only attempt walks"),
+    ("BO2", "m1/launch.py", '            ok, room, need = _room_to_finish(o, "editor", BANK_FINISH_USD)',
+     '            ok, room, need = _room_to_finish(o, "editor")', "route", "14:30: the bank route on the walk's rule G"),
+    ("WC1", "m1/writer.py", "    return chain if room is None or room >= CHEAP_FIRST_BELOW_USD else chain[::-1]",
+     "    return chain", "words", "14:30: the dear writer first at a low room"),
 ]
 
 
