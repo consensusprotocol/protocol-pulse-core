@@ -1,0 +1,216 @@
+#!/usr/bin/env python3
+"""THE BANK (the execution owner's order of 11 Dec 2026 03:00 ET, items 1 and 4), offline: every per-clip check on ONE
+clip, cheapest first, the clip stopped at its first refusal with nothing costlier asked; an opener refused as an opener
+still banked as a support when it is free to support; money checked before every paid step (NOT_ASKED, never a
+refusal); and ITEM 4: the readers that already read recorded verdicts take the bank's answers as evidence with nothing
+changed in them (fair_replay.evidence, episode.alone_answers, seal_manifest.recorded_caches). The checks' own
+functions are stubbed here (each is tested where it lives); what is tested is the bank's order and its record."""
+import json
+import os
+import sys
+import tempfile
+import unittest
+from datetime import datetime, timezone
+from unittest import mock
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(os.path.dirname(HERE))
+sys.path.insert(0, REPO)
+from m1.tools import bank as B  # noqa: E402
+from m1 import episode as EP  # noqa: E402
+from m1 import seal_manifest as SM  # noqa: E402
+from m1.tools import fair_replay as FR  # noqa: E402
+
+PK = SM.PK
+OPENER = {"moment_id": "aaaa1111", "video_id": "vidA", "start": 3.0, "end": 8.0, "text": "Nobody has cracked a key.",
+          "channel_name": "Simply Bitcoin", "published_at": "2026-12-11T02:58:00+00:00"}
+SUPPORT = {"moment_id": "bbbb2222", "video_id": "vidB", "start": 10.0, "end": 26.0, "text": "The code around it is weak.",
+           "channel_name": "Coin Bureau", "published_at": "2026-12-09T10:00:00+00:00"}
+
+
+class Money:
+    def __init__(self, stop_at=None):
+        self.stop_at, self.asked = stop_at, []
+
+    def why_not(self):
+        return "the bank's budget: spent" if self.stop_at is not None and len(self.asked) >= self.stop_at else None
+
+    def used(self):
+        return 0.0
+
+
+class Run:
+    """The seal Run's surface the bank uses, with no pool, router or lock behind it."""
+
+    def __init__(self, moments):
+        self.by_id = {m["moment_id"]: dict(m) for m in moments}
+        self.sources, self.ctx, self.router, self.work_dir = {}, None, object(), "/nonexistent"
+        self.caches = {"out_edge": None, "hook": None, "step_a": None, "visual": None}
+        self.tru, self.hk, self.exc, self.vcache, self.wv, self.wf = {}, {}, {}, {}, set(), set()
+        self.rec = {"lock": []}
+        self.free_why = {}
+
+    def free(self, m, role):
+        return self.free_why.get((m["moment_id"], role))
+
+    def lock(self, lineup):
+        self.rec["lock"].append({"lineup": [m["moment_id"] for m in lineup],
+                                 "segments": [{"verdict": "pass"} for _ in lineup]})
+        return {i: {"verdict": "pass"} for i in range(len(lineup))}, {"ok": True}
+
+    def recorded_visual(self, m):
+        return None
+
+
+class Calls:
+    """Every paid check stubbed; `calls` is the order they were asked in. answers: {check: value} overrides."""
+
+    def __init__(self, money, **answers):
+        self.calls, self.money, self.a = [], money, answers
+
+    def note(self, what):
+        self.calls.append(what)
+        self.money.asked.append(what)
+
+    def patches(self):
+        a = self.a
+
+        def truth_for(router, m, wd, cache):
+            self.note(("second listen", m["moment_id"]))
+            return a.get("truth", {"ok": True, "edges": {"cuttable": True}})
+
+        def oe_pool(router, ms, sources, ctx, cache_path=None, log=None, recover=True):
+            self.note(("out edge", ms[0]["moment_id"]))
+            return a.get("oe", ([ms[0]], {"complete": [ms[0]["moment_id"]]}))
+
+        def onset(m, sources, wd, cache):
+            return {"pass": True, "measured": True, "why": "quiet", "lead_ms": 200}
+
+        def ratings(router, ms, ctx, wv, wf, cache=None):
+            self.note(("hook bar", ms[0]["moment_id"]))
+            return {ms[0]["moment_id"]: {"rating": 4, "why": "stops the scroll"}}, None
+
+        def prescreen(router, ms, *x, **k):
+            self.note(("step A alone", ms[0]["moment_id"]))
+            return {ms[0]["moment_id"]: {"backend": "heimdall:qwen"}}, {ms[0]["moment_id"]: a.get("step_a", [])}, 0, 0
+
+        def visual_for(router, m, wd, cache):
+            self.note(("visual", m["moment_id"]))
+            return a.get("visual", {"measured": True, "flags": [], "formats": ["9x16", "16x9"]})
+
+        def exclusion(router, m, sources, cache):
+            self.note(("exclusion", m["moment_id"]))
+            return {"verdict": "keep", "measured": True, "backend": "heimdall:qwen"}
+        import out_edge as OE
+        import visual_pin as VP
+        return [mock.patch.object(PK, "truth_for", truth_for), mock.patch.object(PK, "lv2_settled", lambda t, v: t),
+                mock.patch.object(OE, "pool", oe_pool), mock.patch.object(PK, "hook_onset_for", onset),
+                mock.patch.object(PK, "hook_ratings", ratings),
+                mock.patch.object(PK, "hook_own", lambda m: {"passes": a.get("hook_passes", True), "rating": 4}),
+                mock.patch.object(PK, "can_open", lambda m: a.get("hook_passes", True)),
+                mock.patch.object(PK, "prescreen", prescreen), mock.patch.object(PK, "first_bounds", lambda r: {}),
+                mock.patch.object(VP, "visual_for", visual_for),
+                mock.patch.object(VP, "layout_block", lambda v: v.get("block")),
+                mock.patch.object(VP, "hook_block", lambda v: v.get("hook_block")),
+                mock.patch.object(PK, "exclusion_for", exclusion)]
+
+    def run(self, fn):
+        ps = self.patches()
+        for p in ps:
+            p.start()
+        try:
+            return fn()
+        finally:
+            for p in ps:
+                p.stop()
+
+
+def cands(*ms):
+    return [{"id": m["moment_id"], "spec": {"moment_id": m["moment_id"], "text": m["text"]},
+             "channel": m["channel_name"], "video": m["video_id"]} for m in ms]
+
+
+class TheOrder(unittest.TestCase):
+    def go(self, money=None, free_why=None, **answers):
+        money = money or Money()
+        run = Run([OPENER, SUPPORT])
+        run.free_why = free_why or {(SUPPORT["moment_id"], "hook"): "not eligible to open"}
+        c = Calls(money, **answers)
+        out, alive = c.run(lambda: B.bank(run, cands(OPENER, SUPPORT), money, lambda s: None, workers=1))
+        return out, c.calls, run
+
+    def test_every_check_cheapest_first_and_both_banked(self):
+        out, calls, _ = self.go()
+        self.assertEqual([w for w, mid in calls if mid == OPENER["moment_id"]],
+                         ["second listen", "out edge", "hook bar", "step A alone", "visual", "exclusion"])
+        self.assertEqual([w for w, mid in calls if mid == SUPPORT["moment_id"]],
+                         ["second listen", "out edge", "visual", "exclusion"])        # a support's step A: at assembly
+        self.assertEqual((out["0.0"]["status"], out["0.0"]["banked"]), ("PASS", ["clip", "hook"]))
+        self.assertEqual((out["1.0"]["status"], out["1.0"]["banked"]), ("PASS", ["clip"]))
+
+    def test_a_clip_stops_at_its_first_refusal_with_nothing_costlier_asked(self):
+        out, calls, _ = self.go(truth={"ok": True, "edges": {"cuttable": False, "out": {"why": "mid-word"}}})
+        self.assertEqual(calls, [("second listen", OPENER["moment_id"]), ("second listen", SUPPORT["moment_id"])])
+        self.assertEqual((out["0.0"]["status"], out["0.0"]["stage"]), ("FAIL", "the second listen"))
+
+    def test_an_opener_refused_at_the_hook_bar_is_still_banked_as_a_support(self):
+        out, calls, _ = self.go(hook_passes=False)
+        self.assertNotIn(("step A alone", OPENER["moment_id"]), calls)         # the opener's own costlier check: no
+        self.assertEqual((out["0.0"]["status"], out["0.0"]["banked"]), ("PASS", ["clip"]))
+        self.assertEqual(out["0.0"]["checks"]["opener"]["status"], "FAIL")
+
+    def test_an_opener_only_refused_at_step_a_stops_there(self):
+        free_why = {(OPENER["moment_id"], "clip"): "no topic", (SUPPORT["moment_id"], "hook"): "not eligible"}
+        out, calls, _ = self.go(free_why=free_why, step_a=["HYPOTHETICAL"])
+        self.assertNotIn(("visual", OPENER["moment_id"]), calls)
+        self.assertEqual((out["0.0"]["status"], out["0.0"]["stage"]), ("FAIL", "step A, first family"))
+
+    def test_a_layout_block_refuses_every_role(self):
+        out, _, _ = self.go(visual={"measured": True, "block": "ruling 93: a banner", "formats": ["9x16", "16x9"]})
+        self.assertEqual((out["0.0"]["status"], out["0.0"]["stage"], out["0.0"]["banked"]),
+                         ("FAIL", "the visual check", []))
+
+    def test_money_stops_before_a_paid_step_never_a_refusal(self):
+        out, calls, _ = self.go(money=Money(stop_at=3))
+        self.assertEqual(len(calls), 3)
+        self.assertIn("NOT_ASKED", {out["0.0"]["status"], out["1.0"]["status"]})
+        self.assertTrue(all(x["status"] in ("NOT_ASKED", "PASS", None) or x["stage"] != "the bank" for x in out.values()))
+
+    def test_free_rules_in_both_roles_ask_nothing(self):
+        free_why = {(m["moment_id"], r): "the pool's rules" for m in (OPENER, SUPPORT) for r in ("hook", "clip")}
+        out, calls, _ = self.go(free_why=free_why)
+        self.assertEqual(calls, [])
+        self.assertEqual({x["stage"] for x in out.values()}, {"free rules"})
+
+
+class TheReadersTakeTheBanksAnswers(unittest.TestCase):
+    """ITEM 4: confirmed, nothing changed in the readers."""
+
+    def test_evidence_alone_answers_and_recorded_caches(self):
+        run = Run([OPENER, SUPPORT])
+        run.free_why = {(SUPPORT["moment_id"], "hook"): "not eligible to open"}
+        money = Money()
+        out, alive = Calls(money).run(lambda: B.bank(run, cands(OPENER, SUPPORT), money, lambda s: None, workers=1))
+        with tempfile.TemporaryDirectory() as root:
+            d = os.path.join(root, "screen_20261211T080000Z")
+            os.makedirs(d)
+            run.rec["candidates"] = out                     # exactly as bank.main writes it
+            with open(os.path.join(d, "M1_RECORD.json"), "w") as f:
+                json.dump({"kind": "bank", "run": run.rec}, f, default=str)
+            key = "aaaa1111:3.000-8.000:v:x"
+            with open(os.path.join(d, "VISUAL_CACHE.json"), "w") as f:
+                json.dump({key: {"measured": True, "flags": []}}, f)
+            ev = FR.evidence(root)
+            for cut in (OPENER["moment_id"], SUPPORT["moment_id"]):
+                for check in ("lock", "cuttable", "out_edge", "visual", "exclusion"):
+                    self.assertEqual([r["verdict"] for r in ev[cut][check]], ["PASS"], (cut, check))
+            self.assertEqual([r["verdict"] for r in ev[OPENER["moment_id"]]["hook"]], ["PASS"])
+            self.assertEqual([(r["verdict"], r["after"]) for r in ev[OPENER["moment_id"]]["step_a"]], [("PASS", None)])
+            self.assertNotIn("step_a", ev[SUPPORT["moment_id"]])              # never asked alone here
+            self.assertEqual(EP.alone_answers(root)[OPENER["moment_id"]]["passed"], ["screen_20261211T080000Z"])
+            later = datetime(2026, 12, 11, 9, 0, tzinfo=timezone.utc)
+            self.assertIn(key, SM.recorded_caches(root, "visual", later))
+
+
+if __name__ == "__main__":
+    unittest.main()
