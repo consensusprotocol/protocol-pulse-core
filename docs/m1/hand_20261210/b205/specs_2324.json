@@ -1,0 +1,54 @@
+{
+ "b281a3dc14db002a8ebb": {
+  "moment_id": "01b49dac86cc4b27545e",
+  "k": [
+   8,
+   8
+  ],
+  "text": "The journal told readers that Bitcoin's defenses had been breached without showing a single Bitcoin key that anyone had cracked."
+ },
+ "0f4aec2e6561d78641f1": {
+  "moment_id": "0f4aec2e6561d78641f1",
+  "text": "From all we can see as Bitcoiners, Bitcoin is safe. You can't crack Bitcoin."
+ },
+ "dda8c68dc00bd4fe6de6": {
+  "moment_id": "dda8c68dc00bd4fe6de6",
+  "text": "The threat of AI is way larger for it cracking a wallet or an exchange or something like that than it cracking the Bitcoin network."
+ },
+ "a2e4b2730c8b986a60d0": {
+  "moment_id": "0179ffcb787a1e76c913",
+  "k": [
+   13,
+   15
+  ],
+  "text": "Each bit is a doubling, right? For those who aren't math, people, like, it is, each bit is an appreciable amount of security you are gaining if you're dealing with someone with a bunch of resources. But if it costs $20 million to run the attack to crack your key, then you can hold 10 Bitcoin in your address and you're fine, right?"
+ },
+ "51f80353a29f73001307": {
+  "moment_id": "51f80353a29f73001307",
+  "text": "AI doesn't need to crack Bitcoin's cryptography to steal billions of dollars worth of crypto, because there's plenty of vulnerable code out there already. A lesson the crypto industry keeps learning on an almost daily basis."
+ },
+ "49891e12c6c45a7bb1ec": {
+  "moment_id": "77d968d70e906e55d268",
+  "k": [
+   6,
+   9
+  ],
+  "text": "Like all of Bitcoin, all of cryptography is based on the fact that... Verifying something is quick. Creating a proof is quick. Signing is quick. But like breaking the other direction from public to private takes a lot of work."
+ },
+ "7a8ea45f2404ed4394bc": {
+  "moment_id": "7a8ea45f2404ed4394bc",
+  "text": "Everybody's being forced to act swiftly without taking the time to zoom out and really calibrate and discern what's going on. And in Bitcoin, you never want to rush, rush things."
+ },
+ "6e3db2498923d111ee92": {
+  "moment_id": "b6375245bc3348ca4f1b",
+  "k": [
+   12,
+   16
+  ],
+  "text": "The only difference is the price. Bitcoin is just as secure. It is just as popular in terms of holders. It is just as successful. It continues to produce block after block after block of transactions."
+ },
+ "2ffac6dd1f9de1dd381f": {
+  "moment_id": "2ffac6dd1f9de1dd381f",
+  "text": "Even from the NSA debrief, we learned that this isn't an imminent threat, that there is no threat to Bitcoin tomorrow. It's in a few years."
+ }
+}

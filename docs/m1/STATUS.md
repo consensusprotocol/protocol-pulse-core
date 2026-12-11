@@ -1,4 +1,36 @@
-FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used); build 202 (episode 1, attempt 13, the cross-story line-ups on) ended EDITORIAL ABSTENTION at 23:13 ET (the editor declined the one line-up that survived the screen, at 72 h), $0.8038 in the run, the day $1.2414 of $5.00; build 204, the owner's hand route, ended EDITORIAL ABSTENTION at 21:59 ET; nothing delivered tonight; the hand route's next choice is read from the records first, free (written 23:25 ET); the D20261209 ledger stays STOPPED (only the owner clears it)
+FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used); build 202 (episode 1, attempt 13, the cross-story line-ups on) ended EDITORIAL ABSTENTION at 23:13 ET (the editor declined the one line-up that survived the screen, at 72 h), $0.8038 in the run; build 204, the owner's hand route, ended EDITORIAL ABSTENTION at 21:59 ET; the hand route's third choice stopped at the paid hook bar at 23:36 ET (none of its three openers passes), no seal; nothing launches tonight (written 23:38 ET): the pool has had no new moment since 20:16 ET; the day $1.2553 of $5.00; the D20261209 ledger stays STOPPED (only the owner clears it)
+## THE HAND ROUTE'S THIRD CHOICE: STOPPED AT THE HOOK BAR, NO SEAL (23:24-23:37 ET; written 23:38 ET)
+- WHY IT WAS TRIED: the owner's order of 07:50 ET lets the hand route "choose again from what the refusals taught, as
+  long as the spend rule allows". Build 202's screens had just passed, in the 72 h window, an opener the evening's 48 h
+  hand window never held: Swan Bitcoin b281a3dc ('The journal told readers that Bitcoin's defenses had been breached
+  without showing a single Bitcoin key that anyone had cracked.'): the lock, step A alone, the second listen, the out
+  edge and the visual check all PASS on record. Only the hook bar was unknown (the screen does not ask it).
+- THE CHOICE (free): the pool read again at 23:24 ET (/home/ultron/pp_m1_out/inputs/hand_20261210/pool_72_2324.json):
+  719 moments, the same as at 20:16 ET; its newest video was published 10 Dec 12:30 ET. The line-up: Swan b281a3dc (no
+  key has been cracked) -> What Bitcoin Did a2e4b273 (cracking a key would cost about $20 million, so a holder of 10
+  bitcoin is fine) -> Coin Bureau 51f80353 (billions are stolen through vulnerable code, not broken cryptography):
+  41.20 s of clips, above the 36.7 s a closing line needs (the correction in build 202's section below). It is 202's
+  survivor in a new order (the claim, then the cost of cracking, then the real risk), which answers the editor's
+  objection that it had no through-line. Both supports pass step A alone and every other per-clip check on record.
+- THE MONEY: rule G for the hand route needs $1.20 of room (a seal and the render). Under the evening's $2.10 split
+  (made so build 202 kept its share; 202 has ended) the room was $0.8586. The pre-check ran under $2.55: the day's
+  $5.00 less the $2.45 G keeps for one more autonomous episode on this spend day.
+- THE HOOK BAR, PAID FIRST (23:35 ET, $0.0139; hooks_first.py, the seal's own call and bar, at the 72 h window):
+  b281a3dc scroll/alone/setup 2/4/4: FAILS ("scroll 2 < 3"); its opener alternates Simply Bitcoin
+  0f4aec2e ('From all we can see as Bitcoiners, Bitcoin is safe. You can't crack Bitcoin.') 2/4/3: FAILS, and
+  Anthony Pompliano dda8c68d ('The threat of AI is way larger for it cracking a wallet or an exchange or something like
+  that than it cracking the Bitcoin network.') 3/2/4: FAILS. (A first run at stage_env.sh's fixed 48 h window
+  resolved none of the three and paid nothing.) Records: docs/m1/hand_20261210/b205/.
+- DECIDED: no third hand launch. On tonight's stories, the openers that could carry a point a stranger follows have now
+  been rated or refused on record. The only one that passed the hook bar (Swan 2ad87158, 3/4/3) is refused by step A
+  alone. The rest fail the hook bar: b281a3dc, 0f4aec2e and dda8c68d tonight; 0dfa1780, be2cb4cb, Bankless 365a9543,
+  Simply Bitcoin 8bd34ba1, Swan c1de0bd4 and What Bitcoin Did a2e4b273 on record. Or they sit on channels whose 9:16 crop fails on record: the
+  GameStop story's openers are all Scott Melker, Yahoo Finance and Bitcoin Magazine. A seal on a known hook-bar failure
+  would only buy a refusal.
+- NEXT: nothing launches tonight. The hand route and the next autonomous attempt (14 of 15) both wait for new material.
+  Between 20:16 and 23:24 ET the pool gained 5 ledger rows and no moment, and build 202's 12 h and 24 h windows held no
+  line-up. Ingestion is another session's; its configuration is untouched.
+
 ## BUILD 202: EDITORIAL ABSTENTION (22:05:17-23:13:34 ET; written 23:25 ET)
 - Episode 1, attempt 13 of 15, on pp-m1 921a0b401 with the cross-story line-ups on (the execution owner, 10 Dec 10:40
   ET), under --ceiling-usd 5.00 and --deadline-s 12600; 67.9 min; the launcher restored itself, production as before;
@@ -30,10 +62,9 @@ FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used);
   204 (both fell at the opener slot first). This is the open question (d) of 02:12 ET below, still unanswered; nothing
   in the seal is changed. A hand line-up therefore needs at least 36.7 s of clips, with a closing line long enough to
   reach 60 s and short enough to stay under 70 s.
-- NEXT: the hand route chooses again only if the records give a line-up of at least 36.7 s of clips, on an opener the
-  checks already passed, that makes one clear point (the owner's order of 07:50 ET: "choose again from what the
-  refusals taught, as long as the spend rule allows"); a fresh pool read (free) is running. No autonomous relaunch on
-  the material 202 has just screened: the 12 h and 24 h windows held no line-up tonight.
+- NEXT (as written at 23:25 ET): the hand route would choose again only on a line-up of at least 36.7 s of clips, on an
+  opener the checks already passed, making one clear point; no autonomous relaunch on the material 202 had just
+  screened. What came of it: the section above (stopped at the hook bar, no seal).
 
 ## BUILD 204: EDITORIAL ABSTENTION (21:19:58-21:59:46 ET; written 22:04 ET)
 - Nothing delivered. Both manifests sealed nothing: HARD_REJECTED at clips after the owner's two replacement rounds

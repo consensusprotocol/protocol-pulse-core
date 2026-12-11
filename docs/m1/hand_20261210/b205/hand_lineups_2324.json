@@ -1,0 +1,165 @@
+{
+ "clock": "2026-12-11T04:24:47.030802+00:00",
+ "window_h": 72.0,
+ "tail_s": 14.3,
+ "stories": {
+  "S-4bf4c777e20a485fb6b9-1": {
+   "headline": "Bitcoin cryptography under AI and quantum threat",
+   "playable": [
+    {
+     "id": "b281a3dc14db002a8ebb",
+     "source": "01b49dac86cc4b27545e",
+     "channel": "Swan Bitcoin",
+     "video": "L9LvsoAdp6w",
+     "start": 74.179,
+     "end": 81.459,
+     "age_h": 54.5,
+     "s": 7.28,
+     "text": "The journal told readers that Bitcoin's defenses had been breached without showing a single Bitcoin key that anyone had cracked.",
+     "spec": {
+      "moment_id": "01b49dac86cc4b27545e",
+      "k": [
+       8,
+       8
+      ],
+      "text": "The journal told readers that Bitcoin's defenses had been breached without showing a single Bitcoin key that anyone had cracked."
+     }
+    },
+    {
+     "id": "0f4aec2e6561d78641f1",
+     "source": "0f4aec2e6561d78641f1",
+     "channel": "Simply Bitcoin",
+     "video": "uJzmtGeMXzM",
+     "start": 877.329,
+     "end": 882.129,
+     "age_h": 58.7,
+     "s": 4.8,
+     "text": "From all we can see as Bitcoiners, Bitcoin is safe. You can't crack Bitcoin.",
+     "spec": {
+      "moment_id": "0f4aec2e6561d78641f1",
+      "text": "From all we can see as Bitcoiners, Bitcoin is safe. You can't crack Bitcoin."
+     }
+    },
+    {
+     "id": "dda8c68dc00bd4fe6de6",
+     "source": "dda8c68dc00bd4fe6de6",
+     "channel": "Anthony Pompliano",
+     "video": "y1a3_sic0tU",
+     "start": 1193.554,
+     "end": 1200.714,
+     "age_h": 54.4,
+     "s": 7.16,
+     "text": "The threat of AI is way larger for it cracking a wallet or an exchange or something like that than it cracking the Bitcoin network.",
+     "spec": {
+      "moment_id": "dda8c68dc00bd4fe6de6",
+      "text": "The threat of AI is way larger for it cracking a wallet or an exchange or something like that than it cracking the Bitcoin network."
+     }
+    },
+    {
+     "id": "a2e4b2730c8b986a60d0",
+     "source": "0179ffcb787a1e76c913",
+     "channel": "What Bitcoin Did",
+     "video": "oR7q_AmvFq4",
+     "start": 519.898,
+     "end": 538.718,
+     "age_h": 60.3,
+     "s": 18.82,
+     "text": "Each bit is a doubling, right? For those who aren't math, people, like, it is, each bit is an appreciable amount of security you are gaining if you're dealing with someone with a bunch of resources. But if it costs $20 million to run the attack to crack your key, then you can hold 10 Bitcoin in your address and you're fine, right?",
+     "spec": {
+      "moment_id": "0179ffcb787a1e76c913",
+      "k": [
+       13,
+       15
+      ],
+      "text": "Each bit is a doubling, right? For those who aren't math, people, like, it is, each bit is an appreciable amount of security you are gaining if you're dealing with someone with a bunch of resources. But if it costs $20 million to run the attack to crack your key, then you can hold 10 Bitcoin in your address and you're fine, right?"
+     }
+    },
+    {
+     "id": "51f80353a29f73001307",
+     "source": "51f80353a29f73001307",
+     "channel": "Coin Bureau",
+     "video": "IGEM3SCdpUI",
+     "start": 856.534,
+     "end": 871.634,
+     "age_h": 62.4,
+     "s": 15.1,
+     "text": "AI doesn't need to crack Bitcoin's cryptography to steal billions of dollars worth of crypto, because there's plenty of vulnerable code out there already. A lesson the crypto industry keeps learning on an almost daily basis.",
+     "spec": {
+      "moment_id": "51f80353a29f73001307",
+      "text": "AI doesn't need to crack Bitcoin's cryptography to steal billions of dollars worth of crypto, because there's plenty of vulnerable code out there already. A lesson the crypto industry keeps learning on an almost daily basis."
+     }
+    },
+    {
+     "id": "49891e12c6c45a7bb1ec",
+     "source": "77d968d70e906e55d268",
+     "channel": "TFTC",
+     "video": "1iR3x5LFGKY",
+     "start": 578.556,
+     "end": 596.106,
+     "age_h": 61.4,
+     "s": 17.55,
+     "text": "Like all of Bitcoin, all of cryptography is based on the fact that... Verifying something is quick. Creating a proof is quick. Signing is quick. But like breaking the other direction from public to private takes a lot of work.",
+     "spec": {
+      "moment_id": "77d968d70e906e55d268",
+      "k": [
+       6,
+       9
+      ],
+      "text": "Like all of Bitcoin, all of cryptography is based on the fact that... Verifying something is quick. Creating a proof is quick. Signing is quick. But like breaking the other direction from public to private takes a lot of work."
+     }
+    },
+    {
+     "id": "7a8ea45f2404ed4394bc",
+     "source": "7a8ea45f2404ed4394bc",
+     "channel": "TFTC",
+     "video": "Bxy2JaV5SRw",
+     "start": 159.592,
+     "end": 173.792,
+     "age_h": 37.4,
+     "s": 14.2,
+     "text": "Everybody's being forced to act swiftly without taking the time to zoom out and really calibrate and discern what's going on. And in Bitcoin, you never want to rush, rush things.",
+     "spec": {
+      "moment_id": "7a8ea45f2404ed4394bc",
+      "text": "Everybody's being forced to act swiftly without taking the time to zoom out and really calibrate and discern what's going on. And in Bitcoin, you never want to rush, rush things."
+     }
+    },
+    {
+     "id": "6e3db2498923d111ee92",
+     "source": "b6375245bc3348ca4f1b",
+     "channel": "Anthony Pompliano",
+     "video": "y1a3_sic0tU",
+     "start": 324.504,
+     "end": 337.734,
+     "age_h": 54.4,
+     "s": 13.23,
+     "text": "The only difference is the price. Bitcoin is just as secure. It is just as popular in terms of holders. It is just as successful. It continues to produce block after block after block of transactions.",
+     "spec": {
+      "moment_id": "b6375245bc3348ca4f1b",
+      "k": [
+       12,
+       16
+      ],
+      "text": "The only difference is the price. Bitcoin is just as secure. It is just as popular in terms of holders. It is just as successful. It continues to produce block after block after block of transactions."
+     }
+    },
+    {
+     "id": "2ffac6dd1f9de1dd381f",
+     "source": "2ffac6dd1f9de1dd381f",
+     "channel": "Simply Bitcoin",
+     "video": "EBP-lyQUSTk",
+     "start": 197.657,
+     "end": 206.917,
+     "age_h": 34.5,
+     "s": 9.26,
+     "text": "Even from the NSA debrief, we learned that this isn't an imminent threat, that there is no threat to Bitcoin tomorrow. It's in a few years.",
+     "spec": {
+      "moment_id": "2ffac6dd1f9de1dd381f",
+      "text": "Even from the NSA debrief, we learned that this isn't an imminent threat, that there is no threat to Bitcoin tomorrow. It's in a few years."
+     }
+    }
+   ],
+   "note": "THE HAND ROUTE (10 Dec 2026): the session's hand choice across the whole pool; the cuts' own stories: see the manifest's why"
+  }
+ },
+ "lineups": []
+}

@@ -1,0 +1,80 @@
+[
+ {
+  "id": "b281a3dc14db002a8ebb",
+  "text": "The journal told readers that Bitcoin's defenses had been breached without showing a single Bitcoin key that anyone had cracked.",
+  "rating": {
+   "scroll": 2,
+   "alone": 4,
+   "setup": 4,
+   "rating": 2,
+   "why": "first words not compelling to stop scroll",
+   "backend": "xai:grok-4.20-0309-reasoning",
+   "rule": "the lowest of scroll / alone, cached (ruling 61); 'sets up what follows' is judged at the hook -> clip_01 join",
+   "cached": false,
+   "replayed": false
+  },
+  "own": {
+   "scroll": 2,
+   "alone": 4,
+   "setup": 4,
+   "rating": 2,
+   "passes": false,
+   "short": "scroll 2 < 3",
+   "bar": "the calibrated hook bar (ruling 115): scroll >= 3, alone >= 4, setup >= 3, on xai:grok-4.20-0309-reasoning asked alone at seed 7 (calibration 6978392df37e)",
+   "source": "the hook's cached own-job rating (ruling 61), on the calibrated bar (ruling 115)",
+   "rule": "the lowest of scroll / alone, cached (ruling 61); 'sets up what follows' is judged at the hook -> clip_01 join"
+  }
+ },
+ {
+  "id": "0f4aec2e6561d78641f1",
+  "text": "From all we can see as Bitcoiners, Bitcoin is safe. You can't crack Bitcoin.",
+  "rating": {
+   "scroll": 2,
+   "alone": 4,
+   "setup": 3,
+   "rating": 2,
+   "why": "first 2-3s too generic to stop scroll",
+   "backend": "xai:grok-4.20-0309-reasoning",
+   "rule": "the lowest of scroll / alone, cached (ruling 61); 'sets up what follows' is judged at the hook -> clip_01 join",
+   "cached": false,
+   "replayed": false
+  },
+  "own": {
+   "scroll": 2,
+   "alone": 4,
+   "setup": 3,
+   "rating": 2,
+   "passes": false,
+   "short": "scroll 2 < 3",
+   "bar": "the calibrated hook bar (ruling 115): scroll >= 3, alone >= 4, setup >= 3, on xai:grok-4.20-0309-reasoning asked alone at seed 7 (calibration 6978392df37e)",
+   "source": "the hook's cached own-job rating (ruling 61), on the calibrated bar (ruling 115)",
+   "rule": "the lowest of scroll / alone, cached (ruling 61); 'sets up what follows' is judged at the hook -> clip_01 join"
+  }
+ },
+ {
+  "id": "dda8c68dc00bd4fe6de6",
+  "text": "The threat of AI is way larger for it cracking a wallet or an exchange or something like that than it cracking the Bitcoin network.",
+  "rating": {
+   "scroll": 3,
+   "alone": 2,
+   "setup": 4,
+   "rating": 2,
+   "why": "jumps into specific claim without context",
+   "backend": "xai:grok-4.20-0309-reasoning",
+   "rule": "the lowest of scroll / alone, cached (ruling 61); 'sets up what follows' is judged at the hook -> clip_01 join",
+   "cached": false,
+   "replayed": false
+  },
+  "own": {
+   "scroll": 3,
+   "alone": 2,
+   "setup": 4,
+   "rating": 2,
+   "passes": false,
+   "short": "alone 2 < 4",
+   "bar": "the calibrated hook bar (ruling 115): scroll >= 3, alone >= 4, setup >= 3, on xai:grok-4.20-0309-reasoning asked alone at seed 7 (calibration 6978392df37e)",
+   "source": "the hook's cached own-job rating (ruling 61), on the calibrated bar (ruling 115)",
+   "rule": "the lowest of scroll / alone, cached (ruling 61); 'sets up what follows' is judged at the hook -> clip_01 join"
+  }
+ }
+]
