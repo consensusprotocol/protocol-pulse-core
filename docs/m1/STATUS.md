@@ -1,4 +1,31 @@
-FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used); build 205, the owner's hand route (not counted toward the three), launches right after this commit (written 02:02 ET): Swan 2ad87158 -> TFTC 7a8ea45f -> Altcoin Daily 1f90addd (42.65 s), reserve Swan -> Altcoin Daily -> Bankless 365a9543 (39.97 s), with the owner's rulings A, B, C in force, under --ceiling-usd 5.00 (room $3.52; the hand route's rule G needs $1.20); the day $1.4800 of $5.00; the D20261209 ledger stays STOPPED (only the owner clears it)
+FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used); build 205, the owner's hand route, ended EDITORIAL ABSTENTION at 02:17 ET (main refused at the blind verdict, reserve at the clips), nothing delivered, $0.3073 in the run; its opener Swan 2ad87158 passed EVERY opener check (step A by the owner's ruling A), the first since 2 Dec; a third hand choice is being read from what the refusals taught (free first, written 02:17 ET); the day $1.7873 of $5.00; the D20261209 ledger stays STOPPED (only the owner clears it)
+## BUILD 205: EDITORIAL ABSTENTION (02:02:49-02:17:03 ET; written 02:17 ET)
+- Nothing delivered; Telegram START 70693, END 70694; 13.8 min; the launcher restored itself, production as before.
+  Records: seal_20261211T070301Z (the main), seal_20261211T071119Z (the reserve), episodes/hand_b205_20261211T070250Z.
+- THE OPENER PASSED EVERY OPENER CHECK, in both seals: Swan 2ad87158.
+  - The lock, and step A judged alone, PASS BY THE OWNER'S RULING A (its 'your'/'yours' and the freeze debate around it).
+  - CUTTABLE, the out edge, the exclusion check and the 9:16 visual check.
+  - The hook bar, 3/4/3; and step A's second family.
+  - No opener had passed all of them since 2 Dec.
+- THE MAIN (Swan -> TFTC 7a8ea45f -> Altcoin Daily 1f90addd): refused at the blind verdict.
+  - TFTC 7a8ea45f failed step A after the opener (RETRACTION, as once before after Simply Bitcoin 2ffac6dd).
+  - The new Altcoin Daily 1f90addd was not CUTTABLE.
+  - Round 1 (Bankless 365a9543 -> What Bitcoin Did a2e4b273): every per-clip check PASSED, but the blind check could not
+    follow the join.
+  - Round 2 (-> Coin Bureau 51f80353): rated 1. HARD_REJECTED at medley.
+- THE RESERVE (Swan -> Altcoin Daily 1f90addd -> Bankless 365a9543): refused at the clips.
+  - 1f90addd was not CUTTABLE again.
+  - What Bitcoin Did a2e4b273 passed its checks; the blind verdict rated it under 3 there.
+  - TFTC 49891e12 was not CUTTABLE. HARD_REJECTED at clips.
+- WHAT IT TAUGHT, for the choice that follows:
+  - The opener holds.
+  - Bankless 365a9543 passes every per-clip check after it.
+  - The third clip must carry the same point, optional protection with no deadline: the cost-of-cracking and
+    vulnerable-code clips do not.
+  - Neither new Altcoin Daily cut nor TFTC 49891e12 is cuttable.
+- THE MONEY: $0.3073 in the run ($0.0570 before it); the day $1.7873 of $5.00; room $3.2127. An abstention: the campaign is
+  not stopped.
+
 ## BUILD 205, THE OWNER'S HAND ROUTE, ON THE FIRST FRESH MATERIAL (written 02:02 ET)
 - WHY NOW: the execution owner's order of 11 Dec 01:05 ET, step (2): rulings A, B and C are proven; the pool has held
   material newer than the 20:16 ET read since 01:40 ET (the free probe). Step (1), the hook bar on the fresh openers, is
