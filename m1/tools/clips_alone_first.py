@@ -15,7 +15,11 @@ from m1 import seal_manifest as SM
 import proof_ledger as PLD
 now = datetime.now(timezone.utc)
 ctx = E.Context(now, PS.REG, ledger=PS.ledger_entries())
-rows, _ = LB.rows(datetime.fromisoformat("2026-11-13T03:01:09+00:00"), now, horizon_h=48, expiry_h=48)
+import package_pin as PPN
+W = PPN.window_h()                       # the run's own window (PP_WINDOW_H), as the seal reads the pool (was a fixed
+#   48 h: a clip of a 72 h hand line-up older than 48 h did not resolve, 11 Dec 2026)
+rows, _ = LB.rows(datetime.fromisoformat("2026-11-13T03:01:09+00:00"), now, horizon_h=W,
+                  expiry_h=W if W != PPN.WINDOW_H else None)
 wp, wpr = LB.word_pass_index(LB.WORD_PASS)
 moments, sources, _ = LB.build_inputs(rows, ctx, log=lambda *_: None, word_pass=wp, ledger_store=os.path.join(LB.INGEST_ROOT, "data", "editorial"), word_pass_refused=wpr.get("refused") or [])
 by = {m["moment_id"]: m for m in moments}
@@ -42,6 +46,11 @@ print(f"ledger {L}: spent ${SC.spent(d0):.6f}, cap ${SC.cap_usd():.2f}", flush=T
 out = []
 for name, ids in CANDS:
     segs = [seg[i] for i in ids]
+    bad = [f"{i}: {s_}" for i, s_ in zip(ids, segs) if not isinstance(s_, dict)]
+    if bad:                                  # a cut that does not resolve at the window: said, never asked
+        print(f"=== candidate {name}: NOT ASKED: {bad}", flush=True)
+        out.append({"candidate": name, "ids": ids, "passes": False, "error": bad})
+        continue
     ok, med = PK.medley(router, segs, ctx, {"anthropic"}, writer_family={"claude"})
     v = {k: med.get(k) for k in ("through_line", "clips", "joins", "flagged", "backend", "measured", "bar", "floors",
                                  "cached", "replayed", "error")}
