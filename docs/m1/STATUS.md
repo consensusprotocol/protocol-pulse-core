@@ -1,4 +1,4 @@
-BLOCKED: attempt 14 (right after 21:10 ET) runs ONLY on the new bank-first route (the execution owner, 13:00 ET), which is being built: R1 the banker committed (685632e44), R2 bank-first and R3 our words in tests, R5 the chain written; if R1-R3 are not built and tested by 21:10 ET it is HELD; the word pass is repaired on Ultron (worker restarted 12:51 ET through its own yt-dlp shim, 223 refused rows re-queued: 218 sentence-ready rows since, 0 failed), but the episode's short list is still empty at 12/24 h (every line-up holds a refused clip); build 211 APPROVED by the owner (12:54 ET); acceptance 0 of 3, 13 of 30 attempts used; the day $3.2891 of $5.00
+BLOCKED: attempt 14 (build 214) starts right after 21:10 ET on the bank-first route through the chain, which HOLDS while neither short list holds a line-up (the 12:45 ET rule): at 14:10 ET the bank makes no line-up at any window and every 24/48 h line-up holds a clip refused on record; the banker (restarted 14:13 ET) now banks the never-asked clips of the 9 line-ups at 72 h that can become entirely banked, paid from 21:10 ET (today's room is at its $1.20 floor); 211b refused by the seal's free rules: its clips are delivered (a revision needs the execution owner's word); R1-R3, R5, R6 committed and tested (30 of 30 mutations); acceptance 0 of 3, 13 of 30; the day $3.6313 of $5.00
 <!-- BANKER:BEGIN (m1/tools/banker.py rewrites this section once an hour: the execution owner's order of 11 Dec 2026 12:55 ET, R1) -->
 ## THE BANKER (R1: m1/tools/banker.py in tmux pipeline_pp_bank; this section written 13:44 ET)
 - THE MONEY, spend day D20261210: the bank $0.0000 of its $0.45, keeping $1.20 of the day's room (the rest of spend day D20261210 (to 21:10 ET 11 Dec): the execution owner's 11:15 and 12:45 ET orders, at most $0.45 for the bank, $1.20 of the room kept (granted at 11:15 ET: the bank's spend counts from then; runs 1-6b before it were the 03:00 ET order's)).
@@ -159,12 +159,60 @@ BLOCKED: attempt 14 (right after 21:10 ET) runs ONLY on the new bank-first route
 - The writer's titles: "An Optional Quantum Upgrade for Bitcoin" / "Bitcoin Quantum Protection Without Forced Upgrades". Not used for 211b: build 211's approved title and
   caption stay.
 
+## BUILD 213 (211b): REFUSED BY THE SEAL'S FREE RULES, NOTHING PAID (13:58-13:59 ET); A QUESTION FOR THE EXECUTION OWNER
+- The seal (b213-20261211T185804Z-m1): HARD_REJECTED at the free rules, before any paid step ($0.0000). The hook,
+  clip_01 and clip_02 each fail "the pool's rules: delivered (or overlaps a delivered moment)".
+- Telegram 70724 (start) and 70725 (end).
+- WHY: build 211 delivered these three clips. The pool never offers a delivered clip again, and a new seal reads the
+  pool's rules. 186b, the one revision so far, was a render of 186's own sealed pin (--revise-of, no new seal); its
+  words did not change.
+- A 211b WITH A CLOSING LINE NEEDS A NEW SEAL OF DELIVERED CLIPS. That is a rule decision, so I have not worked around
+  it. The narrow way, if you rule it:
+  - the seal of a REVISION of delivered build 211 exempts 211's own three clips (and nothing else) from "delivered";
+  - every other check stays as it is, labelled a revision of 211, the hand route, not counted.
+- The closing lines are ready: the two that passed the value check on this line-up (R3's proof above). Their value
+  verdicts are on record, so the seal would reuse them.
+
+## THE BANK ROUTE TONIGHT, MEASURED (free; written 14:15 ET)
+- The bank holds 13 live clips (3 openers). Build 211's three are spent: delivered.
+- On the 13:00 ET enumeration:
+  - 24 h and 48 h: 174 and 182 line-ups, and every one holds a clip refused on record, so none can ever be made only
+    of banked clips;
+  - 72 h: 7,796 line-ups, 294 of them hold no refused clip;
+  - 9 line-ups across 13 never-asked clips can become ENTIRELY banked, once their channels are not ones the bank
+    skips (Simply Bitcoin openers 01e8e420, 97dbf326, 1c50c668; Digital Asset News d92f5af4; Anthony Pompliano
+    c9e69c90, 0e6580bc, e3307e52; ...).
+- So the banker now asks those first (m1/tools/bank_targets.py, a108eb263). The fresh order applies only when no
+  line-up can become whole.
+- TODAY'S MONEY IS SPENT DOWN TO ITS FLOOR: the banker's passes 1-3 spent $0.1963 and $0.0350, then the room $1.3687
+  stood at the $1.20 kept, so pass 3 paid nothing. The targets are paid from 21:10 ET, the new day's $1.20.
+- THE CHAIN WILL NOT SPEND ATTEMPT 14 ON AN EMPTY POOL (a108eb263):
+  - before each launch it runs the episode's own enumeration and both short lists at every window, the bank route's
+    and the walk's;
+  - when both are empty everywhere it HOLDS and looks again after the banker's next pass, launching the moment either
+    holds a line-up.
+
+## BUILD 212 (211b's first launch): REFUSED AT START, MY ERROR (13:33-13:44 ET; nothing started, $0.0000)
+- It waited for the run lock while the banker's first pass ran. The launch's preconditions are checked AFTER that wait,
+  and in the meantime I had edited m1/launch.py (R6's stage clock) and tests/m1/test_m1_bank_route.py, uncommitted.
+  So "pp-m1's m1/ clean and committed" and "pp-pathc clean and committed" FAILED, and it was REFUSED before
+  anything started.
+- What it left:
+  - the hand attempt file ATTEMPT_2026-12-10.hand.212.json;
+  - Telegram 70722 (start) and 70723 (end: refused at start);
+  - CAMPAIGN.json: build 212 INDETERMINATE at "start". A second failure at that stage in a row would stop the
+    campaign, and only the owner clears it. The campaign is NOT stopped.
+- The rule from now: no .py or .sh edit in pp-m1 while a launch waits or runs (tree_clean judges .py and .sh only).
+- 211b relaunched at 13:46 ET as BUILD 213; it took the run lock at 13:58 ET with every precondition passed.
+  Attempt 14 moves to BUILD 214.
+
 ## BUILD 211b, STATED BEFORE IT PAYS (the order of 13:00 ET: after R3, if today's room allows; written 13:35 ET)
 - WHAT: build 210's manifest, the owner's approved 211, with ONE change: the closing lines are the two above that
   passed and do not say "official" (docs/m1/hand_20261211/b211b/MANIFEST_HAND_211b_main.json).
   - A new seal; every recorded answer served: the clips' checks, the pair checks, the blind verdict, both lines' value
     verdicts. Then the render and the Telegram review delivery.
-  - The hand route, labelled 211b, NOT counted toward the three. Build number 212; attempt 14 moves to build 213.
+  - The hand route, labelled 211b, NOT counted toward the three. Build 212 was refused at start (below); 211b
+    runs as build 213 and attempt 14 moves to build 214.
 - COST, at most:
   - the seal's new asks (fidelity, context and coherence with the line): about $0.10-0.20;
   - the render: the voice (the line and the sign-off, about 190 characters), Scribe, the sign-off check and the
@@ -203,8 +251,8 @@ BLOCKED: attempt 14 (right after 21:10 ET) runs ONLY on the new bank-first route
   - THE BANKER: tmux pipeline_pp_bank, since 13:24 ET; its log /home/ultron/pp_m1_out/bank/banker.log; heartbeat
     /tmp/pulse_heartbeats/m1_bank.json; budget /home/ultron/pp_m1_out/bank/BUDGET.json. Stop it with
     `tmux kill-session -t =pipeline_pp_bank` (between passes: a pass holds the run lock M1_RUN.lock).
-  - BUILD 211b = build 212 (the hand route, not counted): launched 13:33 ET; it waits for the banker's first pass,
-    then seals and renders. Its log /home/ultron/pp_m1_out/run/logs/run_20261211T183320Z.log.
+  - BUILD 211b = build 213 (the hand route, not counted): relaunched 13:46 ET after build 212 was refused at
+    start; it has the run lock since 13:58 ET. Its log /home/ultron/pp_m1_out/run/logs/run_20261211T184602Z.log.
   - NO COMMITS AND NO m1/ CODE EDITS in pp-m1 while it runs.
   - The word-pass worker runs through its shim (PID 1414336).
 - NEXT:
@@ -219,8 +267,8 @@ BLOCKED: attempt 14 (right after 21:10 ET) runs ONLY on the new bank-first route
      - the downloader's --simulate;
      - the banker's stock: `python3 -B m1/tools/banker.py status`.
   5. RIGHT AFTER 21:10 ET, attempt 14 on the bank-first route, by the chain (R5), in its own tmux session:
-     `cd /home/ultron/worktrees/pp-m1 && python3 -B m1/tools/chain.py --build-no 213 --episode-no 1`
-     - The chain launches `m1/launch.py episode --build-no 213 --ceiling-usd 5.00 --deadline-s 10800 --telegram
+     `cd /home/ultron/worktrees/pp-m1 && python3 -B m1/tools/chain.py --build-no 214 --episode-no 1`
+     - The chain launches `m1/launch.py episode --build-no 214 --ceiling-usd 5.00 --deadline-s 10800 --telegram
        --episode-no 1`.
      - When it delivers, the next starts at once, until three in a row or the room is short.
      - If tests/m1 or the lock suites fail at 21:10 ET, HOLD and say so on STATUS line 1.
