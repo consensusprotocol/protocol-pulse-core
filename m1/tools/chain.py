@@ -10,6 +10,11 @@ EPISODE.json:
 - anything else (an editorial abstention, an infrastructure failure, a refused launch): the chain ends and says why;
 - the day's room short of what an episode needs under rule G (launch.FINISH_USD from the screen on: $2.45): it waits
   for the next spend day (21:10 ET) and goes on.
+- NO MATERIAL, NO ATTEMPT (the execution owner, 12:45 ET: "if the short list is still empty at 20:30 ET, HOLD attempt 14
+  (do not spend it on an empty pool)"): before each launch, the episode's own enumeration at every window (free) and
+  both short lists, the bank route's (launch.bank_lineups, editor.ranked_candidates) and the walk's; when both are
+  empty at every window the chain HOLDS and looks again after HOLD_S (the banker's tick), launching the moment
+  either holds a line-up.
   python3 -B m1/tools/chain.py --build-no 212 --episode-no 1 [--delivered-before 0]"""
 import argparse
 import glob
@@ -32,6 +37,7 @@ CAP_USD = 5.00
 NEED_USD = 2.45            # launch.FINISH_USD from the screen on (rule G): what one episode must have room for
 WANTED = 3                 # three in a row
 POLL_S = 30
+HOLD_S = 1200              # a hold looks again after the banker's tick
 
 
 def launch(build_no, episode_no):
@@ -72,6 +78,29 @@ def room(now):
     return round(CAP_USD - float(p.get("spent") or 0) - float(p.get("held") or 0), 6)
 
 
+def material(say=print):
+    """Both short lists at every window, read exactly as the episode reads them (free) -> (any line-up to screen,
+    {window: [bank short list, walk short list]})."""
+    from m1 import bankfile as BF
+    from m1 import editor as ED
+    from m1 import episode as EP
+    from m1 import launch as ML
+    from m1.tools import bank_targets as BT
+    d = os.path.join(OUT, f"material_{datetime.now(timezone.utc):%Y%m%dT%H%M%SZ}")
+    os.makedirs(d, exist_ok=True)
+    lus, pins = BT.enumerate_windows(d, EP.WINDOWS)
+    refused = {"keys": [], "notes": [], "moments": EP.recorded_refusals(), "delivered": EP.delivered_stories(pins),
+               "verdicts": EP.recorded_verdicts(), "evidence": EP.recorded_evidence()}
+    now, bank, got = datetime.now(timezone.utc), BF.read(BF.PATH), {}
+    for w, lu in lus:
+        blu = ML.bank_lineups(lu, bank, now)
+        got[f"{w:g}"] = [len(ED.ranked_candidates(blu, refused)[0]) if blu else 0,
+                         len(ED.ranked_candidates(lu, refused)[0])]
+    with open(os.path.join(d, "MATERIAL.json"), "w") as f:
+        json.dump(got, f)
+    return any(b or w_ for b, w_ in got.values()), got
+
+
 def next_day(now):
     import spend_ceiling as SC
     return SC.day_start(now) + timedelta(days=1, minutes=2)
@@ -89,6 +118,15 @@ def run(build_no, episode_no, before=0, say=print, steps=None, clock=None, sleep
             t = (st.get("next_day") or next_day)(clock())
             say(f"the day's room ${r:.4f} is short of an episode's ${NEED_USD:.2f} (rule G): waiting for {t.isoformat()}")
             rec["attempts"].append({"waited_until": t.isoformat(), "room": r})
+            while clock() < t:
+                sleep(min(600, max(1.0, (t - clock()).total_seconds())))
+            continue
+        ok, got = (st.get("material") or material)()
+        if not ok:
+            t = clock() + timedelta(seconds=HOLD_S)
+            say(f"HOLD: no short list at any window (bank, walk: {got}): no attempt is spent on an empty pool; "
+                f"again at {t.isoformat(timespec='seconds')}")
+            rec["attempts"].append({"held_at": clock().isoformat(timespec="seconds"), "material": got})
             while clock() < t:
                 sleep(min(600, max(1.0, (t - clock()).total_seconds())))
             continue

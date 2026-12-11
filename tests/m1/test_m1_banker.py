@@ -108,7 +108,8 @@ class TheMoney(Tmp):
         self.record("screen_after", "bank", NOW - timedelta(hours=1), 0.1000)
         with mock.patch.object(BK, "ledger_peek", lambda now: {"exists": True, "spent": 3.29, "held": 0.0}), \
                 mock.patch.object(BK, "tmux_up", lambda s: False):
-            rec = BK.one_pass(lambda s: None, now=NOW, steps={"pool": lambda: 0, "select": lambda: 0}, dry=True)
+            rec = BK.one_pass(lambda s: None, now=NOW, steps={"pool": lambda: 0, "targets": lambda: 3,
+                                                              "select": lambda: 0}, dry=True)
         self.assertEqual(rec["money"]["bank_spent"], 0.1)
 
 
@@ -203,13 +204,29 @@ class ThePass(Tmp):
                 raise RuntimeError("the bank broke")
             return bank_rc
         return {"pool": lambda: self.calls.append("pool") or 0, "select": select,
+                "targets": lambda: self.calls.append("targets") or 3,
                 "start": lambda: self.calls.append("start") or 0, "bank": bank,
                 "restore": lambda: self.calls.append("restore") or 0, "up": lambda s: up}
 
     def test_start_bank_restore_in_order(self):
         rec = BK.one_pass(lambda s: None, now=NOW, steps=self.steps())
-        self.assertEqual(self.calls, ["pool", "select", "start", "bank", "restore"])
+        self.assertEqual(self.calls, ["pool", "targets", "select", "start", "bank", "restore"])
         self.assertTrue(rec["paid"])
+        self.assertIn("fresh", rec["selection"])
+
+    def test_the_line_up_targets_first_and_the_fresh_order_only_without_them(self):
+        st = self.steps()
+
+        def targets():
+            self.calls.append("targets")
+            d = max(os.path.join(self.tmp, "passes", x) for x in os.listdir(os.path.join(self.tmp, "passes")))
+            with open(os.path.join(d, "cands.json"), "w") as f:
+                json.dump(self.cands, f)
+            return 0
+        st["targets"] = targets
+        rec = BK.one_pass(lambda s: None, now=NOW, steps=st)
+        self.assertEqual(self.calls, ["pool", "targets", "start", "bank", "restore"])
+        self.assertIn("line-up targets", rec["selection"])
 
     def test_the_restore_runs_even_when_the_bank_breaks(self):
         with self.assertRaises(RuntimeError):

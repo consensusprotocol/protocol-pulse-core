@@ -2,10 +2,11 @@
 """THE BANKER (the execution owner's order of 11 Dec 2026 12:55 ET, R1: "THE BANK RUNS ALL DAY (the biggest lever)").
 A kept-alive loop (tmux pipeline_pp_bank; ONE instance by flock; a heartbeat in the house format) that every PASS_S
 (20 min) takes the pool's new sentence-ready cuts and banks them:
-- THE CUTS: the live pool (docs/m1/hand_20261210/pool_now.py, free), then m1/tools/bank_select.py --order fresh (a cut
-  in a story first, then the newest, then the best recorded evidence; every cut already banked, refused or expired
-  left out; the channels whose crop failed skipped), at most MAX_CANDS a pass, the role and the channels the stock
-  lacks asked first;
+- THE CUTS: the live pool (docs/m1/hand_20261210/pool_now.py, free), then FIRST m1/tools/bank_targets.py (the
+  never-asked clips of the line-ups that can become ENTIRELY banked, 24 h, then 48 h, then 72 h: what the episode's
+  bank route needs), and only when no line-up can, m1/tools/bank_select.py --order fresh (a cut in a story first,
+  then the newest, then the best recorded evidence); every cut already banked, refused or expired left out, the
+  channels whose crop failed skipped, at most MAX_CANDS a pass;
 - THE CHECKS: m1/tools/bank.py, unchanged: every per-clip check cheapest first, a clip stopped at its first refusal,
   the passers banked (BANK.json, merged under its own lock, written whole), the lock service up for the pass only
   (m1/launch.py start ... restore, the restore always);
@@ -48,6 +49,7 @@ RECORDS = os.environ.get("PP_BANKER_RECORDS") or OUT                # where bank
 M1_RUN = os.path.join(OUT, "run")
 POOL_NOW = os.path.join(REPO, "docs", "m1", "hand_20261210", "pool_now.py")
 SELECT = os.path.join(REPO, "m1", "tools", "bank_select.py")
+TARGETS = os.path.join(REPO, "m1", "tools", "bank_targets.py")
 STATUS = os.path.join(REPO, "docs", "m1", "STATUS.md")
 PASS_S = 1200                       # every 20 min
 DAY_BUDGET_USD = 1.20               # the order's daily budget (a spend day: 21:10 ET to 21:10 ET)
@@ -246,10 +248,16 @@ def one_pass(say, dry=False, cands_file=None, now=None, steps=None):
             if rc != 0:
                 rec["outcome"] = f"the pool read failed (exit {rc}; {log})"
                 return rec
-            sel = [sys.executable, "-B", SELECT, pool, cands, "--order", "fresh", "--max", str(MAX_CANDS),
-                   "--openers", str(n_open), "--supports", str(n_sup)] + \
-                (["--stock-channels", ",".join(chans)] if chans is not None else [])
-            rc = (st["select"] if "select" in st else lambda: run(sel, dict(os.environ), 600, log))()
+            tgt = [sys.executable, "-B", TARGETS, pool, cands, "--windows", "24,48,72", "--max", str(MAX_CANDS)]
+            rc = (st["targets"] if "targets" in st else lambda: run(tgt, dict(os.environ), 2400, log))()
+            rec["selection"] = ("line-up targets: the never-asked clips of the line-ups that can become entirely "
+                                "banked (m1/tools/bank_targets.py)")
+            if rc == 3:                                  # no line-up can become entirely banked: the fresh order
+                rec["selection"] = "fresh: no line-up can become entirely banked (bank_select --order fresh)"
+                sel = [sys.executable, "-B", SELECT, pool, cands, "--order", "fresh", "--max", str(MAX_CANDS),
+                       "--openers", str(n_open), "--supports", str(n_sup)] + \
+                    (["--stock-channels", ",".join(chans)] if chans is not None else [])
+                rc = (st["select"] if "select" in st else lambda: run(sel, dict(os.environ), 600, log))()
             if rc != 0:
                 rec["outcome"] = f"the selection failed (exit {rc}; {log})"
                 return rec

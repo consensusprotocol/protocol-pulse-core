@@ -34,7 +34,7 @@ def steps(outcomes, rooms=None, refuse_at=None, clock=None):
     def launch(b, e):
         launched.append((b, e))
         return (None, "REFUSED: the acceptance has had its 30 attempts") if b == refuse_at else (1000 + b, f"log{b}")
-    return launched, {"launch": launch, "wait": lambda pid: None,
+    return launched, {"launch": launch, "wait": lambda pid: None, "material": lambda: (True, {}),
                       "outcome": lambda b: (outcomes.pop(0), "delivery", "why", f"story {b}"),
                       "room": lambda now: rooms.pop(0) if rooms else 5.0,
                       "next_day": lambda now: now + timedelta(hours=20)}
@@ -71,6 +71,16 @@ class TheChain(unittest.TestCase):
         launched, st = steps(["DELIVERED"], refuse_at=213)
         rec = C.run(212, 1, say=lambda s: None, steps=st, clock=Clock())
         self.assertIn("was refused", rec["ended"])
+
+    def test_no_material_holds_without_spending_an_attempt_then_launches_when_there_is(self):
+        clk = Clock()
+        launched, st = steps(["DELIVERED", "DELIVERED", "DELIVERED"])
+        seen = [(False, {"72": [0, 0]}), (True, {"72": [1, 0]})]
+        st["material"] = lambda: seen.pop(0) if seen else (True, {})
+        rec = C.run(214, 1, say=lambda s: None, steps=st, clock=clk, sleep=clk.sleep)
+        self.assertEqual(launched[0], (214, 1))
+        self.assertGreaterEqual(clk.t - T0, timedelta(seconds=C.HOLD_S))      # held once, then launched
+        self.assertEqual(rec["attempts"][0]["material"], {"72": [0, 0]})
 
     def test_the_attempts_limit_is_thirty(self):
         from m1 import episode as EP
