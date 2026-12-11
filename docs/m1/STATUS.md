@@ -1,10 +1,10 @@
 BLOCKED: BUILT AND RUNNING: the banker (tmux pipeline_pp_bank; today down to the $0.40 floor, on the line-ups that can become entirely banked), the bank-first route with its own $0.40 rule and a bank-only same-day mode, our words' writer and the title fallbacks, the stage clock, the chain with its hold, and the word pass restarted on Ultron (218 sentence-ready rows); STILL EMPTY: no bank line-up yet at any window (9 at 72 h can become whole and are being banked now) and every 24/48 h line-up holds a refused clip, so attempt 14 (build 214) waits for material: today on the bank route alone the moment the bank makes a line-up and its pair checks pass, else right after 21:10 ET; 211b dropped; acceptance 0 of 3, 13 of 30; the day $3.6313 of $5.00
 <!-- BANKER:BEGIN (m1/tools/banker.py rewrites this section once an hour: the execution owner's order of 11 Dec 2026 12:55 ET, R1) -->
-## THE BANKER (R1: m1/tools/banker.py in tmux pipeline_pp_bank; this section written 14:33 ET)
-- THE MONEY, spend day D20261210: the bank $0.2313 of its $0.45, keeping $1.20 of the day's room (the rest of spend day D20261210 (to 21:10 ET 11 Dec): the execution owner's 11:15 and 12:45 ET orders, at most $0.45 for the bank, $1.20 of the room kept (granted at 11:15 ET: the bank's spend counts from then; runs 1-6b before it were the 03:00 ET order's)).
-- THE STOCK inside 48 h: 3 openers, 9 supports on 6 channels (target 4 / 12 / 6): SHORT: openers 3 of 4; supports 9 of 12.
-- THE LAST PASS (2026-12-11T19:13:03+00:00): free pass: the day's room $1.3687 would fall under the $1.20 kept (rule G: an episode's need)
-- Passes since the banker started: 1 (0 paid). Next pass about 14:33 ET.
+## THE BANKER (R1: m1/tools/banker.py in tmux pipeline_pp_bank; this section written 15:57 ET)
+- THE MONEY, spend day D20261210: the bank $0.6780 of its $1.20, keeping $0.40 of the day's room (the execution owner, 14:30 ET: for the rest of spend day D20261210 the floor is $0.40 (a bank-route seal, pair checks and a closing line's voice); the banker spends the rest now (about $0.95) on the line-ups that can become entirely banked; counted from 11:15 ET ($0.2313 spent since), at most the day's $1.20).
+- THE STOCK inside 48 h: 4 openers, 15 supports on 9 channels (target 4 / 12 / 6): MET.
+- THE LAST PASS (2026-12-11T20:23:25+00:00): banked 2, refused 4, unmeasured 0, not asked 0; $0.2172 (bank exit 0, restore exit 0)
+- Passes since the banker started: 1 (1 paid). Next pass about 15:43 ET.
 <!-- BANKER:END -->
 ## THE WORD PASS SINCE 14:39 ET: production's own fix (the second session, pipeline_pp_m1b; noted 15:02 ET)
 - The second session (the 12:55 ET order gave it the production downloader) landed the code fix in production as
@@ -168,6 +168,50 @@ BLOCKED: BUILT AND RUNNING: the banker (tmux pipeline_pp_bank; today down to the
   dropped before any judge.
 - The writer's titles: "An Optional Quantum Upgrade for Bitcoin" / "Bitcoin Quantum Protection Without Forced Upgrades". Not used for 211b: build 211's approved title and
   caption stay.
+
+## R4: BOTH HALVES BUILT AND TESTED; NOT LANDED TONIGHT (written 16:50 ET)
+- THE RENDERER, branch m1-release-r4 (/home/ultron/worktrees/pp-m1-release-r4; record docs/audits/R4_RENDERER_2026-12-11.md):
+  - commits ee08103c3, e3e62c70c and 7b9129fa0, with tests de9fb1cb5 to 270cd0ad1 and the record 227c2660a;
+  - decisions 1-3 as decided: chin 0.5; headroom 0.5 clamped into the speaker's picture box down to 0.25 (none
+    under); a window slicing a measured graphic is no window; two-panel calls stacked; 3+ panels a grid on #0B1510;
+    screens unchanged;
+  - windows on even pixels (ffmpeg's 4:2:0 crop rounds odd x/y);
+  - it RENDERS THE PIN'S JUDGED WINDOW (segments[i].vertical_window), re-checked by its own guards, and stops rather
+    than fall back;
+  - tests: test_r4_vertical 50 passed; mutations 40 of 40. Of 25 affected files, 21 pass; the 4 others fail exactly
+    as at the base (NVENC; reference files absent; a listed pre-existing test).
+- THE VISUAL CHECK, branch pp-m1-r4-visual (/home/ultron/worktrees/pp-m1-r4-visual: 67de1a777, 63bbdfcc1,
+  3d4698a99):
+  - the free geometry by the release's own code; a separate tight ask (visual-4w: the old records stay valid);
+  - the record names its window; the pin carries vertical_window (sealed via SEALED_LATER);
+  - m1/tools/bank_r4.py re-asks the bank's visual refusals only where a window exists: today 2 liftable (Digital
+    Asset News 6806e890 and Altcoin Daily 7164aeba; the latter is a screen, so no window and nothing paid). The
+    tickers stay refused.
+  - tests/m1 458 (25 new), the lock suites 54, test_visual_pin 18; mutations 25 of 25.
+- THE GUARD: in pp-m1 already (a72da99b2), inert until the approval tag exists.
+- LANDING CONDITIONS (the order of 15:40 ET, 5):
+  - (a) tests and mutations: MET.
+  - (c) the lockstep: MET. The decoder files hash e5b24187c0e6..., unchanged.
+  - (b) "one real banner clip renders through the whole release path in both formats with the 16:9 byte-for-byte
+    unchanged": ONLY PARTLY MET.
+    - Met: the CNBC banner clip 0c68b589 ran through the release's own per-clip stages in both trees (f43d09c6c and
+      R4) on CPU. The 16:9 is byte-identical (sha256 4b54c81e...45f1 in both; framemd5 identical). The 9:16 moves
+      from crop=607:1080:94:0 (slicing the banner) to crop=364:648:214:40 (the tight window).
+    - Not met: the WHOLE path (the NVENC encodes, the GPU edge-word check, the gates and verify) was not run. That
+      needs full renders through an R4 release copy, about 50 GPU minutes each for today's renderer and R4's.
+  - So, as ordered: TONIGHT RUNS WITHOUT R4, and nothing is half-landed. pp-m1 and m1-release are unchanged by R4;
+    both branches wait.
+- TO LAND (when you say (b)'s full renders are to run, or that the per-clip comparison suffices):
+  1. the full test renders;
+  2. merge pp-m1-r4-visual into pp-m1, and run tests/m1 and the lock suites;
+  3. fast-forward m1-release to m1-release-r4;
+  4. the annotated tags: m1-release-pre-r4-20261211 at f43d09c6c (rollback) and m1-release-r4-approved-20261211 at
+     the new head, with your order quoted;
+  5. the guard and the lockstep checked;
+  6. bank_r4.py within the banker's budget.
+- No 3+-panel grid clip is at hand (only two-panel calls in the references and on disk); none was made up.
+- The CNBC sheet at the decided constants: /home/ultron/pp_m1_out/r4_sheets/banner_cnbc_0c68b589/
+  banner_cnbc_0c68b589_sheet.jpg (the top strip now excluded by the clamp).
 
 ## R4, THE EXECUTION OWNER'S DECISIONS OF 15:40 ET: UNDER WAY (written 16:05 ET)
 - 1-3 (chin 0.5; headroom 0.5 clamped to 0.25 under a frame graphic; no window that slices any graphic or caption;
