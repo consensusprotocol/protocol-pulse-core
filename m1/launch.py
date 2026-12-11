@@ -135,22 +135,34 @@ def owner_override(text, build_no):
     CT.claim = claim
 
 
-YTDLP_PRIVATE = os.path.join(REPO, ".venv", "bin", "yt-dlp")          # pathc/tools/make_venv.sh: pinned 2026.10.21
+YTDLP_ROLLBACK = os.path.join(REPO, ".venv", "bin", "yt-dlp")         # pathc/tools/make_venv.sh: pinned 2026.10.21
+YTDLP_PRIVATE = os.environ.get("PP_M1_YTDLP") or os.path.join(M1_RUN, "venvs", "ytdlp-2026.12.6", "bin", "yt-dlp")
+#   THE EXECUTION OWNER, 11 Dec 2026 09:25 ET ("upgrade yt-dlp in the pipeline's own environment ... keep the old binary
+#   beside it for rollback"): yt-dlp 2026.12.6 with yt-dlp-ejs 0.9.0 in a private Python 3.12 venv (uv), outside the
+#   repo and production; the 2026.10.21 venv stays as it was (YTDLP_ROLLBACK; PP_M1_YTDLP=<its path> rolls back)
+DENO = os.path.expanduser("~/.deno/bin/deno")   # yt-dlp's JavaScript runtime: without one it cannot solve YouTube's
+#   player challenge, and YouTube answers "Sign in to confirm you're not a bot" (measured 09:20 ET: no runtime refused,
+#   deno passed, the same video, the same minute)
 LIVE_COOKIES = "/home/ultron/protocol_pulse/data/yt_cookies.txt"       # read only, never handed to a downloader
 SHIM_TRIES, SHIM_PAUSE_S = 3, 15.0     # the call without cookies (ytdlp_shim): YouTube's bot check comes and goes
+SHIM_GAP_S = 4.0                       # the shared pacing guard: at least this long between two pp-m1 YouTube calls
 
 
 def ytdlp_shim(p, write=True):
-    """THE BUILDER'S DOWNLOADER (2 Dec, build 178: "Sign in to confirm you're not a bot": the build ran the shared yt-dlp
-    by name with NO cookies, so the opener's and clip 2's audio windows did not download and both were UNMEASURED; the
-    release's own downloader passes the cookies and was not refused). RUN/bin holds `yt-dlp`, first on the build
-    stage's PATH: it runs the private downloader by its explicit path with a FRESH copy of the cookies for each call
-    (yt-dlp writes its cookie jar back into that call's own copy: never into the live tree, never into a file another
-    call reads). THE COOKIE SESSION REFUSED (11 Dec 2026, from about 03:15 ET): with the cookies every media URL
-    answered HTTP 403 (the checks' 480p sheet, their audio windows, the lock service's every route, the render's own
-    137+140), a fresh copy of the live cookies the same, and the same calls WITHOUT cookies downloaded: a call that
-    fails with the cookies is made ONCE more without any (the shim's and the caller's own --cookies removed); the
-    cookies stay first, as build 178 needs. -> the folder."""
+    """THE BUILDER'S DOWNLOADER: RUN/bin/yt-dlp, first on every m1 PATH (the build stage, the lock service, the scorer,
+    the render: each calls `yt-dlp` by name) and the release's own private routes (PP_YTDLP, env_instance).
+    - THE PRIVATE yt-dlp (YTDLP_PRIVATE: 2026.12.6 in its own venv; YTDLP_ROLLBACK the 2026.10.21 one) WITH ITS
+      JAVASCRIPT RUNTIME (deno, yt-dlp's documented --js-runtimes): without one, YouTube answers "Sign in to confirm
+      you're not a bot" (11 Dec 2026 09:20 ET, measured on one video in one minute: no runtime refused, deno passed,
+      and a 40 s section downloaded).
+    - WITHOUT COOKIES FIRST, up to SHIM_TRIES calls SHIM_PAUSE_S apart (build 210: the refusal came and went); the
+      caller's own --cookies is removed. THEN, the last resort, ONE call with a FRESH private copy of the cookies
+      (yt-dlp writes its jar back into that copy, never into the live tree): since about 03:15 ET the cookie session
+      gets HTTP 403 on every media URL, with the runtime too, so it is no longer first (build 178's cookies-first came
+      from the same missing runtime).
+    - THE SHARED PACING GUARD: every call waits until SHIM_GAP_S since the last pp-m1 YouTube call (RUN/bin/.yt_pace,
+      under flock), so no job bursts (the execution owner, 11 Dec 09:25 ET).
+    -> the folder."""
     d = os.path.join(p["run"], "bin")
     if not write:
         return d
@@ -161,24 +173,34 @@ def ytdlp_shim(p, write=True):
         shutil.copyfile(LIVE_COOKIES, ck)
         os.chmod(ck, 0o600)
     exe_q = shlex.quote(YTDLP_PRIVATE)
+    js = f" --js-runtimes {shlex.quote('deno:' + DENO)}" if os.path.isfile(DENO) else ""
+    pace_q, lock_q = shlex.quote(os.path.join(d, ".yt_pace")), shlex.quote(os.path.join(d, ".yt_pace.lock"))
+    gap = "${PP_SHIM_GAP_S:-" + f"{SHIM_GAP_S:g}" + "}"
+    pause = "${PP_SHIM_PAUSE_S:-" + f"{SHIM_PAUSE_S:g}" + "}"
+    #   THE SHARED PACING GUARD (11 Dec 09:25 ET): every call waits until the gap since the last pp-m1 YouTube call
+    #   (RUN/bin/.yt_pace under flock: the bank's workers, the lock service and the render share it)
+    pace = ("pace() {\n  ( flock -x 9\n"
+            f"    last=$(cat {pace_q} 2>/dev/null || echo 0)\n"
+            "    w=$(awk -v l=\"$last\" -v n=\"$(date +%s.%N)\" -v g=\"" + gap + "\" "
+            "'BEGIN { x = l + g - n; if (x > 0) printf \"%.3f\", x; else print 0 }')\n"
+            "    [ \"$w\" != 0 ] && sleep \"$w\"\n"
+            f"    date +%s.%N > {pace_q}\n"
+            f"  ) 9>{lock_q}\n}}\n")
     without = ("skip=0\nfor a in \"$@\"; do\n  shift\n  if [ $skip -eq 1 ]; then skip=0; continue; fi\n"
                "  case \"$a\" in --cookies) skip=1; continue;; --cookies=*) continue;; esac\n"
                "  set -- \"$@\" \"$a\"\ndone\n")
-    #   BUILD 210 (11 Dec 07:17 ET): without the cookies YouTube answered "Sign in to confirm you're not a bot" in the
-    #   render's namespace, and the same call 60 s later downloaded: that refusal comes and goes and fails in about 5 s,
-    #   so the call without cookies is tried up to SHIM_TRIES times, SHIM_PAUSE_S apart (the render's own window limit
-    #   is 120 s: 5 + 15 + 5 + 15 + a 40 s download fits)
-    again = (f"n=0\nwhile :; do\n  {exe_q} \"$@\"\n  rc=$?\n  [ $rc -eq 0 ] && exit 0\n  n=$((n + 1))\n"
-             f"  [ $n -ge {SHIM_TRIES} ] && exit $rc\n"
-             "  echo \"yt-dlp (the run's shim): exit $rc without the cookies (try $n of " f"{SHIM_TRIES}" "); again in "
-             "${PP_SHIM_PAUSE_S:-" f"{SHIM_PAUSE_S:g}" "} s\" >&2\n"
-             "  sleep \"${PP_SHIM_PAUSE_S:-" f"{SHIM_PAUSE_S:g}" "}\"\ndone\n")
-    body = ("#!/bin/sh\n" + ("ck=$(mktemp)\n" f"cp {shlex.quote(ck)} \"$ck\"\n"
-                             f"{exe_q} --cookies \"$ck\" \"$@\"\nrc=$?\nrm -f \"$ck\"\n"
-                             "[ $rc -eq 0 ] && exit 0\n"
-                             "echo \"yt-dlp (the run's shim): exit $rc with the cookies; the same call without "
-                             "them\" >&2\n" + without + again
-                             if have else f"exec {exe_q} \"$@\"\n"))
+    #   WITHOUT COOKIES FIRST, up to SHIM_TRIES calls SHIM_PAUSE_S apart (build 210: the bot check came and went; the
+    #   render's own window limit is 120 s); the cookies (a fresh private copy) are the last resort: since about 03:15
+    #   ET the cookie session gets 403 on every media URL, with the JavaScript runtime too (measured 09:2x ET)
+    again = (f"n=0\nwhile :; do\n  pace\n  {exe_q}{js} \"$@\"\n  rc=$?\n  [ $rc -eq 0 ] && exit 0\n  n=$((n + 1))\n"
+             f"  [ $n -ge {SHIM_TRIES} ] && break\n"
+             "  echo \"yt-dlp (the run's shim): exit $rc without the cookies (try $n of " + f"{SHIM_TRIES}" +
+             "); again in " + pause + " s\" >&2\n"
+             "  sleep \"" + pause + "\"\ndone\n")
+    last = ("echo \"yt-dlp (the run's shim): exit $rc without the cookies; once more with them\" >&2\n"
+            "ck=$(mktemp)\n" f"cp {shlex.quote(ck)} \"$ck\"\n" "pace\n"
+            f"{exe_q}{js} --cookies \"$ck\" \"$@\"\nrc=$?\nrm -f \"$ck\"\n") if have else ""
+    body = "#!/bin/sh\n" + pace + without + again + last + "exit $rc\n"
     exe = os.path.join(d, "yt-dlp")
     with open(exe + ".tmp", "w") as f:
         f.write(body)
@@ -214,6 +236,8 @@ def env_instance(p, name, run_name, offline=False):
     private downloader with a fresh copy of the cookies first on its PATH (ytdlp_shim), as the build stage does."""
     e = _orig_env_instance(p, name, run_name, offline=offline)
     e["PATH"] = ytdlp_shim(p, write=False) + os.pathsep + os.environ.get("PATH", "")
+    e["PP_YTDLP"] = os.path.join(ytdlp_shim(p, write=False), "yt-dlp")   # the release's own private routes
+    #   (post_live_prefetch.YTDLP_PRIVATE reads PP_YTDLP) through the shim too: one downloader, one pace (09:25 ET)
     if name == "render":          # build 184: the optional sign-off writer's xAI call timed out and stopped the ledger;
         e["PP_SIGNOFF_FIXED"] = "1"   # the render speaks the EDL's sealed sign-off (vo.py's own fallback)
     return e

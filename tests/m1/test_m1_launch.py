@@ -190,22 +190,29 @@ class TheLaunch(unittest.TestCase):
 
     def test_the_builds_downloader_is_the_private_one_with_a_fresh_copy_of_the_cookies_each_call(self):
         import subprocess
-        fake = os.path.join(self.tmp, "fake-yt-dlp")                       # stands for the private downloader
-        with open(fake, "w") as f:
-            f.write('#!/bin/sh\necho "ARGS $*"; ck="$2"; echo "COOKIES $(cat "$ck")"; echo changed > "$ck"\n')
+        fake = os.path.join(self.tmp, "fake-yt-dlp")                       # stands for the private downloader; it
+        with open(fake, "w") as f:                                          # refuses every call without cookies, so
+            f.write('#!/bin/sh\necho "ARGS $*"; ck=""; prev=""\n'           # the shim reaches its cookie call (11 Dec
+                    'for a in "$@"; do [ "$prev" = "--cookies" ] && ck="$a"; prev="$a"; done\n'   # 09:25 ET: without
+                    '[ -z "$ck" ] && exit 1\n'                              # cookies first, the cookies last)
+                    'echo "COOKIES $(cat "$ck")"; echo changed > "$ck"\n')
         os.chmod(fake, 0o755)
+        deno = os.path.join(self.tmp, "deno")
+        open(deno, "w").close()
         live = os.path.join(self.tmp, "live_cookies.txt")
         with open(live, "w") as f:
             f.write("the live tree's cookies")
-        with mock.patch.object(ML, "YTDLP_PRIVATE", fake), mock.patch.object(ML, "LIVE_COOKIES", live):
+        with mock.patch.object(ML, "YTDLP_PRIVATE", fake), mock.patch.object(ML, "LIVE_COOKIES", live), \
+                mock.patch.object(ML, "DENO", deno):
             fk = self.go()
             env = [e for s, e in fk.calls if ML.DRIVER in s][0]
             self.assertTrue(env["PATH"].startswith(os.path.join(self.p["run"], "bin") + os.pathsep))
+            run_env = dict(os.environ, PP_SHIM_PAUSE_S="0", PP_SHIM_GAP_S="0")
             out = [subprocess.run([os.path.join(self.p["run"], "bin", "yt-dlp"), "-f", "bestaudio", "URL"],
-                                  capture_output=True, text=True).stdout for _ in range(2)]
+                                  capture_output=True, text=True, env=run_env).stdout for _ in range(2)]
         for o in out:
-            self.assertIn("ARGS --cookies /", o)
-            self.assertIn("-f bestaudio URL", o)
+            self.assertIn(f"ARGS --js-runtimes deno:{deno} -f bestaudio URL", o)   # first: the runtime, no cookies
+            self.assertIn(f"ARGS --js-runtimes deno:{deno} --cookies /", o)         # last: the cookies
             self.assertIn("COOKIES the live tree's cookies", o)                 # each call: a fresh, whole copy
         with open(live) as f:
             self.assertEqual(f.read(), "the live tree's cookies")          # the live file is never written
