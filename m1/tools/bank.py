@@ -208,6 +208,11 @@ def check_one(run, budget, m, roles, lock_row, say):
                 a, f, ruled = SM.opener_ruling_a(m, a, f)
                 if ruled:
                     ch["step_a_first"].update(fails=[], verdict=SM.owner_rulings().PASS_BY_RULING, **ruled)
+            if a is not None and list(f or []) == ["RETRACTION"]:    # the RETRACTION rulings, as the seal applies
+                got = SM.owner_rulings().retraction_ruling(m, a)       # them (the narrow 63d4eb7f ruling; Resolution D)
+                if got:
+                    a, f = got[2], []
+                    ch["step_a_first"].update(fails=[], verdict=got[0], why=got[1])
             if a is None or f:
                 opener = (UNMEASURED if (a is None or PK.is_held(f)) else FAIL, "step A, first family", f or "no verdict")
                 if opener[0] == FAIL and a2_every_role(f):     # A.2 (the execution owner, 9 Dec 2026 22:50 ET): a

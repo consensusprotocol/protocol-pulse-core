@@ -92,9 +92,9 @@ def seal_step_a(router, heard, sources, ctx, cache_path, log=lambda *_: None):
         if i == 0 and a is not None:
             a, f, ruled = SM.opener_ruling_a(m, a, f)
         if a is not None and list(f or []) == ["RETRACTION"]:   # the execution owner's narrow ruling on 63d4eb7f,
-            got = SM.owner_rulings().by_ruling_63d4(m, a)         # as the seal's ask_clip applies it (any role)
+            got = SM.owner_rulings().retraction_ruling(m, a)      # and Resolution D, as the seal's ask_clip (any role)
             if got:
-                ruled, (a, f) = {"why": got[0], "ruling": SM.owner_rulings().RULING_63D4_ID}, (got[1], [])
+                ruled, (a, f) = {"why": got[1], "ruling": got[0]}, (got[2], [])
         first.append({"cut": mid, "after": (m.get("preceding") or {}).get("of"), "decision": decision(a, f),
                       "fails": f, "ruled": ruled, "backend": (a or {}).get("backend"),
                       "proposition": (a or {}).get("proposition")})
@@ -119,10 +119,10 @@ def seal_step_a(router, heard, sources, ctx, cache_path, log=lambda *_: None):
         mid = m["moment_id"]                           # applies it in the second family
         if mid in two or list(f2.get(mid) or []) != ["RETRACTION"] or not isinstance(a_first.get(mid), dict):
             continue
-        got = SM.owner_rulings().by_ruling_63d4(m, second_raw(cache_path, a_first, mid))
+        got = SM.owner_rulings().retraction_ruling(m, second_raw(cache_path, a_first, mid))
         if got:
-            two[mid] = [a_first[mid], got[1]]
-            ruled2[mid] = {"why": got[0], "ruling": SM.owner_rulings().RULING_63D4_ID, "refused_by": f2.pop(mid)}
+            two[mid] = [a_first[mid], got[2]]
+            ruled2[mid] = {"why": got[1], "ruling": got[0], "refused_by": f2.pop(mid)}
     mid0 = lineup[0]["moment_id"]                      # THE OWNER'S RULING A on the opener, as the seal applies it
     if mid0 not in two and f2.get(mid0) and not set(f2[mid0]) - SM.owner_rulings().CODES:
         second = second_raw(cache_path, a_first, mid0)

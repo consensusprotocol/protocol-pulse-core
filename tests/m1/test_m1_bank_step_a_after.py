@@ -116,6 +116,7 @@ class Families:
         class OR:
             CODES = {"REFERENT_OUTSIDE", "CONDITION_OUTSIDE"}
             by_ruling_63d4 = staticmethod(REAL.by_ruling_63d4)        # the real narrow ruling (tested on its own)
+            retraction_ruling = staticmethod(REAL.retraction_ruling)  # and Resolution D after it
             RULING_63D4_ID = REAL.RULING_63D4_ID
 
         def opener_ruling_a(m, a, f):            # rules on ANY ruling code it is shown: the caller's own guard (the

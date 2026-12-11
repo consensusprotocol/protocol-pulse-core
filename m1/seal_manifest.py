@@ -518,6 +518,7 @@ class Run:
         self.ruled = {}                       # the owner's ruling of 2 Dec 18:25 ET: {moment id: both verdicts, why}
         self.ruled_a = {}                     # the owner's ruling A of 11 Dec 00:55 ET: {moment id: {family, why, ...}}
         self.ruled_63d4 = {}                  # the execution owner's narrow ruling on 63d4eb7f (11 Dec 06:55 ET)
+        self.ruled_d = {}                     # Resolution D (the execution owner, 11 Dec 06:20 ET): a disfluency
         self.clip_rec = {}                      # moment id -> {"status", "checks", "moment"}
         self.rec = {"rounds": [], "amendments": [], "candidates": {}, "lock": [], "lineups": [], "lines": [],
                     "seal": None}
@@ -591,17 +592,11 @@ class Run:
                 checks["step_a_first"].update(fails=[], verdict=owner_rulings().PASS_BY_RULING, **ruled)
                 self.ruled_a[mid] = dict(ruled, family="first", label="hook", backend=a.get("backend"))
                 self.say(f"  hook {mid}: {ruled['why']}")
-        if a is not None and list(f or []) == ["RETRACTION"]:   # THE EXECUTION OWNER'S NARROW RULING ON 63d4eb7f
-            got = owner_rulings().by_ruling_63d4(m, a)            # (11 Dec 06:55 ET): that clip only, any role
-            if got:
-                why, a = got
-                f = []
-                checks["step_a_first"].update(fails=[], verdict=owner_rulings().PASS_BY_RULING_63D4,
-                                              ruling_63d4=owner_rulings().RULING_63D4_ID, why=why,
-                                              raw_retraction=a["owner_ruling_63d4"]["raw_retraction"])
-                self.ruled_63d4[mid] = {"family": "first", "role": role, "why": why, "backend": a.get("backend"),
-                                        "raw_retraction": a["owner_ruling_63d4"]["raw_retraction"]}
-                self.say(f"  {role} {mid}: {why}")
+        if a is not None and list(f or []) == ["RETRACTION"]:   # THE RETRACTION RULINGS (any role): the execution
+            got = owner_rulings().retraction_ruling(m, a)         # owner's narrow ruling on 63d4eb7f (06:55 ET), then
+            if got:                                               # Resolution D (06:20 ET: a speech disfluency)
+                self.retraction_ruled(mid, got, "first", role, checks)
+                a, f = got[2], []
         if a is None or f:
             return done(UNMEASURED if (a is None or PK.is_held(f)) else FAIL)
         self.a_first[mid] = a
@@ -985,14 +980,10 @@ class Run:
             mid = m["moment_id"]
             if mid in two or list(f2.get(mid) or []) != ["RETRACTION"] or not isinstance(self.a_first.get(mid), dict):
                 continue
-            got = owner_rulings().by_ruling_63d4(m, self.second_raw(mid))
+            got = owner_rulings().retraction_ruling(m, self.second_raw(mid))
             if got:
-                why, second2 = got
-                two[mid] = [self.a_first[mid], second2]
-                self.ruled_63d4[mid] = {"family": "second", "label": labels[i], "why": why,
-                                        "backend": second2.get("backend"), "refused_by": f2.pop(mid),
-                                        "raw_retraction": second2["owner_ruling_63d4"]["raw_retraction"]}
-                self.say(f"  {labels[i]}: {why}")
+                two[mid] = [self.a_first[mid], got[2]]
+                self.retraction_ruled(mid, got, "second", labels[i], None, refused_by=f2.pop(mid))
         self.rec["second_family"] = {"pass": {k: [x.get("backend") for x in v] for k, v in two.items()},
                                      "fail": f2}
         bad = [i for i, m in enumerate(segs) if m["moment_id"] not in two]
@@ -1238,6 +1229,14 @@ class Run:
                                                    f"on 63d4eb7f (11 Dec 2026 06:55 ET; ruling {OR.RULING_63D4_ID}): a "
                                                    f"later clarification, not a retraction",
                                            "clips": {mid: r["why"] for mid, r in got.items()}})
+        if self.ruled_d and any(sg["moment_id"] in self.ruled_d for sg in pk["segments"]):
+            OR = owner_rulings()
+            got = {mid: r for mid, r in self.ruled_d.items() if any(sg["moment_id"] == mid for sg in pk["segments"])}
+            self.rec["resolution_d"] = {"resolution": OR.RESOLUTION_D_ID, "decision": OR.DECISION_D,
+                                        "words": OR.RESOLUTION_D_WORDS, "clips": got}
+            self.rec["amendments"].append({"kind": f"step A's RETRACTION passed by Resolution D (the execution owner, 11 "
+                                                   f"Dec 2026 06:20 ET; {OR.RESOLUTION_D_ID}): a speech disfluency",
+                                           "clips": {mid: r["why"] for mid, r in got.items()}})
         if why2:
             raise Stop("HARD_REJECTED", "seal", why2)
         SP.attribute_package(self.router, pk, self.sources, log=self.say)
@@ -1265,6 +1264,26 @@ class Run:
         if sm:
             pk["stand_alone_bar"] = sm
         return pk
+
+    def retraction_ruled(self, mid, got, family, label, checks, refused_by=None):
+        """Record a RETRACTION passed by a ruling (owner_rulings.retraction_ruling's (kind, why, ruled copy)): the
+        clip's step-A record (the first family), the run's own dict of that ruling, and the log."""
+        OR = owner_rulings()
+        kind, why, ruled = got
+        if kind == "63d4":
+            raw = ruled["owner_ruling_63d4"]["raw_retraction"]
+            mark = {"verdict": OR.PASS_BY_RULING_63D4, "ruling_63d4": OR.RULING_63D4_ID}
+            book = self.ruled_63d4
+        else:
+            raw = ruled["resolution_d"]["raw_retraction"]
+            mark = {"verdict": OR.PASS_BY_RESOLUTION_D, "resolution_d": OR.RESOLUTION_D_ID,
+                    "quoted": ruled["resolution_d"]["quoted"]}
+            book = self.ruled_d
+        if checks is not None:
+            checks["step_a_first"].update(fails=[], why=why, raw_retraction=raw, **mark)
+        book[mid] = dict({"family": family, "label": label, "why": why, "backend": ruled.get("backend"),
+                          "raw_retraction": raw}, **({"refused_by": refused_by} if refused_by is not None else {}))
+        self.say(f"  {label} {mid}: {why}")
 
     def second_raw(self, mid):
         """The second family's own step-A verdict on this clip, as second_screen recorded it in the run's step-A cache

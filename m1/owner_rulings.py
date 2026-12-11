@@ -206,3 +206,168 @@ def by_ruling_63d4(m, verdict):
            f"Core) and is consistent with the clip, which says 'developers' and never names Bitcoin Core")
     ruled["owner_ruling_63d4"] = {"ruling": RULING_63D4_ID, "raw_retraction": raw, "why": why}
     return why, ruled
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# RESOLUTION D (the execution owner, 11 Dec 2026 06:20 ET, under PBX's ruling of 2 Dec 18:25 ET; "implemented
+# afterwards with tests and mutations, lower priority", 06:55 ET): A SPEECH DISFLUENCY IS NOT A RETRACTION. Decided like
+# ruling A: on the verdict's own words (the retraction field's quoted words) and the clip's heard words, fail closed.
+RESOLUTION_D_WORDS = (
+    "The execution owner, 11 Dec 2026 06:20 ET: \"RESOLUTION D (execution owner, under the owner's 2 Dec ruling): A "
+    "SPEECH DISFLUENCY IS NOT A RETRACTION. When step A (either family, any role) refuses a clip ONLY for RETRACTION and "
+    "what it points at is a verbal self-repair that restates the same claim, the clip passes by this resolution: a "
+    "repeated word or phrase (\"to to act\", \"rush, rush\"), or a restart that completes the same phrase (\"one of "
+    "biggest or one of Bitcoin's biggest tests\"). It stays a RETRACTION, refused as now, whenever the repair changes or "
+    "withdraws anything a viewer would take as the claim: a number, a name, a negation or polarity, a date, an amount, "
+    "who did what, or \"no / actually / I take that back / that's wrong\" followed by a different claim. Any other fail "
+    "code beside RETRACTION: refused as now. The words on screen and in the cut stay exactly the heard words the lock "
+    "adopted; fidelity and every integrity rule are untouched.\"")
+PASS_BY_RESOLUTION_D = "PASS_BY_RESOLUTION_D"
+DECISION_D = "PASS BY RESOLUTION D (the execution owner, 11 Dec 2026 06:20 ET): a speech disfluency, not a retraction"
+D_JOINERS = frozenset({"or", "uh", "um", "er", "erm", "ah"})          # between a phrase and its restart (or nothing)
+D_NEGATIONS = frozenset({"not", "no", "never", "nobody", "nothing", "none", "neither", "nor", "without", "cannot"})
+D_MARKERS = frozenset({"actually", "sorry", "wrong", "rather", "mean", "correction", "scratch", "back", "wait",
+                       "instead", "except", "but"})                    # "I mean", "I take that back", "that's wrong"
+D_NUMBER_WORDS = frozenset({
+    "zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve",
+    "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty", "thirty", "forty",
+    "fifty", "sixty", "seventy", "eighty", "ninety", "hundred", "thousand", "million", "billion", "trillion", "half",
+    "percent", "dollar", "dollars", "cents", "sats", "first", "second", "third", "once", "twice", "dozen"})
+D_DATE_WORDS = frozenset({
+    "january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november",
+    "december", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday", "today", "yesterday",
+    "tomorrow", "week", "month", "year", "years", "months", "weeks", "days", "day", "decade"})
+D_DESCRIBE = frozenset({          # words a retraction field may use AROUND its quotes to say it is a self-repair
+    "the", "a", "an", "speaker", "speakers", "repeats", "repeated", "repeating", "repetition", "restarts", "restart",
+    "restarted", "stutters", "stutter", "stammers", "self", "repair", "repairs", "corrects", "corrected", "himself",
+    "herself", "themselves", "says", "said", "phrase", "word", "words", "to", "as", "and", "then", "into", "with", "of",
+    "rephrases", "restates", "same", "verbal", "slip", "tongue", "false", "start", "starts", "disfluency", "mid",
+    "sentence", "completes", "completing", "it", "his", "her", "their", "in"})
+QUOTE_RE = re.compile(r"[\"“”]([^\"“”]{2,200})[\"“”]|(?:(?<=^)|(?<=[\s:(\[]))'(.{2,200}?)'(?=$|[\s.,;:!?)\]])")
+#   a quote in double quotes, or in single quotes at word edges (so the apostrophe of "Bitcoin's" is no quote mark)
+D_CONTEXT = 2                     # the clip's own words a quote may hold around a self-repair, on each side
+RESOLUTION_D_ID = hashlib.sha256(json.dumps(
+    [RESOLUTION_D_WORDS, sorted(D_JOINERS), sorted(D_NEGATIONS), sorted(D_MARKERS), sorted(D_NUMBER_WORDS),
+     sorted(D_DATE_WORDS), sorted(D_DESCRIBE), D_CONTEXT]).encode()).hexdigest()[:12]
+_RAW = re.compile(r"[A-Za-z0-9]+(?:['’][A-Za-z]+)?")
+
+
+def _raw_tokens(text):
+    return [t.replace("’", "'") for t in _RAW.findall(str(text or ""))]
+
+
+def _claimish(tok, was_name_ok):
+    """A token a repair may not ADD: a number, an amount or a date, a negation, a withdrawal marker; a name only when
+    the reparandum held one (a changed name or who did what)."""
+    low = tok.lower()
+    if any(ch.isdigit() for ch in tok) or low in D_NUMBER_WORDS or low in D_DATE_WORDS:
+        return "a number, an amount or a date"
+    if low in D_NEGATIONS or low.endswith("n't"):
+        return "a negation"
+    if low in D_MARKERS:
+        return "a withdrawal or correction marker"
+    if tok[:1].isupper() and not was_name_ok:
+        return "a name beside the reparandum's own"
+    return None
+
+
+def _subsequence(small, big):
+    it = iter(big)
+    return all(any(b == s for b in it) for s in small)
+
+
+def self_repairs(text):
+    """The clip's verbal self-repairs that restate the same claim -> [(start, end) token spans], or None when a repair
+    in it changes something (fail closed: a span that looks like a repair but adds a number, a negation, a marker or
+    a second name). Two kinds: a word or phrase said twice in a row (1-4 words, a comma allowed between); a phrase P,
+    a joiner ("or", "uh", "um", or none), and a restart Q that keeps every word of P in order and only adds words."""
+    toks = _raw_tokens(text)
+    low = [t.lower() for t in toks]
+    out = []
+    n = len(toks)
+    for k in range(4, 0, -1):                                   # a repetition: w1..wk w1..wk
+        for i in range(0, n - 2 * k + 1):
+            if low[i:i + k] == low[i + k:i + 2 * k] and not any(i <= a < b <= i + 2 * k for a, b in out):
+                out.append((i, i + 2 * k))
+    for j, t in enumerate(low):                                 # a restart: P (joiner) Q
+        if t not in D_JOINERS:
+            continue
+        for plen in range(2, 7):
+            p0 = j - plen
+            if p0 < 0:
+                break
+            P = low[p0:j]
+            for qlen in range(plen, plen + 5):
+                Q = low[j + 1:j + 1 + qlen]
+                if len(Q) < qlen or Q[:1] != P[:1] or not _subsequence(P, Q):
+                    continue
+                added = []
+                pi = 0
+                for qi, q in enumerate(Q):
+                    if pi < len(P) and q == P[pi]:
+                        pi += 1
+                    else:
+                        added.append(toks[j + 1 + qi])
+                name_in_p = any(x[:1].isupper() and x.lower() != "i" for x in toks[p0:j][1:]) or \
+                    (toks[p0][:1].isupper() and p0 > 0 and toks[p0 - 1][-1:] not in ".?!")
+                bad = [(a, _claimish(a, not name_in_p)) for a in added if _claimish(a, not name_in_p)]
+                if bad:
+                    return None
+                if added:
+                    out.append((p0, j + 1 + qlen))
+                    break
+            else:
+                continue
+            break
+    return out
+
+
+def by_resolution_d(m, verdict):
+    """RESOLUTION D (any family, any role, any clip) -> (why, ruled copy of the verdict) when the verdict's ONLY code is
+    RETRACTION and every word its retraction field quotes lies inside a self-repair of the clip's heard words that
+    restates the same claim (self_repairs), the field's other words only describing a self-repair; else None."""
+    import context_integrity as CI
+    if not isinstance(verdict, dict) or CI.a_failures(verdict) != ["RETRACTION"]:
+        return None
+    raw = str(verdict.get("retraction") or "")
+    text = (m or {}).get("text") or ""
+    quotes = [a or b for a, b in QUOTE_RE.findall(raw)]
+    if not quotes:
+        return None
+    rest = QUOTE_RE.sub(" ", raw)
+    if {t.lower() for t in _raw_tokens(rest)} - D_DESCRIBE:
+        return None                                             # the field says more than "a self-repair"
+    spans = self_repairs(text)
+    if not spans:
+        return None
+    toks = _raw_tokens(text)
+    low = [t.lower() for t in toks]
+
+    def context_ok(ws):                                 # the clip's own words around a repair: never a number, an
+        return not any(_claimish(w, True) for w in ws)  # amount, a date, a negation or a marker
+    for q in quotes:                                    # each quote: a whole self-repair, with at most D_CONTEXT of the
+        qt = [t.lower() for t in _raw_tokens(q)]        # clip's own words on either side of it, and nothing else
+        hits = [i for i in range(len(low) - len(qt) + 1) if qt and low[i:i + len(qt)] == qt]
+        if not any(i <= a and b <= i + len(qt) and a - i <= D_CONTEXT and i + len(qt) - b <= D_CONTEXT and
+                   context_ok(toks[i:a] + toks[b:i + len(qt)]) for i in hits for a, b in spans):
+            return None                                         # a quote that is not a self-repair
+    ruled = copy.deepcopy(verdict)
+    ruled["retraction"] = "none"
+    if CI.a_failures(ruled):
+        return None
+    why = (f"{DECISION_D}, resolution {RESOLUTION_D_ID}: refused only for RETRACTION, whose quoted words "
+           f"{quotes!r} are a verbal self-repair in the clip's heard words that restates the same claim")
+    ruled["resolution_d"] = {"resolution": RESOLUTION_D_ID, "raw_retraction": raw, "quoted": quotes, "why": why}
+    return why, ruled
+
+
+def retraction_ruling(m, verdict):
+    """The RETRACTION rulings in order -> (kind, why, ruled copy) or None: the execution owner's narrow ruling on
+    63d4eb7f, then Resolution D."""
+    got = by_ruling_63d4(m, verdict)
+    if got:
+        return "63d4", got[0], got[1]
+    got = by_resolution_d(m, verdict)
+    if got:
+        return "D", got[0], got[1]
+    return None
