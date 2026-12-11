@@ -24,6 +24,10 @@ for a in "$@"; do line="$line|$a"; case "$a" in --cookies|--cookies=*) has=1;; e
 echo "$line" >> "$CALLS"
 if [ "$FAIL_ALWAYS" = 1 ]; then exit 7; fi
 if [ "$FAIL_WITH_COOKIES" = 1 ] && [ $has = 1 ]; then echo "ERROR: ffmpeg exited with code 1" >&2; exit 1; fi
+if [ $has = 0 ] && [ -n "$FAIL_NOCOOKIE_TIMES" ]; then   # YouTube's bot check: the first N calls without cookies fail
+  k=$(cat "$CALLS.n" 2>/dev/null || echo 0); k=$((k + 1)); echo $k > "$CALLS.n"
+  if [ $k -le "$FAIL_NOCOOKIE_TIMES" ]; then echo "ERROR: Sign in to confirm you're not a bot" >&2; exit 1; fi
+fi
 exit 0
 """
 
@@ -52,7 +56,8 @@ class TheRunsDownloader(unittest.TestCase):
             return os.path.join(ML.ytdlp_shim({"run": os.path.join(self.root, "run")}), "yt-dlp")
 
     def run_shim(self, exe, args, **env):
-        e = dict(os.environ, CALLS=self.calls, TMPDIR=self.tmpdir, FAIL_WITH_COOKIES="0", FAIL_ALWAYS="0")
+        e = dict(os.environ, CALLS=self.calls, TMPDIR=self.tmpdir, FAIL_WITH_COOKIES="0", FAIL_ALWAYS="0",
+                 PP_SHIM_PAUSE_S="0")                                    # the pause between tries: none in tests
         e.update(env)
         rc = subprocess.run([exe] + args, env=e, capture_output=True, timeout=30).returncode
         with open(self.calls) as f:
@@ -78,10 +83,19 @@ class TheRunsDownloader(unittest.TestCase):
                                     "https://www.youtube.com/watch?v=X"])     # then: no cookies at all, the rest kept
         self.assertEqual(os.listdir(self.tmpdir), [])
 
-    def test_both_failing_answers_the_second_calls_exit(self):
+    def test_both_failing_answers_the_last_calls_exit_after_every_try(self):
         rc, calls = self.run_shim(self.shim(), ["https://www.youtube.com/watch?v=X"], FAIL_ALWAYS="1")
-        self.assertEqual((rc, len(calls)), (7, 2))
-        self.assertNotIn("--cookies", calls[1])
+        self.assertEqual((rc, len(calls)), (7, 1 + ML.SHIM_TRIES))            # the cookies once, then every try
+        self.assertTrue(all("--cookies" not in c for c in calls[1:]))
+
+    def test_the_bot_check_coming_and_going_is_tried_again_without_cookies(self):
+        rc, calls = self.run_shim(self.shim(), ["-f", "b", "URL"], FAIL_WITH_COOKIES="1", FAIL_NOCOOKIE_TIMES="1")
+        self.assertEqual((rc, len(calls)), (0, 3))                            # 403, the bot check, then the file
+        self.assertEqual(calls[1:], [["-f", "b", "URL"], ["-f", "b", "URL"]])
+
+    def test_tries_stop_at_the_first_download(self):
+        rc, calls = self.run_shim(self.shim(), ["URL"], FAIL_WITH_COOKIES="1")
+        self.assertEqual((rc, len(calls)), (0, 2))
 
     def test_no_live_cookies_no_cookies_at_all(self):
         rc, calls = self.run_shim(self.shim(live=False), ["-f", "b", "URL"])

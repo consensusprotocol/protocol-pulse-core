@@ -137,6 +137,7 @@ def owner_override(text, build_no):
 
 YTDLP_PRIVATE = os.path.join(REPO, ".venv", "bin", "yt-dlp")          # pathc/tools/make_venv.sh: pinned 2026.10.21
 LIVE_COOKIES = "/home/ultron/protocol_pulse/data/yt_cookies.txt"       # read only, never handed to a downloader
+SHIM_TRIES, SHIM_PAUSE_S = 3, 15.0     # the call without cookies (ytdlp_shim): YouTube's bot check comes and goes
 
 
 def ytdlp_shim(p, write=True):
@@ -163,11 +164,20 @@ def ytdlp_shim(p, write=True):
     without = ("skip=0\nfor a in \"$@\"; do\n  shift\n  if [ $skip -eq 1 ]; then skip=0; continue; fi\n"
                "  case \"$a\" in --cookies) skip=1; continue;; --cookies=*) continue;; esac\n"
                "  set -- \"$@\" \"$a\"\ndone\n")
+    #   BUILD 210 (11 Dec 07:17 ET): without the cookies YouTube answered "Sign in to confirm you're not a bot" in the
+    #   render's namespace, and the same call 60 s later downloaded: that refusal comes and goes and fails in about 5 s,
+    #   so the call without cookies is tried up to SHIM_TRIES times, SHIM_PAUSE_S apart (the render's own window limit
+    #   is 120 s: 5 + 15 + 5 + 15 + a 40 s download fits)
+    again = (f"n=0\nwhile :; do\n  {exe_q} \"$@\"\n  rc=$?\n  [ $rc -eq 0 ] && exit 0\n  n=$((n + 1))\n"
+             f"  [ $n -ge {SHIM_TRIES} ] && exit $rc\n"
+             "  echo \"yt-dlp (the run's shim): exit $rc without the cookies (try $n of " f"{SHIM_TRIES}" "); again in "
+             "${PP_SHIM_PAUSE_S:-" f"{SHIM_PAUSE_S:g}" "} s\" >&2\n"
+             "  sleep \"${PP_SHIM_PAUSE_S:-" f"{SHIM_PAUSE_S:g}" "}\"\ndone\n")
     body = ("#!/bin/sh\n" + ("ck=$(mktemp)\n" f"cp {shlex.quote(ck)} \"$ck\"\n"
                              f"{exe_q} --cookies \"$ck\" \"$@\"\nrc=$?\nrm -f \"$ck\"\n"
                              "[ $rc -eq 0 ] && exit 0\n"
-                             "echo \"yt-dlp (the run's shim): exit $rc with the cookies; the same call once without "
-                             "them\" >&2\n" + without + f"exec {exe_q} \"$@\"\n"
+                             "echo \"yt-dlp (the run's shim): exit $rc with the cookies; the same call without "
+                             "them\" >&2\n" + without + again
                              if have else f"exec {exe_q} \"$@\"\n"))
     exe = os.path.join(d, "yt-dlp")
     with open(exe + ".tmp", "w") as f:
