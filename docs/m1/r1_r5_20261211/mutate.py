@@ -12,7 +12,8 @@ import sys
 
 REPO = "/home/ultron/worktrees/pp-m1"
 T = {"banker": "tests/m1/test_m1_banker.py", "route": "tests/m1/test_m1_bank_route.py",
-     "words": "tests/m1/test_m1_words.py", "chain": "tests/m1/test_m1_chain.py"}
+     "words": "tests/m1/test_m1_words.py", "chain": "tests/m1/test_m1_chain.py",
+     "targets": "tests/m1/test_m1_bank_targets.py"}
 M = [
     ("B1", "m1/tools/banker.py", "    if round(room - STEP_USD, 6) < keep:", "    if False:", "banker",
      "R1: the room an episode needs never checked"),
@@ -64,6 +65,19 @@ M = [
     ("C2", "m1/tools/chain.py", "        if r < NEED_USD:", "        if False:", "chain", "R5: no wait for the room"),
     ("C3", "m1/episode.py", "ACCEPTANCE_MAX_ATTEMPTS = 30 ", "ACCEPTANCE_MAX_ATTEMPTS = 15 ", "chain",
      "R5: the limit still 15"),
+    ("T1", "m1/tools/bank_targets.py", '            if cid in cuts and ED.is_refused(cuts[cid], idx, "opener" if i == 0 else "clip", pred):',
+     '            if False:', "targets", "R1: a line-up holding a refused clip targeted"),
+    ("T2", "m1/tools/bank_targets.py", "                if not any(i in dead for i in x[\"ids\"]) and",
+     "                if True and", "targets", "R1: a line-up with a dead clip targeted"),
+    ("T3", "m1/tools/bank_targets.py", "        free.sort(key=lambda x: (sum(1 for i in x[\"ids\"] if i not in banked), x.get(\"rank\", 0)))",
+     "        free.sort(key=lambda x: x.get(\"rank\", 0))", "targets", "R1: not the closest to whole first"),
+    ("T4", "m1/tools/bank_targets.py", "        if c is None or skipped(c.get(\"channel\")):", "        if c is None:",
+     "targets", "R1: a skipped channel's cut asked"),
+    ("B9", "m1/tools/banker.py", "            if rc == 3:                                  # no line-up can become entirely banked: the fresh order",
+     "            if True:                                  # no line-up can become entirely banked: the fresh order",
+     "banker", "R1: the targets never asked first"),
+    ("C4", "m1/tools/chain.py", "        if not ok:\n            t = clock() + timedelta(seconds=HOLD_S)",
+     "        if False:\n            t = clock() + timedelta(seconds=HOLD_S)", "chain", "R5: an attempt spent on an empty pool"),
 ]
 
 

@@ -3,7 +3,8 @@
   "banker": 0,
   "route": 0,
   "words": 0,
-  "chain": 0
+  "chain": 0,
+  "targets": 0
  },
  "mutations": [
   {
@@ -12,7 +13,7 @@
    "what": "R1: the room an episode needs never checked",
    "tests": "tests/m1/test_m1_banker.py",
    "result": "KILLED",
-   "tail": "45\n>       self.assertIsNone(left)\nE       AssertionError: 1.2 is not None\n\ntests/m1/test_m1_banker.py:75: AssertionError\n=========================== short test summary info ============================\nFAILED tests/m1/test_m1_banker.py::TheMoney::test_never_under_the_room_an_episode_needs\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 3 passed in 0.25s\n"
+   "tail": "45\n>       self.assertIsNone(left)\nE       AssertionError: 1.2 is not None\n\ntests/m1/test_m1_banker.py:75: AssertionError\n=========================== short test summary info ============================\nFAILED tests/m1/test_m1_banker.py::TheMoney::test_never_under_the_room_an_episode_needs\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 3 passed in 0.28s\n"
   },
   {
    "id": "B2",
@@ -28,7 +29,7 @@
    "what": "R1: a pass beside a launch",
    "tests": "tests/m1/test_m1_banker.py",
    "result": "KILLED",
-   "tail": " ['pool', 'select', 'start', 'bank', 'restore']\nE       + []\n\ntests/m1/test_m1_banker.py:224: AssertionError\n=========================== short test summary info ============================\nFAILED tests/m1/test_m1_banker.py::ThePass::test_a_launch_holding_the_run_lock_skips_the_pass_whole\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 13 passed in 0.92s\n"
+   "tail": "targets', 'select', 'start', 'bank', 'restore']\nE       + []\n\ntests/m1/test_m1_banker.py:241: AssertionError\n=========================== short test summary info ============================\nFAILED tests/m1/test_m1_banker.py::ThePass::test_a_launch_holding_the_run_lock_skips_the_pass_whole\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 13 passed in 1.25s\n"
   },
   {
    "id": "B4",
@@ -36,7 +37,7 @@
    "what": "R1: the restore skipped when the bank breaks",
    "tests": "tests/m1/test_m1_banker.py",
    "result": "KILLED",
-   "tail": "E       - ['select', 'start']\nE       + ['start', 'restore']\n\ntests/m1/test_m1_banker.py:241: AssertionError\n=========================== short test summary info ============================\nFAILED tests/m1/test_m1_banker.py::ThePass::test_no_lock_service_no_bank_and_the_restore_still_runs\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 14 passed in 0.87s\n"
+   "tail": "E       - ['select', 'start']\nE       + ['start', 'restore']\n\ntests/m1/test_m1_banker.py:258: AssertionError\n=========================== short test summary info ============================\nFAILED tests/m1/test_m1_banker.py::ThePass::test_no_lock_service_no_bank_and_the_restore_still_runs\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 14 passed in 0.92s\n"
   },
   {
    "id": "B5",
@@ -44,7 +45,7 @@
    "what": "R1: clips never expire",
    "tests": "tests/m1/test_m1_banker.py",
    "result": "KILLED",
-   "tail": "element 0:\nE       'b'\nE       \nE       - []\nE       + ['b']\n\ntests/m1/test_m1_banker.py:124: AssertionError\n=========================== short test summary info ============================\nFAILED tests/m1/test_m1_banker.py::TheBankFile::test_expired_clips_move_whole_and_nothing_is_deleted\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 7 passed in 0.34s\n"
+   "tail": "element 0:\nE       'b'\nE       \nE       - []\nE       + ['b']\n\ntests/m1/test_m1_banker.py:125: AssertionError\n=========================== short test summary info ============================\nFAILED tests/m1/test_m1_banker.py::TheBankFile::test_expired_clips_move_whole_and_nothing_is_deleted\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 7 passed in 0.65s\n"
   },
   {
    "id": "B6",
@@ -52,7 +53,7 @@
    "what": "R1: a cut in a story not first",
    "tests": "tests/m1/test_m1_banker.py",
    "result": "KILLED",
-   "tail": "', '02', '01']\nE       ?                  ++++++\n\ntests/m1/test_m1_banker.py:160: AssertionError\n=========================== short test summary info ============================\nFAILED tests/m1/test_m1_banker.py::TheOrder::test_a_cut_in_a_story_first_then_the_newest_then_the_best_evidence\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 10 passed in 0.68s\n"
+   "tail": "', '02', '01']\nE       ?                  ++++++\n\ntests/m1/test_m1_banker.py:161: AssertionError\n=========================== short test summary info ============================\nFAILED tests/m1/test_m1_banker.py::TheOrder::test_a_cut_in_a_story_first_then_the_newest_then_the_best_evidence\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 10 passed in 0.71s\n"
   },
   {
    "id": "B7",
@@ -60,7 +61,7 @@
    "what": "R1: two bankers at once",
    "tests": "tests/m1/test_m1_banker.py",
    "result": "KILLED",
-   "tail": "m1_banker_83y01ibn/BANKER.lock' mode='a+' encoding='UTF-8'> is not None\n\ntests/m1/test_m1_banker.py:277: AssertionError\n=========================== short test summary info ============================\nFAILED tests/m1/test_m1_banker.py::OneBankerAndItsWords::test_a_second_banker_is_refused\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 22 passed in 0.92s\n"
+   "tail": "m1_banker_z9ix8e3j/BANKER.lock' mode='a+' encoding='UTF-8'> is not None\n\ntests/m1/test_m1_banker.py:294: AssertionError\n=========================== short test summary info ============================\nFAILED tests/m1/test_m1_banker.py::OneBankerAndItsWords::test_a_second_banker_is_refused\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 23 passed in 1.19s\n"
   },
   {
    "id": "B8",
@@ -68,7 +69,7 @@
    "what": "R1: the run lock taken while held",
    "tests": "tests/m1/test_m1_banker.py",
    "result": "KILLED",
-   "tail": " ['pool', 'select', 'start', 'bank', 'restore']\nE       + []\n\ntests/m1/test_m1_banker.py:224: AssertionError\n=========================== short test summary info ============================\nFAILED tests/m1/test_m1_banker.py::ThePass::test_a_launch_holding_the_run_lock_skips_the_pass_whole\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 13 passed in 0.94s\n"
+   "tail": "targets', 'select', 'start', 'bank', 'restore']\nE       + []\n\ntests/m1/test_m1_banker.py:241: AssertionError\n=========================== short test summary info ============================\nFAILED tests/m1/test_m1_banker.py::ThePass::test_a_launch_holding_the_run_lock_skips_the_pass_whole\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 13 passed in 1.49s\n"
   },
   {
    "id": "R2a",
@@ -76,7 +77,7 @@
    "what": "R2: a clip banked only as a support opens",
    "tests": "tests/m1/test_m1_bank_route.py",
    "result": "KILLED",
-   "tail": "', 'bo_1', 'bo_1']\nE       + ['bo_1_alt']\n\ntests/m1/test_m1_bank_route.py:117: AssertionError\n=========================== short test summary info ============================\nFAILED tests/m1/test_m1_bank_route.py::TheBankRoute::test_a_clip_banked_only_as_a_support_never_opens_a_bank_lineup\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 1 passed in 0.46s\n"
+   "tail": "', 'bo_1', 'bo_1']\nE       + ['bo_1_alt']\n\ntests/m1/test_m1_bank_route.py:138: AssertionError\n=========================== short test summary info ============================\nFAILED tests/m1/test_m1_bank_route.py::TheBankRoute::test_a_clip_banked_only_as_a_support_never_opens_a_bank_lineup\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 1 passed in 0.55s\n"
   },
   {
    "id": "R2b",
@@ -84,7 +85,7 @@
    "what": "R2: expired clips used",
    "tests": "tests/m1/test_m1_bank_route.py",
    "result": "KILLED",
-   "tail": ": None, 'channel_name': 'bt', 'text': 'the words of bt_1'}]]\n\ntests/m1/test_m1_bank_route.py:125: AssertionError\n=========================== short test summary info ============================\nFAILED tests/m1/test_m1_bank_route.py::TheBankRoute::test_expired_bank_clips_make_no_bank_lineup\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 2 passed in 0.50s\n"
+   "tail": ": None, 'channel_name': 'bt', 'text': 'the words of bt_1'}]]\n\ntests/m1/test_m1_bank_route.py:146: AssertionError\n=========================== short test summary info ============================\nFAILED tests/m1/test_m1_bank_route.py::TheBankRoute::test_expired_bank_clips_make_no_bank_lineup\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 2 passed in 0.76s\n"
   },
   {
    "id": "R2c",
@@ -92,7 +93,7 @@
    "what": "R2: no bank route",
    "tests": "tests/m1/test_m1_bank_route.py",
    "result": "KILLED",
-   "tail": "s), 1)\nE       AssertionError: 0 != 1\n\ntests/m1/test_m1_bank_route.py:135: AssertionError\n=========================== short test summary info ============================\nFAILED tests/m1/test_m1_bank_route.py::TheBankRoute::test_a_bank_lineup_the_seal_refuses_falls_to_the_walk_with_its_refusal_known\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.35s\n"
+   "tail": "s), 1)\nE       AssertionError: 0 != 1\n\ntests/m1/test_m1_bank_route.py:156: AssertionError\n=========================== short test summary info ============================\nFAILED tests/m1/test_m1_bank_route.py::TheBankRoute::test_a_bank_lineup_the_seal_refuses_falls_to_the_walk_with_its_refusal_known\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.36s\n"
   },
   {
    "id": "R2d",
@@ -100,7 +101,7 @@
    "what": "R2: no walk after the bank",
    "tests": "tests/m1/test_m1_bank_route.py",
    "result": "KILLED",
-   "tail": ")), 1)\nE       AssertionError: 0 != 1\n\ntests/m1/test_m1_bank_route.py:136: AssertionError\n=========================== short test summary info ============================\nFAILED tests/m1/test_m1_bank_route.py::TheBankRoute::test_a_bank_lineup_the_seal_refuses_falls_to_the_walk_with_its_refusal_known\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.35s\n"
+   "tail": ")), 1)\nE       AssertionError: 0 != 1\n\ntests/m1/test_m1_bank_route.py:157: AssertionError\n=========================== short test summary info ============================\nFAILED tests/m1/test_m1_bank_route.py::TheBankRoute::test_a_bank_lineup_the_seal_refuses_falls_to_the_walk_with_its_refusal_known\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.36s\n"
   },
   {
    "id": "R2e",
@@ -108,7 +109,7 @@
    "what": "R2: a seal without words",
    "tests": "tests/m1/test_m1_bank_route.py",
    "result": "KILLED",
-   "tail": "rror: pop from empty list\n\ntests/m1/test_m1_episode.py:152: IndexError\n=========================== short test summary info ============================\nFAILED tests/m1/test_m1_bank_route.py::TheBankRoute::test_no_words_from_the_writer_is_an_infrastructure_failure_never_a_seal_without_words\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 3 passed in 0.82s\n"
+   "tail": "rror: pop from empty list\n\ntests/m1/test_m1_episode.py:152: IndexError\n=========================== short test summary info ============================\nFAILED tests/m1/test_m1_bank_route.py::TheBankRoute::test_no_words_from_the_writer_is_an_infrastructure_failure_never_a_seal_without_words\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 3 passed in 0.89s\n"
   },
   {
    "id": "W1",
@@ -116,7 +117,7 @@
    "what": "R3: a fallback title that adds a word",
    "tests": "tests/m1/test_m1_words.py",
    "result": "KILLED",
-   "tail": " word: a claim\nE       AssertionError: True is not false\n\ntests/m1/test_m1_words.py:38: AssertionError\n=========================== short test summary info ============================\nFAILED tests/m1/test_m1_words.py::TheOpenersOwnWords::test_a_fallback_title_that_adds_a_word_not_in_the_opener_fails\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.60s\n"
+   "tail": " word: a claim\nE       AssertionError: True is not false\n\ntests/m1/test_m1_words.py:38: AssertionError\n=========================== short test summary info ============================\nFAILED tests/m1/test_m1_words.py::TheOpenersOwnWords::test_a_fallback_title_that_adds_a_word_not_in_the_opener_fails\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.61s\n"
   },
   {
    "id": "W2",
@@ -124,7 +125,7 @@
    "what": "R3: no rewrite round",
    "tests": "tests/m1/test_m1_words.py",
    "result": "KILLED",
-   "tail": "       AssertionError: 1 != 2\n\ntests/m1/test_m1_words.py:163: AssertionError\n=========================== short test summary info ============================\nFAILED tests/m1/test_m1_words.py::TheWriter::test_five_candidates_asked_the_negatives_shown_then_one_rewrite_round_shown_each_reason\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 8 passed in 1.25s\n"
+   "tail": "       AssertionError: 1 != 2\n\ntests/m1/test_m1_words.py:163: AssertionError\n=========================== short test summary info ============================\nFAILED tests/m1/test_m1_words.py::TheWriter::test_five_candidates_asked_the_negatives_shown_then_one_rewrite_round_shown_each_reason\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 9 passed in 1.40s\n"
   },
   {
    "id": "W3",
@@ -132,7 +133,7 @@
    "what": "R3: the rewrite round not shown the reasons",
    "tests": "tests/m1/test_m1_words.py",
    "result": "KILLED",
-   "tail": "t\": \"...\", \"caption\": \"...\"}'\n\ntests/m1/test_m1_words.py:169: AssertionError\n=========================== short test summary info ============================\nFAILED tests/m1/test_m1_words.py::TheWriter::test_five_candidates_asked_the_negatives_shown_then_one_rewrite_round_shown_each_reason\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 8 passed in 1.28s\n"
+   "tail": "t\": \"...\", \"caption\": \"...\"}'\n\ntests/m1/test_m1_words.py:169: AssertionError\n=========================== short test summary info ============================\nFAILED tests/m1/test_m1_words.py::TheWriter::test_five_candidates_asked_the_negatives_shown_then_one_rewrite_round_shown_each_reason\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 9 passed in 1.32s\n"
   },
   {
    "id": "W4",
@@ -140,7 +141,7 @@
    "what": "R3: a line outside 8-16 words judged",
    "tests": "tests/m1/test_m1_words.py",
    "result": "KILLED",
-   "tail": "for the proposal next month before you change how you hold coins.']\n\ntests/m1/test_m1_words.py:180: AssertionError\n=========================== short test summary info ============================\nFAILED tests/m1/test_m1_words.py::TheWriter::test_a_line_outside_8_to_16_words_is_never_judged\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 7 passed in 1.41s\n"
+   "tail": "for the proposal next month before you change how you hold coins.']\n\ntests/m1/test_m1_words.py:180: AssertionError\n=========================== short test summary info ============================\nFAILED tests/m1/test_m1_words.py::TheWriter::test_a_line_outside_8_to_16_words_is_never_judged\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 7 passed in 1.31s\n"
   },
   {
    "id": "W5",
@@ -148,7 +149,7 @@
    "what": "R3: no title fallback",
    "tests": "tests/m1/test_m1_words.py",
    "result": "KILLED",
-   "tail": ", 'rule': 'COMMENTARY', 'why': 'fails fact'}]\n\ntests/m1/test_m1_words.py:93: AssertionError\n=========================== short test summary info ============================\nFAILED tests/m1/test_m1_words.py::TheSealsTitleFallbacks::test_a_refused_title_walks_on_and_the_same_gates_judge_each\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 4 passed in 1.10s\n"
+   "tail": ", 'rule': 'COMMENTARY', 'why': 'fails fact'}]\n\ntests/m1/test_m1_words.py:93: AssertionError\n=========================== short test summary info ============================\nFAILED tests/m1/test_m1_words.py::TheSealsTitleFallbacks::test_a_refused_title_walks_on_and_the_same_gates_judge_each\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 4 passed in 1.27s\n"
   },
   {
    "id": "W6",
@@ -156,7 +157,7 @@
    "what": "R3: a refused caption moves the title",
    "tests": "tests/m1/test_m1_words.py",
    "result": "KILLED",
-   "tail": "     'A network with no one in charge'\n\ntests/m1/test_m1_words.py:127: AssertionError\n=========================== short test summary info ============================\nFAILED tests/m1/test_m1_words.py::TheSealsTitleFallbacks::test_a_refused_caption_still_stops_the_seal_the_title_never_moves\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 3 passed in 1.01s\n"
+   "tail": "     'A network with no one in charge'\n\ntests/m1/test_m1_words.py:127: AssertionError\n=========================== short test summary info ============================\nFAILED tests/m1/test_m1_words.py::TheSealsTitleFallbacks::test_a_refused_caption_still_stops_the_seal_the_title_never_moves\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 3 passed in 1.03s\n"
   },
   {
    "id": "W7",
@@ -164,7 +165,7 @@
    "what": "R3: the refusals of 208-211 not shown",
    "tests": "tests/m1/test_m1_words.py",
    "result": "KILLED",
-   "tail": "t\": \"...\", \"caption\": \"...\"}'\n\ntests/m1/test_m1_words.py:166: AssertionError\n=========================== short test summary info ============================\nFAILED tests/m1/test_m1_words.py::TheWriter::test_five_candidates_asked_the_negatives_shown_then_one_rewrite_round_shown_each_reason\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 8 passed in 1.38s\n"
+   "tail": "t\": \"...\", \"caption\": \"...\"}'\n\ntests/m1/test_m1_words.py:166: AssertionError\n=========================== short test summary info ============================\nFAILED tests/m1/test_m1_words.py::TheWriter::test_five_candidates_asked_the_negatives_shown_then_one_rewrite_round_shown_each_reason\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 9 passed in 1.37s\n"
   },
   {
    "id": "W8",
@@ -172,7 +173,7 @@
    "what": "R3: fewer than five candidates",
    "tests": "tests/m1/test_m1_words.py",
    "result": "KILLED",
-   "tail": "t\": \"...\", \"caption\": \"...\"}'\n\ntests/m1/test_m1_words.py:164: AssertionError\n=========================== short test summary info ============================\nFAILED tests/m1/test_m1_words.py::TheWriter::test_five_candidates_asked_the_negatives_shown_then_one_rewrite_round_shown_each_reason\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 8 passed in 1.30s\n"
+   "tail": "t\": \"...\", \"caption\": \"...\"}'\n\ntests/m1/test_m1_words.py:164: AssertionError\n=========================== short test summary info ============================\nFAILED tests/m1/test_m1_words.py::TheWriter::test_five_candidates_asked_the_negatives_shown_then_one_rewrite_round_shown_each_reason\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 9 passed in 1.33s\n"
   },
   {
    "id": "C1",
@@ -196,7 +197,55 @@
    "what": "R5: the limit still 15",
    "tests": "tests/m1/test_m1_chain.py",
    "result": "KILLED",
-   "tail": "    self.assertEqual(EP.ACCEPTANCE_MAX_ATTEMPTS, 30)\nE       AssertionError: 15 != 30\n\ntests/m1/test_m1_chain.py:77: AssertionError\n=========================== short test summary info ============================\nFAILED tests/m1/test_m1_chain.py::TheChain::test_the_attempts_limit_is_thirty\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 4 passed in 0.22s\n"
+   "tail": "    self.assertEqual(EP.ACCEPTANCE_MAX_ATTEMPTS, 30)\nE       AssertionError: 15 != 30\n\ntests/m1/test_m1_chain.py:87: AssertionError\n=========================== short test summary info ============================\nFAILED tests/m1/test_m1_chain.py::TheChain::test_the_attempts_limit_is_thirty\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 5 passed in 0.24s\n"
+  },
+  {
+   "id": "T1",
+   "file": "m1/tools/bank_targets.py",
+   "what": "R1: a line-up holding a refused clip targeted",
+   "tests": "tests/m1/test_m1_bank_targets.py",
+   "result": "KILLED",
+   "tail": "   -  ('s2', 'clip'),\nE       -  ('s3', 'clip')]\n\ntests/m1/test_m1_bank_targets.py:42: AssertionError\n=========================== short test summary info ============================\nFAILED tests/m1/test_m1_bank_targets.py::TheTargets::test_a_lineup_holding_a_refused_clip_is_never_a_target\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 1 passed in 0.33s\n"
+  },
+  {
+   "id": "T2",
+   "file": "m1/tools/bank_targets.py",
+   "what": "R1: a line-up with a dead clip targeted",
+   "tests": "tests/m1/test_m1_bank_targets.py",
+   "result": "KILLED",
+   "tail": "but not the second:\nE       'o1'\n\ntests/m1/test_m1_bank_targets.py:49: AssertionError\n=========================== short test summary info ============================\nFAILED tests/m1/test_m1_bank_targets.py::TheTargets::test_a_dead_clip_or_an_unbanked_clip_on_a_skipped_channel_makes_it_uncompletable\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.34s\n"
+  },
+  {
+   "id": "T3",
+   "file": "m1/tools/bank_targets.py",
+   "what": "R1: not the closest to whole first",
+   "tests": "tests/m1/test_m1_bank_targets.py",
+   "result": "KILLED",
+   "tail": "b3']\nE       ?                    ++++++\n\ntests/m1/test_m1_bank_targets.py:55: AssertionError\n=========================== short test summary info ============================\nFAILED tests/m1/test_m1_bank_targets.py::TheTargets::test_the_closest_to_whole_first_and_the_narrowest_window_first\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 4 passed in 0.34s\n"
+  },
+  {
+   "id": "T4",
+   "file": "m1/tools/bank_targets.py",
+   "what": "R1: a skipped channel's cut asked",
+   "tests": "tests/m1/test_m1_bank_targets.py",
+   "result": "KILLED",
+   "tail": "?                              ^      ^^^^\n\ntests/m1/test_m1_bank_targets.py:68: AssertionError\n=========================== short test summary info ============================\nFAILED tests/m1/test_m1_bank_targets.py::TheTargets::test_candidates_skip_lead_with_an_opener_and_stop_at_the_cap\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 2 passed in 0.39s\n"
+  },
+  {
+   "id": "B9",
+   "file": "m1/tools/banker.py",
+   "what": "R1: the targets never asked first",
+   "tests": "tests/m1/test_m1_banker.py",
+   "result": "KILLED",
+   "tail": "['pool', 'targets', 'start', 'bank', 'restore']\n\ntests/m1/test_m1_banker.py:228: AssertionError\n=========================== short test summary info ============================\nFAILED tests/m1/test_m1_banker.py::ThePass::test_the_line_up_targets_first_and_the_fresh_order_only_without_them\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 18 passed in 0.95s\n"
+  },
+  {
+   "id": "C4",
+   "file": "m1/tools/chain.py",
+   "what": "R5: an attempt spent on an empty pool",
+   "tests": "tests/m1/test_m1_chain.py",
+   "result": "KILLED",
+   "tail": "qual to datetime.timedelta(seconds=1200)\n\ntests/m1/test_m1_chain.py:82: AssertionError\n=========================== short test summary info ============================\nFAILED tests/m1/test_m1_chain.py::TheChain::test_no_material_holds_without_spending_an_attempt_then_launches_when_there_is\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 4 passed in 0.21s\n"
   }
  ]
 }
