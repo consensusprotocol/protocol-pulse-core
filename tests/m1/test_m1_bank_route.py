@@ -104,6 +104,18 @@ class TheBankRoute(unittest.TestCase):
         self.assertEqual(len(self.editor_calls(fake)), 1)
         self.assertNotEqual(ep.get("route"), "bank")
 
+    def test_a_clip_banked_only_as_a_support_never_opens_a_bank_lineup(self):
+        e = self.full_bank()
+        e["bo_1"] = bank_entry(["clip"])                                # banked, but not as an opener
+        self.bank(e)
+        self.seal_results = [("SEALED", "seal")]
+        self.render_results = [dict(self.OK)]
+        fake, ep = self.run_ep({24: T.enum("S-bank", IDS)},
+                               {24: {"decision": "choose", "choices": [T.choice("S-bank", IDS)]}})
+        with open(os.path.join(ep["dir"], "bank_lineups_w24.json")) as f:
+            opened = [x["ids"][0] for x in json.load(f)["lineups"]]
+        self.assertEqual(opened, ["bo_1_alt"])                         # the one banked opener opens; bo_1 never
+
     def test_expired_bank_clips_make_no_bank_lineup(self):
         self.bank(self.full_bank(hours=-1))
         self.seal_results = [("SEALED", "seal")]
