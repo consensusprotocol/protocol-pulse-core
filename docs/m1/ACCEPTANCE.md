@@ -4,8 +4,8 @@ The owner (PBX, 3 Dec 2026 00:59 ET): "Produce three consecutive fresh, usable e
 intervention in routine editorial or engineering decisions." An INFRASTRUCTURE FAILURE that does not recover inside its
 own run restarts the count; an EDITORIAL ABSTENTION is no delivery and is recorded separately.
 
-Consecutive DELIVERED episodes: 0 of 3 (after build 201; first written at 8 Dec 2026 15:10 ET). The acceptance's
-own attempts: 12 used of 15 (raised from 12 by the execution owner, 10 Dec 2026 02:05 ET; pp-m1 3c8bdb4e7).
+Consecutive DELIVERED episodes: 0 of 3 (after build 202; first written at 8 Dec 2026 15:10 ET). The acceptance's
+own attempts: 13 used of 15 (raised from 12 by the execution owner, 10 Dec 2026 02:05 ET; pp-m1 3c8bdb4e7).
 
 ## HAND-ROUTE DELIVERIES (the owner, PBX 10 Dec 2026 07:43 ET; separate from the autonomous count above, which stays 0 of 3)
 The build 186 route with the line-up chosen by the pipeline session by hand (`m1/launch.py hand`, pp-m1 bdd5e230e; the
@@ -74,6 +74,38 @@ record: docs/m1/hand_20261210/). Never an acceptance attempt and never an accept
 | 1 (attempt 10) | 199 | 24 h: the short list's first two line-ups (screened before the editor, the new order) | none sealed | INFRASTRUCTURE FAILURE at the screen: the mode's own defect (D's screen budget): line-up #2's screen was given the budget's end as its deadline (743 s), cut off by timeout before it wrote its answers, retried with 71 s, and two screens with no answers ended the episode; line-up #1's screen (1,044 s) had refused it (the opener held by the lock; three cuts at step A, one at the second listen) | 39.5 min | $0.2129 on the ceiling's basis (the day $2.3144 of $5.00, room $2.6856); $0.0025 in-house | none (no video) | START 70542, END 70567 | ran ce3874f2c |
 | 1 (attempt 11) | 200 | 24 h: 'Quantum and AI threats to Bitcoin cryptography' (two survivors of the short list's screen) | Scott Melker 167c47af, Bankless 35dbb965, Bitcoin Magazine d38837cd (the editor's choice, not sealed) | INFRASTRUCTURE FAILURE at the editor: the mode's own defect (D): both survivors reached the editor with no alternate in any slot (the screen had refused every alternate), so the editor's rule ('no alternate for every slot') refused its every answer (gpt-6.1-sol twice, gemini-2.5-pro once) | 32.2 min | $0.5100 on the ceiling's basis (the day $2.8244 of $5.00, room $2.1756); $0.0013 in-house | none (no video) | START 70568, END 70573 | ran 3eb9b9287 |
 | 1 (attempt 12) | 201 | 24 h: 'Quantum and AI threats to Bitcoin cryptography' (two survivors of the short list's screen; the editor's choice sealed); 12 h: none (no line-up lands the runtime); 48 h: line-ups only | Scott Melker 167c47af, Bankless 35dbb965, Bitcoin Magazine d38837cd (sealed, refused) | the 24 h line-up an EDITORIAL REFUSAL at the seal's clip checks proper: the opener's out edge (ruling 162 (1): 'the thought runs on past its last word and the clip cannot be extended'; its alternates already refused) and clip 2's lower third in 9:16 (ruling 93: 'LIVE ON BMTV: CONNER BROWN / EXECUTIVE DIRECTOR, FINNEY FOUNDATION ...' cut mid-word); then a SPEND-ROOM STOP at 48 h by rule G (room $1.6716 < $2.00), not a defect (the execution owner, 10 Dec 03:30 ET; the run's own record files it INFRASTRUCTURE FAILURE at 'spend room') | 54.9 min | $0.5040 capped (the editor $0.2728 of it) | none (no video) | START 70601, END 70603 | ran 14d32c165 |
+
+## Build 202: the cross-story line-ups' first live run; the editor abstained on the one survivor (written 10 Dec 2026 23:25 ET)
+- Launched 22:05:17 ET on pp-m1 921a0b401 (episode 1, attempt 13 of 15; --ceiling-usd 5.00, --deadline-s 12600; the
+  cross-story group on, as the execution owner ordered at 10:40 ET); ended 23:13:34 ET (67.9 min); the launcher restored
+  itself, production as before; Telegram START 70687, END 70689. EPISODE.json closes it EDITORIAL_ABSTENTION at the
+  editorial stage (/home/ultron/pp_m1_out/episodes/episode_b202_20261211T030517Z/).
+- 12 h and 24 h: no line-up lands the runtime.
+- 48 h: 4,688 line-ups of 5 stories (the cross group: 800); the short list (8 candidates) screened in rank order:
+  #1 (story 'Quantum and AI threats to Bitcoin cryptography': Bankless 365a9543, then Scott Melker aaf7e0d9 and
+  5716f33c; 1,139.6 s, $0.3172): 1 passed (aaf7e0d9); refused 365a9543 and c663133a (step A, first family), 55997825
+  and 6363e856 (the render's lock), 6a6998c3 (the out edge), 5716f33c (the visual check); the opener had no candidate
+  left. #2 (opener 1578a3cf, then aaf7e0d9 and c9581ed0; 721.7 s, $0.0473): 0 passed; refused 1578a3cf (the render's
+  lock), c9581ed0 (the visual check), f646f954 (step A); one unmeasured. Then the screen's time budget: no editor call.
+- 72 h: 21,296 line-ups of 20 stories (the cross group: 800); the short list 31. Screened #1 (story 'Bitcoin
+  cryptography under AI and quantum threat': Coin Bureau 51f80353, then What Bitcoin Did a2e4b273 and Yahoo Finance
+  39d61246; 949.2 s, $0.1271): passed 51f80353, a2e4b273, Swan b281a3dc and Bitcoin Magazine efc6e828; refused dd081ff4
+  and 3613776c (the render's lock), 9e23807a and 54bbd555 (step A), 39d61246 (the second listen: not CUTTABLE); its
+  clip 2 then filled from the story (236.5 s, $0.0461: 5408eb7f and c91fc2f7 step A, ac2961cc the lock), nothing left.
+  #2 (Swan b281a3dc, then Coin Bureau 51f80353 and What Bitcoin Did a2e4b273; 253.1 s, $0.0739) PASSED (0fcde8c6 the
+  lock, 9e23807a the second listen), and #3 (3fdbb949, the same supports; 99.2 s, $0.0084) passed as the same line-up
+  once its opener fell to the lock. The screen stopped at six screens, one survivor.
+- The editor (OpenAI gpt-6.1-sol, ONE call, $0.1838, 29.3 s) was shown that survivor (41.20 s of clips, about 56 s with
+  no closing line) and ABSTAINED: "A1 offers a clear opener, but the listed sequence shifts from an unsubstantiated
+  breach report to vulnerable crypto software and then hypothetical key cracking costs, without a sufficiently clear
+  progression between those distinct risks. The alternatives do not convincingly repair that sequence while preserving
+  complete, self-contained thoughts. Given the recently delivered cryptography episode, I would hold rather than publish
+  another treatment without a clearer development and stronger supporting clips."
+- CLASS (c), a sound editorial refusal: the survivor's clips name three different risks with no through-line. No mode
+  defect, no infrastructure or vendor failure. Every line-up the screen reached was one-story.
+- THE MONEY: $0.8038 in the run (six screens $0.6201, the editor $0.1838), in-house $0.0037; the day $1.2414 of $5.00,
+  nothing held. Not a delivery and not a failure: 0 of 3; the campaign is not stopped. (The attempt file's actual_usd,
+  1.241371, is the day's figure, as written.)
 
 ## Build 201: the mode carried cleanly through a full seal; the line-up fell to checks proper (written 10 Dec 2026 03:29 ET)
 - Launched 02:26:12 ET on pp-m1 14d32c165 under the execution owner's word of 02:05 ET; ended 03:21 ET (54.9 min), the

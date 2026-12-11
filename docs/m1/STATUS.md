@@ -1,4 +1,40 @@
-FAILED: acceptance episode 1 not delivered yet (0 of 3; 12 of 15 attempts used); build 202 (episode 1, attempt 13, the cross-story line-ups on) launches right after this commit (written 22:04 ET) on the new spend day D20261210 under --ceiling-usd 5.00 (room $4.5625); build 204, the owner's hand route, ended EDITORIAL ABSTENTION at 21:59 ET (both line-ups refused at the opener slot: step A judged alone, then CUTTABLE), nothing delivered; the D20261209 ledger stays STOPPED (only the owner clears it)
+FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used); build 202 (episode 1, attempt 13, the cross-story line-ups on) ended EDITORIAL ABSTENTION at 23:13 ET (the editor declined the one line-up that survived the screen, at 72 h), $0.8038 in the run, the day $1.2414 of $5.00; build 204, the owner's hand route, ended EDITORIAL ABSTENTION at 21:59 ET; nothing delivered tonight; the hand route's next choice is read from the records first, free (written 23:25 ET); the D20261209 ledger stays STOPPED (only the owner clears it)
+## BUILD 202: EDITORIAL ABSTENTION (22:05:17-23:13:34 ET; written 23:25 ET)
+- Episode 1, attempt 13 of 15, on pp-m1 921a0b401 with the cross-story line-ups on (the execution owner, 10 Dec 10:40
+  ET), under --ceiling-usd 5.00 and --deadline-s 12600; 67.9 min; the launcher restored itself, production as before;
+  Telegram START 70687, END 70689. Its record: /home/ultron/pp_m1_out/episodes/episode_b202_20261211T030517Z/
+  (EPISODE.json). Every screen's and the editor's words: docs/m1/ACCEPTANCE.md, 'Build 202'.
+- 12 h and 24 h: no line-up lands the runtime. 48 h: 4,688 line-ups of 5 stories (800 of them cross-story); the short
+  list's first two, both one-story ('Quantum and AI threats to Bitcoin cryptography'), refused at the screen (their
+  openers Bankless 365a9543 by step A and 1578a3cf by the render's lock, no opener alternate left), then the screen's
+  time budget closed the window; no editor call. 72 h: 21,296 line-ups of 20 stories (800 cross-story); three short-list
+  line-ups screened (six screens), one survivor: Swan Bitcoin b281a3dc -> Coin Bureau 51f80353 -> What Bitcoin Did
+  a2e4b273 (41.20 s of clips). Every line-up the screen reached was one-story.
+- THE EDITOR (OpenAI gpt-6.1-sol, one call, $0.1838) ABSTAINED: "A1 offers a clear opener, but the listed sequence
+  shifts from an unsubstantiated breach report to vulnerable crypto software and then hypothetical key cracking costs,
+  without a sufficiently clear progression between those distinct risks. The alternatives do not convincingly repair
+  that sequence while preserving complete, self-contained thoughts. Given the recently delivered cryptography episode,
+  I would hold rather than publish another treatment without a clearer development and stronger supporting clips."
+- CLASS (c), a sound editorial refusal: the three clips name three different risks with no through-line, as the editor
+  says; no check failed for the mode's own reasons and no vendor failed. Not a failure (controls.FAILED): the campaign is
+  not stopped; the count stays 0 of 3.
+- THE MONEY: $0.8038 in the run (six screens $0.6201, the editor $0.1838; in-house $0.0037); the day $1.2414 of $5.00,
+  nothing held, room $3.7586.
+- A CORRECTION TO BUILD 204'S PLAN (found at 23:25 ET, free, from the code and its tests): 204's line-ups ran 34.88 s and
+  32.62 s of clips, under 36.7 s, and the 21:19 ET section below says the main "seals with none [no closing line], under
+  the owner's runtime flag". That was wrong. The seal as it stands omits the closing line only when a line fails on its
+  merits; a closing line that fails ONLY the length rules is refused at "lines", "not the owner's omission case"
+  (m1/seal_manifest.py, lines(); tests/m1/test_m1_seal.py: test_must_fail_a_closing_line_under_60_s_is_still_refused_
+  never_flagged, test_a_closing_line_that_is_only_too_long_is_not_omitted). With at most 20 words, no closing line
+  brings those line-ups to 60 s, so had their clips passed, both would have been refused at "lines". It did not decide
+  204 (both fell at the opener slot first). This is the open question (d) of 02:12 ET below, still unanswered; nothing
+  in the seal is changed. A hand line-up therefore needs at least 36.7 s of clips, with a closing line long enough to
+  reach 60 s and short enough to stay under 70 s.
+- NEXT: the hand route chooses again only if the records give a line-up of at least 36.7 s of clips, on an opener the
+  checks already passed, that makes one clear point (the owner's order of 07:50 ET: "choose again from what the
+  refusals taught, as long as the spend rule allows"); a fresh pool read (free) is running. No autonomous relaunch on
+  the material 202 has just screened: the 12 h and 24 h windows held no line-up tonight.
+
 ## BUILD 204: EDITORIAL ABSTENTION (21:19:58-21:59:46 ET; written 22:04 ET)
 - Nothing delivered. Both manifests sealed nothing: HARD_REJECTED at clips after the owner's two replacement rounds
   each (seal_20261211T022011Z, the main, $0.2290; seal_20261211T023907Z, the reserve, $0.1740). Every check's words:
