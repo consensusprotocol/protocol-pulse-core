@@ -1,4 +1,24 @@
-FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used); build 202 (episode 1, attempt 13, the cross-story line-ups on) ended EDITORIAL ABSTENTION at 23:13 ET (the editor declined the one line-up that survived the screen, at 72 h), $0.8038 in the run; build 204, the owner's hand route, ended EDITORIAL ABSTENTION at 21:59 ET; the hand route's third choice stopped at the paid hook bar at 23:36 ET (none of its three openers passes), no seal; nothing launches tonight (written 23:38 ET): the pool has had no new moment since 20:16 ET; the day $1.2553 of $5.00; the D20261209 ledger stays STOPPED (only the owner clears it)
+FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used); why there is still no video, in numbers: docs/m1/WHY_NO_VIDEO_2026-12-10.md (written 00:06 ET 11 Dec; this line 00:06 ET; free work only, the execution owner's order of 10 Dec 23:50 ET); nothing launches until the execution owner says; the next spend day opens 21:10 ET 11 Dec; the D20261209 ledger stays STOPPED (only the owner clears it)
+## THE EXECUTION OWNER'S ORDER OF 10 Dec 23:50 ET (FREE WORK ONLY): WHY NO VIDEO (written 11 Dec 00:06 ET)
+- Items 1-4 and 6: docs/m1/WHY_NO_VIDEO_2026-12-10.md (the numbers first, about two pages of prose plus tables).
+  - Its tables come from the records only, via docs/m1/why_no_video/why_tables.py: 835 recorded answers (139 from
+    builds 179-183, 696 from builds 196-204 and the hand route's three choices); nothing was asked.
+  - Every list is in why_tables.md; each check's git history from 2 Dec to now is in check_history.md.
+- Item 5: pp_record was refreshed through tonight by its own builder (build_record.py --as-of now, exit 0). Its tests:
+  32 passed, exit 0 (rerun at 00:06 ET). Its credential scan: 0 hits. Not committed: its README keeps record.sqlite
+  out of git.
+- Nothing paid (D20261210 still $1.2553 of $5.00), nothing launched, no rule or threshold changed, production
+  untouched, nothing pushed.
+- FOUND ON THE WAY (read-only; ingestion is another session's): no story since 9 Dec 16:17 ET. The story builder runs
+  every 15 minutes, and since 10 Dec 02:09 ET every file has 0 stories; its 12-hour window now holds 0 claims. The
+  pool's newest video was published 10 Dec 12:30 ET. Ingestion's configuration is untouched.
+- THE HEADLINE NUMBERS:
+  - 0 of 44 openers since 8 Dec passed every opener check.
+  - The hook bar passed 1 of 10 openers; 8 of the 9 refusals scored scroll 2 (the bar is 3).
+  - Step A judged alone refused 15 of 30, 13 of them REFERENT_OUTSIDE.
+  - The opener checks are unchanged since before 2 Dec (git: no diff in the hook bar's files since 61086cc80; the
+    step-A opener prompt hashes to 9d43580c729b then and now). The material changed.
+
 ## THE HAND ROUTE'S THIRD CHOICE: STOPPED AT THE HOOK BAR, NO SEAL (23:24-23:37 ET; written 23:38 ET)
 - WHY IT WAS TRIED: the owner's order of 07:50 ET lets the hand route "choose again from what the refusals taught, as
   long as the spend rule allows". Build 202's screens had just passed, in the 72 h window, an opener the evening's 48 h
