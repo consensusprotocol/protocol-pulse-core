@@ -1,4 +1,29 @@
-FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used); the hand route's build 207 (NOT counted) was refused at step A's second family (clip 2 RETRACTION); the pair tool now asks both families; bank run 5 refused both clip-2 candidates at CUTTABLE ($0.0286; the bank $0.6310 of the order's $1.50); a fresh pool read runs (05:48 ET) for new videos; the day $2.7955 of $5.00, room $2.2045; the D20261209 ledger stays STOPPED (only the owner clears it)
+FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used); the bank (13 clips) cannot make a line-up whose every answer passes from the pool as it stands (no new video since 04:24 ET); as the order says: a free pool check every 30 min and the bank on new videos, never a seal on unscreened clips; the day $2.8242 of $5.00, room $2.1758 ($1.20 kept for a seal and render); the D20261209 ledger stays STOPPED (only the owner clears it)
+## WAITING FOR NEW VIDEOS (06:00 ET)
+- THE POOL at 05:47 ET (free): 825 moments, 4331 cuts. No video new since the 04:24 read.
+- A search for long same-point supports for the bank's other opener (Simply Bitcoin 16c571e2: "nobody has cracked a
+  single Bitcoin key") found nothing new that can pass:
+  - TFTC 46a9513c starts at its file's head, where 47da84be failed CUTTABLE;
+  - Altcoin Daily 1f90addd is not CUTTABLE on record;
+  - the Digital Asset News cuts are on the video whose chat overlay failed the visual check twice.
+- THE LAST PROBE (stated here after it was paid, $0.0287): Swan 2ad87158 -> Natalie Brunell 2871d5b8 -> Altcoin Daily
+  d74a9a0b (37.22 s; one point: leave Satoshi's coins alone).
+  - The lock passed it in play order (free).
+  - Step A's first family refused 2871d5b8 after the opener: REFERENT_OUTSIDE. Its "If they don't have to do
+    anything with Satoshi coins" means the community, which nothing before it supplies. The second family was not
+    asked.
+- THE MONEY:
+  - the bank: $0.6310 of the order's $1.50;
+  - the pair checks since 04:45 ET: $0.2461;
+  - build 207's seal: $0.0221;
+  - the day: $2.8242 of $5.00, room $2.1758. The $1.20 for a seal and render stays untouched.
+- NEXT: a free pool check every 30 min (docs/m1/hand_20261210/pool_now.py). New videos are banked with
+  m1/tools/bank_select.py and bank_run.sh. A line-up goes to the seal only when every answer passes:
+  - the bank;
+  - the lock in play order (lineup_lock.py);
+  - step A, both families (m1/tools/step_a_after.py);
+  - the blind verdict (clips_alone_first.py).
+
 ## BANK RUN 5 (05:42:54-05:47:01 ET, screen_20261211T104300Z; $0.0286)
 - Both candidates passed the render's lock (no_difference) and were refused at the second listen (CUTTABLE):
   - Natalie Brunell 0995fea4, in: the recogniser runs on into the clip ('innovation,' 80 ms before it);

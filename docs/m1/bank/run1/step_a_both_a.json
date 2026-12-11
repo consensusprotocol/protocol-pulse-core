@@ -1,0 +1,49 @@
+[
+ {
+  "first": [
+   {
+    "cut": "2ad871589a4c8177ff26",
+    "after": null,
+    "decision": "PASS",
+    "fails": [],
+    "ruled": {
+     "why": "PASS BY OWNER RULING A (PBX, 11 Dec 2026 00:55 ET), ruling 71f888e00f97: the opener judged alone was refused only for ['CONDITION_OUTSIDE', 'REFERENT_OUTSIDE']; 'your': the speaker or the listener; 'yours': the speaker or the listener; 'as Bitcoin and Freeze chain fight it out over the years to come': the setting around the clip, not stated in it: its own complete claim in its own words",
+     "raw_fails": [
+      "REFERENT_OUTSIDE",
+      "CONDITION_OUTSIDE"
+     ]
+    },
+    "backend": "xai:grok-4.20-0309-reasoning",
+    "proposition": "The speaker should be able to add quantum protection to his own Bitcoin without thereby setting an expiration date on others' ability to spend their coins."
+   },
+   {
+    "cut": "2871d5b8a1a82a650334",
+    "after": "2ad871589a4c8177ff26",
+    "decision": "REFUSED",
+    "fails": [
+     "REFERENT_OUTSIDE"
+    ],
+    "ruled": null,
+    "backend": "xai:grok-4.20-0309-reasoning",
+    "proposition": "The speaker asserts that the community does not need to do anything with the Satoshi coins because it would be a mistake breaking Bitcoin's ideology and that there is no incentive for anyone to hack them."
+   },
+   {
+    "cut": "d74a9a0b4e3ba5fd6fac",
+    "after": "2871d5b8a1a82a650334",
+    "decision": "PASS",
+    "fails": [],
+    "ruled": null,
+    "backend": "xai:grok-4.20-0309-reasoning",
+    "proposition": "Because we do not know Satoshi's identity and he is probably dead, Bitcoin lacks an active founder to lead upgrades unlike other coins, and due to its high decentralization it will take the longest to implement post-quantum changes."
+   }
+  ],
+  "second": null,
+  "decision": "REFUSED",
+  "lineup": "2ad87158,2871d5b8,d74a9a0b",
+  "usd": 0.028709,
+  "after_words": {
+   "2871d5b8a1a82a650334": "I should be able to add quantum protection to my Bitcoin without setting an expiration date on your ability to spend yours.",
+   "d74a9a0b4e3ba5fd6fac": "If they don't have to do anything with Satoshi coins because number one, it would be a mistake and would break the ideology of why people want it there. I get that. But at the same point, I actually don't think there's any incentive for anyone to hack into that and take it."
+  }
+ }
+]
