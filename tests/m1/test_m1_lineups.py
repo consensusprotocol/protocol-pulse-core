@@ -77,3 +77,51 @@ class TheFillers(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TheStoriesAreReadByTheLedgersIds(unittest.TestCase):
+    """THE EXECUTION OWNER, 11 Dec 2026 08:40 ET: the stories file (pulse_intel) names each moment by the LEDGER's id,
+    and this pool's moments carry it as mined.ledger_moment_id (ledger_build gives every moment its own id): the
+    enumeration maps one to the other (lineups.load_stories -> package.in_pool_ids), a ledger row dropped as the same
+    speech as another (ledger_build's duplicates_of) standing for the kept one. A raw comparison matched nothing (the
+    08:16 ET pool read: 76 story moments, 0 found)."""
+
+    def setUp(self):
+        import json as J
+        import os
+        import tempfile as T
+        from datetime import datetime as DT, timedelta as TD, timezone as TZ
+        self.tmp = T.TemporaryDirectory()
+        self.now = DT(2026, 12, 11, 13, 0, tzinfo=TZ.utc)
+        day = os.path.join(self.tmp.name, "2026-12-11")
+        os.makedirs(day)
+        story = {"story_id": "S-1", "headline": "A headline", "channels": ["A", "B"], "n_claims": 3,
+                 "moments": [{"moment_id": "LEDGER-1"}, {"moment_id": "LEDGER-2-DUP"}, {"moment_id": "P3"}]}
+        with open(os.path.join(day, "stories_120000Z_aaaa.json"), "w") as f:
+            J.dump({"generated_at": (self.now - TD(hours=1)).isoformat().replace("+00:00", "Z"), "stories": [story]}, f)
+        self.by = {"P1": {"moment_id": "P1", "mined": {"ledger_moment_id": "LEDGER-1"}},
+                   "P2": {"moment_id": "P2", "mined": {"ledger_moment_id": "LEDGER-2"}},
+                   "P3": {"moment_id": "P3", "mined": {"ledger_moment_id": "LEDGER-3"}}}
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def load(self, **kw):
+        import os  # noqa: F401
+        with mock.patch.object(L, "STORIES", self.tmp.name):
+            return L.load_stories(self.now, 12.0, None, self.by, **kw)
+
+    def test_ledger_ids_map_to_the_pools_own_and_a_duplicate_stands_for_the_kept_row(self):
+        stories, files, sf = self.load(aliases={"LEDGER-2-DUP": "LEDGER-2"})
+        self.assertEqual(stories[0]["moment_ids"], ["P1", "P2"])         # never P3: its ledger id is LEDGER-3
+        self.assertEqual(stories[0]["ledger_ids"], ["LEDGER-1", "LEDGER-2-DUP", "P3"])
+        self.assertEqual(sf, "1 files in 12 h")
+
+    def test_without_the_aliases_the_duplicate_is_lost(self):
+        stories, _, _ = self.load()
+        self.assertEqual(stories[0]["moment_ids"], ["P1"])
+
+    def test_a_file_outside_the_window_is_not_read(self):
+        with mock.patch.object(L, "STORIES", self.tmp.name):
+            stories, _, sf = L.load_stories(self.now, 0.5, None, self.by)
+        self.assertEqual((stories, sf), ([], "0 files in 0.5 h"))

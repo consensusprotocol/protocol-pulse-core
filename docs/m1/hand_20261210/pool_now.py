@@ -35,7 +35,7 @@ ctx = E.Context(now, PS.REG, ledger=PS.ledger_entries())
 rows, rep = LB.rows(datetime.fromisoformat("2026-11-13T03:01:09+00:00"), now, horizon_h=w,
                     expiry_h=w if w != PPN.WINDOW_H else None)
 wp, wp_rep = LB.word_pass_index(LB.WORD_PASS)
-moments, sources, _ = LB.build_inputs(rows, ctx, log=lambda *_: None, word_pass=wp,
+moments, sources, b_rep = LB.build_inputs(rows, ctx, log=lambda *_: None, word_pass=wp,
                                       ledger_store=os.path.join(LB.INGEST_ROOT, "data", "editorial"),
                                       word_pass_refused=wp_rep.get("refused") or [])
 pins = EP.delivered_pins(LO.DELIVERED, REPO)
@@ -43,8 +43,9 @@ delivered, _, _ = PLD.delivered_pins(pins)
 optout = M.optout_ids()
 by = {m["moment_id"]: m for m in moments}
 holds = {}
-for st, f in L.stories_in_window(now, w):
-    for mid in st.get("moment_ids") or []:
+st_mapped, _, _ = L.load_stories(now, float(w), None, by, (b_rep or {}).get("duplicates_of"))   # the stories name the
+for st in st_mapped:                                       # LEDGER's ids: mapped to this pool's own (11 Dec 08:40 ET; the
+    for mid in st.get("moment_ids") or []:                 # raw comparison matched nothing)
         holds.setdefault(mid, []).append({"story": st.get("story_id"), "headline": st.get("headline")})
 ev = FR.evidence(EP.SEAL_ROOT)
 out = []

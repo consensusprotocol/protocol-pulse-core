@@ -453,6 +453,22 @@ def stories_in_window(now, hours):
     return out
 
 
+def load_stories(now, story_hours, stories_path, by, aliases=None):
+    """The stories the enumeration reads, each story's moment ids mapped from the LEDGER's ids (the stories file names
+    moments by the ledger's id; this pool's moments carry it as mined.ledger_moment_id) to this pool's own ids by
+    package.in_pool_ids, a ledger row the ledger build dropped as the same speech as another standing for the kept one
+    (ledger_build's report["duplicates_of"]: `aliases`; the execution owner, 11 Dec 2026 08:40 ET). -> (stories,
+    {story id: file}, a description of the files read)."""
+    if story_hours:
+        pairs = stories_in_window(now, story_hours)
+        stories = PK.in_pool_ids([x for x, _ in pairs], by, aliases)
+        return stories, {x.get("story_id"): f for x, f in pairs}, f"{len({f for _, f in pairs})} files in {story_hours:g} h"
+    sf = stories_path or newest_stories(now)
+    stories, _ = PK.read_stories(sf)
+    stories = PK.in_pool_ids(stories, by, aliases)
+    return stories, {x.get("story_id"): sf for x in stories}, sf
+
+
 def parts(m, by, sources, ctx):
     """The moment itself and every whole-sentence part of it of at most package.SEG_MAX_S seconds (the driver's own
     resolve(), judged by the miner's own eligibility) -> [(spec, moment)]."""
@@ -532,22 +548,13 @@ def main(argv=None):
     rows, rep = LB.rows(datetime.fromisoformat(a.since.replace("Z", "+00:00")), now, horizon_h=w,
                         expiry_h=w if w != PPN.WINDOW_H else None)
     wp, wp_rep = LB.word_pass_index(LB.WORD_PASS)
-    moments, sources, _ = LB.build_inputs(rows, ctx, log=lambda *_: None, word_pass=wp,
-                                          ledger_store=os.path.join(LB.INGEST_ROOT, "data", "editorial"),
-                                          word_pass_refused=wp_rep.get("refused") or [])
+    moments, sources, b_rep = LB.build_inputs(rows, ctx, log=lambda *_: None, word_pass=wp,
+                                              ledger_store=os.path.join(LB.INGEST_ROOT, "data", "editorial"),
+                                              word_pass_refused=wp_rep.get("refused") or [])
     delivered, _, _ = PLD.delivered_pins([os.path.join(REPO, x) for x in (a.delivered or LO.DELIVERED)])
     optout = M.optout_ids()
     by = {m["moment_id"]: m for m in moments}
-    if a.story_hours:
-        pairs = stories_in_window(now, a.story_hours)
-        stories = PK.in_pool_ids([x for x, _ in pairs], by)
-        files = {x.get("story_id"): f for x, f in pairs}
-        sf = f"{len({f for _, f in pairs})} files in {a.story_hours:g} h"
-    else:
-        sf = a.stories or newest_stories(now)
-        stories, _ = PK.read_stories(sf)
-        stories = PK.in_pool_ids(stories, by)
-        files = {x.get("story_id"): sf for x in stories}
+    stories, files, sf = load_stories(now, a.story_hours, a.stories, by, (b_rep or {}).get("duplicates_of"))
     print(f"clock {now.isoformat(timespec='seconds')}, window {w:g} h: {len(rows)} rows, {len(moments)} moments; "
           f"stories {sf} ({len(stories)}); clip seconds for one 8-20-word closing line: {LO_S:.1f}-{HI_S:.1f}; "
           f"with no line: >= {NO_LINE_S:.1f}")
