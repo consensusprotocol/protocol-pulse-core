@@ -1,0 +1,39 @@
+[
+ {
+  "candidate": "MAIN",
+  "ids": [
+   "2ad871589a4c8177ff26",
+   "365a954321672117a850",
+   "9c1de87d29fd4c87ca0c"
+  ],
+  "seconds": 34.88,
+  "passes": true,
+  "verdict": {
+   "through_line": "Bitcoin can adopt optional post-quantum signature schemes to add protection without forcing dramatic changes or disrupting users who prefer to do nothing.",
+   "clips": {
+    "clip_01": 5,
+    "clip_02": 4
+   },
+   "joins": {
+    "hook -> clip_01": {
+     "followable": true,
+     "why": "both address optional quantum upgrades to Bitcoin without forcing users"
+    },
+    "clip_01 -> clip_02": {
+     "followable": true,
+     "why": "continues theme of measured response to quantum risk in Bitcoin"
+    }
+   },
+   "flagged": [],
+   "backend": "xai:grok-4.20-0309-reasoning",
+   "measured": true,
+   "bar": "calibrated",
+   "floors": {
+    "clip": 3
+   },
+   "cached": false,
+   "replayed": false,
+   "error": null
+  }
+ }
+]

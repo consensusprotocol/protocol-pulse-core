@@ -1,0 +1,81 @@
+[
+ {
+  "id": "2ad871589a4c8177ff26",
+  "text": "I should be able to add quantum protection to my Bitcoin without setting an expiration date on your ability to spend yours.",
+  "rating": {
+   "scroll": 3,
+   "alone": 4,
+   "setup": 3,
+   "rating": 3,
+   "why": "too technical to instantly hook",
+   "backend": "xai:grok-4.20-0309-reasoning",
+   "rule": "the lowest of scroll / alone, cached (ruling 61); 'sets up what follows' is judged at the hook -> clip_01 join",
+   "answer_note": "1 trailing closing brace(s) dropped (STATE Q2, 15:04 ET Nov 15)",
+   "cached": false,
+   "replayed": false
+  },
+  "own": {
+   "scroll": 3,
+   "alone": 4,
+   "setup": 3,
+   "rating": 3,
+   "passes": true,
+   "short": null,
+   "bar": "the calibrated hook bar (ruling 115): scroll >= 3, alone >= 4, setup >= 3, on xai:grok-4.20-0309-reasoning asked alone at seed 7 (calibration 6978392df37e)",
+   "source": "the hook's cached own-job rating (ruling 61), on the calibrated bar (ruling 115)",
+   "rule": "the lowest of scroll / alone, cached (ruling 61); 'sets up what follows' is judged at the hook -> clip_01 join"
+  }
+ },
+ {
+  "id": "0dfa1780026c18d0d71a",
+  "text": "I own Bitcoin too, and I'd rather see every coin attributed to Satoshi hit the market tomorrow than to tell the world that Bitcoin holders can cut off somebody else is right to move their coins because some people think it will drive a higher price.",
+  "rating": {
+   "scroll": 2,
+   "alone": 3,
+   "setup": 4,
+   "rating": 2,
+   "why": "first seconds lack punch to stop scroll",
+   "backend": "xai:grok-4.20-0309-reasoning",
+   "rule": "the lowest of scroll / alone, cached (ruling 61); 'sets up what follows' is judged at the hook -> clip_01 join",
+   "cached": false,
+   "replayed": false
+  },
+  "own": {
+   "scroll": 2,
+   "alone": 3,
+   "setup": 4,
+   "rating": 2,
+   "passes": false,
+   "short": "scroll 2 < 3; alone 3 < 4",
+   "bar": "the calibrated hook bar (ruling 115): scroll >= 3, alone >= 4, setup >= 3, on xai:grok-4.20-0309-reasoning asked alone at seed 7 (calibration 6978392df37e)",
+   "source": "the hook's cached own-job rating (ruling 61), on the calibrated bar (ruling 115)",
+   "rule": "the lowest of scroll / alone, cached (ruling 61); 'sets up what follows' is judged at the hook -> clip_01 join"
+  }
+ },
+ {
+  "id": "be2cb4cb9aa9f6f28f78",
+  "text": "You know, I would say from a, you know, libertarian ideological perspective, I think Bitcoin's property rights are absolute. And we do not want to even open the door, even an inch, to the ability to freeze coins or to question, you know, if you have the keys, do you have control over the coins?",
+  "rating": {
+   "scroll": 2,
+   "alone": 3,
+   "setup": 3,
+   "rating": 2,
+   "why": "starts with filler words, lacks immediate punch",
+   "backend": "xai:grok-4.20-0309-reasoning",
+   "rule": "the lowest of scroll / alone, cached (ruling 61); 'sets up what follows' is judged at the hook -> clip_01 join",
+   "cached": false,
+   "replayed": false
+  },
+  "own": {
+   "scroll": 2,
+   "alone": 3,
+   "setup": 3,
+   "rating": 2,
+   "passes": false,
+   "short": "scroll 2 < 3; alone 3 < 4",
+   "bar": "the calibrated hook bar (ruling 115): scroll >= 3, alone >= 4, setup >= 3, on xai:grok-4.20-0309-reasoning asked alone at seed 7 (calibration 6978392df37e)",
+   "source": "the hook's cached own-job rating (ruling 61), on the calibrated bar (ruling 115)",
+   "rule": "the lowest of scroll / alone, cached (ruling 61); 'sets up what follows' is judged at the hook -> clip_01 join"
+  }
+ }
+]

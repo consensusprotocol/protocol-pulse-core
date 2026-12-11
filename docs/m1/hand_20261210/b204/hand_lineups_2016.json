@@ -1,0 +1,188 @@
+{
+ "clock": "2026-12-11T01:16:22.044963+00:00",
+ "window_h": 48.0,
+ "tail_s": 14.3,
+ "stories": {
+  "S-eeedaab43b54ecadaa03-1": {
+   "headline": "Debate over freezing Satoshi era coins",
+   "playable": [
+    {
+     "id": "2ad871589a4c8177ff26",
+     "source": "2ad871589a4c8177ff26",
+     "channel": "Swan Bitcoin",
+     "video": "Kqc2cptD07w",
+     "start": 498.937,
+     "end": 507.857,
+     "age_h": 27.0,
+     "s": 8.92,
+     "text": "I should be able to add quantum protection to my Bitcoin without setting an expiration date on your ability to spend yours.",
+     "spec": {
+      "moment_id": "2ad871589a4c8177ff26",
+      "text": "I should be able to add quantum protection to my Bitcoin without setting an expiration date on your ability to spend yours."
+     }
+    },
+    {
+     "id": "0dfa1780026c18d0d71a",
+     "source": "0dfa1780026c18d0d71a",
+     "channel": "Swan Bitcoin",
+     "video": "Kqc2cptD07w",
+     "start": 416.195,
+     "end": 429.665,
+     "age_h": 27.0,
+     "s": 13.47,
+     "text": "I own Bitcoin too, and I'd rather see every coin attributed to Satoshi hit the market tomorrow than to tell the world that Bitcoin holders can cut off somebody else is right to move their coins because some people think it will drive a higher price.",
+     "spec": {
+      "moment_id": "0dfa1780026c18d0d71a",
+      "text": "I own Bitcoin too, and I'd rather see every coin attributed to Satoshi hit the market tomorrow than to tell the world that Bitcoin holders can cut off somebody else is right to move their coins because some people think it will drive a higher price."
+     }
+    },
+    {
+     "id": "be2cb4cb9aa9f6f28f78",
+     "source": "2e60a0ecfca239c4b76b",
+     "channel": "Bitcoin Magazine",
+     "video": "Po0shhx_yo4",
+     "start": 406.565,
+     "end": 425.485,
+     "age_h": 30.2,
+     "s": 18.92,
+     "text": "You know, I would say from a, you know, libertarian ideological perspective, I think Bitcoin's property rights are absolute. And we do not want to even open the door, even an inch, to the ability to freeze coins or to question, you know, if you have the keys, do you have control over the coins?",
+     "spec": {
+      "moment_id": "2e60a0ecfca239c4b76b",
+      "k": [
+       13,
+       14
+      ],
+      "text": "You know, I would say from a, you know, libertarian ideological perspective, I think Bitcoin's property rights are absolute. And we do not want to even open the door, even an inch, to the ability to freeze coins or to question, you know, if you have the keys, do you have control over the coins?"
+     }
+    },
+    {
+     "id": "365a954321672117a850",
+     "source": "ce8be57698e0c4ad4cd9",
+     "channel": "Bankless",
+     "video": "oJcENOj6a4o",
+     "start": 638.069,
+     "end": 649.589,
+     "age_h": 37.8,
+     "s": 11.52,
+     "text": "If you don't want to use the new post -quantum signature scheme, you don't have to. That's the beautiful thing. We're just creating a new option for people. And I think that's important for people who want to store their Bitcoin for another decade and not have to look at it again.",
+     "spec": {
+      "moment_id": "ce8be57698e0c4ad4cd9",
+      "k": [
+       15,
+       18
+      ],
+      "text": "If you don't want to use the new post -quantum signature scheme, you don't have to. That's the beautiful thing. We're just creating a new option for people. And I think that's important for people who want to store their Bitcoin for another decade and not have to look at it again."
+     }
+    },
+    {
+     "id": "8bd34ba1c6cf6b063862",
+     "source": "11b797e4388a834956cb",
+     "channel": "Simply Bitcoin",
+     "video": "EBP-lyQUSTk",
+     "start": 1759.392,
+     "end": 1772.832,
+     "age_h": 31.4,
+     "s": 13.44,
+     "text": "In the face of maybe potentially one of Bitcoin's biggest tests, not only are we seeing that developers are taking very seriously the post quantum threat. There's been proposals already.",
+     "spec": {
+      "moment_id": "11b797e4388a834956cb",
+      "k": [
+       13,
+       14
+      ],
+      "text": "In the face of maybe potentially one of Bitcoin's biggest tests, not only are we seeing that developers are taking very seriously the post quantum threat. There's been proposals already."
+     }
+    },
+    {
+     "id": "9c1de87d29fd4c87ca0c",
+     "source": "47da84be481b74797071",
+     "channel": "TFTC",
+     "video": "Bxy2JaV5SRw",
+     "start": 5.44,
+     "end": 19.88,
+     "age_h": 34.3,
+     "s": 14.44,
+     "text": "We don't want to make an unforced error where we get scared into doing something really dramatic when the actual threat as it relates to Bitcoin is pretty modest. It's a heart transplant, man. It's an engine rebuild. It should not be done if it can be avoided and it can be trivially avoided.",
+     "spec": {
+      "moment_id": "47da84be481b74797071",
+      "k": [
+       1,
+       4
+      ],
+      "text": "We don't want to make an unforced error where we get scared into doing something really dramatic when the actual threat as it relates to Bitcoin is pretty modest. It's a heart transplant, man. It's an engine rebuild. It should not be done if it can be avoided and it can be trivially avoided."
+     }
+    },
+    {
+     "id": "2ffac6dd1f9de1dd381f",
+     "source": "2ffac6dd1f9de1dd381f",
+     "channel": "Simply Bitcoin",
+     "video": "EBP-lyQUSTk",
+     "start": 197.657,
+     "end": 206.917,
+     "age_h": 31.4,
+     "s": 9.26,
+     "text": "Even from the NSA debrief, we learned that this isn't an imminent threat, that there is no threat to Bitcoin tomorrow. It's in a few years.",
+     "spec": {
+      "moment_id": "2ffac6dd1f9de1dd381f",
+      "text": "Even from the NSA debrief, we learned that this isn't an imminent threat, that there is no threat to Bitcoin tomorrow. It's in a few years."
+     }
+    },
+    {
+     "id": "d74a9a0b4e3ba5fd6fac",
+     "source": "173fa752a514b9049f6b",
+     "channel": "Altcoin Daily",
+     "video": "FWkW7jDjDlc",
+     "start": 194.376,
+     "end": 209.236,
+     "age_h": 23.1,
+     "s": 14.86,
+     "text": "We don't know where or who Satoshi is. Satoshi's probably dead, unlike a lot of these other coins, which have active founders, which can help lead your ecosystem in a certain direction. Because Bitcoin is the most decentralized, it will probably take the longest.",
+     "spec": {
+      "moment_id": "173fa752a514b9049f6b",
+      "k": [
+       8,
+       10
+      ],
+      "text": "We don't know where or who Satoshi is. Satoshi's probably dead, unlike a lot of these other coins, which have active founders, which can help lead your ecosystem in a certain direction. Because Bitcoin is the most decentralized, it will probably take the longest."
+     }
+    },
+    {
+     "id": "7a8ea45f2404ed4394bc",
+     "source": "7a8ea45f2404ed4394bc",
+     "channel": "TFTC",
+     "video": "Bxy2JaV5SRw",
+     "start": 159.592,
+     "end": 173.792,
+     "age_h": 34.3,
+     "s": 14.2,
+     "text": "Everybody's being forced to act swiftly without taking the time to zoom out and really calibrate and discern what's going on. And in Bitcoin, you never want to rush, rush things.",
+     "spec": {
+      "moment_id": "7a8ea45f2404ed4394bc",
+      "text": "Everybody's being forced to act swiftly without taking the time to zoom out and really calibrate and discern what's going on. And in Bitcoin, you never want to rush, rush things."
+     }
+    },
+    {
+     "id": "972db20623a93881e271",
+     "source": "277b5840e6c61e58d5c4",
+     "channel": "Simply Bitcoin",
+     "video": "EBP-lyQUSTk",
+     "start": 265.04,
+     "end": 269.32,
+     "age_h": 31.4,
+     "s": 4.28,
+     "text": "It's fearmongering. Now we know for a fact that there really isn't a threat to Bitcoin.",
+     "spec": {
+      "moment_id": "277b5840e6c61e58d5c4",
+      "k": [
+       14,
+       15
+      ],
+      "text": "It's fearmongering. Now we know for a fact that there really isn't a threat to Bitcoin."
+     }
+    }
+   ],
+   "note": "THE HAND ROUTE (10 Dec 2026): the session's hand choice across the whole pool; the cuts' own stories: see the manifest's why"
+  }
+ },
+ "lineups": []
+}

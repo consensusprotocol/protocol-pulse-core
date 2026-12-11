@@ -1,0 +1,42 @@
+{
+ "story": "S-eeedaab43b54ecadaa03-1",
+ "editor": {
+  "by": "hand: the pipeline_pp_m1 session, 10 Dec (Claude Opus 5.5, the owner's editor by hand under the owner's order of 10 Dec 07:43 ET)",
+  "vendor": "anthropic",
+  "family": "claude"
+ },
+ "window_h": 48,
+ "slots": [
+  {
+   "pick": "2ad871589a4c8177ff26",
+   "alternates": [
+    "0dfa1780026c18d0d71a",
+    "be2cb4cb9aa9f6f28f78"
+   ]
+  },
+  {
+   "pick": "365a954321672117a850",
+   "alternates": [
+    "2ffac6dd1f9de1dd381f",
+    "d74a9a0b4e3ba5fd6fac"
+   ]
+  },
+  {
+   "pick": "9c1de87d29fd4c87ca0c",
+   "alternates": [
+    "7a8ea45f2404ed4394bc",
+    "972db20623a93881e271"
+   ]
+  }
+ ],
+ "bridges": {},
+ "closing": [
+  "Quantum protection can be an option people choose, not a deadline that takes away anyone's right to spend.",
+  "Nobody has to be scared into a dramatic change when the protection itself can simply be optional.",
+  "The threat is pretty modest, so protecting your own bitcoin never has to put a clock on anyone else's."
+ ],
+ "title": "Quantum protection without an expiration date",
+ "caption": "add quantum protection to your bitcoin without an expiration date on anyone else's. the new scheme is optional, and the threat is pretty modest.",
+ "why": "THE HAND CHOICE FOR BUILD 204 (the owner's order of 10 Dec 07:43 ET), made again for free at 20:16-20:45 ET from tonight's pool read (pool_72_2016.json, clock 01:16:22Z), because two picks of the 11:12 ET choice now fail the free rules: Swan 569a922e ('When the quantum scare hit last week ...': time-sensitive words from a source 27.0 h old, L-v 3) and Altcoin Daily 21fa01df ('... today only has 105 cubits ...': over 24 h at the render's clock). THE POINT, one a stranger can follow: Bitcoin can add quantum protection as an option people choose, with no deadline on anyone else's coins, because the threat is modest. It is today's news (the freeze-or-sunset debate since last week's quantum scare, in videos of the last 27-38 h), a different angle from 186/186b's story (whether breaking RSA breaks Bitcoin). THE OPENER, Swan Bitcoin 2ad87158 (8.92 s): the speaker's own principle, complete in one sentence (the video's closing statement: 'Here is my guiding principle ...' before it, the sign-off after it), and it names quantum protection first (build 203's first ordering was refused for want of that link). CLIP 1, Bankless 365a9543 (11.52 s): ADDS that the new post-quantum signature scheme is voluntary, a new option, and who it is for; placed right after the opener so 'the new post-quantum signature scheme' follows 'quantum protection' (its one step A FAIL on record, REFERENT_OUTSIDE, was after Scott Melker's 167c47af, which names no scheme). CLIP 2, TFTC 9c1de87d (14.44 s): ADDS the size of the threat ('pretty modest') and the cost of a dramatic change ('a heart transplant ... can be trivially avoided'); sentences 1-4 only, because the moment's whole span 47da84be opens on the window file's first spoken word and was refused CUTTABLE on record (ruling 38); a new segment follows it ('Mr. O'Burn, we meet again'). Three channels, one clip each, 34.88 s of clips: a closing line cannot reach 60 s here (it would need 25 words, the house limit is 20), so this line-up seals with no closing line and the owner's runtime flag (2 Dec: 44.3-60 s), unless a longer alternate replaces a clip; the closing lines are written for that case. ALTERNATES, each from another moment: the opener: Swan 0dfa1780 (the principle against cutting off anyone's right to move their coins; second because it never says 'quantum'), Bitcoin Magazine be2cb4cb (property rights absolute, no door to freezing coins; last: ruling 93's crop fails Bitcoin Magazine on record, a BMTV lower third); clip 1: Simply Bitcoin 2ffac6dd (not an imminent threat, a few years; its crop passes 3 of 3 on record), Altcoin Daily d74a9a0b (no founder to lead, so the upgrade will take the longest); clip 2: TFTC 7a8ea45f (in Bitcoin you never want to rush; another moment of the same video), Simply Bitcoin 972db206 (fearmongering; last: the speaker goes on, 'That doesn't mean ...', an out-edge risk). REJECTED TONIGHT: 569a922e and 21fa01df (above); 47da84be and every TFTC span from sentence 0 (CUTTABLE); Scott Melker 9d8ee3ba and 1bb6e5b8 (the 'Wolf' bug fails the 9:16 crop on record; 1bb6e5b8 also ends mid-sentence); Yahoo Finance 9d443ea7 (its 'yahoo/finance' bug, crop FAIL on record); Bankless 38225670, fa8161ee and 9e3418de (reports of others' views: step A refused 2ffac6dd NOT_OWN_SINCERE after 38225670 in build 203); Swan c1de0bd4 (hook bar 2/2/3 in build 203); Swan 656a18b8 (a hypothetical with no claim); everything over 48 h at the render (Pompliano, What Bitcoin Did, CoinTelegraph, Digital Asset News, Yahoo Finance otuejGKZFfU). PAID FIRST ON D20261210 (21:13-21:17 ET, under the hand attempt's cap $2.10, in the build stage's environment; $0.0345 in all with ruling 87's probe; the recorded replies answer the seal's identical asks unpaid): THE HOOK BAR (the seal's own call and calibrated bar, scroll/alone/setup): 2ad87158 3/4/3 PASSES; 0dfa1780 2/3/4 and be2cb4cb 2/3/3 fail, and no other opener of tonight's pool passed in their place (Bankless 365a9543 2/3/3, Simply Bitcoin 8bd34ba1 2/4/3), so the opener's alternates are listed as the rule asks and recorded as failing the hook bar. The same Swan video's c1de0bd4 passed the lock, step A alone, CUTTABLE, the out edge, the exclusion verdict and ruling 93's crop in build 203's seal (only its hook failed); TFTC's whole moment 47da84be passed the lock at the 02:22Z screen and ends where 9c1de87d ends. THE BLIND CLIPS-ALONE VERDICT on this ordering PASSES with no join flagged, so no bridge: through-line 'Bitcoin can adopt optional post-quantum signature schemes to add protection without forcing dramatic changes or disrupting users who prefer to do nothing.'; clip_01 5, clip_02 4; hook -> clip_01: 'both address optional quantum upgrades to Bitcoin without forcing users'; clip_01 -> clip_02: 'continues theme of measured response to quantum risk in Bitcoin'.",
+ "notes_md": ""
+}

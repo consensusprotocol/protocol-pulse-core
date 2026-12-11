@@ -1,0 +1,103 @@
+{
+ "schema": "pp.m1.manifest/1",
+ "story": {
+  "id": "S-eeedaab43b54ecadaa03-1",
+  "headline": "Debate over freezing Satoshi era coins",
+  "why": "THE HAND CHOICE FOR BUILD 204 (the owner's order of 10 Dec 07:43 ET), made again for free at 20:16-20:45 ET from tonight's pool read (pool_72_2016.json, clock 01:16:22Z), because two picks of the 11:12 ET choice now fail the free rules: Swan 569a922e ('When the quantum scare hit last week ...': time-sensitive words from a source 27.0 h old, L-v 3) and Altcoin Daily 21fa01df ('... today only has 105 cubits ...': over 24 h at the render's clock). THE POINT, one a stranger can follow: Bitcoin can add quantum protection as an option people choose, with no deadline on anyone else's coins, because the threat is modest. It is today's news (the freeze-or-sunset debate since last week's quantum scare, in videos of the last 27-38 h), a different angle from 186/186b's story (whether breaking RSA breaks Bitcoin). THE OPENER, Swan Bitcoin 2ad87158 (8.92 s): the speaker's own principle, complete in one sentence (the video's closing statement: 'Here is my guiding principle ...' before it, the sign-off after it), and it names quantum protection first (build 203's first ordering was refused for want of that link). CLIP 1, Bankless 365a9543 (11.52 s): ADDS that the new post-quantum signature scheme is voluntary, a new option, and who it is for; placed right after the opener so 'the new post-quantum signature scheme' follows 'quantum protection' (its one step A FAIL on record, REFERENT_OUTSIDE, was after Scott Melker's 167c47af, which names no scheme). CLIP 2, TFTC 9c1de87d (14.44 s): ADDS the size of the threat ('pretty modest') and the cost of a dramatic change ('a heart transplant ... can be trivially avoided'); sentences 1-4 only, because the moment's whole span 47da84be opens on the window file's first spoken word and was refused CUTTABLE on record (ruling 38); a new segment follows it ('Mr. O'Burn, we meet again'). Three channels, one clip each, 34.88 s of clips: a closing line cannot reach 60 s here (it would need 25 words, the house limit is 20), so this line-up seals with no closing line and the owner's runtime flag (2 Dec: 44.3-60 s), unless a longer alternate replaces a clip; the closing lines are written for that case. ALTERNATES, each from another moment: the opener: Swan 0dfa1780 (the principle against cutting off anyone's right to move their coins; second because it never says 'quantum'), Bitcoin Magazine be2cb4cb (property rights absolute, no door to freezing coins; last: ruling 93's crop fails Bitcoin Magazine on record, a BMTV lower third); clip 1: Simply Bitcoin 2ffac6dd (not an imminent threat, a few years; its crop passes 3 of 3 on record), Altcoin Daily d74a9a0b (no founder to lead, so the upgrade will take the longest); clip 2: TFTC 7a8ea45f (in Bitcoin you never want to rush; another moment of the same video), Simply Bitcoin 972db206 (fearmongering; last: the speaker goes on, 'That doesn't mean ...', an out-edge risk). REJECTED TONIGHT: 569a922e and 21fa01df (above); 47da84be and every TFTC span from sentence 0 (CUTTABLE); Scott Melker 9d8ee3ba and 1bb6e5b8 (the 'Wolf' bug fails the 9:16 crop on record; 1bb6e5b8 also ends mid-sentence); Yahoo Finance 9d443ea7 (its 'yahoo/finance' bug, crop FAIL on record); Bankless 38225670, fa8161ee and 9e3418de (reports of others' views: step A refused 2ffac6dd NOT_OWN_SINCERE after 38225670 in build 203); Swan c1de0bd4 (hook bar 2/2/3 in build 203); Swan 656a18b8 (a hypothetical with no claim); everything over 48 h at the render (Pompliano, What Bitcoin Did, CoinTelegraph, Digital Asset News, Yahoo Finance otuejGKZFfU). PAID FIRST ON D20261210 (21:13-21:17 ET, under the hand attempt's cap $2.10, in the build stage's environment; $0.0345 in all with ruling 87's probe; the recorded replies answer the seal's identical asks unpaid): THE HOOK BAR (the seal's own call and calibrated bar, scroll/alone/setup): 2ad87158 3/4/3 PASSES; 0dfa1780 2/3/4 and be2cb4cb 2/3/3 fail, and no other opener of tonight's pool passed in their place (Bankless 365a9543 2/3/3, Simply Bitcoin 8bd34ba1 2/4/3), so the opener's alternates are listed as the rule asks and recorded as failing the hook bar. The same Swan video's c1de0bd4 passed the lock, step A alone, CUTTABLE, the out edge, the exclusion verdict and ruling 93's crop in build 203's seal (only its hook failed); TFTC's whole moment 47da84be passed the lock at the 02:22Z screen and ends where 9c1de87d ends. THE BLIND CLIPS-ALONE VERDICT on this ordering PASSES with no join flagged, so no bridge: through-line 'Bitcoin can adopt optional post-quantum signature schemes to add protection without forcing dramatic changes or disrupting users who prefer to do nothing.'; clip_01 5, clip_02 4; hook -> clip_01: 'both address optional quantum upgrades to Bitcoin without forcing users'; clip_01 -> clip_02: 'continues theme of measured response to quantum risk in Bitcoin'."
+ },
+ "editor": {
+  "by": "hand: the pipeline_pp_m1 session, 10 Dec (Claude Opus 5.5, the owner's editor by hand under the owner's order of 10 Dec 07:43 ET)",
+  "vendor": "anthropic",
+  "family": "claude"
+ },
+ "slots": [
+  {
+   "role": "hook",
+   "pick": {
+    "moment_id": "2ad871589a4c8177ff26",
+    "text": "I should be able to add quantum protection to my Bitcoin without setting an expiration date on your ability to spend yours.",
+    "channel": "Swan Bitcoin"
+   },
+   "alternates": [
+    {
+     "moment_id": "0dfa1780026c18d0d71a",
+     "text": "I own Bitcoin too, and I'd rather see every coin attributed to Satoshi hit the market tomorrow than to tell the world that Bitcoin holders can cut off somebody else is right to move their coins because some people think it will drive a higher price.",
+     "channel": "Swan Bitcoin"
+    },
+    {
+     "moment_id": "2e60a0ecfca239c4b76b",
+     "k": [
+      13,
+      14
+     ],
+     "text": "You know, I would say from a, you know, libertarian ideological perspective, I think Bitcoin's property rights are absolute. And we do not want to even open the door, even an inch, to the ability to freeze coins or to question, you know, if you have the keys, do you have control over the coins?",
+     "channel": "Bitcoin Magazine"
+    }
+   ]
+  },
+  {
+   "role": "clip",
+   "pick": {
+    "moment_id": "ce8be57698e0c4ad4cd9",
+    "k": [
+     15,
+     18
+    ],
+    "text": "If you don't want to use the new post -quantum signature scheme, you don't have to. That's the beautiful thing. We're just creating a new option for people. And I think that's important for people who want to store their Bitcoin for another decade and not have to look at it again.",
+    "channel": "Bankless"
+   },
+   "alternates": [
+    {
+     "moment_id": "2ffac6dd1f9de1dd381f",
+     "text": "Even from the NSA debrief, we learned that this isn't an imminent threat, that there is no threat to Bitcoin tomorrow. It's in a few years.",
+     "channel": "Simply Bitcoin"
+    },
+    {
+     "moment_id": "173fa752a514b9049f6b",
+     "k": [
+      8,
+      10
+     ],
+     "text": "We don't know where or who Satoshi is. Satoshi's probably dead, unlike a lot of these other coins, which have active founders, which can help lead your ecosystem in a certain direction. Because Bitcoin is the most decentralized, it will probably take the longest.",
+     "channel": "Altcoin Daily"
+    }
+   ]
+  },
+  {
+   "role": "clip",
+   "pick": {
+    "moment_id": "47da84be481b74797071",
+    "k": [
+     1,
+     4
+    ],
+    "text": "We don't want to make an unforced error where we get scared into doing something really dramatic when the actual threat as it relates to Bitcoin is pretty modest. It's a heart transplant, man. It's an engine rebuild. It should not be done if it can be avoided and it can be trivially avoided.",
+    "channel": "TFTC"
+   },
+   "alternates": [
+    {
+     "moment_id": "7a8ea45f2404ed4394bc",
+     "text": "Everybody's being forced to act swiftly without taking the time to zoom out and really calibrate and discern what's going on. And in Bitcoin, you never want to rush, rush things.",
+     "channel": "TFTC"
+    },
+    {
+     "moment_id": "277b5840e6c61e58d5c4",
+     "k": [
+      14,
+      15
+     ],
+     "text": "It's fearmongering. Now we know for a fact that there really isn't a threat to Bitcoin.",
+     "channel": "Simply Bitcoin"
+    }
+   ]
+  }
+ ],
+ "bridges": {},
+ "closing": [
+  "Quantum protection can be an option people choose, not a deadline that takes away anyone's right to spend.",
+  "Nobody has to be scared into a dramatic change when the protection itself can simply be optional.",
+  "The threat is pretty modest, so protecting your own bitcoin never has to put a clock on anyone else's."
+ ],
+ "title": "Quantum protection without an expiration date",
+ "caption": "add quantum protection to your bitcoin without an expiration date on anyone else's. the new scheme is optional, and the threat is pretty modest."
+}

@@ -1,0 +1,314 @@
+clock 2026-12-11T01:16:22.044963+00:00: 65 topic moments with a cut free in some role (window 72 h; the hand route plays 48 h)
+
+## m173fa752 Altcoin Daily age 23.1 h, video FWkW7jDjDlc, stories []
+  d74a9a0b k=[8, 10] 14.86 s open:ok play:ok ev: | We don't know where or who Satoshi is. Satoshi's probably dead, unlike a lot of these other coins, which have active founders, which can help lead your ecosystem in a certain direction. Because Bitcoin is the most decentralized, it will probably take the longest.
+  e30a3da4 k=[8, 9] 10.76 s open:ok play:ok ev: | We don't know where or who Satoshi is. Satoshi's probably dead, unlike a lot of these other coins, which have active founders, which can help lead your ecosystem in a certain direction.
+  1ae388cb k=[9, 10] 12.16 s open:ok play:ok ev: | Satoshi's probably dead, unlike a lot of these other coins, which have active founders, which can help lead your ecosystem in a certain direction. Because Bitcoin is the most decentralized, it will probably take the longest.
+  154f7fff k=[9, 9] 8.06 s open:ok play:ok ev: | Satoshi's probably dead, unlike a lot of these other coins, which have active founders, which can help lead your ecosystem in a certain direction.
+
+## ma24c352b Bitcoin Magazine age 25.5 h, video fvuvNJi42Gw, stories []
+  cca5fe6f k=[8, 8] 17.82 s open:ok play:ok ev: | People are ready to look past and really start to price in the probability of broad market consensus on what the upgrades to the post quantum signatures might look like, as well as broad adoption from exchanges and custodians and trading desks on the new version of Bitcoin.
+
+## m66541a35 Bitcoin Magazine age 25.5 h, video fvuvNJi42Gw, stories []
+  66541a35 k=None 15.7 s open:ok play:ok ev: | For instance, the ETF, the managers of these ETFs need to decide whether their holdings are going to be composed of a basket of assets. let's say the post fork, the quantum resistant Bitcoin, plus maybe any minority fork that emerges.
+
+## m0dfa1780 Swan Bitcoin age 27.0 h, video Kqc2cptD07w, stories []
+  0dfa1780 k=None 13.47 s open:ok play:ok ev: | I own Bitcoin too, and I'd rather see every coin attributed to Satoshi hit the market tomorrow than to tell the world that Bitcoin holders can cut off somebody else is right to move their coins because some people think it will drive a higher price.
+
+## m2ad87158 Swan Bitcoin age 27.0 h, video Kqc2cptD07w, stories []
+  2ad87158 k=None 8.92 s open:ok play:ok ev: | I should be able to add quantum protection to my Bitcoin without setting an expiration date on your ability to spend yours.
+
+## m9454cb58 Swan Bitcoin age 27.0 h, video Kqc2cptD07w, stories []
+  4c09ee82 k=[10, 11] 17.78 s open:no play:ok ev: | This is where game theory comes in. So even if a miner gives the chain that accepts it just a 5 % chance of reaching price parity, 5 % of 35 is 1.75, which is more than the blockboard and fees at 1.7.
+  656a18b8 k=[7, 7] 7.96 s open:ok play:ok ev: | Say one guy or one entity gets the keys to the 1.1 million bitcoins that are typically attributed to Satoshi.
+  3b5f4d99 k=[7, 8] 18.43 s open:ok play:ok ev: | Say one guy or one entity gets the keys to the 1.1 million bitcoins that are typically attributed to Satoshi. And let's say after the next halving, A miner can earn about 1.7 bitcoins for finding a block on the freeze chain, including fees.
+  1e52c7f7 k=[9, 10] 8.76 s open:ok play:ok ev: | The entity with the keys offers 35 bitcoins in fees to the miner who includes his transaction. This is where game theory comes in.
+  c57f50ba k=[9, 9] 6.38 s open:ok play:ok ev: | The entity with the keys offers 35 bitcoins in fees to the miner who includes his transaction.
+
+## me5708744 Swan Bitcoin age 27.0 h, video Kqc2cptD07w, stories []
+  c1de0bd4 k=[7, 7] 11.04 s open:ok play:ok ev:cuttable,exclusion,hook,lock,out_edge,step_a,visual | The best argument for a freeze is that if a quantum computer can recover an early miner's private key, Bitcoin can't tell his signature from a thief's.
+  df445b8f k=[7, 8] 12.22 s open:ok play:ok ev: | The best argument for a freeze is that if a quantum computer can recover an early miner's private key, Bitcoin can't tell his signature from a thief's. That's true.
+
+## m2e60a0ec Bitcoin Magazine age 30.2 h, video Po0shhx_yo4, stories []
+  36bb3207 k=[12, 13] 12.94 s open:ok play:ok ev: | We don't want to conflate a technical issue with something that's really an economic issue or an ideological issue. You know, I would say from a, you know, libertarian ideological perspective, I think Bitcoin's property rights are absolute.
+  9043b907 k=[13, 13] 7.32 s open:ok play:ok ev: | You know, I would say from a, you know, libertarian ideological perspective, I think Bitcoin's property rights are absolute.
+  be2cb4cb k=[13, 14] 18.92 s open:ok play:ok ev: | You know, I would say from a, you know, libertarian ideological perspective, I think Bitcoin's property rights are absolute. And we do not want to even open the door, even an inch, to the ability to freeze coins or to question, you know, if you have the keys, do you have control over the coins?
+
+## m9d443ea7 Yahoo Finance age 31.3 h, video WuNhsOz20OI, stories []
+  9d443ea7 k=None 14.14 s open:ok play:ok ev:cuttable,exclusion,lock,out_edge,step_a,visual | The TLDR here, is that these blockchains and developers are very, very serious about making Bitcoin and blockchains and other tokens compatible for a post -quantum world.
+
+## m11b797e4 Simply Bitcoin age 31.4 h, video EBP-lyQUSTk, stories []
+  817d87a5 k=[13, 13] 11.9 s open:ok play:ok ev: | In the face of maybe potentially one of Bitcoin's biggest tests, not only are we seeing that developers are taking very seriously the post quantum threat.
+  8bd34ba1 k=[13, 14] 13.44 s open:ok play:ok ev: | In the face of maybe potentially one of Bitcoin's biggest tests, not only are we seeing that developers are taking very seriously the post quantum threat. There's been proposals already.
+  630c8f77 k=[13, 15] 15.48 s open:ok play:ok ev: | In the face of maybe potentially one of Bitcoin's biggest tests, not only are we seeing that developers are taking very seriously the post quantum threat. There's been proposals already. There's been a conversation around the proposal.
+  63d4eb7f k=[13, 16] 18.99 s open:ok play:ok ev: | In the face of maybe potentially one of Bitcoin's biggest tests, not only are we seeing that developers are taking very seriously the post quantum threat. There's been proposals already. There's been a conversation around the proposal. We're going to get an official one in about a month or so.
+  056318d6 k=[14, 17] 17.81 s open:no play:ok ev: | There's been proposals already. There's been a conversation around the proposal. We're going to get an official one in about a month or so. Again, not an official roadmap coming from Bitcoin core per se, but an official roadmap coming from various Bitcoin developers, essentially saying, hey, this is top priority.
+  130d1680 k=[15, 17] 16.57 s open:no play:ok ev: | There's been a conversation around the proposal. We're going to get an official one in about a month or so. Again, not an official roadmap coming from Bitcoin core per se, but an official roadmap coming from various Bitcoin developers, essentially saying, hey, this is top priority.
+  ebfdfa7e k=[16, 17] 13.82 s open:ok play:ok ev: | We're going to get an official one in about a month or so. Again, not an official roadmap coming from Bitcoin core per se, but an official roadmap coming from various Bitcoin developers, essentially saying, hey, this is top priority.
+  03a1bdae k=[17, 17] 10.6 s open:ok play:ok ev: | Again, not an official roadmap coming from Bitcoin core per se, but an official roadmap coming from various Bitcoin developers, essentially saying, hey, this is top priority.
+
+## m3667112a Simply Bitcoin age 31.4 h, video EBP-lyQUSTk, stories []
+  f646f954 k=[10, 10] 10.44 s open:no play:ok ev: | They said, hey, look, yeah, even if this, even if this is true, even if we can create the computer, the quantum computer, it would need to be 13 tied together to crack Bitcoin signatures.
+  ed976cdc k=[10, 11] 18.06 s open:no play:ok ev:lock,step_a | They said, hey, look, yeah, even if this, even if this is true, even if we can create the computer, the quantum computer, it would need to be 13 tied together to crack Bitcoin signatures. So not a threat, at least not the threat that should have warranted one of the biggest crashes in Bitcoin.
+
+## m47da84be TFTC age 34.3 h, video Bxy2JaV5SRw, stories []
+  47da84be k=None 19.88 s open:no play:ok ev:cuttable,lock,step_a | There's been no concrete information or evidence indicating that elliptic curve cryptography is actually broken. We don't want to make an unforced error where we get scared into doing something really dramatic when the actual threat as it relates to Bitcoin is pretty modest. It's a heart transplant, man. It's an engine rebuild. 
+  0cf7ff96 k=[0, 1] 13.7 s open:no play:ok ev: | There's been no concrete information or evidence indicating that elliptic curve cryptography is actually broken. We don't want to make an unforced error where we get scared into doing something really dramatic when the actual threat as it relates to Bitcoin is pretty modest.
+  d91bb73e k=[0, 2] 14.92 s open:no play:ok ev: | There's been no concrete information or evidence indicating that elliptic curve cryptography is actually broken. We don't want to make an unforced error where we get scared into doing something really dramatic when the actual threat as it relates to Bitcoin is pretty modest. It's a heart transplant, man.
+  46a9513c k=[0, 3] 16.28 s open:no play:ok ev: | There's been no concrete information or evidence indicating that elliptic curve cryptography is actually broken. We don't want to make an unforced error where we get scared into doing something really dramatic when the actual threat as it relates to Bitcoin is pretty modest. It's a heart transplant, man. It's an engine rebuild.
+  3178db46 k=[1, 1] 8.26 s open:ok play:ok ev: | We don't want to make an unforced error where we get scared into doing something really dramatic when the actual threat as it relates to Bitcoin is pretty modest.
+  53ecacc6 k=[1, 2] 9.48 s open:ok play:ok ev: | We don't want to make an unforced error where we get scared into doing something really dramatic when the actual threat as it relates to Bitcoin is pretty modest. It's a heart transplant, man.
+  0a309dc8 k=[1, 3] 10.84 s open:ok play:ok ev: | We don't want to make an unforced error where we get scared into doing something really dramatic when the actual threat as it relates to Bitcoin is pretty modest. It's a heart transplant, man. It's an engine rebuild.
+  9c1de87d k=[1, 4] 14.44 s open:ok play:ok ev: | We don't want to make an unforced error where we get scared into doing something really dramatic when the actual threat as it relates to Bitcoin is pretty modest. It's a heart transplant, man. It's an engine rebuild. It should not be done if it can be avoided and it can be trivially avoided.
+
+## m72d39a4f TFTC age 34.3 h, video Bxy2JaV5SRw, stories []
+  79499389 k=[7, 8] 17.03 s open:ok play:ok ev: | The first of which is to your point of we don't know, like there should be a way to prove without exposing the actual mechanism to. lower the necessary, lower the bits protecting your Bitcoin.
+
+## ma39c00e8 Bitcoin Magazine age 34.6 h, video KQ46eofYTqk, stories []
+  a39c00e8 k=None 12.19 s open:ok play:ok ev: | Bitcoin didn't appear out of nowhere. For decades before Satoshi Nakamoto, computer scientists, privacy activists, and heterodox economists tried to build digital money no government could control.
+  c8f5c30b k=[8, 8] 9.44 s open:ok play:ok ev: | For decades before Satoshi Nakamoto, computer scientists, privacy activists, and heterodox economists tried to build digital money no government could control.
+
+## m173c9ac7 Bitcoin Magazine age 34.6 h, video KQ46eofYTqk, stories []
+  f8215b36 k=[11, 11] 4.18 s open:ok play:ok ev: | We spent years building Bitcoin -specific infrastructure to give our customers' confidence.
+  c5c49c84 k=[11, 12] 4.8 s open:ok play:ok ev: | We spent years building Bitcoin -specific infrastructure to give our customers' confidence. in that.
+  18b743d9 k=[11, 13] 12.9 s open:ok play:ok ev: | We spent years building Bitcoin -specific infrastructure to give our customers' confidence. in that. And we're engaging with the core developers in an open source fashion to make sure that we're prepared to both support and integrate as necessary.
+
+## mee9ce9aa Bitcoin Magazine age 34.6 h, video KQ46eofYTqk, stories []
+  ee9ce9aa k=None 12.4 s open:ok play:ok ev: | Bitcoin didn't appear out of nowhere. For decades before Satoshi Nakamoto, computer scientists, privacy activists, and heterodox economists tried to build digital money no government could control.
+  ccee58e8 k=[10, 10] 9.42 s open:ok play:ok ev: | For decades before Satoshi Nakamoto, computer scientists, privacy activists, and heterodox economists tried to build digital money no government could control.
+
+## mc9c2ef4d Bitcoin Magazine age 34.6 h, video KQ46eofYTqk, stories []
+  a6306ab9 k=[7, 7] 17.82 s open:ok play:ok ev: | People are ready to look past and really start to price in the probability of broad market consensus on what the upgrades to the post quantum signatures might look like, as well as broad adoption from exchanges and custodians and trading desks on the new version of Bitcoin.
+
+## m123aa091 Bitcoin Magazine age 34.6 h, video KQ46eofYTqk, stories []
+  6ab482b1 k=[10, 10] 4.24 s open:ok play:ok ev: | Now, developers want to give Bitcoin holders more options for protecting their money.
+  a58d1b1b k=[10, 11] 11.57 s open:ok play:ok ev: | Now, developers want to give Bitcoin holders more options for protecting their money. Under the proposal, users could move their Bitcoin to a new type of address that supports... different security methods.
+  578cc3ff k=[10, 12] 16.73 s open:ok play:ok ev: | Now, developers want to give Bitcoin holders more options for protecting their money. Under the proposal, users could move their Bitcoin to a new type of address that supports... different security methods. One of those methods uses a stronger elliptic curve known as P521.
+  faca123b k=[11, 11] 6.85 s open:ok play:ok ev: | Under the proposal, users could move their Bitcoin to a new type of address that supports... different security methods.
+  ceb619dc k=[11, 12] 12.01 s open:ok play:ok ev: | Under the proposal, users could move their Bitcoin to a new type of address that supports... different security methods. One of those methods uses a stronger elliptic curve known as P521.
+  5716f33c k=[11, 13] 19.75 s open:ok play:ok ev:lock,step_a | Under the proposal, users could move their Bitcoin to a new type of address that supports... different security methods. One of those methods uses a stronger elliptic curve known as P521. The other uses a different mathematical approach known as hash -based signatures designed to resist quantum attacks.
+
+## m6363e856 Bitcoin Magazine age 34.6 h, video KQ46eofYTqk, stories []
+  6363e856 k=None 17.34 s open:ok play:ok ev: | Every time you spend Bitcoin, you create a digital signature, essentially proving you have the right to spend those coins without revealing your private key. The math behind that process relies on something called an elliptic curve. Bitcoin's curve is known as SECP -256K1.
+  60ff77af k=[10, 11] 9.3 s open:ok play:ok ev: | The math behind that process relies on something called an elliptic curve. Bitcoin's curve is known as SECP -256K1.
+  057d2d28 k=[11, 11] 4.28 s open:ok play:ok ev: | Bitcoin's curve is known as SECP -256K1.
+  8d523aa4 k=[9, 10] 12.62 s open:ok play:ok ev: | Every time you spend Bitcoin, you create a digital signature, essentially proving you have the right to spend those coins without revealing your private key. The math behind that process relies on something called an elliptic curve.
+  2b55f70c k=[9, 9] 7.5 s open:ok play:ok ev: | Every time you spend Bitcoin, you create a digital signature, essentially proving you have the right to spend those coins without revealing your private key.
+
+## m3af8a1b1 Bitcoin Magazine age 34.6 h, video KQ46eofYTqk, stories []
+  0725b728 k=[7, 8] 15.69 s open:no play:ok ev: | For instance, the ETF, the managers of these ETFs need to decide whether their holdings are going to be composed of a basket of assets. let's say the post fork, the quantum resistant Bitcoin, plus maybe any minority fork that emerges.
+
+## mf7c19d6d Scott Melker age 35.2 h, video CMvMmCY69_c, stories []
+  bfdd9f7d k=[7, 7] 9.1 s open:ok play:ok ev:lock | The important things to draw from this is that you have some of the most serious Bitcoin developers who have authored and contributed to Bitcoin's major upgrades over the past decade plus.
+
+## mb67e70b9 Scott Melker age 35.2 h, video CMvMmCY69_c, stories []
+  aaf7e0d9 k=[10, 10] 6.32 s open:ok play:ok ev:cuttable,lock,step_a | I do think that the attention was hyper -focused on Bitcoin and crypto assets.
+  618d1030 k=[10, 11] 13.86 s open:ok play:ok ev:lock | I do think that the attention was hyper -focused on Bitcoin and crypto assets. These elliptic curves that are now at risk of being broken and the quantum risk as theoretically possible applies to all the technology.
+  167c47af k=[10, 12] 18.06 s open:ok play:ok ev:cuttable,lock,out_edge,step_a | I do think that the attention was hyper -focused on Bitcoin and crypto assets. These elliptic curves that are now at risk of being broken and the quantum risk as theoretically possible applies to all the technology. that uses this cryptography, not just crypto assets.
+
+## m5bb64b27 Scott Melker age 35.2 h, video CMvMmCY69_c, stories []
+  1bb6e5b8 k=[10, 10] 12.34 s open:ok play:ok ev: | I think that proving that Bitcoin can continually upgrade its technology to be resistant against external threats is going to be looked back at as a major moment.
+  9d8ee3ba k=[10, 11] 16.41 s open:ok play:ok ev: | I think that proving that Bitcoin can continually upgrade its technology to be resistant against external threats is going to be looked back at as a major moment. for the technology and for adoption.
+
+## m99de7ed3 Scott Melker age 35.2 h, video CMvMmCY69_c, stories []
+  99de7ed3 k=None 8.5 s open:ok play:ok ev: | Now, if you want proof that we live in a simulation, Ryan, I happen to open this article and notice when I opened it on the economist that the illustrator's name is Satoshi.
+
+## m877c7572 Coin Bureau age 35.3 h, video dDzawJu_u3Q, stories []
+  0c302e01 k=[12, 12] 7.74 s open:no play:ok ev: | That year, somebody using the name Satoshi Nakamoto published the Bitcoin White Paper and then wrote the first working version of the software.
+  ee872c94 k=[12, 13] 10.28 s open:no play:ok ev: | That year, somebody using the name Satoshi Nakamoto published the Bitcoin White Paper and then wrote the first working version of the software. Satoshi Nakamoto was a pseudonym.
+  3873a2b7 k=[12, 15] 17.26 s open:no play:ok ev: | That year, somebody using the name Satoshi Nakamoto published the Bitcoin White Paper and then wrote the first working version of the software. Satoshi Nakamoto was a pseudonym. Nobody could check ACV because there was no real name to check it against, right? The only thing we could inspect was the work.
+  ff3f022b k=[13, 14] 5.84 s open:ok play:ok ev: | Satoshi Nakamoto was a pseudonym. Nobody could check ACV because there was no real name to check it against, right?
+  387d7dab k=[13, 15] 8.98 s open:ok play:ok ev: | Satoshi Nakamoto was a pseudonym. Nobody could check ACV because there was no real name to check it against, right? The only thing we could inspect was the work.
+
+## m9d724222 Bankless age 37.8 h, video oJcENOj6a4o, stories []
+  4e8e7b15 k=[12, 14] 13.21 s open:no play:ok ev: | They were like pretty flexible, easy to work with. And it created. a lot of, you know, second order things in the Bitcoin ecosystem, like the Bitcoin supply chain about like what it takes to make a Bitcoin transaction into custody Bitcoin.
+  1a95935c k=[18, 18] 6.56 s open:ok play:ok ev: | We're going to need to rebuild some of that technology in like the ergonomics and UX of managing Bitcoin.
+  1543b4c8 k=[18, 19] 11.34 s open:ok play:ok ev: | We're going to need to rebuild some of that technology in like the ergonomics and UX of managing Bitcoin. And that's just going to take a process to kind of rebuild the whole Bitcoin supply chain.
+
+## m0729e67a Bankless age 37.8 h, video oJcENOj6a4o, stories []
+  0729e67a k=None 5.68 s open:ok play:ok ev: | Like Satoshi himself has thought to have around a million Bitcoin, let alone other ones that have been lost over time.
+
+## mb0d52fbe Bankless age 37.8 h, video oJcENOj6a4o, stories []
+  50e01b51 k=[14, 14] 4.46 s open:ok play:ok ev: | We're not going to, the tripwire will have nothing to do with the rest of the coins on the Bitcoin network.
+
+## mce8be576 Bankless age 37.8 h, video oJcENOj6a4o, stories []
+  62a655da k=[13, 13] 9.69 s open:ok play:ok ev:lock | I've never seen the ecosystem this activated when it came to the developer mindsharing, like protecting Bitcoin because the, You could be skeptical of all of this.
+  0f9daf3f k=[13, 14] 12.55 s open:ok play:ok ev:lock | I've never seen the ecosystem this activated when it came to the developer mindsharing, like protecting Bitcoin because the, You could be skeptical of all of this. And the beautiful thing about Bitcoin is that all of this would be voluntary.
+  a53341c9 k=[13, 15] 15.99 s open:ok play:ok ev:lock | I've never seen the ecosystem this activated when it came to the developer mindsharing, like protecting Bitcoin because the, You could be skeptical of all of this. And the beautiful thing about Bitcoin is that all of this would be voluntary. If you don't want to use the new post -quantum signature scheme, you don't have to.
+  cf52fc75 k=[13, 16] 17.69 s open:ok play:ok ev:lock | I've never seen the ecosystem this activated when it came to the developer mindsharing, like protecting Bitcoin because the, You could be skeptical of all of this. And the beautiful thing about Bitcoin is that all of this would be voluntary. If you don't want to use the new post -quantum signature scheme, you don't have to. That
+  1578a3cf k=[13, 17] 19.85 s open:ok play:ok ev: | I've never seen the ecosystem this activated when it came to the developer mindsharing, like protecting Bitcoin because the, You could be skeptical of all of this. And the beautiful thing about Bitcoin is that all of this would be voluntary. If you don't want to use the new post -quantum signature scheme, you don't have to. That
+  365a9543 k=[15, 18] 11.52 s open:ok play:ok ev:lock,step_a | If you don't want to use the new post -quantum signature scheme, you don't have to. That's the beautiful thing. We're just creating a new option for people. And I think that's important for people who want to store their Bitcoin for another decade and not have to look at it again.
+  ad6fbfa8 k=[16, 18] 7.52 s open:no play:ok ev:cuttable,lock,step_a | That's the beautiful thing. We're just creating a new option for people. And I think that's important for people who want to store their Bitcoin for another decade and not have to look at it again.
+  c1021260 k=[17, 18] 6.66 s open:ok play:ok ev: | We're just creating a new option for people. And I think that's important for people who want to store their Bitcoin for another decade and not have to look at it again.
+
+## mdedfe7e9 Bankless age 37.8 h, video oJcENOj6a4o, stories []
+  55997825 k=[13, 14] 11.57 s open:ok play:ok ev: | Like it is going to be effectively that. Maybe not the day the migration starts, but six months in, it wouldn't surprise me if half of the block space is just institutions moving stateless shrinks around to like for their cold storage stuff.
+  5ecb85ec k=[14, 14] 9.68 s open:ok play:ok ev: | Maybe not the day the migration starts, but six months in, it wouldn't surprise me if half of the block space is just institutions moving stateless shrinks around to like for their cold storage stuff.
+
+## mc44ca6bc Bankless age 37.8 h, video oJcENOj6a4o, stories []
+  f1ee22e8 k=[10, 10] 7.82 s open:ok play:ok ev: | Another camp of this, we saw Wayne Chun, who is the founder of F2Pool, been in Bitcoin forever.
+  9e3418de k=[10, 11] 16.49 s open:ok play:ok ev: | Another camp of this, we saw Wayne Chun, who is the founder of F2Pool, been in Bitcoin forever. He made a comment about we could take some of these frozen coins and redistribute them back to the miners to fix the minor supply flow, right?
+
+## me89540df Bankless age 37.8 h, video oJcENOj6a4o, stories []
+  38225670 k=[13, 13] 7.2 s open:ok play:ok ev:lock | Michael Saylor has been pretty clear in stating that he thinks something should be done to stop the stealing of these old coins by freezing them.
+  fa8161ee k=[13, 14] 9.32 s open:ok play:ok ev: | Michael Saylor has been pretty clear in stating that he thinks something should be done to stop the stealing of these old coins by freezing them. That is one camp of this.
+
+## m87b28bdf Bankless age 37.8 h, video oJcENOj6a4o, stories []
+  6ed0076d k=[12, 12] 9.42 s open:no play:ok ev: | There's also been just like a changing of the culture of Bitcoin and Bitcoiners to have really supported Michael Saylor.
+  49d509a9 k=[12, 13] 14.48 s open:no play:ok ev: | There's also been just like a changing of the culture of Bitcoin and Bitcoiners to have really supported Michael Saylor. And there's those memes out there of like Bitcoiners then versus Bitcoiners now.
+  069bcf3d k=[12, 14] 17.92 s open:no play:ok ev: | There's also been just like a changing of the culture of Bitcoin and Bitcoiners to have really supported Michael Saylor. And there's those memes out there of like Bitcoiners then versus Bitcoiners now. And Bitcoiners then were like, you know, fuck the government.
+  ab411433 k=[12, 15] 19.56 s open:no play:ok ev: | There's also been just like a changing of the culture of Bitcoin and Bitcoiners to have really supported Michael Saylor. And there's those memes out there of like Bitcoiners then versus Bitcoiners now. And Bitcoiners then were like, you know, fuck the government. You can't seize my coins.
+  0bec60bb k=[15, 16] 4.22 s open:ok play:ok ev: | You can't seize my coins. And then Bitcoiners now are like Michael Saylor, please pump my bags.
+
+## m133a724d Bankless age 37.8 h, video oJcENOj6a4o, stories []
+  7c8d12f4 k=[18, 19] 8.54 s open:no play:ok ev: | There'll be one which is just elliptic curve cryptography. But instead of it being the original 256 bit curve that Satoshi picked, it's going to be P521.
+  1ecf27c2 k=[18, 20] 12.78 s open:no play:ok ev: | There'll be one which is just elliptic curve cryptography. But instead of it being the original 256 bit curve that Satoshi picked, it's going to be P521. So doubling of the key size roughly, which means the keys are going to be double the size.
+  7012702f k=[18, 21] 14.62 s open:no play:ok ev: | There'll be one which is just elliptic curve cryptography. But instead of it being the original 256 bit curve that Satoshi picked, it's going to be P521. So doubling of the key size roughly, which means the keys are going to be double the size. The signatures are roughly double the size.
+  0865b3ab k=[18, 22] 16.36 s open:no play:ok ev: | There'll be one which is just elliptic curve cryptography. But instead of it being the original 256 bit curve that Satoshi picked, it's going to be P521. So doubling of the key size roughly, which means the keys are going to be double the size. The signatures are roughly double the size. Like that's pretty straightforward.
+
+## m837c5ddf Anthony Pompliano age 51.3 h, video y1a3_sic0tU, stories []
+  837c5ddf k=None 19.15 s open:no play:ok ev: | They put down whatever they were doing and a bunch of them came together and they raised their hands and they said, we are going to make this our number one priority. We are going to upgrade Bitcoin. so that it becomes quantum safe. And we are going to ensure that these threats that everyone is worried about are not actually goi
+  1d7c67b1 k=[13, 14] 9.5 s open:no play:ok ev: | They put down whatever they were doing and a bunch of them came together and they raised their hands and they said, we are going to make this our number one priority. We are going to upgrade Bitcoin.
+  7101d743 k=[13, 15] 11.97 s open:no play:ok ev: | They put down whatever they were doing and a bunch of them came together and they raised their hands and they said, we are going to make this our number one priority. We are going to upgrade Bitcoin. so that it becomes quantum safe.
+  58bd0749 k=[14, 15] 4.29 s open:ok play:ok ev: | We are going to upgrade Bitcoin. so that it becomes quantum safe.
+  c6f9d24a k=[14, 16] 11.47 s open:ok play:ok ev: | We are going to upgrade Bitcoin. so that it becomes quantum safe. And we are going to ensure that these threats that everyone is worried about are not actually going to harm this project.
+
+## mccf5f6c0 Anthony Pompliano age 51.3 h, video y1a3_sic0tU, stories []
+  001d5223 k=[15, 17] 5.66 s open:ok play:ok ev: | What's going to happen to Satoshi's coins? Are we going to freeze them? Are we going to try to actually crack them and then do something with them?
+
+## mf68a7588 Swan Bitcoin age 51.4 h, video L9LvsoAdp6w, stories []
+  d020b6f4 k=[7, 7] 5.88 s open:ok play:ok ev: | An experimental quantum resistance spend on bitcoin, and that's the third team that i've been tracking to do it.
+  3a9d749c k=[7, 8] 15.08 s open:ok play:ok ev:cuttable,lock,step_a | An experimental quantum resistance spend on bitcoin, and that's the third team that i've been tracking to do it. So starkware went first, fireblocks then made the process a lot cheaper and faster, and then espresso got signing down to seconds on a laptop and its test.
+
+## mb05c9e68 Bloomberg Television age 51.6 h, video uNom7MkJZB8, stories []
+  b05c9e68 k=None 14.26 s open:ok play:ok ev: | One of the most famous holders of Bitcoin is its creator, Satoshi Nakamoto, who still holds quite a bit of Bitcoin. And so the question is, is Satoshi going to show up and actually move their coins or not? They haven't done so since Bitcoin was created.
+  219ef1ee k=[13, 13] 6.28 s open:ok play:ok ev: | One of the most famous holders of Bitcoin is its creator, Satoshi Nakamoto, who still holds quite a bit of Bitcoin.
+  2c48a9f0 k=[13, 14] 11.52 s open:ok play:ok ev: | One of the most famous holders of Bitcoin is its creator, Satoshi Nakamoto, who still holds quite a bit of Bitcoin. And so the question is, is Satoshi going to show up and actually move their coins or not?
+
+## m5d5ad73d Digital Asset News age 51.7 h, video 7LLaIAA4qaE, stories []
+  b1e40fbb k=[19, 19] 6.92 s open:ok play:ok ev: | Roughly 5 % of the Bitcoin supply are just a paltry 1.1 million Bitcoin for a little bit of context.
+
+## m99984774 Digital Asset News age 51.7 h, video 7LLaIAA4qaE, stories []
+  6806e890 k=[16, 16] 18.11 s open:ok play:ok ev:cuttable,lock,step_a | For those Bitcoin that have been lost, the thing about quantum computing and AI being able to crack into it, mostly specifically quantum computing, is that those wallets, they have to have spent or moved that Bitcoin in some way, shape, or form.
+
+## m14b9249b Digital Asset News age 51.7 h, video 7LLaIAA4qaE, stories []
+  e730fa17 k=[10, 12] 13.37 s open:ok play:ok ev: | First of all, That's ridiculous. So you're telling me that people are actually saying themselves, you know what? We should be safe and what we should really do is just kind of liquidate those Bitcoin and just give them to the Bitcoin miners to secure the blockchain.
+  8ccb1a49 k=[10, 13] 17.72 s open:ok play:ok ev: | First of all, That's ridiculous. So you're telling me that people are actually saying themselves, you know what? We should be safe and what we should really do is just kind of liquidate those Bitcoin and just give them to the Bitcoin miners to secure the blockchain. Now on the service, those are some pretty nice buzzwords you ju
+  379189c2 k=[12, 12] 7.36 s open:ok play:ok ev: | We should be safe and what we should really do is just kind of liquidate those Bitcoin and just give them to the Bitcoin miners to secure the blockchain.
+  e7fbbe21 k=[12, 13] 11.71 s open:ok play:ok ev: | We should be safe and what we should really do is just kind of liquidate those Bitcoin and just give them to the Bitcoin miners to secure the blockchain. Now on the service, those are some pretty nice buzzwords you just said.
+  62e2902f k=[12, 14] 17.23 s open:ok play:ok ev: | We should be safe and what we should really do is just kind of liquidate those Bitcoin and just give them to the Bitcoin miners to secure the blockchain. Now on the service, those are some pretty nice buzzwords you just said. But you are giving up one of the biggest advantages that Bitcoin has.
+  0daa00f2 k=[13, 14] 9.71 s open:ok play:ok ev: | Now on the service, those are some pretty nice buzzwords you just said. But you are giving up one of the biggest advantages that Bitcoin has.
+  3d1e5609 k=[13, 15] 12.93 s open:ok play:ok ev: | Now on the service, those are some pretty nice buzzwords you just said. But you are giving up one of the biggest advantages that Bitcoin has. It is self -custody and it's custody for your Bitcoin.
+  75a15891 k=[9, 10] 8.65 s open:ok play:ok ev: | We have seen discussions about reallocating Satoshi's Bitcoin to miners as rewards. First of all, That's ridiculous.
+  0f0555d1 k=[9, 11] 12.21 s open:ok play:ok ev: | We have seen discussions about reallocating Satoshi's Bitcoin to miners as rewards. First of all, That's ridiculous. So you're telling me that people are actually saying themselves, you know what?
+  12ae15fa k=[9, 9] 6.2 s open:ok play:ok ev: | We have seen discussions about reallocating Satoshi's Bitcoin to miners as rewards.
+
+## mf761e3cd Bitcoin Magazine age 51.8 h, video gnhGFMVpYWo, stories []
+  efc6e828 k=[7, 7] 5.74 s open:ok play:ok ev: | Bitcoin has always had the theoretical ability to migrate toward post -quantum security.
+  9ec71085 k=[7, 8] 15.88 s open:ok play:ok ev:cuttable,lock,step_a | Bitcoin has always had the theoretical ability to migrate toward post -quantum security. The real questions were whether the community would treat the issue seriously, whether stakeholders would come together and coalesce.
+
+## m945a31fd Bitcoin Magazine age 54.0 h, video gCtGDeL7Wek, stories []
+  945a31fd k=None 10.96 s open:no play:ok ev: | It's not that I think Bitcoin would jump dramatically. I think we're going to have to see more progress on the quantum side. But I do think people shouldn't minimize the importance of the Fed at this point because the overall market has been hurt by the Fed all year.
+  8fd636b7 k=[9, 10] 4.72 s open:no play:ok ev: | It's not that I think Bitcoin would jump dramatically. I think we're going to have to see more progress on the quantum side.
+
+## m88b8cd8c Yahoo Finance age 55.3 h, video otuejGKZFfU, stories []
+  d8dfa032 k=[9, 10] 15.5 s open:ok play:ok ev:lock,step_a | The biggest names and institutional Bitcoin have publicly committed a lot of money testing and engineering to support the developer's quantum plan that they have said, They will firm up by the end of January. So they're going to roll it out whatever reaches consensus.
+  c1a0497b k=[9, 9] 12.32 s open:ok play:ok ev: | The biggest names and institutional Bitcoin have publicly committed a lot of money testing and engineering to support the developer's quantum plan that they have said, They will firm up by the end of January.
+
+## m171b27dd Yahoo Finance age 55.3 h, video otuejGKZFfU, stories []
+  3470e214 k=[10, 10] 9.32 s open:ok play:ok ev: | We've had, obviously, this massive wave of fear and certainty and doubt that is justified about AI and quantum with all markets, but specifically with Bitcoin.
+  7f688766 k=[11, 11] 14.28 s open:ok play:ok ev:lock,step_a | If you want to look, in my opinion, at the silver lining, the silver lining to me is that it has catalyzed the entire Bitcoin developer community and everybody involved and has brought them together to come up with a solution, and they are working fast.
+
+## m39d61246 Yahoo Finance age 55.3 h, video otuejGKZFfU, stories []
+  39d61246 k=None 12.07 s open:ok play:ok ev:lock,step_a | If you have evidence, if you have actual evidence that Bitcoin and crypto can be broken without a quantum computer. I don't know, present it instead of vague posting about it.
+  0fcde8c6 k=[11, 11] 8.58 s open:ok play:ok ev: | If you have evidence, if you have actual evidence that Bitcoin and crypto can be broken without a quantum computer.
+
+## m104f77cb Yahoo Finance age 55.3 h, video otuejGKZFfU, stories []
+  09983501 k=[13, 13] 5.9 s open:no play:ok ev:lock,step_a | It's Cloudflare CEO who has said hacking Bitcoin won't even need a quantum computer.
+
+## m05ef1109 Simply Bitcoin age 55.6 h, video uJzmtGeMXzM, stories []
+  05ef1109 k=None 5.58 s open:ok play:ok ev:lock,step_a | Now there is a concerted effort to upgrade Bitcoin to be post quantum proof.
+
+## mb49efa8e CoinTelegraph age 55.8 h, video LXokzjX5NTE, stories []
+  75869660 k=[15, 16] 4.72 s open:ok play:ok ev: | People have the fake misconception. It's another fake news that Satoshi has one wallet.
+  0747e603 k=[15, 17] 17.54 s open:ok play:ok ev: | People have the fake misconception. It's another fake news that Satoshi has one wallet. and they're scared that eventually when quantum computers are able to break Bitcoin, which we will soft fork by then and escape out of that disaster, that quantum computers will just break into one wallet and they'll have access to 1.1 millio
+  a58e5651 k=[16, 17] 15.18 s open:no play:ok ev: | It's another fake news that Satoshi has one wallet. and they're scared that eventually when quantum computers are able to break Bitcoin, which we will soft fork by then and escape out of that disaster, that quantum computers will just break into one wallet and they'll have access to 1.1 million Bitcoin.
+  1a83b6c3 k=[16, 18] 19.22 s open:no play:ok ev: | It's another fake news that Satoshi has one wallet. and they're scared that eventually when quantum computers are able to break Bitcoin, which we will soft fork by then and escape out of that disaster, that quantum computers will just break into one wallet and they'll have access to 1.1 million Bitcoin. But the story is, Satoshi
+
+## m036e9286 What Bitcoin Did age 57.2 h, video oR7q_AmvFq4, stories []
+  036e9286 k=None 16.36 s open:ok play:ok ev:lock,step_a | I mean, I think the funniest outcome of all is going to be that... If the truth winds up being that all these other schemes are vulnerable, but Bitcoin isn't because Satoshi exercised, you know, good prudence in choosing the curve. That's going to be funny too. Yeah, and that'll be, and that'll be in many ways bullish for Bitcoi
+  178628aa k=[6, 6] 11.42 s open:ok play:ok ev: | I mean, I think the funniest outcome of all is going to be that... If the truth winds up being that all these other schemes are vulnerable, but Bitcoin isn't because Satoshi exercised, you know, good prudence in choosing the curve.
+  969e4c25 k=[6, 7] 12.52 s open:ok play:ok ev: | I mean, I think the funniest outcome of all is going to be that... If the truth winds up being that all these other schemes are vulnerable, but Bitcoin isn't because Satoshi exercised, you know, good prudence in choosing the curve. That's going to be funny too.
+  5958ec91 k=[7, 8] 4.8 s open:no play:ok ev: | That's going to be funny too. Yeah, and that'll be, and that'll be in many ways bullish for Bitcoin.
+
+## mae646b6e What Bitcoin Did age 57.2 h, video oR7q_AmvFq4, stories []
+  ae646b6e k=None 12.16 s open:ok play:ok ev: | If you, right, we're not going to get a block size increase. We're not going to add any extra covenant like op codes. We're not going to touch Satoshi's coins. This is going to be the most bare minimal emergency hatch for if everything gets totally blown up, you can go here.
+  96737e06 k=[14, 16] 6.52 s open:ok play:ok ev: | If you, right, we're not going to get a block size increase. We're not going to add any extra covenant like op codes. We're not going to touch Satoshi's coins.
+  c8b59256 k=[15, 16] 4.08 s open:ok play:ok ev: | We're not going to add any extra covenant like op codes. We're not going to touch Satoshi's coins.
+  689d1486 k=[15, 17] 9.72 s open:ok play:ok ev: | We're not going to add any extra covenant like op codes. We're not going to touch Satoshi's coins. This is going to be the most bare minimal emergency hatch for if everything gets totally blown up, you can go here.
+  dc5a7dd0 k=[16, 17] 7.1 s open:ok play:ok ev: | We're not going to touch Satoshi's coins. This is going to be the most bare minimal emergency hatch for if everything gets totally blown up, you can go here.
+
+## m29284b90 What Bitcoin Did age 57.2 h, video oR7q_AmvFq4, stories []
+  da46dbd3 k=[12, 13] 4.88 s open:ok play:ok ev: | Bitcoin already relies on two things. Elliptic curve cryptography and hashing because of the proof of work.
+  ddaefc12 k=[12, 14] 17.88 s open:ok play:ok ev:cuttable,lock,step_a | Bitcoin already relies on two things. Elliptic curve cryptography and hashing because of the proof of work. So the idea is, could you collapse the security assumptions instead of doing things like lattices and bringing a whole new baggage of cryptographic assumptions, could you just rely on the cryptographic assumptions of SHA -
+
+## mc49f1183 What Bitcoin Did age 57.2 h, video oR7q_AmvFq4, stories []
+  dfe34e57 k=[18, 20] 14.94 s open:no play:ok ev: | It's like, well, in theory, you technically could. And very quickly, I started thinking through the secondary and. the third order effects if you started freezing, where Bitcoin just becomes a tokenomics game where you will do anything to make sure the price doesn't crash, and that just kills the project.
+
+## mf73a59f7 What Bitcoin Did age 57.2 h, video oR7q_AmvFq4, stories []
+  a85bfd12 k=[12, 14] 4.52 s open:no play:ok ev: | It's like a rumor mill. No one's that clear. The Bitcoin core devs are obviously taking it really seriously.
+  ad5063e6 k=[12, 15] 10.22 s open:no play:ok ev: | It's like a rumor mill. No one's that clear. The Bitcoin core devs are obviously taking it really seriously. Like you say, nine people have signed a letter to go and concentrate on post -quantum cryptography.
+  18da976d k=[14, 15] 7.54 s open:ok play:ok ev: | The Bitcoin core devs are obviously taking it really seriously. Like you say, nine people have signed a letter to go and concentrate on post -quantum cryptography.
+
+## m85190848 What Bitcoin Did age 57.2 h, video oR7q_AmvFq4, stories []
+  00412acf k=[13, 14] 15.5 s open:no play:ok ev: | It's like, I too would like free money. So like, and just to explain, the problem with Ahrglass is that the moment two people can in theory execute this attack and steal Satoshi's coins, you create a cartel where you have to bribe the miner to get your Satoshi coin into the block, like, into the block.
+
+## m6f53d3ab TFTC age 58.3 h, video 1iR3x5LFGKY, stories []
+  c91fc2f7 k=[10, 11] 12.4 s open:no play:ok ev: | He came up with, I think, $126 billion for one key and 200 years. Meaning, the highest reward you can get is a Coinbase output from the early days with a 50 Bitcoin.
+  cd3f56b0 k=[10, 12] 18.98 s open:no play:ok ev: | He came up with, I think, $126 billion for one key and 200 years. Meaning, the highest reward you can get is a Coinbase output from the early days with a 50 Bitcoin. That does not compute to like $126 billion and like 200 years of waiting.
+  679a371e k=[11, 11] 5.94 s open:ok play:ok ev: | Meaning, the highest reward you can get is a Coinbase output from the early days with a 50 Bitcoin.
+  3613776c k=[11, 12] 12.52 s open:ok play:ok ev: | Meaning, the highest reward you can get is a Coinbase output from the early days with a 50 Bitcoin. That does not compute to like $126 billion and like 200 years of waiting.
+  69d283c5 k=[12, 12] 5.9 s open:no play:ok ev: | That does not compute to like $126 billion and like 200 years of waiting.
+  90db20d9 k=[9, 11] 15.08 s open:ok play:ok ev:lock | We have to the power of 85. He came up with, I think, $126 billion for one key and 200 years. Meaning, the highest reward you can get is a Coinbase output from the early days with a 50 Bitcoin.
+
+## m1b84a2fe TFTC age 58.3 h, video 1iR3x5LFGKY, stories []
+  0af2dc51 k=[9, 10] 9.06 s open:no play:ok ev: | It gets implemented uh into the bitcoin tool tool uh tool belt, for lack of a better term. like people Then have to opt into it.
+  baeaff73 k=[9, 11] 12.84 s open:no play:ok ev: | It gets implemented uh into the bitcoin tool tool uh tool belt, for lack of a better term. like people Then have to opt into it. You have to use that signature scheme to create a new private public key pair.
+  dd9b6d9b k=[9, 9] 6.78 s open:no play:ok ev: | It gets implemented uh into the bitcoin tool tool uh tool belt, for lack of a better term.
+
+## mb4e9aef7 Scott Melker age 59.2 h, video 77-w2L6Erts, stories []
+  b4e9aef7 k=None 8.32 s open:ok play:ok ev: | Bottom line is, is yes, your Bitcoin say the brightest minds in Bitcoin are already ahead of the whole quantum resistant wallets and quantum resistant chain.
+
+## m8341caaf Scott Melker age 59.2 h, video 77-w2L6Erts, stories []
+  ed1d23d6 k=[15, 16] 5.3 s open:no play:ok ev: | That's the first version of Bitcoin's wallets. We've made lots of improvements since then.
+  d883938b k=[15, 17] 8.7 s open:no play:ok ev:lock,step_a | That's the first version of Bitcoin's wallets. We've made lots of improvements since then. And this is just one of the many improvements that we're making.
+
+## m91c640b2 Scott Melker age 59.2 h, video 77-w2L6Erts, stories []
+  91c640b2 k=None 12.28 s open:ok play:ok ev: | You know, if Bitcoin's, if one Satoshi's wallet got started getting drained, would panic ensue? I completely agree with you there. It would be chaos in the streets. But the smartest people would be buying.
+  b93cbc33 k=[11, 11] 5.32 s open:ok play:ok ev: | You know, if Bitcoin's, if one Satoshi's wallet got started getting drained, would panic ensue?
+  f7086c0b k=[11, 12] 7.1 s open:ok play:ok ev: | You know, if Bitcoin's, if one Satoshi's wallet got started getting drained, would panic ensue? I completely agree with you there.
+  a471158f k=[11, 13] 9.48 s open:ok play:ok ev: | You know, if Bitcoin's, if one Satoshi's wallet got started getting drained, would panic ensue? I completely agree with you there. It would be chaos in the streets.
+
+## m6f68b025 Scott Melker age 59.2 h, video 77-w2L6Erts, stories []
+  6f68b025 k=None 7.88 s open:ok play:ok ev: | Otherwise, billions of dollars can be at risk, and your solution is what? Diamond hands? Another halving, drawing a sport line. Good luck to tell the quantum computer that your wallet isn't an oversold zone.
+  d030e7d3 k=[11, 13] 4.96 s open:ok play:ok ev: | Otherwise, billions of dollars can be at risk, and your solution is what? Diamond hands? Another halving, drawing a sport line.
+  dac9890b k=[12, 14] 5.42 s open:ok play:ok ev: | Diamond hands? Another halving, drawing a sport line. Good luck to tell the quantum computer that your wallet isn't an oversold zone.
+  bd82c044 k=[13, 14] 4.44 s open:ok play:ok ev: | Another halving, drawing a sport line. Good luck to tell the quantum computer that your wallet isn't an oversold zone.
+
+## m7071be09 Coin Bureau age 59.3 h, video IGEM3SCdpUI, stories []
+  253f3761 k=[11, 11] 6.62 s open:ok play:ok ev:lock | What should concern Bitcoin holders, however, is not what Al -Purge has proven, but how he managed to prove it.
+
+## m3d097b33 Coin Bureau age 59.3 h, video IGEM3SCdpUI, stories []
+  94073b86 k=[7, 8] 7.88 s open:no play:ok ev: | It comes down to two things. The first is the digital signatures that prove you're authorized to spend your Bitcoin.
+  2beec2d1 k=[7, 9] 12.4 s open:no play:ok ev: | It comes down to two things. The first is the digital signatures that prove you're authorized to spend your Bitcoin. These rely on what's known as elliptic curve cryptography.
+  8a49925b k=[8, 8] 5.22 s open:ok play:ok ev: | The first is the digital signatures that prove you're authorized to spend your Bitcoin.
+  c4177c9a k=[8, 9] 9.74 s open:ok play:ok ev:lock,step_a | The first is the digital signatures that prove you're authorized to spend your Bitcoin. These rely on what's known as elliptic curve cryptography.
+
+## mac860d76 Bankless age 60.3 h, video YFhbG_SGHoM, stories []
+  ac860d76 k=None 10.24 s open:ok play:ok ev: | Bitcoin has Lindy for a reason. Bitcoin has chinks in the armor because of AI and quantum. What if Bitcoin just stumbles over those hurdles but gets over them nonetheless?
+  7cc25058 k=[7, 8] 4.68 s open:ok play:ok ev: | Bitcoin has Lindy for a reason. Bitcoin has chinks in the armor because of AI and quantum.
+  95d14e20 k=[8, 9] 8.3 s open:ok play:ok ev: | Bitcoin has chinks in the armor because of AI and quantum. What if Bitcoin just stumbles over those hurdles but gets over them nonetheless?
+  da498fe6 k=[9, 9] 4.86 s open:ok play:ok ev: | What if Bitcoin just stumbles over those hurdles but gets over them nonetheless?
+
+## m70cf0e58 Natalie Brunell age 60.6 h, video AyA9czVBzL0, stories []
+  70cf0e58 k=None 6.48 s open:ok play:ok ev: | If your Bitcoin can be frozen or monitored by an exchange, a custodial provider, or anyone else, it's not really yours.

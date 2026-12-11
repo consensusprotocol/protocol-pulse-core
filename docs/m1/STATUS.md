@@ -1,4 +1,53 @@
-BLOCKED: the D20261209 spend ledger is STOPPED since 08:59 ET (an xAI step-A call of build 203's seal was abandoned at its 96.5 s deadline; its late answer is now booked at xAI's own figure, nothing held): ONLY THE OWNER CLEARS IT (spend_ceiling.clear_stop). Build 203 (the owner's hand route) ended INFRASTRUCTURE FAILURE at the seal's lock, nothing delivered; the acceptance 0 of 3 (12 of 15 attempts); without the clear the hand route runs right after 21:10 ET on the new day's ledger, ahead of build 202 (episode 1), which runs with the cross-story line-ups (Job 2 merged; proven free: 0 lost, 11 recovered over the 20 windows)
+FAILED: acceptance episode 1 not delivered yet (0 of 3; 12 of 15 attempts used); build 204, the owner's hand route (PBX 10 Dec 07:43 ET), launches right after this commit (written 21:19 ET) on the new spend day D20261210 under --ceiling-usd 2.10, its line-up chosen again tonight from the 20:16 ET pool (Swan Bitcoin, Bankless, TFTC; a reserve beside it; the hook bar and the blind clips-alone verdict passed first, $0.0345 with ruling 87's probe); build 202 (episode 1, the cross-story line-ups on) follows when it ends; the D20261209 ledger stays STOPPED (only the owner clears it), which no longer blocks the new day
+## BUILD 204, THE OWNER'S HAND ROUTE, TONIGHT (written 21:19 ET)
+- WHY NOW: the owner did not clear the D20261209 stop by 20:15 ET, so the hand route runs right after 21:10 ET on the new
+  spend day's ledger, ahead of build 202, as this file said at 11:12 ET. The D20261209 stop is untouched (only the owner
+  clears it).
+- THE CHOICE, MADE AGAIN (free, 20:16-20:45 ET): the pool read at 20:16 ET
+  (/home/ultron/pp_m1_out/inputs/hand_20261210/pool_72_2016.json, clock 01:16:22Z: 719 moments, 3781 cuts; one new
+  moment since 10:55 ET, none on the topic) refuses two picks of the 11:12 ET choice under the free rules: Swan 569a922e
+  ('When the quantum scare hit last week ...': time-sensitive words from a source 27.0 h old, L-v 3) and Altcoin Daily
+  21fa01df ('... today only has 105 cubits ...': over 24 h at the render's clock). (The 11:12 ET block below also named
+  TFTC 3178db46 as an alternate: another span of the pick's own moment, which is no alternate; the drafts had already
+  replaced it.) THE POINT: Bitcoin can add quantum protection as an option people choose, with no deadline on anyone
+  else's coins, because the threat is modest (the freeze-or-sunset debate since last week's quantum scare; a different
+  angle from 186/186b's story).
+- THE MAIN: Swan Bitcoin 2ad87158 (the speaker's own principle in one sentence, naming quantum protection first; 8.92 s)
+  -> Bankless 365a9543 (the new post-quantum signature scheme is voluntary, a new option; 11.52 s) -> TFTC 9c1de87d
+  (the threat is pretty modest; a dramatic change should be avoided; 14.44 s). 34.88 s of clips: no closing line can
+  reach 60 s (it would need 25 words; the house limit is 20), so it seals with none, under the owner's runtime flag
+  (2 Dec: 44.3-60 s), unless a longer alternate replaces a clip. Title 'Quantum protection without an expiration date'.
+- THE RESERVE (no Bankless clip): Swan 2ad87158 -> TFTC 9c1de87d -> Simply Bitcoin 2ffac6dd ('this isn't an imminent
+  threat ... It's in a few years'); 32.62 s. Title 'Don't get scared into changing Bitcoin'.
+- WHAT THE RECORDS DECIDED: TFTC's whole moment 47da84be opens on the window file's first spoken word and was refused
+  CUTTABLE on record (ruling 38), so TFTC plays from sentence 1; ruling 93's crop on record fails Scott Melker (its
+  'Wolf' bug), Bitcoin Magazine (a BMTV lower third) and Yahoo Finance, and passes Swan 2 of 2, Simply Bitcoin 3 of 3,
+  Bankless 1 of 1 (TFTC: no record); the same Swan video's c1de0bd4 passed every per-clip check but the hook in build
+  203's seal. Two alternates a slot, every rejection and the evidence per cut: each choice's why
+  (docs/m1/hand_20261210/b204/choice_204_main.json, choice_204_reserve.json; the pages MANIFEST_HAND_204_*.md).
+- PAID FIRST ON D20261210 (21:13-21:17 ET, under --ceiling-usd 2.10's cap in the build stage's environment; $0.0345 in
+  all; records docs/m1/hand_20261210/b204/): the new day's ledger created first by its ledger-init (the launcher's own
+  step 1, B1 (a): tests/package/lean/ceiling_seed.py --write, carried in $0.0000), run by hand because no paid call can
+  reserve before it (spend_ceiling.before_reserve); the launches run it again (each source keeps the larger figure).
+  Ruling 87's probe: plan_b, then heimdall_first after 3 rounds ($0.0021). THE HOOK BAR: 2ad87158 3/4/3 PASSES;
+  0dfa1780 2/3/4, be2cb4cb 2/3/3, Bankless 365a9543 2/3/3 and Simply Bitcoin 8bd34ba1 2/4/3 fail, so the opener's
+  listed alternates are recorded as failing and both line-ups stand on 2ad87158 ($0.0202). THE BLIND CLIPS-ALONE
+  VERDICT: the main PASSES, no join flagged ('Bitcoin can adopt optional post-quantum signature schemes to add
+  protection without forcing dramatic changes or disrupting users who prefer to do nothing.'; clips 5 and 4); the
+  reserve PASSES, no join flagged ('The quantum threat to Bitcoin is modest and not imminent, so dramatic protocol
+  changes should be avoided if possible.'; clips 5 and 4) ($0.0122). No bridge is needed.
+- THE MONEY: the room under the attempt's $2.10 after these checks $2.0655: the main's seal ($0.60 bound), the reserve's
+  seal if needed ($0.60) and the render ($0.60) fit; build 202 keeps at least $2.90 of the day's $5.00.
+- THE CAMPAIGN RULE TO WATCH: two consecutive failures at one stage stop the campaign (controls.close); build 203 ended
+  at 'seal (lock)', so a second infrastructure failure at the seal's lock tonight would stop the campaign before build
+  202, for the owner to clear.
+- THE LAUNCH: cd /home/ultron/worktrees/pp-m1 && python3 -B m1/launch.py hand --build-no 204 --manifest
+  /home/ultron/pp_m1_out/inputs/hand_20261210/tonight/MANIFEST_HAND_204_main.json --reserve
+  /home/ultron/pp_m1_out/inputs/hand_20261210/tonight/MANIFEST_HAND_204_reserve.json --window-h 48 --deadline-s 10800
+  --ceiling-usd 2.10 --owner-order "PBX 10 Dec 2026 07:43 ET: Deliver me a video with this new route you're
+  describing. Regarding the 186 lineup crossed stories that automation can't: go ahead and allow it, whatever
+  discernment and your best judgment." --telegram
+
 ## BLOCKED AT 09:12 ET: THE SPEND LEDGER IS STOPPED (the owner's step to clear)
 - What: /home/ultron/pp_spend/SPEND_D20261209.json carries stop {why: 'a xai:grok-4.20-0309-reasoning call was
   abandoned at its 96.5 s deadline (context_verdict): its cost is unknown', at 2026-12-10T13:59:08Z (08:59 ET), key

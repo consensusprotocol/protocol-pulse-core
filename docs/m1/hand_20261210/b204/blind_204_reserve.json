@@ -1,0 +1,39 @@
+[
+ {
+  "candidate": "RESERVE",
+  "ids": [
+   "2ad871589a4c8177ff26",
+   "9c1de87d29fd4c87ca0c",
+   "2ffac6dd1f9de1dd381f"
+  ],
+  "seconds": 32.62,
+  "passes": true,
+  "verdict": {
+   "through_line": "The quantum threat to Bitcoin is modest and not imminent, so dramatic protocol changes should be avoided if possible.",
+   "clips": {
+    "clip_01": 5,
+    "clip_02": 4
+   },
+   "joins": {
+    "hook -> clip_01": {
+     "followable": true,
+     "why": "both discuss quantum protection changes to Bitcoin and avoiding unnecessary ones"
+    },
+    "clip_01 -> clip_02": {
+     "followable": true,
+     "why": "clip 02 clarifies the non-imminent timeline of the modest threat from clip 01"
+    }
+   },
+   "flagged": [],
+   "backend": "xai:grok-4.20-0309-reasoning",
+   "measured": true,
+   "bar": "calibrated",
+   "floors": {
+    "clip": 3
+   },
+   "cached": false,
+   "replayed": false,
+   "error": null
+  }
+ }
+]
