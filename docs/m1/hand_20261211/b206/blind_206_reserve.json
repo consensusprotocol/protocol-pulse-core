@@ -1,0 +1,41 @@
+[
+ {
+  "candidate": "RESERVE",
+  "ids": [
+   "51c83944545518dcba2c",
+   "12e09f114d6c0e09fe10",
+   "ad6d6681c807bebe4cbb"
+  ],
+  "seconds": 39.55,
+  "passes": true,
+  "verdict": {
+   "through_line": "Claims that Bitcoin's curve is broken are overstated as it remains uncrackable, while the traditional financial system is highly vulnerable to hacks making Bitcoin the hardened alternative.",
+   "clips": {
+    "clip_01": 5,
+    "clip_02": 4
+   },
+   "joins": {
+    "hook -> clip_01": {
+     "followable": true,
+     "why": "Clip directly explains Schneier's 'broken' claim about P256, the curve from the hook"
+    },
+    "clip_01 -> clip_02": {
+     "followable": false,
+     "why": "Jumps from not cracking crypto with iPhone to bank hacks and financial vulnerability with no clear link"
+    }
+   },
+   "flagged": [
+    "clip_01 -> clip_02"
+   ],
+   "backend": "xai:grok-4.20-0309-reasoning",
+   "measured": true,
+   "bar": "calibrated",
+   "floors": {
+    "clip": 3
+   },
+   "cached": false,
+   "replayed": false,
+   "error": null
+  }
+ }
+]

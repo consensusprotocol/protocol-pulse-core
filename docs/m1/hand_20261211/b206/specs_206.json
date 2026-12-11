@@ -1,0 +1,62 @@
+{
+ "16c571e227f9fa56ea41": {
+  "moment_id": "b5fd3a19889a31610c48",
+  "k": [
+   1,
+   1
+  ],
+  "text": "AI hackers are breaking into more government systems every day, and yet nobody has cracked a single Bitcoin key."
+ },
+ "51c83944545518dcba2c": {
+  "moment_id": "51c83944545518dcba2c",
+  "text": "Bitcoin's curve hasn't been broken, but the pressure to replace it has never been higher."
+ },
+ "6a88cc67fae01799f045": {
+  "moment_id": "6a88cc67fae01799f045",
+  "text": "On December 3rd, nine of Bitcoin's most respected developers made post -Quantum signatures their top priority."
+ },
+ "a2e4b2730c8b986a60d0": {
+  "moment_id": "0179ffcb787a1e76c913",
+  "k": [
+   13,
+   15
+  ],
+  "text": "Each bit is a doubling, right? For those who aren't math, people, like, it is, each bit is an appreciable amount of security you are gaining if you're dealing with someone with a bunch of resources. But if it costs $20 million to run the attack to crack your key, then you can hold 10 Bitcoin in your address and you're fine, right?"
+ },
+ "51f80353a29f73001307": {
+  "moment_id": "51f80353a29f73001307",
+  "text": "AI doesn't need to crack Bitcoin's cryptography to steal billions of dollars worth of crypto, because there's plenty of vulnerable code out there already. A lesson the crypto industry keeps learning on an almost daily basis."
+ },
+ "12e09f114d6c0e09fe10": {
+  "moment_id": "8ded22aca559aed7c52d",
+  "k": [
+   8,
+   12
+  ],
+  "text": "Bruce Schneier, a very famous living cryptographer who personally hates Bitcoin for some reason. He said, oh, P256 is broken. But when a cryptographer says broken, it just means the security assumption that we had is degraded. It doesn't mean it's cracked. It doesn't mean you and your iPhone can crack it."
+ },
+ "ddaefc120ae8a1617f95": {
+  "moment_id": "29284b901942ca9db200",
+  "k": [
+   12,
+   14
+  ],
+  "text": "Bitcoin already relies on two things. Elliptic curve cryptography and hashing because of the proof of work. So the idea is, could you collapse the security assumptions instead of doing things like lattices and bringing a whole new baggage of cryptographic assumptions, could you just rely on the cryptographic assumptions of SHA -256 or whatever and use that for your signing scheme as well?"
+ },
+ "ad6d6681c807bebe4cbb": {
+  "moment_id": "60c34ede5b7877629c5c",
+  "k": [
+   10,
+   12
+  ],
+  "text": "You know, it's going to happen when your bank account is hacked, when your brokerage account is hacked. And so we're really looking at a place where the entire financial system is vulnerable. And Bitcoin on the other side of this is going to be the only instrument of digital value that's hardened enough to be depended on."
+ },
+ "6e3db2498923d111ee92": {
+  "moment_id": "b6375245bc3348ca4f1b",
+  "k": [
+   12,
+   16
+  ],
+  "text": "The only difference is the price. Bitcoin is just as secure. It is just as popular in terms of holders. It is just as successful. It continues to produce block after block after block of transactions."
+ }
+}

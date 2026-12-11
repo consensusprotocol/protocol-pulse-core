@@ -1,0 +1,173 @@
+{
+ "clock": "2026-12-11T07:18:20.463427+00:00",
+ "window_h": 72.0,
+ "tail_s": 14.3,
+ "stories": {
+  "S-4bf4c777e20a485fb6b9-1": {
+   "headline": "Bitcoin cryptography under AI and quantum threat",
+   "playable": [
+    {
+     "id": "16c571e227f9fa56ea41",
+     "source": "b5fd3a19889a31610c48",
+     "channel": "Simply Bitcoin",
+     "video": "loGLtYfcR9Y",
+     "start": 3.18,
+     "end": 8.26,
+     "age_h": 9.3,
+     "s": 5.08,
+     "text": "AI hackers are breaking into more government systems every day, and yet nobody has cracked a single Bitcoin key.",
+     "spec": {
+      "moment_id": "b5fd3a19889a31610c48",
+      "k": [
+       1,
+       1
+      ],
+      "text": "AI hackers are breaking into more government systems every day, and yet nobody has cracked a single Bitcoin key."
+     }
+    },
+    {
+     "id": "51c83944545518dcba2c",
+     "source": "51c83944545518dcba2c",
+     "channel": "Simply Bitcoin",
+     "video": "loGLtYfcR9Y",
+     "start": 147.192,
+     "end": 151.332,
+     "age_h": 9.3,
+     "s": 4.14,
+     "text": "Bitcoin's curve hasn't been broken, but the pressure to replace it has never been higher.",
+     "spec": {
+      "moment_id": "51c83944545518dcba2c",
+      "text": "Bitcoin's curve hasn't been broken, but the pressure to replace it has never been higher."
+     }
+    },
+    {
+     "id": "6a88cc67fae01799f045",
+     "source": "6a88cc67fae01799f045",
+     "channel": "Simply Bitcoin",
+     "video": "loGLtYfcR9Y",
+     "start": 153.914,
+     "end": 159.274,
+     "age_h": 9.3,
+     "s": 5.36,
+     "text": "On December 3rd, nine of Bitcoin's most respected developers made post -Quantum signatures their top priority.",
+     "spec": {
+      "moment_id": "6a88cc67fae01799f045",
+      "text": "On December 3rd, nine of Bitcoin's most respected developers made post -Quantum signatures their top priority."
+     }
+    },
+    {
+     "id": "a2e4b2730c8b986a60d0",
+     "source": "0179ffcb787a1e76c913",
+     "channel": "What Bitcoin Did",
+     "video": "oR7q_AmvFq4",
+     "start": 519.898,
+     "end": 538.718,
+     "age_h": 63.2,
+     "s": 18.82,
+     "text": "Each bit is a doubling, right? For those who aren't math, people, like, it is, each bit is an appreciable amount of security you are gaining if you're dealing with someone with a bunch of resources. But if it costs $20 million to run the attack to crack your key, then you can hold 10 Bitcoin in your address and you're fine, right?",
+     "spec": {
+      "moment_id": "0179ffcb787a1e76c913",
+      "k": [
+       13,
+       15
+      ],
+      "text": "Each bit is a doubling, right? For those who aren't math, people, like, it is, each bit is an appreciable amount of security you are gaining if you're dealing with someone with a bunch of resources. But if it costs $20 million to run the attack to crack your key, then you can hold 10 Bitcoin in your address and you're fine, right?"
+     }
+    },
+    {
+     "id": "51f80353a29f73001307",
+     "source": "51f80353a29f73001307",
+     "channel": "Coin Bureau",
+     "video": "IGEM3SCdpUI",
+     "start": 856.534,
+     "end": 871.634,
+     "age_h": 65.3,
+     "s": 15.1,
+     "text": "AI doesn't need to crack Bitcoin's cryptography to steal billions of dollars worth of crypto, because there's plenty of vulnerable code out there already. A lesson the crypto industry keeps learning on an almost daily basis.",
+     "spec": {
+      "moment_id": "51f80353a29f73001307",
+      "text": "AI doesn't need to crack Bitcoin's cryptography to steal billions of dollars worth of crypto, because there's plenty of vulnerable code out there already. A lesson the crypto industry keeps learning on an almost daily basis."
+     }
+    },
+    {
+     "id": "12e09f114d6c0e09fe10",
+     "source": "8ded22aca559aed7c52d",
+     "channel": "TFTC",
+     "video": "1iR3x5LFGKY",
+     "start": 555.083,
+     "end": 573.893,
+     "age_h": 64.3,
+     "s": 18.81,
+     "text": "Bruce Schneier, a very famous living cryptographer who personally hates Bitcoin for some reason. He said, oh, P256 is broken. But when a cryptographer says broken, it just means the security assumption that we had is degraded. It doesn't mean it's cracked. It doesn't mean you and your iPhone can crack it.",
+     "spec": {
+      "moment_id": "8ded22aca559aed7c52d",
+      "k": [
+       8,
+       12
+      ],
+      "text": "Bruce Schneier, a very famous living cryptographer who personally hates Bitcoin for some reason. He said, oh, P256 is broken. But when a cryptographer says broken, it just means the security assumption that we had is degraded. It doesn't mean it's cracked. It doesn't mean you and your iPhone can crack it."
+     }
+    },
+    {
+     "id": "ddaefc120ae8a1617f95",
+     "source": "29284b901942ca9db200",
+     "channel": "What Bitcoin Did",
+     "video": "oR7q_AmvFq4",
+     "start": 1450.354,
+     "end": 1468.234,
+     "age_h": 63.2,
+     "s": 17.88,
+     "text": "Bitcoin already relies on two things. Elliptic curve cryptography and hashing because of the proof of work. So the idea is, could you collapse the security assumptions instead of doing things like lattices and bringing a whole new baggage of cryptographic assumptions, could you just rely on the cryptographic assumptions of SHA -256 or whatever and use that for your signing scheme as well?",
+     "spec": {
+      "moment_id": "29284b901942ca9db200",
+      "k": [
+       12,
+       14
+      ],
+      "text": "Bitcoin already relies on two things. Elliptic curve cryptography and hashing because of the proof of work. So the idea is, could you collapse the security assumptions instead of doing things like lattices and bringing a whole new baggage of cryptographic assumptions, could you just rely on the cryptographic assumptions of SHA -256 or whatever and use that for your signing scheme as well?"
+     }
+    },
+    {
+     "id": "ad6d6681c807bebe4cbb",
+     "source": "60c34ede5b7877629c5c",
+     "channel": "Bitcoin Magazine",
+     "video": "KQ46eofYTqk",
+     "start": 1806.491,
+     "end": 1823.091,
+     "age_h": 40.6,
+     "s": 16.6,
+     "text": "You know, it's going to happen when your bank account is hacked, when your brokerage account is hacked. And so we're really looking at a place where the entire financial system is vulnerable. And Bitcoin on the other side of this is going to be the only instrument of digital value that's hardened enough to be depended on.",
+     "spec": {
+      "moment_id": "60c34ede5b7877629c5c",
+      "k": [
+       10,
+       12
+      ],
+      "text": "You know, it's going to happen when your bank account is hacked, when your brokerage account is hacked. And so we're really looking at a place where the entire financial system is vulnerable. And Bitcoin on the other side of this is going to be the only instrument of digital value that's hardened enough to be depended on."
+     }
+    },
+    {
+     "id": "6e3db2498923d111ee92",
+     "source": "b6375245bc3348ca4f1b",
+     "channel": "Anthony Pompliano",
+     "video": "y1a3_sic0tU",
+     "start": 324.504,
+     "end": 337.734,
+     "age_h": 57.3,
+     "s": 13.23,
+     "text": "The only difference is the price. Bitcoin is just as secure. It is just as popular in terms of holders. It is just as successful. It continues to produce block after block after block of transactions.",
+     "spec": {
+      "moment_id": "b6375245bc3348ca4f1b",
+      "k": [
+       12,
+       16
+      ],
+      "text": "The only difference is the price. Bitcoin is just as secure. It is just as popular in terms of holders. It is just as successful. It continues to produce block after block after block of transactions."
+     }
+    }
+   ],
+   "note": "THE HAND ROUTE (10 Dec 2026): the session's hand choice across the whole pool; the cuts' own stories: see the manifest's why"
+  }
+ },
+ "lineups": []
+}

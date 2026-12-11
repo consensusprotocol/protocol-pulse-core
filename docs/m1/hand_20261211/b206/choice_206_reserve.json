@@ -1,0 +1,41 @@
+{
+ "story": "S-4bf4c777e20a485fb6b9-1",
+ "editor": {
+  "by": "hand: the pipeline_pp_m1 session, 11 Dec (Claude Opus 5.5, the owner's editor by hand under the owner's order of 10 Dec 07:43 ET and the execution owner's order of 11 Dec 01:05 ET)",
+  "vendor": "anthropic",
+  "family": "claude"
+ },
+ "window_h": 72,
+ "slots": [
+  {
+   "pick": "51c83944545518dcba2c",
+   "alternates": [
+    "16c571e227f9fa56ea41",
+    "6a88cc67fae01799f045"
+   ]
+  },
+  {
+   "pick": "12e09f114d6c0e09fe10",
+   "alternates": [
+    "a2e4b2730c8b986a60d0",
+    "ddaefc120ae8a1617f95"
+   ]
+  },
+  {
+   "pick": "51f80353a29f73001307",
+   "alternates": [
+    "ad6d6681c807bebe4cbb",
+    "6e3db2498923d111ee92"
+   ]
+  }
+ ],
+ "bridges": {},
+ "closing": [
+  "Broken on paper is not cracked in practice, and the code around crypto is where the real losses happen.",
+  "Bitcoin's math is under pressure but not broken, while weak code across crypto keeps handing thieves their money."
+ ],
+ "title": "Broken on paper, not cracked in practice",
+ "caption": "bitcoin's curve has not been broken, and broken on paper is not cracked in practice. the losses come from weak code instead.",
+ "why": "THE RESERVE, a different composition on the same point: Simply Bitcoin 51c83944 opens (the curve has not been broken, but the pressure to replace it has never been higher); TFTC 12e09f11 ADDS what 'broken' means (a famous cryptographer said P256 is broken: to a cryptographer that is a degraded assumption, not a cracked key, not something your iPhone can crack); Coin Bureau 51f80353 ADDS where the losses come from (AI need not crack the cryptography: the code around it is vulnerable). 38.05 s. THE BLIND VERDICT, PAID FIRST: with Bitcoin Magazine ad6d6681 as clip 2 it passed but flagged the TFTC -> Bitcoin Magazine join (02:36 ET, $0.0085), so ad6d6681 is an alternate; this order PASSES (02:37 ET, $0.0048): 4/3, both joins followable. RISK named: TFTC 12e09f11 opens on a quote (NOT_OWN_SINCERE possible). WHAT BUILD 205 TAUGHT: Swan 2ad87158 passes every opener check but its supports fail (TFTC 7a8ea45f RETRACTION after it; the new Altcoin Daily cuts and TFTC 49891e12 not CUTTABLE; clips off its point rated under 3); the new Simply Bitcoin video gives an opener that passes the hook bar AND step A plainly. REJECTED: Simply Bitcoin 6e06a8c9 (the hook bar 2/3/4), Digital Asset News 9f24bc45 (2/4/3), Altcoin Daily 8e16c30f (step A: hypothetical); every Simply Bitcoin support (one clip a channel: the opener is Simply Bitcoin). RULING B: each alternate alone keeps 36.7 s of clips (Pompliano 6e3db249 as the reserve's clip 2 would not: listed last); the closing lines have 19-20 words, so each lands 60-70 s with any single alternate. EVIDENCE PER CUT (records only): Simply Bitcoin 16c571e2 (new tonight, video loGLtYfcR9Y published 10 Dec 21:58 ET; its channel's crop passes 3 of 3 on record): the hook bar 3/5/4 PASSES; step A alone PASSES plainly (no ruling needed, 02:31 ET). Simply Bitcoin 51c83944 (same video): hook 3/5/4, step A alone PASSES plainly. 6a88cc67: hook 3/5/4, step A not asked. What Bitcoin Did a2e4b273: step A alone PASS on record, after Coin Bureau 51f80353 PASS, after Swan 2ad87158 PASS (build 205); CUTTABLE, out edge, exclusion, visual PASS. Coin Bureau 51f80353: step A alone PASS (16 times), after Swan b281a3dc and Bankless 365a9543 PASS; every per-clip check PASS. TFTC 12e09f11, What Bitcoin Did ddaefc12 (step A alone PASS, CUTTABLE PASS), Bitcoin Magazine ad6d6681, Anthony Pompliano 6e3db249: free in their role, no other record. THE BLIND VERDICT, PAID FIRST (02:32 ET, $0.0053, the seal's own call): 16c571e2 -> a2e4b273 -> 51f80353 PASSES, 4/4, both joins followable: 'AI hackers can't crack Bitcoin's secure keys but can still steal crypto by exploiting other vulnerabilities in the industry.'",
+ "notes_md": ""
+}

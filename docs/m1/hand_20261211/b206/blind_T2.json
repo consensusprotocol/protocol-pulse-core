@@ -1,0 +1,39 @@
+[
+ {
+  "candidate": "T2",
+  "ids": [
+   "16c571e227f9fa56ea41",
+   "a2e4b2730c8b986a60d0",
+   "51f80353a29f73001307"
+  ],
+  "seconds": 39.0,
+  "passes": true,
+  "verdict": {
+   "through_line": "AI hackers can't crack Bitcoin's secure keys but can still steal crypto by exploiting other vulnerabilities in the industry.",
+   "clips": {
+    "clip_01": 4,
+    "clip_02": 4
+   },
+   "joins": {
+    "hook -> clip_01": {
+     "followable": true,
+     "why": "hook ends on uncracked Bitcoin keys; clip01 explains key-cracking difficulty and cost"
+    },
+    "clip_01 -> clip_02": {
+     "followable": true,
+     "why": "clip01 ends on safely holding BTC; clip02 contrasts by noting theft without cracking keys"
+    }
+   },
+   "flagged": [],
+   "backend": "xai:grok-4.20-0309-reasoning",
+   "measured": true,
+   "bar": "calibrated",
+   "floors": {
+    "clip": 3
+   },
+   "cached": false,
+   "replayed": false,
+   "error": null
+  }
+ }
+]

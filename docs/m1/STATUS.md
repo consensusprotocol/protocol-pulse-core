@@ -1,4 +1,39 @@
-FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used); build 205 (hand) ended EDITORIAL ABSTENTION at 02:17 ET, its opener passing every check; ingestion caught up (833 moments at 02:18 ET, 108 new since 01:41: a new Simply Bitcoin video among them) but the story builder still writes 0 stories, so the episode (attempt 14) waits; NOW, paid, stated before paying: step (1) again, the hook bar on six new openers (about $0.03), then a third hand choice (written 02:27 ET); the day $1.7873 of $5.00; the D20261209 ledger stays STOPPED (only the owner clears it)
+FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used); build 206, the owner's hand route (not counted toward the three), launches right after this commit (written 02:38 ET): Simply Bitcoin 16c571e2 -> What Bitcoin Did a2e4b273 -> Coin Bureau 51f80353 (39.0 s), reserve Simply Bitcoin 51c83944 -> TFTC 12e09f11 -> Coin Bureau 51f80353 (38.05 s), under --ceiling-usd 5.00 (room $3.15; the hand route's rule G needs $1.20); build 205 ended EDITORIAL ABSTENTION at 02:17 ET; the day $1.8539 of $5.00; the D20261209 ledger stays STOPPED (only the owner clears it)
+## BUILD 206, THE OWNER'S HAND ROUTE, CHOSEN AGAIN FROM WHAT 205 TAUGHT (written 02:38 ET)
+- WHY: the owner's order of 10 Dec 07:43 ET, as carried at 07:50 ET: 'choose again from what the refusals taught, as long
+  as the spend rule allows'. Build 205's opener held, but its supports failed. Tonight's fresh material (02:18 ET) brings
+  a new Simply Bitcoin video, whose openers pass the hook bar AND step A plainly.
+- THE MAIN: Simply Bitcoin 16c571e2 -> What Bitcoin Did a2e4b273 -> Coin Bureau 51f80353, 39.0 s of clips, three channels.
+  - The opener: 'AI hackers are breaking into more government systems every day, and yet nobody has cracked a single
+    Bitcoin key.' It passed the hook bar at 3/5/4 and step A plainly.
+  - What Bitcoin Did a2e4b273: at $20 million to crack a key, a holder of 10 bitcoin is fine.
+  - Coin Bureau 51f80353: AI need not crack the cryptography; the code around it is vulnerable.
+  - Both supports pass every per-clip check on record.
+  - THE BLIND VERDICT, paid first: PASSES 4/4, both joins followable: 'AI hackers can't crack Bitcoin's secure keys but
+    can still steal crypto by exploiting other vulnerabilities in the industry.'
+  - Title 'The weak spot is code, not Bitcoin's keys' (the first title opened on a possessive, which the house style
+    refuses).
+- THE RESERVE: Simply Bitcoin 51c83944 ('Bitcoin's curve hasn't been broken, but the pressure to replace it has never
+  been higher.'; hook 3/5/4, step A plainly) -> TFTC 12e09f11 ('broken' to a cryptographer is not cracked) -> Coin Bureau
+  51f80353, 38.05 s.
+  - Its blind verdict, paid first, PASSES 4/3 with both joins followable.
+  - With Bitcoin Magazine ad6d6681 as clip 2 it had flagged a join, so ad6d6681 is an alternate.
+- PAID FIRST (02:27-02:37 ET, $0.0667):
+  - the hook bar on six new openers ($0.0282);
+  - step A on two ($0.0197);
+  - four blind verdicts ($0.0188).
+  The blind-verdict tool had read the pool at a fixed 48 h; fixed to the run's own window (pp-m1 53c5e606b). It had
+  stopped before its call, so nothing was paid.
+- Records: docs/m1/hand_20261211/b206/ (the choices with every alternate, rejection and the evidence per cut).
+- THE MONEY: --ceiling-usd 5.00. The day is at $1.8539, room $3.15; the hand route's rule G needs $1.20. Attempt 14 runs
+  only with rule G's $2.45 left and fresh stories (still none at 02:24 ET).
+- THE LAUNCH: cd /home/ultron/worktrees/pp-m1 && python3 -B m1/launch.py hand --build-no 206 --manifest
+  /home/ultron/pp_m1_out/inputs/hand_20261211/MANIFEST_HAND_206_main.json --reserve
+  /home/ultron/pp_m1_out/inputs/hand_20261211/MANIFEST_HAND_206_reserve.json --window-h 72 --deadline-s 10800
+  --ceiling-usd 5.00 --owner-order "PBX 10 Dec 2026 07:43 ET: Deliver me a video with this new route you're
+  describing. Regarding the 186 lineup crossed stories that automation can't: go ahead and allow it, whatever
+  discernment and your best judgment." --telegram
+
 ## THE NEXT HAND CHOICE (written 02:27 ET)
 - THE POOL (free, 02:18 ET, inputs/hand_20261211/pool_72_0218.json): 833 moments, 108 new since 01:41 ET, 100 cuts free
   to open. Among them is Simply Bitcoin's new video loGLtYfcR9Y (9.3 h; its channel's crop passes 3 of 3 on record).

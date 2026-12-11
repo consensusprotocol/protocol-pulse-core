@@ -1,0 +1,70 @@
+[
+ {
+  "n": 1,
+  "cut": "16c571e227f9fa56ea41",
+  "text": "AI hackers are breaking into more government systems every day, and yet nobody has cracked a single Bitcoin key.",
+  "channel": "Simply Bitcoin",
+  "fails": [],
+  "decision": "PASS (plain)",
+  "why": null,
+  "outside_referents": [],
+  "outside_conditions": [],
+  "verdict": {
+   "label": "16c571e227f9fa56ea41",
+   "speaker_changes_inside": "no",
+   "view": "own_sincere",
+   "referents": [],
+   "conditions": [],
+   "retraction": "none",
+   "time_ok": "yes",
+   "proposition": "AI hackers are breaking into more government systems every day, and yet nobody has cracked a single Bitcoin key.",
+   "certainty": "speculative",
+   "speaker_is": "host",
+   "speaker_evidence": "This is Truth Block. I'm Hurley.",
+   "backend": "xai:grok-4.20-0309-reasoning",
+   "replayed": false,
+   "speaker_verified": false
+  },
+  "usd": 0.011317
+ },
+ {
+  "n": 2,
+  "cut": "51c83944545518dcba2c",
+  "text": "Bitcoin's curve hasn't been broken, but the pressure to replace it has never been higher.",
+  "channel": "Simply Bitcoin",
+  "fails": [],
+  "decision": "PASS (plain)",
+  "why": null,
+  "outside_referents": [],
+  "outside_conditions": [],
+  "verdict": {
+   "label": "51c83944545518dcba2c",
+   "speaker_changes_inside": "no",
+   "view": "own_sincere",
+   "referents": [
+    {
+     "word": "it",
+     "refers_to": "Bitcoin's curve",
+     "inside": true,
+     "changes_assertion": "yes"
+    }
+   ],
+   "conditions": [
+    {
+     "text": "up to the present",
+     "inside": true
+    }
+   ],
+   "retraction": "none",
+   "time_ok": "yes",
+   "proposition": "Bitcoin's curve has not been broken, but the pressure to replace it has never been higher.",
+   "certainty": "certain",
+   "speaker_is": "host",
+   "speaker_evidence": "Let me know what you think in the comments. And if you're not subscribed to Simply Bitcoin yet, now is the time because this fight is just getting started.",
+   "backend": "xai:grok-4.20-0309-reasoning",
+   "replayed": false,
+   "speaker_verified": false
+  },
+  "usd": 0.008431
+ }
+]

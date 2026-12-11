@@ -1,0 +1,39 @@
+[
+ {
+  "candidate": "RESERVE2",
+  "ids": [
+   "51c83944545518dcba2c",
+   "12e09f114d6c0e09fe10",
+   "51f80353a29f73001307"
+  ],
+  "seconds": 38.05,
+  "passes": true,
+  "verdict": {
+   "through_line": "Bitcoin's curve faces pressure to be replaced amid claims it is broken, but such claims are misleading as it is not practically crackable and code vulnerabilities are a bigger threat.",
+   "clips": {
+    "clip_01": 4,
+    "clip_02": 3
+   },
+   "joins": {
+    "hook -> clip_01": {
+     "followable": true,
+     "why": "directly clarifies what 'broken' means for the curve"
+    },
+    "clip_01 -> clip_02": {
+     "followable": true,
+     "why": "builds on not cracking crypto by saying cracking isn't even needed due to code issues"
+    }
+   },
+   "flagged": [],
+   "backend": "xai:grok-4.20-0309-reasoning",
+   "measured": true,
+   "bar": "calibrated",
+   "floors": {
+    "clip": 3
+   },
+   "cached": false,
+   "replayed": false,
+   "error": null
+  }
+ }
+]

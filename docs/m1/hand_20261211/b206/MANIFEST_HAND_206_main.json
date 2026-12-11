@@ -1,0 +1,107 @@
+{
+ "schema": "pp.m1.manifest/1",
+ "story": {
+  "id": "S-4bf4c777e20a485fb6b9-1",
+  "headline": "Bitcoin cryptography under AI and quantum threat",
+  "why": "THE POINT (one clear current point): AI breaks into other systems every day, yet nobody has cracked a Bitcoin key: cracking one would cost a fortune, so the money is stolen through vulnerable code instead. ORDER: Simply Bitcoin 16c571e2 opens with the speaker's own claim (AI hacks government systems; no Bitcoin key cracked); What Bitcoin Did a2e4b273 ADDS why the keys hold (each bit doubles the work; at $20 million an attack, a holder of 10 bitcoin is fine); Coin Bureau 51f80353 ADDS where the danger really is (AI need not crack the cryptography: the code around it is vulnerable, a lesson learned almost daily). Three channels, 39.0 s of clips. ALTERNATES (other moments): opener: Simply Bitcoin 51c83944 (the curve unbroken, the pressure to replace it high), 6a88cc67 (nine developers made post-quantum signatures their priority); clip 1: TFTC 12e09f11 ('broken' to a cryptographer is not cracked), What Bitcoin Did ddaefc12 (building signatures on the hashing Bitcoin already trusts); clip 2: Bitcoin Magazine ad6d6681 (banks and brokerages are the vulnerable side), Anthony Pompliano 6e3db249 (Bitcoin is just as secure). WHAT BUILD 205 TAUGHT: Swan 2ad87158 passes every opener check but its supports fail (TFTC 7a8ea45f RETRACTION after it; the new Altcoin Daily cuts and TFTC 49891e12 not CUTTABLE; clips off its point rated under 3); the new Simply Bitcoin video gives an opener that passes the hook bar AND step A plainly. REJECTED: Simply Bitcoin 6e06a8c9 (the hook bar 2/3/4), Digital Asset News 9f24bc45 (2/4/3), Altcoin Daily 8e16c30f (step A: hypothetical); every Simply Bitcoin support (one clip a channel: the opener is Simply Bitcoin). RULING B: each alternate alone keeps 36.7 s of clips (Pompliano 6e3db249 as the reserve's clip 2 would not: listed last); the closing lines have 19-20 words, so each lands 60-70 s with any single alternate. EVIDENCE PER CUT (records only): Simply Bitcoin 16c571e2 (new tonight, video loGLtYfcR9Y published 10 Dec 21:58 ET; its channel's crop passes 3 of 3 on record): the hook bar 3/5/4 PASSES; step A alone PASSES plainly (no ruling needed, 02:31 ET). Simply Bitcoin 51c83944 (same video): hook 3/5/4, step A alone PASSES plainly. 6a88cc67: hook 3/5/4, step A not asked. What Bitcoin Did a2e4b273: step A alone PASS on record, after Coin Bureau 51f80353 PASS, after Swan 2ad87158 PASS (build 205); CUTTABLE, out edge, exclusion, visual PASS. Coin Bureau 51f80353: step A alone PASS (16 times), after Swan b281a3dc and Bankless 365a9543 PASS; every per-clip check PASS. TFTC 12e09f11, What Bitcoin Did ddaefc12 (step A alone PASS, CUTTABLE PASS), Bitcoin Magazine ad6d6681, Anthony Pompliano 6e3db249: free in their role, no other record. THE BLIND VERDICT, PAID FIRST (02:32 ET, $0.0053, the seal's own call): 16c571e2 -> a2e4b273 -> 51f80353 PASSES, 4/4, both joins followable: 'AI hackers can't crack Bitcoin's secure keys but can still steal crypto by exploiting other vulnerabilities in the industry.'"
+ },
+ "editor": {
+  "by": "hand: the pipeline_pp_m1 session, 11 Dec (Claude Opus 5.5, the owner's editor by hand under the owner's order of 10 Dec 07:43 ET and the execution owner's order of 11 Dec 01:05 ET)",
+  "vendor": "anthropic",
+  "family": "claude"
+ },
+ "slots": [
+  {
+   "role": "hook",
+   "pick": {
+    "moment_id": "b5fd3a19889a31610c48",
+    "k": [
+     1,
+     1
+    ],
+    "text": "AI hackers are breaking into more government systems every day, and yet nobody has cracked a single Bitcoin key.",
+    "channel": "Simply Bitcoin"
+   },
+   "alternates": [
+    {
+     "moment_id": "51c83944545518dcba2c",
+     "text": "Bitcoin's curve hasn't been broken, but the pressure to replace it has never been higher.",
+     "channel": "Simply Bitcoin"
+    },
+    {
+     "moment_id": "6a88cc67fae01799f045",
+     "text": "On December 3rd, nine of Bitcoin's most respected developers made post -Quantum signatures their top priority.",
+     "channel": "Simply Bitcoin"
+    }
+   ]
+  },
+  {
+   "role": "clip",
+   "pick": {
+    "moment_id": "0179ffcb787a1e76c913",
+    "k": [
+     13,
+     15
+    ],
+    "text": "Each bit is a doubling, right? For those who aren't math, people, like, it is, each bit is an appreciable amount of security you are gaining if you're dealing with someone with a bunch of resources. But if it costs $20 million to run the attack to crack your key, then you can hold 10 Bitcoin in your address and you're fine, right?",
+    "channel": "What Bitcoin Did"
+   },
+   "alternates": [
+    {
+     "moment_id": "8ded22aca559aed7c52d",
+     "k": [
+      8,
+      12
+     ],
+     "text": "Bruce Schneier, a very famous living cryptographer who personally hates Bitcoin for some reason. He said, oh, P256 is broken. But when a cryptographer says broken, it just means the security assumption that we had is degraded. It doesn't mean it's cracked. It doesn't mean you and your iPhone can crack it.",
+     "channel": "TFTC"
+    },
+    {
+     "moment_id": "29284b901942ca9db200",
+     "k": [
+      12,
+      14
+     ],
+     "text": "Bitcoin already relies on two things. Elliptic curve cryptography and hashing because of the proof of work. So the idea is, could you collapse the security assumptions instead of doing things like lattices and bringing a whole new baggage of cryptographic assumptions, could you just rely on the cryptographic assumptions of SHA -256 or whatever and use that for your signing scheme as well?",
+     "channel": "What Bitcoin Did"
+    }
+   ]
+  },
+  {
+   "role": "clip",
+   "pick": {
+    "moment_id": "51f80353a29f73001307",
+    "text": "AI doesn't need to crack Bitcoin's cryptography to steal billions of dollars worth of crypto, because there's plenty of vulnerable code out there already. A lesson the crypto industry keeps learning on an almost daily basis.",
+    "channel": "Coin Bureau"
+   },
+   "alternates": [
+    {
+     "moment_id": "60c34ede5b7877629c5c",
+     "k": [
+      10,
+      12
+     ],
+     "text": "You know, it's going to happen when your bank account is hacked, when your brokerage account is hacked. And so we're really looking at a place where the entire financial system is vulnerable. And Bitcoin on the other side of this is going to be the only instrument of digital value that's hardened enough to be depended on.",
+     "channel": "Bitcoin Magazine"
+    },
+    {
+     "moment_id": "b6375245bc3348ca4f1b",
+     "k": [
+      12,
+      16
+     ],
+     "text": "The only difference is the price. Bitcoin is just as secure. It is just as popular in terms of holders. It is just as successful. It continues to produce block after block after block of transactions.",
+     "channel": "Anthony Pompliano"
+    }
+   ]
+  }
+ ],
+ "bridges": {},
+ "closing": [
+  "Bitcoin's keys hold because cracking one costs a fortune, so the danger to watch is weak code elsewhere in crypto.",
+  "Nobody needs to fear for their keys when the cheaper path for any thief runs through badly written software.",
+  "Breaking a Bitcoin key is a costly long shot, while sloppy code elsewhere keeps paying thieves almost every day."
+ ],
+ "title": "The weak spot is code, not Bitcoin's keys",
+ "caption": "ai keeps breaking into other systems, yet nobody has cracked a bitcoin key. cracking one costs a fortune, so thieves hit weak code."
+}
