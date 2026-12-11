@@ -169,6 +169,25 @@ BLOCKED: BUILT AND RUNNING: the banker (tmux pipeline_pp_bank; today down to the
 - The writer's titles: "An Optional Quantum Upgrade for Bitcoin" / "Bitcoin Quantum Protection Without Forced Upgrades". Not used for 211b: build 211's approved title and
   caption stay.
 
+## R4, THE EXECUTION OWNER'S DECISIONS OF 15:40 ET: UNDER WAY (written 16:05 ET)
+- 1-3 (chin 0.5; headroom 0.5 clamped to 0.25 under a frame graphic; no window that slices any graphic or caption;
+  two-panel calls stacked, 3+ panels a grid on the brand background, screens unchanged): the renderer side, in
+  /home/ultron/worktrees/pp-m1-release-r4 (branch m1-release-r4), being built now. It also renders the window the
+  pin carries, and the CPU byte comparison of the 16:9 against today's renderer on the CNBC banner clip.
+- 4 (the visual check shown the tight window; its record names the window; the bank's ruling-93 refusals re-asked
+  only where a window exists): the builder side, in /home/ultron/worktrees/pp-m1-r4-visual (branch pp-m1-r4-visual
+  from pp-m1 b7329b8ee), being built now, offline with stubs. pp-m1 itself stays clean for the banker and tonight's
+  launch.
+- 5 (landing): THE APPROVED-TAG GUARD is in pp-m1 (a72da99b2; tests 5; mutations 35 of 35, the guard's 2 included).
+  - FOUND: origin holds NO m1-release branch at all (git ls-remote, 15:45 ET). Since 2 Dec the launcher has read the
+    release's committed local head (head_committed), not origin.
+  - So the guard is inert until the approval tag exists. Once the local annotated tag m1-release-r4-approved-20261211
+    exists, the release head must be its commit or the rollback tag's (m1-release-pre-r4-20261211, made at landing at
+    today's f43d09c6c). Any other head is refused, and a lightweight tag is no approval.
+  - The real release passes it today as before.
+- Landing happens only when (a), (b) and (c) hold, both halves are merged and tests/m1 and the lock suites pass. If
+  that is not done by 20:30 ET, tonight runs without R4 and nothing is half-landed: line 1 will say which.
+
 ## THE SHORT LIST'S CLIPS, BANKED BY HAND (15:13-15:21 ET, screen_20261211T201331Z, $0.0750); THE POOL AT 15:19 ET
 - 1 BANKED: CoinTelegraph cb196074, as an opener (it opens the 24 h short list's line-ups #3 and #4).
 - 6 REFUSED, each with its own reason on record:
