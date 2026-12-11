@@ -56,8 +56,13 @@ FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used);
 - THE MONEY:
   - nothing more on the capped ledger (no voice: no closing line);
   - the day $3.0693 of $5.00, room $1.9307;
-  - the hand route's builds 207-211 cost $0.2314;
-  - the bank $0.6310; the pair checks $0.3348.
+  - the ledger went from $2.0591 (03:14 ET, before the bank) to $3.0693: $1.0102 for the bank, the pair
+    checks and builds 207-211 together;
+  - from each run's own record: builds 207-211 $0.2314, the bank's five runs $0.6310; the pair checks are the rest
+    ($0.1478);
+  - CORRECTION (written 08:16 ET): the $0.3348 first written here for the pair checks was my sum, and it was wrong.
+    Some pair-check costs stated earlier (the main line-up's blind verdict "$0.1003", its step A "$0.0337") were ledger
+    differences taken while bank run 3 was spending at the same time. They include run 3's spend.
 - EPISODE ATTEMPT 14 (the order of 06:20 ET: "with stories back, state ... whether the episode mode (attempt 14) can run
   today under rule G or runs right after 21:10 ET"):
   - Stories are NOT back: no cut of the pool reads through 06:30 ET sits in any story. The story builder still waits
