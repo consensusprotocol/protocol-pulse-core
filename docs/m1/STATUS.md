@@ -1,4 +1,4 @@
-FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used); the HAND ROUTE (NOT counted toward the three) DELIVERED build 211 for the owner's review at 08:15 ET (Telegram 70710-70718); after it: the episode reads the bank, Resolution D implemented (tests, mutations); no new video and no story at 08:16 ET (episode attempt 14 cannot run today under rule G; it runs right after 21:10 ET if stories are back); the day $3.0693 of $5.00; the D20261209 ledger stays STOPPED (only the owner clears it)
+FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used); the hand route DELIVERED build 211 for the owner's review (NOT counted; Telegram 70710-70718); STORIES ARE BACK (since 03:50 ET): the episode mode lists 0 / 112 / 236 / 15152 line-ups at 12 / 24 / 48 / 72 h (08:49 ET); my 06:30 and 08:16 ET 'no story' came from my own pool reader's id bug (fixed); attempt 14 runs right after 21:10 ET on the new spend day; the day $3.0693 of $5.00; the D20261209 ledger stays STOPPED (only the owner clears it)
 ## HANDOFF NOW (updated 06:05 ET 11 Dec; read this first. The full HANDOFF of 02:53 ET is further down)
 - THE ORDER IN FORCE: the execution owner's of 11 Dec 03:00 ET. Change how we spend, never what checks decide.
   - Items 3 and 4 are done.
@@ -32,6 +32,46 @@ FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used);
   `launch.py start` does not rewrite the shim; a launch does.
 - MONEY: the day D20261210 stands at $2.8242 of $5.00. Keep $1.20 for a seal and its render (rule G). The D20261209
   ledger stays STOPPED: the owner's step only.
+
+## STORIES: WHY MY STATUS SAID NONE, AND THE EPISODE'S LINE-UPS NOW (the execution owner's order of 08:40 ET, item 1; written 08:49 ET)
+- MY STATUS WAS WRONG. Stories are back since 03:50 ET:
+  - the owner's "do main key" (03:07 ET); pulse_intel bd47421, the HEIMDALL_API_KEY by name;
+  - its files at /home/ultron/pulse_intel/stories/2026-12-11/stories_*.json, one every 15 min, each a 12 h window
+    grouped again, so many files hold 0-2 stories.
+  My "no cut in any story" (06:30 and 08:16 ET) came from MY OWN free pool reader
+  (docs/m1/hand_20261210/pool_now.py), not from the stories.
+- THE CAUSE, MEASURED (read-only on pulse_intel; pp-m1's readers):
+  - The stories name each moment by the LEDGER's id: pulse_intel reads the ingest's moment_ledger.jsonl.
+  - The m1 pool gives every moment its OWN id (ledger_build re-anchors it: moments.moment_id over the word record's
+    span) and keeps the ledger's as mined.ledger_moment_id. Of 801 pool moments, 0 have the same id as their ledger
+    row.
+  - My pool reader compared the two kinds of id directly: 76 story moments of 10-11 Dec, 0 found.
+  - THE EPISODE'S OWN ENUMERATOR (m1/lineups.py) already mapped them (package.in_pool_ids, as builds 41-57 taught),
+    but WITHOUT the ledger build's duplicates_of: 28 of the 76 mapped, 31 with it.
+  - FIXED (pp-m1 2e0ad2237): lineups.load_stories maps with the aliases, and my pool reader uses it. Tests: 3 more in
+    tests/m1/test_m1_lineups.py. Both mutations killed. tests/m1: 363 pass.
+  - Nothing in pp-m1's reader is pinned to an old story file. It reads every stories_*.json one folder down whose
+    generated_at is inside the window, newest first, a story id keeping its newest version.
+- WHAT IS NOT pp-m1's (for the execution owner to order its session): the WORD PASS (the integrator's word-pass worker;
+  its rows at /home/ultron/protocol_pulse/data/editorial/moments/word_pass.jsonl) REFUSES WHOLE VIDEOS with
+  "acquisition: AcquisitionError: audio download failed". That is the same YouTube refusal of the cookie session (403
+  since about 03:15 ET).
+  - Bankless h2Aq8jsx0ak (published 11:30Z today; 50 ledger rows, 0 sentence-ready); Kitco WsA16GKA-TI.
+  - ledger_build never re-works a refused row. So today's new videos never reach the m1 pool: 35 of the 76 story
+    moments sit on such videos. That is also why my 30-minute pool checks saw no new video.
+  - pp-m1's own downloader retries without cookies (c629cc672, 3f9534b46); the word pass calls its own.
+  - The rest of the 76: 10 are no ledger row in this 72 h window; 3 do not re-anchor.
+  - pulse_intel's output is in the documented shape, and its ids are the ledger's, as they should be.
+- THE EPISODE MODE'S LINE-UPS RIGHT NOW: its own command (m1/lineups.py --story-hours W --top 0 --json ... --delivered
+  <8 pins>, PP_WINDOW_H=W), on 2e0ad2237, 08:40-08:43 ET. Logs in docs/m1/stories_20261211/.
+  - 12 h: 0 line-ups; 16 pool moments; 14 stories.
+  - 24 h: 112 line-ups, 12 cross-story; 131 moments; 14 stories.
+  - 48 h: 236 line-ups, 104 cross-story; 402 moments; 26 stories.
+  - 72 h: 15152 line-ups, 800 cross-story; 801 moments; 73 stories.
+- THE COOKIES (item 3): no copy of the cookie file is left in my scratchpad or in /tmp (checked 08:42 ET).
+  - Each copy I made for a download test (04:40, 04:43, 05:17, 07:21 ET) was a private 600-mode file, removed by the
+    same command. The copy at 07:21 is the one the order names.
+  - Never again: tests use the run's shim or a no-cookie call.
 
 ## AFTER BUILD 211 (written 08:25 ET)
 - THE EPISODE READS THE BANK (the order of 06:20 ET; pp-m1 30cffbefd):
