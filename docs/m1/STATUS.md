@@ -1,4 +1,4 @@
-FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used); the owner's rulings A, B, C of 11 Dec 00:55 ET landed and proven; FRESH MATERIAL since 01:40 ET (7 new moments, one Altcoin Daily video published 18:49 ET 10 Dec; ingestion catching up: 1,869 ledger rows against 1,331 at 01:09 ET); step (1) of the order, the hook bar on the fresh openers (cents), next, stated here before paying (written 01:41 ET); the day $1.4221 of $5.00; the D20261209 ledger stays STOPPED (only the owner clears it)
+FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used); the owner's rulings A, B, C of 11 Dec 00:55 ET landed and proven; fresh material since 01:40 ET (one Altcoin Daily video); step (1) done: the hook bar passed Altcoin Daily 8e16c30f (4/5/3), 2 others failed ($0.0155); NOW, paid, stated before paying: step A asked alone on 8e16c30f first (one call, about a cent), then the hand route's choice (written 01:51 ET); the day $1.4375 of $5.00; the D20261209 ledger stays STOPPED (only the owner clears it)
 ## THE EXECUTION OWNER'S ORDER OF 11 Dec 01:05 ET: THE OWNER'S RULINGS A, B, C, LANDED AND PROVEN (written 01:32 ET)
 - The owner's words and each ruling as implemented, with the proof: docs/m1/OWNER_RULES_2026-12-11.md.
 - B (pp-m1 0593800ea): a line-up under 36.7 s of clips is too short.
@@ -30,6 +30,13 @@ FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used);
   ingestion is catching up and more moments are likely. A full pool read (free) runs now. STEP (1), PAID NEXT, stated
   before paying: the hook bar (hooks_first.py, the seal's own call and bar, at the 72 h window) on the new moments'
   free openers, about $0.005 each, under the day's $5.00 cap.
+- STEP (1) DONE (01:49-01:50 ET, $0.0155; inputs/hand_20261211/hooks_fresh_a.json): the hook bar on the fresh
+  openers: Altcoin Daily 8e16c30f "If I want to destroy Bitcoin, I would just fund infinite developers who are very
+  talented and tell them to make it better." 4/5/3 PASSES; 5aaaa137 ("... He says that the fear has gone further than
+  the facts.") 3/2/4 and 1f90addd ("My perspective on the matter ...") 2/2/3 fail.
+- NOW (01:51 ET), PAID, stated before paying: step A asked alone, fresh, on 8e16c30f (m1/tools/step_a_opener.py, one
+  call, about $0.012): the seal's first question of an opener, asked first because the line is ironic and
+  conditional. Then the hand route's choice (step (2)), stated here before its launch.
 - WHEN FRESH MATERIAL ARRIVES, in the order's order, each stated here before paying: (1) the hook bar on fresh openers
   (cents), (2) the hand route by the build 186 route on a line-up I believe in, (3) the episode mode, attempt 14 of 15,
   only with rule G's room.
