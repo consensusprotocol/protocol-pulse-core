@@ -92,6 +92,27 @@ class TheBankRoute(unittest.TestCase):
         self.assertEqual(self.renders[0]["label"], ML.EPISODE_LABEL.format(n=1))      # the episode's own label
         self.assertEqual(len(self.screens), 1)                                        # the pair checks: one screen
 
+    def test_r6_every_stage_of_the_run_is_on_its_clock(self):
+        self.bank(self.full_bank())
+        self.seal_results = [("SEALED", "seal")]
+        self.render_results = [dict(self.OK)]
+        fake, ep = self.run_ep({24: T.enum("S-bank", IDS)}, {})
+        self.assertTrue({"enumeration", "screen", "words", "seal"} <= set(ep["stage_minutes"]), ep["stage_minutes"])
+        self.assertEqual([c["window_h"] for c in ep["clock"] if c["stage"] == "enumeration"], [12, 24])
+        self.assertNotIn("editor", ep["stage_minutes"])                  # the bank route asks no editor
+
+    def test_r6_the_render_the_gates_and_telegram_from_the_runs_own_records(self):
+        rd = "/home/ultron/protocol_pulse/runs/pinned_test"
+        out = ML.run_dir_outside(self.p, rd)
+        os.makedirs(out)
+        with open(os.path.join(out, "status.json"), "w") as f:
+            json.dump({"stages": [{"name": "render", "seconds": 600}, {"name": "gates", "seconds": 840},
+                                  {"name": "verify", "seconds": 480}]}, f)
+        ep = {"clock": [{"stage": "seal", "seconds": 300}, {"stage": "seal", "seconds": 60}], "run_dir": rd}
+        rec = {"stages": {"render": {"seconds": 2880.0}, "delivery": {"seconds": 18.0}}}
+        self.assertEqual(ML.stage_minutes(ep, rec, self.p),
+                         {"seal": 6.0, "render": 26.0, "gates": 22.0, "Telegram": 0.3})
+
     def test_one_support_the_bank_does_not_hold_is_not_the_banks_the_walk_as_before(self):
         e = self.full_bank()
         e.pop("bt_1")

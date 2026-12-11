@@ -690,6 +690,40 @@ def _infra(ep, stage, why, preserved, resume):
     ep.update(outcome=EP.INFRA, stage=stage, why=why, preserved=preserved, resume=resume)
 
 
+def _add(ep, stage, seconds, **info):
+    """R6 (the execution owner, 11 Dec 2026 12:55 ET, the three-hour clock): one stage's elapsed seconds on the
+    episode's own record."""
+    if seconds is not None:
+        ep.setdefault("clock", []).append(dict({"stage": stage, "seconds": round(float(seconds), 1)}, **info))
+
+
+def stage_minutes(ep, record, p):
+    """R6: the episode's elapsed minutes by stage: its own clock (the enumeration, the screen with the pair checks it
+    asks, our words, the editor, the seal) and the render's own records (the render to its last frame, the gates and
+    verify from the run's status.json, the Telegram delivery) -> {stage: minutes}."""
+    out = {}
+    for c in ep.get("clock") or []:
+        out[c["stage"]] = out.get(c["stage"], 0.0) + float(c["seconds"])
+    st = (record or {}).get("stages") or {}
+    gates = None
+    rd = ep.get("run_dir") or next((r.get("run_dir") for r in reversed(ep.get("renders") or []) if r.get("run_dir")),
+                                   None)
+    if rd and p:
+        try:
+            with open(os.path.join(run_dir_outside(p, rd), "status.json")) as f:
+                ss = {x["name"]: float(x.get("seconds") or 0) for x in json.load(f).get("stages") or []}
+            gates = ss.get("gates", 0.0) + ss.get("verify", 0.0)
+        except (OSError, ValueError, TypeError, KeyError):
+            gates = None
+    if (st.get("render") or {}).get("seconds") is not None:
+        out["render"] = float(st["render"]["seconds"]) - (gates or 0.0)
+        if gates is not None:
+            out["gates"] = gates
+    if (st.get("delivery") or {}).get("seconds") is not None:
+        out["Telegram"] = float(st["delivery"]["seconds"])
+    return {k: round(v / 60.0, 1) for k, v in out.items()}
+
+
 def _ep_save(ep):
     if ep.get("dir") and os.path.isdir(ep["dir"]):
         EP.write(os.path.join(ep["dir"], "EPISODE.json"), {k: v for k, v in ep.items() if k != "record"})
@@ -697,6 +731,7 @@ def _ep_save(ep):
 
 def _ep_finish(o, ep, d):
     """The episode's launch ends: its record saved, the launch record written as lean_ops.finish writes it."""
+    ep["stage_minutes"] = stage_minutes(ep, ep.get("record"), getattr(o, "p", None))    # R6
     if not o.dry:
         _ep_save(ep)
     rec = ep.get("record")
@@ -837,6 +872,7 @@ def launch_episode(o, build_no, deadline_s, t0=None, episode_no=None, windows=EP
             break
         EP.write(exf, dict(refused, survivors=[finals[json.dumps(k_)] for k_ in survivors]))   # D: the editor's
         #   one call on what survived the screen, as screened (a filler-completed line-up included)
+        t_e = o.clock()
         for tries in (1, 2):                              # a call with no answer is asked once more
             left = min(sh_["build_at"] - o.clock(), 900)
             rc = o.do(["timeout", "--signal=TERM", "--kill-after=10", f"{max(1, int(left))}", "python3", "-B",
@@ -846,6 +882,7 @@ def launch_episode(o, build_no, deadline_s, t0=None, episode_no=None, windows=EP
                       what=f"the editor at {w:g} h (one model call)")
             if rc != 3:
                 break
+        _add(ep, "editor", o.clock() - t_e, window_h=w)
         wrec["editor_exit"] = rc
         try:
             with open(cj) as f:
@@ -914,6 +951,7 @@ def launch_episode(o, build_no, deadline_s, t0=None, episode_no=None, windows=EP
                 seals += 1
                 bid = base_id if seals == 1 else f"{base_id}-s{seals}"
                 rc, d, secs = seal_stage(o, p, build_no, bid, man, sh_, env, delivered=pins)
+                _add(ep, "seal", secs, window_h=w)
                 res = EP.seal_result(d)
                 kind = EP.classify_seal(res)
                 ep["seals"].append({"build_id": bid, "window_h": w, "choice": k, "manifest": man, "exit": rc,
@@ -992,10 +1030,12 @@ def _lineups_at(o, ep, ep_dir, w, env, sh_, pins):
     done = ep.setdefault("lineups_exit", {})
     if f"{w:g}" not in done:
         left = sh_["build_at"] - o.clock()
+        t0 = o.clock()
         done[f"{w:g}"] = o.do(["timeout", "--signal=TERM", "--kill-after=10", f"{max(1, int(left))}", "python3", "-B",
                                "-u", "m1/lineups.py", "--story-hours", f"{w:g}", "--top", "0", "--json", lj,
                                "--delivered", *pins], env=env, timeout=left,
                               log=os.path.join(ep_dir, f"lineups_w{w:g}.log"), what=f"the line-ups at {w:g} h (free)")
+        _add(ep, "enumeration", o.clock() - t0, window_h=w)
     rc = done[f"{w:g}"]
     if rc != 0 or o.dry:
         return lj, None, rc
@@ -1032,11 +1072,12 @@ def _bank_words(o, ep, w, k, final, blu, env, sh_):
     sj = os.path.join(ep["dir"], f"words_w{w:g}_{k}.segs.json")
     wj = os.path.join(ep["dir"], f"words_w{w:g}_{k}.json")
     EP.write(sj, segs)
-    left = min(sh_["build_at"] - o.clock(), 900)
+    left, t_w = min(sh_["build_at"] - o.clock(), 900), o.clock()
     rc = o.do(["timeout", "--signal=TERM", "--kill-after=10", f"{max(1, int(left))}", "python3", "-B", "m1/writer.py",
                "--segs", sj, "--headline", str(final.get("headline") or ""), "--out", wj, "--deadline-at",
                f"{sh_['build_at']:.0f}", "--cuts", ",".join(s_["pick"] for s_ in final["slots"])], env=env,
               timeout=left, log=wj[:-5] + ".log", what=f"our own words for {k} at {w:g} h (m1/writer.py: R3)")
+    _add(ep, "words", o.clock() - t_w, window_h=w, choice=k)
     try:
         with open(wj) as f:
             got = json.load(f)
@@ -1148,6 +1189,7 @@ def _bank_route(o, ep, p, build_no, base_id, record, sh_, pins, refused, windows
                 n = len(ep["seals"]) + 1
                 bid = base_id if n == 1 else f"{base_id}-s{n}"
                 rc, d, secs = seal_stage(o, p, build_no, bid, man, sh_, env, delivered=pins)
+                _add(ep, "seal", secs, window_h=w)
                 res = EP.seal_result(d)
                 kind = EP.classify_seal(res)
                 ep["seals"].append({"build_id": bid, "window_h": w, "choice": k, "manifest": man, "exit": rc,
@@ -1373,6 +1415,7 @@ def _screen_choice(o, ep, p, build_no, base_id, w, k, choice, lj, lu, env, sh_, 
         for attempt in (1, 2):
             rc, d, secs = seal_stage(o, p, build_no, f"{base_id}-scr{n}{'' if attempt == 1 else 'b'}", man, sh_, env,
                                      delivered=pins, screen=True)
+            _add(ep, "screen", secs, window_h=w, choice=k)
             try:
                 with open(os.path.join(d, "SCREEN.json")) as f:
                     scr = json.load(f)

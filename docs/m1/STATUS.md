@@ -1,4 +1,11 @@
 BLOCKED: attempt 14 (right after 21:10 ET) runs ONLY on the new bank-first route (the execution owner, 13:00 ET), which is being built: R1 the banker committed (685632e44), R2 bank-first and R3 our words in tests, R5 the chain written; if R1-R3 are not built and tested by 21:10 ET it is HELD; the word pass is repaired on Ultron (worker restarted 12:51 ET through its own yt-dlp shim, 223 refused rows re-queued: 218 sentence-ready rows since, 0 failed), but the episode's short list is still empty at 12/24 h (every line-up holds a refused clip); build 211 APPROVED by the owner (12:54 ET); acceptance 0 of 3, 13 of 30 attempts used; the day $3.2891 of $5.00
+<!-- BANKER:BEGIN (m1/tools/banker.py rewrites this section once an hour: the execution owner's order of 11 Dec 2026 12:55 ET, R1) -->
+## THE BANKER (R1: m1/tools/banker.py in tmux pipeline_pp_bank; this section written 13:44 ET)
+- THE MONEY, spend day D20261210: the bank $0.0000 of its $0.45, keeping $1.20 of the day's room (the rest of spend day D20261210 (to 21:10 ET 11 Dec): the execution owner's 11:15 and 12:45 ET orders, at most $0.45 for the bank, $1.20 of the room kept (granted at 11:15 ET: the bank's spend counts from then; runs 1-6b before it were the 03:00 ET order's)).
+- THE STOCK inside 48 h: 3 openers, 9 supports on 6 channels (target 4 / 12 / 6): SHORT: openers 3 of 4; supports 9 of 12.
+- THE LAST PASS (2026-12-11T18:24:28+00:00): banked 1, refused 3, unmeasured 0, not asked 1; $0.1963 (bank exit 0, restore exit 0)
+- Passes since the banker started: 1 (1 paid). Next pass about 13:44 ET.
+<!-- BANKER:END -->
 ## THE WORD PASS, REPAIRED ON ULTRON (the execution owner's order of 12:45 ET, with the owner's word; written 13:25 ET)
 - WHAT CHANGED IN PRODUCTION'S OPERATION (and nothing else):
   1. THE WORKER'S yt-dlp, BY PATH ONLY. The word-pass worker (production pipeline/word_pass_worker.py, tmux
@@ -62,6 +69,63 @@ BLOCKED: attempt 14 (right after 21:10 ET) runs ONLY on the new bank-first route
   2. The shared ~/.local/bin/yt-dlp 2026.08.19 on Python 3.10 has no JavaScript runtime. It also serves production's
      transcript_ingest cron, which hits the same refusals.
 
+## R6, THE THREE-HOUR CLOCK: WHERE BUILD 211's 48 MINUTES WENT, AND WHAT WOULD CUT THEM (free analysis; no change tonight; written 13:40 ET)
+- The render took 47.8 min (2867 s, 07:26:54-08:14:41 ET). The whole launch took 48.3 min.
+  - Times come from the run's own status.json, the render log ("Render time: 83s" / "97s"; gates "Elapsed: 229.8s" /
+    "208.4s") and the run folder's file times.
+- WHERE IT WENT:
+  - the credits card, drawn twice (16:9 6.4 min, then 9:16 6.5 min): 12.9 min;
+  - the gates: 14.4 min (16:9 3.8, 9:16 3.5, the paired G11/G14/G15/G20 2.3, G8 run again 1.2, G4 run again 2.0,
+    G16-G19 1.6);
+  - verify: 7.7 min (frame grabs and sheets, and about 26 vision calls made one after another);
+  - the rest:
+    - prepare 2.9 min;
+    - the two renders 3.1 min;
+    - source downloads 2.0 min (one after another);
+    - layout 1.3 min;
+    - transcripts 0.7 min;
+    - review 0.6 min;
+    - validate and cut 0.5 min;
+    - Telegram 0.3 min.
+- WHAT WOULD CUT IT:
+  1. The credits card, about 6.4-12.9 min:
+     - draw both formats at once (saves 6.4 min);
+     - reuse the card when the channels and sign-off are the same (saves 12.9 min on a resume);
+     - draw only what changes (the renderer blends about 8 full-frame layers a frame in PIL, about 2 s a frame).
+  2. About 330 single-frame grabs, each its own ffmpeg: about 7-9 min. Decode each file once and cache the frames;
+     drop the repeated runs (G10 grabs G8's frames; G8 and G4 run twice).
+  3. The verify stage's vision calls, one at a time: about 3.5-4 min if run in parallel and started while the gates run.
+  4. The two formats' gate runs, one after the other: about 2.5-3.5 min if run together.
+  5. Downloads in parallel, cached by video and window: about 1.3-2 min. Build 210 had already downloaded two of 211's
+     three windows, byte for byte.
+- A fresh render could take about 27-30 min, and a resume of the same pin about 20 min. Builds 186-189 took 2507-3051 s;
+  the credits card cost the same 12 min then.
+- FROM NOW, every run's STATUS entry gives its elapsed minutes by stage (the line-ups, the screen, the pair checks and
+  the words, the seal, the render, the gates, Telegram), read from its own records.
+
+## AN OUTSIDE CHECK OF R1-R3 (the owner's audit-first law): WHAT IT WOULD COST, BEFORE ANYTHING RUNS (written 13:40 ET)
+- R1-R3 are committed: 685632e44, c0eadc906, e5d5bd510 (with 75623b4e8 and 9dd19ab08). The m1/ diff is 1,393 lines
+  across 11 files, about 89 KB (about 22,000 tokens).
+- utils/cross_llm_audit.py as written:
+  - It sends each changed file WHOLE, line-numbered (up to 20 files), not the diff: about 375 KB, about 94,000-104,000
+    tokens a call with the law text.
+  - Each of its two cycles asks Gemini 2.5 Pro, GPT-4o and Grok 3 in parallel, then a synthesis.
+  - At list prices, about $0.17 + $0.30 + $0.41 + $0.05 a cycle: ABOUT $1.80-2.00 FOR BOTH CYCLES. Sending only the
+    diff, about $0.50.
+  - GPT-4o's 128k and Grok 3's 131k context leave little room at 104k: an answer could be cut short.
+- WHICH LEDGER: none of ours.
+  - It calls the vendors' SDKs directly, not through the router, so nothing books on the day's capped ledger
+    (/home/ultron/pp_spend).
+  - Grok goes through production's core/services/xai_gateway.py, whose own daily budget file is data/xai_budget.json
+    ($1.00 a day by default, with XAI_AUDIT_API_KEY).
+  - Gemini and GPT-4o land only on the vendor accounts.
+  - ITS SYNTHESIS CALLS THE ANTHROPIC API (claude-sonnet-4-6), which the standing order keeps unused. As written it
+    cannot run without that step being changed or ordered.
+  - R1-R3 is not one of its features yet (its FEATURE_MAP).
+- THE ALTERNATIVE we have used under the spend freeze: the same two cycles on Heimdall's in-house models (gpt-oss,
+  qwen, gemma), $0.00 on the capped ledger (booked as in-house, uncapped).
+- Nothing has run. YOURS TO DECIDE.
+
 ## THE OWNER'S VERDICT ON BUILD 211 (PBX 12:54 ET; the order of 13:00 ET)
 - OWNER VERDICT: APPROVED QUALITY; the hand route; not counted. Recorded in ACCEPTANCE and in the editorial record
   docs/m1/editorial/GOLD_EXAMPLES.json, as the second gold example beside 186b.
@@ -120,44 +184,51 @@ BLOCKED: attempt 14 (right after 21:10 ET) runs ONLY on the new bank-first route
   - at most 8 cuts; every step checked before it is paid (bank.Budget);
   - nothing paid while a launch holds the run lock;
   - its spend written into its own section of this file once an hour.
-## HANDOFF NOW (updated 11:29 ET 11 Dec; read this first)
-- DELIVERED: the hand route's build 211, at 08:15 ET, is with the owner for review (NOT counted toward the three).
-  Acceptance: 0 of 3; attempts 13 of 15 used.
-- TONIGHT, ATTEMPT 14 (the execution owner's order of 08:40 ET, item 3), right after 21:10 ET (the new spend day
-  D20261211, $5.00):
-  0. TODAY'S VIDEOS MUST REACH THE POOL FIRST: the word pass refuses them (HTTP 403, never retried; ATTEMPT 14 PREP
-     below). Until its session fixes it and re-queues the 142, the episode's short list is empty and it abstains.
-     The free pool check runs every 30 min until 20:30 ET: its log /home/ultron/pp_m1_out/inputs/attempt14_prep/
-     pool_watch.log.
-  1. Check first (free):
+## HANDOFF NOW (updated 13:40 ET 11 Dec; read this first)
+- THE ORDERS IN FORCE (execution owner, 11 Dec):
+  - 12:45: the word pass repaired on Ultron. DONE (section above).
+  - 12:55: R1-R6.
+  - 13:00: the owner's verdict on build 211 (APPROVED QUALITY) and three amendments: R3 lands a closing line; attempt
+    14 runs on the bank-first route ONLY (HOLD it if R1-R3 are not built and tested by 21:10 ET); R4 after R1-R3.
+  - 13:05: R4 replaced: the 9:16 ALWAYS ZOOMS IN on the speaker (a tighter window for banner channels; the uncropped
+    16:9 only for a multi-speaker grid, flagged); contact sheets of one banner clip and one grid clip before any
+    delivery uses either.
+- BUILT AND COMMITTED (pp-m1, local only):
+  - R1 the banker: 685632e44, 75623b4e8.
+  - R2 bank-first, R3 our words and title fallbacks, R5 attempts 30 and the chain: c0eadc906, plus e5d5bd510 (the
+    63d4eb7f "official" condition).
+  - Mutations 24 of 24 killed: 9dd19ab08.
+  - tests/m1 and the lock suites pass.
+- RUNNING:
+  - THE BANKER: tmux pipeline_pp_bank, since 13:24 ET; its log /home/ultron/pp_m1_out/bank/banker.log; heartbeat
+    /tmp/pulse_heartbeats/m1_bank.json; budget /home/ultron/pp_m1_out/bank/BUDGET.json. Stop it with
+    `tmux kill-session -t =pipeline_pp_bank` (between passes: a pass holds the run lock M1_RUN.lock).
+  - BUILD 211b = build 212 (the hand route, not counted): launched 13:33 ET; it waits for the banker's first pass,
+    then seals and renders. Its log /home/ultron/pp_m1_out/run/logs/run_20261211T183320Z.log.
+  - NO COMMITS AND NO m1/ CODE EDITS in pp-m1 while it runs.
+  - The word-pass worker runs through its shim (PID 1414336).
+- NEXT:
+  1. 211b's outcome to STATUS, with its stage minutes (R6), and commit.
+  2. R6's stage clock written into launch.py's episode record.
+  3. R4 (m1-release's crop window and the visual check's ask): its own commits, tests, mutations, the lockstep guard
+     kept true, and contact sheets for the owner first.
+  4. 20:30 ET, the free checks:
      - the stories: `ls -t /home/ultron/pulse_intel/stories/2026-12-1*/ | head`;
-     - the enumeration at 12/24 h: docs/m1/stories_20261211/'s command, or the episode's own;
-     - the word pass: today's new videos refused, see "STORIES" below;
-     - nothing else running; the D20261209 stop is the owner's.
-  2. Launch:
-     `cd /home/ultron/worktrees/pp-m1 && python3 -B m1/launch.py episode --build-no 212 --ceiling-usd 5.00
-     --deadline-s 10800 --telegram`. The dry run (08:40 ET; its record episode_b212_20261211T134050Z) shows only the three FAILs its own start creates. The
-     launch inits the new day's ledger itself.
-  3. The episode lists line-ups at 12/24/48/72 h. At 11:10-11:19 ET: 0 / 21 / 40 / 2031 (112 / 182 / 7902 in
-     every order), and its short list is EMPTY at every window (ATTEMPT 14 PREP below): without today's videos
-     in the pool (the word pass) it abstains. The bank's answers are evidence
-     (episode.recorded_evidence / recorded_refusals read every screen_* folder; episode.refusals_of reads the bank's
-     opener refusals, 30cffbefd).
-- THE BANK: docs/m1/bank/BANK.json, 14 banked after bank run 6b (3 openers, 8 channels). Tools as below.
-- THE TOOLS, IN ORDER (unchanged): bank_select.py, then bank_run.sh, bank_lineups.py, lineup_lock.py,
-  m1/tools/step_a_after.py (BOTH step-A families, the RETRACTION rulings mirrored), clips_alone_first.py with
-  bank_specs.py's --heard, hand_file.py, write_manifest.py, launch.py hand (dry-run first; no commits while it runs).
-- RULINGS OF 11 DEC IN FORCE:
-  - A: 71f888e00f97;
-  - B: the 36.7 s floor;
-  - C;
-  - the narrow ruling on 63d4eb7f: 10c9afad2ac3;
-  - Resolution D, pure disfluencies: feca17c1da26.
-- THE DOWNLOADER (ecf36e7b6): yt-dlp 2026.12.6 with deno (--js-runtimes), WITHOUT cookies first, the cookies the last
-  resort, 4 s pacing; the release's routes through it (PP_YTDLP). The cookie session itself still gets 403 on media. The
-  word pass and pp-ingest still need the same fix (written below for their sessions).
-- MONEY: the day D20261210 stands at $3.2891 of $5.00 after bank run 6b; $1.20 kept. The D20261209
-  ledger stays STOPPED: the owner's step only.
+     - the dry enumeration and short list: /home/ultron/pp_m1_out/inputs/attempt14_prep/enumerate_dry.py and
+       shortlist_dry.py;
+     - the downloader's --simulate;
+     - the banker's stock: `python3 -B m1/tools/banker.py status`.
+  5. RIGHT AFTER 21:10 ET, attempt 14 on the bank-first route, by the chain (R5), in its own tmux session:
+     `cd /home/ultron/worktrees/pp-m1 && python3 -B m1/tools/chain.py --build-no 213 --episode-no 1`
+     - The chain launches `m1/launch.py episode --build-no 213 --ceiling-usd 5.00 --deadline-s 10800 --telegram
+       --episode-no 1`.
+     - When it delivers, the next starts at once, until three in a row or the room is short.
+     - If tests/m1 or the lock suites fail at 21:10 ET, HOLD and say so on STATUS line 1.
+- MONEY:
+  - The day D20261210 $3.4000 of $5.00 (R3's proof $0.1109). The banker's $0.45 is from 11:15 ET; 211b has the rest.
+  - From 21:10 ET: the banker $1.20 a day, keeping $2.45.
+  - The D20261209 stop stays the owner's.
+- THE OUTSIDE AUDIT of R1-R3: the cost is stated above; nothing runs until the execution owner decides.
 
 ## ATTEMPT 14 PREP (the execution owner's order of 11:15 ET; written 11:29 ET; the record: docs/m1/attempt14_20261211/PREP.md)
 - THE BLOCKER: TODAY'S NEW VIDEOS NEVER REACH THE POOL.
