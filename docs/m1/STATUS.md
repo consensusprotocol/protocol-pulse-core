@@ -1,4 +1,43 @@
-FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used); the execution owner's order of 11 Dec 03:00 ET: bank run 1 (03:14-04:17 ET) banked 4 clips (1 opener, 4 supports, 3 channels) for $0.0153, but 19 of its 26 were never answered by the lock (the bank's own defect: its requests went to a folder no m1 lock service reads; fixed in 38e6b83ec, 3 of 3 mutations killed); bank run 2 on 17 of those 19 runs since 04:24 ET (at most $1.48 more, keeping $1.20); the day $2.0744 of $5.00; the D20261209 ledger stays STOPPED (only the owner clears it)
+FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used); the execution owner's order of 11 Dec 03:00 ET: the bank holds 6 clips (1 opener, 6 supports, 5 channels) after runs 1-2 ($0.0240); YouTube refused the cookie session from about 03:15 ET (403 on every media URL; without cookies it downloads): the run's downloader now retries once without cookies (c629cc672, proven live 04:40 ET); next (stated 04:45 ET): the main line-up's lock, then bank run 3 on 19 clips (at most $1.47 more, keeping $1.20), then the pair checks; the day $2.0831 of $5.00; the D20261209 ledger stays STOPPED (only the owner clears it)
+## BANK RUN 2, THE DOWNLOADER, AND WHAT IS NEXT (written 04:45 ET; stated before paying)
+- BANK RUN 2 (04:24-04:37 ET, screen_20261211T092424Z): 17 candidates. 2 PASS: TFTC 7a8ea45f and Altcoin Daily
+  d74a9a0b, both as supports. Neither as an opener: the hook bar, scroll 2 < 3; and 0 ms of quiet before the hook's
+  onset. 15 UNMEASURED. $0.0087. The lock-folder fix worked live: every request went to the service's folder.
+- WHY 15 WERE UNMEASURED: YOUTUBE REFUSED THE COOKIE SESSION.
+  - From about 03:15 ET, every media URL fetched with the cookies answered HTTP 403: the checks' 480p sheet, their
+    audio windows, every route of the lock service, and the render's own format 137+140.
+  - A fresh copy of the live cookies gets the same 403 (the live file was rotated at 04:30 ET). The same calls
+    WITHOUT cookies download (measured 04:19-04:43 ET).
+  - This would also have stopped any render.
+- THE FIX (pp-m1 c629cc672): the run's downloader (m1/launch.ytdlp_shim, RUN/bin/yt-dlp) still uses the cookies
+  first, as build 178 needs. A call that fails with them is made ONCE more without any: the shim's own and the
+  caller's --cookies are both removed.
+  - Tests: tests/m1/test_m1_ytdlp_shim.py runs the real script under /bin/sh (4 tests). 4 of 4 mutations killed.
+    tests/m1: 326 pass.
+  - Proven live at 04:40 ET: the cookie call got 403, the retry fetched 13.70 s.
+  - No check, bar, prompt or threshold is changed.
+- STEP A AFTER THE PREDECESSOR (pp-m1 173b66bcb): m1/tools/step_a_after.py now asks exactly what the seal asks.
+  - It takes whole line-ups. It reads the lock's answers from file in each clip's line-up role and judges each
+    adopted clip on the words the lock heard (package.heard).
+  - Tests: tests/m1/test_m1_bank_step_a_after.py (4, on Bankless 365a9543's real adoption). 4 of 4 mutations killed.
+- THE MAIN LINE-UP (my editorial choice from the bank's 6 play orders; one point: quantum protection, Satoshi's
+  coins, and where the real threat is today):
+  - Swan 2ad87158: "I should be able to add quantum protection to my Bitcoin without setting an expiration date on
+    your ability to spend yours".
+  - Altcoin Daily d74a9a0b: "Satoshi's probably dead ... Because Bitcoin is the most decentralized, it will probably
+    take the longest".
+  - Coin Bureau 51f80353: "AI doesn't need to crack Bitcoin's cryptography to steal billions ...".
+  - 38.88 s of clips, three channels. 51f80353 reaches a render only until 07:30 ET.
+  - TFTC 7a8ea45f is not used: step A refused it twice after different openers (RETRACTION).
+- NEXT (bank_run3.sh):
+  1. The lock service up.
+  2. The main line-up's lock, in its play order (free; d74a9a0b has been answered only as an opener).
+  3. BANK RUN 3: the 19 candidates neither banked nor refused, budget $1.47 (the order's $1.50 less runs 1-2),
+     keeping $1.20.
+  4. Restore.
+  Then, paid and small: step A after the predecessor for both joins, and the blind verdict. Only all-PASS goes to
+  `m1/launch.py hand`.
+
 ## HANDOFF NOW (04:25 ET 11 Dec; the full HANDOFF of 02:53 ET is further down)
 - IN FLIGHT:
   - bank run 2: /home/ultron/pp_m1_out/screen_20261211T092424Z. Log:
