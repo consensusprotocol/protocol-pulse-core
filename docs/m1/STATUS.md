@@ -1,4 +1,23 @@
-FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used); build 206, the owner's hand route (not counted toward the three), launches right after this commit (written 02:38 ET): Simply Bitcoin 16c571e2 -> What Bitcoin Did a2e4b273 -> Coin Bureau 51f80353 (39.0 s), reserve Simply Bitcoin 51c83944 -> TFTC 12e09f11 -> Coin Bureau 51f80353 (38.05 s), under --ceiling-usd 5.00 (room $3.15; the hand route's rule G needs $1.20); build 205 ended EDITORIAL ABSTENTION at 02:17 ET; the day $1.8539 of $5.00; the D20261209 ledger stays STOPPED (only the owner clears it)
+FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used); build 206 (hand) ended EDITORIAL ABSTENTION at 02:50 ET (both seals refused at the clips: the new opener's visual check UNMEASURED, a transient yt-dlp failure, and the supports' own failures), nothing delivered, $0.2052 in the run; build 205 likewise at 02:17 ET; a fourth hand choice is being read from what they taught (written 02:52 ET); the day $2.0591 of $5.00; the D20261209 ledger stays STOPPED (only the owner clears it)
+## BUILD 206: EDITORIAL ABSTENTION (02:39:02-02:50:14 ET; written 02:52 ET)
+- Nothing delivered; 11.2 min; Telegram END 70696; the launcher restored itself, production as before. Records:
+  seal_20261211T073913Z (the main), seal_20261211T074904Z (the reserve).
+- THE MAIN (Simply Bitcoin 16c571e2 -> What Bitcoin Did a2e4b273 -> Coin Bureau 51f80353): HARD_REJECTED at clips.
+  - THE OPENER 16c571e2: step A, CUTTABLE and the out edge passed. Its 9:16 visual check was UNMEASURED: yt-dlp could
+    not fetch the video's section for the contact sheet. That is transient: the same command fetched it at 02:51 ET,
+    and yt-dlp warns that, with no JavaScript runtime, 'some formats may be missing'. It is an environment matter, left
+    as it is tonight (no new dependency).
+  - Its alternate 51c83944 passed the visual and the hook bar (3/5/4) but failed the hook ONSET (G17a: 30 ms of quiet
+    before the first word, under 90 ms).
+  - What Bitcoin Did a2e4b273 failed step A after the opener (REFERENT_OUTSIDE, CONDITION_OUTSIDE: its 'each bit').
+  - TFTC 12e09f11 was held at the lock (ruling 162 (1): it ends mid-sentence, on 'it,').
+  - What Bitcoin Did ddaefc12 failed the 9:16 visual check (the channel's bug outside the frame).
+  - Coin Bureau 51f80353 PASSED every check again.
+- THE RESERVE (Simply Bitcoin 51c83944 -> TFTC 12e09f11 -> Coin Bureau 51f80353): HARD_REJECTED at clips, on the same
+  answers (the opener slot: 51c83944's onset; 16c571e2 UNMEASURED again at the visual).
+- THE MONEY: $0.2052 in the run ($0.0667 before it); the day $2.0591 of $5.00; room $2.9409. An abstention: the campaign
+  is not stopped.
+
 ## BUILD 206, THE OWNER'S HAND ROUTE, CHOSEN AGAIN FROM WHAT 205 TAUGHT (written 02:38 ET)
 - WHY: the owner's order of 10 Dec 07:43 ET, as carried at 07:50 ET: 'choose again from what the refusals taught, as long
   as the spend rule allows'. Build 205's opener held, but its supports failed. Tonight's fresh material (02:18 ET) brings
