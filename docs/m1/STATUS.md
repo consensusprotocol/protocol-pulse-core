@@ -1,4 +1,83 @@
-BLOCKED: attempt 14 (right after 21:10 ET) would abstain on today's pool: the episode's own short list is empty at 12/24/48/72 h (every line-up holds a clip refused on record or lacks an alternate), and today's new videos never reach the pool: the word pass (production's pipeline/word_pass_worker.py) still refuses them with HTTP 403 (11:29 ET: 142 moments, never retried); it needs its session's fix and the 142 re-queued (docs/m1/attempt14_20261211/PREP.md); acceptance 0 of 3, 13 of 15 attempts used; build 211 with the owner; the day $3.2891 of $5.00
+BLOCKED: attempt 14 (right after 21:10 ET) runs ONLY on the new bank-first route (the execution owner, 13:00 ET), which is being built: R1 the banker committed (685632e44), R2 bank-first and R3 our words in tests, R5 the chain written; if R1-R3 are not built and tested by 21:10 ET it is HELD; the word pass is repaired on Ultron (worker restarted 12:51 ET through its own yt-dlp shim, 223 refused rows re-queued: 218 sentence-ready rows since, 0 failed), but the episode's short list is still empty at 12/24 h (every line-up holds a refused clip); build 211 APPROVED by the owner (12:54 ET); acceptance 0 of 3, 13 of 30 attempts used; the day $3.2891 of $5.00
+## THE WORD PASS, REPAIRED ON ULTRON (the execution owner's order of 12:45 ET, with the owner's word; written 13:25 ET)
+- WHAT CHANGED IN PRODUCTION'S OPERATION (and nothing else):
+  1. THE WORKER'S yt-dlp, BY PATH ONLY. The word-pass worker (production pipeline/word_pass_worker.py, tmux
+     pipeline_pp_wordpass:2, pane %125) now runs with PATH starting /home/ultron/pp_wordpass_bin, whose `yt-dlp` is a
+     shim. The shim runs:
+     - yt-dlp 2026.12.6 (pp-m1's private venv, Python 3.12) with deno;
+     - WITHOUT cookies first: up to 3 calls, 15 s apart;
+     - then ONE call with the worker's own arguments unchanged, its --cookies included (the cookie file is never copied);
+     - paced through the lock pp-m1 and pp-ingest share (4 s between call starts);
+     - each yt-dlp tied to the shim (setpriv --pdeathsig), so the worker's timeouts still stop a download.
+     - Every call is logged in /home/ultron/pp_wordpass_bin/calls.log.
+     - NOT done: proxies, IP rotation, token generators, anything built to defeat the bot check.
+  2. THE REFUSED ROWS. data/editorial/moments/word_pass.jsonl was copied to word_pass.jsonl.backup_20261211_1250ET
+     (sha256 0b7978ac...e174, identical). Then the 223 rows whose error is an acquisition failure with "HTTP Error 403",
+     written since 03:00 ET, were MOVED to word_pass.jsonl.requeued_20261211 (nothing deleted).
+     - Counts: 15,548 rows before; 15,325 after plus 223 moved. The two files rebuild the original byte for byte.
+     - All 223 moments were inside the worker's 12 h age rule (the oldest 6.2 h).
+     - No moved moment holds another row.
+     - Videos: Jack Mallers 4rRqSX8-TR4 100, Bankless h2Aq8jsx0ak 50, 6dYeNShEHDc 33, 3FouI-Xj4tE 18, FTJ9gBxdF4A 10,
+       -0C2qjngZ0A 8, 4EELj02WhMY 3, Pr8fe0fBR6k 1.
+  - NO PRODUCTION CODE FILE WAS EDITED. Production's git status shows only the other sessions' three files, as before.
+- HOW IT WAS DONE:
+  - 12:47-12:48 ET: proved by hand through production's own transcript_store._ytdlp (the worker's exact argument lists,
+    its --cookies included; only the audio's -o folder was a scratch one):
+    - the meta -J, the control probe and the audio of 4rRqSX8-TR4 all exited 0 on the first call without cookies;
+    - the audio: 72,037,709 bytes, AAC, 4454.3 s (the video's 4454 s); a window decodes;
+    - the file was then removed.
+  - 12:49:28 ET: SIGTERM to the old worker (PID 3119100, running since 23 Nov) during its 900 s sleep, with no child.
+  - 12:50 ET: the rows moved (above).
+  - 12:51:46 ET: restarted in the same pane with `tmux respawn-pane` and its own start command plus the PATH entry.
+    - New PID 1414336; CUDA_VISIBLE_DEVICES=1; the same `tee -a logs/word_pass_worker.log`. Down 2 min 18 s.
+    - Keys typed into the pane's shell did not run: its tty was left in -icanon -echo, so Enter arrived as a CR. No
+      newline was ever sent (it would have run with a stray CR in tee's file name).
+  - THE RECORD AND THE EXACT ROLLBACK: /home/ultron/pp_wordpass_bin/ROLLBACK.md.
+- ROLLBACK: restart without the PATH entry:
+  `tmux respawn-pane -k -t %125 'cd /home/ultron/protocol_pulse && PATH=/home/ultron/.local/bin:/home/ultron/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/snap/bin CUDA_VISIBLE_DEVICES=1 python3 pipeline/word_pass_worker.py 2>&1 | tee -a logs/word_pass_worker.log; exec sh'`
+  - Do it while the worker sleeps after a "cycle done". The original PATH is spelled out because tmux's own lacks
+    ~/.local/bin.
+  - The moved rows stay in the side file. To put them back, merge them; never copy the backup over (rows written
+    since 12:50 would be lost).
+- THE PROOF (item 3):
+  - Two cycles watched:
+    - 12:51-13:00 ET: 120 picked, 120 written, 108 sentence-ready, 0 failed;
+    - 13:00-13:22 ET: 117 picked, 117 written, 110 sentence-ready, 0 failed.
+  - Then 0 picked: every moment worked. 218 sentence-ready rows; the first since 02:47 ET.
+  - The shim: 20 calls, 17 on the first call; 3 needed a second call; the cookies were never needed.
+  - THE POOL TAKES THEM (13:04 ET read): 354 cuts from the re-queued videos.
+    - What Bitcoin Did (Jack Mallers): 155 cuts, 40 can open, 48 can play, 46 in a story.
+    - Stacker News: 30 cuts, 20 in a story.
+    - Scott Melker 100, Bitcoin Magazine 30, CoinTelegraph 23 (in no story yet).
+  - THE EPISODE'S DRY ENUMERATION changed at 24 h: 21 -> 36 line-ups (13:00 ET). At 12 h still 0 (no story yet).
+  - THE SHORT LIST is still EMPTY. Every 24 h line-up holds a clip refused on record: Altcoin Daily 1f90addd and
+    6c251094, Bitcoin Mechanic d8cccd2e / 33968e76 / a93b67a6, Natalie Brunell 0995fea4, ...
+  - So no never-asked clip of a short-listed line-up exists to bank ($0 spent for item 3).
+  - What Bitcoin Did and Scott Melker are on the crop-refused skip list until R4 (the 9:16 zoom) is built.
+- THE TWO CODE FIXES THAT REMAIN TO BE ORDERED IN PRODUCTION (not ours; the second session, pipeline_pp_m1b, takes
+  the production downloader):
+  1. A YouTube 403 counted as the platform's failure (its control check), so it is retried. Today word_pass_worker
+     writes it as the moment's own failure and passed_ids never works it again; its block guard knows only the
+     sign-in wording.
+  2. The shared ~/.local/bin/yt-dlp 2026.08.19 on Python 3.10 has no JavaScript runtime. It also serves production's
+     transcript_ingest cron, which hits the same refusals.
+
+## THE OWNER'S VERDICT ON BUILD 211 (PBX 12:54 ET; the order of 13:00 ET)
+- OWNER VERDICT: APPROVED QUALITY; the hand route; not counted. Recorded in ACCEPTANCE and in the editorial record
+  docs/m1/editorial/GOLD_EXAMPLES.json, as the second gold example beside 186b.
+- His one wish, a brief closing voice line, is R3's amendment 1. Build 211b follows R3 if the day's room allows.
+
+## THE BANKER'S MONEY, STATED BEFORE IT PAYS (R1; written 13:25 ET)
+- TODAY (spend day D20261210, to 21:10 ET): the bank's budget is the $0.45 the 11:15 and 12:45 ET orders granted.
+  - It counts from 11:15 ET; bank runs 1-6b before it were the 03:00 ET order's. $0.00 of it is spent.
+  - $1.20 of the day's room is kept. The day: $3.2891 of $5.00, room $1.7109.
+  - The config: /home/ultron/pp_m1_out/bank/BUDGET.json.
+- FROM 21:10 ET, every spend day: at most $1.20 a day on the same capped ledger. The day's room is never let under the
+  $2.45 an episode needs under rule G.
+- Per pass:
+  - at most 8 cuts; every step checked before it is paid (bank.Budget);
+  - nothing paid while a launch holds the run lock;
+  - its spend written into its own section of this file once an hour.
 ## HANDOFF NOW (updated 11:29 ET 11 Dec; read this first)
 - DELIVERED: the hand route's build 211, at 08:15 ET, is with the owner for review (NOT counted toward the three).
   Acceptance: 0 of 3; attempts 13 of 15 used.

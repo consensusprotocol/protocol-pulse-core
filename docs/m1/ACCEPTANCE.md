@@ -5,7 +5,40 @@ intervention in routine editorial or engineering decisions." An INFRASTRUCTURE F
 own run restarts the count; an EDITORIAL ABSTENTION is no delivery and is recorded separately.
 
 Consecutive DELIVERED episodes: 0 of 3 (after build 202; first written at 8 Dec 2026 15:10 ET). The acceptance's
-own attempts: 13 used of 15 (raised from 12 by the execution owner, 10 Dec 2026 02:05 ET; pp-m1 3c8bdb4e7).
+own attempts: 13 used of 30 (raised to 30 by the execution owner, 11 Dec 2026 12:55 ET, R5: "the limit of 15 was mine;
+it is now 30"; from 12 to 15 on 10 Dec 2026 02:05 ET, pp-m1 3c8bdb4e7). From tonight, when an attempt delivers, the
+next starts at once on a different story, until three in a row are delivered or the day's room is short (then right
+after the next 21:10 ET): m1/tools/chain.py.
+
+## PRODUCTION'S OPERATION CHANGED FOR THE WORD PASS (the execution owner's order of 11 Dec 2026 12:45 ET, with the owner's word "do everything required to make this work fully on Ultron"; no production code file edited)
+- THE WORKER'S PATH: production's word-pass worker (pipeline/word_pass_worker.py, tmux pipeline_pp_wordpass:2) was
+  restarted at 12:51:46 ET (old PID 3119100 since 23 Nov; new 1414336) with PATH starting /home/ultron/pp_wordpass_bin.
+  - Its `yt-dlp` shim: yt-dlp 2026.12.6 with deno, without cookies first, the worker's own --cookies only on the last
+    call, the shared 4 s pace.
+  - Rollback: restart without that entry, the exact command in /home/ultron/pp_wordpass_bin/ROLLBACK.md and STATUS.
+- THE ROWS MOVED: 223 rows of data/editorial/moments/word_pass.jsonl (acquisition failures with "HTTP Error 403" since
+  03:00 ET, inside the worker's 12 h age rule) moved to word_pass.jsonl.requeued_20261211.
+  - The backup beside it: word_pass.jsonl.backup_20261211_1250ET. 15,548 rows = 15,325 + 223; nothing deleted.
+- THE RESULT: 237 rows in the next two cycles, 218 sentence-ready, 0 failed. Today's videos reach the pool again.
+- TO BE ORDERED IN PRODUCTION (code, not ours):
+  1. a 403 counted as the platform's failure (retried);
+  2. the shared ~/.local/bin/yt-dlp (2026.08.19, Python 3.10, no JavaScript runtime), which production's
+     transcript_ingest cron also uses.
+
+## OWNER VERDICTS: THE GOLD EXAMPLES (the editorial record: docs/m1/editorial/GOLD_EXAMPLES.json)
+- 186b (the owner, PBX, 3 Dec 2026): the approved reference. Tags build186b-approved / build186b-approved-m1-release;
+  frozen at /home/ultron/pp_reference/build186b_2026-12-03 (untouched).
+- 211 (the owner, PBX chat, 11 Dec 2026 12:54 ET; brought by the execution owner's order of 13:00 ET): OWNER VERDICT,
+  APPROVED QUALITY; the hand route; NOT counted toward the three. His words: "I just checked out build 211 and it's
+  really good! The one thing I think would make it perfect is one brief little voice sentence at the end. Though it's
+  not entirely necessary. Was it intentionally excluded? But overall the video is phenomenal!"
+  - The video: 'A quantum upgrade Bitcoin holders can choose', 54 s, 16:9 and 9:16; Swan Bitcoin 2ad87158, Bankless
+    365a9543, Simply Bitcoin 63d4eb7f, assembled only from the bank; the sealed pin 503585744d9b4810
+    (/home/ultron/pp_m1_out/seal_20261211T121256Z/MOMENTS_PIN_M1.json), rendered in runs/pinned_20261211_122736.
+  - The closing line was not excluded on purpose: the value check refused every written line (each restated a clip),
+    and the seal ships without one, flagged, rather than with a refused line. The owner wants one: the execution
+    owner's amendment 1 to R3 (13:00 ET) makes the writer land one, and build 211 again with a closing line ("211b",
+    the hand route, not counted) follows R3 if the day's room allows.
 
 ## HAND-ROUTE DELIVERIES (the owner, PBX 10 Dec 2026 07:43 ET; separate from the autonomous count above, which stays 0 of 3)
 The build 186 route with the line-up chosen by the pipeline session by hand (`m1/launch.py hand`, pp-m1 bdd5e230e; the
@@ -21,7 +54,7 @@ record: docs/m1/hand_20261210/). Never an acceptance attempt and never an accept
 | 208 (11 Dec, 06:59 ET) | build 207's line-up relaunched (Swan, Bankless, Simply Bitcoin) under the execution owner's narrow ruling on 63d4eb7f (06:55 ET, ruling 10c9afad2ac3), our words carrying its clarification | EDITORIAL ABSTENTION at the lines: the seal passed 63d4eb7f by the ruling; the value check refused the three closing lines (restating the clips); with no closing line, fidelity refused the TITLE 'An optional quantum upgrade from Bitcoin developers' (COMMENTARY: fails fact); the caption passed | 5.6 min | $0.0792 in the run; the day $2.9392 of $5.00 | END 70703
 | 209 (11 Dec, 07:08 ET) | build 208 with one change, the title 'Bitcoin developers expect a quantum proposal soon' | EDITORIAL ABSTENTION at the context gate: with no closing line (the value check again), fidelity PASSED the title, and the context gate refused FALSE_RELATION on hook+clip_01 ('the package makes them look agreeing; they are not one conversation': the title groups the speakers as 'Bitcoin developers' who expect) | 3.1 min | $0.0462 in the run; the day $2.9854 of $5.00 | END 70705
 | 210 (11 Dec, 07:12 ET) | the same line-up and words with the execution owner's 06:20 ET title 'A quantum upgrade Bitcoin holders can choose' | SEALED (503585744d9b4810: every seal gate passed, no closing line), then INFRASTRUCTURE FAILURE at the render: HOLD 'EBP-lyQUSTk: source download failed' (YouTube refused the cookie session with 403 and, intermittently, the call without cookies with its bot check; 60 s later the same call downloaded in the render's own namespace) | 7.4 min | $0.0839 (seal and render); the day $3.0693 of $5.00 | END 70707
-| 211 (11 Dec, 07:26 ET) | HAND-ROUTE, NOT COUNTED: build 210's sealed pin (503585744d9b4810) rendered: 'A quantum upgrade Bitcoin holders can choose' (Swan Bitcoin, Bankless, Simply Bitcoin; assembled only from the bank) | DELIVERED for the owner's review (CANDIDATE FOR HUMAN REVIEW WITH FLAGS, HOLD_FOR_HUMAN_APPROVAL; not published anywhere): 54 s, no closing line, both formats; flags: shorter than usual, no closing line, the 16:9 watermark doubt, the 63d4eb7f clarification (the execution owner's narrow ruling); and the Simply Bitcoin clip shows a 'Ledn' sponsor logo top-left in the 16:9 for its whole length; the 9:16 crop removes it (the execution owner's review, 08:40 ET; added 08:37 ET) | 48.6 min | $0.0000 more on the capped ledger (no voice); the day $3.0693 of $5.00 | finals 70710-70714, caption 70715, first comment 70716, trial 70717, END 70718
+| 211 (11 Dec, 07:26 ET) | HAND-ROUTE, NOT COUNTED: build 210's sealed pin (503585744d9b4810) rendered: 'A quantum upgrade Bitcoin holders can choose' (Swan Bitcoin, Bankless, Simply Bitcoin; assembled only from the bank) | DELIVERED for the owner's review (CANDIDATE FOR HUMAN REVIEW WITH FLAGS, HOLD_FOR_HUMAN_APPROVAL; not published anywhere): 54 s, no closing line, both formats; flags: shorter than usual, no closing line, the 16:9 watermark doubt, the 63d4eb7f clarification (the execution owner's narrow ruling); and the Simply Bitcoin clip shows a 'Ledn' sponsor logo top-left in the 16:9 for its whole length; the 9:16 crop removes it (the execution owner's review, 08:40 ET; added 08:37 ET) | 48.6 min | $0.0000 more on the capped ledger (no voice); the day $3.0693 of $5.00 | finals 70710-70714, caption 70715, first comment 70716, trial 70717, END 70718. OWNER VERDICT (PBX, 11 Dec 12:54 ET): APPROVED QUALITY, "really good ... phenomenal"; one brief closing voice line would make it perfect (the second gold example beside 186b)
 
 ### Build 204, what each check said (written 22:04 ET, from seal_20261211T022011Z and seal_20261211T023907Z/M1_RECORD.json)
 - The choice, made again at 20:16-21:17 ET because two of the 11:12 ET picks aged out under L-v 3 (STATUS, the build

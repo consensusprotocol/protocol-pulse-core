@@ -1,0 +1,150 @@
+{
+ "schema": "pp.m1.gold_examples/1",
+ "what": "THE EDITORIAL RECORD OF OWNER VERDICTS: the episodes the owner approved as the quality to hold (the execution owner's order of 11 Dec 2026 13:00 ET: build 211 'the second gold example beside 186b')",
+ "examples": [
+  {
+   "build": "186b",
+   "verdict": "APPROVED (the approved reference)",
+   "by": "the owner, PBX, 3 Dec 2026",
+   "route": "build 186's route; a revision of build 186 (the opener's in-point, branding and outro)",
+   "pin": "/home/ultron/pp_m1_out/seal_20261202T233731Z/MOMENTS_PIN_M1.json",
+   "frozen": "/home/ultron/pp_reference/build186b_2026-12-03",
+   "tags": [
+    "build186b-approved",
+    "build186b-approved-m1-release"
+   ]
+  },
+  {
+   "build": "211",
+   "verdict": "OWNER VERDICT: APPROVED QUALITY; the hand route; NOT counted toward the three",
+   "by": "the owner, PBX chat, 11 Dec 2026 12:54 ET (brought by the execution owner's order of 13:00 ET)",
+   "owner_words": "I just checked out build 211 and it's really good! The one thing I think would make it perfect is one brief little voice sentence at the end. Though it's not entirely necessary. Was it intentionally excluded? But overall the video is phenomenal!",
+   "improvement_named": "one brief closing voice line at the end (R3 amendment 1; build 211b follows if the day's room allows)",
+   "title": "A quantum upgrade Bitcoin holders can choose",
+   "seconds": 54,
+   "formats": [
+    "16:9",
+    "9:16"
+   ],
+   "pin": "/home/ultron/pp_m1_out/seal_20261211T121256Z/MOMENTS_PIN_M1.json",
+   "pin_sha16": "503585744d9b4810",
+   "render_run": "/home/ultron/pp_m1_out/run/ns/render/upper/runs/pinned_20261211_122736",
+   "assembled": "only from the bank (every single-clip check on record; the pair checks paid)",
+   "closing_line": null,
+   "clips": [
+    {
+     "slot": 0,
+     "cut": "2ad87158",
+     "channel": "Swan Bitcoin",
+     "role": "hook",
+     "video_id": "Kqc2cptD07w",
+     "start": 498.937,
+     "end": 507.857,
+     "speaker": {
+      "name": "Cory Klippsten",
+      "role": "host",
+      "line": "Since last week's quantum scare, some people have pushed to freeze the 1.1 million Bitcoins typically attributed to Satoshi. Cory Klippsten walks through why that freeze won't hold, drawing on Allen Farrington and Brandon Black (Reardencode): a 35 Bitcoin fee against a Freezechain block paying about 1.7 after the next halving, one exchange that lists both coins, and a cartel that needs 100% participation. Then Naomi Klein's Shock Doctrine, Michael Saylor's change of course, and the proposals to pay miners with somebody else's coins.",
+      "basis": "Here is my guiding principle as Bitcoin and freeze chain fight it out over the years to come.",
+      "why": "transcript immediately before clip says 'Here is my guiding principle' then delivers the quoted clip in first person; source line names Cory Klippsten then attributes 'His principle:' as the exact clip text",
+      "people": [
+       {
+        "name": "Cory Klippsten",
+        "role": "host",
+        "line": "Since last week's quantum scare, some people have pushed to freeze the 1.1 million Bitcoins typically attributed to Satoshi. Cory Klippsten walks through why that freeze won't hold, drawing on Allen Farrington and Brandon Black (Reardencode): a 35 Bitcoin fee against a Freezechain block paying about 1.7 after the next halving, one exchange that lists both coins, and a cartel that needs 100% participation. Then Naomi Klein's Shock Doctrine, Michael Saylor's change of course, and the proposals to pay miners with somebody else's coins."
+       }
+      ],
+      "turn": {
+       "read": false,
+       "why": "no caption record with speaker-change markers",
+       "address": null,
+       "self_intro": null
+      },
+      "measured": true,
+      "backend": "xai:grok-4.20-0309-reasoning",
+      "replayed": false
+     },
+     "words": "I should be able to add quantum protection to my Bitcoin without setting an expiration date on your ability to spend yours."
+    },
+    {
+     "slot": 1,
+     "cut": "365a9543",
+     "channel": "Bankless",
+     "role": "clip",
+     "video_id": "oJcENOj6a4o",
+     "start": 638.069,
+     "end": 649.589,
+     "speaker": {
+      "name": "unknown",
+      "role": null,
+      "line": null,
+      "basis": null,
+      "why": "both the host and the guest speak in this episode, and nothing in or around the clip shows which one this is",
+      "people": [
+       {
+        "name": "Rob Hamilton",
+        "role": "guest",
+        "line": "AI may be a more immediate threat to Bitcoin than quantum computers. Rob Hamilton, CEO of AnchorWatch and organizer of the Bitcoin Red Team, joins David Hoffman to unpack why Bitcoin developers are mobilizing around new signature schemes, how a post-quantum migration could work, and what it means for wallets, transaction fees, and the network’s ability to adapt."
+       },
+       {
+        "name": "David Hoffman",
+        "role": "host",
+        "line": "AI may be a more immediate threat to Bitcoin than quantum computers. Rob Hamilton, CEO of AnchorWatch and organizer of the Bitcoin Red Team, joins David Hoffman to unpack why Bitcoin developers are mobilizing around new signature schemes, how a post-quantum migration could work, and what it means for wallets, transaction fees, and the network’s ability to adapt."
+       }
+      ],
+      "turn": {
+       "read": true,
+       "why": null,
+       "source": {
+        "file": "/home/ultron/worktrees/pp-ingest/data/editorial/transcripts/oJcENOj6a4o/transcript.yt_auto.json",
+        "sha256": "8d7429e174a9a41759cc44355996dacfec9f4954ca6228c72372a76e1f0e26a4"
+       },
+       "start": 618.32,
+       "end": 661.6,
+       "backchannels": [],
+       "address": null,
+       "self_intro": null
+      },
+      "measured": true,
+      "backend": "xai:grok-4.20-0309-reasoning",
+      "replayed": false
+     },
+     "words": "If you don't want to use the new post -quantum signature scheme, you don't have to. right? Like That's the beautiful thing. We're just creating a new option for people. And I think that's important for people who want to store their Bitcoin for another decade and not have to look at it again."
+    },
+    {
+     "slot": 2,
+     "cut": "63d4eb7f",
+     "channel": "Simply Bitcoin",
+     "role": "clip",
+     "video_id": "EBP-lyQUSTk",
+     "start": 1759.392,
+     "end": 1778.382,
+     "speaker": {
+      "name": "unknown",
+      "role": null,
+      "line": null,
+      "basis": null,
+      "why": "nothing in the transcript addresses the speaker by name before the clip nor does the clip use first person references to own work/role/company tied to a source line",
+      "people": [
+       {
+        "name": "Jeremy J Roloff",
+        "role": "guest",
+        "line": "00:45:26 - CULTURE: Jeremy J Roloff, 2017 Bitcoiner, Reality TV Star and NYT Best Seller, talks his bitcoin journey, the power or narrative, and the consciousness upgrade that bitcoin is!"
+       }
+      ],
+      "turn": {
+       "read": false,
+       "why": "no speaker-change marker before the clip",
+       "address": null,
+       "self_intro": null
+      },
+      "measured": true,
+      "backend": "xai:grok-4.20-0309-reasoning",
+      "replayed": false
+     },
+     "words": "In the face of maybe potentially one of biggest or one of Bitcoin's biggest tests, not only are we seeing that developers are taking very seriously the post quantum threat. There's been proposals already. There's been a conversation around the proposal. We're going to get an official one in about a month or so."
+    }
+   ],
+   "headline": "A quantum upgrade Bitcoin holders can choose"
+  }
+ ]
+}

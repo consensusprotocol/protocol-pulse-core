@@ -100,6 +100,17 @@ class TheMoney(Tmp):
         os.remove(os.path.join(self.tmp, "BUDGET.json"))
         self.assertEqual(BK.budget_for("D20261211")[:2], (1.2, 2.45))
 
+    def test_a_budget_granted_part_way_through_a_day_counts_the_bank_from_then(self):
+        with open(os.path.join(self.tmp, "BUDGET.json"), "w") as f:
+            json.dump({"days": {"D20261210": {"budget_usd": 0.45, "keep_usd": 1.20,
+                                              "since": iso(NOW - timedelta(hours=2))}}}, f)
+        self.record("screen_morning", "bank", NOW - timedelta(hours=8), 0.8508)       # before the grant
+        self.record("screen_after", "bank", NOW - timedelta(hours=1), 0.1000)
+        with mock.patch.object(BK, "ledger_peek", lambda now: {"exists": True, "spent": 3.29, "held": 0.0}), \
+                mock.patch.object(BK, "tmux_up", lambda s: False):
+            rec = BK.one_pass(lambda s: None, now=NOW, steps={"pool": lambda: 0, "select": lambda: 0}, dry=True)
+        self.assertEqual(rec["money"]["bank_spent"], 0.1)
+
 
 class TheBankFile(Tmp):
     def write(self, b):

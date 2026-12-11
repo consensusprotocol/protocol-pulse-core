@@ -109,8 +109,10 @@ def bank_spent(start, end, root=None):
 
 
 def budget_for(day, path=None):
-    """(budget_usd, keep_usd, why) for the spend day: BUDGET.json's "days"[day] when set, else its "default", else the
-    order's ($1.20, $2.45). A budget is never above DAY_BUDGET_USD (the order's)."""
+    """(budget_usd, keep_usd, why, since) for the spend day: BUDGET.json's "days"[day] when set, else its "default",
+    else the order's ($1.20, $2.45). A budget is never above DAY_BUDGET_USD (the order's). "since" (an ISO time, or
+    None): the bank's spend counts from then (a budget an order granted part-way through a day, on top of what the
+    bank spent before it)."""
     try:
         with open(path or os.path.join(HOME, "BUDGET.json")) as f:
             cfg = json.load(f)
@@ -119,7 +121,8 @@ def budget_for(day, path=None):
     got = ((cfg.get("days") or {}).get(day) or cfg.get("default") or {})
     budget = min(float(got.get("budget_usd", DAY_BUDGET_USD)), DAY_BUDGET_USD)
     keep = float(got.get("keep_usd", KEEP_USD))
-    return round(budget, 4), round(keep, 4), got.get("why") or "the order's daily budget and rule G's room"
+    return (round(budget, 4), round(keep, 4), got.get("why") or "the order's daily budget and rule G's room",
+            BF.when(got.get("since")))
 
 
 def money_gate(spent_today, budget, keep, peek):
@@ -230,10 +233,10 @@ def one_pass(say, dry=False, cands_file=None, now=None, steps=None):
         b = BF.read(BF.PATH)
         rec["stock"] = stock = BF.stock(b, now)
         start, end, day = day_window(now)
-        spent, runs = bank_spent(start, end)
-        budget, keep, why_b = budget_for(day)
+        budget, keep, why_b, since = budget_for(day)
+        spent, runs = bank_spent(max(start, since) if since else start, end)
         rec["money"] = {"day": day, "bank_spent": spent, "budget": budget, "keep": keep, "basis": why_b,
-                        "runs_today": len(runs)}
+                        "since": since.isoformat() if since else None, "runs_today": len(runs)}
         n_open, n_sup, chans = wants(stock)
         pool = os.path.join(d, "pool.json")
         cands = cands_file or os.path.join(d, "cands.json")
@@ -472,8 +475,8 @@ def main(argv=None):
         return 0
     now = utcnow()
     start, end, day = day_window(now)
-    spent, runs = bank_spent(start, end)
-    budget, keep, why = budget_for(day)
+    budget, keep, why, since = budget_for(day)
+    spent, runs = bank_spent(max(start, since) if since else start, end)
     print(json.dumps({"day": day, "bank_spent": spent, "runs": runs, "budget": budget, "keep": keep, "basis": why,
                       "stock": BF.stock(BF.read(BF.PATH), now), "ledger": ledger_peek(now)}, indent=1, default=str))
     return 0
