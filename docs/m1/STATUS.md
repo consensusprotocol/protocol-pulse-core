@@ -1,4 +1,4 @@
-FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used); the hand route DELIVERED build 211 for the owner's review (NOT counted; Telegram 70710-70718); YOUTUBE: the bot check was the MISSING JAVASCRIPT RUNTIME (measured); pp-m1's downloader now runs yt-dlp 2026.12.6 with deno, without cookies first, paced (ecf36e7b6; proven on 6 videos and in the render's namespace, 09:35 ET); bank run 6 re-runs; attempt 14 right after 21:10 ET; the day $3.0693 of $5.00; the D20261209 ledger stays STOPPED (only the owner clears it)
+FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used); the hand route DELIVERED build 211 for the owner's review (NOT counted; Telegram 70710-70718); YouTube's bot check was the missing JavaScript runtime: pp-m1's downloader fixed (ecf36e7b6) and proven in a real run (bank run 6b measured all six, $0.2198; the bank now 14 clips, 3 openers); attempt 14 right after 21:10 ET (09:50 ET); the day $3.2891 of $5.00; the D20261209 ledger stays STOPPED (only the owner clears it)
 ## HANDOFF NOW (updated 08:51 ET 11 Dec; read this first)
 - DELIVERED: the hand route's build 211, at 08:15 ET, is with the owner for review (NOT counted toward the three).
   Acceptance: 0 of 3; attempts 13 of 15 used.
@@ -16,7 +16,7 @@ FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used);
   3. The episode lists line-ups at 12/24/48/72 h. At 08:40 ET: 0 / 112 / 236 / 15152. The bank's answers are evidence
      (episode.recorded_evidence / recorded_refusals read every screen_* folder; episode.refusals_of reads the bank's
      opener refusals, 30cffbefd).
-- THE BANK: docs/m1/bank/BANK.json (12 banked before run 6). Tools as below. Bank run 6 (six story cuts) runs now.
+- THE BANK: docs/m1/bank/BANK.json, 14 banked after bank run 6b (3 openers, 8 channels). Tools as below.
 - THE TOOLS, IN ORDER (unchanged): bank_select.py, then bank_run.sh, bank_lineups.py, lineup_lock.py,
   m1/tools/step_a_after.py (BOTH step-A families, the RETRACTION rulings mirrored), clips_alone_first.py with
   bank_specs.py's --heard, hand_file.py, write_manifest.py, launch.py hand (dry-run first; no commits while it runs).
@@ -26,11 +26,27 @@ FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used);
   - C;
   - the narrow ruling on 63d4eb7f: 10c9afad2ac3;
   - Resolution D, pure disfluencies: feca17c1da26.
-- THE DOWNLOADER: YouTube refuses the cookie session with 403 since about 03:15 ET, and the call without cookies
-  intermittently with its bot check. The run's shim tries cookies, then up to 3 calls without, 15 s apart (3f9534b46).
-  The word pass (the integrator's) has no such retry and refuses whole videos.
-- MONEY: the day D20261210 stands at $3.0693 of $5.00 before bank run 6 (at most $0.45, keeping $1.20). The D20261209
+- THE DOWNLOADER (ecf36e7b6): yt-dlp 2026.12.6 with deno (--js-runtimes), WITHOUT cookies first, the cookies the last
+  resort, 4 s pacing; the release's routes through it (PP_YTDLP). The cookie session itself still gets 403 on media. The
+  word pass and pp-ingest still need the same fix (written below for their sessions).
+- MONEY: the day D20261210 stands at $3.2891 of $5.00 after bank run 6b; $1.20 kept. The D20261209
   ledger stays STOPPED: the owner's step only.
+
+## BANK RUN 6b, ON THE FIXED DOWNLOADER (09:33-09:49 ET, screen_20261211T143318Z; written 09:50 ET)
+- All six MEASURED (0 unmeasured). The lock service acquired every window. $0.2198 (the bank's budget $0.45; the day's
+  room above the kept $1.20 never touched).
+- 2 BANKED:
+  - Simply Bitcoin 6a88cc67, as an OPENER and a support (5.36 s: "On December 3rd, nine of Bitcoin's most respected
+    developers made post-Quantum signatures their top priority.");
+  - Bitcoin Mechanic 08f43452, as a support (3.88 s).
+- 4 REFUSED:
+  - Altcoin Daily 7164aeba: ruling 93, a lower third ('BEN FISCH: QUANTUM-PROOFING BITCOIN') the 9:16 crop cuts
+    mid-word;
+  - Bitcoin Mechanic 33968e76 and Natalie Brunell 401f4899: the lock held each mid-sentence;
+  - Natalie Brunell 066243f7: not CUTTABLE.
+- THE BANK: 14 clips, 3 openers (Swan 2ad87158, Simply Bitcoin 16c571e2 and 6a88cc67), 8 channels.
+- THE MONEY: the day D20261210 stands at $3.2891 of $5.00, room $1.7109; $1.20 kept. Attempt 14 runs on the new day
+  (D20261211) right after 21:10 ET, as in HANDOFF NOW.
 
 ## YOUTUBE: DIAGNOSED AND FIXED FOR pp-m1 (the execution owner's order of 09:25 ET; written 09:35 ET)
 - (a) THE VERSION AND THE RUNTIME:
