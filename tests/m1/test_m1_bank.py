@@ -165,6 +165,19 @@ class TheOrder(unittest.TestCase):
         self.assertNotIn(("visual", OPENER["moment_id"]), calls)
         self.assertEqual((out["0.0"]["status"], out["0.0"]["stage"]), ("FAIL", "step A, first family"))
 
+    def test_a2_an_opener_refused_alone_beyond_the_referent_and_condition_is_refused_in_every_role(self):
+        free_why = {(SUPPORT["moment_id"], "hook"): "not eligible"}            # the opener is free in both roles
+        out, calls, _ = self.go(free_why=free_why, step_a=["NOT_OWN_SINCERE"])
+        self.assertEqual((out["0.0"]["status"], out["0.0"]["stage"], out["0.0"]["banked"]),
+                         ("FAIL", "step A, first family", []))
+        self.assertNotIn(("visual", OPENER["moment_id"]), calls)                # nothing costlier asked
+
+    def test_a2_an_opener_refused_alone_only_for_a_referent_outside_is_still_banked_as_a_support(self):
+        free_why = {(SUPPORT["moment_id"], "hook"): "not eligible"}
+        out, calls, _ = self.go(free_why=free_why, step_a=["REFERENT_OUTSIDE"])
+        self.assertEqual((out["0.0"]["status"], out["0.0"]["banked"]), ("PASS", ["clip"]))
+        self.assertEqual(out["0.0"]["checks"]["opener"]["stage"], "step A, first family")
+
     def test_a_layout_block_refuses_every_role(self):
         out, _, _ = self.go(visual={"measured": True, "block": "ruling 93: a banner", "formats": ["9x16", "16x9"]})
         self.assertEqual((out["0.0"]["status"], out["0.0"]["stage"], out["0.0"]["banked"]),
@@ -183,8 +196,57 @@ class TheOrder(unittest.TestCase):
         self.assertEqual({x["stage"] for x in out.values()}, {"free rules"})
 
 
+class TheBankUnderA2(unittest.TestCase):
+    """BANK.json under A.2 (apply_a2, run by merge): an entry banked as a support whose opener refusal is step A
+    judged alone with a code beyond the referent and the condition moves to "refused"; an opener refusal at the hook, or
+    for a referent alone, stays banked as a support."""
+
+    def test_apply_a2_moves_only_what_a2_refuses_and_is_idempotent(self):
+        def entry(stage, why):
+            return {"run": "screen_x", "key": "0.0", "moment_id": "m", "spec": {}, "channel": "c", "video": "v",
+                    "at": "t", "roles": ["clip"], "opener_refused": {"status": "FAIL", "stage": stage, "why": why}}
+        b = {"banked": {"q": entry("step A, first family", "['NOT_OWN_SINCERE', 'REFERENT_OUTSIDE']"),
+                        "h": entry("the hook", "the hook bar: scroll 2 < 3"),
+                        "r": entry("step A, first family", "['REFERENT_OUTSIDE', 'CONDITION_OUTSIDE']")},
+             "refused": {}}
+        self.assertEqual(B.apply_a2(b), ["q"])
+        self.assertEqual(sorted(b["banked"]), ["h", "r"])
+        self.assertEqual(b["refused"]["q"]["stage"], "step A, first family")
+        self.assertEqual(B.apply_a2(b), [])
+
+
 class TheReadersTakeTheBanksAnswers(unittest.TestCase):
-    """ITEM 4: confirmed, nothing changed in the readers."""
+    """ITEM 4: confirmed, nothing changed in the readers; and (the execution owner, 11 Dec 06:20 ET: "make the episode
+    mode's screen read the bank") the episode's refusal registry reads the bank's opener refusals too."""
+
+    def test_the_episodes_registry_reads_the_banks_opener_refusals_with_their_scope(self):
+        from m1 import owner_rulings as OR
+        rule = EP.step_a_rule(None)
+        cands = {
+            "0.0": {"moment_id": "aaaa1111", "spec": {"moment_id": "aaaa1111", "text": "x"}, "status": "PASS",
+                    "banked": ["clip"], "checks": {"opener": {"status": "FAIL", "stage": "the hook",
+                                                              "why": "the hook bar: scroll 2 < 3"}}},
+            "1.0": {"moment_id": "bbbb2222", "spec": {"moment_id": "bbbb2222", "text": "y"}, "status": "PASS",
+                    "banked": ["clip"], "checks": {"step_a_first": {"fails": ["REFERENT_OUTSIDE"], "rule": rule,
+                                                                     "ruling_a": OR.RULING_A_ID},
+                                                   "opener": {"status": "FAIL", "stage": "step A, first family",
+                                                              "why": "['REFERENT_OUTSIDE']"}}},
+            "2.0": {"moment_id": "cccc3333", "spec": {"moment_id": "cccc3333", "text": "z"}, "status": "FAIL",
+                    "stage": "step A, first family", "banked": [],
+                    "checks": {"step_a_first": {"fails": ["NOT_OWN_SINCERE"], "backend": "x", "rule": rule,
+                                                "ruling_a": OR.RULING_A_ID}}},
+            "3.0": {"moment_id": "dddd4444", "spec": {"moment_id": "dddd4444", "text": "w"}, "status": "PASS",
+                    "banked": ["clip", "hook"], "checks": {}}}
+        with tempfile.TemporaryDirectory() as root:
+            d = os.path.join(root, "screen_20261211T080000Z")
+            os.makedirs(d)
+            with open(os.path.join(d, "M1_RECORD.json"), "w") as f:
+                json.dump({"kind": "bank", "now": "2026-12-11T08:00:00+00:00", "run": {"lock": [],
+                                                                                   "candidates": cands}}, f)
+            got = {(x["cut"], x["check"], x["scope"]) for x in EP.refusals_of(d)}
+        self.assertEqual(got, {("aaaa1111", "the hook", "opener"),
+                               ("bbbb2222", "step A, first family", "opener"),
+                               ("cccc3333", "step A, first family", "any")})
 
     def test_evidence_alone_answers_and_recorded_caches(self):
         run = Run([OPENER, SUPPORT])

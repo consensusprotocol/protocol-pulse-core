@@ -276,6 +276,19 @@ def refusals_of(d):
                         a.get("rule"), a.get("ruling_a"))
             if e:
                 out.append(e)
+        op = (c.get("checks") or {}).get("opener") if isinstance(c.get("checks"), dict) else None
+        if c.get("status") == "PASS" and isinstance(op, dict) and op.get("status") == "FAIL" and c.get("moment_id"):
+            chk, why = str(op.get("stage") or ""), op.get("why")      # THE BANK (m1/tools/bank.py): a cut banked as a
+            a = (c.get("checks") or {}).get("step_a_first") or {}     # support and refused as an OPENER (the hook, or
+            sg = spans.get(c["moment_id"]) or {}                      # step A alone): an opener's refusal, scoped so
+            e = _scoped({"cut": c["moment_id"], "source": (c.get("spec") or {}).get("moment_id"),
+                         "video": sg.get("video_id"), "start": sg.get("start"), "end": sg.get("end"),
+                         "channel": (c.get("spec") or {}).get("channel"), "text": (c.get("spec") or {}).get("text"),
+                         "check": chk, "why": why, "at": at, "seal": os.path.basename(d), "role": "opener",
+                         "scope": scope_of(chk, why, None)}, None, None, None,
+                        a.get("rule") if chk == "step A, first family" else None, a.get("ruling_a"))
+            if e:
+                out.append(e)
     for x in out:                                           # a lock hold's source and words from the candidate's spec
         sp = texts.get(x["cut"]) or {}
         x["source"] = x["source"] or sp.get("moment_id")

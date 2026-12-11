@@ -402,51 +402,6 @@
     "why": "the hook bar: {'scroll': 2, 'alone': 3, 'setup': 3, 'rating': 2, 'passes': False, 'short': 'scroll 2 < 3; alone 3 < 4', 'bar': 'the calibrated hook bar (ruling 115): scroll >= 3, alone >= 4, setup >= 3, on xai:grok-4.20-0309-reasoning asked alone at seed 7 (calibration 6978392df37e)', 'source': \"the hook's cached own-job rating (ruling 61), on the calibrated bar (ruling 115)\", 'rule': \"the lowest "
    }
   },
-  "001d52231f6675cd04a8": {
-   "run": "screen_20261211T101937Z",
-   "key": "0.0",
-   "moment_id": "001d52231f6675cd04a8",
-   "spec": {
-    "moment_id": "ccf5f6c08cbb59bda3f3",
-    "k": [
-     15,
-     17
-    ],
-    "text": "What's going to happen to Satoshi's coins? Are we going to freeze them? Are we going to try to actually crack them and then do something with them?"
-   },
-   "channel": "Anthony Pompliano",
-   "video": "y1a3_sic0tU",
-   "at": "2026-12-11T10:19:37+00:00",
-   "roles": [
-    "clip"
-   ],
-   "words": "What's going to happen to Satoshi's coins? Are we going to freeze them? Are we going to try to actually crack them and then do something with them?",
-   "seconds": 5.66,
-   "start": 810.562,
-   "end": 816.222,
-   "published_at": "2026-12-08T22:00:17+00:00",
-   "expires_at": "2026-12-11T20:30:17+00:00",
-   "checks": {
-    "lock": "PASS",
-    "second_listen": "PASS",
-    "cuttable": "PASS",
-    "out_edge": "PASS",
-    "hook": "PASS",
-    "step_a_first": "PASS",
-    "opener": {
-     "status": "FAIL",
-     "stage": "step A, first family",
-     "why": "['NOT_OWN_SINCERE', 'REFERENT_OUTSIDE', 'CONDITION_OUTSIDE']"
-    },
-    "visual": "PASS",
-    "exclusion": "PASS"
-   },
-   "opener_refused": {
-    "status": "FAIL",
-    "stage": "step A, first family",
-    "why": "['NOT_OWN_SINCERE', 'REFERENT_OUTSIDE', 'CONDITION_OUTSIDE']"
-   }
-  },
   "2871d5b8a1a82a650334": {
    "run": "screen_20261211T101937Z",
    "key": "4.0",
@@ -844,6 +799,25 @@
    "at": "2026-12-11T10:43:00+00:00",
    "stage": "the second listen",
    "why": "ok False, cuttable False: in: a sentence ends before the clip; out: the recogniser's sentence continues past the clip"
+  },
+  "001d52231f6675cd04a8": {
+   "run": "screen_20261211T101937Z",
+   "key": "0.0",
+   "moment_id": "001d52231f6675cd04a8",
+   "spec": {
+    "moment_id": "ccf5f6c08cbb59bda3f3",
+    "k": [
+     15,
+     17
+    ],
+    "text": "What's going to happen to Satoshi's coins? Are we going to freeze them? Are we going to try to actually crack them and then do something with them?"
+   },
+   "channel": "Anthony Pompliano",
+   "video": "y1a3_sic0tU",
+   "at": "2026-12-11T10:19:37+00:00",
+   "stage": "step A, first family",
+   "why": "['NOT_OWN_SINCERE', 'REFERENT_OUTSIDE', 'CONDITION_OUTSIDE']",
+   "rule": "A.2: a code beyond the referent and the condition refuses every role"
   }
  },
  "runs": [

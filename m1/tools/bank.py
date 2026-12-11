@@ -97,6 +97,37 @@ class Budget:
         return round(p["spent"] + p["held"] - self.start, 6)
 
 
+def a2_every_role(codes):
+    """A.2 (the execution owner, 9 Dec 2026 22:50 ET; m1/episode.scope_of, unchanged): a step-A refusal of the cut
+    judged ALONE refuses it as an opener only when every code is a referent or a condition outside it
+    (episode.OPENER_ONLY); any other code (NOT_OWN_SINCERE, RETRACTION, ...) refuses the exact cut in every role. ->
+    True when it refuses every role."""
+    from m1 import episode as EP
+    return EP.scope_of("step A, first family", str(list(codes or [])), None) == "any"
+
+
+def apply_a2(b):
+    """BANK.json under A.2: a banked entry whose opener refusal is step A judged alone with a code beyond the
+    referent and the condition is moved to "refused" (the stage and the codes kept). Idempotent. -> the cuts moved."""
+    moved = []
+    for cut, x in list((b.get("banked") or {}).items()):
+        op = x.get("opener_refused") or {}
+        if op.get("status") == FAIL and op.get("stage") == "step A, first family" and \
+                a2_every_role(EP_codes(op.get("why"))):
+            b["banked"].pop(cut)
+            b.setdefault("refused", {})[cut] = {k: x[k] for k in ("run", "key", "moment_id", "spec", "channel", "video",
+                                                                  "at") if k in x}
+            b["refused"][cut].update(stage="step A, first family", why=op.get("why"),
+                                     rule="A.2: a code beyond the referent and the condition refuses every role")
+            moved.append(cut)
+    return moved
+
+
+def EP_codes(why):
+    from m1 import episode as EP
+    return EP._codes(why)
+
+
 def expires(m, window_h):
     """When the cut leaves the window at the render's clock (seal_manifest.free's rule), ISO UTC; None if unknown."""
     try:
@@ -179,7 +210,9 @@ def check_one(run, budget, m, roles, lock_row, say):
                     ch["step_a_first"].update(fails=[], verdict=SM.owner_rulings().PASS_BY_RULING, **ruled)
             if a is None or f:
                 opener = (UNMEASURED if (a is None or PK.is_held(f)) else FAIL, "step A, first family", f or "no verdict")
-        if opener is not None:
+                if opener[0] == FAIL and a2_every_role(f):     # A.2 (the execution owner, 9 Dec 2026 22:50 ET): a
+                    return stop(FAIL, "step A, first family", f)   # code beyond the referent and the condition refuses
+        if opener is not None:                                     # the cut in EVERY role (episode.scope_of)
             ch["opener"] = {"status": opener[0], "stage": opener[1], "why": str(opener[2])[:400]}
     live = (["hook"] if "hook" in roles and opener is None else []) + (["clip"] if "clip" in roles else [])
     if not live:
@@ -307,6 +340,7 @@ def merge(path, run_name, out, alive, window_h, now):
         elif x["status"] == FAIL:
             b["banked"].pop(cut, None)
             b["refused"][cut] = dict(rec, stage=x["stage"], why=x["why"])
+    apply_a2(b)                                       # A.2 over what is banked (idempotent)
     b["runs"].append({"run": run_name, "at": now.isoformat(timespec="seconds"),
                       "counts": {s: sum(1 for x in out.values() if x["status"] == s)
                                  for s in (PASS, FAIL, UNMEASURED, NOT_ASKED)}})
