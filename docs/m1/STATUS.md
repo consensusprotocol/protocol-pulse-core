@@ -33,6 +33,18 @@ FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used);
 - MONEY: the day D20261210 stands at $2.8242 of $5.00. Keep $1.20 for a seal and its render (rule G). The D20261209
   ledger stays STOPPED: the owner's step only.
 
+## BANK RUN 6 FOR TONIGHT'S EPISODE (stated 08:50 ET, before paying)
+- WHY: the episode runs right after 21:10 ET on the new spend day. What the bank answers today is served to tonight's
+  screen and seal from the record, unpaid. Today's room above the kept $1.20 ($0.73) would otherwise lapse at 21:10.
+- WHAT: the six story cuts of the current 24 h line-ups not yet in the bank:
+  - Simply Bitcoin 6a88cc67 (an opener: "nine of Bitcoin's most respected developers made post-Quantum signatures their
+    top priority");
+  - Bitcoin Mechanic 08f43452 and 33968e76 (the video stays inside tonight's 24 h window);
+  - Altcoin Daily 7164aeba;
+  - Natalie Brunell 401f4899 and 066243f7.
+  Altcoin Daily 1f90addd is left out: it is not CUTTABLE on record.
+- MONEY: at most $0.45 (budget), keeping $1.20 of the day's room.
+
 ## STORIES: WHY MY STATUS SAID NONE, AND THE EPISODE'S LINE-UPS NOW (the execution owner's order of 08:40 ET, item 1; written 08:49 ET)
 - MY STATUS WAS WRONG. Stories are back since 03:50 ET:
   - the owner's "do main key" (03:07 ET); pulse_intel bd47421, the HEIMDALL_API_KEY by name;
