@@ -1,22 +1,33 @@
-FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used); the owner's rulings of 11 Dec 00:55 ET: B landed (0593800ea), A landed (33a6ea565), A's paid proof (fresh step A on the 13 openers, at most $0.30) runs now (written 01:16 ET), C next; the pool still stale (no moment newer than the 20:16 ET read; checked every 30 min); the day $1.2553 of $5.00; the D20261209 ledger stays STOPPED (only the owner clears it)
-## THE EXECUTION OWNER'S ORDER OF 11 Dec 01:05 ET: THE OWNER'S RULINGS A, B, C (written 01:16 ET, updated as each lands)
-- The owner's words and each ruling as implemented: docs/m1/OWNER_RULES_2026-12-11.md.
-- RULING B, LANDED (pp-m1 0593800ea): a line-up under 36.7 s of clips is too short.
-  - The floor is one number, episode.CLIPS_FLOOR_S = lineups.LINE_60_S, for the enumerator, the fillers and the
-    screen's band. The 30 s floor of 9 Dec is withdrawn, and question (d) is closed.
-  - Tonight's pools as build 202 enumerated them: 48 h 19,116 → 10,512 line-ups, 72 h 100,214 → 49,528 (every play
-    order).
-- RULING A, LANDED (pp-m1 33a6ea565; m1/owner_rulings.py, ruling 71f888e00f97): an opener judged alone that states a
-  complete claim in its own words passes REFERENT_OUTSIDE / CONDITION_OUTSIDE by the ruling.
+FAILED: acceptance episode 1 not delivered yet (0 of 3; 13 of 15 attempts used); the owner's rulings A, B, C of 11 Dec 00:55 ET landed and proven (tests/m1 296 and the lock suites 54, rc=0; 21 of 21 mutations killed; A's fresh proof $0.1668: #13 passes, the eight that must stay refused do); waiting for fresh material: the pool holds no moment newer than the 20:16 ET read (checked every 30 min), so nothing launches on stale material (written 01:32 ET); the day $1.4221 of $5.00; the D20261209 ledger stays STOPPED (only the owner clears it)
+## THE EXECUTION OWNER'S ORDER OF 11 Dec 01:05 ET: THE OWNER'S RULINGS A, B, C, LANDED AND PROVEN (written 01:32 ET)
+- The owner's words and each ruling as implemented, with the proof: docs/m1/OWNER_RULES_2026-12-11.md.
+- B (pp-m1 0593800ea): a line-up under 36.7 s of clips is too short.
+  - One floor, 36.7 s, for the enumerator, the fillers and the screen; the 30 s floor of 9 Dec is withdrawn and
+    question (d) is closed.
+  - Tonight's pools as build 202 enumerated them: 48 h 19,116 → 10,512 line-ups, 72 h 100,214 → 49,528.
+- A (pp-m1 33a6ea565, m1/owner_rulings.py, ruling 71f888e00f97): an opener judged alone that states its own complete
+  claim passes REFERENT_OUTSIDE / CONDITION_OUTSIDE by the ruling, recorded as PASS_BY_RULING.
   - It passes only when its outside words are the speaker, the listener or people in general, and its outside
-    conditions are the setting around the clip.
-  - Recorded as PASS_BY_RULING with the raw codes.
-  - On the 13 openers' recorded verdicts: #13 passes; #1, #2, #4, #5, #6, #8, #10 and #11 stay refused; #3 and #7 stay
-    refused (NOT_OWN_SINCERE); #9 and #12 pass.
-- NOW, PAID (stated before paying): the order's proof of ruling A. Step A is asked fresh on the 13 openers
-  (m1/tools/ruling_a_proof.py), at most $0.30, under a stage cap of $1.55 (the day's $1.2553 + $0.30).
-- NEXT: ruling C (the ledger stop clears itself when the abandoned call's answer is booked), its tests and mutations,
-  then the mutations of A and B. The pool is checked every 30 min (free); nothing launches on stale material.
+    conditions are the setting.
+  - Earlier opener-only refusals are asked again under it.
+  - THE PROOF, paid, fresh (01:17-01:21 ET, $0.1668 of $0.30): #13 Swan 2ad87158 PASSES BY THE RULING; #1, #2, #4, #5,
+    #6, #8, #10 and #11 stay REFUSED; #3 and #7 REFUSED (NOT_OWN_SINCERE); #9 passed outright; #12 PASSES BY THE RULING
+    ("We").
+- C (pp-m1 497eb93da, providers.Router._clear_after_late): the stop an abandoned call set clears itself when its own
+  late answer is booked at the vendor's reported cost with nothing held, recorded in stops_cleared with ruling "C".
+  - It stays the owner's step with an unreported cost, no answer, anything held, a bill over its reservation, or any
+    other cause.
+- PROVEN:
+  - tests/m1 rc=0, 296 passed; the lock suites rc=0, 54 passed; test_ceiling, test_ledger_router and test_deadline: 44
+    passed.
+  - 21 mutations, every one KILLED by a failing test (docs/m1/rulings_20261211/mutate_1211.py, mutations_1211.json). A
+    mutation whose file does not compile earns no credit: the first run's A6 was such a case; it was fixed and rerun.
+- NOW: the order's condition for any further paid step is material newer than the 20:16 ET read. The free probe (every
+  30 min, /home/ultron/pp_m1_out/inputs/hand_20261211/fresh_probe.log) reads it STALE (719 moments, newest video 10 Dec
+  12:30 ET; the story builder 0 claims). No attempt is spent on stale material.
+- WHEN FRESH MATERIAL ARRIVES, in the order's order, each stated here before paying: (1) the hook bar on fresh openers
+  (cents), (2) the hand route by the build 186 route on a line-up I believe in, (3) the episode mode, attempt 14 of 15,
+  only with rule G's room.
 
 ## THE EXECUTION OWNER'S ORDER OF 10 Dec 23:50 ET (FREE WORK ONLY): WHY NO VIDEO (written 11 Dec 00:06 ET)
 - Items 1-4 and 6: docs/m1/WHY_NO_VIDEO_2026-12-10.md (the numbers first, about two pages of prose plus tables).

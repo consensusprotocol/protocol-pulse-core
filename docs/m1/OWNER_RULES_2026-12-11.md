@@ -19,7 +19,49 @@ proposal"), "yesterday"/"as we reported". Record it as an owner ruling the way t
 is recorded (owner rules file, sha, PASS_BY_RULING in the records), scoped to openers judged alone. ... Fidelity,
 NOT_OWN_SINCERE and every integrity rule are untouched."
 
-**As implemented:** in progress; this section is completed when the ruling lands.
+**As implemented** (pp-m1 33a6ea565; m1/owner_rulings.py; the ruling's id 71f888e00f97, a sha256 over these words and
+the word lists below):
+- WHERE IT APPLIES: only to the opener judged alone, in step A's first family (the seal's ask_clip, the screen) and in
+  its second family (the seal's line-up checks). It never applies to a supporting clip.
+- WHEN IT APPLIES: only when every code of that verdict is REFERENT_OUTSIDE or CONDITION_OUTSIDE.
+  - NOT_OWN_SINCERE, RETRACTION, STALE_TIME, UNCERTAIN, SPEAKER_CHANGE and AD_READ all refuse as before.
+  - Fidelity and the other integrity rules are untouched.
+- IT PASSES THE OPENER only when both hold:
+  - every OUTSIDE referent is the speaker or the listener (I, we, you, your, yours, ...) or people in general (others,
+    people, someone, ...);
+  - every OUTSIDE condition is the setting around the clip: words the clip does not itself say, with no condition on the
+    claim (if, unless, assuming, only, until, ...) and no time or self-reference.
+- STILL REFUSED, fail closed:
+  - a third-person pronoun (it, they, he, his, ...);
+  - a demonstrative (this, that, these, those, such);
+  - any outside "the ..." (the ruling's "the proposal");
+  - time or self-reference (yesterday, today, as we reported, like I said, last week, ...);
+  - any word the ruling does not name.
+- RECORDED like the 2 Dec ruling:
+  - in the seal, checks.step_a_first gets {fails: [], verdict: "PASS_BY_RULING", raw_fails, why, ruling_a};
+    run.owner_ruling_a and an amendment are added;
+  - in the screen, step_a_verdict / step_a_raw_fails / step_a_ruling_why / step_a_ruling_a are recorded.
+  - Every opener judged alone carries ruling_a, the ruling's id.
+  - The seal keeps a copy of the verdict in which the ruled words alone are marked inside, so the later gates (the
+    second family's seal rule, the context gate) read the pass. The raw verdict stays in the step-A cache.
+- EARLIER REFUSALS: an opener refused alone only for REFERENT_OUTSIDE / CONDITION_OUTSIDE before the ruling (its record
+  has no ruling_a) refuses nothing now (episode._scoped). It is asked again under the ruling. Every other refusal stands.
+- THE PROOF (the order: "#13 must pass; #1, #2, #4, #5, #6, #8, #10, #11 must still be refused; report #3, #7, #9, #12
+  as they fall"):
+  - Free, on every recorded refusing verdict (tests/m1/ruling_a_recorded_verdicts.json, 20 verdicts): exactly that.
+    #3 and #7 stay refused (NOT_OWN_SINCERE); #9 ("others") and #12 ("We") pass.
+  - Paid, fresh: step A asked again on all 13, 11 Dec 01:17-01:21 ET (m1/tools/ruling_a_proof.py, $0.1668 of the
+    $0.30 allowed; docs/m1/rulings_20261211/ruling_a_proof.json):
+    - #13 PASS BY RULING A (its codes REFERENT_OUTSIDE, CONDITION_OUTSIDE: "your", "yours" and "as Bitcoin and Freeze
+      chain fight it out over the years to come");
+    - #1, #2, #4, #5, #6, #8, #10 and #11 REFUSED ("it", "these", "the proposal", "this", "this" plus a stale time,
+      "these folks");
+    - #3 REFUSED (NOT_OWN_SINCERE); #7 REFUSED (NOT_OWN_SINCERE, and "They");
+    - #9 passed outright (no code in its fresh answer);
+    - #12 PASS BY RULING A ("We").
+- TESTS: tests/m1/test_m1_ruling_a.py (14; both sides of the line, the 13 openers' recorded verdicts, the seal, the
+  screen and the second family). The scope tests carry the mark.
+- MUTATIONS: 13, all KILLED (docs/m1/rulings_20261211/mutate_1211.py, mutations_1211.json).
 
 ## RULING B: a line-up under 36.7 s of clips is too short (option 3; question (d))
 
@@ -42,6 +84,7 @@ enumerator's floor goes back to LINE_60_S (36.7 s of clips), so every listed lin
   can no longer be that short.
 - Tests: tests/m1/test_m1_lineups.py. The synthetic openers of the cross-story tests are 2.5 s longer, so their
   line-ups clear 36.7 s; the cases they test are the same.
+- Mutations: 3, all KILLED (mutate_1211.py).
 - Tonight's pools, as build 202 enumerated them, counting every play order:
 
   | window | line-ups listed before | at or above 36.7 s | distinct line-ups (one-story + cross-story) |
@@ -58,4 +101,32 @@ answer arrives and is booked at the vendor's own reported cost with nothing held
 why. It stays stopped, owner-only, when no answer ever arrives or the cost is unreported. Tests and mutations (a stop
 with a held or unknown cost must never self-clear)."
 
-**As implemented:** in progress; this section is completed when the ruling lands.
+**As implemented** (pp-m1 497eb93da; pipeline/providers.py Router._clear_after_late):
+- WHAT CLEARS: when a call abandoned at its deadline (R1: its reservation kept, the ledger stopped) answers late, the
+  router books that answer, as before. The stop then clears ITSELF only when all of these hold:
+  - the stop is that call's own (the same reservation key);
+  - the answer carries the vendor's own reported cost;
+  - no dollars are held anywhere in the ledger after the booking;
+  - the bill is not above what was reserved for the call.
+- WHAT IS RECORDED: stops_cleared keeps the stop whole, with cleared_by (the router itself: the abandoned call's own late
+  answer, ruling C), cleared_why (the call, its deadline, the vendor's figure, the reservation, nothing held),
+  cleared_at and ruling "C". A notice is added too.
+- IT STAYS STOPPED, the owner's step (spend_ceiling.clear_stop), when any of these holds:
+  - no answer ever arrives;
+  - the cost is unreported;
+  - anything is still held;
+  - the bill is above its reservation;
+  - the stop has any other cause: a dead process, a production run, an unknown cost after a call, another call.
+- SCOPE: the builder's router (pp-m1: the screens, the seals, the editor). The release's own router (the render's sign-off
+  and vision) is the pushed release, unchanged tonight (nothing is pushed).
+- spend_ceiling.py is unchanged; it stays byte-identical with the release's copy.
+- The D20261209 ledger: no reservation is held, so its abandoned call's late answer was booked. Ruling C acts when an
+  answer arrives, though, and this ledger is not edited or cleared by hand (never reset or edit a ledger); that stop
+  stays for the owner.
+- TESTS: tests/m1/test_m1_ruling_c.py (8):
+  - the covered case through a real abandoned call;
+  - an unreported cost, no answer, a bill above its reservation, and another call still held: all stay stopped;
+  - the rule itself on crafted ledgers, including a stop of another cause and one with no figure held.
+  - tests/package/test_ceiling.py's abandoned case now ends cleared, because its stub answer carries the vendor's
+    figure.
+- MUTATIONS: 5, all KILLED (mutate_1211.py).

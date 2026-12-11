@@ -1,0 +1,216 @@
+{
+ "control": {
+  "tests/m1/test_m1_lineups.py": {
+   "rc": 0,
+   "last": "6 passed in 0.57s"
+  },
+  "tests/m1/test_m1_refusal_scope.py": {
+   "rc": 0,
+   "last": "10 passed in 0.77s"
+  },
+  "tests/m1/test_m1_ruling_a.py": {
+   "rc": 0,
+   "last": "14 passed, 48 subtests passed in 1.48s"
+  },
+  "tests/m1/test_m1_ruling_c.py": {
+   "rc": 0,
+   "last": "8 passed in 8.59s"
+  },
+  "tests/m1/test_m1_step_a_after.py": {
+   "rc": 0,
+   "last": "10 passed in 1.45s"
+  }
+ },
+ "mutations": [
+  {
+   "id": "A1",
+   "what": "a word the ruling does not name passes (fail open)",
+   "file": "m1/owner_rulings.py",
+   "test": "tests/m1/test_m1_ruling_a.py",
+   "rc": 1,
+   "last": "1 failed, 6 passed, 27 subtests passed in 0.70s",
+   "verdict": "KILLED"
+  },
+  {
+   "id": "A2",
+   "what": "a third-person pronoun passes",
+   "file": "m1/owner_rulings.py",
+   "test": "tests/m1/test_m1_ruling_a.py",
+   "rc": 1,
+   "last": "4 failed, 6 passed, 24 subtests passed in 1.22s",
+   "verdict": "KILLED"
+  },
+  {
+   "id": "A3",
+   "what": "a demonstrative passes",
+   "file": "m1/owner_rulings.py",
+   "test": "tests/m1/test_m1_ruling_a.py",
+   "rc": 1,
+   "last": "3 failed, 6 passed, 25 subtests passed in 0.76s",
+   "verdict": "KILLED"
+  },
+  {
+   "id": "A4",
+   "what": "an unnamed definite thing passes",
+   "file": "m1/owner_rulings.py",
+   "test": "tests/m1/test_m1_ruling_a.py",
+   "rc": 1,
+   "last": "2 failed, 6 passed, 26 subtests passed in 0.74s",
+   "verdict": "KILLED"
+  },
+  {
+   "id": "A5",
+   "what": "time or self-reference is never seen",
+   "file": "m1/owner_rulings.py",
+   "test": "tests/m1/test_m1_ruling_a.py",
+   "rc": 1,
+   "last": "1 failed, 6 passed, 27 subtests passed in 0.73s",
+   "verdict": "KILLED"
+  },
+  {
+   "id": "A6",
+   "what": "any other code beside the two passes too (both guards)",
+   "file": "m1/owner_rulings.py",
+   "test": "tests/m1/test_m1_ruling_a.py",
+   "rc": 1,
+   "last": "5 failed, 6 passed, 23 subtests passed in 0.78s",
+   "verdict": "KILLED"
+  },
+  {
+   "id": "A7",
+   "what": "a supporting clip is ruled like an opener",
+   "file": "m1/seal_manifest.py",
+   "test": "tests/m1/test_m1_ruling_a.py",
+   "rc": 1,
+   "last": "1 failed, 8 passed, 48 subtests passed in 1.25s",
+   "verdict": "KILLED"
+  },
+  {
+   "id": "A8",
+   "what": "the screen does not apply the ruling",
+   "file": "m1/seal_manifest.py",
+   "test": "tests/m1/test_m1_ruling_a.py",
+   "rc": 1,
+   "last": "1 failed, 12 passed, 48 subtests passed in 1.36s",
+   "verdict": "KILLED"
+  },
+  {
+   "id": "A9",
+   "what": "the second family on the opener is not ruled",
+   "file": "m1/seal_manifest.py",
+   "test": "tests/m1/test_m1_ruling_a.py",
+   "rc": 1,
+   "last": "1 failed, 10 passed, 48 subtests passed in 1.18s",
+   "verdict": "KILLED"
+  },
+  {
+   "id": "A10",
+   "what": "a refusal from before the ruling keeps refusing (never asked again)",
+   "file": "m1/episode.py",
+   "test": "tests/m1/test_m1_refusal_scope.py",
+   "rc": 1,
+   "last": "1 failed, 1 passed in 0.56s",
+   "verdict": "KILLED"
+  },
+  {
+   "id": "A11",
+   "what": "a refusal made under the ruling is dropped too",
+   "file": "m1/episode.py",
+   "test": "tests/m1/test_m1_refusal_scope.py",
+   "rc": 1,
+   "last": "1 failed, 2 passed in 0.58s",
+   "verdict": "KILLED"
+  },
+  {
+   "id": "A12",
+   "what": "a condition the clip itself says counts as the setting",
+   "file": "m1/owner_rulings.py",
+   "test": "tests/m1/test_m1_ruling_a.py",
+   "rc": 1,
+   "last": "1 failed, 6 passed, 27 subtests passed in 0.75s",
+   "verdict": "KILLED"
+  },
+  {
+   "id": "A13",
+   "what": "a condition on the claim (if / unless) counts as the setting",
+   "file": "m1/owner_rulings.py",
+   "test": "tests/m1/test_m1_ruling_a.py",
+   "rc": 1,
+   "last": "2 failed, 6 passed, 26 subtests passed in 0.73s",
+   "verdict": "KILLED"
+  },
+  {
+   "id": "B1",
+   "what": "the enumerator's floor back at 30 s",
+   "file": "m1/lineups.py",
+   "test": "tests/m1/test_m1_lineups.py",
+   "rc": 1,
+   "last": "1 failed, 1 passed in 0.71s",
+   "verdict": "KILLED"
+  },
+  {
+   "id": "B2",
+   "what": "the fillers' and the screen's floor at 30 s",
+   "file": "m1/episode.py",
+   "test": "tests/m1/test_m1_lineups.py",
+   "rc": 1,
+   "last": "1 failed, 3 passed in 0.62s",
+   "verdict": "KILLED"
+  },
+  {
+   "id": "B3",
+   "what": "the fillers' floor back to the owner's runtime floor less the tail",
+   "file": "m1/episode.py",
+   "test": "tests/m1/test_m1_lineups.py",
+   "rc": 1,
+   "last": "1 failed, 5 passed in 0.69s",
+   "verdict": "KILLED"
+  },
+  {
+   "id": "C1",
+   "what": "a cost the vendor did not report clears the stop",
+   "file": "pipeline/providers.py",
+   "test": "tests/m1/test_m1_ruling_c.py",
+   "rc": 1,
+   "last": "1 failed, 6 passed in 8.72s",
+   "verdict": "KILLED"
+  },
+  {
+   "id": "C2",
+   "what": "something still held does not keep the stop",
+   "file": "pipeline/providers.py",
+   "test": "tests/m1/test_m1_ruling_c.py",
+   "rc": 1,
+   "last": "1 failed, 3 passed in 7.18s",
+   "verdict": "KILLED"
+  },
+  {
+   "id": "C3",
+   "what": "a stop of another cause or another call clears",
+   "file": "pipeline/providers.py",
+   "test": "tests/m1/test_m1_ruling_c.py",
+   "rc": 1,
+   "last": "1 failed, 5 passed in 8.71s",
+   "verdict": "KILLED"
+  },
+  {
+   "id": "C4",
+   "what": "a bill above its reservation clears the stop",
+   "file": "pipeline/providers.py",
+   "test": "tests/m1/test_m1_ruling_c.py",
+   "rc": 1,
+   "last": "1 failed, 1 passed in 3.56s",
+   "verdict": "KILLED"
+  },
+  {
+   "id": "C5",
+   "what": "the late answer never clears the stop (the ruling not applied)",
+   "file": "pipeline/providers.py",
+   "test": "tests/m1/test_m1_ruling_c.py",
+   "rc": 1,
+   "last": "1 failed in 2.10s",
+   "verdict": "KILLED"
+  }
+ ],
+ "tree_clean_after": true
+}
