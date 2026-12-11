@@ -169,6 +169,23 @@ BLOCKED: BUILT AND RUNNING: the banker (tmux pipeline_pp_bank; today down to the
 - The writer's titles: "An Optional Quantum Upgrade for Bitcoin" / "Bitcoin Quantum Protection Without Forced Upgrades". Not used for 211b: build 211's approved title and
   caption stay.
 
+## THE SHORT LIST'S CLIPS, BANKED BY HAND (15:13-15:21 ET, screen_20261211T201331Z, $0.0750); THE POOL AT 15:19 ET
+- 1 BANKED: CoinTelegraph cb196074, as an opener (it opens the 24 h short list's line-ups #3 and #4).
+- 6 REFUSED, each with its own reason on record:
+  - the render's lock held CoinTelegraph 3d0c0c04 and fcb3855e (each ends mid-sentence), and CoinTelegraph 2213126b,
+    Bankless c9032bcf and bd91a30a (the second recogniser reads a material word differently);
+  - Bankless 1d6ccf58: the visual check allows the 16:9 only.
+- So two of the 24 h short list's four line-ups lost their openers before tonight's screen could pay for them.
+- The bank: 17 clips on 9 channels. The bank's spend since 11:15 ET: $0.6030; the day about $4.078 of $5.00.
+- THE FREE POOL WATCH FOUND A SHORT LIST at 15:19 ET and ended:
+  - 12 h: 689 line-ups, short list 6; 24 h: 989 line-ups, short list 6; 48 h: 993, short list 6.
+  - Every 12 h short-listed line-up plays a What Bitcoin Did clip, and all but one a Scott Melker clip (both
+    crop-skipped: the bank cannot make them whole; the walk screens them tonight).
+  - Today's stories: "AI cryptography breakthrough fears threaten Bitcoin security"; "Bitcoin price drops amid market
+    volatility".
+  - Attempt 14 has material for its walk; the bank route has none yet.
+- The banker loop restarted at 15:23 ET with the rest of today's money above the $0.40 floor.
+
 ## A SHORT LIST AT LAST (15:00 ET enumeration), AND ITS CLIPS BANKED (stated before paying, 15:18 ET)
 - The banker's paid pass (14:33-15:11 ET) banked 3 for $0.3717: Bankless fddcc241 and 7953b53f, CNBC Television
   02c91d97. 3 were refused. The bank now holds 16 clips: 3 openers, 16 supports, 8 channels.
