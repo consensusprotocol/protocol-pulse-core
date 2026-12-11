@@ -13,7 +13,7 @@ import sys
 REPO = "/home/ultron/worktrees/pp-m1"
 T = {"banker": "tests/m1/test_m1_banker.py", "route": "tests/m1/test_m1_bank_route.py",
      "words": "tests/m1/test_m1_words.py", "chain": "tests/m1/test_m1_chain.py",
-     "targets": "tests/m1/test_m1_bank_targets.py"}
+     "targets": "tests/m1/test_m1_bank_targets.py", "guard": "tests/m1/test_m1_release_tag_guard.py"}
 M = [
     ("B1", "m1/tools/banker.py", "    if round(room - STEP_USD, 6) < keep:", "    if False:", "banker",
      "R1: the room an episode needs never checked"),
@@ -84,6 +84,10 @@ M = [
      '            ok, room, need = _room_to_finish(o, "editor")', "route", "14:30: the bank route on the walk's rule G"),
     ("WC1", "m1/writer.py", "    return chain if room is None or room >= CHEAP_FIRST_BELOW_USD else chain[::-1]",
      "    return chain", "words", "14:30: the dear writer first at a low room"),
+    ("G1", "m1/launch.py", "    return (bool(hit), f\"the release head", "    return (True, f\"the release head", "guard",
+     "R4 5: an untagged divergence accepted"),
+    ("G2", "m1/launch.py", '    if rc != 0 or kind.strip() != "tag":', '    if rc != 0:', "guard",
+     "R4 5: a lightweight tag taken as approval"),
 ]
 
 
