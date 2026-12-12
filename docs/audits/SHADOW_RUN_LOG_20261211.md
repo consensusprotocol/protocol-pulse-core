@@ -124,9 +124,15 @@ Deferred. The script's own guard (missing GEMINI_API_KEY) prevents it from runni
 
 The 1 split (gpt-oss vs qwen) is the false pass on cut 167c47af.
 
-### mimo unavailable
+### mimo replay (12 Dec 2026, ~02:30 ET)
 
-`mimo` / `xiaomi/mimo-v2.6-flash-rl` is not configured in `pipeline/model_providers.json`. Excluded from this round.
+mimo added to model_providers.json and replayed 42 out_edge rows.
+
+| Backend | n | non-empty | agree | disagree | empty/malformed |
+|---|---|---|---|---|---|
+| heimdall:xiaomi/mimo-v2.6-flash-rl | 42 | 41/42 | 40 | 1 | 1 |
+
+The 1 disagree is the same cut 167c47af — mimo also false-passed it (like qwen). gpt-oss is now the only model that correctly refused this cut.
 
 ### Other text roles
 
