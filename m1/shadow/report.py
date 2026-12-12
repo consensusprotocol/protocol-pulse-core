@@ -32,6 +32,31 @@ QWEN_FAMILY = "qwen"
 # Failed builds for counterfactual (A7)
 FAILED_BUILDS = [196, 201, 203, 204, 206, 207, 210]
 
+# Standard pass/refuse verdicts for hook/out_edge roles
+_PASS_VERDICTS = ("PASS", "PASS_BY_RULING", "COMPLETE")
+_REFUSE_VERDICTS = ("FAIL", "REFUSE", "REFUSED", "HOLD", "NOT_COMPLETE")
+
+# Step A: "own_sincere" is the only pass view; everything else is a refusal
+_STEP_A_PASS_VIEWS = ("own_sincere",)
+
+
+def _is_pass(role, verdict):
+    """Is this verdict a pass for the given role?"""
+    if verdict is None:
+        return False
+    if "step_a" in role:
+        return verdict.lower() in _STEP_A_PASS_VIEWS
+    return verdict.upper() in _PASS_VERDICTS
+
+
+def _is_refuse(role, verdict):
+    """Is this verdict a refusal for the given role?"""
+    if verdict is None:
+        return False
+    if "step_a" in role:
+        return verdict.lower() not in _STEP_A_PASS_VIEWS
+    return verdict.upper() in _REFUSE_VERDICTS
+
 
 def _today_str():
     utc = datetime.datetime.now(datetime.timezone.utc)
@@ -101,25 +126,17 @@ def generate_report(decisions=None, path=None):
         parity = [d for d in ds if not d.get("reconstructed")]
 
         # Separate pass/refuse agreement (all measured, including reconstructed)
-        _PASS_VERDICTS = ("PASS", "PASS_BY_RULING", "COMPLETE")
-        _REFUSE_VERDICTS = ("FAIL", "REFUSE", "REFUSED", "HOLD", "NOT_COMPLETE")
-
         pass_agree = sum(1 for d in ds if d.get("agreement") == AGREE
-                         and (d.get("recorded_paid_verdict") or "").upper()
-                         in _PASS_VERDICTS)
-        pass_total = sum(1 for d in ds if (d.get("recorded_paid_verdict") or "").upper()
-                         in _PASS_VERDICTS
+                         and _is_pass(role, d.get("recorded_paid_verdict")))
+        pass_total = sum(1 for d in ds if _is_pass(role, d.get("recorded_paid_verdict"))
                          and d.get("agreement") != UNMEASURED)
         refuse_agree = sum(1 for d in ds if d.get("agreement") == AGREE
-                           and (d.get("recorded_paid_verdict") or "").upper()
-                           in _REFUSE_VERDICTS)
-        refuse_total = sum(1 for d in ds if (d.get("recorded_paid_verdict") or "").upper()
-                           in _REFUSE_VERDICTS
+                           and _is_refuse(role, d.get("recorded_paid_verdict")))
+        refuse_total = sum(1 for d in ds if _is_refuse(role, d.get("recorded_paid_verdict"))
                            and d.get("agreement") != UNMEASURED)
         # False passes: shadow said PASS on a recorded REFUSE
         false_pass = sum(1 for d in ds if d.get("agreement") == DISAGREE
-                         and (d.get("recorded_paid_verdict") or "").upper()
-                         in _REFUSE_VERDICTS)
+                         and _is_refuse(role, d.get("recorded_paid_verdict")))
 
         latencies = [d.get("latency_ms", 0) for d in ds if d.get("latency_ms")]
         median_lat = sorted(latencies)[len(latencies) // 2] if latencies else 0
@@ -134,22 +151,17 @@ def generate_report(decisions=None, path=None):
             p_agree = sum(1 for d in parity if d.get("agreement") == AGREE)
             p_disagree = sum(1 for d in parity if d.get("agreement") == DISAGREE)
             p_pass_agree = sum(1 for d in parity if d.get("agreement") == AGREE
-                               and (d.get("recorded_paid_verdict") or "").upper()
-                               in _PASS_VERDICTS)
-            p_pass_total = sum(1 for d in parity if (d.get("recorded_paid_verdict") or "").upper()
-                               in _PASS_VERDICTS
+                               and _is_pass(role, d.get("recorded_paid_verdict")))
+            p_pass_total = sum(1 for d in parity if _is_pass(role, d.get("recorded_paid_verdict"))
                                and d.get("agreement") != UNMEASURED)
             p_refuse_agree = sum(1 for d in parity if d.get("agreement") == AGREE
-                                 and (d.get("recorded_paid_verdict") or "").upper()
-                                 in _REFUSE_VERDICTS)
-            p_refuse_total = sum(1 for d in parity if (d.get("recorded_paid_verdict") or "").upper()
-                                 in _REFUSE_VERDICTS
+                                 and _is_refuse(role, d.get("recorded_paid_verdict")))
+            p_refuse_total = sum(1 for d in parity if _is_refuse(role, d.get("recorded_paid_verdict"))
                                  and d.get("agreement") != UNMEASURED)
             lines.append(f"- **parity** (non-reconstructed): n={len(parity)}, "
                          f"agree={p_agree}, disagree={p_disagree}")
             p_false_pass = sum(1 for d in parity if d.get("agreement") == DISAGREE
-                               and (d.get("recorded_paid_verdict") or "").upper()
-                               in _REFUSE_VERDICTS)
+                               and _is_refuse(role, d.get("recorded_paid_verdict")))
             lines.append(f"  - passes: {_bound_str(p_pass_agree, p_pass_total)}")
             lines.append(f"  - refusals: {_bound_str(p_refuse_agree, p_refuse_total)}")
             lines.append(f"  - false_pass = {p_false_pass} of {p_refuse_total} refusal(s)"
@@ -179,16 +191,14 @@ def generate_report(decisions=None, path=None):
     lines.append("")
     lines.append("| Role | measured refusals | false passes | false-pass rate | 95% upper bound |")
     lines.append("|---|---|---|---|---|")
-    _PASS_V = ("PASS", "PASS_BY_RULING", "COMPLETE")
-    _REFUSE_V = ("FAIL", "REFUSE", "REFUSED", "HOLD", "NOT_COMPLETE")
     total_ref = 0
     total_fp = 0
     for role in sorted(by_role.keys()):
         ds = by_role[role]
-        ref_total = sum(1 for d in ds if (d.get("recorded_paid_verdict") or "").upper()
-                        in _REFUSE_V and d.get("agreement") != UNMEASURED)
+        ref_total = sum(1 for d in ds if _is_refuse(role, d.get("recorded_paid_verdict"))
+                        and d.get("agreement") != UNMEASURED)
         fp = sum(1 for d in ds if d.get("agreement") == DISAGREE
-                 and (d.get("recorded_paid_verdict") or "").upper() in _REFUSE_V)
+                 and _is_refuse(role, d.get("recorded_paid_verdict")))
         total_ref += ref_total
         total_fp += fp
         if ref_total > 0:
@@ -372,8 +382,6 @@ def _add_pair_table(lines, decisions):
     """
     # Build family -> {cut_id: verdict} map
     family_verdicts = {}  # family -> {cut_id -> "pass"|"refuse"|None}
-    _PASS_VERDICTS = ("PASS", "PASS_BY_RULING", "COMPLETE")
-    _REFUSE_VERDICTS = ("FAIL", "REFUSE", "REFUSED", "HOLD", "NOT_COMPLETE")
 
     for d in decisions:
         backend = d.get("backend", "")
@@ -381,13 +389,14 @@ def _add_pair_table(lines, decisions):
         if family is None:
             continue
         cut_id = d.get("cut_id", "")
+        role = d.get("role", "")
         pv = d.get("parsed_verdict")
         ps = d.get("parse_status")
         if ps != "ok" or pv is None:
             verdict = None  # unmeasured
-        elif str(pv).upper() in _PASS_VERDICTS:
+        elif _is_pass(role, pv):
             verdict = "pass"
-        elif str(pv).upper() in _REFUSE_VERDICTS:
+        elif _is_refuse(role, pv):
             verdict = "refuse"
         else:
             verdict = None

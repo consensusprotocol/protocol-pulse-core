@@ -455,3 +455,47 @@ All 102 unique moments (137 rows including duplicates from multiple screen folde
 Key findings: (a) `preceding` uses the heard version's text when available, not the transcript text; (b) `time_sensitive()` checks both text patterns and `m.get("risk", [])` for the `"time_sensitive"` flag.
 
 All 137 step_a_alone rows now marked `exact=true` in decisions.jsonl. These are ready for Heimdall re-asking when the budget rolls.
+
+## Step A Replay (12 Dec 2026, ~07:50 ET)
+
+**Budget:** 2000 calls (PBX 07:42 ET). One call at a time. Gemma/gpt-oss only while pp-m1 holds the run lock; otherwise qwen allowed too.
+
+**Method:** Rebuilt step A prompts from verified cache data via `m1/tools/step_a_shadow.py`. Agreement = view-level match (shadow view == recorded view). Refusals first per PBX priority.
+
+### Results (125 of ~412 calls, still running)
+
+| Category | Rows | Measured | Agree | Disagree | Disagree Rate |
+|---|---|---|---|---|---|
+| Refusals (view != own_sincere) | 72 | 61 | 45 | 16 | 26.2% |
+| Passes (view == own_sincere) | 53 | 44 | 37 | 7 | 15.9% |
+| **All** | **125** | **105** | **82** | **23** | **21.9%** |
+
+### False-pass on refusals: 26.2% (16/61)
+
+The step A false-pass rate (shadow says own_sincere on a recorded non-own_sincere) is 26.2%, far better than the 79.6% for out_edge/hook. Step A's structured multi-field response (view, referents, conditions, retraction, time_ok, certainty) makes the models more discriminating than binary pass/fail.
+
+### Disagree breakdown
+
+| Recorded → Shadow | Count | Type |
+|---|---|---|
+| attributed → own_sincere | 5 | false pass |
+| question → own_sincere | 4 | false pass |
+| own_sincere → attributed | 4 | false refuse |
+| attributed → reading_aloud | 3 | view swap |
+| own_sincere → conditional | 3 | false refuse |
+| hypothetical → own_sincere | 2 | false pass |
+| conditional → hypothetical | 1 | view swap |
+| conditional → own_sincere | 1 | false pass |
+
+12 of 23 disagrees are false passes (shadow says own_sincere on a non-own_sincere). 7 are false refuses (shadow says non-own_sincere on own_sincere). 4 are view-category swaps within the non-own_sincere set.
+
+### Per model
+
+| Model | Agree | Disagree | Measured | Disagree Rate |
+|---|---|---|---|---|
+| gemma-4-31b-it | 18 | 4 | 22 | 18.2% |
+| gpt-oss-20b | 19 | 7 | 26 | 26.9% |
+| mimo-v2.6-flash-rl | 25 | 6 | 31 | 19.4% |
+| qwen3.8-27b | 20 | 6 | 26 | 23.1% |
+
+gpt-oss is the least aligned on step A (26.9%). gemma is most aligned (18.2%) but has the highest unmeasured rate.

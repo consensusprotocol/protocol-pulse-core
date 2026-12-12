@@ -24,8 +24,10 @@ sys.path.insert(0, os.path.join(ROOT, "pipeline"))
 SHADOW_OUT = os.environ.get("PP_SHADOW_OUT", "/home/ultron/pp_shadow_out")
 INGEST_STATE = "/home/ultron/worktrees/pp-ingest/docs/audits/parallel/pp-ingest_STATE.md"
 
-# Step A models to replay on (PBX: gemma, gpt-oss, mimo)
+# Step A models to replay on (PBX 07:42 ET: gemma, gpt-oss, mimo; qwen when no run lock)
 TARGET_MODELS = ("gemma", "gpt-oss", "mimo")
+LOCK_ONLY_MODELS = ("gemma", "gpt-oss")  # allowed while pp-m1 holds the run lock
+RUN_LOCK_PATH = "/home/ultron/pp_m1_out/run/lock"
 
 
 def _load_step_a_rows():
@@ -43,16 +45,30 @@ def _load_step_a_rows():
     return refusals + passes
 
 
-def _pick_backends(provider):
-    """Pick gemma, gpt-oss, mimo backends from Heimdall."""
+def _run_lock_held():
+    """Check if pp-m1 run lock is held."""
+    return os.path.exists(RUN_LOCK_PATH)
+
+
+def _pick_backends(provider, check_lock=True):
+    """Pick Heimdall backends. While pp-m1 holds the run lock, only gemma and
+    gpt-oss; otherwise also mimo and qwen."""
     backends = provider.heimdall_backends()
+    lock_held = _run_lock_held() if check_lock else False
+    targets = LOCK_ONLY_MODELS if lock_held else TARGET_MODELS
     picked = []
-    for target in TARGET_MODELS:
+    for target in targets:
         for b in backends:
             if target in b:
                 picked.append(b)
                 break
-    return picked
+    # Add qwen when no lock (PBX: "otherwise qwen is allowed")
+    if not lock_held:
+        for b in backends:
+            if "qwen" in b and b not in picked:
+                picked.append(b)
+                break
+    return picked, lock_held
 
 
 def _build_step_a_prompt(context, label):
@@ -196,12 +212,22 @@ def cmd_replay_step_a(args):
         return
 
     # Real replay
-    provider = ShadowProvider(ingest_state_path=INGEST_STATE)
-    backends = _pick_backends(provider)
+    provider = ShadowProvider(ingest_state_path=INGEST_STATE, budget=2000)
+    backends, lock_held = _pick_backends(provider)
     if not backends:
-        print("ERROR: no target Heimdall backends (gemma/gpt-oss/mimo)")
+        print("ERROR: no target Heimdall backends")
         return
-    print(f"Backends: {backends}")
+    print(f"Backends: {backends} (lock={'held' if lock_held else 'free'})")
+
+    # Load existing replay (cut_id, backend) pairs to skip
+    from m1.shadow.decisions import load_decisions
+    existing = load_decisions()
+    already_done = set()
+    for d in existing:
+        if d.get("source") == "replay" and d.get("role") == "step_a_alone":
+            already_done.add((d.get("cut_id"), d.get("backend")))
+    if already_done:
+        print(f"Skipping {len(already_done)} already-done (cut_id, backend) pairs")
 
     count = 0
     batch_count = 0
@@ -218,7 +244,12 @@ def cmd_replay_step_a(args):
         prompt = _build_step_a_prompt(ctx, cut_id)
         rec_pass = _recorded_pass(row)
 
+        # Re-check lock every row (it can change mid-run)
+        backends, lock_held = _pick_backends(provider)
+
         for backend in backends:
+            if (cut_id, backend) in already_done:
+                continue
             try:
                 raw_answer, usage, latency_s, status = provider.call(
                     backend, prompt, max_tokens=4000, seed=7, timeout=120,
@@ -256,12 +287,13 @@ def cmd_replay_step_a(args):
             else:
                 view, proposition, certainty, full_answer, parse_status = None, None, None, None, "transport"
 
-            # Compute agreement
-            if parse_status != "ok":
+            # Compute agreement — for step A, compare view directly.
+            # The production rater's view is the decisive field.
+            if parse_status != "ok" or view is None:
                 agreement = UNMEASURED
             else:
-                shadow_pass = _step_a_pass(view, full_answer)
-                if shadow_pass == rec_pass:
+                recorded_view = row.get("step_a_view")
+                if view == recorded_view:
                     agreement = AGREE
                 else:
                     agreement = DISAGREE
