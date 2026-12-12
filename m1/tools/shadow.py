@@ -10,7 +10,10 @@ Usage:
 import argparse
 import json
 import os
+import re
+import sqlite3
 import sys
+import time
 
 # Ensure the repo root is on sys.path
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -19,60 +22,261 @@ if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
 SHADOW_OUT = os.environ.get("PP_SHADOW_OUT", "/home/ultron/pp_shadow_out")
+RECORD_DB = "/home/ultron/pp_record/record.sqlite"
+
+# The out_edge prompt (from owner_rules.py, release branch)
+OUT_EDGE_PROMPT = """You check where a short video clip ENDS. The clip is cut from a longer recording of one speaker. It
+must never stop while the speaker's thought is unfinished: a viewer must never feel the speaker was cut off in the
+middle of saying something.
+
+WHAT THE SPEAKER SAID JUST BEFORE THE CLIP (context only):
+<before>{before}</before>
+
+THE CLIP (judge its LAST sentence):
+<clip>{clip}</clip>
+
+WHAT THE SPEAKER SAYS RIGHT AFTER THE CLIP, sentence by sentence (a transcript: its full stops can be wrong):
+{after}
+
+QUESTION: does the clip's last sentence FINISH the speaker's thought as it stands?
+Answer "no" only when a viewer hearing the clip alone would feel the speaker was cut off: the clip's last words set up
+something that a following sentence delivers (for example "and the reason is simple." followed by the reason; "here
+is what nobody tells you." followed by it; "there were three warning signs." followed by them), a following sentence
+is really the rest of the same sentence, or the clip stops on an unfinished clause.
+Answer "yes" when the last sentence is complete in itself, even when the speaker goes on to explain it, give an
+example, interpret it or start a new point on the same topic.
+If "no": "finishes_at" is the number in brackets of the FIRST following sentence at whose end the thought is finished,
+or null when none of the listed sentences finishes it.
+Reply with JSON only: {{"complete": "yes|no", "finishes_at": <number or null>, "why": "<one short sentence>"}}"""
+
+# Role ordering: text roles first, vision last
+TEXT_ROLES = ("out_edge",)  # Roles we can build prompts for from record data
+VISION_ROLES = ("crop_face",)  # Vision roles — last
+
+# Ingest state path for yield check
+INGEST_STATE = "/home/ultron/worktrees/pp-ingest/docs/audits/parallel/pp-ingest_STATE.md"
+
+
+def _load_out_edge_data():
+    """Load out_edge replay data from the record database.
+    Returns list of dicts with cut_text, next_text, and check metadata."""
+    if not os.path.exists(RECORD_DB):
+        return []
+    rows = []
+    try:
+        conn = sqlite3.connect(f"file:{RECORD_DB}?mode=ro", uri=True)
+        conn.row_factory = sqlite3.Row
+        cur = conn.execute("""
+            SELECT c.check_name, c.cut_id, c.variant, c.verdict, c.fail_codes,
+                   c.at, c.backend as check_backend,
+                   cu.text as cut_text, cu.channel, cu.video_id,
+                   o.next_text, o.complete as oe_complete, o.backend as oe_backend
+            FROM checks c
+            LEFT JOIN cuts cu ON c.cut_id = cu.cut_id
+            LEFT JOIN out_edge_analyses o ON c.cut_id = o.cut_id
+            WHERE c.check_name = 'out_edge'
+            ORDER BY c.at
+        """)
+        for r in cur:
+            rows.append(dict(r))
+        conn.close()
+    except (sqlite3.Error, OSError) as e:
+        print(f"  DB error: {e}")
+    return rows
+
+
+def _build_out_edge_prompt(cut_text, next_text):
+    """Build an out_edge prompt from the cut text and following sentences."""
+    clip = " ".join(str(cut_text or "").split())
+    # Split next_text into sentences for the [0], [1], ... format
+    sentences = []
+    for s in re.split(r'(?<=[.!?])\s+', str(next_text or "").strip()):
+        s = s.strip()
+        if s:
+            sentences.append(s)
+    after = "\n".join(f"[{i}] {s}" for i, s in enumerate(sentences))
+    return OUT_EDGE_PROMPT.format(
+        before="(context not available in replay — the clip's source transcript before it)",
+        clip=clip,
+        after=after or "(none: the recording ends with the clip)",
+    )
+
+
+def _parse_out_edge_answer(text):
+    """Parse a JSON response for the out_edge check.
+    Returns (parsed_verdict, parse_status)."""
+    if not text or not text.strip():
+        return None, "empty"
+    # Find first JSON object with "complete" key
+    for m in re.finditer(r"\{", text):
+        try:
+            dec = json.JSONDecoder()
+            obj, _ = dec.raw_decode(text, m.start())
+            if isinstance(obj, dict) and "complete" in obj:
+                a = str(obj["complete"]).strip().lower()
+                if a in ("yes", "true"):
+                    return "COMPLETE", "ok"
+                elif a in ("no", "false"):
+                    return "NOT_COMPLETE", "ok"
+                else:
+                    return None, "malformed"
+        except (json.JSONDecodeError, ValueError):
+            continue
+    return None, "malformed"
 
 
 def cmd_replay(args):
     """Replay recorded decisions through the shadow harness."""
     from m1.shadow.replay import build_replay_set, replay_decisions
     from m1.shadow.decisions import make_decision_row, write_decision
+    from m1.shadow.provider import (
+        ShadowProvider, ShadowBudgetExhausted, ShadowIngestYield,
+        ShadowPaidCallRefused,
+    )
 
-    replay_set = build_replay_set(seed=args.seed)
-    total = sum(len(v) for v in replay_set.values())
-    print(f"Replay set: {total} decisions across {len(replay_set)} roles")
-
-    count = 0
-    for role, row, reconstructed in replay_decisions(replay_set, dry_run=args.dry_run):
-        if args.limit and count >= args.limit:
-            break
-
-        variant = row.get("variant", row.get("cut_id", "?"))[:20]
-        heard = (row.get("heard_words") or "(reconstructed)")[:60]
-        verdict = row.get("verdict", "?")
-
-        if args.dry_run:
+    if args.dry_run:
+        # Dry-run: use the original replay set from checks.csv/DB
+        replay_set = build_replay_set(seed=args.seed)
+        total = sum(len(v) for v in replay_set.values())
+        print(f"Replay set: {total} decisions across {len(replay_set)} roles")
+        count = 0
+        for role, row, reconstructed in replay_decisions(replay_set, dry_run=True):
+            if args.limit and count >= args.limit:
+                break
+            variant = row.get("variant", row.get("cut_id", "?"))[:20]
+            heard = (row.get("heard_words") or "(reconstructed)")[:60]
+            verdict = row.get("verdict", "?")
             print(f"  [{role}] {variant} verdict={verdict} "
                   f"reconstructed={reconstructed} heard={heard}")
-        else:
-            # In a real replay, we would call the shadow provider here
-            # For now, record a dry-run decision
-            d = make_decision_row(
-                role=role,
-                prompt_version="shadow-v1",
-                heard_words=row.get("heard_words", ""),
-                predecessor_text=row.get("predecessor_text"),
-                policy_version="consensus-20261211",
-                show_date=row.get("at", "")[:10],
-                cut_id=variant,
-                backend="dry-run",
-                model_revision=None,
-                raw_answer="",
-                parsed_verdict=None,
-                parse_status="empty",
-                latency_ms=0,
-                recorded_paid_verdict=verdict,
-                recorded_check_name=row.get("check_name"),
-                recorded_variant=variant,
-                recorded_fail_codes=row.get("fail_codes"),
-                recorded_at=row.get("at"),
-                reconstructed=reconstructed,
+            count += 1
+        print(f"\nProcessed {count} decisions (dry-run)")
+        return
+
+    # Real replay: load from record DB, build prompts, call Heimdall
+    provider = ShadowProvider(ingest_state_path=INGEST_STATE)
+    backends = provider.heimdall_backends()
+    if not backends:
+        print("ERROR: no Heimdall backends available")
+        return
+    # Prefer qwen/qwen3.8-27b@low for out_edge (matches production)
+    oe_backend = None
+    for b in backends:
+        if "qwen" in b and "low" in b:
+            oe_backend = b
+            break
+    if not oe_backend:
+        oe_backend = backends[0]
+    print(f"Using backend: {oe_backend}")
+
+    # Load out_edge data from record DB
+    oe_rows = _load_out_edge_data()
+    print(f"Loaded {len(oe_rows)} out_edge checks from record DB")
+
+    # Filter to rows with usable data
+    usable = [r for r in oe_rows if r.get("cut_text") and r.get("next_text")]
+    print(f"Usable (have cut_text + next_text): {len(usable)}")
+
+    if args.limit:
+        usable = usable[:args.limit]
+
+    count = 0
+    batch_count = 0
+    for row in usable:
+        # Build prompt
+        prompt = _build_out_edge_prompt(row["cut_text"], row["next_text"])
+        cut_id = row.get("cut_id", "?")
+        recorded_verdict = row.get("verdict", "?")
+
+        # Call Heimdall
+        try:
+            raw_answer, usage, latency_s, status = provider.call(
+                oe_backend, prompt, max_tokens=500, seed=7, timeout=120,
             )
-            write_decision(d)
-            print(f"  [{role}] {variant} -> recorded (dry-run decision)")
+        except ShadowBudgetExhausted as e:
+            print(f"\n  BUDGET EXHAUSTED: {e}")
+            break
+        except ShadowIngestYield as e:
+            print(f"\n  INGEST YIELD: {e} — pausing 10 min")
+            time.sleep(600)
+            continue
+        except ShadowPaidCallRefused as e:
+            print(f"\n  PAID CALL REFUSED: {e}")
+            break
 
+        latency_ms = latency_s * 1000
+
+        # Parse
+        if status == "ok_json" or status == "malformed":
+            # Try to parse even "malformed" (non-JSON) responses
+            parsed_verdict, parse_status = _parse_out_edge_answer(raw_answer)
+        elif status == "empty":
+            parsed_verdict, parse_status = None, "empty"
+        elif status.startswith("http_"):
+            parsed_verdict, parse_status = None, "transport"
+            code = status.split("_", 1)[1]
+            if code in ("429", "503"):
+                wait = 60 + count * 10
+                print(f"  {status} — backing off {wait}s")
+                time.sleep(wait)
+                continue
+        elif status == "timeout":
+            parsed_verdict, parse_status = None, "timeout"
+        else:
+            parsed_verdict, parse_status = None, "transport"
+
+        # Map recorded verdict to pass/refuse for agreement
+        rec_pass = recorded_verdict in ("PASS", "COMPLETE")
+        shadow_pass = parsed_verdict in ("COMPLETE",)
+        # For the recorded side: out_edge PASS means complete, FAIL means not complete
+        recorded_for_agreement = "COMPLETE" if rec_pass else "FAIL"
+
+        d = make_decision_row(
+            role="out_edge",
+            prompt_version="shadow-v1-out_edge",
+            heard_words=row.get("cut_text", ""),
+            predecessor_text=None,
+            policy_version="consensus-20261211",
+            show_date=(row.get("at") or "")[:10],
+            cut_id=cut_id,
+            backend=oe_backend,
+            model_revision=None,
+            raw_answer=raw_answer[:2000] if raw_answer else "",
+            parsed_verdict=parsed_verdict,
+            parse_status=parse_status,
+            latency_ms=latency_ms,
+            recorded_paid_verdict=recorded_for_agreement,
+            recorded_check_name="out_edge",
+            recorded_variant=row.get("variant") or cut_id,
+            recorded_fail_codes=row.get("fail_codes"),
+            recorded_at=row.get("at"),
+            reconstructed=True,  # We reconstructed from cut text, not heard_words
+        )
+        write_decision(d)
         count += 1
+        batch_count += 1
 
-    print(f"\nProcessed {count} decisions"
-          f" ({'dry-run' if args.dry_run else 'recorded'})")
+        status_char = "." if parse_status == "ok" else "E" if parse_status == "empty" else "M" if parse_status == "malformed" else "T"
+        agree_char = "=" if d["agreement"] == "agree" else "X" if d["agreement"] == "disagree" else "?"
+        sys.stdout.write(f"{status_char}{agree_char}")
+        sys.stdout.flush()
+
+        # Every 50 decisions, regenerate report
+        if batch_count >= 50:
+            sys.stdout.write(f"\n  [{count}/{len(usable)}] batch of {batch_count}\n")
+            sys.stdout.flush()
+            from m1.shadow.report import generate_report
+            generate_report()
+            batch_count = 0
+
+        # Pace: small delay between calls to be a good neighbor
+        time.sleep(0.5)
+
+    # Final report
+    sys.stdout.write(f"\n")
+    print(f"Processed {count} decisions (real Heimdall calls)")
+    from m1.shadow.report import generate_report
+    text, path = generate_report()
+    print(f"Report updated: {path}")
 
 
 def cmd_report(args):

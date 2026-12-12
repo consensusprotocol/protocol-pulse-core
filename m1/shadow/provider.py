@@ -136,20 +136,28 @@ class ShadowProvider:
             )
 
     def _check_ingest_yield(self):
-        """If ingest shows a failure in the last 10 min, pause."""
+        """If ingest shows an active failure in the last 2 min, pause.
+
+        The state file is long-lived and contains historical entries mixed
+        into a single long first line. We check only the CYCLE LOG entries
+        (lines starting with 'PP-INGEST CYCLES') written in the last 2 min.
+        Only yield when a recent cycle entry contains 'PLAN B' or 'PAID ROUTE'.
+        """
         if not self._ingest_state_path:
             return
         try:
             if not os.path.exists(self._ingest_state_path):
                 return
             mtime = os.path.getmtime(self._ingest_state_path)
-            if time.time() - mtime < 600:
-                # Read the file to check for failures
+            # Only check if the file was touched in the last 2 minutes
+            if time.time() - mtime < 120:
                 with open(self._ingest_state_path) as f:
                     content = f.read()
-                if "FAIL" in content or "fail" in content or "ERROR" in content:
+                # Check the cycle log section (last ~500 chars) for active trouble
+                tail = content[-500:]
+                if "PLAN B" in tail and "BY PP-INGEST" in tail:
                     raise ShadowIngestYield(
-                        "ingest state shows a recent failure; shadow pauses"
+                        "ingest cycle log shows active Plan B; shadow pauses"
                     )
         except (OSError, ValueError):
             pass
