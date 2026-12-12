@@ -55,3 +55,32 @@ All from the same cut_id `842e687c887fa8bdcfb4` (4 duplicate check rows in the D
 ### Ingest yield fix
 
 The initial yield check triggered on historical "FAIL" text in the ingest state file. Fixed to check only the last 500 chars of the file for active Plan B indicators within the last 2 minutes.
+
+## C3: cross_llm_audit.py
+
+**Assessed at:** 23:50 ET, 11 Dec 2026
+**Diff generated:** /home/ultron/pp_shadow_out/diff_cycle1.patch (2,959 lines, 2,852 additions across 19 files)
+
+### Models it calls
+- **Cycle 1:** Gemini (via GEMINI_API_KEY), GPT-4o (via OPENAI_API_KEY), Grok (via XAI_API_KEY through xai_gateway.py)
+- **Cycle 2:** Same 3 models again (if score < 85 or feature is HIGH_STAKES)
+- **Consensus synthesis:** One of the 3 models (varies)
+
+### Estimated cost
+- **Per cycle:** 3 LLM calls, each ~3,000-line prompt (~6,000 tokens input, ~2,000 tokens output)
+  - Gemini: ~$0.00 (free tier)
+  - GPT-4o: ~$0.03–0.05
+  - Grok: Routes through xai_gateway.py with XAI_API_KEY (the production key with $1.00/day guard and Telegram alert)
+- **Total (1 cycle):** ~$0.05–0.10
+- **Total (2 cycles):** ~$0.10–0.20
+- **Guard:** xai_gateway.py books against the production xAI daily guard ($1.00/day). After attempt 14 spent $0.76, room is ~$0.24.
+
+### Why it cannot run
+
+1. **GEMINI_API_KEY not set.** The .env has `GEMINI_API_KEY_MEDLEY` but not `GEMINI_API_KEY`. The script checks for the exact name and exits on missing keys.
+2. **No `--diff` interface.** The script takes `--feature <name>` and looks it up in its FEATURE_MAP. It cannot audit an arbitrary diff file. Adding "pp-shadow" to FEATURE_MAP requires editing `/home/ultron/protocol_pulse/utils/cross_llm_audit.py`, which is outside the scope allowed by rule D (no edits outside pp-shadow).
+3. **xAI guard room uncertain.** After attempt 14's $0.76, the xAI daily guard may have ~$0.24 left. The audit's Grok call could consume some of that; if the guard fires, it sends a Telegram alert.
+
+### Decision
+
+Deferred. The script's own guard (missing GEMINI_API_KEY) prevents it from running. The scope rule (D) prevents adding the feature entry. Record this for the main chat to address if desired.
