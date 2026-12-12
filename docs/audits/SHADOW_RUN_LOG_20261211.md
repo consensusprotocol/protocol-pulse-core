@@ -590,3 +590,31 @@ The second-family step A check is well-calibrated. 5 of 6 view classifications h
 ### Comparison: Step A ALONE (16.1%) vs Step A AFTER (19.3%)
 
 The supports-with-preceding disagree rate is **higher** than the openers-alone rate (19.3% vs 16.1%). The `<preceding>` context gives shadow models additional text that may cause them to interpret the current clip as contextualizing or attributing the preceding speaker's view rather than expressing the current speaker's own view — producing more conservative (false-refuse) calls. gpt-oss is the most stable across both conditions (16.3% alone → 14.3% after). mimo worsens the most (14.4% → 22.7%).
+
+## Hook Refusal Replay (12 Dec 2026, 15:30–16:00 ET)
+
+**Context:** 38 unshadowed hook refusals (production FAIL) replayed via `hook_shadow.py --replay-refusals`. Hook scoring uses scroll/alone/setup axes (1-5), floors 3/4/3 — a cut fails if any axis is below floor. Production uses `xai:grok-4.20-0309-reasoning`.
+
+**Budget:** 152 calls (1168→1320/2000 budget). All 4 backends (lock free).
+
+### Results (FINAL — 152 calls, 38/38 hooks)
+
+| Model | Measured | Agree | Disagree | Disagree Rate | None/Timeout |
+|---|---|---|---|---|---|
+| **gemma-4-31b-it** | 19 | 9 | 10 | 52.6% | 19 (50%) |
+| **gpt-oss-20b** | 38 | 24 | 14 | 36.8% | 0 (0%) |
+| **qwen3.8-27b** | 5 | 5 | 0 | 0.0% | 33 (87%) |
+| **mimo-v2.6-flash-rl** | 38 | 14 | 24 | 63.2% | 0 (0%) |
+| **ALL** | **100** | **52** | **48** | **48.0%** | **52** |
+
+### Per-hook breakdown
+
+- **11 hooks**: all measured backends agree (refusal correct)
+- **27 hooks**: at least one backend disagrees (would pass)
+- **13 hooks**: majority of measured backends say PASS (refusal questionable)
+
+### Finding
+
+The 48% disagree rate is dramatically higher than step A (16-19%). This means nearly half of Grok's hook refusals are reversed by the shadow fleet. The shadow models are significantly more permissive on the hook scoring axes than Grok. mimo is most permissive (63.2% disagree), gpt-oss moderate (36.8%), qwen unusable (87% timeout). 13 of 38 hooks have a shadow majority that would flip the refusal — these are candidates for review.
+
+Note: qwen's 87% timeout rate makes it unreliable for hook scoring at the current 120s timeout. gemma also shows 50% timeout. The hook prompt may be too complex for smaller models at low token budgets.
