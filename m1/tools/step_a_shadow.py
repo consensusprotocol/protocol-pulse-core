@@ -30,15 +30,35 @@ LOCK_ONLY_MODELS = ("gemma", "gpt-oss")  # allowed while pp-m1 holds the run loc
 RUN_LOCK_PATH = "/home/ultron/pp_m1_out/run/lock"
 
 
-def _load_step_a_rows():
-    """Load exact step_a_alone rows from decisions.jsonl, refusals first."""
+def _load_step_a_rows(role="step_a_alone"):
+    """Load step_a rows from decisions.jsonl, refusals first.
+
+    role: "step_a_alone" for openers, "step_a_after" for supports with <preceding>.
+    For step_a_after, loads from_caches rows (they have the production verdicts).
+    """
     rows = []
     path = os.path.join(SHADOW_OUT, "decisions.jsonl")
     with open(path) as f:
         for line in f:
             d = json.loads(line)
-            if d.get("role") == "step_a_alone" and d.get("exact"):
-                rows.append(d)
+            if d.get("role") != role:
+                continue
+            # For alone: use exact rows (verified reconstructions)
+            # For after: use from_caches rows (production verdicts from STEP_A_CACHE)
+            if role == "step_a_alone" and not d.get("exact"):
+                continue
+            if role == "step_a_after" and d.get("source") != "from_caches":
+                continue
+            rows.append(d)
+    # Deduplicate by cut_id (keep first per production backend)
+    seen = set()
+    deduped = []
+    for r in rows:
+        key = (r.get("cut_id"), r.get("backend"))
+        if key not in seen:
+            seen.add(key)
+            deduped.append(r)
+    rows = deduped
     # Sort: refusals first (view != own_sincere), then passes
     refusals = [r for r in rows if r.get("step_a_view") != "own_sincere"]
     passes = [r for r in rows if r.get("step_a_view") == "own_sincere"]
@@ -184,10 +204,11 @@ def cmd_replay_step_a(args):
         ShadowPaidCallRefused,
     )
 
-    rows = _load_step_a_rows()
+    role = getattr(args, "role", "step_a_alone")
+    rows = _load_step_a_rows(role=role)
     n_refusals = sum(1 for r in rows if r.get("step_a_view") != "own_sincere")
     n_passes = len(rows) - n_refusals
-    print(f"Step A rows: {len(rows)} ({n_refusals} refusals, {n_passes} passes)")
+    print(f"Step A rows ({role}): {len(rows)} ({n_refusals} refusals, {n_passes} passes)")
 
     if args.limit:
         rows = rows[:args.limit]
@@ -224,7 +245,7 @@ def cmd_replay_step_a(args):
     existing = load_decisions()
     already_done = set()
     for d in existing:
-        if d.get("source") == "replay" and d.get("role") == "step_a_alone":
+        if d.get("source") == "replay" and d.get("role") == role:
             already_done.add((d.get("cut_id"), d.get("backend")))
     if already_done:
         print(f"Skipping {len(already_done)} already-done (cut_id, backend) pairs")
@@ -300,7 +321,7 @@ def cmd_replay_step_a(args):
 
             # Build decision row
             did = decision_id(
-                "step_a_alone", "shadow-v1-step_a", row.get("cut_id", ""),
+                role, f"shadow-v1-{role}", row.get("cut_id", ""),
                 None, "consensus-20261212", "", cut_id,
             )
             d = {
@@ -309,8 +330,8 @@ def cmd_replay_step_a(args):
                 ).hexdigest(),
                 "attempt_id": attempt_id(),
                 "ts_et": _now_et(),
-                "role": "step_a_alone",
-                "prompt_version": "shadow-v1-step_a",
+                "role": role,
+                "prompt_version": f"shadow-v1-{role}",
                 "heard_words": row.get("cut_id", ""),
                 "predecessor_text": None,
                 "policy_version": "consensus-20261212",
@@ -486,9 +507,18 @@ def _rebuild_contexts(rows):
     from datetime import datetime
     from zoneinfo import ZoneInfo
     et = ZoneInfo("America/New_York")
+    def _parse_screen_date(dirname):
+        name = os.path.basename(dirname).replace("screen_", "")
+        # Strip suffixes like _preseal0, _openers_second, etc.
+        ts_part = name.split("_")[0] if "_" in name[16:] else name
+        # Also handle names with extra parts after the Z
+        if "Z" in ts_part:
+            ts_part = ts_part[:ts_part.index("Z") + 1]
+        return datetime.strptime(ts_part, "%Y%m%dT%H%M%SZ"
+                                 ).replace(tzinfo=ZoneInfo("UTC")).astimezone(et).strftime("%Y-%m-%d")
+
     show_dates = sorted(set(
-        datetime.strptime(os.path.basename(d).replace("screen_", ""), "%Y%m%dT%H%M%SZ"
-                          ).replace(tzinfo=ZoneInfo("UTC")).astimezone(et).strftime("%Y-%m-%d")
+        _parse_screen_date(d)
         for d in _glob.glob("/home/ultron/pp_m1_out/screen_*")
         if os.path.isdir(d)
     ))
@@ -754,6 +784,9 @@ def main():
     p.add_argument("--dry-run", action="store_true", help="Don't make Heimdall calls")
     p.add_argument("--refusals-only", action="store_true",
                    help="Only replay refusals (view != own_sincere)")
+    p.add_argument("--role", default="step_a_alone",
+                   choices=["step_a_alone", "step_a_after"],
+                   help="Which step_a role to replay")
     args = p.parse_args()
     cmd_replay_step_a(args)
 

@@ -11,7 +11,22 @@ import glob
 import hashlib
 import json
 import os
+import sys
 import time
+
+# Compute version hashes for step_a role identification
+_ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+if _ROOT not in sys.path:
+    sys.path.insert(0, _ROOT)
+if os.path.join(_ROOT, "pipeline") not in sys.path:
+    sys.path.insert(0, os.path.join(_ROOT, "pipeline"))
+try:
+    import context_integrity as _CI
+    _STEP_A_ALONE_VERSION = hashlib.sha256(_CI.STEP_A.encode()).hexdigest()[:12]
+    _STEP_A_SUPPORT_VERSION = hashlib.sha256(_CI.STEP_A_SUPPORT.encode()).hexdigest()[:12]
+except Exception:
+    _STEP_A_ALONE_VERSION = "9d43580c729b"
+    _STEP_A_SUPPORT_VERSION = "38cf040c1e78"
 
 SCREEN_DIR = "/home/ultron/pp_m1_out"
 SHADOW_OUT = os.environ.get("PP_SHADOW_OUT", "/home/ultron/pp_shadow_out")
@@ -165,9 +180,12 @@ def ingest_step_a(screen_dir):
             view = analysis.get("view", "")
             replayed = analysis.get("replayed", False)
 
-            # Determine role: alone vs after based on key structure
-            # Keys with 3+ parts after cut_id suggest predecessor was involved
-            role = "step_a_alone"  # default
+            # Determine role: alone vs after based on version hash in the key
+            version_hash = parts[-1] if len(parts) >= 4 else ""
+            if version_hash == _STEP_A_SUPPORT_VERSION:
+                role = "step_a_after"
+            else:
+                role = "step_a_alone"
 
             did = _cache_decision_id(
                 role, "step_a_cache", str(proposition)[:200], None,
