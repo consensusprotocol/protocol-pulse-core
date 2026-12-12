@@ -16,12 +16,15 @@ REPORTS_DIR = os.path.join(SHADOW_OUT, "reports")
 BANK_STATE = "/home/ultron/pp_m1_out/bank/BANKER_STATE.json"
 SCREEN_DIR = "/home/ultron/pp_m1_out"
 
-# Pair rule (A5): candidate families
+# Pair rule (A5): candidate families — substring match in backend name
 PAIR_FAMILIES = {
     "gemma-4-31b-it": "gemma",
     "gpt-oss-20b": "gpt-oss",
     "mimo": "mimo",
     "nemotron": "nemotron",
+    "deepseek": "deepseek",
+    "minimax": "minimax",
+    "glm": "glm",
 }
 # qwen and qwen-low are one family, diagnostic only
 QWEN_FAMILY = "qwen"
