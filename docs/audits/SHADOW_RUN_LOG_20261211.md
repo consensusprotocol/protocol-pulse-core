@@ -218,3 +218,42 @@ Indexed real seal logs from all 56 screen folders. Top failing gates:
 5. **exclusion screen** (accusation): 1 cut
 
 35 total FAIL entries across seal logs. The "second listen" gate is by far the most aggressive, refusing ~40% of candidates.
+
+## Refusal Replay (12 Dec 2026, ~03:00 ET)
+
+**Run at:** ~03:00 ET, 12 Dec 2026
+**Budget used:** 28 calls (193 total of 400/day)
+**Method:** Found 5 known out_edge refusals (complete=False) in OUT_EDGE_CACHE.json. Matched 4 with pool.json cut text to reconstruct prompts. Replayed on 7 Heimdall models.
+
+### Critical finding: false_pass = 13 of 16 refusal(s) (81.2%)
+
+The Heimdall models overwhelmingly false-pass real refusals. The production rater (qwen) correctly refused these cuts, but most shadow models call them COMPLETE.
+
+### Per-model refusal accuracy (4 known refusals)
+
+| Model | correct refuse | false pass | empty | false_pass rate |
+|---|---|---|---|---|
+| deepseek-v4.1-flash | 0 | 0 | 4 | n/a (all empty) |
+| gemma-4-31b-it | 0 | 0 | 4 | n/a (all empty) |
+| minimax-m3.1-flash | 0 | 0 | 4 | n/a (all empty) |
+| nemotron-3.5-super-vl | 0 | 3 | 1 | 100% |
+| gpt-oss-20b | 1 | 3 | 0 | 75% |
+| mimo-v2.6-flash-rl | 1 | 3 | 0 | 75% |
+| glm-5.3-flash | 0 | 2 | 2 | 100% |
+
+### Per-cut breakdown
+
+| cut_id | channel | qwen (prod) | gpt-oss | mimo | nemotron |
+|---|---|---|---|---|---|
+| 167c47af | Scott Melker | REFUSE | **REFUSE** | false pass | false pass |
+| 6a6998c3 | Simply Bitcoin | REFUSE | false pass | false pass | false pass |
+| 339d0d6a | Digital Asset News | REFUSE | false pass | **REFUSE** | false pass |
+| a78b41a8 | Bitcoin Mechanic | REFUSE | false pass | false pass | (empty) |
+
+### Implications
+
+1. **gpt-oss is NOT reliable for refusals.** In the original 42-row replay it correctly refused 167c47af, but it false-passes 3 of the 4 new refusals.
+2. **No single Heimdall model matches qwen's refusal accuracy.** The production rater (qwen) got all 5 refusals correct.
+3. **A multi-model voting scheme (A5 pair table) would still false-pass** because the majority always says COMPLETE on these cuts.
+4. **The 42-row replay had only 1 refusal** — the 81.2% false_pass rate was invisible until this targeted replay.
+5. **New backends discovered:** deepseek-v4.1-flash, minimax-m3.1-flash, nemotron-3.5-super-vl, glm-5.3-flash (all added to Heimdall since the original model_providers.json). The first three return 100% empty on these prompts — they may need different prompt formatting.

@@ -383,6 +383,154 @@ def cmd_tail(args):
     print(f"\nTail done: {args.cycles} cycles, watermark={wm:.0f}")
 
 
+def cmd_replay_refusals(args):
+    """Replay known out_edge refusals on other models.
+
+    Builds prompts from pool.json (cut text) + OUT_EDGE_CACHE (next sentences).
+    Only replays cuts where the production rater refused (complete=False).
+    """
+    from m1.shadow.decisions import make_decision_row, write_decision
+    from m1.shadow.provider import (
+        ShadowProvider, ShadowBudgetExhausted, ShadowPaidCallRefused,
+    )
+    from m1.shadow.report import generate_report
+
+    screen_dir = "/home/ultron/pp_m1_out"
+    pool_path = None
+    # Find latest pool
+    passes = os.path.join(screen_dir, "bank", "passes")
+    if os.path.isdir(passes):
+        for d in sorted(os.listdir(passes), reverse=True):
+            p = os.path.join(passes, d, "pool.json")
+            if os.path.exists(p):
+                pool_path = p
+                break
+    if not pool_path:
+        print("ERROR: no pool.json found")
+        return
+
+    # Build cut text lookup from pool
+    with open(pool_path) as f:
+        pool = json.load(f)
+    cut_lookup = {}
+    for c in pool.get("cuts", []):
+        if isinstance(c, dict) and c.get("id") and c.get("text"):
+            cut_lookup[c["id"]] = c
+
+    # Find refusals from OUT_EDGE_CACHE
+    refusals = {}
+    for d in sorted(os.listdir(screen_dir)):
+        if not d.startswith("screen_"):
+            continue
+        cache = os.path.join(screen_dir, d, "OUT_EDGE_CACHE.json")
+        if not os.path.exists(cache):
+            continue
+        with open(cache) as f:
+            data = json.load(f)
+        for key, entry in data.items():
+            if entry.get("complete") is False and entry.get("measured", True):
+                parts = key.split(":")
+                cut_id = parts[0].split("~")[0]
+                if cut_id not in refusals:
+                    refusals[cut_id] = {
+                        "next": entry.get("next", []),
+                        "why": entry.get("why", ""),
+                    }
+
+    # Match refusals with pool text
+    replay_items = []
+    for cut_id, ref_data in refusals.items():
+        if cut_id in cut_lookup:
+            replay_items.append({
+                "cut_id": cut_id,
+                "text": cut_lookup[cut_id]["text"],
+                "channel": cut_lookup[cut_id].get("channel", "?"),
+                "next": ref_data["next"],
+                "recorded_why": ref_data["why"],
+            })
+
+    print(f"Found {len(refusals)} out_edge refusals, {len(replay_items)} with pool text")
+    if not replay_items:
+        print("Nothing to replay")
+        return
+
+    provider = ShadowProvider(ingest_state_path=INGEST_STATE)
+    backends = provider.heimdall_backends()
+    # Only use the specified backends (or all non-qwen)
+    if args.backend:
+        use_backends = [args.backend]
+    else:
+        use_backends = [b for b in backends if "qwen" not in b]
+    print(f"Backends: {use_backends}")
+
+    count = 0
+    for item in replay_items:
+        # Build the out_edge prompt
+        clip = " ".join(item["text"].split())
+        after = "\n".join(f"[{i}] {s}" for i, s in enumerate(item["next"]))
+        prompt = OUT_EDGE_PROMPT.format(
+            before="(context not available — reconstructed from pool text)",
+            clip=clip,
+            after=after or "(none)",
+        )
+
+        for backend in use_backends:
+            try:
+                raw_answer, usage, latency_s, status = provider.call(
+                    backend, prompt, max_tokens=500, seed=7, timeout=120,
+                )
+            except (ShadowBudgetExhausted, ShadowPaidCallRefused) as e:
+                print(f"\n  STOPPED: {e}")
+                generate_report()
+                return
+
+            latency_ms = latency_s * 1000
+
+            if status in ("ok_json", "malformed"):
+                parsed_verdict, parse_status = _parse_out_edge_answer(raw_answer)
+            elif status == "empty":
+                parsed_verdict, parse_status = None, "empty"
+            else:
+                parsed_verdict, parse_status = None, "transport"
+
+            d = make_decision_row(
+                role="out_edge",
+                prompt_version="shadow-v1-out_edge",
+                heard_words=item["text"],
+                predecessor_text=None,
+                policy_version="consensus-20261211",
+                show_date="",
+                cut_id=item["cut_id"],
+                backend=backend,
+                model_revision=None,
+                raw_answer=raw_answer[:2000] if raw_answer else "",
+                parsed_verdict=parsed_verdict,
+                parse_status=parse_status,
+                latency_ms=latency_ms,
+                recorded_paid_verdict="FAIL",
+                recorded_check_name="out_edge",
+                recorded_variant=item["cut_id"],
+                recorded_fail_codes=None,
+                recorded_at=None,
+                reconstructed=True,
+            )
+            write_decision(d)
+            count += 1
+
+            status_char = "." if parse_status == "ok" else "E"
+            agree_char = "=" if d["agreement"] == "agree" else "X"
+            sys.stdout.write(f"{status_char}{agree_char}")
+            sys.stdout.flush()
+            time.sleep(0.5)
+
+        sys.stdout.write(f" [{item['cut_id'][:12]} {item['channel']}]\n")
+        sys.stdout.flush()
+
+    print(f"\nProcessed {count} refusal replays")
+    text, path = generate_report()
+    print(f"Report updated: {path}")
+
+
 def cmd_ingest(args):
     """One-shot ingest from all screen folder caches."""
     from m1.shadow.cache_ingest import (
@@ -432,6 +580,11 @@ def main():
     p_tail.add_argument("--cycles", type=int, default=10,
                         help="Max poll cycles (default 10)")
 
+    p_refusals = sub.add_parser("replay-refusals",
+                                help="Replay out_edge refusals on other models")
+    p_refusals.add_argument("--backend", type=str, default=None,
+                            help="Specific backend (default: all non-qwen)")
+
     p_ingest = sub.add_parser("ingest", help="One-shot cache ingest")
     p_ingest.add_argument("--full", action="store_true",
                           help="Ignore watermark, re-ingest all")
@@ -448,6 +601,8 @@ def main():
         cmd_status(args)
     elif args.command == "tail":
         cmd_tail(args)
+    elif args.command == "replay-refusals":
+        cmd_replay_refusals(args)
     elif args.command == "ingest":
         cmd_ingest(args)
     else:
