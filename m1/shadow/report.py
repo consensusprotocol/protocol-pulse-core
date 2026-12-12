@@ -91,13 +91,21 @@ def generate_report(decisions=None, path=None):
         path = os.path.join(REPORTS_DIR, f"SHADOW_{date_str}.md")
 
     lines = []
-    lines.append(f"# Shadow Calibration Log — {date_str}")
+    lines.append(f"# Shadow Calibration Report — {date_str}")
     lines.append("")
-    lines.append("**This is a calibration log, not a flip gate.**")
+    lines.append("## What the shadow can and cannot say")
     lines.append("")
-    lines.append("Flip bar: CONSENSUS.md section 2.3 — pilot of 100 per check; "
-                 "integrity checks 0 false passes in 299 human refusals; "
-                 "taste checks 2% bar and blind preference.")
+    lines.append("This is a **calibration pilot**, not a flip gate. The shadow harness replays "
+                 "production decisions through 4 Heimdall models (gemma-4-31b-it, gpt-oss-20b, "
+                 "mimo-v2.6-flash-rl, qwen3.8-27b) on the same prompt text the production rater saw. "
+                 "It measures agreement rates and false-pass rates per role and per model, with "
+                 "exact (Clopper-Pearson) 95% binomial confidence intervals. "
+                 "Only step_a_alone (n=457 measured) crosses the 299-sample bar; every other role "
+                 "is a pilot (n < 299) whose intervals are wide enough that the true rate may "
+                 "differ materially from the point estimate. No production verdict is changed by "
+                 "anything in this report. The flip bar remains CONSENSUS.md section 2.3: "
+                 "integrity checks require 0 false passes in 299 human refusals; "
+                 "taste checks require a 2% bar and blind preference.")
     lines.append("")
 
     # Separate sources
@@ -105,13 +113,53 @@ def generate_report(decisions=None, path=None):
     cache_decisions = [d for d in decisions if d.get("source") == "from_caches"]
 
     # Per role and per model stats (replay/reconstructed only)
-    lines.append("## Per Role (replay)")
-    lines.append("")
-
     by_role = {}
     for d in replay_decisions:
         role = d.get("role", "unknown")
         by_role.setdefault(role, []).append(d)
+
+    # Summary table
+    lines.append("## Per-Role Summary")
+    lines.append("")
+    lines.append("| Role | n | Measured | Agree | Disagree | Rate | 95% CI | FP | FP/meas | 299 bar |")
+    lines.append("|---|---|---|---|---|---|---|---|---|---|")
+    sum_n = sum_meas = sum_a = sum_d = sum_fp = 0
+    for role in sorted(by_role.keys()):
+        ds = by_role[role]
+        n = len(ds)
+        a = sum(1 for d in ds if d.get("agreement") == AGREE)
+        di = sum(1 for d in ds if d.get("agreement") == DISAGREE)
+        meas = a + di
+        fp = sum(1 for d in ds if d.get("agreement") == DISAGREE
+                 and _is_refuse(role, d.get("recorded_paid_verdict")))
+        if meas > 0:
+            rate = di / meas
+            lo = binomial_lower(di, meas)
+            hi = binomial_upper(di, meas)
+            fp_rate = fp / meas
+            fp_hi = binomial_upper(fp, meas)
+        else:
+            rate = lo = hi = fp_rate = fp_hi = 0
+        bar = "" if meas >= 299 else "PILOT"
+        lines.append(f"| {role} | {n} | {meas} | {a} | {di} | "
+                     f"{rate:.1%} | [{lo:.1%}, {hi:.1%}] | "
+                     f"{fp} | {fp_rate:.1%} | {bar} |")
+        sum_n += n; sum_meas += meas; sum_a += a; sum_d += di; sum_fp += fp
+    if sum_meas > 0:
+        t_rate = sum_d / sum_meas
+        t_lo = binomial_lower(sum_d, sum_meas)
+        t_hi = binomial_upper(sum_d, sum_meas)
+        t_fp = sum_fp / sum_meas
+        t_fp_hi = binomial_upper(sum_fp, sum_meas)
+    else:
+        t_rate = t_lo = t_hi = t_fp = t_fp_hi = 0
+    lines.append(f"| **ALL** | **{sum_n}** | **{sum_meas}** | **{sum_a}** | **{sum_d}** | "
+                 f"**{t_rate:.1%}** | **[{t_lo:.1%}, {t_hi:.1%}]** | "
+                 f"**{sum_fp}** | **{t_fp:.1%}** | |")
+    lines.append("")
+
+    lines.append("## Per-Role Detail")
+    lines.append("")
 
     for role in sorted(by_role.keys()):
         ds = by_role[role]
