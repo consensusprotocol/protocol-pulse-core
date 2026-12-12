@@ -546,3 +546,47 @@ Note: shadow models chose "attributed" (not "reading_aloud" like gemini), but bo
 ### Finding
 
 The second-family step A check is well-calibrated. 5 of 6 view classifications hold under shadow. The one split (6a88cc67) is a genuine borderline case where the text's attribution is ambiguous, not a systematic error.
+
+## Step A AFTER Replay (12 Dec 2026, 13:41–15:20 ET)
+
+**Context:** Supports with `<preceding>` text from STEP_A_CACHE (version hash `38cf040c1e78`). Same exact-rebuild path as step A alone but using the CI.STEP_A_SUPPORT prompt template, which includes the preceding clip's text. PBX order at 13:35 ET.
+
+**Budget:** 188 calls (1084→1168/2000 budget). All 4 backends (lock free throughout).
+
+**Method:** `python3 m1/tools/step_a_shadow.py --role step_a_after`. 53 rows (8 refusals, 45 passes), 44 with reconstructed contexts. Refusals first per PBX priority.
+
+### Results (FINAL — 188 calls, 44/44 cuts shadowed)
+
+| Model | Measured | Agree | Disagree | Disagree Rate | None/Timeout |
+|---|---|---|---|---|---|
+| **gemma-4-31b-it** | 35 | 28 | 7 | 20.0% | 12 (26%) |
+| **gpt-oss-20b** | 42 | 36 | 6 | 14.3% | 5 (11%) |
+| **qwen3.8-27b** | 40 | 32 | 8 | 20.0% | 7 (15%) |
+| **mimo-v2.6-flash-rl** | 44 | 34 | 10 | 22.7% | 3 (6%) |
+| **ALL** | **161** | **130** | **31** | **19.3%** | **27** |
+
+### False-refuse rate on production own_sincere cuts
+
+| Model | Flips | Measured | False-Refuse Rate |
+|---|---|---|---|
+| gemma-4-31b-it | 7 | 31 | 22.6% |
+| gpt-oss-20b | 3 | 36 | 8.3% |
+| qwen3.8-27b | 7 | 36 | 19.4% |
+| mimo-v2.6-flash-rl | 10 | 38 | 26.3% |
+
+### Disagree patterns (all models combined)
+
+| Recorded → Shadow | Count | Type |
+|---|---|---|
+| own_sincere → attributed | 13 | false refuse |
+| own_sincere → conditional | 12 | false refuse |
+| attributed → own_sincere | 2 | false pass |
+| hypothetical → own_sincere | 2 | false pass |
+| own_sincere → hypothetical | 1 | false refuse |
+| own_sincere → reading_aloud | 1 | false refuse |
+
+27 of 31 disagrees are false-refuses (shadow says not own_sincere on a production own_sincere) — predominantly attributed (13) and conditional (12). Only 4 are false-passes. 0 view-category swaps.
+
+### Comparison: Step A ALONE (16.1%) vs Step A AFTER (19.3%)
+
+The supports-with-preceding disagree rate is **higher** than the openers-alone rate (19.3% vs 16.1%). The `<preceding>` context gives shadow models additional text that may cause them to interpret the current clip as contextualizing or attributing the preceding speaker's view rather than expressing the current speaker's own view — producing more conservative (false-refuse) calls. gpt-oss is the most stable across both conditions (16.3% alone → 14.3% after). mimo worsens the most (14.4% → 22.7%).
