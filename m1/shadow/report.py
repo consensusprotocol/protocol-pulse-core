@@ -438,7 +438,7 @@ def _add_supply_metrics(lines):
     try:
         with open(BANK_STATE) as f:
             state = json.load(f)
-        stock = state.get("stock", {})
+        stock = state.get("stock") or {}
         openers = stock.get("openers", 0)
         supports = stock.get("supports", 0)
         channels = stock.get("channels", [])
@@ -459,7 +459,7 @@ def _add_supply_metrics(lines):
         if last:
             lines.append(f"- Last bank pass: {last.get('at', '?')}")
             lines.append(f"  outcome: {last.get('outcome', '?')[:120]}")
-    except (json.JSONDecodeError, OSError, KeyError) as e:
+    except (json.JSONDecodeError, OSError, KeyError, AttributeError) as e:
         lines.append(f"- BANKER_STATE.json could not be parsed: {e}")
 
 
