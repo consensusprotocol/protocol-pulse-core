@@ -462,40 +462,42 @@ All 137 step_a_alone rows now marked `exact=true` in decisions.jsonl. These are 
 
 **Method:** Rebuilt step A prompts from verified cache data via `m1/tools/step_a_shadow.py`. Agreement = view-level match (shadow view == recorded view). Refusals first per PBX priority.
 
-### Results (416 of ~416 calls, in progress — 78/106 cuts shadowed)
+### Results (FINAL — 540 calls, 103/109 cuts shadowed, 992/2000 budget)
 
-| Category | Measured | Agree | Disagree | Disagree Rate |
-|---|---|---|---|---|
-| **gemma-4-31b-it** | 53 | 43 | 10 | 18.9% |
-| **gpt-oss-20b** | 62 | 53 | 9 | 14.5% |
-| **qwen3.8-27b** | 67 | 53 | 14 | 20.9% |
-| **mimo-v2.6-flash-rl** | 74 | 61 | 13 | 17.6% |
+| Model | Measured | Agree | Disagree | Disagree Rate | None/Timeout |
+|---|---|---|---|---|---|
+| **gemma-4-31b-it** | 77 | 65 | 12 | 15.6% | 26 (25%) |
+| **gpt-oss-20b** | 86 | 72 | 14 | 16.3% | 17 (16%) |
+| **qwen3.8-27b** | 88 | 72 | 16 | 18.2% | 15 (15%) |
+| **mimo-v2.6-flash-rl** | 97 | 83 | 14 | 14.4% | 6 (6%) |
+| **ALL** | **348** | **292** | **56** | **16.1%** | **64** |
 
 ### False-pass on production own_sincere cuts (shadow flips to non-own_sincere)
 
 | Model | Flips | Measured | False-Pass Rate |
 |---|---|---|---|
-| gemma-4-31b-it | 7 | 40 | 17.5% |
-| gpt-oss-20b | 3 | 47 | 6.4% |
-| qwen3.8-27b | 10 | 51 | 19.6% |
-| mimo-v2.6-flash-rl | 8 | 56 | 14.3% |
+| gemma-4-31b-it | 9 | 63 | 14.3% |
+| gpt-oss-20b | 7 | 70 | 10.0% |
+| qwen3.8-27b | 11 | 71 | 15.5% |
+| mimo-v2.6-flash-rl | 9 | 78 | 11.5% |
 
-gpt-oss is the most aligned (14.5% disagree, 6.4% false-pass). qwen/gemma are least aligned (~19–21%). mimo in between. gemma's unmeasured rate remains highest (25 of 78 = 32% — mostly timeouts).
+mimo has lowest disagree (14.4%) and second-lowest false-pass (11.5%). gpt-oss has lowest false-pass (10.0%). qwen worst on both metrics. gemma's unmeasured rate highest (25% — mostly timeouts).
 
 ### Top disagree patterns (all models combined, excl None)
 
 | Recorded → Shadow | Count | Type |
 |---|---|---|
-| own_sincere → attributed | 15 | false refuse |
-| own_sincere → conditional | 7 | false refuse |
-| own_sincere → hypothetical | 4 | false refuse |
+| own_sincere → attributed | 19 | false refuse |
+| own_sincere → conditional | 10 | false refuse |
 | attributed → own_sincere | 4 | false pass |
+| own_sincere → hypothetical | 4 | false refuse |
 | attributed → reading_aloud | 3 | view swap |
+| conditional → own_sincere | 4 | false pass |
 | hypothetical → own_sincere | 2 | false pass |
-| question → own_sincere | 2 | false pass |
-| own_sincere → question | 1 | false refuse |
+| question → own_sincere | 3 | false pass |
 | conditional → hypothetical | 1 | view swap |
-| conditional → own_sincere | 1 | false pass |
+
+29 of 56 disagrees are false-refuses (shadow says not own_sincere on a production own_sincere) — predominantly attributed (19) and conditional (10). 13 are false-passes (shadow says own_sincere on a non-own_sincere). 4 are view-category swaps within non-own_sincere.
 
 ## Seal Refusal Shadow: 007c7c9f (Scott Melker, 12 Dec 09:24 ET)
 
