@@ -439,18 +439,19 @@ The context dict has: `text` (window text with `<selected>` marks), `title`, `ch
 | Category | Count | Verification |
 |---|---|---|
 | **DB-recorded (step_a_analyses table)** | 76 | 76/76 exact cache_key match (100%) |
-| **Newer (not in DB)** | 26 | Requires full transcript reconstruction |
-| **Total STEP_A_CACHE moments** | 102 | — |
+| **Newer (not in DB)** | 26 | 26/26 reconstructed via full pipeline path (100%) |
+| **Total STEP_A_CACHE moments** | 102 | **102/102 exact (100%)** |
 
-The 76 DB-recorded moments have cache_keys in `record.sqlite.step_a_analyses` that **exactly match** the STEP_A_CACHE keys. This confirms:
-1. The cache key hashing is deterministic and reproducible
-2. These 76 moments can be marked `exact=true` with full confidence
-3. The prompt can be reconstructed from the DB data + transcript store for model re-asking
+All 102 unique moments (137 rows including duplicates from multiple screen folders) verified exact.
 
-### The 26 newer moments
-These are from the latest bank passes (after 12 Dec ~07:30 UT). Their context was built at runtime by `prescreen()` from Source objects loaded via `ledger_build.build_inputs()` from whisper word-pass records in `/data/editorial/transcripts/*/windows/`. Full reconstruction requires:
-1. Finding the correct window record for each moment's time range
-2. Building a Source object with the right sentence tokenization
-3. Building the context dict exactly as `prescreen()` does (channel from registry, show_date, etc.)
+**Phase 1 — DB verification (76 moments):** cache_keys in `record.sqlite.step_a_analyses` exactly match STEP_A_CACHE keys.
 
-This is feasible but requires calling the full `ledger_build` → `context_integrity` pipeline path. The 76 DB-recorded moments are sufficient for the first round of step A re-asking.
+**Phase 2 — Full reconstruction (26 moments):** Rebuilt each moment's context dict via the production `prescreen()` code path, reproducing the cache key hash. Four classes solved:
+1. Simple non-time-sensitive (12): no `show_date`, no `preceding`
+2. Time-sensitive only (5): required correct `show_date` (3 via text check, 2 via miner's `risk` flag)
+3. Supporting only (4): required correct `preceding` text from the previous clip in the lineup
+4. Time-sensitive + supporting (8): required both `show_date` and `preceding`
+
+Key findings: (a) `preceding` uses the heard version's text when available, not the transcript text; (b) `time_sensitive()` checks both text patterns and `m.get("risk", [])` for the `"time_sensitive"` flag.
+
+All 137 step_a_alone rows now marked `exact=true` in decisions.jsonl. These are ready for Heimdall re-asking when the budget rolls.
