@@ -243,3 +243,42 @@ a06113cd fix(hero): align stats strip and New Here row to left hero container
 - Oracle/Satomi/Avatar removed from nav, homepage, routes (302 redirects)
 - Homepage dead data (UPDATING, Loading, N/A, recently) replaced with real data or hidden when unavailable
 - FTS index rebuilt
+
+---
+
+## pp-shadow — Shadow Harness Build (11 Dec 2026, branch pp-shadow)
+
+**Branch:** pp-shadow (worktree at /home/ultron/worktrees/pp-shadow, forked from pp-m1 at c8fe1a401)
+**State dir:** /home/ultron/pp_shadow_out/
+**Local only:** git push is forbidden in this worktree
+
+### What was built
+- **m1/shadow/** — read-only shadow harness package:
+  - `provider.py`: Heimdall-only provider wrapper (ShadowPaidCallRefused on any paid vendor, incl. plan_b)
+  - `decisions.py`: immutable decision rows (decision_id = sha256 of question-defining inputs)
+  - `replay.py`: build replay set from record (all refusals + stratified pass sample)
+  - `stats.py`: exact binomial bounds (Clopper-Pearson method)
+  - `report.py`: SHADOW_YYYYMMDD.md generator (calibration log, not a flip gate)
+- **pipeline/prefilter.py** — four deterministic free pre-filters (B1-B4):
+  - `out_edge_timing`: sentence boundary from word timings (pause threshold 0.080 from sentence_law.py)
+  - `crop_face`: SCRFD face box coverage in 9:16 crop
+  - `crop_text`: OCR text boxes vs crop rect (interface only; OCR adapter marked TODO)
+  - `closing_lexical`: number/name/negation presence (modality passes; semantic check stays)
+- **pipeline/model_health.py** — per-model health tracking (rolling window of 20 calls)
+- **m1/tools/shadow.py** — CLI: replay, report, probe, status
+
+### What it never does
+Writes to bank/ledger/seal/record/BANK.json/production. Makes paid calls. Changes verdicts. Installs crons.
+
+### Tests
+63 passed, 0 failed (pytest tests/m1/shadow + tests/pipeline/test_prefilter.py + test_model_health.py).
+Binomial bounds verified: 0/40 -> 7.2158%, 0/149 -> 1.9905%, 0/299 -> 0.9969%, 143/150 -> 91.4137% lower.
+
+### cross_llm_audit.py
+Deferred. It uses production's GEMINI_API_KEY, OPENAI_API_KEY, XAI_API_KEY. xAI guard is $1.00/day.
+Estimated cost: ~$0.25-0.50 for a ~500-line diff. Must not run while attempt 14 is in flight.
+
+### Open owner decisions (from CONSENSUS.md section 3)
+- Overshoot share (15% vs Grok's 25%): unchanged
+- Two-Heimdall-model vendor rule: fail-closed, documented, not changed
+- Hook rank-vs-gate: pending shadow data
