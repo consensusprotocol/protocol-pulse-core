@@ -257,3 +257,30 @@ The Heimdall models overwhelmingly false-pass real refusals. The production rate
 3. **A multi-model voting scheme (A5 pair table) would still false-pass** because the majority always says COMPLETE on these cuts.
 4. **The 42-row replay had only 1 refusal** — the 81.2% false_pass rate was invisible until this targeted replay.
 5. **New backends discovered:** deepseek-v4.1-flash, minimax-m3.1-flash, nemotron-3.5-super-vl, glm-5.3-flash (all added to Heimdall since the original model_providers.json). The first three return 100% empty on these prompts — they may need different prompt formatting.
+
+## False-Pass Figure Audit (12 Dec 2026, ~04:30 ET)
+
+**What the 81.2% is over:**
+
+- **32 total refusal rows** (all `source=replay`, `reconstructed=True`): all from replay, none from caches.
+  - 5 unique cut_ids where the production rater (qwen) said NOT_COMPLETE
+  - Each re-asked on up to 8 models (the 7 non-qwen Heimdall backends + the original qwen replay)
+- **16 measured** (models returned parseable JSON): 3 agree (correct refuse), 13 disagree (false pass) = **81.2% false_pass**
+- **16 unmeasured** (models returned empty/malformed): deepseek (4), gemma (5), minimax (4), nemotron (1), glm (2)
+- **0 refusal rows from caches.** The from_caches rows were all `recorded_paid_verdict=None` until this session's fix; now 5 out_edge NOT_COMPLETE and 27 hook FAIL are tagged. These are the production rater's OWN answers, not shadow re-asks.
+
+**The 81.2% is a replay-only figure over reconstructed inputs.** It does not include caches. Qwen contributed 1 of the 13 false passes (cut 167c47af from the original 42-row replay).
+
+### Cache recorded_paid_verdict fix (04:25 ET)
+
+Fixed `cache_ingest.py` to set `recorded_paid_verdict` from the cache's own answer. Backfilled 231 rows:
+- out_edge: 56 COMPLETE + 5 NOT_COMPLETE
+- step_a_alone: 115 own_sincere + 11 attributed + 4 hypothetical + 2 question + 1 conditional
+- hook: 27 FAIL + 10 PASS
+
+### Qwen hook bar catch-up (04:30 ET)
+
+Lock free → qwen allowed. 6 calls on the 2 approved openers:
+- **Simply Bitcoin (build 186):** 1 of 3 asks parsed → scroll=2, alone=4, setup=4; FAIL (scroll below floor of 3)
+- **Swan Bitcoin (build 211):** 2 of 3 asks parsed → scroll=2, alone=4, setup=2; FAIL (scroll and setup below floor)
+- qwen is the strictest model on scroll (2 vs Grok's 3) and returns mostly empty on hook prompts (4 of 6 empty).
