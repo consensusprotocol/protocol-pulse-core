@@ -499,3 +499,23 @@ The step A false-pass rate (shadow says own_sincere on a recorded non-own_sincer
 | qwen3.8-27b | 20 | 6 | 26 | 23.1% |
 
 gpt-oss is the least aligned on step A (26.9%). gemma is most aligned (18.2%) but has the highest unmeasured rate.
+
+## Seal Refusal Shadow: 007c7c9f (Scott Melker, 12 Dec 09:24 ET)
+
+**Context:** At 08:54 ET the seal's second family (gemini-2.5-pro) refused opener 007c7c9f as `reading_aloud` after the first family (grok-4.20-0309-reasoning) had passed it as `own_sincere`. The lineup was refused at the seal (seal_20261212T135318Z).
+
+**Selected text:** "Google researchers model 21 -second quantum computer attack on Bitcoin keys. Machines don't exist."
+
+**Shadow (9 calls, 624/2000 budget):**
+
+| Model | Seed 7 | Seed 11 | Seed 13 | Consensus |
+|---|---|---|---|---|
+| gemma-4-31b-it | attributed | attributed | attributed | attributed (3/3) |
+| gpt-oss-20b | attributed | attributed | attributed | attributed (3/3) |
+| qwen3.8-27b | attributed | attributed | attributed | attributed (3/3) |
+
+**Production:** grok=own_sincere (PASS), gemini=reading_aloud (REFUSE)
+
+**Finding:** All 3 shadow models unanimously say **attributed** (9/9 asks). The speaker is reporting Google's research findings, not expressing their own view. Grok was the outlier — its own_sincere call was wrong. The seal's refusal was correct.
+
+Note: shadow models chose "attributed" (not "reading_aloud" like gemini), but both are refusals — the view category disagrees with grok on the direction that matters (not own_sincere → refuse). The text_sha could not be matched exactly (caption-based vs whisper transcript), so the prompt used the whisper-reconstructed context. The content is the same.
