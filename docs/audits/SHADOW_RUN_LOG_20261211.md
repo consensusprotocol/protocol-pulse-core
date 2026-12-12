@@ -462,13 +462,13 @@ All 137 step_a_alone rows now marked `exact=true` in decisions.jsonl. These are 
 
 **Method:** Rebuilt step A prompts from verified cache data via `m1/tools/step_a_shadow.py`. Agreement = view-level match (shadow view == recorded view). Refusals first per PBX priority.
 
-### Results (125 of ~412 calls, still running)
+### Results (371 of ~412 calls, nearly complete)
 
 | Category | Rows | Measured | Agree | Disagree | Disagree Rate |
 |---|---|---|---|---|---|
 | Refusals (view != own_sincere) | 72 | 61 | 45 | 16 | 26.2% |
-| Passes (view == own_sincere) | 53 | 44 | 37 | 7 | 15.9% |
-| **All** | **125** | **105** | **82** | **23** | **21.9%** |
+| Passes (view == own_sincere) | 299 | 245 | 205 | 40 | 16.3% |
+| **All** | **371** | **306** | **250** | **56** | **18.3%** |
 
 ### False-pass on refusals: 26.2% (16/61)
 
@@ -491,14 +491,14 @@ The step A false-pass rate (shadow says own_sincere on a recorded non-own_sincer
 
 ### Per model
 
-| Model | Agree | Disagree | Measured | Disagree Rate |
-|---|---|---|---|---|
-| gemma-4-31b-it | 18 | 4 | 22 | 18.2% |
-| gpt-oss-20b | 19 | 7 | 26 | 26.9% |
-| mimo-v2.6-flash-rl | 25 | 6 | 31 | 19.4% |
-| qwen3.8-27b | 20 | 6 | 26 | 23.1% |
+| Model | Agree | Disagree | Unmeasured | Measured | Disagree Rate |
+|---|---|---|---|---|---|
+| gemma-4-31b-it | 54 | 16 | 23 | 70 | 22.9% |
+| gpt-oss-20b | 63 | 9 | 21 | 72 | 12.5% |
+| mimo-v2.6-flash-rl | 72 | 14 | 7 | 86 | 16.3% |
+| qwen3.8-27b | 61 | 17 | 14 | 78 | 21.8% |
 
-gpt-oss is the least aligned on step A (26.9%). gemma is most aligned (18.2%) but has the highest unmeasured rate.
+gpt-oss is now the most aligned (12.5%). gemma and qwen are least aligned (~22-23%). mimo in between (16.3%). gemma's unmeasured rate remains highest (25% — mostly timeouts).
 
 ## Seal Refusal Shadow: 007c7c9f (Scott Melker, 12 Dec 09:24 ET)
 
