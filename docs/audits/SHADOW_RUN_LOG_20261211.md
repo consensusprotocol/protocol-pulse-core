@@ -644,3 +644,17 @@ The shadow's flip bars (step A, hook, out-edge) cover the **text-level** gates o
 - **G10** (text_crop): image analysis of rendered frames to verify no text is clipped by the crop
 
 These gates run on the rendered video, not on the input text, and are outside the shadow's scope. The 299-bar false-pass numbers in the shadow report should not be read as covering them.
+
+## Out-Edge Catch-Up Replay (12 Dec 2026, 18:33 ET)
+
+**Context:** 42 from_caches out_edge entries had no shadow counterpart. Replayed via `shadow.py replay` on qwen3.8-27b@low (the production out-edge backend).
+
+**Budget:** 42 calls (1320→1362/2000). Out-edge total: 329 shadow entries.
+
+## Tail Status (12 Dec 2026, 18:40 ET)
+
+- **Tail loop:** PID 2411328, cycle 6/60, no new folders since screen_20261212T215053Z
+- **Budget:** 1362/2000 (638 remaining)
+- **Run lock:** free (qwen allowed)
+- **Shadow totals:** hook 269, out_edge 329, step_a_alone 548, step_a_after 188 (all shadow entries)
+- **Report:** regenerated with header paragraph, per-role summary with n and 95% CIs
