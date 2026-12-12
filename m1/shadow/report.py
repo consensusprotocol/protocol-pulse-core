@@ -73,12 +73,16 @@ def generate_report(decisions=None, path=None):
                  "taste checks 2% bar and blind preference.")
     lines.append("")
 
-    # Per role and per model stats
-    lines.append("## Per Role")
+    # Separate sources
+    replay_decisions = [d for d in decisions if d.get("source") != "from_caches"]
+    cache_decisions = [d for d in decisions if d.get("source") == "from_caches"]
+
+    # Per role and per model stats (replay/reconstructed only)
+    lines.append("## Per Role (replay)")
     lines.append("")
 
     by_role = {}
-    for d in decisions:
+    for d in replay_decisions:
         role = d.get("role", "unknown")
         by_role.setdefault(role, []).append(d)
 
@@ -168,11 +172,11 @@ def generate_report(decisions=None, path=None):
         lines.append(f"- channels: {len(channels)}")
         lines.append("")
 
-    # Per model stats
-    lines.append("## Per Model")
+    # Per model stats (replay only)
+    lines.append("## Per Model (replay)")
     lines.append("")
     by_model = {}
-    for d in decisions:
+    for d in replay_decisions:
         backend = d.get("backend", "unknown")
         by_model.setdefault(backend, []).append(d)
 
@@ -187,6 +191,27 @@ def generate_report(decisions=None, path=None):
         lines.append(f"- agree = {agree}, disagree = {disagree}")
         lines.append("")
 
+    # From-caches section
+    if cache_decisions:
+        lines.append("## From Caches (source=from_caches)")
+        lines.append("")
+        lines.append("Rows read from screen_*/caches. These are the production rater's "
+                     "own answers, not shadow re-asks.")
+        lines.append("")
+        cache_by_role = {}
+        for d in cache_decisions:
+            cache_by_role.setdefault(d.get("role", "?"), []).append(d)
+        for role in sorted(cache_by_role):
+            ds = cache_by_role[role]
+            n = len(ds)
+            ok = sum(1 for d in ds if d.get("parse_status") == "ok")
+            by_be = {}
+            for d in ds:
+                by_be.setdefault(d.get("backend", "?"), []).append(d)
+            be_str = ", ".join(f"{b}: {len(v)}" for b, v in sorted(by_be.items()))
+            lines.append(f"- **{role}**: n={n}, parsed={ok} ({be_str})")
+        lines.append("")
+
     # Pair table (A5)
     lines.append("## Pair Table (A5)")
     lines.append("")
@@ -195,7 +220,7 @@ def generate_report(decisions=None, path=None):
     lines.append("")
     lines.append("| Family A | Family B | both_pass | both_refuse | split | unmeasured |")
     lines.append("|---|---|---|---|---|---|")
-    _add_pair_table(lines, decisions)
+    _add_pair_table(lines, replay_decisions)
     lines.append("")
 
     # Hook bar shadow — approved openers

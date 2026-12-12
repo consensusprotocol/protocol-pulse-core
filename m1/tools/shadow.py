@@ -350,6 +350,58 @@ def cmd_status(args):
             print(f"\nKEY_401.flag: {f.read().strip()}")
 
 
+def cmd_tail(args):
+    """Tail screen folders for new cache entries, ingest and regenerate."""
+    from m1.shadow.cache_ingest import (
+        ingest_all, load_watermark, save_watermark,
+    )
+    from m1.shadow.report import generate_report
+
+    wm = load_watermark()
+    print(f"Starting tail from watermark {wm:.0f}")
+    print(f"Polling every {args.interval}s, max {args.cycles} cycles")
+
+    for cycle in range(args.cycles):
+        rows, new_wm = ingest_all(watermark_ts=wm)
+        if rows:
+            wm = new_wm
+            save_watermark(wm)
+            by_role = {}
+            for r in rows:
+                by_role.setdefault(r.get("role", "?"), []).append(r)
+            roles_str = ", ".join(f"{k}:{len(v)}" for k, v in sorted(by_role.items()))
+            print(f"[{cycle}] +{len(rows)} rows ({roles_str})")
+            # Regenerate report
+            generate_report()
+        else:
+            sys.stdout.write(".")
+            sys.stdout.flush()
+
+        if cycle < args.cycles - 1:
+            time.sleep(args.interval)
+
+    print(f"\nTail done: {args.cycles} cycles, watermark={wm:.0f}")
+
+
+def cmd_ingest(args):
+    """One-shot ingest from all screen folder caches."""
+    from m1.shadow.cache_ingest import (
+        ingest_all, load_watermark, save_watermark,
+    )
+    from m1.shadow.report import generate_report
+
+    wm = 0 if args.full else load_watermark()
+    rows, new_wm = ingest_all(watermark_ts=wm)
+    print(f"Ingested {len(rows)} new rows")
+    if rows:
+        from collections import Counter
+        roles = Counter(r["role"] for r in rows)
+        print(f"By role: {dict(roles)}")
+        save_watermark(new_wm)
+        generate_report()
+        print("Report regenerated")
+
+
 def main():
     parser = argparse.ArgumentParser(
         description="Shadow harness CLI for Pulse Check calibration"
@@ -374,6 +426,16 @@ def main():
 
     p_status = sub.add_parser("status", help="Show shadow harness status")
 
+    p_tail = sub.add_parser("tail", help="Tail screen folders for new caches")
+    p_tail.add_argument("--interval", type=int, default=60,
+                        help="Seconds between polls (default 60)")
+    p_tail.add_argument("--cycles", type=int, default=10,
+                        help="Max poll cycles (default 10)")
+
+    p_ingest = sub.add_parser("ingest", help="One-shot cache ingest")
+    p_ingest.add_argument("--full", action="store_true",
+                          help="Ignore watermark, re-ingest all")
+
     args = parser.parse_args()
 
     if args.command == "replay":
@@ -384,6 +446,10 @@ def main():
         cmd_probe(args)
     elif args.command == "status":
         cmd_status(args)
+    elif args.command == "tail":
+        cmd_tail(args)
+    elif args.command == "ingest":
+        cmd_ingest(args)
     else:
         parser.print_help()
 
