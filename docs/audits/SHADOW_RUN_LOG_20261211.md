@@ -131,3 +131,66 @@ The 1 split (gpt-oss vs qwen) is the false pass on cut 167c47af.
 ### Other text roles
 
 No data available for closing_fidelity, line_fidelity, line_value, title_fidelity, caption_fidelity, line_context, or line_coherence — either 0 rows or 0 rows with cut_text in the record DB. Step A roles excluded per standing instruction (record does not store heard_words/predecessor_text).
+
+## Hook Bar Shadow — Approved Openers (12 Dec 2026)
+
+**Run at:** ~01:30–02:00 ET, 12 Dec 2026
+**Backends:** gemma-4-31b-it, gpt-oss-20b, mimo-v2.6-flash-rl (3 asks each, seeds 7/11/13)
+**Budget used:** 36 calls (123 total of 400/day)
+**Floors:** scroll >= 3, alone >= 4, setup >= 3
+
+### Simply Bitcoin (build 186) — cut 3118591607b0
+
+Text: "If someone broke the math under RSA, that's your credit card and that's your bank, not your Bitcoin."
+
+| Model | scroll | alone | setup | pass | spread | grok |
+|---|---|---|---|---|---|---|
+| gemma | 4.0±0 | 5.0±0 | 4.0±0 | 3/3 | 0 | 3/5/4 |
+| gpt-oss | 3.7±1 | 3.7±1 | 4.0±0 | 2/3 | 1 | — |
+| mimo | 4.7±1 | 5.0±0 | 3.3±1 | 3/3 | 1 | — |
+
+**Findings:** gemma and mimo pass all 3 asks. gpt-oss borderline (alone=3 on seed 7, fails floor of 4; passes on seeds 11+13). Grok recorded alone=5, so gpt-oss is stricter on "alone" for this opener.
+
+### Swan Bitcoin (build 211) — cut 2ad871589a4c
+
+Text: "I should be able to add quantum protection to my Bitcoin without setting an expiration date on your ability to spend yours."
+
+| Model | scroll | alone | setup | pass | spread | grok |
+|---|---|---|---|---|---|---|
+| gemma | 4.0±0 | 5.0±0 | 4.0±0 | 3/3 | 0 | 3/4/3 |
+| gpt-oss | 3.0±0 | 2.0±0 | 4.0±0 | 0/3 | 0 | — |
+| mimo | 3.7±1 | 4.0±0 | 3.0±0 | 3/3 | 1 | — |
+
+**Findings:** gpt-oss strongly disagrees — alone=2 all 3 asks (Grok gave alone=4). gemma gives alone=5 (more generous than Grok). mimo passes on the boundary. The Swan opener is the most model-divergent of the four.
+
+### Simply Bitcoin (build 211) — cut 63d4eb7f1187
+
+Text: "In the face of maybe potentially one of Bitcoin's biggest tests, not only are we seeing that developers..."
+
+| Model | scroll | alone | setup | pass | spread | grok |
+|---|---|---|---|---|---|---|
+| gemma | 4.0±0 | 5.0±0 | 4.0±0 | 3/3 | 0 | 2/4/3 |
+| gpt-oss | 3.0±0 | 3.0±0 | 4.0±0 | 0/3 | 0 | — |
+| mimo | 4.0±0 | 3.7±1 | 4.0±0 | 2/3 | 1 | — |
+
+**Findings:** Grok gave scroll=2 (this would fail its own floor). gemma gives scroll=4 — much more generous. gpt-oss gives alone=3 (fails floor of 4). mimo borderline (alone=3 on 1 of 3).
+
+### Bankless (build 211) — cut 365a954321672
+
+Text: "If you don't want to use the new post-quantum signature scheme, you don't have to..."
+
+| Model | scroll | alone | setup | pass | spread | grok |
+|---|---|---|---|---|---|---|
+| gemma | (empty) | (empty) | (empty) | 0/3 | — | 2/4/3 |
+| gpt-oss | 2.0±0 | 2.0±0 | 3.0±0 | 0/3 | 0 | — |
+| mimo | 2.3±1 | 3.0±2 | 3.0±0 | 0/3 | 2 | — |
+
+**Findings:** All models agree this opener fails (gpt-oss and mimo). gemma returned empty on all 3 asks (a failure mode to track). Grok gave scroll=2 and alone=4; the shadow models agree scroll is the weakest axis.
+
+### Cross-model summary
+
+- **gemma** is the most generous: passes 3/4 openers (all 3 asks each), but returned empty on the Bankless opener.
+- **gpt-oss** is the strictest: passes only 2/3 asks on build 186, fails the other 3 openers (alone is its strictest axis).
+- **mimo** is between: passes 3/4 openers but with more spread (max spread = 2 on Bankless alone).
+- **alone** is the most variable axis across models: gpt-oss scores it 2-3 where Grok gives 4-5.
+- The Swan opener (build 211 hook) is the most divisive: gemma PASS, mimo PASS, gpt-oss strong FAIL.

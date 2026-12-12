@@ -198,6 +198,9 @@ def generate_report(decisions=None, path=None):
     _add_pair_table(lines, decisions)
     lines.append("")
 
+    # Hook bar shadow — approved openers
+    _add_hook_shadow(lines)
+
     # Supply metrics (A6, section 2.4)
     lines.append("## Supply")
     lines.append("")
@@ -228,6 +231,70 @@ def generate_report(decisions=None, path=None):
     with open(path, "w") as f:
         f.write(text)
     return text, path
+
+
+def _add_hook_shadow(lines):
+    """Add hook bar shadow results for approved openers."""
+    results_path = os.path.join(SHADOW_OUT, "hook_shadow_results.json")
+    if not os.path.exists(results_path):
+        return
+    try:
+        with open(results_path) as f:
+            results = json.load(f)
+    except (json.JSONDecodeError, OSError):
+        return
+    if not results:
+        return
+
+    lines.append("## Hook Bar Shadow — Approved Openers")
+    lines.append("")
+    lines.append("Floors: scroll >= 3, alone >= 4, setup >= 3 (hook_calibration.json)")
+    lines.append("Three asks per model (seeds 7, 11, 13).")
+    lines.append("")
+
+    for opener in results:
+        cut_id = opener.get("cut_id", "?")[:12]
+        channel = opener.get("channel", "?")
+        build = opener.get("build", "?")
+        grok = opener.get("grok_scores", {})
+
+        lines.append(f"### {channel} (build {build}) — {cut_id}...")
+        lines.append("")
+        grok_str = (f"scroll={grok.get('scroll')}, alone={grok.get('alone')}, "
+                     f"setup={grok.get('setup')}")
+        lines.append(f"**Grok (recorded):** {grok_str}")
+        lines.append("")
+        lines.append("| Model | scroll | alone | setup | pass | spread |")
+        lines.append("|---|---|---|---|---|---|")
+
+        for backend, model_data in opener.get("models", {}).items():
+            model_short = backend.split("/")[-1] if "/" in backend else backend
+            asks = model_data.get("asks", [])
+            valid = [a for a in asks if a is not None]
+            if not valid:
+                lines.append(f"| {model_short} | — | — | — | 0/3 | — |")
+                continue
+            for axis in ("scroll", "alone", "setup"):
+                vals = [a[axis] for a in valid if a.get(axis) is not None]
+                if not vals:
+                    continue
+            # Compute per-axis stats
+            s_vals = [a["scroll"] for a in valid if a.get("scroll") is not None]
+            a_vals = [a["alone"] for a in valid if a.get("alone") is not None]
+            u_vals = [a["setup"] for a in valid if a.get("setup") is not None]
+            passes = sum(1 for a in valid if a.get("clears_floor"))
+            s_mean = sum(s_vals) / len(s_vals) if s_vals else 0
+            a_mean = sum(a_vals) / len(a_vals) if a_vals else 0
+            u_mean = sum(u_vals) / len(u_vals) if u_vals else 0
+            s_spread = max(s_vals) - min(s_vals) if s_vals else 0
+            a_spread = max(a_vals) - min(a_vals) if a_vals else 0
+            u_spread = max(u_vals) - min(u_vals) if u_vals else 0
+            max_spread = max(s_spread, a_spread, u_spread)
+            lines.append(f"| {model_short} | {s_mean:.1f}±{s_spread} | "
+                         f"{a_mean:.1f}±{a_spread} | {u_mean:.1f}±{u_spread} | "
+                         f"{passes}/{len(valid)} | {max_spread} |")
+
+        lines.append("")
 
 
 def _backend_to_family(backend):
