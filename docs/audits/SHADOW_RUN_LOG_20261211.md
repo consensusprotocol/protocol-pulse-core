@@ -200,3 +200,21 @@ Text: "If you don't want to use the new post-quantum signature scheme, you don't
 - **mimo** is between: passes 3/4 openers but with more spread (max spread = 2 on Bankless alone).
 - **alone** is the most variable axis across models: gpt-oss scores it 2-3 where Grok gives 4-5.
 - The Swan opener (build 211 hook) is the most divisive: gemma PASS, mimo PASS, gpt-oss strong FAIL.
+
+## Report Improvements (12 Dec 2026, ~02:30 ET)
+
+### Supply section
+Switched from missing BANK.json to live BANKER_STATE.json (read-only). Now shows:
+- 18 banked items (3 openers, 18 supports, 8 channels)
+- Last bank pass timestamp and outcome
+- Three-channel line-ups possible: yes
+
+### Counterfactual stub (A7)
+Indexed real seal logs from all 56 screen folders. Top failing gates:
+1. **second listen** (cuttable=False): 10 cuts — the dominant failure mode
+2. **visual check: 16:9 only** (milestone 1 delivers both formats): 6 cuts
+3. **second listen** (recogniser runs on): 2 cuts
+4. **out edge** (thought runs on past last word): 1 cut
+5. **exclusion screen** (accusation): 1 cut
+
+35 total FAIL entries across seal logs. The "second listen" gate is by far the most aggressive, refusing ~40% of candidates.

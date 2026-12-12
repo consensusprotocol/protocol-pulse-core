@@ -13,9 +13,8 @@ from m1.shadow.stats import (
 
 SHADOW_OUT = os.environ.get("PP_SHADOW_OUT", "/home/ultron/pp_shadow_out")
 REPORTS_DIR = os.path.join(SHADOW_OUT, "reports")
-BANK_JSON = os.path.join(
-    os.path.dirname(os.path.abspath(__file__)), "..", "..", "docs", "m1", "bank", "BANK.json"
-)
+BANK_STATE = "/home/ultron/pp_m1_out/bank/BANKER_STATE.json"
+SCREEN_DIR = "/home/ultron/pp_m1_out"
 
 # Pair rule (A5): candidate families
 PAIR_FAMILIES = {
@@ -392,67 +391,74 @@ def _add_pair_table(lines, decisions):
 
 
 def _add_supply_metrics(lines):
-    """Add supply metrics from BANK.json (section 2.4)."""
-    if not os.path.exists(BANK_JSON):
-        lines.append("- BANK.json not found at expected path")
+    """Add supply metrics from BANKER_STATE.json (read-only)."""
+    if not os.path.exists(BANK_STATE):
+        lines.append("- BANKER_STATE.json not found")
         return
     try:
-        with open(BANK_JSON) as f:
-            bank = json.load(f)
-        banked = bank.get("banked", {})
-        # Classify items by their roles
-        openers = {}
-        supports = {}
-        for cid, item in banked.items():
-            roles = item.get("roles", [])
-            ch = item.get("channel", "?")
-            if "hook" in roles:
-                openers[cid] = item
-            if "clip" in roles:
-                supports[cid] = item
-        lines.append(f"- Banked items: {len(banked)}")
-        lines.append(f"- With hook role (potential openers): {len(openers)}")
-        lines.append(f"- With clip role (potential supports): {len(supports)}")
-
-        # Count openers refused SOLELY by the hook bar
-        hook_only_refused = 0
-        for cid, item in banked.items():
-            checks = item.get("checks", {})
-            if not checks:
-                continue
-            hook_result = checks.get("hook", checks.get("hook_bar"))
-            if hook_result in ("FAIL", "fail"):
-                # Check if every other check passed
-                other_fails = [k for k, v in checks.items()
-                               if k not in ("hook", "hook_bar")
-                               and v in ("FAIL", "fail")]
-                if not other_fails:
-                    hook_only_refused += 1
-        lines.append(f"- Openers refused SOLELY by hook bar: {hook_only_refused}")
-
-        # Count distinct channels in openers
-        opener_channels = set(item.get("channel", "?") for item in openers.values())
-        lines.append(f"- Opener channels: {sorted(opener_channels)}")
-
-        # Non-overlapping three-channel line-ups (simplified count)
-        # A line-up needs 1 opener + 2 supports from 3 distinct channels
-        support_channels = set(item.get("channel", "?") for item in supports.values())
-        all_channels = opener_channels | support_channels
-        if len(all_channels) >= 3 and openers and len(supports) >= 2:
+        with open(BANK_STATE) as f:
+            state = json.load(f)
+        stock = state.get("stock", {})
+        openers = stock.get("openers", 0)
+        supports = stock.get("supports", 0)
+        channels = stock.get("channels", [])
+        cuts = stock.get("cuts", [])
+        lines.append(f"- Banked items: {len(cuts)}")
+        lines.append(f"- Openers: {openers}")
+        lines.append(f"- Supports: {supports}")
+        lines.append(f"- Channels ({len(channels)}): {sorted(channels)}")
+        if len(channels) >= 3 and openers >= 1 and supports >= 2:
             lines.append(f"- Three-channel line-ups possible: yes "
-                         f"({len(all_channels)} channels, "
-                         f"{len(openers)} openers, {len(supports)} supports)")
+                         f"({len(channels)} channels, "
+                         f"{openers} openers, {supports} supports)")
         else:
             lines.append(f"- Three-channel line-ups possible: no "
-                         f"({len(all_channels)} channels)")
+                         f"({len(channels)} channels)")
+        # Last pass info
+        last = state.get("last", {})
+        if last:
+            lines.append(f"- Last bank pass: {last.get('at', '?')}")
+            lines.append(f"  outcome: {last.get('outcome', '?')[:120]}")
     except (json.JSONDecodeError, OSError, KeyError) as e:
-        lines.append(f"- BANK.json could not be parsed: {e}")
+        lines.append(f"- BANKER_STATE.json could not be parsed: {e}")
 
 
 def _add_counterfactual(lines):
-    """A7: for each failed build, list the gates that refused."""
-    seals_dir = os.path.join(SHADOW_OUT, "export_20261211", "export_20261211")
-    # Try to find seal records in the export
-    for build in FAILED_BUILDS:
-        # Look for seal logs in the record
-        lines.append(f"| {build} | (seal log not yet indexed) | | |")
+    """A7: extract failing gates from real seal logs (read-only)."""
+    import re
+    if not os.path.exists(SCREEN_DIR):
+        for build in FAILED_BUILDS:
+            lines.append(f"| {build} | (seal log not yet indexed) | | |")
+        return
+
+    # Collect FAIL entries from all seal logs
+    gate_rows = []  # (screen, channel, cut_id, gate)
+    for d in sorted(os.listdir(SCREEN_DIR)):
+        if not d.startswith("screen_"):
+            continue
+        seal = os.path.join(SCREEN_DIR, d, "m1_seal.log")
+        if not os.path.exists(seal):
+            continue
+        with open(seal) as f:
+            text = f.read()
+        for m in re.finditer(
+            r'(\d+\.\d+)\s+(.+?)\s+([0-9a-f]{8,}):\s+FAIL at (.+?)(?:\s*\(the bank|$)',
+            text, re.MULTILINE
+        ):
+            _rank, channel, cut_id, gate = m.groups()
+            gate_rows.append((d, channel.strip(), cut_id[:16], gate.strip()))
+
+    if not gate_rows:
+        lines.append("| (no FAIL entries found in seal logs) | | | |")
+        return
+
+    # Group by gate
+    from collections import Counter
+    gate_counts = Counter(r[3] for r in gate_rows)
+    for gate, count in gate_counts.most_common(10):
+        gate_short = gate[:80]
+        cuts = [r[2] for r in gate_rows if r[3] == gate]
+        cuts_str = ", ".join(sorted(set(cuts))[:5])
+        if len(set(cuts)) > 5:
+            cuts_str += f" (+{len(set(cuts))-5})"
+        lines.append(f"| — | {gate_short} | {cuts_str} | {count} |")
