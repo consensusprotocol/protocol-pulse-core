@@ -284,3 +284,89 @@ Lock free → qwen allowed. 6 calls on the 2 approved openers:
 - **Simply Bitcoin (build 186):** 1 of 3 asks parsed → scroll=2, alone=4, setup=4; FAIL (scroll below floor of 3)
 - **Swan Bitcoin (build 211):** 2 of 3 asks parsed → scroll=2, alone=4, setup=2; FAIL (scroll and setup below floor)
 - qwen is the strictest model on scroll (2 vs Grok's 3) and returns mostly empty on hook prompts (4 of 6 empty).
+
+## Out-Edge COMPLETE Replay (12 Dec 2026, ~05:30 ET)
+
+**Run at:** ~05:00–05:30 ET, 12 Dec 2026
+**Budget used:** 87 calls (255 total of 400/day)
+**Method:** Found 29 COMPLETE (pass) out_edge cache rows with matching pool.json text and cache `next` sentences. Replayed on 3 Heimdall models (gemma, gpt-oss, mimo), 1 ask per model per cut, seed 7.
+
+### Critical finding: 0% false-refuse (100% agreement on passes)
+
+| Metric | Value |
+|---|---|
+| Total calls | 87 (29 cuts × 3 models) |
+| Agree (shadow confirms COMPLETE) | 78 |
+| Disagree (shadow says NOT_COMPLETE) | 0 |
+| Unmeasured (empty/malformed) | 9 |
+| **Agreement rate on passes** | **100.0%** (78/78 measured) |
+
+### Asymmetry diagnosis
+
+Combined with the refusal replay:
+- **Passes:** 100% agreement — all models confirm COMPLETE
+- **Refusals:** 21.1% agreement (78.9% false-pass) — models are biased toward COMPLETE
+
+This is a classic **yes-bias / acquiescence bias**: the models default to "yes, it's complete" and only deviate when the evidence is overwhelming. The production rater (qwen) has a lower threshold for calling NOT_COMPLETE, making it the only reliable refusal model.
+
+### Per-model out_edge summary (all data, passes + refusals)
+
+| Model | agree | disagree | unmeasured | false_pass (on refusals) |
+|---|---|---|---|---|
+| gemma-4-31b-it | 64 | 0 | — | 0% (but all refusals are empty) |
+| gpt-oss-20b | 66 | 4 | — | 80% (4/5 refusals false-pass) |
+| mimo-v2.6-flash-rl | 70 | 5 | — | 100% (5/5 refusals false-pass) |
+| qwen3.8-27b@low | 38 | 1 | — | 0% (matches production) |
+
+### Step A replay blocker
+
+PBX ordered step_a_alone replay on gemma/gpt-oss/mimo. Investigation showed the step A prompt requires `window_text`, `title`, `channel`, `published_at`, `show_date`, `preceding_text` — data not stored in the cache. The cache stores only the answer (proposition, certainty, view, label). The prompt construction is in `pipeline/package.py` → `step_a_context()` (~3800+ lines). Cannot reconstruct within pp-shadow scope without reading the full package context, which requires the original build's state.
+
+## Hook Pass Replay (12 Dec 2026, ~05:30–06:00 ET)
+
+**Run at:** ~05:30–06:00 ET, 12 Dec 2026
+**Budget used:** 72 calls (346 total of 400/day)
+**Method:** 8 PASS hook cache rows (excluding already-shadowed approved openers) replayed on gemma/gpt-oss/mimo, 3 asks each (seeds 7, 11, 13).
+
+### Finding: 26.7% disagree rate on hook passes
+
+| Metric | Value |
+|---|---|
+| Total calls | 72 (8 cuts × 3 models × 3 seeds) |
+| Agree (shadow confirms PASS) | 44 |
+| Disagree (shadow says FAIL) | 16 |
+| Unmeasured (empty/malformed) | 12 |
+| **Disagree rate** | **26.7%** (16/60 measured) |
+
+### Per-model hook pass results
+
+| Model | agree | disagree | unmeasured | disagree % |
+|---|---|---|---|---|
+| gemma-4-31b-it | 12 | 0 | 12 | 0% (but 50% empty) |
+| gpt-oss-20b | 14 | 10 | 0 | 42% |
+| mimo-v2.6-flash-rl | 18 | 6 | 0 | 25% |
+
+### Per-cut hook pass results
+
+| cut_id | text (first 50 chars) | agree | disagree | unmeas | disagree % |
+|---|---|---|---|---|---|
+| 36a47d27 | Bitcoin's trying to snap a nine-week lo... | 9 | 0 | 0 | 0% |
+| 6a88cc67 | On December 3rd, nine of Bitcoin's most... | 9 | 0 | 0 | 0% |
+| 16c571e2 | AI hackers are breaking into more gover... | 6 | 0 | 3 | 0% |
+| 497bf0d9 | Elon Musk says that Bitcoin has plenty... | 8 | 1 | 0 | 11% |
+| 001d5223 | What's going to happen to Satoshi's coi... | 4 | 2 | 3 | 33% |
+| d306d926 | I truly believe that if we can't hold o... | 3 | 3 | 3 | 50% |
+| 08f43452 | If you are worried about quantum comput... | 3 | 6 | 0 | **67%** |
+| 6d661f9d | We officially have another one of the b... | 2 | 4 | 3 | **67%** |
+
+### Hook vs out_edge asymmetry
+
+The hook bar shows real model disagreement that out_edge does not:
+- **Out_edge passes:** 0% disagree (all models confirm COMPLETE)
+- **Hook passes:** 26.7% disagree (models genuinely split on taste)
+
+This makes sense: out_edge is a **factual judgment** (did the thought finish?) while hook is a **taste judgment** (is this a good opener?). Taste judgments have inherently more variance.
+
+The two most-disputed cuts (08f43452, 6d661f9d) are borderline openers — gpt-oss FAIL'd all 3 asks on both, while mimo was split. These are exactly the kind of cuts where multi-model voting would add value.
+
+**gpt-oss is the strictest hook judge** (42% disagree on passes), consistent with its behavior on the approved openers. It systematically scores `alone` and `scroll` lower than the production rater.
