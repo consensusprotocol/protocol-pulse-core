@@ -84,3 +84,50 @@ The initial yield check triggered on historical "FAIL" text in the ingest state 
 ### Decision
 
 Deferred. The script's own guard (missing GEMINI_API_KEY) prevents it from running. The scope rule (D) prevents adding the feature entry. Record this for the main chat to address if desired.
+
+## Corrections 1-2 (12 Dec 2026)
+
+**Corrected at:** ~00:15 ET, 12 Dec 2026
+
+1. **False pass counting:** The 1 disagree (cut 167c47af, recorded FAIL, shadow COMPLETE) is a false pass — shadow said PASS on a recorded refusal. Report now shows `false_pass = 1 of 1 refusal(s)` with one-sided Clopper-Pearson bound. Added to both parity and reconstructed report sections.
+2. **Parity/reconstructed split:** All 42 C2 rows are `reconstructed=true` (heard_words rebuilt from cut text). Excluded from parity; shown under "Reconstructed inputs (not parity; the model did not see what the recorded checker saw)".
+3. **Test isolation fix:** `decisions.py` now resolves `PP_SHADOW_OUT` at call time (was import-time constant). 3 new tests in `TestFalsePassCounting`, all 66 tests pass.
+
+## Correction 3: Pair Table Replay (12 Dec 2026)
+
+**Run at:** ~00:30–01:00 ET, 12 Dec 2026
+**In-flight check:** CLEAR (pulse_check_run lock free, pp-m1 session running regression tests only)
+**Budget used:** 86 of 400 calls/day (2 probes + 42 gemma + 42 gpt-oss)
+
+### Backends replayed
+
+| Backend | n | non-empty | agree | disagree | empty |
+|---|---|---|---|---|---|
+| heimdall:google/gemma-4-31b-it | 42 | 40/42 | 40 | 0 | 2 |
+| heimdall:openai/gpt-oss-20b | 42 | 40/42 | 40 | 0 | 2 |
+
+### Cut 167c47af (the one recorded FAIL) across models
+
+| Model | Verdict | Agreement |
+|---|---|---|
+| qwen3.8-27b@low | COMPLETE | disagree (false pass) |
+| gemma-4-31b-it | (empty) | unmeasured |
+| gpt-oss-20b | NOT_COMPLETE ("The last sentence is a fragment and does not finish the idea.") | agree |
+
+### Pair Table (A5) — 20 shared cut_ids
+
+| Family A | Family B | both_pass | both_refuse | split | unmeasured |
+|---|---|---|---|---|---|
+| gemma | gpt-oss | 17 | 0 | 0 | 3 |
+| gemma | qwen | 17 | 0 | 0 | 3 |
+| gpt-oss | qwen | 17 | 0 | 1 | 2 |
+
+The 1 split (gpt-oss vs qwen) is the false pass on cut 167c47af.
+
+### mimo unavailable
+
+`mimo` / `xiaomi/mimo-v2.6-flash-rl` is not configured in `pipeline/model_providers.json`. Excluded from this round.
+
+### Other text roles
+
+No data available for closing_fidelity, line_fidelity, line_value, title_fidelity, caption_fidelity, line_context, or line_coherence — either 0 rows or 0 rows with cut_text in the record DB. Step A roles excluded per standing instruction (record does not store heard_words/predecessor_text).
