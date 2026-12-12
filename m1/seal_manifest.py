@@ -56,6 +56,9 @@ SCHEMA = "pp.m1.manifest/1"
 ROUNDS = 2                                   # the owner: "two rounds for the whole package"
 CLOSING_TRIES = 3                            # the line as written + two rewrites, then no closing line (flagged)
 MAX_ALTERNATES = 2
+OUT_EDGE_VOTES = 3                           # THE EXECUTION OWNER, 11 Dec 2026 19:50 ET, item 1: ruling 162 (1)'s out edge
+#   asked THREE times before sealing (out_edge.VOTE_SEEDS); complete only if all three say so; a split is recorded and
+#   the clip is not sealed: the render asks again on its own decode, and one identical re-ask of three flipped
 PASS, FAIL, UNMEASURED = "PASS", "FAIL", "UNMEASURED"
 OUT_ROOT = "/home/ultron/pp_m1_out"
 
@@ -623,9 +626,9 @@ class Run:
             return done(FAIL)
         import out_edge as OE
         kept, oe = OE.pool(self.router, [m], self.sources, self.ctx, cache_path=self.caches["out_edge"], log=self.say,
-                           recover=False)
+                           recover=False, votes=OUT_EDGE_VOTES)
         checks["out_edge"] = {"complete": oe.get("complete"), "refused": oe.get("refused"),
-                              "unverified": oe.get("unverified")}
+                              "unverified": oe.get("unverified"), "votes": oe.get("votes")}
         if not kept:
             return done(UNMEASURED if oe.get("unverified") else FAIL)
         m = kept[0]

@@ -38,6 +38,10 @@ BEFORE_N, AFTER_N = 2, 3          # what the render asks with: the 2 sentences b
 DEADLINE_S = 300.0                # the render's HeimdallText timeout
 SEED = 7
 RULING = "162 (1)"
+VOTE_SEEDS = (7, 11, 13)          # THE EXECUTION OWNER, 11 Dec 2026 19:50 ET (item 1: "ask it 3 times, the cut is complete
+#   only if all 3 say complete; a split is recorded and the clip is not sealed"): the same question asked with these
+#   seeds (7, the render's own, first; each seed its own record key, so each is a real ask), for a caller that passes
+#   votes=3 (the m1 seal); every other caller asks once with SEED, as before
 _LOCK = threading.Lock()
 _RULES = {}                       # sha256 -> the module made from those bytes
 _PIN = {}                         # {"rev": the release revision a build pinned} (pin()); else the ref resolved once
@@ -210,7 +214,30 @@ def save_cache(path, cache):
         os.replace(tmp, path)
 
 
-def ask(router, m, src, cache=None, path=None, recover=False):
+def vote(OR, router, text, before, nxt, votes):
+    """The same out-edge question asked `votes` times (VOTE_SEEDS) -> one verdict: complete only if every answer is
+    complete; every answer not complete: the first answer as it is; a SPLIT (both kinds of answer): not complete, no
+    sentence finishes it, "split": True, the votes and the seeds kept; one unanswered: that answer (measured False:
+    UNVERIFIED, never cached), the questions after it not asked."""
+    import providers as P
+    seeds, vs = list(VOTE_SEEDS[:max(1, int(votes))]), []
+    for s in seeds:
+        v = OR.out_edge(router, text, before, nxt, seed=s, role=ROLE, no_answer=(P.ProviderError, P.ReplayMiss),
+                        deadline_s=DEADLINE_S)
+        vs.append(v)
+        if v.get("measured") is not True:
+            return dict(v, votes=[x.get("complete") for x in vs], seeds=seeds[:len(vs)])
+    said = [x.get("complete") for x in vs]
+    one = dict(vs[0], votes=said, seeds=seeds)
+    if all(c is True for c in said) or not any(c is True for c in said):
+        return one
+    return dict(one, complete=False, finishes_at=None, split=True,
+                why=f"SPLIT: the same question answered complete {said.count(True)} of {len(said)} times (seeds "
+                    f"{seeds}): not sealed (the execution owner, 11 Dec 2026 19:50 ET); the first answer: "
+                    f"{str(vs[0].get('why'))[:200]}")
+
+
+def ask(router, m, src, cache=None, path=None, recover=False, votes=1):
     """The out-edge verdict on ONE moment (cached by moment, span, the rules file's sha and the texts asked with): the
     integrator's out_edge() on this router's role "out_edge". -> {"complete", "finishes_at", "why", "backend",
     "measured", "version", "sha256", "next": the sentences asked with, "ks": their source indices, "cached"}. Only
@@ -220,12 +247,15 @@ def ask(router, m, src, cache=None, path=None, recover=False):
     import providers as P
     OR, sha = rules(path)
     before, nxt, ks = around(m, src, recover)
-    key = _key(m, sha, before, nxt)
-    hit = (cache or {}).get(key) if cache is not None else None
+    key = _key(m, sha, before, nxt) + (f":votes{int(votes)}" if votes > 1 else "")   # votes in the key: an answer of
+    hit = (cache or {}).get(key) if cache is not None else None                     # one ask never stands for three
     if isinstance(hit, dict) and hit.get("measured") is True:
         return dict(hit, cached=True, next=nxt, ks=ks)
-    v = OR.out_edge(router, m.get("text") or "", before, nxt, seed=SEED, role=ROLE,
-                    no_answer=(P.ProviderError, P.ReplayMiss), deadline_s=DEADLINE_S)
+    if votes > 1:
+        v = vote(OR, router, m.get("text") or "", before, nxt, votes)
+    else:
+        v = OR.out_edge(router, m.get("text") or "", before, nxt, seed=SEED, role=ROLE,
+                        no_answer=(P.ProviderError, P.ReplayMiss), deadline_s=DEADLINE_S)
     out = dict(v, sha256=sha, next=nxt, ks=ks, cached=False)
     if cache is not None and out.get("measured") is True:          # an unanswered verdict is never cached
         with _LOCK:
@@ -239,7 +269,7 @@ def sealed(v):
 
 
 def pool(router, ms, sources, ctx, cache_path=None, log=print, extend=None, workers=4, path=None, admit=None,
-         recover=False, floor_s=None):
+         recover=False, floor_s=None, votes=1):
     """RULING 162 (1) on a build's pool (see the module). -> (the moments that may play, each carrying "out_edge", the
     extensions in their parents' places; the record {"version", "sha256", "asked", "complete", "extended": {parent:
     extension}, "refused": {id: why}, "unverified": {id: why}}). extend(m, src, k, ctx, why): tail_variant.extend.
@@ -275,10 +305,13 @@ def pool(router, ms, sources, ctx, cache_path=None, log=print, extend=None, work
             src = CI.source_for(m, sources)
         except KeyError:
             return m, None, None, "its word record is not in this build: the question cannot be asked"
-        return m, src, ask(router, m, src, cache, path, recover), None
+        return m, src, ask(router, m, src, cache, path, recover, votes), None
     with ThreadPoolExecutor(max_workers=workers) as ex:
         got = list(ex.map(one, ms))
     rec["asked"] = sum(1 for _, _, v, _ in got if v is not None)
+    for m, _, v, _ in got:                            # 19:50 ET: each three-ask verdict's votes on the record
+        if isinstance(v, dict) and v.get("votes") is not None:
+            rec.setdefault("votes", {})[m["moment_id"]] = v["votes"]
     keep, todo, short = [], [], []
 
     def runs_on(m, src, why):                         # LEAN (2): a clip that cannot be extended may be shortened
@@ -294,6 +327,8 @@ def pool(router, ms, sources, ctx, cache_path=None, log=print, extend=None, work
         elif v.get("complete") is True:
             keep.append(dict(m, out_edge=sealed(v)))
             rec["complete"].append(mid)
+        elif v.get("split"):                          # 19:50 ET: the checker disagreed with itself: refused, never
+            rec["refused"][mid] = str(v.get("why"))[:400]   # extended or shortened (the votes in rec["votes"])
         elif v.get("finishes_at") is None:
             runs_on(m, src, f"the thought runs on past its last word and no following sentence asked finishes it "
                             f"({str(v.get('why'))[:160]})")
@@ -329,7 +364,7 @@ def pool(router, ms, sources, ctx, cache_path=None, log=print, extend=None, work
 
     def again(t):
         m, src, x = t
-        return m, src, x, ask(router, x, src, cache, path, recover)
+        return m, src, x, ask(router, x, src, cache, path, recover, votes)
     with ThreadPoolExecutor(max_workers=workers) as ex:
         for m, src, x, v2 in ex.map(again, ext):
             mid = m["moment_id"]
@@ -361,7 +396,7 @@ def pool(router, ms, sources, ctx, cache_path=None, log=print, extend=None, work
         if not ok:
             rec["refused"][mid] = f"{why}; shortened ({x['moment_id']}) it fails before its question: {str(why2)[:160]}"
             continue
-        v2 = ask(router, x, src, cache, path, recover)
+        v2 = ask(router, x, src, cache, path, recover, votes)
         rec["asked"] += 1
         if v2.get("measured") is not True:
             rec["unverified"][mid] = f"shortened ({x['moment_id']}) it got no answer: {str(v2.get('why'))[:200]}"
