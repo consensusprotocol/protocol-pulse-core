@@ -247,16 +247,269 @@ def write_results(results):
     return path
 
 
+def _load_unshadowed_hook_refusals():
+    """Load unshadowed hook refusals from decisions.jsonl.
+
+    Returns list of dicts with cut_id, text, grok_scores, channel.
+    Gets text from M1_RECORD candidates or window_records_map.
+    """
+    import glob as _glob
+
+    decisions_path = os.path.join(SHADOW_OUT, "decisions.jsonl")
+    with open(decisions_path) as f:
+        rows = [json.loads(l) for l in f]
+
+    # Production hooks
+    prod_hooks = {d["cut_id"]: d for d in rows
+                  if d.get("role") == "hook" and d.get("source") == "from_caches"}
+    # Already-replayed hooks
+    replay_cuts = set(d["cut_id"] for d in rows
+                      if d.get("role") == "hook" and d.get("source") == "replay")
+
+    # Get unshadowed refusals
+    targets = []
+    for cid, d in prod_hooks.items():
+        if cid in replay_cuts:
+            continue
+        if d.get("parsed_verdict") != "FAIL":
+            continue
+        targets.append(d)
+
+    # Build cut_id -> text map
+    cut_texts = {}
+    cut_channels = {}
+    for rf in sorted(_glob.glob("/home/ultron/pp_m1_out/screen_*/M1_RECORD.json")):
+        try:
+            with open(rf) as f:
+                data = json.load(f)
+        except (OSError, ValueError):
+            continue
+        cands = data.get("run", {}).get("candidates", data.get("candidates", {}))
+        for ck, cv in cands.items():
+            mid = cv.get("moment_id", "")
+            text = cv.get("text", "")
+            ch = cv.get("channel", "") or cv.get("spec", {}).get("channel", "")
+            if mid and text:
+                cut_texts[mid] = text
+            if mid and ch:
+                cut_channels[mid] = ch
+            spec = cv.get("spec", {})
+            smid = spec.get("moment_id", "")
+            stext = spec.get("text", "")
+            sch = spec.get("channel", "")
+            if smid and stext:
+                cut_texts[smid] = stext
+            if smid and sch:
+                cut_channels[smid] = sch
+
+    # Also try window_records_map for missing texts
+    wmap_path = os.path.join(SHADOW_OUT, "window_records_map.json")
+    if os.path.exists(wmap_path):
+        sys.path.insert(0, os.path.join(ROOT, "pipeline"))
+        try:
+            import select_by_id as S
+            import eligibility as E
+            with open(wmap_path) as f:
+                wmap = json.load(f)
+            for mid, wm in wmap.items():
+                if mid in cut_texts:
+                    continue
+                try:
+                    with open(wm["path"]) as f:
+                        rec = json.load(f)
+                    _, toks = S.tokens_from_record(rec)
+                    cut_texts[mid] = E.spoken(toks[wm["w0"]:wm["w1"] + 1])
+                except (OSError, ValueError, KeyError, TypeError):
+                    pass
+        except ImportError:
+            pass
+
+    # Enrich targets with text
+    result = []
+    for d in targets:
+        cid = d["cut_id"]
+        base = cid.split("~")[0]
+        text = cut_texts.get(cid) or cut_texts.get(base)
+        if not text:
+            continue
+        # Parse grok scores from raw_answer
+        try:
+            raw = json.loads(d.get("raw_answer", "{}"))
+        except (json.JSONDecodeError, TypeError):
+            raw = {}
+        grok_scores = {a: raw.get(a) for a in AXES if raw.get(a) is not None}
+
+        result.append({
+            "cut_id": cid,
+            "text": text,
+            "channel": cut_channels.get(cid, cut_channels.get(base, "")),
+            "grok_scores": grok_scores,
+        })
+
+    # Sort: by cut_id for reproducibility
+    result.sort(key=lambda x: x["cut_id"])
+    return result
+
+
+def run_hook_refusal_replay(dry_run=False):
+    """Replay unshadowed hook refusals and write to decisions.jsonl."""
+    import hashlib as _hashlib
+    from m1.shadow.decisions import write_decision, attempt_id, _now_et, AGREE, DISAGREE, UNMEASURED
+    from m1.shadow.provider import (
+        ShadowProvider, ShadowBudgetExhausted, ShadowIngestYield,
+        ShadowPaidCallRefused,
+    )
+
+    targets = _load_unshadowed_hook_refusals()
+    print(f"Unshadowed hook refusals with text: {len(targets)}")
+    if not targets:
+        print("Nothing to replay.")
+        return
+
+    if dry_run:
+        for t in targets:
+            prompt = _build_hook_prompt(t["text"], t["cut_id"])
+            print(f"  {t['cut_id'][:20]} ch={t['channel'][:20]} prompt={len(prompt)}ch "
+                  f"grok={t['grok_scores']}")
+        return
+
+    provider = ShadowProvider(budget=2000)
+    RUN_LOCK_PATH = "/home/ultron/pp_m1_out/run/lock"
+    LOCK_ONLY = ("heimdall:google/gemma-4-31b-it", "heimdall:openai/gpt-oss-20b")
+
+    all_backends = provider.heimdall_backends()
+    full_backends = [b for b in all_backends
+                     if any(m in b for m in ("gemma", "gpt-oss", "mimo"))]
+    # Add qwen
+    for b in all_backends:
+        if "qwen" in b and b not in full_backends:
+            full_backends.append(b)
+            break
+
+    count = 0
+    agree_total = 0
+    disagree_total = 0
+    unmeasured_total = 0
+
+    for target in targets:
+        cid = target["cut_id"]
+        text = target["text"]
+        prompt = _build_hook_prompt(text, cid)
+
+        lock_held = os.path.exists(RUN_LOCK_PATH)
+        if lock_held:
+            backends = [b for b in full_backends if b in LOCK_ONLY]
+        else:
+            backends = full_backends
+
+        for backend in backends:
+            try:
+                raw, usage, latency_s, status = provider.call(
+                    backend, prompt, max_tokens=500, seed=7, timeout=120,
+                )
+            except ShadowBudgetExhausted as e:
+                print(f"\n  BUDGET: {e}")
+                _hook_finish(count, agree_total, disagree_total, unmeasured_total)
+                return
+            except ShadowPaidCallRefused as e:
+                print(f"\n  REFUSED: {e}")
+                _hook_finish(count, agree_total, disagree_total, unmeasured_total)
+                return
+            except ShadowIngestYield:
+                print("YIELD")
+                time.sleep(60)
+                continue
+
+            scores = _parse_hook_answer(raw, cid)
+            if scores:
+                clears = _clears_floor(scores)
+                # Production was FAIL — agreement if shadow also fails
+                if not clears:
+                    agreement = AGREE
+                else:
+                    agreement = DISAGREE
+                verdict = "PASS" if clears else "FAIL"
+                parse_status = "ok"
+            else:
+                agreement = UNMEASURED
+                verdict = None
+                parse_status = "empty" if not raw else "malformed"
+
+            did = _hashlib.sha256(f"hook:{cid}:{backend}:replay".encode()).hexdigest()
+            d = {
+                "decision_id": did,
+                "attempt_id": attempt_id(),
+                "ts_et": _now_et(),
+                "role": "hook",
+                "prompt_version": "hook_shadow_replay",
+                "heard_words": text[:200],
+                "predecessor_text": None,
+                "policy_version": "consensus-20261212",
+                "show_date": "",
+                "cut_id": cid,
+                "backend": backend,
+                "model_revision": None,
+                "raw_answer": json.dumps(scores, default=str)[:2000] if scores else (raw or "")[:2000],
+                "parsed_verdict": verdict,
+                "parse_status": parse_status,
+                "latency_ms": latency_s * 1000,
+                "recorded_paid_verdict": "FAIL",
+                "agreement": agreement,
+                "reconstructed": True,
+                "source": "replay",
+                "exact": False,
+            }
+            write_decision(d)
+            count += 1
+
+            if agreement == AGREE:
+                agree_total += 1
+            elif agreement == DISAGREE:
+                disagree_total += 1
+            else:
+                unmeasured_total += 1
+
+            sc = "." if parse_status == "ok" else "E"
+            ac = "=" if agreement == AGREE else "X" if agreement == DISAGREE else "?"
+            sys.stdout.write(f"{sc}{ac}")
+            sys.stdout.flush()
+
+            if count % 50 == 0:
+                sys.stdout.write(f"\n  [{count}] agree={agree_total} disagree={disagree_total} "
+                                 f"unmeasured={unmeasured_total}\n")
+                sys.stdout.flush()
+
+            time.sleep(0.5)
+
+    _hook_finish(count, agree_total, disagree_total, unmeasured_total)
+
+
+def _hook_finish(count, agree, disagree, unmeasured):
+    sys.stdout.write("\n")
+    print(f"Done: {count} calls")
+    print(f"Agreement: agree={agree}, disagree={disagree}, unmeasured={unmeasured}")
+    if agree + disagree > 0:
+        print(f"Disagree rate: {disagree / (agree + disagree):.1%} ({disagree}/{agree + disagree})")
+    from m1.shadow.report import generate_report
+    text, path = generate_report()
+    print(f"Report updated: {path}")
+
+
 if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser()
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--backend", type=str, action="append", default=None)
+    parser.add_argument("--replay-refusals", action="store_true",
+                        help="Replay unshadowed hook refusals from decisions.jsonl")
     args = parser.parse_args()
 
-    results = run_hook_shadow(
-        backends=args.backend,
-        dry_run=args.dry_run,
-    )
-    if results and not args.dry_run:
-        write_results(results)
+    if args.replay_refusals:
+        run_hook_refusal_replay(dry_run=args.dry_run)
+    else:
+        results = run_hook_shadow(
+            backends=args.backend,
+            dry_run=args.dry_run,
+        )
+        if results and not args.dry_run:
+            write_results(results)
