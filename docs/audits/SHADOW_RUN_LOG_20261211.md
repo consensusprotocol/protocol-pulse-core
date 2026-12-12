@@ -618,3 +618,29 @@ The supports-with-preceding disagree rate is **higher** than the openers-alone r
 The 48% disagree rate is dramatically higher than step A (16-19%). This means nearly half of Grok's hook refusals are reversed by the shadow fleet. The shadow models are significantly more permissive on the hook scoring axes than Grok. mimo is most permissive (63.2% disagree), gpt-oss moderate (36.8%), qwen unusable (87% timeout). 13 of 38 hooks have a shadow majority that would flip the refusal — these are candidates for review.
 
 Note: qwen's 87% timeout rate makes it unreliable for hook scoring at the current 120s timeout. gemma also shows 50% timeout. The hook prompt may be too complex for smaller models at low token budgets.
+
+## What No Text Model Can See
+
+The shadow harness replays text-level decisions (step A view, hook scores, out-edge completeness). It does **not** cover the render-time AV gates that inspect the actual video frames and audio waveform. These gates caught real problems in build 219 (12 Dec, seal_20261212T215339Z) that no text model could have detected:
+
+### Build 219 render gates (pinned_20261212_215733)
+
+| Gate | Clip | Verdict | What it found |
+|---|---|---|---|
+| **G3b_cut_out_clean** | clip_02 (4rRqSX8-TR4, What Bitcoin Did) | **FAIL** | Last word cut: rendered audio ends at "more secure than bit" — the full word "bitcoin" is truncated. The out-edge text check said "complete" but the render's audio cut landed mid-word. |
+| **G4 faces** | clip_02 (4rRqSX8-TR4, What Bitcoin Did) | FAIL | Face count drops to 0 in some frames (screen-share → single layout transition). Not blocking alone (G4 is advisory in this build). |
+| **G10 text_crop** | clip_01 (d-1A06gWfgg, BTC Sessions) | FAIL | Edge text intrusion: max_edge=0.126 exceeds 0.08 threshold (a chyron or lower-third bleeds into the crop). Not blocking alone. |
+| **G3b_cut_out_clean** | hook (loGLtYfcR9Y, Simply Bitcoin) | PASS | Tail matches: "signatures their top priority" |
+| **G3b_cut_out_clean** | clip_01 (d-1A06gWfgg, BTC Sessions) | PASS | Tail matches: "reported quantum threat" |
+
+**Build verdict: HOLD** (G3b_cut_out_clean FAIL on clip_02). The render passed all text checks (out_edge, step A, hook, sentence law) but the actual audio was cut short — the out-edge's "complete" verdict was correct for the text boundary but the render's audio extraction cut before the last syllable.
+
+### What this means for the shadow's coverage
+
+The shadow's flip bars (step A, hook, out-edge) cover the **text-level** gates only. Even if the shadow fleet reached 0% false-pass on every text role, the pipeline would still need:
+
+- **G3b** (cut_out_clean): whisper re-transcription of the rendered audio to verify no words are truncated
+- **G4** (faces): face detection on rendered frames to verify speaker visibility
+- **G10** (text_crop): image analysis of rendered frames to verify no text is clipped by the crop
+
+These gates run on the rendered video, not on the input text, and are outside the shadow's scope. The 299-bar false-pass numbers in the shadow report should not be read as covering them.
