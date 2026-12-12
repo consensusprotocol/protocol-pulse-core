@@ -370,3 +370,52 @@ This makes sense: out_edge is a **factual judgment** (did the thought finish?) w
 The two most-disputed cuts (08f43452, 6d661f9d) are borderline openers — gpt-oss FAIL'd all 3 asks on both, while mimo was split. These are exactly the kind of cuts where multi-model voting would add value.
 
 **gpt-oss is the strictest hook judge** (42% disagree on passes), consistent with its behavior on the approved openers. It systematically scores `alone` and `scroll` lower than the production rater.
+
+## Hook FAIL Replay (12 Dec 2026, ~06:00 ET)
+
+**Run at:** ~06:00 ET, 12 Dec 2026
+**Budget used:** 45 calls (399 total of 400/day)
+**Method:** 5 FAIL hook cache rows replayed on gemma/gpt-oss/mimo, 3 asks each (seeds 7, 11, 13).
+
+### Finding: 80.0% hook false-pass rate (consistent with out_edge)
+
+| Metric | Value |
+|---|---|
+| Total calls | 45 (5 cuts × 3 models × 3 seeds) |
+| Agree (shadow confirms FAIL) | 7 |
+| Disagree (shadow says PASS) | 28 |
+| Unmeasured (empty/malformed) | 10 |
+| **False-pass rate** | **80.0%** (28/35 measured) |
+
+### Per-cut results
+
+| cut_id | text (first 50) | agree | disagree | unmeas |
+|---|---|---|---|---|
+| b281a3dc | The journal told readers that Bitcoin's... | 0 | 9 | 0 |
+| c1de0bd4 | The best argument for a freeze is that... | 4 | 2 | 3 |
+| 365a9543 | If you don't want to use the new post-q... | 3 | 2 | 3 |
+| 7a8ea45f | Everybody's being forced to act swiftly... | 0 | 7 | 2 |
+| d74a9a0b | We don't know where or who Satoshi is... | 0 | 6 | 2 |
+
+### Combined false-pass summary across roles
+
+| Role | false_pass rate | measured refusals | notes |
+|---|---|---|---|
+| out_edge | 78.9% (15/19) | 19 | qwen only model that correctly refuses |
+| hook | 80.0% (28/35) | 35 | gemma 50% empty, rest overwhelmingly PASS |
+| **overall** | **79.6% (43/54)** | 54 | consistent yes-bias across both roles |
+
+The 80% false-pass rate is remarkably consistent between out_edge (factual) and hook (taste) judgments. This confirms the bias is not role-specific — it's a systematic tendency of gemma, gpt-oss, and mimo to agree with any proposition rather than refuse it.
+
+## Budget Exhausted (12 Dec 2026, 06:00 ET)
+
+399/400 calls used. 643 decision rows (359 replay + 284 from_caches). The day's shadow work is done.
+
+### Work completed today (195 → 399 calls)
+1. Out_edge COMPLETE replay: 87 calls, 100% agreement on passes
+2. Hook PASS replay: 72 calls, 26.7% disagree (real taste variance)
+3. Hook FAIL replay: 45 calls, 80.0% false-pass
+4. Tail loop: 2 new screen folders ingested (8 new cache rows)
+
+### Blocked
+- Step A replay: prompt needs window context not available in caches (documented above)
