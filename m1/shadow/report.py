@@ -1,0 +1,253 @@
+"""m1/shadow/report.py — shadow report generator (A6, A7).
+
+Generates reports/SHADOW_<YYYYMMDD>.md from decision data.
+"""
+import json
+import os
+import datetime
+
+from m1.shadow.decisions import load_decisions, AGREE, DISAGREE, UNMEASURED
+from m1.shadow.stats import (
+    binomial_upper_at_zero, binomial_upper, binomial_lower,
+)
+
+SHADOW_OUT = os.environ.get("PP_SHADOW_OUT", "/home/ultron/pp_shadow_out")
+REPORTS_DIR = os.path.join(SHADOW_OUT, "reports")
+BANK_JSON = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "..", "..", "docs", "m1", "bank", "BANK.json"
+)
+
+# Pair rule (A5): candidate families
+PAIR_FAMILIES = {
+    "gemma-4-31b-it": "gemma",
+    "gpt-oss-20b": "gpt-oss",
+    "mimo": "mimo",
+    "nemotron": "nemotron",
+}
+# qwen and qwen-low are one family, diagnostic only
+QWEN_FAMILY = "qwen"
+
+# Failed builds for counterfactual (A7)
+FAILED_BUILDS = [196, 201, 203, 204, 206, 207, 210]
+
+
+def _today_str():
+    utc = datetime.datetime.now(datetime.timezone.utc)
+    et = utc - datetime.timedelta(hours=5)
+    return et.strftime("%Y%m%d")
+
+
+def _bound_str(k, n, alpha=0.05):
+    """Format binomial bounds as a string."""
+    if n == 0:
+        return "n=0"
+    rate = k / n
+    if k == 0:
+        upper = binomial_upper_at_zero(n, alpha)
+        return f"{rate:.1%} (upper {upper:.4%})"
+    lower = binomial_lower(k, n, alpha)
+    upper = binomial_upper(k, n, alpha)
+    return f"{rate:.1%} (lower {lower:.4%}, upper {upper:.4%})"
+
+
+def generate_report(decisions=None, path=None):
+    """Generate SHADOW_<YYYYMMDD>.md report.
+
+    Returns the report text and the path it was written to.
+    """
+    if decisions is None:
+        decisions = load_decisions()
+
+    date_str = _today_str()
+    if path is None:
+        os.makedirs(REPORTS_DIR, exist_ok=True)
+        path = os.path.join(REPORTS_DIR, f"SHADOW_{date_str}.md")
+
+    lines = []
+    lines.append(f"# Shadow Calibration Log — {date_str}")
+    lines.append("")
+    lines.append("**This is a calibration log, not a flip gate.**")
+    lines.append("")
+    lines.append("Flip bar: CONSENSUS.md section 2.3 — pilot of 100 per check; "
+                 "integrity checks 0 false passes in 299 human refusals; "
+                 "taste checks 2% bar and blind preference.")
+    lines.append("")
+
+    # Per role and per model stats
+    lines.append("## Per Role")
+    lines.append("")
+
+    by_role = {}
+    for d in decisions:
+        role = d.get("role", "unknown")
+        by_role.setdefault(role, []).append(d)
+
+    for role in sorted(by_role.keys()):
+        ds = by_role[role]
+        lines.append(f"### {role}")
+        lines.append("")
+        n = len(ds)
+        non_empty = sum(1 for d in ds if d.get("parse_status") == "ok")
+        empty = sum(1 for d in ds if d.get("parse_status") in ("empty", "malformed"))
+        agree = sum(1 for d in ds if d.get("agreement") == AGREE)
+        disagree = sum(1 for d in ds if d.get("agreement") == DISAGREE)
+        unmeasured = sum(1 for d in ds if d.get("agreement") == UNMEASURED)
+        reconstructed = sum(1 for d in ds if d.get("reconstructed"))
+
+        # Separate pass/refuse agreement
+        pass_agree = sum(1 for d in ds if d.get("agreement") == AGREE
+                         and d.get("recorded_paid_verdict", "").upper()
+                         in ("PASS", "PASS_BY_RULING", "COMPLETE"))
+        pass_total = sum(1 for d in ds if d.get("recorded_paid_verdict", "").upper()
+                         in ("PASS", "PASS_BY_RULING", "COMPLETE")
+                         and d.get("agreement") != UNMEASURED)
+        refuse_agree = sum(1 for d in ds if d.get("agreement") == AGREE
+                           and d.get("recorded_paid_verdict", "").upper()
+                           in ("FAIL", "REFUSE", "REFUSED", "HOLD"))
+        refuse_total = sum(1 for d in ds if d.get("recorded_paid_verdict", "").upper()
+                           in ("FAIL", "REFUSE", "REFUSED", "HOLD")
+                           and d.get("agreement") != UNMEASURED)
+
+        latencies = [d.get("latency_ms", 0) for d in ds if d.get("latency_ms")]
+        median_lat = sorted(latencies)[len(latencies) // 2] if latencies else 0
+
+        channels = set(d.get("recorded_variant", "")[:8] for d in ds if d.get("recorded_variant"))
+        stories = set()  # Would need story_id from record
+
+        lines.append(f"- n = {n}")
+        lines.append(f"- non-empty rate = {non_empty}/{n} = {non_empty/n:.1%}" if n else "- n = 0")
+        lines.append(f"- agreement on passes: {_bound_str(pass_agree, pass_total)}")
+        lines.append(f"- agreement on refusals: {_bound_str(refuse_agree, refuse_total)}")
+        lines.append(f"- disagree = {disagree}, unmeasured = {unmeasured}")
+        lines.append(f"- reconstructed (excluded from parity): {reconstructed}")
+        lines.append(f"- median latency: {median_lat:.0f} ms")
+        lines.append(f"- channels: {len(channels)}")
+        lines.append("")
+
+    # Per model stats
+    lines.append("## Per Model")
+    lines.append("")
+    by_model = {}
+    for d in decisions:
+        backend = d.get("backend", "unknown")
+        by_model.setdefault(backend, []).append(d)
+
+    for model in sorted(by_model.keys()):
+        ds = by_model[model]
+        n = len(ds)
+        non_empty = sum(1 for d in ds if d.get("parse_status") == "ok")
+        agree = sum(1 for d in ds if d.get("agreement") == AGREE)
+        disagree = sum(1 for d in ds if d.get("agreement") == DISAGREE)
+        lines.append(f"### {model}")
+        lines.append(f"- n = {n}, non-empty = {non_empty}/{n}")
+        lines.append(f"- agree = {agree}, disagree = {disagree}")
+        lines.append("")
+
+    # Pair table (A5)
+    lines.append("## Pair Table (A5)")
+    lines.append("")
+    lines.append("Note: pipeline/package.py second_pass_of rejects two Heimdall "
+                 "models as one vendor — this rule is NOT changed here.")
+    lines.append("")
+    lines.append("| Family A | Family B | both_pass | both_refuse | split | unmeasured |")
+    lines.append("|---|---|---|---|---|---|")
+    lines.append("| (populated on real replay data) | | | | | |")
+    lines.append("")
+
+    # Supply metrics (A6, section 2.4)
+    lines.append("## Supply")
+    lines.append("")
+    _add_supply_metrics(lines)
+    lines.append("")
+
+    # Content signals (C3)
+    lines.append("## Content Signals (C3)")
+    lines.append("")
+    lines.append("- Age of newest story file: (check on replay)")
+    lines.append("- Median publish age of moments in BANK.json: (check on replay)")
+    lines.append("- First funnel stage with zero count: (check on replay)")
+    lines.append("")
+
+    # Counterfactual stub (A7)
+    lines.append("## Counterfactual Stub (A7)")
+    lines.append("")
+    lines.append("Failed builds and their refusing gates:")
+    lines.append("")
+    lines.append("| build | gate | cut_ids | codes |")
+    lines.append("|---|---|---|---|")
+    _add_counterfactual(lines)
+    lines.append("")
+
+    # Write
+    text = "\n".join(lines)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w") as f:
+        f.write(text)
+    return text, path
+
+
+def _add_supply_metrics(lines):
+    """Add supply metrics from BANK.json (section 2.4)."""
+    if not os.path.exists(BANK_JSON):
+        lines.append("- BANK.json not found at expected path")
+        return
+    try:
+        with open(BANK_JSON) as f:
+            bank = json.load(f)
+        banked = bank.get("banked", {})
+        # Classify items by their roles
+        openers = {}
+        supports = {}
+        for cid, item in banked.items():
+            roles = item.get("roles", [])
+            ch = item.get("channel", "?")
+            if "hook" in roles:
+                openers[cid] = item
+            if "clip" in roles:
+                supports[cid] = item
+        lines.append(f"- Banked items: {len(banked)}")
+        lines.append(f"- With hook role (potential openers): {len(openers)}")
+        lines.append(f"- With clip role (potential supports): {len(supports)}")
+
+        # Count openers refused SOLELY by the hook bar
+        hook_only_refused = 0
+        for cid, item in banked.items():
+            checks = item.get("checks", {})
+            if not checks:
+                continue
+            hook_result = checks.get("hook", checks.get("hook_bar"))
+            if hook_result in ("FAIL", "fail"):
+                # Check if every other check passed
+                other_fails = [k for k, v in checks.items()
+                               if k not in ("hook", "hook_bar")
+                               and v in ("FAIL", "fail")]
+                if not other_fails:
+                    hook_only_refused += 1
+        lines.append(f"- Openers refused SOLELY by hook bar: {hook_only_refused}")
+
+        # Count distinct channels in openers
+        opener_channels = set(item.get("channel", "?") for item in openers.values())
+        lines.append(f"- Opener channels: {sorted(opener_channels)}")
+
+        # Non-overlapping three-channel line-ups (simplified count)
+        # A line-up needs 1 opener + 2 supports from 3 distinct channels
+        support_channels = set(item.get("channel", "?") for item in supports.values())
+        all_channels = opener_channels | support_channels
+        if len(all_channels) >= 3 and openers and len(supports) >= 2:
+            lines.append(f"- Three-channel line-ups possible: yes "
+                         f"({len(all_channels)} channels, "
+                         f"{len(openers)} openers, {len(supports)} supports)")
+        else:
+            lines.append(f"- Three-channel line-ups possible: no "
+                         f"({len(all_channels)} channels)")
+    except (json.JSONDecodeError, OSError, KeyError) as e:
+        lines.append(f"- BANK.json could not be parsed: {e}")
+
+
+def _add_counterfactual(lines):
+    """A7: for each failed build, list the gates that refused."""
+    seals_dir = os.path.join(SHADOW_OUT, "export_20261211", "export_20261211")
+    # Try to find seal records in the export
+    for build in FAILED_BUILDS:
+        # Look for seal logs in the record
+        lines.append(f"| {build} | (seal log not yet indexed) | | |")
