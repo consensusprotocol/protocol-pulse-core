@@ -88,38 +88,82 @@ def generate_report(decisions=None, path=None):
         lines.append("")
         n = len(ds)
         non_empty = sum(1 for d in ds if d.get("parse_status") == "ok")
-        empty = sum(1 for d in ds if d.get("parse_status") in ("empty", "malformed"))
         agree = sum(1 for d in ds if d.get("agreement") == AGREE)
         disagree = sum(1 for d in ds if d.get("agreement") == DISAGREE)
         unmeasured = sum(1 for d in ds if d.get("agreement") == UNMEASURED)
         reconstructed = sum(1 for d in ds if d.get("reconstructed"))
+        parity = [d for d in ds if not d.get("reconstructed")]
 
-        # Separate pass/refuse agreement
+        # Separate pass/refuse agreement (all measured, including reconstructed)
+        _PASS_VERDICTS = ("PASS", "PASS_BY_RULING", "COMPLETE")
+        _REFUSE_VERDICTS = ("FAIL", "REFUSE", "REFUSED", "HOLD", "NOT_COMPLETE")
+
         pass_agree = sum(1 for d in ds if d.get("agreement") == AGREE
-                         and d.get("recorded_paid_verdict", "").upper()
-                         in ("PASS", "PASS_BY_RULING", "COMPLETE"))
-        pass_total = sum(1 for d in ds if d.get("recorded_paid_verdict", "").upper()
-                         in ("PASS", "PASS_BY_RULING", "COMPLETE")
+                         and (d.get("recorded_paid_verdict") or "").upper()
+                         in _PASS_VERDICTS)
+        pass_total = sum(1 for d in ds if (d.get("recorded_paid_verdict") or "").upper()
+                         in _PASS_VERDICTS
                          and d.get("agreement") != UNMEASURED)
         refuse_agree = sum(1 for d in ds if d.get("agreement") == AGREE
-                           and d.get("recorded_paid_verdict", "").upper()
-                           in ("FAIL", "REFUSE", "REFUSED", "HOLD"))
-        refuse_total = sum(1 for d in ds if d.get("recorded_paid_verdict", "").upper()
-                           in ("FAIL", "REFUSE", "REFUSED", "HOLD")
+                           and (d.get("recorded_paid_verdict") or "").upper()
+                           in _REFUSE_VERDICTS)
+        refuse_total = sum(1 for d in ds if (d.get("recorded_paid_verdict") or "").upper()
+                           in _REFUSE_VERDICTS
                            and d.get("agreement") != UNMEASURED)
+        # False passes: shadow said PASS on a recorded REFUSE
+        false_pass = sum(1 for d in ds if d.get("agreement") == DISAGREE
+                         and (d.get("recorded_paid_verdict") or "").upper()
+                         in _REFUSE_VERDICTS)
 
         latencies = [d.get("latency_ms", 0) for d in ds if d.get("latency_ms")]
         median_lat = sorted(latencies)[len(latencies) // 2] if latencies else 0
 
         channels = set(d.get("recorded_variant", "")[:8] for d in ds if d.get("recorded_variant"))
-        stories = set()  # Would need story_id from record
 
         lines.append(f"- n = {n}")
         lines.append(f"- non-empty rate = {non_empty}/{n} = {non_empty/n:.1%}" if n else "- n = 0")
-        lines.append(f"- agreement on passes: {_bound_str(pass_agree, pass_total)}")
-        lines.append(f"- agreement on refusals: {_bound_str(refuse_agree, refuse_total)}")
+
+        # Parity section (non-reconstructed only)
+        if parity:
+            p_agree = sum(1 for d in parity if d.get("agreement") == AGREE)
+            p_disagree = sum(1 for d in parity if d.get("agreement") == DISAGREE)
+            p_pass_agree = sum(1 for d in parity if d.get("agreement") == AGREE
+                               and (d.get("recorded_paid_verdict") or "").upper()
+                               in _PASS_VERDICTS)
+            p_pass_total = sum(1 for d in parity if (d.get("recorded_paid_verdict") or "").upper()
+                               in _PASS_VERDICTS
+                               and d.get("agreement") != UNMEASURED)
+            p_refuse_agree = sum(1 for d in parity if d.get("agreement") == AGREE
+                                 and (d.get("recorded_paid_verdict") or "").upper()
+                                 in _REFUSE_VERDICTS)
+            p_refuse_total = sum(1 for d in parity if (d.get("recorded_paid_verdict") or "").upper()
+                                 in _REFUSE_VERDICTS
+                                 and d.get("agreement") != UNMEASURED)
+            lines.append(f"- **parity** (non-reconstructed): n={len(parity)}, "
+                         f"agree={p_agree}, disagree={p_disagree}")
+            p_false_pass = sum(1 for d in parity if d.get("agreement") == DISAGREE
+                               and (d.get("recorded_paid_verdict") or "").upper()
+                               in _REFUSE_VERDICTS)
+            lines.append(f"  - passes: {_bound_str(p_pass_agree, p_pass_total)}")
+            lines.append(f"  - refusals: {_bound_str(p_refuse_agree, p_refuse_total)}")
+            lines.append(f"  - false_pass = {p_false_pass} of {p_refuse_total} refusal(s)"
+                         + (f" ({_bound_str(p_false_pass, p_refuse_total)})"
+                            if p_refuse_total > 0 else ""))
+        else:
+            lines.append(f"- **parity**: none (all {reconstructed} rows are reconstructed — "
+                         f"the model did not see what the recorded checker saw)")
+
+        # Reconstructed inputs section
+        if reconstructed:
+            lines.append(f"- **reconstructed inputs** (not parity; the model did not see "
+                         f"what the recorded checker saw): n={reconstructed}")
+            lines.append(f"  - agreement on passes: {_bound_str(pass_agree, pass_total)}")
+            lines.append(f"  - agreement on refusals: {_bound_str(refuse_agree, refuse_total)}")
+            lines.append(f"  - false_pass = {false_pass} of {refuse_total} refusal(s)"
+                         + (f" ({_bound_str(false_pass, refuse_total)})"
+                            if refuse_total > 0 else ""))
+
         lines.append(f"- disagree = {disagree}, unmeasured = {unmeasured}")
-        lines.append(f"- reconstructed (excluded from parity): {reconstructed}")
         lines.append(f"- median latency: {median_lat:.0f} ms")
         lines.append(f"- channels: {len(channels)}")
         lines.append("")

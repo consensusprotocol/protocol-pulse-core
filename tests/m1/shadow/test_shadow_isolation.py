@@ -397,3 +397,114 @@ def _make_env(tmp_path, key_value="test-key"):
     p = tmp_path / ".env"
     p.write_text(f"HEIMDALL_API_KEY={key_value}\n")
     return str(p)
+
+
+class TestFalsePassCounting:
+    """A shadow PASS on a recorded FAIL is a false pass, counted in the report."""
+
+    def test_false_pass_on_recorded_fail(self, tmp_path):
+        """Shadow says COMPLETE on a recorded FAIL -> false_pass=1, refuse_agree=0."""
+        from m1.shadow.decisions import make_decision_row, write_decision, load_decisions
+        from m1.shadow.report import generate_report
+
+        decisions_path = str(tmp_path / "decisions.jsonl")
+        os.environ["PP_SHADOW_OUT"] = str(tmp_path)
+
+        # 37 agrees on passes
+        for i in range(37):
+            d = make_decision_row(
+                role="out_edge", prompt_version="v1", heard_words=f"w{i}",
+                predecessor_text=None, policy_version="p1", show_date="2026-12-11",
+                cut_id=f"pass_{i}", backend="heimdall:qwen@low", model_revision=None,
+                raw_answer='{"complete":"yes"}', parsed_verdict="COMPLETE",
+                parse_status="ok", latency_ms=5000,
+                recorded_paid_verdict="COMPLETE",
+            )
+            write_decision(d)
+
+        # 1 false pass: shadow says COMPLETE, record says FAIL
+        d = make_decision_row(
+            role="out_edge", prompt_version="v1", heard_words="words",
+            predecessor_text=None, policy_version="p1", show_date="2026-12-11",
+            cut_id="fail_1", backend="heimdall:qwen@low", model_revision=None,
+            raw_answer='{"complete":"yes"}', parsed_verdict="COMPLETE",
+            parse_status="ok", latency_ms=5000,
+            recorded_paid_verdict="FAIL",
+        )
+        write_decision(d)
+
+        # 4 unmeasured (empty)
+        for i in range(4):
+            d = make_decision_row(
+                role="out_edge", prompt_version="v1", heard_words=f"e{i}",
+                predecessor_text=None, policy_version="p1", show_date="2026-12-11",
+                cut_id=f"empty_{i}", backend="heimdall:qwen@low", model_revision=None,
+                raw_answer="", parsed_verdict=None,
+                parse_status="empty", latency_ms=6000,
+                recorded_paid_verdict="COMPLETE",
+            )
+            write_decision(d)
+
+        text, path = generate_report(path=str(tmp_path / "report.md"))
+
+        # The report must show false_pass = 1
+        assert "false_pass = 1 of 1 refusal" in text
+        # Agreement on refusals must be 0/1
+        assert "0.0%" in text  # 0/1 = 0.0%
+        # Agreement on passes must be 37/37
+        assert "100.0%" in text
+
+    def test_false_pass_zero_when_all_agree(self, tmp_path):
+        """When shadow agrees with all recorded verdicts, false_pass = 0."""
+        from m1.shadow.decisions import make_decision_row, write_decision
+        from m1.shadow.report import generate_report
+
+        os.environ["PP_SHADOW_OUT"] = str(tmp_path)
+
+        # 5 agrees on passes
+        for i in range(5):
+            d = make_decision_row(
+                role="out_edge", prompt_version="v1", heard_words=f"w{i}",
+                predecessor_text=None, policy_version="p1", show_date="2026-12-11",
+                cut_id=f"pass_{i}", backend="heimdall:qwen@low", model_revision=None,
+                raw_answer='{"complete":"yes"}', parsed_verdict="COMPLETE",
+                parse_status="ok", latency_ms=5000,
+                recorded_paid_verdict="COMPLETE",
+            )
+            write_decision(d)
+
+        # 1 agree on refusal: shadow says NOT_COMPLETE, record says FAIL
+        d = make_decision_row(
+            role="out_edge", prompt_version="v1", heard_words="words",
+            predecessor_text=None, policy_version="p1", show_date="2026-12-11",
+            cut_id="fail_1", backend="heimdall:qwen@low", model_revision=None,
+            raw_answer='{"complete":"no"}', parsed_verdict="NOT_COMPLETE",
+            parse_status="ok", latency_ms=5000,
+            recorded_paid_verdict="FAIL",
+        )
+        write_decision(d)
+
+        text, path = generate_report(path=str(tmp_path / "report.md"))
+        assert "false_pass = 0 of 1 refusal" in text
+
+    def test_reconstructed_excluded_from_parity(self, tmp_path):
+        """All reconstructed rows show under 'reconstructed inputs', not parity."""
+        from m1.shadow.decisions import make_decision_row, write_decision
+        from m1.shadow.report import generate_report
+
+        os.environ["PP_SHADOW_OUT"] = str(tmp_path)
+
+        d = make_decision_row(
+            role="out_edge", prompt_version="v1", heard_words="w",
+            predecessor_text=None, policy_version="p1", show_date="2026-12-11",
+            cut_id="c1", backend="heimdall:qwen@low", model_revision=None,
+            raw_answer='{"complete":"yes"}', parsed_verdict="COMPLETE",
+            parse_status="ok", latency_ms=5000,
+            recorded_paid_verdict="COMPLETE", reconstructed=True,
+        )
+        write_decision(d)
+
+        text, path = generate_report(path=str(tmp_path / "report.md"))
+        assert "**parity**: none" in text
+        assert "reconstructed inputs" in text
+        assert "not parity" in text

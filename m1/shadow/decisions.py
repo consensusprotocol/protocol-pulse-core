@@ -9,8 +9,13 @@ import os
 import time
 import datetime
 
-SHADOW_OUT = os.environ.get("PP_SHADOW_OUT", "/home/ultron/pp_shadow_out")
-DECISIONS_PATH = os.path.join(SHADOW_OUT, "decisions.jsonl")
+_DEFAULT_SHADOW_OUT = "/home/ultron/pp_shadow_out"
+
+
+def _decisions_path():
+    """Resolve decisions.jsonl path dynamically from env."""
+    shadow_out = os.environ.get("PP_SHADOW_OUT", _DEFAULT_SHADOW_OUT)
+    return os.path.join(shadow_out, "decisions.jsonl")
 
 # Valid roles
 ROLES = frozenset({
@@ -88,8 +93,9 @@ def compute_agreement(parsed_verdict, parse_status, recorded_paid_verdict):
 
 def write_decision(row):
     """Append one decision row to decisions.jsonl."""
-    os.makedirs(os.path.dirname(DECISIONS_PATH), exist_ok=True)
-    with open(DECISIONS_PATH, "a") as f:
+    p = _decisions_path()
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p, "a") as f:
         f.write(json.dumps(row, default=str) + "\n")
 
 
@@ -136,7 +142,7 @@ def make_decision_row(
 
 def load_decisions(path=None):
     """Load all decisions from decisions.jsonl."""
-    p = path or DECISIONS_PATH
+    p = path or _decisions_path()
     if not os.path.exists(p):
         return []
     rows = []
