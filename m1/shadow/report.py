@@ -195,7 +195,7 @@ def generate_report(decisions=None, path=None):
     lines.append("")
     lines.append("| Family A | Family B | both_pass | both_refuse | split | unmeasured |")
     lines.append("|---|---|---|---|---|---|")
-    lines.append("| (populated on real replay data) | | | | | |")
+    _add_pair_table(lines, decisions)
     lines.append("")
 
     # Supply metrics (A6, section 2.4)
@@ -228,6 +228,75 @@ def generate_report(decisions=None, path=None):
     with open(path, "w") as f:
         f.write(text)
     return text, path
+
+
+def _backend_to_family(backend):
+    """Map a backend name to its pair-table family, or None."""
+    # e.g. "heimdall:google/gemma-4-31b-it" -> check if "gemma-4-31b-it" is in PAIR_FAMILIES
+    for key, family in PAIR_FAMILIES.items():
+        if key in backend:
+            return family
+    # qwen family (diagnostic only, included in pairs)
+    if "qwen" in backend:
+        return QWEN_FAMILY
+    return None
+
+
+def _add_pair_table(lines, decisions):
+    """Populate the A5 pair table from real replay data.
+
+    For each pair of families, count how their verdicts align per cut_id:
+    both_pass, both_refuse, split, unmeasured.
+    """
+    # Build family -> {cut_id: verdict} map
+    family_verdicts = {}  # family -> {cut_id -> "pass"|"refuse"|None}
+    _PASS_VERDICTS = ("PASS", "PASS_BY_RULING", "COMPLETE")
+    _REFUSE_VERDICTS = ("FAIL", "REFUSE", "REFUSED", "HOLD", "NOT_COMPLETE")
+
+    for d in decisions:
+        backend = d.get("backend", "")
+        family = _backend_to_family(backend)
+        if family is None:
+            continue
+        cut_id = d.get("cut_id", "")
+        pv = d.get("parsed_verdict")
+        ps = d.get("parse_status")
+        if ps != "ok" or pv is None:
+            verdict = None  # unmeasured
+        elif str(pv).upper() in _PASS_VERDICTS:
+            verdict = "pass"
+        elif str(pv).upper() in _REFUSE_VERDICTS:
+            verdict = "refuse"
+        else:
+            verdict = None
+        family_verdicts.setdefault(family, {})[cut_id] = verdict
+
+    families = sorted(family_verdicts.keys())
+    if len(families) < 2:
+        lines.append("| (need >= 2 families with data) | | | | | |")
+        return
+
+    from itertools import combinations
+    for fa, fb in combinations(families, 2):
+        va = family_verdicts[fa]
+        vb = family_verdicts[fb]
+        shared = set(va.keys()) & set(vb.keys())
+        both_pass = 0
+        both_refuse = 0
+        split = 0
+        unmeasured = 0
+        for cid in shared:
+            a, b = va[cid], vb[cid]
+            if a is None or b is None:
+                unmeasured += 1
+            elif a == "pass" and b == "pass":
+                both_pass += 1
+            elif a == "refuse" and b == "refuse":
+                both_refuse += 1
+            else:
+                split += 1
+        lines.append(f"| {fa} | {fb} | {both_pass} | {both_refuse} | "
+                     f"{split} | {unmeasured} |")
 
 
 def _add_supply_metrics(lines):

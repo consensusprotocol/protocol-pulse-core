@@ -158,14 +158,20 @@ def cmd_replay(args):
     if not backends:
         print("ERROR: no Heimdall backends available")
         return
-    # Prefer qwen/qwen3.8-27b@low for out_edge (matches production)
-    oe_backend = None
-    for b in backends:
-        if "qwen" in b and "low" in b:
-            oe_backend = b
-            break
-    if not oe_backend:
-        oe_backend = backends[0]
+    if args.backend:
+        if args.backend not in backends:
+            print(f"ERROR: {args.backend!r} not in Heimdall backends: {backends}")
+            return
+        oe_backend = args.backend
+    else:
+        # Prefer qwen/qwen3.8-27b@low for out_edge (matches production)
+        oe_backend = None
+        for b in backends:
+            if "qwen" in b and "low" in b:
+                oe_backend = b
+                break
+        if not oe_backend:
+            oe_backend = backends[0]
     print(f"Using backend: {oe_backend}")
 
     # Load out_edge data from record DB
@@ -357,6 +363,8 @@ def main():
                           help="Print what would be asked, no calls")
     p_replay.add_argument("--seed", type=int, default=42,
                           help="RNG seed for stratified sampling")
+    p_replay.add_argument("--backend", type=str, default=None,
+                          help="Specific Heimdall backend name to use")
 
     p_report = sub.add_parser("report", help="Generate shadow report")
 
