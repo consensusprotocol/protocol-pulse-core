@@ -234,9 +234,7 @@ def generate_report(decisions=None, path=None):
     # Content signals (C3)
     lines.append("## Content Signals (C3)")
     lines.append("")
-    lines.append("- Age of newest story file: (check on replay)")
-    lines.append("- Median publish age of moments in BANK.json: (check on replay)")
-    lines.append("- First funnel stage with zero count: (check on replay)")
+    _add_content_signals(lines)
     lines.append("")
 
     # Counterfactual stub (A7)
@@ -421,6 +419,67 @@ def _add_supply_metrics(lines):
             lines.append(f"  outcome: {last.get('outcome', '?')[:120]}")
     except (json.JSONDecodeError, OSError, KeyError) as e:
         lines.append(f"- BANKER_STATE.json could not be parsed: {e}")
+
+
+def _add_content_signals(lines):
+    """C3: content freshness and funnel metrics (read-only)."""
+    import re as _re
+    import time as _time
+    import glob as _glob
+
+    # Story file age
+    story_files = _glob.glob("/home/ultron/pp_m1_out/inputs/*/stories_72.json")
+    if story_files:
+        newest = max(story_files, key=os.path.getmtime)
+        age_h = (_time.time() - os.path.getmtime(newest)) / 3600
+        lines.append(f"- Age of newest story file: {age_h:.1f}h")
+    else:
+        lines.append("- Age of newest story file: (not found)")
+
+    # Pool publish ages from latest pass
+    passes_dir = "/home/ultron/pp_m1_out/bank/passes"
+    if os.path.isdir(passes_dir):
+        for d in sorted(os.listdir(passes_dir), reverse=True):
+            pool_path = os.path.join(passes_dir, d, "pool.json")
+            if os.path.exists(pool_path):
+                try:
+                    with open(pool_path) as f:
+                        pool = json.load(f)
+                    cuts = pool.get("cuts", [])
+                    if cuts and isinstance(cuts[0], dict):
+                        ages = [c["age_h"] for c in cuts
+                                if isinstance(c, dict) and c.get("age_h") is not None]
+                        if ages:
+                            ages.sort()
+                            median = ages[len(ages) // 2]
+                            lines.append(f"- Median publish age of pool moments: {median:.1f}h "
+                                         f"(range {min(ages):.0f}–{max(ages):.0f}h, n={len(ages)})")
+                except (json.JSONDecodeError, OSError, KeyError):
+                    pass
+                break
+
+    # Funnel from seal logs
+    if os.path.isdir(SCREEN_DIR):
+        pass_n = fail_n = unmeasured_n = 0
+        for d in os.listdir(SCREEN_DIR):
+            if not d.startswith("screen_"):
+                continue
+            seal = os.path.join(SCREEN_DIR, d, "m1_seal.log")
+            if not os.path.exists(seal):
+                continue
+            with open(seal) as f:
+                text = f.read()
+            m = _re.search(r"'PASS': (\d+), 'FAIL': (\d+), 'UNMEASURED': (\d+)", text)
+            if m:
+                pass_n += int(m.group(1))
+                fail_n += int(m.group(2))
+                unmeasured_n += int(m.group(3))
+        total = pass_n + fail_n + unmeasured_n
+        if total:
+            lines.append(f"- Funnel (all screens): PASS={pass_n}, FAIL={fail_n}, "
+                         f"UNMEASURED={unmeasured_n} (pass rate {pass_n/total:.1%})")
+        else:
+            lines.append("- Funnel: no seal logs found")
 
 
 def _add_counterfactual(lines):
