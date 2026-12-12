@@ -174,6 +174,36 @@ def generate_report(decisions=None, path=None):
         lines.append(f"- channels: {len(channels)}")
         lines.append("")
 
+    # False-pass summary table (all roles, replay only)
+    lines.append("## False-Pass Summary (replay, all roles)")
+    lines.append("")
+    lines.append("| Role | measured refusals | false passes | false-pass rate | 95% upper bound |")
+    lines.append("|---|---|---|---|---|")
+    _PASS_V = ("PASS", "PASS_BY_RULING", "COMPLETE")
+    _REFUSE_V = ("FAIL", "REFUSE", "REFUSED", "HOLD", "NOT_COMPLETE")
+    total_ref = 0
+    total_fp = 0
+    for role in sorted(by_role.keys()):
+        ds = by_role[role]
+        ref_total = sum(1 for d in ds if (d.get("recorded_paid_verdict") or "").upper()
+                        in _REFUSE_V and d.get("agreement") != UNMEASURED)
+        fp = sum(1 for d in ds if d.get("agreement") == DISAGREE
+                 and (d.get("recorded_paid_verdict") or "").upper() in _REFUSE_V)
+        total_ref += ref_total
+        total_fp += fp
+        if ref_total > 0:
+            rate = fp / ref_total
+            upper = binomial_upper(fp, ref_total)
+            lines.append(f"| {role} | {ref_total} | {fp} | {rate:.1%} | {upper:.1%} |")
+        else:
+            lines.append(f"| {role} | 0 | 0 | — | — |")
+    if total_ref > 0:
+        total_rate = total_fp / total_ref
+        total_upper = binomial_upper(total_fp, total_ref)
+        lines.append(f"| **all roles** | **{total_ref}** | **{total_fp}** | "
+                     f"**{total_rate:.1%}** | **{total_upper:.1%}** |")
+    lines.append("")
+
     # Per model stats (replay only)
     lines.append("## Per Model (replay)")
     lines.append("")

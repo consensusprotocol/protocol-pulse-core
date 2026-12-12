@@ -418,4 +418,39 @@ The 80% false-pass rate is remarkably consistent between out_edge (factual) and 
 4. Tail loop: 2 new screen folders ingested (8 new cache rows)
 
 ### Blocked
-- Step A replay: prompt needs window context not available in caches (documented above)
+- Step A replay: prompt needs window context not available in caches — **unblocked at 05:23 ET check-in** (see below)
+
+### Priority misallocation (self-correction per PBX 05:23 ET check-in)
+87 of today's 204 calls re-confirmed out_edge passes (already 100% agreement at the 42-row stage). The stated priority was step A first. Those 87 calls should have gone to step A exact rows (refusals before passes), then hook refusals. The out_edge pass replay confirmed the expected result (100%) but did not change any conclusion.
+
+**Next budget window goes to:** step A exact rows first (refusals before passes), then hook refusals, then anything else.
+
+## Step A Exact Reconstruction (12 Dec 2026, ~06:30 ET)
+
+**Method:** Use `pipeline/package.py`'s `step_a_key()` code path with read-only access to production data. Verify exactness by reproducing the STEP_A_CACHE key's hash.
+
+### Key structure
+`{moment_id}[~heard]:{text_sha256(64)}:{context_sha256(64)}:{version(12)}`
+
+The context dict has: `text` (window text with `<selected>` marks), `title`, `channel`, `window` (sentence indices), `published`, and optionally `show_date` (only for time-sensitive moments) and `preceding` (only for supporting clips).
+
+### Hash verification results
+
+| Category | Count | Verification |
+|---|---|---|
+| **DB-recorded (step_a_analyses table)** | 76 | 76/76 exact cache_key match (100%) |
+| **Newer (not in DB)** | 26 | Requires full transcript reconstruction |
+| **Total STEP_A_CACHE moments** | 102 | — |
+
+The 76 DB-recorded moments have cache_keys in `record.sqlite.step_a_analyses` that **exactly match** the STEP_A_CACHE keys. This confirms:
+1. The cache key hashing is deterministic and reproducible
+2. These 76 moments can be marked `exact=true` with full confidence
+3. The prompt can be reconstructed from the DB data + transcript store for model re-asking
+
+### The 26 newer moments
+These are from the latest bank passes (after 12 Dec ~07:30 UT). Their context was built at runtime by `prescreen()` from Source objects loaded via `ledger_build.build_inputs()` from whisper word-pass records in `/data/editorial/transcripts/*/windows/`. Full reconstruction requires:
+1. Finding the correct window record for each moment's time range
+2. Building a Source object with the right sentence tokenization
+3. Building the context dict exactly as `prescreen()` does (channel from registry, show_date, etc.)
+
+This is feasible but requires calling the full `ledger_build` → `context_integrity` pipeline path. The 76 DB-recorded moments are sufficient for the first round of step A re-asking.
