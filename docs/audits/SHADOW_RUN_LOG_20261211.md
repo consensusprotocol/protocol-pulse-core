@@ -462,43 +462,40 @@ All 137 step_a_alone rows now marked `exact=true` in decisions.jsonl. These are 
 
 **Method:** Rebuilt step A prompts from verified cache data via `m1/tools/step_a_shadow.py`. Agreement = view-level match (shadow view == recorded view). Refusals first per PBX priority.
 
-### Results (371 of ~412 calls, nearly complete)
+### Results (416 of ~416 calls, in progress — 78/106 cuts shadowed)
 
-| Category | Rows | Measured | Agree | Disagree | Disagree Rate |
-|---|---|---|---|---|---|
-| Refusals (view != own_sincere) | 72 | 61 | 45 | 16 | 26.2% |
-| Passes (view == own_sincere) | 299 | 245 | 205 | 40 | 16.3% |
-| **All** | **371** | **306** | **250** | **56** | **18.3%** |
+| Category | Measured | Agree | Disagree | Disagree Rate |
+|---|---|---|---|---|
+| **gemma-4-31b-it** | 53 | 43 | 10 | 18.9% |
+| **gpt-oss-20b** | 62 | 53 | 9 | 14.5% |
+| **qwen3.8-27b** | 67 | 53 | 14 | 20.9% |
+| **mimo-v2.6-flash-rl** | 74 | 61 | 13 | 17.6% |
 
-### False-pass on refusals: 26.2% (16/61)
+### False-pass on production own_sincere cuts (shadow flips to non-own_sincere)
 
-The step A false-pass rate (shadow says own_sincere on a recorded non-own_sincere) is 26.2%, far better than the 79.6% for out_edge/hook. Step A's structured multi-field response (view, referents, conditions, retraction, time_ok, certainty) makes the models more discriminating than binary pass/fail.
+| Model | Flips | Measured | False-Pass Rate |
+|---|---|---|---|
+| gemma-4-31b-it | 7 | 40 | 17.5% |
+| gpt-oss-20b | 3 | 47 | 6.4% |
+| qwen3.8-27b | 10 | 51 | 19.6% |
+| mimo-v2.6-flash-rl | 8 | 56 | 14.3% |
 
-### Disagree breakdown
+gpt-oss is the most aligned (14.5% disagree, 6.4% false-pass). qwen/gemma are least aligned (~19–21%). mimo in between. gemma's unmeasured rate remains highest (25 of 78 = 32% — mostly timeouts).
+
+### Top disagree patterns (all models combined, excl None)
 
 | Recorded → Shadow | Count | Type |
 |---|---|---|
-| attributed → own_sincere | 5 | false pass |
-| question → own_sincere | 4 | false pass |
-| own_sincere → attributed | 4 | false refuse |
+| own_sincere → attributed | 15 | false refuse |
+| own_sincere → conditional | 7 | false refuse |
+| own_sincere → hypothetical | 4 | false refuse |
+| attributed → own_sincere | 4 | false pass |
 | attributed → reading_aloud | 3 | view swap |
-| own_sincere → conditional | 3 | false refuse |
 | hypothetical → own_sincere | 2 | false pass |
+| question → own_sincere | 2 | false pass |
+| own_sincere → question | 1 | false refuse |
 | conditional → hypothetical | 1 | view swap |
 | conditional → own_sincere | 1 | false pass |
-
-12 of 23 disagrees are false passes (shadow says own_sincere on a non-own_sincere). 7 are false refuses (shadow says non-own_sincere on own_sincere). 4 are view-category swaps within the non-own_sincere set.
-
-### Per model
-
-| Model | Agree | Disagree | Unmeasured | Measured | Disagree Rate |
-|---|---|---|---|---|---|
-| gemma-4-31b-it | 54 | 16 | 23 | 70 | 22.9% |
-| gpt-oss-20b | 63 | 9 | 21 | 72 | 12.5% |
-| mimo-v2.6-flash-rl | 72 | 14 | 7 | 86 | 16.3% |
-| qwen3.8-27b | 61 | 17 | 14 | 78 | 21.8% |
-
-gpt-oss is now the most aligned (12.5%). gemma and qwen are least aligned (~22-23%). mimo in between (16.3%). gemma's unmeasured rate remains highest (25% — mostly timeouts).
 
 ## Seal Refusal Shadow: 007c7c9f (Scott Melker, 12 Dec 09:24 ET)
 
@@ -519,3 +516,31 @@ gpt-oss is now the most aligned (12.5%). gemma and qwen are least aligned (~22-2
 **Finding:** All 3 shadow models unanimously say **attributed** (9/9 asks). The speaker is reporting Google's research findings, not expressing their own view. Grok was the outlier — its own_sincere call was wrong. The seal's refusal was correct.
 
 Note: shadow models chose "attributed" (not "reading_aloud" like gemini), but both are refusals — the view category disagrees with grok on the direction that matters (not own_sincere → refuse). The text_sha could not be matched exactly (caption-based vs whisper transcript), so the prompt used the whisper-reconstructed context. The content is the same.
+
+## Banked Opener Shadow (12 Dec, 12:03 ET)
+
+**Context:** 6 banked openers from the live pipeline's second-family step A check (screen_20261212T151243Z_openers_second and 007c7c9f from seal_20261212T135318Z). PBX order at 11:36 ET: shadow all 6 on gemma, gpt-oss, qwen, 3 asks each (seeds 7, 11, 13).
+
+**Budget:** 45 calls for the 5 new openers + 9 for 007c7c9f (done earlier). Total: 54 calls, 860/2000 budget.
+
+### Results
+
+| Moment | Channel | Production | Grok | Gemini | gemma (3) | gpt-oss (3) | qwen (3) | Shadow |
+|---|---|---|---|---|---|---|---|---|
+| 16c571e2 | Simply Bitcoin | PASS | own_sincere | own_sincere | own_sincere 3/3 | own_sincere 3/3 | own_sincere 3/3 | **AGREE** 9/9 |
+| 6a88cc67 | Simply Bitcoin | PASS | own_sincere | own_sincere | own_sincere 3/3 | 1 own_sincere / 2 attributed | attributed 3/3 | **SPLIT** 4/9 own_sincere |
+| 6d661f9d | Simply Bitcoin | REFUSED (STALE_TIME) | own_sincere | own_sincere | own_sincere 2/2 (1 timeout) | own_sincere 3/3 | own_sincere 3/3 | **AGREE** 8/8 own_sincere |
+| 51c83944 | Simply Bitcoin | PASS | own_sincere | own_sincere | own_sincere 3/3 | own_sincere 3/3 | own_sincere 2/2 (1 malformed) | **AGREE** 8/8 |
+| 44230f8d | Simply Bitcoin | PASS | own_sincere | own_sincere | own_sincere 2/2 (1 timeout) | own_sincere 3/3 | own_sincere 3/3 | **AGREE** 8/8 |
+| 007c7c9f | Scott Melker | REFUSED (NOT_OWN_SINCERE) | own_sincere | reading_aloud | attributed 3/3 | attributed 3/3 | attributed 3/3 | **AGREE** 9/9 attributed |
+
+### Summary
+
+- **4 of 6** openers: shadow unanimously agrees with production (all say own_sincere where production passed, all say not-own_sincere where production refused)
+- **6d661f9d**: shadow agrees the view is own_sincere; the STALE_TIME refusal was a time gate, not a view disagreement — the view classification was correct
+- **6a88cc67**: the one genuine split — both production families said own_sincere, but gpt-oss (2/3) and qwen (3/3) say attributed. The claim "nine of Bitcoin's most respected developers made post-quantum signatures their top priority" can read either way (speaker's own framing vs reporting a third-party action). gemma agrees with production (3/3 own_sincere)
+- **007c7c9f**: shadow confirms the seal's refusal was correct — grok was the outlier (see section above)
+
+### Finding
+
+The second-family step A check is well-calibrated. 5 of 6 view classifications hold under shadow. The one split (6a88cc67) is a genuine borderline case where the text's attribution is ambiguous, not a systematic error.
