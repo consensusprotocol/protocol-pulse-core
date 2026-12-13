@@ -1227,3 +1227,20 @@ Since 12 Dec 23:53 ET the live pipeline uses mimo as the third vote when its two
 ### Tail & budget
 - **Tail PID 1908557** alive | **Budget:** ~1,676 calls | **Decisions:** 2,219
 - **Labels:** 66 step_a, 61 hook, **59 out_edge** — all model-labelled (Claude). Human-labelled: 0.
+
+## Status (13 Dec 2026, 16:18 ET) — runner-up out-edge tests complete, two models beat paid
+
+### Out-edge runner-up results
+- **deepseek-abliterated: 90.6%** (48/53), 3 FP, 75% sensitivity, 93% answer rate
+- **ripple: 100%** but only 18/57 answered (32% — unusable, thinking model token exhaustion)
+- Both muse-spark (91.2%) and deepseek (90.6%) beat paid (83.1%)
+- Deepseek: best sensitivity (75%), fewest FP (3), best non-thinking model
+- FLIP_OUT_EDGE.md updated with runner-up comparison table
+
+### Polling (5-min cycle resumed)
+- Poll 1 (16:02 ET): all green — tail alive, watermark current
+- Poll 2 (16:18 ET): all green — tail alive, watermark 0s gap, 1,832 calls, 2,223 decisions
+
+### Tail & budget
+- **Tail PID 1908557** alive | **Budget:** ~1,832 calls | **Decisions:** 2,223
+- **Labels:** 66 step_a, 61 hook, **59 out_edge** — all model-labelled (Claude). Human-labelled: 0.
