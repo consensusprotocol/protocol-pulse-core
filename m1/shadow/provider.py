@@ -9,6 +9,7 @@ import json
 import os
 import time
 import threading
+import itertools
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SHADOW_OUT = os.environ.get("PP_SHADOW_OUT", "/home/ultron/pp_shadow_out")
@@ -33,6 +34,26 @@ BACKOFF_CAP = 600  # 10 min
 # Pause on 3 consecutive transport errors
 TRANSPORT_FAIL_PAUSE = 600  # 10 min
 TRANSPORT_FAIL_THRESHOLD = 3
+
+
+# Shadow-dedicated Heimdall keys (round-robin)
+SHADOW_KEY_NAMES = ("HEIMDALL_KEY_PP_SHADOW_1", "HEIMDALL_KEY_PP_SHADOW_2")
+
+
+def _read_env_key(env_path, key_name):
+    """Read a single key by name from the .env file."""
+    try:
+        with open(env_path) as f:
+            for line in f:
+                k, sep, v = line.strip().partition("=")
+                k = k.strip()
+                if k.startswith("export "):
+                    k = k[len("export "):].strip()
+                if sep and k == key_name:
+                    return v.strip().strip('"').strip("'")
+    except OSError:
+        pass
+    return None
 
 
 class ShadowPaidCallRefused(Exception):
@@ -104,6 +125,14 @@ class ShadowProvider:
         for name, spec in self._backends.items():
             if spec.get("vendor") in ALLOWED_VENDORS:
                 self._heimdall_names.add(name)
+        # Round-robin over shadow-dedicated keys
+        self._key_cycle = itertools.cycle(SHADOW_KEY_NAMES)
+        self._key_lock = threading.Lock()
+
+    def _next_key_name(self):
+        """Return the next shadow key name (round-robin, thread-safe)."""
+        with self._key_lock:
+            return next(self._key_cycle)
 
     def _check_paid(self, backend_name):
         """Raise ShadowPaidCallRefused if backend is paid."""
@@ -222,24 +251,12 @@ class ShadowProvider:
         import urllib.error
         import http.client
 
-        # Read key
+        # Read key — round-robin over shadow-dedicated keys
         env_path = self._env_path or os.path.join(
             "/home/ultron/protocol_pulse", ".env"
         )
-        key = None
-        key_name = "HEIMDALL_API_KEY"
-        try:
-            with open(env_path) as f:
-                for line in f:
-                    k, sep, v = line.strip().partition("=")
-                    k = k.strip()
-                    if k.startswith("export "):
-                        k = k[len("export "):].strip()
-                    if sep and k == key_name:
-                        key = v.strip().strip('"').strip("'")
-                        break
-        except OSError:
-            pass
+        key_name = self._next_key_name()
+        key = _read_env_key(env_path, key_name)
 
         if not key:
             return "", {}, 0, "http_401"

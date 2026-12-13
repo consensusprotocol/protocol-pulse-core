@@ -1093,3 +1093,11 @@ Since 12 Dec 23:53 ET the live pipeline uses mimo as the third vote when its two
 - **Budget:** 1057 calls (cap lifted)
 - **Decisions:** 1924 | **Tail PID 3122219** alive at ~1h, cycle ~27 of 60
 - **GPU1:** gemma3:27b active (21.5 GB VRAM)
+
+## Status (13 Dec 2026, 14:00 ET) — shadow keys + ceiling per-key + context injection tested
+
+- **Shadow keys active:** Provider now uses HEIMDALL_KEY_PP_SHADOW_1 and _2 (round-robin). HEIMDALL_API_KEY left to the live chain. Tail restarted (PID 3409651).
+- **Ceiling per-key test:** Rate limits are PER KEY, not fleet-wide. 1 key at 40 concurrent: 40/40. 2 keys at 80 concurrent: 73/80 (7 burst-jitter 429s). Each key gets ~80 mimo ceiling. 2 keys = ~160 effective.
+- **Context injection result: 45% (failed).** Rebuilt transcript excerpts from window word records (11/22 items had pool data with video_id+k). Mimo with full production prompt + real before/after context: 5/11 = 45%. The production prompt's complex JSON schema is too much for mimo — malformed output, own_sincere default bias. The simplified few-shot at 59% remains the best recipe.
+- **Step A: READY TO PROPOSE.** Mimo simplified few-shot (59%) beats paid grok-4 (49%) by 10pp on 22 held-out items.
+- **Budget:** 1,069 calls | **Decisions:** 1,924 | **Tail PID 3409651** alive
