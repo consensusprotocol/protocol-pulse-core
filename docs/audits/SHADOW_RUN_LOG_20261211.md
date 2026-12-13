@@ -1167,3 +1167,21 @@ Since 12 Dec 23:53 ET the live pipeline uses mimo as the third vote when its two
 
 ### Tail quiet
 - PID 3409651 alive at cycle ~25, expires ~16:18 ET. No new rows since screen_20261213T190829Z.
+
+## Status (13 Dec 2026, 14:44 ET) — out-edge labels expanded to 59, muse-spark test running
+
+### Out-edge labeling: 59 items (was 9)
+- **Two blind passes, 100% agreement** on all 50 new items. No disagreements to resolve.
+- Distribution: 15 NOT_COMPLETE, 44 COMPLETE (was 7/2 on 9 items)
+- All labels model-labelled (Claude, PBX's 12:25 ET blind-pass method). Human-labelled: 0.
+- 8 NOT_COMPLETE items all share pattern: text physically truncated mid-word or mid-clause.
+
+### Muse-spark expanded test: RUNNING
+- Testing muse-spark, ripple, deepseek-abliterated on 59 labeled items (was 9)
+- Previous result on n=9: muse-spark 78% (7/9), 1 false pass (14.3% FP)
+- With 59 items, CI will narrow from [40%, 97%] to meaningful range
+- Also testing top 2 runners-up for comparison
+
+### Tail & budget
+- **Tail PID 3409651** alive (1h20m) | **Budget:** ~1,288 calls | **Decisions:** 1,938
+- **Labels:** 66 step_a, 61 hook, **59 out_edge** — all model-labelled (Claude). Human-labelled: 0.
