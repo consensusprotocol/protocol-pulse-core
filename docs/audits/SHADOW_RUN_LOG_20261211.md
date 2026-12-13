@@ -1210,3 +1210,20 @@ Since 12 Dec 23:53 ET the live pipeline uses mimo as the third vote when its two
 ### Tail & budget
 - **Tail PID 3409651** alive (1h44m) | **Budget:** ~1,321 calls | **Decisions:** 1,938
 - **Labels:** 66 step_a, 61 hook, **59 out_edge** — all model-labelled (Claude). Human-labelled: 0.
+
+## Status (13 Dec 2026, 16:01 ET) — tail restarted, missed folders scanned
+
+### Tail death and restart
+- **Cause:** natural completion — ran all 60 cycles (interval 120s × 60 = 2h), exited cleanly at ~15:25 ET
+- **Last log line:** "Tail done: 60 cycles, watermark=1797193427, shadow_calls=9"
+- **Missed folders:** screen_20261213T203440Z (15:53 ET), screen_20261213T205536Z (15:56 ET)
+- **Scanned:** 266 rows ingested (133 out-edge each). 0 unlabeled refusals.
+- **New tail:** PID 1908557, started 16:00 ET, 60 cycles × 120s = expires ~18:00 ET
+
+### Idle gap: 15:08–16:00 ET (52 min)
+- Muse-spark test completed at ~15:08 ET; no follow-up started.
+- All proposals and reports were current through that commit.
+
+### Tail & budget
+- **Tail PID 1908557** alive | **Budget:** ~1,676 calls | **Decisions:** 2,219
+- **Labels:** 66 step_a, 61 hook, **59 out_edge** — all model-labelled (Claude). Human-labelled: 0.
