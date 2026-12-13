@@ -1157,10 +1157,13 @@ Since 12 Dec 23:53 ET the live pipeline uses mimo as the third vote when its two
 - **At parity with paid.** Zero false passes (both models). All errors are false negatives on 5 PASS items.
 - Corrected: "85% paid" was actually 83.3% (25/30) when floor-checked against labels.
 
-### Step A first-vote test (Order D continued)
-- Testing 6 Heimdall models on 37 labeled refusals for refusal precision > 68% (paid baseline)
-- Running in background, ~5 min elapsed
+### Step A first-vote test (Order D): ALL 6 MODELS BEAT PAID
+- Corrected: 31 refusals (not 37). Paid precision: 22/31 = 71% (CI [52%, 86%]).
+- **glm-5.3-flash-cybersecurity: 100% refusal precision (19/19, CI [82%, 100%])** — 0 false refusals, 2 false passes.
+- deepseek-v4.1-flash: 88% (21/24), diffusiongemma: 86% (19/22), inkling: 85% (17/20).
+- Only glm's CI lower bound (82%) clears the paid point estimate (71%).
+- Universal failure: item 4e938cdd ("I think once Bitcoin...") fooled all 6 models (conditional mislabeled own_sincere).
+- All labels are model-labelled (Claude). Human-labelled: 0.
 
 ### Tail quiet
-- PID 3409651 alive at cycle ~25. No new rows since screen_20261213T190829Z.
-- Tail expires ~15:26 ET (need restart before then).
+- PID 3409651 alive at cycle ~25, expires ~16:18 ET. No new rows since screen_20261213T190829Z.
