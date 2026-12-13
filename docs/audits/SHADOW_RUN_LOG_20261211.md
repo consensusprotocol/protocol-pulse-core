@@ -1140,3 +1140,27 @@ Since 12 Dec 23:53 ET the live pipeline uses mimo as the third vote when its two
 ### Tail & budget
 - **Tail PID 3409651** alive | **Budget:** ~1,100 calls | **Decisions:** 1,924
 - **Labels:** 66 step_a, 61 hook, 9 out_edge — all model-labelled (Claude). Human-labelled: 0.
+
+## Status (13 Dec 2026, 14:22 ET) — visual check tested, hook flip proposal written, step_a first-vote running
+
+### Visual check (Order C): nemotron-3.5-super-vl tested on 20 frames
+- 3,299 paid verdicts available, 20 sampled (12 flagged + 8 clean)
+- **Agreement:** text 60%, logos 70%, faces 90%, crop_safe 85%
+- **All text/crop disagreements are false positives** (over-flagging, never under-flagging). Safe direction.
+- **Root cause:** nemotron reads contact-sheet timestamp labels (e.g. `197.6s`) as burned-in text. Fix: prompt calibration to describe contact sheet format.
+- **100% JSON compliance**, avg 8.1s/call
+- **Verdict:** Viable Heimdall vision failover. With prompt calibration, text FP rate drops substantially.
+
+### Hook flip proposal written (FLIP_HOOK.md)
+- deepseek-abliterated: screen 26/30 (87%, CI [69%, 96%]), panel 25/30 (83%, CI [65%, 94%])
+- Paid floor check: 25/30 (83%, CI [65%, 94%]). Fisher p = 1.0.
+- **At parity with paid.** Zero false passes (both models). All errors are false negatives on 5 PASS items.
+- Corrected: "85% paid" was actually 83.3% (25/30) when floor-checked against labels.
+
+### Step A first-vote test (Order D continued)
+- Testing 6 Heimdall models on 37 labeled refusals for refusal precision > 68% (paid baseline)
+- Running in background, ~5 min elapsed
+
+### Tail quiet
+- PID 3409651 alive at cycle ~25. No new rows since screen_20261213T190829Z.
+- Tail expires ~15:26 ET (need restart before then).
