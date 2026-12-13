@@ -1046,3 +1046,18 @@ Since 12 Dec 23:53 ET the live pipeline uses mimo as the third vote when its two
 - **Decisions:** 1922 (+59 since 11:49 ET), **Budget:** 807/2000 (1193 remaining)
 - **PBX pivot order received (12:25 ET):** stop measuring, make models good enough. Four tasks: LABELS, MAKE MIMO BETTER, THE LIVE RECORD, THE PROPOSAL
 - **Starting LABELS task next:** label 40 step A disagreements, out-edge refusals, hook FAILs with editorial judgment
+
+## Status (13 Dec 2026, 12:55 ET) — LABELS done, recipes tested, new order received
+
+- **LABELS complete:** 35 step_a (two blind passes, 86% self-consistent, 5 resolved), 9 out-edge (100% consistent), 61 hook FAILs. Saved to labels_resolved.json.
+- **Key label finding:** Paid model only 49% on step_a labels; mimo best at 70%. For hooks, gpt-oss 80%, mimo 53%.
+- **Recipes tested on step_a held-out (22 items):**
+  - R1 generic few-shot: 59% (worse than baseline 70%)
+  - R2 two-step: 45%
+  - R3 targeted few-shot: 36%
+  - R4 median-of-3: 45%
+  - **Conclusion:** Simplified prompts hurt mimo. Production prompt IS the best recipe.
+- **Budget:** 939/2000 (budget cap LIFTED per 12:55 ET order)
+- **12:55 ET new order:** A) Find Heimdall ceiling (max concurrency before 429s), B) Stand up local model on GPU1, C) Report calls/min + GPU1 in hourly summary
+- **Tail PID 3122219** alive, inline shadow ON, no new rows since 12:29 ET
+- **Readiness report:** READINESS_20261213.md written (all checks NOT YET)
