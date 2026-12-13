@@ -77,6 +77,79 @@ def _bound_str(k, n, alpha=0.05):
     return f"{rate:.1%} (lower {lower:.4%}, upper {upper:.4%})"
 
 
+def _plain_summary(decisions):
+    """One-page plain summary for PBX: per check, closest model, false-pass
+    upper bound, gap to 299 bar, and what text models cannot judge."""
+    from scipy.stats import beta as beta_dist
+
+    replay = [d for d in decisions if d.get("source") != "from_caches"]
+    MODEL_SHORT = {
+        "heimdall:xiaomi/mimo-v2.6-flash-rl": "mimo",
+        "heimdall:google/gemma-4-31b-it": "gemma",
+        "heimdall:openai/gpt-oss-20b": "gpt-oss",
+        "heimdall:qwen/qwen3.8-27b@low": "qwen",
+        "heimdall:qwen/qwen3.8-27b": "qwen",
+    }
+
+    def _ub(k, n):
+        if n == 0:
+            return 1.0
+        return beta_dist.ppf(0.95, k + 1, n - k)
+
+    lines = []
+    lines.append("## Plain summary")
+    lines.append("")
+
+    for role in ("step_a_alone", "step_a_after", "out_edge", "hook"):
+        role_rows = [r for r in replay if r.get("role") == role]
+        measured = [r for r in role_rows
+                    if r.get("agreement") in ("agree", "disagree")]
+        refusals = [r for r in measured if _is_refuse(role, r.get("recorded_paid_verdict"))]
+        false_passes = [r for r in refusals if _is_pass(role, r.get("parsed_verdict"))]
+
+        n_ref = len(refusals)
+        n_fp = len(false_passes)
+        ub = _ub(n_fp, n_ref) if n_ref > 0 else 1.0
+        gap = max(0, 299 - n_ref)
+
+        # Best model (lowest disagree rate among those with >5 measured)
+        from collections import defaultdict
+        by_m = defaultdict(lambda: {"m": 0, "d": 0})
+        for r in measured:
+            be = MODEL_SHORT.get(r.get("backend", ""), "?")
+            by_m[be]["m"] += 1
+            if r["agreement"] == "disagree":
+                by_m[be]["d"] += 1
+        best, best_rate = "—", 1.0
+        for m, s in by_m.items():
+            if s["m"] > 5:
+                rate = s["d"] / s["m"]
+                if rate < best_rate:
+                    best_rate = rate
+                    best = m
+
+        label = role.replace("_", " ")
+        lines.append(f"**{label}** — closest model: {best} "
+                     f"({best_rate:.0%} disagree). "
+                     f"False passes on recorded refusals: "
+                     f"{n_fp}/{n_ref} (95% upper bound {ub:.0%}). "
+                     f"{'Crosses' if gap == 0 else str(gap) + ' more refusals to reach'} "
+                     f"the 299 bar.")
+        lines.append("")
+
+    lines.append("**Render gates (outside text scope)** — "
+                 "Build 219 held by G3b (last word of clip_02 cut: "
+                 "'more secure than bit', truncating 'bitcoin'). "
+                 "G4 faces: clip_02 drops to 0 faces in some frames. "
+                 "G10 text_crop: clip_01 max_edge 0.126 > 0.08 threshold. "
+                 "No text model can judge these; they require rendered video.")
+    lines.append("")
+    lines.append("No flip proposal until the bar is met. "
+                 "Flip proposals land through the main chat.")
+    lines.append("")
+    return lines
+
+
 def generate_report(decisions=None, path=None):
     """Generate SHADOW_<YYYYMMDD>.md report.
 
@@ -93,6 +166,10 @@ def generate_report(decisions=None, path=None):
     lines = []
     lines.append(f"# Shadow Calibration Report — {date_str}")
     lines.append("")
+
+    # One-page plain summary at the top
+    lines.extend(_plain_summary(decisions))
+
     lines.append("## What the shadow can and cannot say")
     lines.append("")
     lines.append("This is a **calibration pilot**, not a flip gate. The shadow harness replays "

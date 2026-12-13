@@ -668,3 +668,16 @@ These gates run on the rendered video, not on the input text, and are outside th
 - **Budget:** 1362/2000 (638 remaining), no calls since 18:40 ET
 - **Watermark:** advanced from 1797112415 → 1797128167 (new folder seen but nothing new to ingest)
 - **Pipeline:** build 219 still on HOLD (G3b_cut_out_clean FAIL). No EPISODE attempt running. Next screen folders expected ~21:35 ET as the banker buys new openers.
+
+## Tail Status (12 Dec 2026, 21:42 ET)
+
+- **Tail loop:** PID 3507933, cycle 28/60, alive 57m
+- **New rows:** 4 ingested at cycle 20 (21:30 ET): 2 hook refusals + 2 out_edge from `screen_20261213T021540Z` (Digital Asset News cuts `4ef609c3` and `de059f21`)
+- **Shadowed:** 12 Heimdall calls (3 backends x 2 cuts x 2 roles):
+  - Hook: gpt-oss FAIL (agree), mimo FAIL (agree); gemma malformed on both; production grok scored 2/2/3
+  - Out-edge: gemma/gpt-oss/mimo all say NOT_COMPLETE (disagree with qwen's COMPLETE) — both clips end mid-thought ("I know that's not a really..", "But there's some bigger gamblers out ther")
+- **Budget:** 1374/2000 (626 remaining)
+- **Run lock:** free
+- **New deliverables committed:**
+  - MIMO/GEMMA step A label sheet (22 mimo + 18 gemma disagreements, with actual text, blank human label columns)
+  - Report: added one-page plain summary at top (per check: closest model, FP upper bound, gap to 299 bar, render gates)
