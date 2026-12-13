@@ -1084,3 +1084,12 @@ Since 12 Dec 23:53 ET the live pipeline uses mimo as the third vote when its two
 - **GPU1:** gemma3:27b still loaded (21.5 GB), active during hook testing
 - **Budget:** 1039 calls (cap lifted)
 - **Tail PID 3122219** alive at 38 min, inline shadow ON
+
+## Status (13 Dec 2026, 13:30 ET) — all recipe tests done, out-edge tested
+
+- **Out-edge results (9 items):** mimo 44%, gpt-oss 33%, local gemma3 33%. Paid 78%. All free models miss NOT_COMPLETE — they default to COMPLETE. 34pp gap to paid, hardest check.
+- **Context injection insight:** Step A's 70% with production context vs 18% without is the key finding. Need to rebuild transcript excerpts from pool.json word records.
+- **Full recipe results written to READINESS_20261213.md**
+- **Budget:** 1057 calls (cap lifted)
+- **Decisions:** 1924 | **Tail PID 3122219** alive at ~1h, cycle ~27 of 60
+- **GPU1:** gemma3:27b active (21.5 GB VRAM)
