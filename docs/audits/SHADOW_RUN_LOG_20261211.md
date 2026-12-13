@@ -1101,3 +1101,11 @@ Since 12 Dec 23:53 ET the live pipeline uses mimo as the third vote when its two
 - **Context injection result: 45% (failed).** Rebuilt transcript excerpts from window word records (11/22 items had pool data with video_id+k). Mimo with full production prompt + real before/after context: 5/11 = 45%. The production prompt's complex JSON schema is too much for mimo — malformed output, own_sincere default bias. The simplified few-shot at 59% remains the best recipe.
 - **Step A: READY TO PROPOSE.** Mimo simplified few-shot (59%) beats paid grok-4 (49%) by 10pp on 22 held-out items.
 - **Budget:** 1,069 calls | **Decisions:** 1,924 | **Tail PID 3409651** alive
+
+## Status (13 Dec 2026, 14:15 ET) — HOOK BREAKTHROUGH: mimo strict 83%, near-parity with paid
+
+- **Mimo strict hook prompt: 83% (25/30)** on held-out hooks — only 2pp below paid 85%. Previous best was 64% (local gemma3).
+- Strict prompt works because it emphasizes the FAIL bias ("most clips FAIL") and explicitly calls out alone ≥ 4 as the highest bar.
+- Failures: 4/5 PASS items predicted FAIL (too strict on alone). Conservative bias = false refusal, not false pass.
+- **Step A flip proposal written** (FLIP_STEP_A.md): mimo simplified 59% > paid 49%.
+- New PBX order (13:42 ET): screen ALL 43 Heimdall models, visual check, step A first vote labels. Starting now.
