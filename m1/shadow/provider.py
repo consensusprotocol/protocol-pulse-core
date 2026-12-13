@@ -51,7 +51,7 @@ def _load_state():
     if os.path.exists(STATE_PATH):
         with open(STATE_PATH) as f:
             return json.load(f)
-    return {"budget_calls": 400, "calls_today": 0, "date": "", "paused_until": 0}
+    return {"budget_calls": 2000, "calls_today": 0, "date": "", "paused_until": 0}
 
 
 def _save_state(st):
@@ -78,7 +78,7 @@ class ShadowProvider:
     - Ingest yield check
     """
 
-    def __init__(self, config_path=None, env_path=None, budget=400,
+    def __init__(self, config_path=None, env_path=None, budget=2000,
                  ingest_state_path=None):
         self._sem = threading.Semaphore(MAX_CONCURRENT)
         self._lock = threading.Lock()

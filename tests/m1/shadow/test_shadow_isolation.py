@@ -97,7 +97,7 @@ class TestPaidCallRefusal:
         # Write a state.json that simulates plan_b scenario
         state_path = tmp_path / "state.json"
         state_path.write_text(json.dumps({
-            "budget_calls": 400, "calls_today": 0,
+            "budget_calls": 2000, "calls_today": 0,
             "date": "2026-12-11", "plan_b": True,
         }))
         config = _make_config(tmp_path)
@@ -269,6 +269,47 @@ class TestBudget:
         st = _load_state()
         assert st["calls_today"] == 5
         # The check_budget method would reset on new day
+
+    def test_default_budget_is_2000(self, tmp_path, monkeypatch):
+        """Default budget on fresh state and on day-roll must be 2000."""
+        fresh = tmp_path / "fresh"
+        fresh.mkdir()
+        os.environ["PP_SHADOW_OUT"] = str(fresh)
+        import m1.shadow.provider as prov
+        monkeypatch.setattr(prov, "STATE_PATH", str(fresh / "state.json"))
+        config = _make_config(fresh)
+        env = _make_env(fresh)
+
+        # Fresh state (no state.json) defaults to 2000
+        st = prov._load_state()
+        assert st["budget_calls"] == 2000, f"fresh default should be 2000, got {st['budget_calls']}"
+
+        # Provider default budget is 2000
+        p = prov.ShadowProvider(config_path=config, env_path=env)
+        assert p._budget == 2000
+
+    def test_day_roll_resets_to_2000(self, tmp_path):
+        """When the date changes, budget_calls resets to the provider's default (2000)."""
+        os.environ["PP_SHADOW_OUT"] = str(tmp_path)
+        from m1.shadow.provider import _save_state, _load_state, ShadowProvider, _today_et
+        config = _make_config(tmp_path)
+        env = _make_env(tmp_path)
+
+        # Set to old date with low budget
+        _save_state({
+            "budget_calls": 5, "calls_today": 5,
+            "date": "2020-01-01",
+        })
+
+        # Create provider (default budget=2000) and trigger budget check
+        p = ShadowProvider(config_path=config, env_path=env)
+        p._check_budget()
+
+        # After day-roll, budget should be 2000
+        st = _load_state()
+        assert st["budget_calls"] == 2000, f"day-roll should set 2000, got {st['budget_calls']}"
+        assert st["calls_today"] == 0
+        assert st["date"] == _today_et()
 
 
 class TestHeimdallOnly:

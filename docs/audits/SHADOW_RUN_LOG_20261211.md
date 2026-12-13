@@ -795,7 +795,7 @@ Heard-word step_a entries (from production re-asks):
 - **Step_a status:** screen_20261213T064952Z has no STEP_A_CACHE yet — pipeline hasn't reached step_a for these cuts; will shadow refusals when they appear
 - **Pipeline:** idle, no run lock, no banker log
 - **Decisions total:** 1843 rows (422 out_edge, 805 step_a_alone, 341 hook, 275 step_a_after)
-- **Budget:** 24/400 D20261213 (376 remaining, no calls this cycle)
+- **Budget:** 24/2000 D20261213 (1976 remaining, no calls this cycle)
 
 ## Tail Status (13 Dec 2026, 02:41 ET)
 
@@ -810,4 +810,23 @@ Heard-word step_a entries (from production re-asks):
 - **Pipeline:** auto.py serve running (PID 1505003), `go=false` — "no complete bank line-up" (27 banked, 5 openers, but can't form a lineup); banker continuing passes
 - **Shadow calls:** 0 this period — no step_a refusals in new rows (all out_edge/hook)
 - **Decisions total:** 1849 rows
-- **Budget:** 24/400 D20261213 (376 remaining, no calls this cycle)
+- **Budget:** 24/2000 D20261213 (corrected from 400; standing order is 2000)
+
+## Shadow Calls (13 Dec 2026, 02:55 ET) — Rule 3 expanded: all recorded refusals
+
+PBX order (02:47 ET): shadow recorded refusals of ANY role (out_edge NOT_COMPLETE, hook FAIL), not just step_a. Budget default corrected from 400 to 2000 (code + test).
+
+**12 Heimdall calls** on 3 recent refusals (4 backends each):
+
+| cut | role | recorded | gemma | gpt-oss | mimo | qwen |
+|-----|------|----------|-------|---------|------|------|
+| `71fd6aee` | out_edge | NOT_COMPLETE | malformed | malformed | NOT_COMPLETE (agree) | NOT_COMPLETE (agree) |
+| `86fa03f1` | hook | FAIL (s2/a2) | malformed | FAIL s2/a3 (agree) | PASS s3/a4 (disagree) | malformed |
+| `308ffda9` | hook | FAIL (s1/a1) | FAIL s2/a2 (agree) | FAIL s2/a2 (agree) | FAIL s3/a2 (agree) | malformed |
+
+- `71fd6aee` out_edge: 2/2 measured agree (mimo+qwen say NOT_COMPLETE) — "So here's the homework" runs into the next sentence
+- `86fa03f1` hook: SPLIT 1/2 — mimo gives it PASS (s3/a4/u4), gpt-oss says FAIL (s2/a3/u4); the "Now let's get into" opener divides opinion
+- `308ffda9` hook: 3/3 agree FAIL — "I know that's not a really..." is universally weak
+- Gemma malformed on 2/3, qwen malformed on all 3 hooks (hook prompt format issue — both models struggle with the JSON schema)
+- **Budget:** 36/2000 D20261213 (1964 remaining)
+- **Code fix:** `m1/shadow/provider.py` default budget changed 400→2000 in `_load_state()`, `ShadowProvider.__init__()`, and day-roll reset; 2 new tests added
