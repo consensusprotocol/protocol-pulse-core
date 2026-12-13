@@ -44,6 +44,7 @@ SEEDS = (7, 11, 13)  # Three distinct seeds for three asks
 
 # Approved openers: (cut_id, channel, text, grok_scores_from_cache)
 APPROVED_OPENERS = [
+    # --- Existing (builds 186, 211) ---
     {
         "cut_id": "3118591607b0b5f94036",
         "channel": "Simply Bitcoin",
@@ -71,6 +72,63 @@ APPROVED_OPENERS = [
         "build": 211,
         "text": "If you don't want to use the new post-quantum signature scheme, you don't have to. That's the beautiful thing. We're just creating a new option for people. And I think that's important for people who",
         "grok_scores": {"scroll": 2, "alone": 4, "setup": 3, "rating": 2},
+    },
+    # --- Build 220 PBX-approved openers (added 13 Dec 2026 18:40 ET) ---
+    {
+        "cut_id": "007c7c9ff3f17be36884",
+        "channel": "Scott Melker",
+        "build": 220,
+        "text": "Google researchers model 21 -second quantum computer attack on Bitcoin keys. Machines don't exist.",
+        "grok_scores": {"scroll": 3, "alone": 5, "setup": 4, "rating": 3},
+    },
+    {
+        "cut_id": "08f43452a490b0c78d4b",
+        "channel": "Bitcoin Mechanic",
+        "build": 220,
+        "text": "If you are worried about quantum computers, you can't use the Satoshi curve anymore.",
+        "grok_scores": {"scroll": 3, "alone": 5, "setup": 4, "rating": 3},
+    },
+    {
+        "cut_id": "16c571e227f9fa56ea41",
+        "channel": "Simply Bitcoin",
+        "build": 220,
+        "text": "AI hackers are breaking into more government systems every day, and yet nobody has cracked a single Bitcoin key.",
+        "grok_scores": {"scroll": 3, "alone": 5, "setup": 4, "rating": 3},
+    },
+    {
+        "cut_id": "4aeb34b361b0f0b599c2",
+        "channel": "Simply Bitcoin",
+        "build": 220,
+        "text": "My flavor of paranoia is I just don't trust these institutions and therefore I am not giving up my keys. Again, not your keys, not your Bitcoin. If you hand over your seed phrase or further you hand over the coin to someone else, it's just by definition not your Bitcoin anymore.",
+        "grok_scores": {"scroll": 3, "alone": 4, "setup": 4, "rating": 3},
+    },
+    {
+        "cut_id": "4e5a7150f2ed987b06c3",
+        "channel": "Simply Bitcoin",
+        "build": 220,
+        "text": "I truly believe that if we can't hold our own Bitcoin, then what is the point of all of this? So, yes, it's scary.",
+        "grok_scores": {"scroll": 3, "alone": 4, "setup": 4, "rating": 3},
+    },
+    {
+        "cut_id": "51c83944545518dcba2c",
+        "channel": "Simply Bitcoin",
+        "build": 220,
+        "text": "Bitcoin's curve hasn't been broken, but the pressure to replace it has never been higher.",
+        "grok_scores": {"scroll": 3, "alone": 5, "setup": 4, "rating": 3},
+    },
+    {
+        "cut_id": "6a88cc67fae01799f045",
+        "channel": "Simply Bitcoin",
+        "build": 220,
+        "text": "On December 3rd, nine of Bitcoin's most respected developers made post -Quantum signatures their top priority.",
+        "grok_scores": {"scroll": 3, "alone": 5, "setup": 4, "rating": 3},
+    },
+    {
+        "cut_id": "7ef827f3ac1f3c070b66",
+        "channel": "Simply Bitcoin",
+        "build": 220,
+        "text": "I truly believe that if we can't hold our own Bitcoin, then what is the point of all of this?",
+        "grok_scores": {"scroll": 3, "alone": 5, "setup": 4, "rating": 3},
     },
 ]
 
@@ -502,13 +560,18 @@ if __name__ == "__main__":
     parser.add_argument("--backend", type=str, action="append", default=None)
     parser.add_argument("--replay-refusals", action="store_true",
                         help="Replay unshadowed hook refusals from decisions.jsonl")
+    parser.add_argument("--mimo-only", action="store_true",
+                        help="Test only mimo-v2.6-flash-rl (24 calls for 8 new openers)")
     args = parser.parse_args()
 
     if args.replay_refusals:
         run_hook_refusal_replay(dry_run=args.dry_run)
     else:
+        backends = args.backend
+        if args.mimo_only:
+            backends = ["heimdall:xiaomi/mimo-v2.6-flash-rl"]
         results = run_hook_shadow(
-            backends=args.backend,
+            backends=backends,
             dry_run=args.dry_run,
         )
         if results and not args.dry_run:
