@@ -658,3 +658,13 @@ These gates run on the rendered video, not on the input text, and are outside th
 - **Run lock:** free (qwen allowed)
 - **Shadow totals:** hook 269, out_edge 329, step_a_alone 548, step_a_after 188 (all shadow entries)
 - **Report:** regenerated with header paragraph, per-role summary with n and 95% CIs
+
+## Tail Status (12 Dec 2026, 21:21 ET)
+
+- **Tail loop:** PID 3507933 (`shadow.py tail --interval 120 --cycles 60`), writing to `/home/ultron/pp_shadow_out/tail.log`
+- **Cycles:** 19/60, no new ingestible rows since 18:40 ET
+- **New screen folder:** `screen_20261213T021540Z` appeared at 21:16 ET (banker's first pass of D20261212 spend day); 87 OUT_EDGE_CACHE keys, 80 unique cuts — all 87 keys identical to previous `screen_20261212T215053Z` (no new clips bought yet). Zero new rows ingested.
+- **Banker:** `banker_once_2110` completed at 21:16 ET. D20261212 spend day opened at 21:10 ET. Run lock: free.
+- **Budget:** 1362/2000 (638 remaining), no calls since 18:40 ET
+- **Watermark:** advanced from 1797112415 → 1797128167 (new folder seen but nothing new to ingest)
+- **Pipeline:** build 219 still on HOLD (G3b_cut_out_clean FAIL). No EPISODE attempt running. Next screen folders expected ~21:35 ET as the banker buys new openers.
