@@ -1109,3 +1109,11 @@ Since 12 Dec 23:53 ET the live pipeline uses mimo as the third vote when its two
 - Failures: 4/5 PASS items predicted FAIL (too strict on alone). Conservative bias = false refusal, not false pass.
 - **Step A flip proposal written** (FLIP_STEP_A.md): mimo simplified 59% > paid 49%.
 - New PBX order (13:42 ET): screen ALL 43 Heimdall models, visual check, step A first vote labels. Starting now.
+
+## Status (13 Dec 2026, 14:30 ET) — Order D done, visual check started, 43-model screen running
+
+- **Order D DONE:** All 37 step_a refusals now labeled (31 new + 6 existing). Paid model refusal precision: **68%** (25 correct, 12 wrong refusals). Two blind passes: 97% agreement (30/31). Total step_a labels: 66.
+- **Visual check (Order C):** nemotron-3.5-super-vl (Heimdall, free) successfully processes frame images. 7-10s per frame, identifies burned-in text, logos, captions, crop safety. Local GPU1 blocked (gemma3:27b uses 21.5 GB, no room for vision model alongside).
+- **43-model screen (Order B):** Running in background, ~163 output lines so far. Testing all text-capable Heimdall models on 4 checks.
+- **Shadow keys:** Round-robin on PP_SHADOW_1 and _2. Tail PID 3409651 alive, 25 min.
+- **Budget:** ~1,100 calls | **Decisions:** 1,924 | **Labels:** 66 step_a, 61 hook, 9 out_edge
