@@ -540,8 +540,11 @@ def cmd_tail(args):
     from m1.shadow.provider import ShadowProvider
 
     wm = load_watermark()
+    stop_file = os.path.join(SHADOW_OUT, "STOP_TAIL")
+    permanent = (args.cycles == 0)
+    mode_str = "permanent (until STOP_TAIL)" if permanent else f"max {args.cycles} cycles"
     print(f"Starting tail from watermark {wm:.0f}")
-    print(f"Polling every {args.interval}s, max {args.cycles} cycles")
+    print(f"Polling every {args.interval}s, {mode_str}")
     print(f"Inline shadow: ON (refusals get gemma/gpt-oss/mimo in same cycle)")
 
     # Set up provider and backends for inline shadow
@@ -555,55 +558,66 @@ def cmd_tail(args):
         print("WARNING: no shadow backends available, ingest-only mode")
 
     total_shadow_calls = 0
+    cycle = 0
 
-    for cycle in range(args.cycles):
-        rows, new_wm, scanned = ingest_all(watermark_ts=wm)
-        # Always advance watermark when folders were scanned
-        if new_wm > wm:
-            wm = new_wm
-            save_watermark(wm)
-        if rows:
-            by_role = {}
-            for r in rows:
-                by_role.setdefault(r.get("role", "?"), []).append(r)
-            roles_str = ", ".join(f"{k}:{len(v)}" for k, v in sorted(by_role.items()))
-            print(f"[{cycle}] +{len(rows)} rows ({roles_str})")
+    while True:
+        # Stop conditions
+        if not permanent and cycle >= args.cycles:
+            break
+        if permanent and os.path.exists(stop_file):
+            print(f"\n[{cycle}] STOP_TAIL file found — shutting down")
+            break
 
-            # Shadow refusals inline — the in-cycle rule
-            if shadow_backends:
-                refusals = [r for r in rows if _is_refusal(r)]
-                if refusals:
-                    # Check run lock: if held, only gemma/gpt-oss
-                    lock_path = "/home/ultron/pp_m1_out/run/lock"
-                    if os.path.exists(lock_path):
-                        active_backends = [b for b in shadow_backends
-                                           if any(m in b for m in ("gemma", "gpt-oss"))]
-                    else:
-                        active_backends = shadow_backends
-                    if active_backends:
-                        sc, sa, sd, su = _shadow_refusals_inline(
-                            refusals, provider, active_backends,
-                        )
-                        total_shadow_calls += sc
-                        if sc:
-                            print(f"  shadow: {sc} calls ({sa}A/{sd}D/{su}U) on {len(refusals)} refusals")
+        try:
+            rows, new_wm, scanned = ingest_all(watermark_ts=wm)
+            # Always advance watermark when folders were scanned
+            if new_wm > wm:
+                wm = new_wm
+                save_watermark(wm)
+            if rows:
+                by_role = {}
+                for r in rows:
+                    by_role.setdefault(r.get("role", "?"), []).append(r)
+                roles_str = ", ".join(f"{k}:{len(v)}" for k, v in sorted(by_role.items()))
+                print(f"[{cycle}] +{len(rows)} rows ({roles_str})")
 
-            # Regenerate report
-            generate_report()
-        elif scanned:
-            # Folders were scanned but all rows deduped
-            dedup_parts = []
-            for name, total, new in scanned:
-                dedup_parts.append(f"{name}:{total}t/{new}n")
-            print(f"[{cycle}] 0 new (dedup: {', '.join(dedup_parts)})")
-        else:
-            sys.stdout.write(".")
-            sys.stdout.flush()
+                # Shadow refusals inline — the in-cycle rule
+                if shadow_backends:
+                    refusals = [r for r in rows if _is_refusal(r)]
+                    if refusals:
+                        # Check run lock: if held, only gemma/gpt-oss
+                        lock_path = "/home/ultron/pp_m1_out/run/lock"
+                        if os.path.exists(lock_path):
+                            active_backends = [b for b in shadow_backends
+                                               if any(m in b for m in ("gemma", "gpt-oss"))]
+                        else:
+                            active_backends = shadow_backends
+                        if active_backends:
+                            sc, sa, sd, su = _shadow_refusals_inline(
+                                refusals, provider, active_backends,
+                            )
+                            total_shadow_calls += sc
+                            if sc:
+                                print(f"  shadow: {sc} calls ({sa}A/{sd}D/{su}U) on {len(refusals)} refusals")
 
-        if cycle < args.cycles - 1:
-            time.sleep(args.interval)
+                # Regenerate report
+                generate_report()
+            elif scanned:
+                # Folders were scanned but all rows deduped
+                dedup_parts = []
+                for name, total, new in scanned:
+                    dedup_parts.append(f"{name}:{total}t/{new}n")
+                print(f"[{cycle}] 0 new (dedup: {', '.join(dedup_parts)})")
+            else:
+                sys.stdout.write(".")
+                sys.stdout.flush()
+        except Exception as exc:
+            print(f"\n[{cycle}] ERROR (continuing): {exc}")
 
-    print(f"\nTail done: {args.cycles} cycles, watermark={wm:.0f}, shadow_calls={total_shadow_calls}")
+        cycle += 1
+        time.sleep(args.interval)
+
+    print(f"\nTail done: {cycle} cycles, watermark={wm:.0f}, shadow_calls={total_shadow_calls}")
 
 
 def cmd_replay_refusals(args):
@@ -804,7 +818,7 @@ def main():
     p_tail.add_argument("--interval", type=int, default=60,
                         help="Seconds between polls (default 60)")
     p_tail.add_argument("--cycles", type=int, default=10,
-                        help="Max poll cycles (default 10)")
+                        help="Max poll cycles (default 10; 0=permanent until STOP_TAIL)")
 
     p_refusals = sub.add_parser("replay-refusals",
                                 help="Replay out_edge refusals on other models")
