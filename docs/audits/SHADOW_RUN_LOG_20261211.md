@@ -710,3 +710,36 @@ Both clips are truncated mid-word ("really.." and "out ther") — the shadow fle
 - **Banker:** next buy at 22:51 ET; likely skipped again during build 220 seal
 - **Budget:** 1374/2000 (626 remaining), no calls made since 21:42 ET (nothing new to shadow)
 - **Run lock:** free
+
+## Tail Status (12 Dec 2026, 23:47 ET)
+
+- **Tail loop:** PID 766446 (restarted with watermark fix), cycle 1/60, watermark advanced 1797128669 → 1797137107
+- **Watermark bug fixed:** `shadow.py tail` was not advancing watermark when rows==0 but folders were scanned (deduped). Now advances on every scan and logs dedupe counts per folder.
+- **New rows since 21:42 ET:** 0 (all from build 220's screen/seal were deduped)
+- **Build 220 render:** completed ~23:40 ET (PID 427300 finished after ~46 min)
+- **Banker:** 4 passes, all skipped (launch pending); next at 23:51 ET
+- **Budget:** 1374/2000 (626 remaining)
+
+### Build 220 shadow review (3 slots)
+
+Build 220 sealed the quantum/AI-crypto story ("AI cryptography breakthrough sparks Bitcoin doomsday fears") with 3 slots. The seal manifest:
+- **Hook:** `6a88cc67` Simply Bitcoin — "On December 3rd, nine of Bitcoin's most respected developers made post-Quantum signatures their top priority."
+- **Clip 1:** `b21f8c7b` BTC Sessions — "There's been a lot of chatter about proposed solutions and options and pathways..."
+- **Clip 2:** `5895ce40` What Bitcoin Did — "I'm telling you, man, well, first of all, I don't know who needs to hear this..."
+
+Shadow coverage per slot:
+
+| slot | moment_id | channel | shadow decisions | disagrees | coverage |
+|------|-----------|---------|-----------------|-----------|----------|
+| hook | `6a88cc67` | Simply Bitcoin | 20 (4 Heimdall replays + from_caches) | **0** | Full replay: gemma/gpt-oss/mimo/qwen all agree — step_a own_sincere, out_edge COMPLETE, hook PASS |
+| clip 1 | `b21f8c7b` | BTC Sessions | 0 | 0 | No shadow data (moment_id not in any cache) |
+| clip 2 | `5895ce40` | What Bitcoin Did | 0 | 0 | No shadow data (moment_id not in any cache) |
+
+Heard-word step_a entries (from production re-asks):
+
+| heard_id | channel | decisions | notes |
+|----------|---------|-----------|-------|
+| `e3906bd1~heard` | BTC Sessions | 19 (all unmeasured from_caches, grok+gemini) | All own_sincere (PASS) across re-asks |
+| `a659610f~heard` | What Bitcoin Did | 18 (all unmeasured from_caches, grok+gemini) | Gemini flipped: own_sincere on most re-asks, but sarcastic and uncertain on 2 each. Grok stable own_sincere. |
+
+**Summary:** Only the hook (`6a88cc67`) has full Heimdall shadow replay — 0 disagreements. The 2 clip slots have no shadow decisions at all (their moment_ids weren't present in caches). The step_a heard-word checks show gemini instability on `a659610f` (What Bitcoin Did): sarcastic/uncertain on some re-asks. No shadow replay calls needed — these are from_caches only and would be 100%-agreement rows.

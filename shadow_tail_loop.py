@@ -49,7 +49,8 @@ def find_new_folders(watermark):
 def run_ingest(watermark):
     """Run cache_ingest.ingest_all and return (rows, new_watermark)."""
     from m1.shadow.cache_ingest import ingest_all
-    return ingest_all(watermark)
+    rows, new_wm, _counts = ingest_all(watermark)
+    return rows, new_wm
 
 
 def ts_str():

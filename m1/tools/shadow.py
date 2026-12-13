@@ -362,10 +362,12 @@ def cmd_tail(args):
     print(f"Polling every {args.interval}s, max {args.cycles} cycles")
 
     for cycle in range(args.cycles):
-        rows, new_wm = ingest_all(watermark_ts=wm)
-        if rows:
+        rows, new_wm, scanned = ingest_all(watermark_ts=wm)
+        # Always advance watermark when folders were scanned
+        if new_wm > wm:
             wm = new_wm
             save_watermark(wm)
+        if rows:
             by_role = {}
             for r in rows:
                 by_role.setdefault(r.get("role", "?"), []).append(r)
@@ -373,6 +375,12 @@ def cmd_tail(args):
             print(f"[{cycle}] +{len(rows)} rows ({roles_str})")
             # Regenerate report
             generate_report()
+        elif scanned:
+            # Folders were scanned but all rows deduped
+            dedup_parts = []
+            for name, total, new in scanned:
+                dedup_parts.append(f"{name}:{total}t/{new}n")
+            print(f"[{cycle}] 0 new (dedup: {', '.join(dedup_parts)})")
         else:
             sys.stdout.write(".")
             sys.stdout.flush()
@@ -539,13 +547,16 @@ def cmd_ingest(args):
     from m1.shadow.report import generate_report
 
     wm = 0 if args.full else load_watermark()
-    rows, new_wm = ingest_all(watermark_ts=wm)
-    print(f"Ingested {len(rows)} new rows")
+    rows, new_wm, scanned = ingest_all(watermark_ts=wm)
+    print(f"Ingested {len(rows)} new rows from {len(scanned)} folders scanned")
+    for name, total, new in scanned:
+        print(f"  {name}: {total} total, {new} new")
+    if new_wm > wm:
+        save_watermark(new_wm)
     if rows:
         from collections import Counter
         roles = Counter(r["role"] for r in rows)
         print(f"By role: {dict(roles)}")
-        save_watermark(new_wm)
         generate_report()
         print("Report regenerated")
 

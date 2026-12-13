@@ -313,31 +313,39 @@ def ingest_screen_folder(screen_dir):
 
 
 def ingest_all(watermark_ts=0):
-    """Ingest all screen folders newer than watermark_ts.
+    """Ingest all screen and seal folders newer than watermark_ts.
 
-    Returns (new_rows, new_watermark).
+    Returns (new_rows, new_watermark, scanned_counts) where scanned_counts
+    is a list of (folder_basename, total_rows, new_rows) for each scanned folder.
     """
     from m1.shadow.decisions import write_decision
 
     existing = _load_existing_ids()
-    screen_dirs = sorted(glob.glob(os.path.join(SCREEN_DIR, "screen_*")))
+    all_dirs = sorted(
+        glob.glob(os.path.join(SCREEN_DIR, "screen_*"))
+        + glob.glob(os.path.join(SCREEN_DIR, "seal_*"))
+    )
     new_rows = []
     max_mtime = watermark_ts
+    scanned_counts = []
 
-    for sd in screen_dirs:
+    for sd in all_dirs:
         mtime = os.path.getmtime(sd)
         if mtime <= watermark_ts:
             continue
         max_mtime = max(max_mtime, mtime)
 
         rows = ingest_screen_folder(sd)
+        folder_new = 0
         for row in rows:
             if row["decision_id"] not in existing:
                 write_decision(row)
                 new_rows.append(row)
                 existing.add(row["decision_id"])
+                folder_new += 1
+        scanned_counts.append((os.path.basename(sd), len(rows), folder_new))
 
-    return new_rows, max_mtime
+    return new_rows, max_mtime, scanned_counts
 
 
 def load_watermark():
