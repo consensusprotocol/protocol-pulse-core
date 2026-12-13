@@ -23,8 +23,10 @@ PAID_VENDORS = frozenset({
     "anthropic", "google", "elevenlabs", "elevenlabs_stt",
 })
 
-# Concurrency: at most 2 in-flight Heimdall calls
-MAX_CONCURRENT = 2
+# Concurrency: at most 10 in-flight Heimdall calls
+# Ceiling test (13 Dec 12:51 ET): 20 concurrent, 0 errors, all models
+# Operating at 10 for production headroom
+MAX_CONCURRENT = 10
 # Backoff on 429/503/timeout
 BACKOFF_DELAYS = (60, 120, 240)  # 1, 2, 4 min
 BACKOFF_CAP = 600  # 10 min

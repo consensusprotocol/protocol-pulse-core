@@ -1061,3 +1061,15 @@ Since 12 Dec 23:53 ET the live pipeline uses mimo as the third vote when its two
 - **12:55 ET new order:** A) Find Heimdall ceiling (max concurrency before 429s), B) Stand up local model on GPU1, C) Report calls/min + GPU1 in hourly summary
 - **Tail PID 3122219** alive, inline shadow ON, no new rows since 12:29 ET
 - **Readiness report:** READINESS_20261213.md written (all checks NOT YET)
+
+## Status (13 Dec 2026, 13:10 ET) — Heimdall ceiling + GPU1 + hook recipes
+
+- **Heimdall ceiling (Order A):** mimo 80 conc, gpt-oss 100+, gemma 30. Combined safe: 30. Provider semaphore 2→10.
+- **GPU1 (Order B):** gemma3:27b loaded via ollama port 11435 (21.5 GB VRAM, 39.6 tok/s). GPU0 untouched (18 MiB).
+  - Two python3 processes share GPU1: waitress (480 MiB) + word_pass_worker (394 MiB)
+- **Hook recipes tested (28 held-out):** local gemma3:27b BEST at 64%, gpt-oss 54%, mimo 50% (all anchored with PBX-approved openers)
+- **Step A:** mimo production prompt still best at 70%; local gemma3 50% on simplified prompt
+- **Calls/min:** ~6/min during sequential testing; ceiling supports ~200-5000/min at scale
+- **Budget:** 995 calls today (cap lifted per 12:55 ET order)
+- **Tail PID 3122219** alive, inline shadow ON, no new rows since 12:29 ET
+- **Next:** Test mimo with FULL production prompt on held-out; increase concurrency for throughput; build flip proposal for hooks if local gemma3 holds
