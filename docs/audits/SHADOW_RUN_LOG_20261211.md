@@ -692,3 +692,21 @@ Both new Digital Asset News clips: production qwen says COMPLETE, all 3 shadow m
 | `de059f2131b94331` | "Now let's get into the part about the gamble. Because I mean, I think personally these days, if you're leaving it on one cold storage device, that's gambling. But there's some bigger gamblers out ther" | COMPLETE | NOT_COMPLETE | NOT_COMPLETE | NOT_COMPLETE |
 
 Both clips are truncated mid-word ("really.." and "out ther") — the shadow fleet is likely correct that these are not complete thoughts. These are false passes by qwen on the out-edge check.
+
+## Tail Status (12 Dec 2026, 22:35 ET)
+
+- **Tail loop:** PID 3507933 killed at cycle ~55/60 (1h49m); restarted as PID 360850 from watermark 1797128669
+- **New rows since 21:42 ET:** 0 (no new screen/seal folders; banker skipped — build 220 launching)
+- **Build 220:** launched 22:29 ET, in lineup stage (w48) at 22:35 ET; screening not yet reached; will produce new screen folder when it does
+- **Banker:** next buy at 22:51 ET (skipped last: "a launch is pending")
+- **Budget:** 1374/2000 (626 remaining)
+- **Run lock:** free (no lock file; lineup stage doesn't hold it)
+
+## Tail Status (12 Dec 2026, 22:59 ET)
+
+- **Tail loop:** PID 360850, cycle 12/60, alive 25m, watermark 1797128669
+- **New rows since 21:42 ET:** 0 — build 220 screened at 22:48 ET (`screen_20261213T034855Z`) and sealed at 22:54 ET (`seal_20261213T035247Z`), but all candidates recycled from prior screen folders (same 3 step_a cuts: `6a88cc67`, `e3906bd1`, `a659610f`; same 89 out_edge keys; same hook). Full dedup: 0 net new decision rows.
+- **Build 220:** quantum/AI-crypto story (Simply Bitcoin, BTC Sessions, What Bitcoin Did); w72 bank1 lineup; sealed with grok step_a all `own_sincere` (PASS), hook 3/5/4 (PASS)
+- **Banker:** next buy at 22:51 ET; likely skipped again during build 220 seal
+- **Budget:** 1374/2000 (626 remaining), no calls made since 21:42 ET (nothing new to shadow)
+- **Run lock:** free
