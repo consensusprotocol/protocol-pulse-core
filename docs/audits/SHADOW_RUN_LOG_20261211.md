@@ -885,3 +885,52 @@ Notable:
 - **19f25a5b step_a_after:** appears as both conditional (earlier ingestion) and own_sincere (latest preseal iterations) — unstable across iterations
 - **Decisions total:** 1950 rows
 - **Budget:** 76/2000 D20261213 (1924 remaining)
+
+## Batch Shadow — Backlog Attempt and Waste (13 Dec 2026, 05:08-05:50 ET)
+
+**What happened:** Attempted to batch-shadow 97 unshadowed refusals (43 step_a + 7 out_edge + 47 hook) using an inline script instead of the canonical `step_a_shadow.py` pipeline.
+
+### Problems (PBX 05:50 ET)
+
+1. **Wrong schema:** Batch wrote agreement in UPPERCASE (`'DISAGREE'`, `'MALFORMED'`) instead of canonical lowercase (`'agree'`, `'disagree'`, `'unmeasured'`). `'MALFORMED'` went into agreement instead of only into parse_status. **Fixed:** re-parsed all 450 rows, agreement now uses canonical values from `m1/shadow/decisions.py`.
+
+2. **Wrong parser:** Used a naive regex (`"view"\s*:\s*"([^"]+)"`) instead of the production `_parse_step_a_answer()` from `step_a_shadow.py`. The proper parser handles ````json` blocks, the `{"excerpts": [{"view": "..."}]}` production format, and multiple JSON recovery paths. Result: gemma 4/50 ok (should be ~95%), gpt-oss 14/50 ok, qwen 11/50 ok. **Partial fix:** re-parsed raw_answer with improved parser; still high malformed because the *prompt* was also wrong (simple one-line vs full CI.STEP_A template).
+
+3. **Wasted calls on excluded backends:** Called 9 backends when PBX order was gemma/gpt-oss/mimo (+ qwen when lock free). deepseek, minimax, glm excluded day 1 (empty/malformed). nemotron is vision-only per A5.
+
+### Waste accounting
+
+| Category | Calls | Notes |
+|---|---|---|
+| Excluded backends (deepseek, minimax, glm, nemotron) | 200 | 50 each, all waste |
+| Hook batch killed before output | ~214 | No rows written, calls consumed |
+| Useful calls with wrong prompt/parser | 250 | Of which 95 parsed ok, 155 malformed |
+| **Total spent** | **~664 - 76 = ~588** | From 76/2000 to 664/2000 |
+| **True waste** | **~414** | 200 excluded + 214 killed hook |
+| **Salvageable** | **~95** | Correctly parsed on allowed backends |
+
+### After-fix state of 450 batch rows
+
+| Agreement | Count |
+|---|---|
+| agree | 65 |
+| disagree | 30 |
+| unmeasured | 355 |
+
+**Per allowed backend (of 250 useful rows):**
+- mimo: 49/50 ok (best — 98%)
+- qwen@low: 17/50 ok
+- gpt-oss: 14/50 ok
+- qwen: 11/50 ok
+- gemma: 4/50 ok (worst — 8%; production rate was ~95%)
+
+The malformed rate on gemma/gpt-oss confirms the prompt was wrong, not the models.
+
+## Tail Status (13 Dec 2026, 05:59 ET)
+
+- **Tail loop:** PID 4128829 alive at 51m, cycle ~25/60 (restarted at 05:08 ET, expires ~07:08 ET)
+- **Pipeline:** auto.py still `go=false`; 12 lineups, 6 refused, 6 MISSING (preseal answers short {3:3, 4:3}); idle since ~04:52 ET
+- **No new refusals** since tail restart — all preseal activity was own_sincere step_a_after
+- **Decisions total:** 2422 rows (450 batch shadow_refusal added, schema fixed)
+- **Budget:** 664/2000 D20261213 (1336 remaining)
+- **Next:** No further refusal re-replays until PBX orders 1-3 fully addressed; use `step_a_shadow.py` and canonical parsers for any future batch work
