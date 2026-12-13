@@ -92,7 +92,16 @@ def compute_agreement(parsed_verdict, parse_status, recorded_paid_verdict):
 
 
 def write_decision(row):
-    """Append one decision row to decisions.jsonl."""
+    """Append one decision row to decisions.jsonl.
+
+    Raises ValueError if agreement is not in {agree, disagree, unmeasured}.
+    """
+    a = row.get("agreement")
+    if a not in (AGREE, DISAGREE, UNMEASURED):
+        raise ValueError(
+            f"non-canonical agreement value {a!r}; "
+            f"must be one of {AGREE!r}, {DISAGREE!r}, {UNMEASURED!r}"
+        )
     p = _decisions_path()
     os.makedirs(os.path.dirname(p), exist_ok=True)
     with open(p, "a") as f:

@@ -187,6 +187,40 @@ class TestEmptyMalformedUnmeasured:
         assert compute_agreement("FAIL", "ok", "PASS") == DISAGREE
 
 
+class TestWriteDecisionValidation:
+    """write_decision rejects non-canonical agreement values."""
+
+    def test_rejects_uppercase_disagree(self, tmp_path):
+        os.environ["PP_SHADOW_OUT"] = str(tmp_path)
+        from m1.shadow.decisions import write_decision
+        with pytest.raises(ValueError, match="non-canonical"):
+            write_decision({"agreement": "DISAGREE"})
+
+    def test_rejects_malformed_as_agreement(self, tmp_path):
+        os.environ["PP_SHADOW_OUT"] = str(tmp_path)
+        from m1.shadow.decisions import write_decision
+        with pytest.raises(ValueError, match="non-canonical"):
+            write_decision({"agreement": "MALFORMED"})
+
+    def test_rejects_none_agreement(self, tmp_path):
+        os.environ["PP_SHADOW_OUT"] = str(tmp_path)
+        from m1.shadow.decisions import write_decision
+        with pytest.raises(ValueError, match="non-canonical"):
+            write_decision({"agreement": None})
+
+    def test_accepts_canonical_agree(self, tmp_path):
+        os.environ["PP_SHADOW_OUT"] = str(tmp_path)
+        from m1.shadow.decisions import write_decision, AGREE
+        write_decision({"agreement": AGREE, "test": True})
+        p = tmp_path / "decisions.jsonl"
+        assert p.exists()
+
+    def test_accepts_canonical_unmeasured(self, tmp_path):
+        os.environ["PP_SHADOW_OUT"] = str(tmp_path)
+        from m1.shadow.decisions import write_decision, UNMEASURED
+        write_decision({"agreement": UNMEASURED, "test": True})
+
+
 class TestDecisionId:
     """Decision_id changes when predecessor text or prompt version changes,
     stable otherwise."""

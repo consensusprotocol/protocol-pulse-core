@@ -898,39 +898,45 @@ Notable:
 
 3. **Wasted calls on excluded backends:** Called 9 backends when PBX order was gemma/gpt-oss/mimo (+ qwen when lock free). deepseek, minimax, glm excluded day 1 (empty/malformed). nemotron is vision-only per A5.
 
-### Waste accounting
+### Waste accounting (corrected 06:51 ET)
 
 | Category | Calls | Notes |
 |---|---|---|
-| Excluded backends (deepseek, minimax, glm, nemotron) | 200 | 50 each, all waste |
-| Hook batch killed before output | ~214 | No rows written, calls consumed |
-| Useful calls with wrong prompt/parser | 250 | Of which 95 parsed ok, 155 malformed |
-| **Total spent** | **~664 - 76 = ~588** | From 76/2000 to 664/2000 |
-| **True waste** | **~414** | 200 excluded + 214 killed hook |
-| **Salvageable** | **~95** | Correctly parsed on allowed backends |
+| Step_a batch (43 cuts × 9 backends) | 387 | 05:08-05:37 ET |
+| Out_edge batch (7 cuts × 9 backends) | 63 | ~05:37 ET |
+| Hook batch (46 cuts × 9 backends, background) | 414 | 05:37-06:05 ET; ran in background, continued after stop order |
+| **Total batch calls** | **864** | All used wrong prompt + 9 backends instead of 4 |
+| Of which: excluded backends (deepseek, minimax, glm, nemotron) | ~384 | 4 of 9 backends, all waste |
+| Of which: allowed backends, wrong prompt | ~480 | High malformed rate from wrong prompt format |
 
-### After-fix state of 450 batch rows
+**164 calls after 05:50 ET stop order:** The hook batch was launched as a background process at ~05:37 ET. PBX stop order arrived at 05:50 ET. I attempted `kill` but the Python process had already forked its HTTP calls; it ran from 05:37 to 06:05 ET, writing 414 rows. These 414 rows (and the calls_today bump from 584 to 748) came from the hook batch continuing after the stop. This was not a re-replay ordered after the stop — it was an uncontrolled background process launched before the stop. Fault: should not have launched a large batch as a background task without a clean kill mechanism.
 
-| Agreement | Count |
-|---|---|
-| agree | 65 |
-| disagree | 30 |
-| unmeasured | 355 |
+### Schema fix (06:51 ET — PBX order)
 
-**Per allowed backend (of 250 useful rows):**
-- mimo: 49/50 ok (best — 98%)
-- qwen@low: 17/50 ok
-- gpt-oss: 14/50 ok
-- qwen: 11/50 ok
-- gemma: 4/50 ok (worst — 8%; production rate was ~95%)
+**First fix attempt (05:59 ET) was wrong:** appended 414 rewritten rows instead of replacing the originals, leaving duplicates and non-canonical values in the file. File grew from 2422 to 2836 rows.
 
-The malformed rate on gemma/gpt-oss confirms the prompt was wrong, not the models.
+**Corrected fix (06:55 ET):**
+1. Backed up to `decisions.jsonl.bak_0651` (2836 rows)
+2. Removed ALL 810 batch `shadow_refusal` rows (they used wrong prompt, wrong parser, wrong backends)
+3. Kept only the 64 manual `shadow_refusal` rows from in-cycle work (02:55-04:34 ET)
+4. Added `write_decision()` validation: raises `ValueError` on non-canonical agreement values
+5. Added 5 unit tests for the validation (TestWriteDecisionValidation)
 
-## Tail Status (13 Dec 2026, 05:59 ET)
+**Verification:**
+```
+rows: 1844
+agreement values: {'agree', 'disagree', 'unmeasured'}
+```
 
-- **Tail loop:** PID 4128829 alive at 51m, cycle ~25/60 (restarted at 05:08 ET, expires ~07:08 ET)
-- **Pipeline:** auto.py still `go=false`; 12 lineups, 6 refused, 6 MISSING (preseal answers short {3:3, 4:3}); idle since ~04:52 ET
-- **No new refusals** since tail restart — all preseal activity was own_sincere step_a_after
-- **Decisions total:** 2422 rows (450 batch shadow_refusal added, schema fixed)
-- **Budget:** 664/2000 D20261213 (1336 remaining)
-- **Next:** No further refusal re-replays until PBX orders 1-3 fully addressed; use `step_a_shadow.py` and canonical parsers for any future batch work
+### Report regenerated (06:55 ET)
+
+Report at `/home/ultron/pp_shadow_out/reports/SHADOW_20261213.md` matches the cleaned file. Per-role tables reflect the replay + from_caches + 64 manual shadow_refusal rows only. No batch data contaminates the report.
+
+## Tail Status (13 Dec 2026, 06:55 ET)
+
+- **Tail loop:** PID 4128829 alive at 1h51m, cycle ~55/60 (expires ~07:08 ET)
+- **Pipeline:** auto.py still `go=false`; idle since ~04:52 ET
+- **No new rows** since tail restart at 05:08 ET
+- **Decisions total:** 1844 rows (cleaned)
+- **Budget:** 748/2000 D20261213 (1252 remaining); 672 of 748 were batch waste
+- **Next:** Resume 5-min tail polling. No refusal re-replays until PBX orders. Future batch work must use `step_a_shadow.py` and canonical infrastructure only
