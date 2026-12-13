@@ -752,3 +752,16 @@ Heard-word step_a entries (from production re-asks):
 - **Banker:** 4 visible passes (all skipped during build 220); pass 5 at 23:51 ET triggered lockcheck/scorer but no new build; banker window likely ended for D20261212
 - **Budget:** 1374/2000 (626 remaining), 0 Heimdall calls since 21:42 ET
 - **Code changes committed:** watermark-always-advance fix, seal_* scanning, build 220 shadow review (cea0a65bc)
+
+## Tail Status (13 Dec 2026, 01:24 ET)
+
+- **Tail loop:** PID 766446, cycle 48/60, alive 1h38m, watermark advanced
+- **New rows:** 9 ingested at cycles 46-47 from updated `screen_20261213T055101Z` (banker pass 5 added new candidates):
+  - 3 out_edge COMPLETE (qwen), 5 step_a_alone (3 own_sincere, 1 conditional, 1 attributed by grok), 1 hook FAIL
+  - 7 unique cuts: `2d0f096d`, `4530b5eb`, `4e938cdd`, `67874df6`, `8776c666`, `993f6899`, `c0b8309765`
+- **Step_a refusals (worth shadowing):**
+  - `4530b5eb` conditional: "If the Bitcoin community needs to call out the massive FUD..."
+  - `67874df6` attributed: "Even if the curve that Bitcoin uses is broken..."
+  - `993f6899` attributed: "Analysts say a Bitcoin OG miner moved $879 million..."
+- **Budget:** 1374/2000 (626 remaining), 0 Heimdall calls made — refusal shadow deferred to next session
+- **Build 220 review:** corrected to show SPLIT 4/9 for `6a88cc67`; 54 banked-opener 3-ask rows backfilled to decisions.jsonl (573afa41a)
