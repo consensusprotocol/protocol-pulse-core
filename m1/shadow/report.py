@@ -78,9 +78,11 @@ def _bound_str(k, n, alpha=0.05):
 
 
 def _plain_summary(decisions):
-    """One-page plain summary for PBX: per check, closest model, false-pass
-    upper bound, gap to 299 bar, and what text models cannot judge."""
+    """One-page plain summary for PBX: per check and per model, false-pass
+    rate on recorded refusals with upper bound, false-refuse rate on recorded
+    passes, unmeasured %, and closest model by false-pass rule."""
     from scipy.stats import beta as beta_dist
+    from collections import defaultdict
 
     replay = [d for d in decisions if d.get("source") != "from_caches"]
     MODEL_SHORT = {
@@ -90,6 +92,7 @@ def _plain_summary(decisions):
         "heimdall:qwen/qwen3.8-27b@low": "qwen",
         "heimdall:qwen/qwen3.8-27b": "qwen",
     }
+    MODEL_ORDER = ["gemma", "gpt-oss", "mimo", "qwen"]
 
     def _ub(k, n):
         if n == 0:
@@ -102,39 +105,75 @@ def _plain_summary(decisions):
 
     for role in ("step_a_alone", "step_a_after", "out_edge", "hook"):
         role_rows = [r for r in replay if r.get("role") == role]
-        measured = [r for r in role_rows
-                    if r.get("agreement") in ("agree", "disagree")]
-        refusals = [r for r in measured if _is_refuse(role, r.get("recorded_paid_verdict"))]
-        false_passes = [r for r in refusals if _is_pass(role, r.get("parsed_verdict"))]
-
-        n_ref = len(refusals)
-        n_fp = len(false_passes)
-        ub = _ub(n_fp, n_ref) if n_ref > 0 else 1.0
-        gap = max(0, 299 - n_ref)
-
-        # Best model (lowest disagree rate among those with >5 measured)
-        from collections import defaultdict
-        by_m = defaultdict(lambda: {"m": 0, "d": 0})
-        for r in measured:
-            be = MODEL_SHORT.get(r.get("backend", ""), "?")
-            by_m[be]["m"] += 1
-            if r["agreement"] == "disagree":
-                by_m[be]["d"] += 1
-        best, best_rate = "—", 1.0
-        for m, s in by_m.items():
-            if s["m"] > 5:
-                rate = s["d"] / s["m"]
-                if rate < best_rate:
-                    best_rate = rate
-                    best = m
-
         label = role.replace("_", " ")
-        lines.append(f"**{label}** — closest model: {best} "
-                     f"({best_rate:.0%} disagree). "
-                     f"False passes on recorded refusals: "
-                     f"{n_fp}/{n_ref} (95% upper bound {ub:.0%}). "
-                     f"{'Crosses' if gap == 0 else str(gap) + ' more refusals to reach'} "
-                     f"the 299 bar.")
+        lines.append(f"**{label}**")
+        lines.append("")
+
+        # Per model stats
+        by_m = defaultdict(lambda: {"total": 0, "measured": 0, "ref": 0,
+                                     "fp": 0, "passes": 0, "fr": 0})
+        for r in role_rows:
+            be = MODEL_SHORT.get(r.get("backend", ""), "?")
+            by_m[be]["total"] += 1
+            agr = r.get("agreement", "unmeasured")
+            if agr in ("agree", "disagree"):
+                by_m[be]["measured"] += 1
+                rec_refuse = _is_refuse(role, r.get("recorded_paid_verdict"))
+                rec_pass = _is_pass(role, r.get("recorded_paid_verdict"))
+                shadow_pass = _is_pass(role, r.get("parsed_verdict"))
+                shadow_refuse = _is_refuse(role, r.get("parsed_verdict"))
+                if rec_refuse:
+                    by_m[be]["ref"] += 1
+                    if shadow_pass:
+                        by_m[be]["fp"] += 1
+                if rec_pass:
+                    by_m[be]["passes"] += 1
+                    if shadow_refuse:
+                        by_m[be]["fr"] += 1
+
+        # Closest model: lowest FP rate on refusals among models answering
+        # >= 90% of asks. Human-labelled refusals is currently 0 for all.
+        closest = None
+        closest_fp_rate = 1.0
+        for m in MODEL_ORDER:
+            s = by_m.get(m)
+            if not s or s["total"] == 0:
+                continue
+            answer_rate = s["measured"] / s["total"]
+            if answer_rate < 0.90:
+                continue
+            fp_rate = s["fp"] / s["ref"] if s["ref"] > 0 else 0.0
+            if fp_rate < closest_fp_rate:
+                closest_fp_rate = fp_rate
+                closest = m
+
+        for m in MODEL_ORDER:
+            s = by_m.get(m)
+            if not s or s["total"] == 0:
+                continue
+            unmeas_pct = (1 - s["measured"] / s["total"]) * 100 if s["total"] > 0 else 100
+            fp_ub = _ub(s["fp"], s["ref"]) if s["ref"] > 0 else 1.0
+            tag = " **<- closest**" if m == closest else ""
+            lines.append(
+                f"- {m}: FP {s['fp']}/{s['ref']} refusals "
+                f"(upper 95% {fp_ub:.0%}), "
+                f"false-refuse {s['fr']}/{s['passes']} passes, "
+                f"unmeasured {unmeas_pct:.0f}%{tag}"
+            )
+
+        lines.append("")
+        lines.append(
+            f"Human-labelled refusals: 0 for all models. "
+            f"The 299 bar requires 0 false passes in 299 "
+            f"human-labelled refusals; "
+            f"{'no model has started' if True else ''}."
+        )
+        if closest:
+            lines.append(f"Closest: {closest} (lowest FP rate among "
+                         f"models answering >= 90% of asks).")
+        else:
+            lines.append("Closest: none meets the >= 90% answer-rate "
+                         "threshold or all models false-pass most refusals.")
         lines.append("")
 
     lines.append("**Render gates (outside text scope)** — "

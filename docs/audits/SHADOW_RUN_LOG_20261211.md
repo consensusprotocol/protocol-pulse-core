@@ -681,3 +681,14 @@ These gates run on the rendered video, not on the input text, and are outside th
 - **New deliverables committed:**
   - MIMO/GEMMA step A label sheet (22 mimo + 18 gemma disagreements, with actual text, blank human label columns)
   - Report: added one-page plain summary at top (per check: closest model, FP upper bound, gap to 299 bar, render gates)
+
+### Out-edge disagreements (new rows, worth human label)
+
+Both new Digital Asset News clips: production qwen says COMPLETE, all 3 shadow models (gemma, gpt-oss, mimo) say NOT_COMPLETE. These are exactly the refusal-side rows for the label sheet.
+
+| cut_id | words (last sentence) | production (qwen) | gemma | gpt-oss | mimo |
+|--------|----------------------|-------------------|-------|---------|------|
+| `4ef609c3c73d7d38` | "Now, a couple of things about, well, for the ETF, I know people say, well, not your keys, not your crypto, Rob. I'm changing the effect of not your keys, not your problem. I know that's not a really.." | COMPLETE | NOT_COMPLETE | NOT_COMPLETE | NOT_COMPLETE |
+| `de059f2131b94331` | "Now let's get into the part about the gamble. Because I mean, I think personally these days, if you're leaving it on one cold storage device, that's gambling. But there's some bigger gamblers out ther" | COMPLETE | NOT_COMPLETE | NOT_COMPLETE | NOT_COMPLETE |
+
+Both clips are truncated mid-word ("really.." and "out ther") — the shadow fleet is likely correct that these are not complete thoughts. These are false passes by qwen on the out-edge check.
