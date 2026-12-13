@@ -1000,3 +1000,18 @@ Since 12 Dec 23:53 ET the live pipeline uses mimo as the third vote when its two
 - **Watermark advanced:** 1797155552 → 1797176532
 - **Mimo tiebreaks:** none since 12 Dec 23:53 ET
 - **Next:** await STEP_A_CACHE.json (lock check evaluating 3 repaired cuts); tail restart due ~11:14 ET; hourly commit ~11:15 ET
+
+## Tail Status (13 Dec 2026, 10:53 ET) — screening complete
+
+- **Screening COMPLETE at 10:52 ET:** 2 PASS, 7 FAIL, spent $0.27 — bank now 32 banked (6 openers, 32 supports, 10 channels)
+  - PASS: BTC Magazine 6ce791ce (banked), Scott Melker f275301b (banked, repaired cut from 5733e51b)
+  - FAIL: BTC Magazine 6a734ce8 (word boundary), Scott Melker 5733e51b (word boundary), Scott Melker 29179af4 (word boundary), Scott Melker 9ab5317f (word boundary), BTC Magazine ccb2ab3a (repaired, exclusion: "imperative"), + 2 more
+  - 3 cuts repaired via CHANGE 3 (extend boundaries): ccb2ab3a, 72d2375c, f275301b
+- **Caches now complete:** OUT_EDGE_CACHE.json (104KB), HOOK_CACHE.json (1.3KB), STEP_A_CACHE.json (1.9KB), VISUAL_CACHE.json (245KB), M1_RECORD.json (30KB)
+- **Tail ingested total:** +8 rows (1844→1852): 3 out_edge, 3 hook, 2 step_a_alone; all from_caches, all unmeasured
+- **step_a_alone ccb2ab3a:** grok-4 and gemini both say own_sincere ("spend dollars, save in Bitcoin/gold") — excluded as imperative; no mimo tiebreak
+- **Tail restarted:** PID 2392112 expired after 60 cycles; new PID 2785354 started 10:53 ET
+- **Decisions:** 1852 rows, **Budget:** 748/2000 (1252 remaining)
+- **Watermark:** 1797177127
+- **Mimo tiebreaks:** none since 12 Dec 23:53 ET
+- **Next:** banker pass 3 expected ~11:08 ET; continue polling; next hourly commit ~11:53 ET
