@@ -964,3 +964,16 @@ Since 12 Dec 23:53 ET the live pipeline uses mimo as the third vote when its two
 - **Decisions:** 1844 rows, **Budget:** 748/2000 (1252 remaining)
 - **Mimo tiebreaks:** no new cases since 12 Dec 23:53 ET
 - **Waiting for:** banker pass 13 to complete; new screen folders from Scott Melker moments
+
+## Tail Status (13 Dec 2026, 09:44 ET)
+
+- **Tail loop:** PID 2392112 alive at 29m, cycle ~15 of 60 (expires ~11:14 ET)
+- **Banker passes:** 13 complete; pass 14 at 09:31 ET in progress
+- **Pool growth:** pass 14 pool has 1304 rows, 510 moments (+15), 2808 cuts (+99) — Scott Melker video's 15 moments now in pool as 99 cuts
+- **Crop blocker:** all 99 new cuts have failed crops (981 total crop failures, up from 882); bank_select finds 0 candidates from 1 new video
+- **Screen folders:** no new screen_* since 04:52 ET; until crops succeed, no screening → no new caches → nothing to shadow
+- **Pipeline:** `go=false` since 04:52 ET; LAST_TICK at 09:35 ET still refused (1 lineup, preseal REFERENT_OUTSIDE)
+- **Decisions:** 1844 rows, **Budget:** 748/2000 (1252 remaining)
+- **Watch receipts:** 99 today (mining stalled since ~09:19 ET)
+- **Mimo tiebreaks:** none since 12 Dec 23:53 ET
+- **Next:** continue polling; waiting for crop retries on Scott Melker cuts
