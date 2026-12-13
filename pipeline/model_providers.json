@@ -273,6 +273,38 @@
    "temperature": 0,
    "family": "gork",
    "base_url": "https://api-staging.heimdallm.com/api/v1"
+  },
+  "heimdall:meta-models/muse-spark-open-816b-a42b": {
+   "vendor": "heimdall",
+   "model": "meta-models/muse-spark-open-816b-a42b",
+   "price_usd_per_1m": [0, 0],
+   "temperature": 0,
+   "family": "muse",
+   "base_url": "https://api-staging.heimdallm.com/api/v1"
+  },
+  "heimdall:ornith-ai/ornith-1.5-35b-a3b": {
+   "vendor": "heimdall",
+   "model": "ornith-ai/ornith-1.5-35b-a3b",
+   "price_usd_per_1m": [0, 0],
+   "temperature": 0,
+   "family": "ornith",
+   "base_url": "https://api-staging.heimdallm.com/api/v1"
+  },
+  "heimdall:qwen/qwen4-35b-a3b": {
+   "vendor": "heimdall",
+   "model": "qwen/qwen4-35b-a3b",
+   "price_usd_per_1m": [0, 0],
+   "temperature": 0,
+   "family": "qwen",
+   "base_url": "https://api-staging.heimdallm.com/api/v1"
+  },
+  "heimdall:ricursiveai/ripple-65b-preview": {
+   "vendor": "heimdall",
+   "model": "ricursiveai/ripple-65b-preview",
+   "price_usd_per_1m": [0, 0],
+   "temperature": 0,
+   "family": "ripple",
+   "base_url": "https://api-staging.heimdallm.com/api/v1"
   }
  },
  "roles": {
