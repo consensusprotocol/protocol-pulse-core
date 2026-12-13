@@ -1185,3 +1185,28 @@ Since 12 Dec 23:53 ET the live pipeline uses mimo as the third vote when its two
 ### Tail & budget
 - **Tail PID 3409651** alive (1h20m) | **Budget:** ~1,288 calls | **Decisions:** 1,938
 - **Labels:** 66 step_a, 61 hook, **59 out_edge** — all model-labelled (Claude). Human-labelled: 0.
+
+## Status (13 Dec 2026, 15:08 ET) — muse-spark BEATS PAID on out-edge, thinking model fix
+
+### Out-edge: muse-spark 91.2% vs paid 83.1%
+- **Muse-spark: 52/57 correct (91.2%, CI [81%, 97%])**
+- **Paid (qwen3.8-27b@low): 49/59 correct (83.1%, CI [71%, 92%])**
+- Sensitivity: muse-spark 69.2% (9/13) vs paid 46.7% (7/15) — catches 2 more NOT_COMPLETE
+- False passes: muse-spark **4** vs paid **8** — half the dangerous errors
+- Fisher p = 0.27 (not significant at α=0.05, but direction consistent on all metrics)
+
+### Thinking model fix (critical discovery)
+- Muse-spark is a "thinking" model: `content: null`, answer in `reasoning` field
+- Initial 78% (7/9) screen result was on BROKEN extractor (empty content = all wrong)
+- **Fix:** `reasoning.effort: "low"` + `max_completion_tokens: 2000` → model puts JSON in `content`
+- Provider updated: reads `reasoning` field as fallback when `content` is null
+- model_providers.json updated: muse-spark spec has `reasoning` and `min_out` fields
+
+### FLIP_OUT_EDGE.md proposal written
+- Recommendation: candidate for main chat's decision
+- Muse-spark beats paid on accuracy, sensitivity, and false pass rate
+- All labels model-labelled. Human-labelled: 0.
+
+### Tail & budget
+- **Tail PID 3409651** alive (1h44m) | **Budget:** ~1,321 calls | **Decisions:** 1,938
+- **Labels:** 66 step_a, 61 hook, **59 out_edge** — all model-labelled (Claude). Human-labelled: 0.

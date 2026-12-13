@@ -279,6 +279,8 @@
    "model": "meta-models/muse-spark-open-816b-a42b",
    "price_usd_per_1m": [0, 0],
    "temperature": 0,
+   "reasoning": {"effort": "low"},
+   "min_out": 2000,
    "family": "muse",
    "base_url": "https://api-staging.heimdallm.com/api/v1"
   },

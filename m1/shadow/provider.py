@@ -261,9 +261,13 @@ class ShadowProvider:
         if not key:
             return "", {}, 0, "http_401"
 
+        has_reasoning = isinstance(spec.get("reasoning"), dict)
+        # Thinking models need max_completion_tokens (covers reasoning + content)
+        tok_key = "max_completion_tokens" if has_reasoning else "max_tokens"
+        tok_val = max(max_tokens, int(spec.get("min_out", max_tokens)))
         body = {
             "model": spec["model"],
-            "max_tokens": max_tokens,
+            tok_key: tok_val,
             "seed": seed,
             "temperature": spec.get("temperature", 0),
             "messages": [{"role": "user", "content": prompt}],
@@ -272,7 +276,7 @@ class ShadowProvider:
             body["messages"].insert(
                 0, {"role": "system", "content": system}
             )
-        if isinstance(spec.get("reasoning"), dict):
+        if has_reasoning:
             body["reasoning"] = dict(spec["reasoning"])
 
         self._sem.acquire()
@@ -296,7 +300,15 @@ class ShadowProvider:
                 "out": int(u.get("completion_tokens") or 0),
             }
             try:
-                text = j["choices"][0]["message"].get("content") or ""
+                msg = j["choices"][0]["message"]
+                text = msg.get("content") or ""
+                # Thinking models: content is null, answer is in reasoning
+                if not text.strip():
+                    for field in ("reasoning", "reasoning_content"):
+                        raw_reasoning = msg.get(field) or ""
+                        if raw_reasoning and "{" in raw_reasoning:
+                            text = raw_reasoning
+                            break
             except (KeyError, IndexError, TypeError):
                 text = ""
 
