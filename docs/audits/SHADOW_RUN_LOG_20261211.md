@@ -977,3 +977,14 @@ Since 12 Dec 23:53 ET the live pipeline uses mimo as the third vote when its two
 - **Watch receipts:** 99 today (mining stalled since ~09:19 ET)
 - **Mimo tiebreaks:** none since 12 Dec 23:53 ET
 - **Next:** continue polling; waiting for crop retries on Scott Melker cuts
+
+## Tail Status (13 Dec 2026, 10:12 ET)
+
+- **Tail loop:** PID 2392112 alive at 57m, cycle ~28 of 60 (expires ~11:14 ET)
+- **Banker:** restarted on cb4257d2a at 09:50 ET (improved outcome reporting); pass 1 at 10:02 ET: 1 new video in pool, 104 cuts crop-failed, $0.00
+- **Crop blocker persists:** all Scott Melker cuts still crop-failed (104 total); no crop process running; banker cannot screen new openers
+- **Screen folders:** no new screen_* since 04:52 ET; watermark stuck at 1797155552
+- **Pipeline:** `go=false`; preseal REFUSED (clip_02 REFERENT_OUTSIDE via grok-4); day bank budget spent ($3.12 of $2.90)
+- **Decisions:** 1844 rows, **Budget:** 748/2000 (1252 remaining)
+- **Mimo tiebreaks:** none since 12 Dec 23:53 ET
+- **Next:** banker pass 2 expected ~10:22 ET; continue polling; tail restart due ~11:14 ET
