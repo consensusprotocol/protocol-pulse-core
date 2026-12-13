@@ -79,11 +79,25 @@ def find_cache_context(cut_id):
     return None
 
 
-def build_simple_prompt(text, cut_id, channel):
+TWO_STEP_INSERT = """
+FIRST, for each excerpt, write:
+- "condition_scan": copy the exact words that set any condition the main claim depends on
+  (e.g., "if X then Y" means Y is conditional; "once X" means what follows is conditional;
+  "as long as" means what follows is conditional). If no condition words exist, write "none".
+- "assertion_scan": copy the exact words of the main claim (what the speaker asserts).
+THEN answer the remaining fields. When deciding "view":
+- If condition_scan is NOT "none", the view is "conditional" unless the condition is
+  INSIDE the selected words AND already resolved (the speaker states it as fact elsewhere
+  in the same selection).
+"""
+
+
+def build_simple_prompt(text, cut_id, channel, two_step=False):
     """Build a simplified step_a prompt (few-shot style).
 
     Uses the same approach as the production prompt but without
     title/published/show_date which aren't available in the dataset.
+    If two_step=True, adds condition_scan/assertion_scan before the view field.
     """
     import context_integrity as CI
 
@@ -91,7 +105,14 @@ def build_simple_prompt(text, cut_id, channel):
     ex = (f'<excerpt label="{cut_id}" channel="{channel}" '
           f'video_title="" published="unknown" show_date="unknown">'
           f'{text}</excerpt>')
-    return CI.STEP_A.format(excerpts=ex)
+    prompt = CI.STEP_A.format(excerpts=ex)
+    if two_step:
+        # Insert the two-step instructions before "For each excerpt answer:"
+        prompt = prompt.replace(
+            "For each excerpt answer:",
+            TWO_STEP_INSERT + "\nFor each excerpt answer:"
+        )
+    return prompt
 
 
 def parse_step_a(raw_text, cut_id):
@@ -132,20 +153,22 @@ def parse_step_a(raw_text, cut_id):
     return view, answer, "ok"
 
 
-def run_test(seed=7, dry_run=False):
+def run_test(seed=7, dry_run=False, two_step=False):
     """Run diffusiongemma on all 46 held-out items."""
     items = load_held_out()
     passes = [i for i in items if i["label"] == "own_sincere"]
     refuses = [i for i in items if i["label"] != "own_sincere"]
 
-    print(f"Testing {len(items)} held-out items on {BACKEND}")
+    mode = "two-step" if two_step else "standard"
+    print(f"Testing {len(items)} held-out items on {BACKEND} ({mode})")
     print(f"  Passes: {len(passes)}, Refuses: {len(refuses)}")
     print(f"  Seed: {seed}")
     print(f"  Budget needed: {len(items)} calls")
 
     if dry_run:
         for item in refuses + passes:
-            prompt = build_simple_prompt(item["text"], item["cut_id"], item["channel"])
+            prompt = build_simple_prompt(item["text"], item["cut_id"], item["channel"],
+                                         two_step=two_step)
             tag = "REFUSE" if item["label"] != "own_sincere" else "PASS"
             print(f"  {tag} {item['cut_id'][:20]} {item['label']:15s} prompt={len(prompt)}ch")
         return
@@ -172,7 +195,8 @@ def run_test(seed=7, dry_run=False):
         cut_id = item["cut_id"]
         label = item["label"]
         is_pass = label == "own_sincere"
-        prompt = build_simple_prompt(item["text"], cut_id, item["channel"])
+        prompt = build_simple_prompt(item["text"], cut_id, item["channel"],
+                                     two_step=two_step)
 
         try:
             raw, usage, latency_s, status = provider.call(
@@ -243,6 +267,7 @@ def run_test(seed=7, dry_run=False):
     output = {
         "backend": BACKEND,
         "seed": seed,
+        "two_step": two_step,
         "tested": tested,
         "total": len(items),
         "wrong_passes": wrong_passes,
@@ -257,7 +282,8 @@ def run_test(seed=7, dry_run=False):
             if pass_tested else None,
         "results": results,
     }
-    outpath = os.path.join(SHADOW_OUT, "step_a_held_out_full_test.json")
+    suffix = "_twostep" if two_step else ""
+    outpath = os.path.join(SHADOW_OUT, f"step_a_held_out_full_test{suffix}.json")
     with open(outpath, "w") as f:
         json.dump(output, f, indent=1, default=str)
     print(f"\nSaved to {outpath}")
@@ -267,5 +293,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--seed", type=int, default=7)
+    parser.add_argument("--two-step", action="store_true",
+                        help="Use two-step prompt with condition_scan/assertion_scan")
     args = parser.parse_args()
-    run_test(seed=args.seed, dry_run=args.dry_run)
+    run_test(seed=args.seed, dry_run=args.dry_run, two_step=args.two_step)
