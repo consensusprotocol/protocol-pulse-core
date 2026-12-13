@@ -853,3 +853,25 @@ Notable:
 - Gemma malformed on out_edge + step_a but works on hooks (3/4).
 - **Budget:** 60/2000 D20261213 (1940 remaining)
 - **Decisions total:** 1898 rows
+
+**+ Cycle 6 (03:22 ET): `4df8855e` (Anthony Pompliano) — 8 more calls:**
+
+| role | recorded | gemma | gpt-oss | mimo | qwen |
+|------|----------|-------|---------|------|------|
+| hook | FAIL (s2) | FAIL s2/a2 (agree) | FAIL s2/a2 (agree) | PASS s3/a3 (disagree) | malformed |
+| step_a | ad_read | malformed | own_sincere (disagree) | own_sincere (disagree) | own_sincere (disagree) |
+
+- "Cheap power lets you convert electricity into Bitcoin at a discount to spot" — grok calls it "ad_read", all 3 Heimdall models say "own_sincere". Second grok step_a over-detection (after a59ea09d "reading_aloud").
+
+## Tail Status (13 Dec 2026, 03:45 ET)
+
+- **Tail loop:** PID 2785947 alive at 34m, cycle 16/60 (expires ~05:11 ET)
+- **Pipeline:** auto.py serve running, `go=false` at 03:32 ET — still can't form a lineup
+- **Shadow session totals:** 44 Heimdall calls (12+24+8) on 11 refusals across 3 roles
+- **Notable disagreements found this session:**
+  - `62de0b70` hook: 3/3 Heimdall say PASS, grok says FAIL (false negative)
+  - `a59ea09d` step_a: 3/3 say own_sincere, grok says reading_aloud
+  - `4df8855e` step_a: 3/3 say own_sincere, grok says ad_read
+  - `86fa03f1` hook: mimo PASS vs gpt-oss FAIL (split)
+- **Decisions total:** 1909 rows
+- **Budget:** 68/2000 D20261213 (1932 remaining)
