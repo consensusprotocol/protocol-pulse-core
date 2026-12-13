@@ -1073,3 +1073,14 @@ Since 12 Dec 23:53 ET the live pipeline uses mimo as the third vote when its two
 - **Budget:** 995 calls today (cap lifted per 12:55 ET order)
 - **Tail PID 3122219** alive, inline shadow ON, no new rows since 12:29 ET
 - **Next:** Test mimo with FULL production prompt on held-out; increase concurrency for throughput; build flip proposal for hooks if local gemma3 holds
+
+## Status (13 Dec 2026, 13:20 ET) — full production prompt test, critical insight
+
+- **Full production prompt test (step_a held-out 22):** mimo 18%, gpt-oss 18% — massive None rate from parsing failures
+  - **Root cause:** Production prompt needs full transcript context (before/after `<selected>` words). With clip text alone, models can't fill the complex JSON structure (referents, conditions, retraction).
+  - **The 70% from earlier data was with real production contexts.** Without context, all models crash.
+  - **Simplified prompts (59%) are actually the right path** — they produce parseable output.
+- **New screen:** screen_20261213T175004Z appeared ~13:00 ET. Tail ingested +2 step_a_alone (ee706ac0, own_sincere). No refusals → no inline shadow fired. Decisions: 1924.
+- **GPU1:** gemma3:27b still loaded (21.5 GB), active during hook testing
+- **Budget:** 1039 calls (cap lifted)
+- **Tail PID 3122219** alive at 38 min, inline shadow ON
