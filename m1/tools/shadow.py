@@ -6,6 +6,9 @@ Usage:
     python3 m1/tools/shadow.py report
     python3 m1/tools/shadow.py probe [--backend NAME]
     python3 m1/tools/shadow.py status
+
+Status 18:21 ET 13 Dec 2026: P1 panel test budget-blocked (1980/2000); 1 wrong pass
+confirmed (diffusiongemma on conditional 19f25a5bc16ba8947298); moving to P2 hook.
 """
 import argparse
 import json
