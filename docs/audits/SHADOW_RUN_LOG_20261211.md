@@ -954,3 +954,13 @@ Since 12 Dec 23:53 ET the live pipeline uses mimo as the third vote when its two
 
 | cut_id | paid_1 (grok) | paid_2 (other) | mimo vote | result |
 |---|---|---|---|---|
+
+## Tail Status (13 Dec 2026, 09:13 ET)
+
+- **Tail loop:** PID 2392112 restarted (prior PID 2332587 finished 60 cycles at watermark 1797155552)
+- **Banker:** pass 13 at 09:11 ET still running (pool_now.py in progress); pass 12 at 09:04 ET: 0 new-video candidates, $0.00; only lineup REFUSED at preseal (clip_02 REFERENT_OUTSIDE via grok-4)
+- **Screen folders:** no new screen_* since 04:52 ET; Scott Melker moments not yet screened
+- **Pipeline:** `go=false` since 04:52 ET; 1 lineup refused, 0 launched
+- **Decisions:** 1844 rows, **Budget:** 748/2000 (1252 remaining)
+- **Mimo tiebreaks:** no new cases since 12 Dec 23:53 ET
+- **Waiting for:** banker pass 13 to complete; new screen folders from Scott Melker moments
