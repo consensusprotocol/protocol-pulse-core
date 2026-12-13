@@ -875,3 +875,13 @@ Notable:
   - `86fa03f1` hook: mimo PASS vs gpt-oss FAIL (split)
 - **Decisions total:** 1909 rows
 - **Budget:** 68/2000 D20261213 (1932 remaining)
+
+## Tail Status (13 Dec 2026, 04:34 ET)
+
+- **Tail loop:** PID 2785947 alive at 1h24m, cycle 41/60 (expires ~05:11 ET)
+- **Pipeline:** auto.py serve still `go=false` at 04:30 ET, BUT preseal activity heavy — preseal 0-11 (first round), then preseal 0-3 (second round); many step_a_after rows flowing
+- **Preseal shadowing:** `00c4d976` step_a_after conditional (gpt-oss+mimo agree, gemma+qwen malformed) + hook FAIL (3/3 agree)
+- **New from_caches since 03:45 ET:** ~36 rows (mostly step_a_after own_sincere from preseal iterations); 1 new step_a_after refusal (`00c4d976` conditional) already shadowed
+- **19f25a5b step_a_after:** appears as both conditional (earlier ingestion) and own_sincere (latest preseal iterations) — unstable across iterations
+- **Decisions total:** 1950 rows
+- **Budget:** 76/2000 D20261213 (1924 remaining)
