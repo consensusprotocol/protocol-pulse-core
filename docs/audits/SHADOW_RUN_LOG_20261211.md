@@ -940,3 +940,17 @@ Report at `/home/ultron/pp_shadow_out/reports/SHADOW_20261213.md` matches the cl
 - **Decisions total:** 1844 rows (cleaned)
 - **Budget:** 748/2000 D20261213 (1252 remaining); 672 of 748 were batch waste
 - **Next:** Resume 5-min tail polling. No refusal re-replays until PBX orders. Future batch work must use `step_a_shadow.py` and canonical infrastructure only
+
+## Tail Status (13 Dec 2026, 09:08 ET)
+
+- **Tail loop:** PID 2332587 alive at 12m (restarted 08:54 ET, expires ~10:54 ET)
+- **Pipeline:** idle 04:52-09:03 ET; Scott Melker video (pub 09:00 ET) mined at 09:03 ET with 40 moments; banker openers + hook imminent
+- **Decisions:** 1844 rows, **Budget:** 748/2000 (1252 remaining)
+- **Standing order (09:08 ET):** shadow every new step_a/out_edge/hook row in-cycle; gemma+gpt-oss only during live episode (no qwen); record mimo tiebreaks
+
+## Mimo as Tiebreak, Live
+
+Since 12 Dec 23:53 ET the live pipeline uses mimo as the third vote when its two paid families disagree on step A. Each case below records the cut, the two paid answers, and mimo's deciding vote.
+
+| cut_id | paid_1 (grok) | paid_2 (other) | mimo vote | result |
+|---|---|---|---|---|
