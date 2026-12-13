@@ -764,4 +764,22 @@ Heard-word step_a entries (from production re-asks):
   - `67874df6` attributed: "Even if the curve that Bitcoin uses is broken..."
   - `993f6899` attributed: "Analysts say a Bitcoin OG miner moved $879 million..."
 - **Budget:** 1374/2000 (626 remaining), 0 Heimdall calls made — refusal shadow deferred to next session
-- **Build 220 review:** corrected to show SPLIT 4/9 for `6a88cc67`; 54 banked-opener 3-ask rows backfilled to decisions.jsonl (573afa41a)
+- **Build 220 review:** corrected to show SPLIT 4/9 for `6a88cc67`; 54+15 banked-opener 3-ask rows backfilled to decisions.jsonl (mimo added)
+
+## Tail Status (13 Dec 2026, 01:55 ET)
+
+- **Tail loop:** PID 1936397 (restarted at 01:36 ET after 766446 expired), watermark 1797144621
+- **New rows:** 15 total from_caches since 01:24 ET (screen_20261213T055101Z updated at 01:32 ET, screen_20261213T064952Z at 01:50 ET); 9 at cycles 46-47, 4 at cycle 51, 2 at cycle 32
+- **Mimo 3-ask backfill:** 15 rows added (5 openers x 3 seeds, all own_sincere agree; 007c7c9f deferred — no mimo data)
+- **Shadow calls (12):** step_a refusals shadowed on gemma/gpt-oss/mimo:
+
+| cut | production verdict | gemma | gpt-oss | mimo | notes |
+|-----|-------------------|-------|---------|------|-------|
+| `08f43452` | conditional (gemini) / own_sincere (grok) | malformed | malformed | conditional (agree) | "If you are worried about quantum computers..." — family split in production |
+| `4530b5eb` | conditional (grok) | malformed | malformed | conditional (agree) | "If the Bitcoin community needs to call out FUD..." |
+| `67874df6` | attributed (grok) | malformed | conditional (disagree) | conditional (disagree) | "Even if the curve that Bitcoin uses is broken..." — gpt-oss+mimo see conditional, grok sees attributed; both are refusal views |
+| `993f6899` | attributed (grok) | malformed | attributed (agree) | attributed (agree) | "Analysts say a Bitcoin OG miner moved $879 million..." — clear attribution |
+
+- Gemma returned malformed on all 4 (prompt format issue — needs investigation)
+- gpt-oss+mimo agree on 993f6899 (attributed) and 4530b5eb (conditional); disagree on 67874df6's view category (conditional vs attributed — both are refusals, not passes)
+- **Budget:** 24/400 D20261213 (376 remaining)
