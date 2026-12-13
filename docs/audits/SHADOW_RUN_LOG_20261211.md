@@ -830,3 +830,26 @@ PBX order (02:47 ET): shadow recorded refusals of ANY role (out_edge NOT_COMPLET
 - Gemma malformed on 2/3, qwen malformed on all 3 hooks (hook prompt format issue — both models struggle with the JSON schema)
 - **Budget:** 36/2000 D20261213 (1964 remaining)
 - **Code fix:** `m1/shadow/provider.py` default budget changed 400→2000 in `_load_state()`, `ShadowProvider.__init__()`, and day-roll reset; 2 new tests added
+
+## Shadow Calls (13 Dec 2026, 03:21 ET) — in-cycle shadowing, 6 refusals
+
+Tail PID 2785947 (restarted at 03:11 ET). Cycles 4-5 brought 11 new rows including 6 refusals — shadowed immediately per standing order.
+
+**24 Heimdall calls** on 6 refusals (4 backends each):
+
+| cut | role | recorded | gemma | gpt-oss | mimo | qwen |
+|-----|------|----------|-------|---------|------|------|
+| `88001dfe` | out_edge | NOT_COMPLETE | malformed | NOT_COMPLETE (agree) | NOT_COMPLETE (agree) | malformed |
+| `62de0b70` | hook | FAIL (s2) | PASS s3/a5 (disagree) | PASS s3/a4 (disagree) | PASS s3/a4 (disagree) | malformed |
+| `a59ea09d` | hook | FAIL (s2) | FAIL s2/a5 (agree) | FAIL s2/a3 (agree) | PASS s3/a4 (disagree) | malformed |
+| `a59ea09d` | step_a | reading_aloud | malformed | own_sincere (disagree) | own_sincere (disagree) | own_sincere (disagree) |
+| `f825d5f1` | hook | FAIL (s2) | FAIL s2/a2 (agree) | FAIL s2/a2 (agree) | FAIL s3/a2 (agree) | malformed |
+| `e2b5ebe2` | hook | FAIL (s1) | FAIL s1/a1 (agree) | FAIL s2/a2 (agree) | FAIL s2/a3 (agree) | malformed |
+
+Notable:
+- **62de0b70 hook DISAGREE 3/3**: "If you hand over your seed phrase..." — all 3 measured models say PASS (scroll-stopper), grok alone says FAIL. Strong false negative signal.
+- **a59ea09d step_a DISAGREE 3/3**: "Ledger wallet generates..." — grok says "reading_aloud", all 3 Heimdall models say "own_sincere". Grok may be over-detecting product descriptions as readings.
+- Qwen malformed on ALL hooks (4/4) — hook JSON prompt format confirmed broken for qwen; needs investigation.
+- Gemma malformed on out_edge + step_a but works on hooks (3/4).
+- **Budget:** 60/2000 D20261213 (1940 remaining)
+- **Decisions total:** 1898 rows
