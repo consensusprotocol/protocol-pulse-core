@@ -783,3 +783,31 @@ Heard-word step_a entries (from production re-asks):
 - Gemma returned malformed on all 4 (prompt format issue — needs investigation)
 - gpt-oss+mimo agree on 993f6899 (attributed) and 4530b5eb (conditional); disagree on 67874df6's view category (conditional vs attributed — both are refusals, not passes)
 - **Budget:** 24/400 D20261213 (376 remaining)
+
+## Tail Status (13 Dec 2026, 02:06 ET)
+
+- **Tail loop:** PID 1936397 alive at 30m, cycle 14/60 (expires ~03:36 ET)
+- **Watermark:** 1797145541 (advanced from 1797144621)
+- **New rows since 01:55 ET:** 3 (cycles 12–13):
+  - `c084844172e1~heard` out_edge COMPLETE (qwen@low) — "It's a Saturday afternoon you get to keep"
+  - `86fa03f171b2` out_edge COMPLETE (qwen@low) — "if you're leaving it on one cold storage device, that's gambling"
+  - `86fa03f171b2` hook FAIL rating 2/5 (grok) — "assumes prior context with 'now lets get into'"
+- **Step_a status:** screen_20261213T064952Z has no STEP_A_CACHE yet — pipeline hasn't reached step_a for these cuts; will shadow refusals when they appear
+- **Pipeline:** idle, no run lock, no banker log
+- **Decisions total:** 1843 rows (422 out_edge, 805 step_a_alone, 341 hook, 275 step_a_after)
+- **Budget:** 24/400 D20261213 (376 remaining, no calls this cycle)
+
+## Tail Status (13 Dec 2026, 02:41 ET)
+
+- **Tail loop:** PID 1936397 alive at 1h05m, cycle 32/60 (expires ~03:36 ET)
+- **Watermark:** advancing with each scan (3 screen folders scanned since 02:06 ET)
+- **New rows since 02:06 ET:** 6 total:
+  - Cycle 17: `c084844172e1~heard` hook PASS rating 3/5 (grok) — "first seconds too cryptic to halt scroll"
+  - Cycle 18: `c084844172e1~heard` step_a own_sincere x2 (grok + gemini) — both agree, PASS
+  - Cycle 31: `71fd6aee` out_edge NOT_COMPLETE (qwen@low)
+  - Cycle 32: `308ffda9` out_edge COMPLETE (qwen@low), hook FAIL rating 2 (grok)
+- **Screen folders scanned:** screen_20261213T070850Z (02:08 ET, rescue pass, 2 PASS), screen_20261213T072815Z (02:28 ET, 8 candidates)
+- **Pipeline:** auto.py serve running (PID 1505003), `go=false` — "no complete bank line-up" (27 banked, 5 openers, but can't form a lineup); banker continuing passes
+- **Shadow calls:** 0 this period — no step_a refusals in new rows (all out_edge/hook)
+- **Decisions total:** 1849 rows
+- **Budget:** 24/400 D20261213 (376 remaining, no calls this cycle)
