@@ -350,16 +350,211 @@ def cmd_status(args):
             print(f"\nKEY_401.flag: {f.read().strip()}")
 
 
+def _is_refusal(row):
+    """Return True if this ingested row is a refusal worth shadowing."""
+    role = row.get("role", "")
+    verdict = row.get("parsed_verdict")
+    if role == "hook" and verdict == "FAIL":
+        return True
+    if role == "out_edge" and verdict == "NOT_COMPLETE":
+        return True
+    if role in ("step_a_alone", "step_a_after"):
+        view = row.get("step_a_view", "")
+        if view and view != "own_sincere":
+            return True
+    return False
+
+
+def _shadow_refusals_inline(refusals, provider, backends):
+    """Shadow a list of ingested refusal rows with Heimdall models.
+
+    For each refusal, calls each backend and writes a shadow decision.
+    Returns (calls_made, agree, disagree, unmeasured).
+    """
+    import hashlib as _hashlib
+    from m1.shadow.decisions import write_decision, attempt_id, _now_et, AGREE, DISAGREE, UNMEASURED
+    from m1.shadow.provider import ShadowBudgetExhausted, ShadowPaidCallRefused
+
+    calls = 0
+    agree_n = 0
+    disagree_n = 0
+    unmeasured_n = 0
+
+    for row in refusals:
+        role = row.get("role", "")
+        cut_id = row.get("cut_id", "?")
+        recorded_verdict = row.get("parsed_verdict")
+
+        # Build prompt based on role
+        if role == "hook":
+            from m1.tools.hook_shadow import _build_hook_prompt, _parse_hook_answer, _clears_floor
+            text = row.get("heard_words", "")
+            if text == "(from_cache)":
+                # Try to get text from M1_RECORD
+                text = _get_hook_text(cut_id)
+            if not text or text == "(from_cache)":
+                continue
+            prompt = _build_hook_prompt(text, cut_id)
+        elif role == "out_edge":
+            # Build out_edge prompt from cache data
+            cache_why = row.get("cache_why", "")
+            cache_next = row.get("cache_next", [])
+            text = row.get("heard_words", "")
+            if text == "(from_cache)":
+                text = _get_out_edge_text(cut_id)
+            if not text or text == "(from_cache)":
+                continue
+            after = "\n".join(f"[{i}] {s}" for i, s in enumerate(cache_next)) if cache_next else "(none)"
+            prompt = OUT_EDGE_PROMPT.format(
+                before="(context not available — the clip's source transcript before it)",
+                clip=text,
+                after=after,
+            )
+        else:
+            # step_a — skip inline, too complex to reconstruct
+            continue
+
+        for backend in backends:
+            try:
+                raw, usage, latency_s, status = provider.call(
+                    backend, prompt, max_tokens=500, seed=7, timeout=120,
+                )
+            except ShadowBudgetExhausted:
+                return calls, agree_n, disagree_n, unmeasured_n
+            except ShadowPaidCallRefused:
+                return calls, agree_n, disagree_n, unmeasured_n
+            except Exception:
+                unmeasured_n += 1
+                calls += 1
+                continue
+
+            # Parse and compute agreement
+            if role == "hook":
+                scores = _parse_hook_answer(raw, cut_id)
+                if scores:
+                    clears = _clears_floor(scores)
+                    shadow_verdict = "PASS" if clears else "FAIL"
+                    parse_status = "ok"
+                    agreement = AGREE if shadow_verdict == recorded_verdict else DISAGREE
+                else:
+                    shadow_verdict = None
+                    parse_status = "empty" if not raw else "malformed"
+                    agreement = UNMEASURED
+                raw_for_row = json.dumps(scores, default=str)[:2000] if scores else (raw or "")[:2000]
+            elif role == "out_edge":
+                shadow_verdict, parse_status = _parse_out_edge_answer(raw)
+                if parse_status == "ok":
+                    agreement = AGREE if shadow_verdict == recorded_verdict else DISAGREE
+                else:
+                    agreement = UNMEASURED
+                raw_for_row = (raw or "")[:2000]
+            else:
+                continue
+
+            did = _hashlib.sha256(
+                f"{role}:{cut_id}:{backend}:tail_shadow".encode()
+            ).hexdigest()
+            d = {
+                "decision_id": did,
+                "attempt_id": attempt_id(),
+                "ts_et": _now_et(),
+                "role": role,
+                "prompt_version": f"tail_shadow_{role}",
+                "heard_words": text[:200],
+                "predecessor_text": None,
+                "policy_version": "consensus-20261213",
+                "show_date": "",
+                "cut_id": cut_id,
+                "backend": backend,
+                "model_revision": None,
+                "raw_answer": raw_for_row,
+                "parsed_verdict": shadow_verdict,
+                "parse_status": parse_status,
+                "latency_ms": latency_s * 1000,
+                "recorded_paid_verdict": recorded_verdict,
+                "agreement": agreement,
+                "reconstructed": True,
+                "source": "tail_shadow",
+                "exact": False,
+            }
+            write_decision(d)
+            calls += 1
+
+            if agreement == AGREE:
+                agree_n += 1
+            elif agreement == DISAGREE:
+                disagree_n += 1
+            else:
+                unmeasured_n += 1
+
+            time.sleep(0.5)
+
+    return calls, agree_n, disagree_n, unmeasured_n
+
+
+def _get_hook_text(cut_id):
+    """Try to get hook text from M1_RECORD files."""
+    import glob as _glob
+    base = cut_id.split("~")[0]
+    for rf in sorted(_glob.glob("/home/ultron/pp_m1_out/screen_*/M1_RECORD.json"), reverse=True):
+        try:
+            with open(rf) as f:
+                data = json.load(f)
+        except (OSError, ValueError):
+            continue
+        cands = data.get("run", {}).get("candidates", data.get("candidates", {}))
+        for ck, cv in cands.items():
+            mid = cv.get("moment_id", "") or cv.get("spec", {}).get("moment_id", "")
+            if mid == base or mid == cut_id:
+                return cv.get("text", "") or cv.get("spec", {}).get("text", "")
+    return ""
+
+
+def _get_out_edge_text(cut_id):
+    """Try to get out_edge cut text from pool.json."""
+    base = cut_id.split("~")[0]
+    passes_dir = "/home/ultron/pp_m1_out/bank/passes"
+    if not os.path.isdir(passes_dir):
+        return ""
+    for d in sorted(os.listdir(passes_dir), reverse=True):
+        p = os.path.join(passes_dir, d, "pool.json")
+        if not os.path.exists(p):
+            continue
+        try:
+            with open(p) as f:
+                pool = json.load(f)
+        except (OSError, ValueError):
+            continue
+        for c in pool.get("cuts", []):
+            if isinstance(c, dict) and (c.get("id") == base or c.get("id") == cut_id):
+                return c.get("text", "")
+    return ""
+
+
 def cmd_tail(args):
-    """Tail screen folders for new cache entries, ingest and regenerate."""
+    """Tail screen folders for new cache entries, ingest, shadow refusals, and regenerate."""
     from m1.shadow.cache_ingest import (
         ingest_all, load_watermark, save_watermark,
     )
     from m1.shadow.report import generate_report
+    from m1.shadow.provider import ShadowProvider
 
     wm = load_watermark()
     print(f"Starting tail from watermark {wm:.0f}")
     print(f"Polling every {args.interval}s, max {args.cycles} cycles")
+    print(f"Inline shadow: ON (refusals get gemma/gpt-oss/mimo in same cycle)")
+
+    # Set up provider and backends for inline shadow
+    provider = ShadowProvider(budget=2000)
+    all_backends = provider.heimdall_backends()
+    shadow_backends = [b for b in all_backends
+                       if any(m in b for m in ("gemma", "gpt-oss", "mimo"))]
+    if shadow_backends:
+        print(f"Shadow backends: {', '.join(b.split(':')[-1] for b in shadow_backends)}")
+    else:
+        print("WARNING: no shadow backends available, ingest-only mode")
+
+    total_shadow_calls = 0
 
     for cycle in range(args.cycles):
         rows, new_wm, scanned = ingest_all(watermark_ts=wm)
@@ -373,6 +568,26 @@ def cmd_tail(args):
                 by_role.setdefault(r.get("role", "?"), []).append(r)
             roles_str = ", ".join(f"{k}:{len(v)}" for k, v in sorted(by_role.items()))
             print(f"[{cycle}] +{len(rows)} rows ({roles_str})")
+
+            # Shadow refusals inline — the in-cycle rule
+            if shadow_backends:
+                refusals = [r for r in rows if _is_refusal(r)]
+                if refusals:
+                    # Check run lock: if held, only gemma/gpt-oss
+                    lock_path = "/home/ultron/pp_m1_out/run/lock"
+                    if os.path.exists(lock_path):
+                        active_backends = [b for b in shadow_backends
+                                           if any(m in b for m in ("gemma", "gpt-oss"))]
+                    else:
+                        active_backends = shadow_backends
+                    if active_backends:
+                        sc, sa, sd, su = _shadow_refusals_inline(
+                            refusals, provider, active_backends,
+                        )
+                        total_shadow_calls += sc
+                        if sc:
+                            print(f"  shadow: {sc} calls ({sa}A/{sd}D/{su}U) on {len(refusals)} refusals")
+
             # Regenerate report
             generate_report()
         elif scanned:
@@ -388,7 +603,7 @@ def cmd_tail(args):
         if cycle < args.cycles - 1:
             time.sleep(args.interval)
 
-    print(f"\nTail done: {args.cycles} cycles, watermark={wm:.0f}")
+    print(f"\nTail done: {args.cycles} cycles, watermark={wm:.0f}, shadow_calls={total_shadow_calls}")
 
 
 def cmd_replay_refusals(args):

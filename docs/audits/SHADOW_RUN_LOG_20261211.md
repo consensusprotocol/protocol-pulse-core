@@ -1031,3 +1031,18 @@ Since 12 Dec 23:53 ET the live pipeline uses mimo as the third vote when its two
 - **Bank:** 32 banked unchanged (6 openers, 32 supports, 10 channels)
 - **Mimo tiebreaks:** none since 12 Dec 23:53 ET
 - **Next:** continue polling; banker pass under order 40 expected ~11:52 ET; next hourly commit ~12:49 ET
+
+## Tail Status (13 Dec 2026, 12:29 ET) — hourly + inline shadow fix
+
+- **Tail PID 3122219** started 12:29 ET with **inline shadow ON** (60 cycles, expires ~14:29 ET)
+  - Previous PID 2874696 killed; it ran ingest-only for 1h09m
+- **Inline shadow fix applied:** `cmd_tail()` in `m1/tools/shadow.py` now shadows refusals (hook FAIL, out_edge NOT_COMPLETE) with gemma/gpt-oss/mimo in the same cycle they are ingested. This fixes the bug where the tail only ingested but never called Heimdall.
+  - `_is_refusal(row)` identifies hook FAIL, out_edge NOT_COMPLETE, step_a non-own_sincere
+  - `_shadow_refusals_inline()` calls each backend, writes decision with agreement
+  - Run lock respected: only gemma/gpt-oss when pp-m1 holds the lock
+- **Earlier shadow catch-up completed (12:10-12:25 ET):**
+  - 56 hook refusal replay calls via `hook_shadow.py --replay-refusals`: 25 agree, 12 disagree, 19 unmeasured, 32.4% disagree rate
+  - 3 step_a manual shadow calls for 6a4a93de: all 3 backends say "conditional" (agree with grok-4)
+- **Decisions:** 1922 (+59 since 11:49 ET), **Budget:** 807/2000 (1193 remaining)
+- **PBX pivot order received (12:25 ET):** stop measuring, make models good enough. Four tasks: LABELS, MAKE MIMO BETTER, THE LIVE RECORD, THE PROPOSAL
+- **Starting LABELS task next:** label 40 step A disagreements, out-edge refusals, hook FAILs with editorial judgment
