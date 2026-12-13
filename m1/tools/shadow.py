@@ -7,8 +7,9 @@ Usage:
     python3 m1/tools/shadow.py probe [--backend NAME]
     python3 m1/tools/shadow.py status
 
-Status 18:21 ET 13 Dec 2026: P1 panel test budget-blocked (1980/2000); 1 wrong pass
-confirmed (diffusiongemma on conditional 19f25a5bc16ba8947298); moving to P2 hook.
+Status 18:30 ET 13 Dec 2026: P1 refusals test DONE (diffusiongemma 2 FP vs paid 3 FP on
+11 held-out; deepseek null×11, glm null×8 — panel broken); P2 hook analyzed (mimo best
+candidate); budget exhausted 2000/2000; all API work paused until midnight reset.
 """
 import argparse
 import json
