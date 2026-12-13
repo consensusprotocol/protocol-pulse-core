@@ -233,6 +233,46 @@
    "min_out": 16000,
    "family": "gpt-oss",
    "base_url": "https://api-staging.heimdallm.com/api/v1"
+  },
+  "heimdall:deepseek/deepseek-v4-flash-0731-abliterated": {
+   "vendor": "heimdall",
+   "model": "deepseek/deepseek-v4-flash-0731-abliterated",
+   "price_usd_per_1m": [0, 0],
+   "temperature": 0,
+   "family": "deepseek",
+   "base_url": "https://api-staging.heimdallm.com/api/v1"
+  },
+  "heimdall:google/diffusiongemma-26b-a4b": {
+   "vendor": "heimdall",
+   "model": "google/diffusiongemma-26b-a4b",
+   "price_usd_per_1m": [0, 0],
+   "temperature": 0,
+   "family": "gemma",
+   "base_url": "https://api-staging.heimdallm.com/api/v1"
+  },
+  "heimdall:z-ai/glm-5.3-flash-cybersecurity": {
+   "vendor": "heimdall",
+   "model": "z-ai/glm-5.3-flash-cybersecurity",
+   "price_usd_per_1m": [0, 0],
+   "temperature": 0,
+   "family": "glm",
+   "base_url": "https://api-staging.heimdallm.com/api/v1"
+  },
+  "heimdall:thinkingmachines/inkling-2-mini": {
+   "vendor": "heimdall",
+   "model": "thinkingmachines/inkling-2-mini",
+   "price_usd_per_1m": [0, 0],
+   "temperature": 0,
+   "family": "inkling",
+   "base_url": "https://api-staging.heimdallm.com/api/v1"
+  },
+  "heimdall:conpro/gork-27b": {
+   "vendor": "heimdall",
+   "model": "conpro/gork-27b",
+   "price_usd_per_1m": [0, 0],
+   "temperature": 0,
+   "family": "gork",
+   "base_url": "https://api-staging.heimdallm.com/api/v1"
   }
  },
  "roles": {

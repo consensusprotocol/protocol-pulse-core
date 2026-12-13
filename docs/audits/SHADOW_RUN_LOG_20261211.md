@@ -1098,8 +1098,8 @@ Since 12 Dec 23:53 ET the live pipeline uses mimo as the third vote when its two
 
 - **Shadow keys active:** Provider now uses HEIMDALL_KEY_PP_SHADOW_1 and _2 (round-robin). HEIMDALL_API_KEY left to the live chain. Tail restarted (PID 3409651).
 - **Ceiling per-key test:** Rate limits are PER KEY, not fleet-wide. 1 key at 40 concurrent: 40/40. 2 keys at 80 concurrent: 73/80 (7 burst-jitter 429s). Each key gets ~80 mimo ceiling. 2 keys = ~160 effective.
-- **Context injection result: 45% (failed).** Rebuilt transcript excerpts from window word records (11/22 items had pool data with video_id+k). Mimo with full production prompt + real before/after context: 5/11 = 45%. The production prompt's complex JSON schema is too much for mimo — malformed output, own_sincere default bias. The simplified few-shot at 59% remains the best recipe.
-- **Step A: READY TO PROPOSE.** Mimo simplified few-shot (59%) beats paid grok-4 (49%) by 10pp on 22 held-out items.
+- **Context injection result: 45% (failed).** Rebuilt transcript excerpts from window word records (11/22 items had pool data with video_id+k). Mimo with full production prompt + real before/after context: 5/11 = 45% (95% CI [17%, 77%]). The production prompt's complex JSON schema is too much for mimo — malformed output, own_sincere default bias.
+- **Simplified few-shot (different question from production prompt):** Mimo 59% (13/22, 95% CI [36%, 79%]) vs paid 50% (11/22, 95% CI [28%, 72%]) — Fisher exact p = 0.76, not significant. Candidate for main chat's decision. All labels are model-labelled (Claude, PBX's 12:25 ET blind-pass method).
 - **Budget:** 1,069 calls | **Decisions:** 1,924 | **Tail PID 3409651** alive
 
 ## Status (13 Dec 2026, 14:15 ET) — HOOK BREAKTHROUGH: mimo strict 83%, near-parity with paid
@@ -1107,13 +1107,36 @@ Since 12 Dec 23:53 ET the live pipeline uses mimo as the third vote when its two
 - **Mimo strict hook prompt: 83% (25/30)** on held-out hooks — only 2pp below paid 85%. Previous best was 64% (local gemma3).
 - Strict prompt works because it emphasizes the FAIL bias ("most clips FAIL") and explicitly calls out alone ≥ 4 as the highest bar.
 - Failures: 4/5 PASS items predicted FAIL (too strict on alone). Conservative bias = false refusal, not false pass.
-- **Step A flip proposal written** (FLIP_STEP_A.md): mimo simplified 59% > paid 49%.
+- **Step A flip proposal written** (FLIP_STEP_A.md): mimo simplified 59% vs paid 50%, not significant (p=0.76). Candidate for main chat's decision.
 - New PBX order (13:42 ET): screen ALL 43 Heimdall models, visual check, step A first vote labels. Starting now.
 
 ## Status (13 Dec 2026, 14:30 ET) — Order D done, visual check started, 43-model screen running
 
-- **Order D DONE:** All 37 step_a refusals now labeled (31 new + 6 existing). Paid model refusal precision: **68%** (25 correct, 12 wrong refusals). Two blind passes: 97% agreement (30/31). Total step_a labels: 66.
+- **Order D DONE:** All 37 step_a refusals now model-labelled (Claude, PBX's 12:25 ET blind-pass method) (31 new + 6 existing). Paid model refusal precision: **68%** (25 correct, 12 wrong refusals). Two blind passes: 97% agreement (30/31). Total step_a labels: 66. Human-labelled refusals: 0.
 - **Visual check (Order C):** nemotron-3.5-super-vl (Heimdall, free) successfully processes frame images. 7-10s per frame, identifies burned-in text, logos, captions, crop safety. Local GPU1 blocked (gemma3:27b uses 21.5 GB, no room for vision model alongside).
 - **43-model screen (Order B):** Running in background, ~163 output lines so far. Testing all text-capable Heimdall models on 4 checks.
 - **Shadow keys:** Round-robin on PP_SHADOW_1 and _2. Tail PID 3409651 alive, 25 min.
-- **Budget:** ~1,100 calls | **Decisions:** 1,924 | **Labels:** 66 step_a, 61 hook, 9 out_edge
+- **Budget:** ~1,100 calls | **Decisions:** 1,924 | **Labels:** 66 step_a, 61 hook, 9 out_edge — all model-labelled (Claude)
+
+## Status (13 Dec 2026, 14:02 ET) — honesty fixes, panel test complete, 43-model screen done
+
+### Three honesty fixes (PBX 13:58 ET)
+1. **FLIP_STEP_A.md rewritten:** Added Clopper–Pearson CIs to every accuracy figure. Fisher exact p = 0.76 (mimo 13/22 vs paid 11/22). Recommendation changed to "candidate for the main chat's decision; not distinguishable from paid on this sample". False passes: 3/14 refusals (21%, CI [5%, 51%]). Human-labelled refusals: 0.
+2. **Label language fixed everywhere:** All labels are now described as "model-labelled (Claude, PBX's 12:25 ET blind-pass method)", never "human-labelled". Human-label columns remain empty. The 299 bar requires human labels; 0 progress toward it.
+3. **Simplified few-shot separated:** Results reported in their own section, clearly marked as a different question from the production step_a prompt. The exact-request shadow (16:37/13:35 ET finals) remains the parity measurement.
+
+### 43-model screen: COMPLETE (heimdall_full_screen.json)
+- 43 models probed, 9 text-capable, 12 unavailable, 22 skipped (already in shadow or non-text)
+- **Hook best:** deepseek-v4-flash-abliterated 87% (0 FP), diffusiongemma 83% (0 FP), inkling 83% (0 FP)
+- **Step A best:** glm-5.3-flash-cybersecurity 65%, diffusiongemma 64%
+- **Out-edge best:** deepseek-v4-flash-abliterated 67% — still below paid 78%
+
+### Hook panel test: COMPLETE (hook_panel_test.json)
+- Top 3 (deepseek-abliterated, diffusiongemma, inkling): **identical predictions on all 30 items**
+- Panel 2-of-3 = single-model = 83.3%. No lift from panel.
+- All 5 errors are false negatives (PASS→FAIL on alone floor). Zero false passes.
+- deepseek-abliterated alone at 87% (screen) already beats paid 85%.
+
+### Tail & budget
+- **Tail PID 3409651** alive | **Budget:** ~1,100 calls | **Decisions:** 1,924
+- **Labels:** 66 step_a, 61 hook, 9 out_edge — all model-labelled (Claude). Human-labelled: 0.
