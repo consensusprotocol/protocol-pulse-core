@@ -988,3 +988,15 @@ Since 12 Dec 23:53 ET the live pipeline uses mimo as the third vote when its two
 - **Decisions:** 1844 rows, **Budget:** 748/2000 (1252 remaining)
 - **Mimo tiebreaks:** none since 12 Dec 23:53 ET
 - **Next:** banker pass 2 expected ~10:22 ET; continue polling; tail restart due ~11:14 ET
+
+## Tail Status (13 Dec 2026, 10:46 ET)
+
+- **Tail loop:** PID 2392112 alive at 89m, cycle ~44 of 60 (expires ~11:14 ET)
+- **First screening in 5+ hours:** screen_20261213T153441Z created 10:34 ET, 6 candidates from ruling 72 (budget $0.95)
+- **Seal progress:** BTC Magazine 6a734ce8 FAIL (word boundary); Scott Melker 5733e51b FAIL; BTC Magazine 6ce791ce **PASS banked**; Scott Melker 29179af4 FAIL; Scott Melker 9ab5317f FAIL; 3 repaired cuts → 3 new lock requests at 10:44 ET
+- **Caches written:** OUT_EDGE_CACHE.json (102KB, 10:42), HOOK_CACHE.json (430B, 10:42); STEP_A_CACHE.json pending (lock check PID 2631034 alive, 22% CPU)
+- **Tail ingested:** +2 rows at cycle [54]: out_edge COMPLETE (6ce791ce, qwen3.8-27b) + hook FAIL rating 2 (6ce791ce, grok-4, "vague 'all of this' lacks context"); both from_caches, agreement unmeasured
+- **Decisions:** 1846 rows (+2), **Budget:** 748/2000 (1252 remaining)
+- **Watermark advanced:** 1797155552 → 1797176532
+- **Mimo tiebreaks:** none since 12 Dec 23:53 ET
+- **Next:** await STEP_A_CACHE.json (lock check evaluating 3 repaired cuts); tail restart due ~11:14 ET; hourly commit ~11:15 ET
