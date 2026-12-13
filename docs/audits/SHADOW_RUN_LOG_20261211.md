@@ -1015,3 +1015,19 @@ Since 12 Dec 23:53 ET the live pipeline uses mimo as the third vote when its two
 - **Watermark:** 1797177127
 - **Mimo tiebreaks:** none since 12 Dec 23:53 ET
 - **Next:** banker pass 3 expected ~11:08 ET; continue polling; next hourly commit ~11:53 ET
+
+## Tail Status (13 Dec 2026, 11:49 ET) — hourly
+
+- **Tail PID 2874696** alive at 31m, cycle 13 of 60 (expires ~13:19 ET)
+- **Three screenings completed since 10:34 ET:**
+  1. screen_20261213T153441Z (10:34): 2 PASS, 7 FAIL, $0.27 — 6ce791ce+f275301b banked
+  2. screen_20261213T160911Z (11:09): 0 PASS, 3 FAIL, $0.05 — Scott Melker 6a4a93de FAIL step_a (conditional: "if Waller makes hawkish comments, BTC to 40k")
+  3. screen_20261213T163825Z (11:38): 0 PASS, 2 FAIL, 2 UNMEASURED, 3 NOT_ASKED, $0.12 — spend ledger STOPPED by production render PID 2996313
+- **Banker order 40** (11:32 ET, a01eb8ec2): "best first: mining's score, whole thought, 8-20s openers; long whole supports first"
+  - STOP file created 11:17 ET during order transition; removed 11:32 ET
+- **Production render detected:** PID 2996313 (`pulse_check_run.sh`) blocked exclusion screen for 4 of 6 candidates in screening 3
+- **Decisions:** 1863 (+19 since 10:12 ET): 7 out_edge, 7 hook, 5 step_a_alone; all from_caches, all unmeasured
+- **Budget:** 748/2000 (1252 remaining) — no shadow Heimdall calls made today
+- **Bank:** 32 banked unchanged (6 openers, 32 supports, 10 channels)
+- **Mimo tiebreaks:** none since 12 Dec 23:53 ET
+- **Next:** continue polling; banker pass under order 40 expected ~11:52 ET; next hourly commit ~12:49 ET
