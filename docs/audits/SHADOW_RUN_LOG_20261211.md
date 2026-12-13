@@ -743,3 +743,12 @@ Heard-word step_a entries (from production re-asks):
 | `a659610f~heard` | What Bitcoin Did | 18 (all unmeasured from_caches, grok+gemini) | Gemini flipped: own_sincere on most re-asks, but sarcastic and uncertain on 2 each. Grok stable own_sincere. |
 
 **Summary:** Only the hook (`6a88cc67`) has full Heimdall shadow replay — 0 disagreements. The 2 clip slots have no shadow decisions at all (their moment_ids weren't present in caches). The step_a heard-word checks show gemini instability on `a659610f` (What Bitcoin Did): sarcastic/uncertain on some re-asks. No shadow replay calls needed — these are from_caches only and would be 100%-agreement rows.
+
+## Tail Status (13 Dec 2026, 00:41 ET)
+
+- **Tail loop:** PID 766446, cycle 26/60, alive 54m, watermark 1797137107
+- **New rows since 23:47 ET:** 0 — pipeline idle after build 220 delivery (23:45 ET)
+- **Build 220:** delivered at 23:45 ET; render took ~46 min; FIDELITY.json and LEAN_LAUNCH.json added to seal folder (no new shadow data)
+- **Banker:** 4 visible passes (all skipped during build 220); pass 5 at 23:51 ET triggered lockcheck/scorer but no new build; banker window likely ended for D20261212
+- **Budget:** 1374/2000 (626 remaining), 0 Heimdall calls since 21:42 ET
+- **Code changes committed:** watermark-always-advance fix, seal_* scanning, build 220 shadow review (cea0a65bc)
