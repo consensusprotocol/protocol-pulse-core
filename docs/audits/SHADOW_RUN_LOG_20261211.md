@@ -731,7 +731,7 @@ Shadow coverage per slot:
 
 | slot | moment_id | channel | shadow decisions | disagrees | coverage |
 |------|-----------|---------|-----------------|-----------|----------|
-| hook | `6a88cc67` | Simply Bitcoin | 20 (4 Heimdall replays + from_caches) | **0** | Full replay: gemma/gpt-oss/mimo/qwen all agree — step_a own_sincere, out_edge COMPLETE, hook PASS |
+| hook | `6a88cc67` | Simply Bitcoin | 20 (4 Heimdall replays + from_caches) + 9 banked-opener 3-ask | **SPLIT 4/9** | step_a: stable own_sincere for gemma (3/3), mimo (single ask), and both production families; **unstable for gpt-oss (1/3 own_sincere, 2/3 attributed) and qwen (0/3, all attributed)** — borderline attribution. out_edge COMPLETE, hook PASS (all agree). |
 | clip 1 | `b21f8c7b` | BTC Sessions | 0 | 0 | No shadow data (moment_id not in any cache) |
 | clip 2 | `5895ce40` | What Bitcoin Did | 0 | 0 | No shadow data (moment_id not in any cache) |
 
@@ -742,7 +742,7 @@ Heard-word step_a entries (from production re-asks):
 | `e3906bd1~heard` | BTC Sessions | 19 (all unmeasured from_caches, grok+gemini) | All own_sincere (PASS) across re-asks |
 | `a659610f~heard` | What Bitcoin Did | 18 (all unmeasured from_caches, grok+gemini) | Gemini flipped: own_sincere on most re-asks, but sarcastic and uncertain on 2 each. Grok stable own_sincere. |
 
-**Summary:** Only the hook (`6a88cc67`) has full Heimdall shadow replay — 0 disagreements. The 2 clip slots have no shadow decisions at all (their moment_ids weren't present in caches). The step_a heard-word checks show gemini instability on `a659610f` (What Bitcoin Did): sarcastic/uncertain on some re-asks. No shadow replay calls needed — these are from_caches only and would be 100%-agreement rows.
+**Summary:** The hook (`6a88cc67`) has full Heimdall shadow replay + banked-opener 3-ask data. Single asks agreed; 3-ask shows **SPLIT 4/9** on step_a (gpt-oss and qwen see attribution, gemma and production see own_sincere). This is the borderline case noted in the banked-opener section. The 2 clip slots have no shadow decisions. Heard-word `a659610f` (What Bitcoin Did) shows gemini sarcastic/uncertain on some re-asks.
 
 ## Tail Status (13 Dec 2026, 00:41 ET)
 
