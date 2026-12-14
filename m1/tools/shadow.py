@@ -7,7 +7,7 @@ Usage:
     python3 m1/tools/shadow.py probe [--backend NAME]
     python3 m1/tools/shadow.py status
 
-Status 19:22 ET 13 Dec 2026: monitoring mode. Tail alive (cycle 60+, 2295 decisions).
+Status 20:50 ET 13 Dec 2026: budget lifted (999999). Step A full held-out complete: gemma 4/11 WP (standard), 4/11 WP (two-step, net zero). Hook mimo 10/12 unanimous. Panel test running (json_mode fix applied). Out-edge proposal ready.
 Midnight runner (PID 3475795) sleeping until 00:01 ET to run step_a + hook tests (82
 calls). Budget 2000/2000 exhausted. Two-step prompt for P1b conditionals prepared.
 """

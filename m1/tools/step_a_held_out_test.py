@@ -173,10 +173,10 @@ def run_test(seed=7, dry_run=False, two_step=False):
             print(f"  {tag} {item['cut_id'][:20]} {item['label']:15s} prompt={len(prompt)}ch")
         return
 
-    from m1.shadow.provider import ShadowProvider, ShadowBudgetExhausted
+    from m1.shadow.provider import ShadowProvider, ShadowBudgetExhausted, _load_state
 
     provider = ShadowProvider()
-    st = provider.get_state()
+    st = _load_state()
     remaining = st.get("budget_calls", 2000) - st.get("calls_today", 0)
     print(f"  Budget: {st.get('budget_calls', 2000)}, calls today: {st.get('calls_today', 0)}, "
           f"remaining: {remaining}", flush=True)

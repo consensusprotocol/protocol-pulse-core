@@ -121,6 +121,7 @@
    "temperature": 0,
    "min_out": 16000,
    "family": "mimo",
+   "json_mode": true,
    "base_url": "https://api-staging.heimdallm.com/api/v1"
   },
   "xai_search:grok-4.7": {
@@ -240,6 +241,7 @@
    "price_usd_per_1m": [0, 0],
    "temperature": 0,
    "family": "deepseek",
+   "json_mode": true,
    "base_url": "https://api-staging.heimdallm.com/api/v1"
   },
   "heimdall:google/diffusiongemma-26b-a4b": {
@@ -256,6 +258,7 @@
    "price_usd_per_1m": [0, 0],
    "temperature": 0,
    "family": "glm",
+   "json_mode": true,
    "base_url": "https://api-staging.heimdallm.com/api/v1"
   },
   "heimdall:thinkingmachines/inkling-2-mini": {

@@ -278,6 +278,8 @@ class ShadowProvider:
             )
         if has_reasoning:
             body["reasoning"] = dict(spec["reasoning"])
+        if spec.get("json_mode") is True:
+            body["response_format"] = {"type": "json_object"}
 
         self._sem.acquire()
         t0 = time.time()
