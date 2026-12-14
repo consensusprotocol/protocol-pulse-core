@@ -7,9 +7,9 @@ Usage:
     python3 m1/tools/shadow.py probe [--backend NAME]
     python3 m1/tools/shadow.py status
 
-Status 18:30 ET 13 Dec 2026: P1 refusals test DONE (diffusiongemma 2 FP vs paid 3 FP on
-11 held-out; deepseek null×11, glm null×8 — panel broken); P2 hook analyzed (mimo best
-candidate); budget exhausted 2000/2000; all API work paused until midnight reset.
+Status 19:22 ET 13 Dec 2026: monitoring mode. Tail alive (cycle 60+, 2295 decisions).
+Midnight runner (PID 3475795) sleeping until 00:01 ET to run step_a + hook tests (82
+calls). Budget 2000/2000 exhausted. Two-step prompt for P1b conditionals prepared.
 """
 import argparse
 import json
