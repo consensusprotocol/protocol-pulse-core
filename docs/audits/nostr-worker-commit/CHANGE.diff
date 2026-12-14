@@ -1,0 +1,169 @@
+diff --git a/core/services/xai_gateway.py b/core/services/xai_gateway.py
+index 1903bab73..04dc8488f 100644
+--- a/core/services/xai_gateway.py
++++ b/core/services/xai_gateway.py
+@@ -48,6 +48,7 @@ DATA_DIR = BASE_DIR / "data"
+ BUDGET_PATH = DATA_DIR / "xai_budget.json"
+ CONFIG_PATH = DATA_DIR / "xai_budget_config.json"
+ ALERT_PATH = DATA_DIR / "xai_budget_alert.json"
++TG_SENT_PATH = DATA_DIR / "xai_budget_tg_sent.txt"
+ ENV_PATH = BASE_DIR / ".env"
+ 
+ XAI_CHAT_URL = "https://api.x.ai/v1/chat/completions"
+@@ -161,6 +162,16 @@ def _send_telegram(message):
+     if _tg_sent_today == today:
+         log.info("Telegram alert already sent today; skipping")
+         return
++    # 2026-12-10 (owner PBX: "patch the XAI alert"): the once-a-day rule must hold across
++    # processes too; each cron run is a new process, so the in-memory flag alone sent one
++    # alert per blocked call.
++    try:
++        if TG_SENT_PATH.exists() and TG_SENT_PATH.read_text().strip() == today:
++            _tg_sent_today = today
++            log.info("Telegram alert already sent today (marker file); skipping")
++            return
++    except Exception:
++        pass
+     token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+     chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+     if not token or not chat_id:
+@@ -173,6 +184,10 @@ def _send_telegram(message):
+                                     headers={"Content-Type": "application/json"})
+         urllib.request.urlopen(req, timeout=15)
+         _tg_sent_today = today
++        try:
++            TG_SENT_PATH.write_text(today)
++        except Exception:
++            pass
+         log.info("Telegram alert sent")
+     except Exception as e:
+         log.warning("Telegram send failed: %s", e)
+diff --git a/master_automation.py b/master_automation.py
+index 2dcc1db8d..6930ce815 100644
+--- a/master_automation.py
++++ b/master_automation.py
+@@ -1,4 +1,3 @@
+-
+ #!/usr/bin/env python3
+ """
+ PROTOCOL PULSE - MASTER AUTOMATION
+@@ -18,8 +17,10 @@ Environment variables:
+     ENABLE_ARTICLE_AUTOMATION_15M=true  (required)
+     ENABLE_AUTO_PUBLISH=true            (required)
+     AUTOPOST_X=true                     (optional)
++    ENABLE_TWEETS=true                  (tweet kill switch: no X auto-post unless it is "true" too)
+     ENABLE_X_ENGAGE=true                (optional)
+ """
++from dotenv import load_dotenv; load_dotenv()  # below the docstring: above it, __doc__ would be None
+ 
+ import os
+ import json
+@@ -30,6 +31,8 @@ import traceback
+ from datetime import datetime, timedelta
+ from threading import Event
+ from services.radar_automation import run_radar_cycle_safe
++from services.nostr_feed_worker import start_worker as start_nostr_worker
++from services.nostr_feed_worker import get_stats as get_nostr_feed_stats
+ 
+ # Setup logging
+ logging.basicConfig(
+@@ -45,6 +48,20 @@ logger = logging.getLogger("MasterAutomation")
+ # Ensure directories
+ os.makedirs("logs", exist_ok=True)
+ 
++
++def _x_autopost_allowed() -> bool:
++    """True only when AUTOPOST_X and ENABLE_TWEETS are both "true".
++
++    AUTOPOST_X arms the daemon's two X posts: post_to_x after a published article, and the Pulse hook post.
++    ENABLE_TWEETS is the tweet kill switch (services/x_automation_service.py, _TWEETS_ENABLED, off unless "true"),
++    but x_automation_service.post_tweet and XService.post_tweet do not check it, so the daemon checks it here.
++    load_dotenv() above gives the daemon AUTOPOST_X=true from .env; the owner ordered no auto-posting to X on
++    2026-11-16, and ENABLE_TWEETS is how that order is lifted.
++    """
++    return (os.environ.get("AUTOPOST_X", "").lower() == "true"
++            and os.environ.get("ENABLE_TWEETS", "false").lower() == "true")
++
++
+ class MasterAutomation:
+     """
+     Main automation orchestrator.
+@@ -96,8 +113,8 @@ class MasterAutomation:
+             if result.get("published"):
+                 self.stats["articles_published"] += 1
+                 
+-                # Post to X if enabled
+-                if os.environ.get("AUTOPOST_X", "").lower() == "true":
++                # Post to X if enabled (AUTOPOST_X and the ENABLE_TWEETS kill switch)
++                if _x_autopost_allowed():
+                     self.post_to_x(result.get("article_id"))
+             
+             return result
+@@ -158,7 +175,7 @@ class MasterAutomation:
+                 
+                 # Post top X hook if we have one
+                 x_posts = result.get("x_posts", [])
+-                if x_posts and os.environ.get("AUTOPOST_X", "").lower() == "true":
++                if x_posts and _x_autopost_allowed():
+                     try:
+                         from services.x_service import XService
+                         
+@@ -261,7 +278,7 @@ class MasterAutomation:
+ 
+     def post_to_x(self, article_id: int = None):
+         """Post article to X."""
+-        if os.environ.get("AUTOPOST_X", "").lower() != "true":
++        if not _x_autopost_allowed():
+             return None
+         
+         try:
+@@ -338,7 +355,12 @@ class MasterAutomation:
+         logger.info(f"Article interval: {self.article_interval // 60} min")
+         logger.info(f"Sentiment interval: {self.sentiment_interval // 60} min")
+         logger.info(f"X engage enabled: {os.environ.get('ENABLE_X_ENGAGE', 'false')}")
+-        logger.info(f"X autopost enabled: {os.environ.get('AUTOPOST_X', 'false')}")
++        logger.info(
++            "X autopost enabled: %s (AUTOPOST_X is true: %s; ENABLE_TWEETS kill switch lifted: %s)",
++            _x_autopost_allowed(),
++            os.environ.get("AUTOPOST_X", "").lower() == "true",
++            os.environ.get("ENABLE_TWEETS", "false").lower() == "true",
++        )
+         logger.info("=" * 60)
+         
+         cycle = 0
+@@ -397,6 +419,9 @@ class MasterAutomation:
+ 
+ 
+ def main():
++    # Start Nostr relay feed for free Bitcoin intelligence
++    start_nostr_worker()
++    
+     automation = MasterAutomation()
+     
+     try:
+diff --git a/services/x_automation_service.py b/services/x_automation_service.py
+index 0c6976a77..465ca6fa5 100644
+--- a/services/x_automation_service.py
++++ b/services/x_automation_service.py
+@@ -19,6 +19,21 @@ logger = logging.getLogger(__name__)
+ 
+ # TWEET KILL SWITCH - remove after deploy confirmed
+ import os
++
++# Nostr OG signal for original tweet content
++try:
++    from services.nostr_radar_bridge import generate_original_tweet_content, get_daily_spotlight
++    NOSTR_TWEETS_AVAILABLE = True
++except ImportError:
++    NOSTR_TWEETS_AVAILABLE = False
++
++    # Same call shapes as services/nostr_radar_bridge.py: "nothing to offer", never a TypeError.
++    def generate_original_tweet_content():
++        return None
++
++    def get_daily_spotlight(hours: int = 24, min_score: float = 55.0, limit: int = 5):
++        return []
++
+ _TWEETS_ENABLED = os.environ.get("ENABLE_TWEETS", "false").lower() == "true"
+ 
+ class XAutomationService:

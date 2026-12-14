@@ -48,6 +48,7 @@ DATA_DIR = BASE_DIR / "data"
 BUDGET_PATH = DATA_DIR / "xai_budget.json"
 CONFIG_PATH = DATA_DIR / "xai_budget_config.json"
 ALERT_PATH = DATA_DIR / "xai_budget_alert.json"
+TG_SENT_PATH = DATA_DIR / "xai_budget_tg_sent.txt"
 ENV_PATH = BASE_DIR / ".env"
 
 XAI_CHAT_URL = "https://api.x.ai/v1/chat/completions"
@@ -161,6 +162,16 @@ def _send_telegram(message):
     if _tg_sent_today == today:
         log.info("Telegram alert already sent today; skipping")
         return
+    # 2026-12-10 (owner PBX: "patch the XAI alert"): the once-a-day rule must hold across
+    # processes too; each cron run is a new process, so the in-memory flag alone sent one
+    # alert per blocked call.
+    try:
+        if TG_SENT_PATH.exists() and TG_SENT_PATH.read_text().strip() == today:
+            _tg_sent_today = today
+            log.info("Telegram alert already sent today (marker file); skipping")
+            return
+    except Exception:
+        pass
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
     chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
     if not token or not chat_id:
@@ -173,6 +184,10 @@ def _send_telegram(message):
                                     headers={"Content-Type": "application/json"})
         urllib.request.urlopen(req, timeout=15)
         _tg_sent_today = today
+        try:
+            TG_SENT_PATH.write_text(today)
+        except Exception:
+            pass
         log.info("Telegram alert sent")
     except Exception as e:
         log.warning("Telegram send failed: %s", e)
