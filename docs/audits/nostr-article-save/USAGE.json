@@ -1,0 +1,32 @@
+{
+  "gpt4o": [
+    {
+      "model": "gpt-4o-2024-08-06",
+      "seconds": 11.9,
+      "prompt_tokens": 49956,
+      "output_tokens": 950,
+      "finish_reason": "stop"
+    },
+    {
+      "model": "gpt-4o-2024-08-06",
+      "seconds": 8.4,
+      "prompt_tokens": 48275,
+      "output_tokens": 719,
+      "finish_reason": "stop"
+    }
+  ],
+  "grok": [
+    {
+      "model": "grok-3-latest",
+      "seconds": 27.5,
+      "gateway_est_usd_delta_shared_file": 0.16555,
+      "gateway_requests_delta_shared_file": 1
+    },
+    {
+      "model": "grok-3-latest",
+      "seconds": 17.7,
+      "gateway_est_usd_delta_shared_file": 0.15719,
+      "gateway_requests_delta_shared_file": 1
+    }
+  ]
+}
