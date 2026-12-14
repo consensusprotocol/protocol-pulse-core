@@ -7,7 +7,7 @@ Usage:
     python3 m1/tools/shadow.py probe [--backend NAME]
     python3 m1/tools/shadow.py status
 
-Status 20:44 ET 13 Dec 2026: mimo leads step_a (3/11 WP, matches paid). qwen 4+ WP, gemma-4 slow. Panel 24/46, only 1 WP (may achieve near-zero). gpt-oss 9/11 disqualified. Hook mimo 10/12. Exclusion 93%. Out-edge done. 2367 calls.
+Status 21:25 ET 13 Dec 2026: PANEL DONE: 1/11 WP (8a334da9 only), 80% clips kept. glm still 72% null despite json_mode. mimo 3/11 WP (best single). qwen 4/11, gpt-oss 9/11 disqualified. Hook mimo 10/12. Out-edge done. Exclusion 93%.
 Midnight runner (PID 3475795) sleeping until 00:01 ET to run step_a + hook tests (82
 calls). Budget 2000/2000 exhausted. Two-step prompt for P1b conditionals prepared.
 """
