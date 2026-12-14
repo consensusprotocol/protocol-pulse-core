@@ -55,8 +55,14 @@ def load_window_text(window_path, w0, w1):
     if not os.path.exists(window_path):
         return None, None, None
     with open(window_path) as f:
-        words = json.load(f)
-    if not isinstance(words, list):
+        data = json.load(f)
+    if isinstance(data, dict):
+        words = data.get("words", [])
+    elif isinstance(data, list):
+        words = data
+    else:
+        return None, None, None
+    if not words:
         return None, None, None
 
     # Extract text with word boundaries
