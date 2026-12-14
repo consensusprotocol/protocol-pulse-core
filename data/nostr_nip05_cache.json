@@ -1,0 +1,172 @@
+{
+  "adam@cypherspace.org": {
+    "checked_at": "2026-12-14T13:56:32+00:00",
+    "pubkey": null,
+    "status": "error:URLError"
+  },
+  "alex@hrf.org": {
+    "checked_at": "2026-12-14T13:56:48+00:00",
+    "pubkey": null,
+    "status": "error:redirect_301"
+  },
+  "beautyon@primal.net": {
+    "checked_at": "2026-12-14T13:57:14+00:00",
+    "pubkey": null,
+    "status": "absent"
+  },
+  "bitstein@bitstein.org": {
+    "checked_at": "2026-12-14T13:57:09+00:00",
+    "pubkey": null,
+    "status": "error:URLError"
+  },
+  "btcmag@bitcoinmagazine.com": {
+    "checked_at": "2026-12-14T13:57:23+00:00",
+    "pubkey": null,
+    "status": "absent"
+  },
+  "caitlin@custodia.bank": {
+    "checked_at": "2026-12-14T13:56:59+00:00",
+    "pubkey": null,
+    "status": "error:URLError"
+  },
+  "checkmate@nostr.com": {
+    "checked_at": "2026-12-14T13:56:53+00:00",
+    "pubkey": null,
+    "status": "absent"
+  },
+  "doc@nostr.com": {
+    "checked_at": "2026-12-14T13:57:24+00:00",
+    "pubkey": null,
+    "status": "absent"
+  },
+  "f2pool@nostr.com": {
+    "checked_at": "2026-12-14T13:57:23+00:00",
+    "pubkey": null,
+    "status": "absent"
+  },
+  "fiatjaf@fiatjaf.com": {
+    "checked_at": "2026-12-14T13:56:32+00:00",
+    "pubkey": null,
+    "status": "absent"
+  },
+  "gigi@dergigi.com": {
+    "checked_at": "2026-12-14T13:57:16+00:00",
+    "pubkey": null,
+    "status": "absent"
+  },
+  "greg@digitalassets.nyc": {
+    "checked_at": "2026-12-14T13:57:17+00:00",
+    "pubkey": null,
+    "status": "error:URLError"
+  },
+  "jack@cash.app": {
+    "checked_at": "2026-12-14T13:56:53+00:00",
+    "pubkey": "82341f882b6eabcd2ba7f1ef90aad961cf074af15b9ef44a09f9d2a8fbfbe6a2",
+    "status": "ok"
+  },
+  "jack@primal.net": {
+    "checked_at": "2026-12-14T13:57:48+00:00",
+    "pubkey": "82341f882b6eabcd2ba7f1ef90aad961cf074af15b9ef44a09f9d2a8fbfbe6a2",
+    "status": "ok"
+  },
+  "jackmallers@zap.store": {
+    "checked_at": "2026-12-14T13:56:48+00:00",
+    "pubkey": null,
+    "status": "error:URLError"
+  },
+  "jeffbooth@nostrverified.com": {
+    "checked_at": "2026-12-14T13:56:37+00:00",
+    "pubkey": "83e818dfbeccea56b0f551576b3fd39a7a50e1d8159343500368fa085ccd964b",
+    "status": "ok"
+  },
+  "ki@cryptoquant.com": {
+    "checked_at": "2026-12-14T13:56:54+00:00",
+    "pubkey": null,
+    "status": "error:http_403"
+  },
+  "lawrence@primal.net": {
+    "checked_at": "2026-12-14T13:57:24+00:00",
+    "pubkey": "cbef0542c04de8eaa27e78dc7451834b4a3fa98240097291c277c434e858df41",
+    "status": "ok"
+  },
+  "lopp@lopp.net": {
+    "checked_at": "2026-12-14T13:56:34+00:00",
+    "pubkey": "f728d9e6e7048358e70930f5ca64b097770d989ccd86854fe618eda9c8a38106",
+    "status": "ok"
+  },
+  "luxor@luxor.tech": {
+    "checked_at": "2026-12-14T13:57:22+00:00",
+    "pubkey": null,
+    "status": "absent"
+  },
+  "lyn@primal.net": {
+    "checked_at": "2026-12-14T13:56:36+00:00",
+    "pubkey": "eab0e756d32b80bcd464f3d844b8040303075a13eabc3599a762c9ac7ab91f4f",
+    "status": "ok"
+  },
+  "marty@tftc.io": {
+    "checked_at": "2026-12-14T13:56:57+00:00",
+    "pubkey": null,
+    "status": "error:redirect_308"
+  },
+  "natalie@primal.net": {
+    "checked_at": "2026-12-14T13:57:24+00:00",
+    "pubkey": "edcd20558f17d99327d841e4582f9b006331ac4010806efa020ef0d40078e6da",
+    "status": "ok"
+  },
+  "nszabo@nostr.com": {
+    "checked_at": "2026-12-14T13:56:33+00:00",
+    "pubkey": null,
+    "status": "absent"
+  },
+  "odell@primal.net": {
+    "checked_at": "2026-12-14T13:57:48+00:00",
+    "pubkey": "04c915daefee38317fa734444acee390a8269fe5810b2241e5e6dd343dfbecc9",
+    "status": "ok"
+  },
+  "odell@werunbtc.com": {
+    "checked_at": "2026-12-14T13:56:57+00:00",
+    "pubkey": "04c915daefee38317fa734444acee390a8269fe5810b2241e5e6dd343dfbecc9",
+    "status": "ok"
+  },
+  "parker@uncointurnedstone.com": {
+    "checked_at": "2026-12-14T13:56:38+00:00",
+    "pubkey": null,
+    "status": "error:URLError"
+  },
+  "peter@whatbitcoindid.com": {
+    "checked_at": "2026-12-14T13:56:56+00:00",
+    "pubkey": null,
+    "status": "error:redirect_301"
+  },
+  "pricedinbtc@nostr.com": {
+    "checked_at": "2026-12-14T13:56:58+00:00",
+    "pubkey": null,
+    "status": "absent"
+  },
+  "saif@saifedean.com": {
+    "checked_at": "2026-12-14T13:57:24+00:00",
+    "pubkey": null,
+    "status": "absent"
+  },
+  "saylor@saylor.org": {
+    "checked_at": "2026-12-14T13:56:31+00:00",
+    "pubkey": null,
+    "status": "error:not_json"
+  },
+  "snowden@freedom.press": {
+    "checked_at": "2026-12-14T13:56:33+00:00",
+    "pubkey": null,
+    "status": "absent"
+  },
+  "thestr@primal.net": {
+    "checked_at": "2026-12-14T13:57:17+00:00",
+    "pubkey": null,
+    "status": "absent"
+  },
+  "willy@primal.net": {
+    "checked_at": "2026-12-14T13:56:53+00:00",
+    "pubkey": null,
+    "status": "absent"
+  }
+}

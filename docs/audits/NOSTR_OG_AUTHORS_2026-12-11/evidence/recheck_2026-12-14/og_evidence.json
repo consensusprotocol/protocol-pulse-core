@@ -1,0 +1,359 @@
+{
+  "checked_at_unix": 1797256591,
+  "relays_answering": [
+    "wss://nos.lol",
+    "wss://relay.primal.net"
+  ],
+  "invalid_events": 0,
+  "rows": [
+    {
+      "id": "saylor",
+      "name": "Michael Saylor",
+      "tier": 1,
+      "nip05": "saylor@saylor.org",
+      "nip05_status": "error:not_json",
+      "pubkey": null
+    },
+    {
+      "id": "fiatjaf",
+      "name": "fiatjaf",
+      "tier": 1,
+      "nip05": "fiatjaf@fiatjaf.com",
+      "nip05_status": "absent",
+      "pubkey": null
+    },
+    {
+      "id": "adam3us",
+      "name": "Adam Back",
+      "tier": 1,
+      "nip05": "adam@cypherspace.org",
+      "nip05_status": "error:URLError",
+      "pubkey": null
+    },
+    {
+      "id": "nszabo",
+      "name": "Nick Szabo",
+      "tier": 1,
+      "nip05": "nszabo@nostr.com",
+      "nip05_status": "absent",
+      "pubkey": null
+    },
+    {
+      "id": "snowden",
+      "name": "Edward Snowden",
+      "tier": 1,
+      "nip05": "snowden@freedom.press",
+      "nip05_status": "absent",
+      "pubkey": null
+    },
+    {
+      "id": "lopp",
+      "name": "Jameson Lopp",
+      "tier": 1,
+      "nip05": "lopp@lopp.net",
+      "nip05_status": "ok",
+      "pubkey": "f728d9e6e7048358e70930f5ca64b097770d989ccd86854fe618eda9c8a38106",
+      "npub": "npub17u5dneh8qjp43ecfxr6u5e9sjamsmxyuekrg2nlxrrk6nj9rsyrqywt4tp",
+      "kind0_found": true,
+      "kind0_nip05": "lopp@lopp.net",
+      "kind0_nip05_match": true,
+      "kind0_name": "Jameson Lopp",
+      "kind0_website": "https://lopp.net",
+      "followed_by_roster": [
+        "jack",
+        "odell"
+      ],
+      "notes_24h": 0,
+      "top_level_24h": 0,
+      "top_level_2h": 0
+    },
+    {
+      "id": "lyalden",
+      "name": "Lyn Alden",
+      "tier": 1,
+      "nip05": "lyn@primal.net",
+      "nip05_status": "ok",
+      "pubkey": "eab0e756d32b80bcd464f3d844b8040303075a13eabc3599a762c9ac7ab91f4f",
+      "npub": "npub1a2cww4kn9wqte4ry70vyfwqyqvpswksna27rtxd8vty6c74era8sdcw83a",
+      "kind0_found": true,
+      "kind0_nip05": "lyn@primal.net",
+      "kind0_nip05_match": true,
+      "kind0_name": "Lyn Alden",
+      "kind0_website": "https://www.lynalden.com/",
+      "followed_by_roster": [
+        "jack",
+        "jeffbooth",
+        "lopp",
+        "odell"
+      ],
+      "notes_24h": 0,
+      "top_level_24h": 0,
+      "top_level_2h": 0
+    },
+    {
+      "id": "jeffbooth",
+      "name": "Jeff Booth",
+      "tier": 1,
+      "nip05": "jeffbooth@nostrverified.com",
+      "nip05_status": "ok",
+      "pubkey": "83e818dfbeccea56b0f551576b3fd39a7a50e1d8159343500368fa085ccd964b",
+      "npub": "npub1s05p3ha7en49dv8429tkk07nnfa9pcwczkf5x5qrdraqshxdje9sq6eyhe",
+      "kind0_found": true,
+      "kind0_nip05": "jeffbooth@nostrverified.com",
+      "kind0_nip05_match": true,
+      "kind0_name": "Jeff Booth",
+      "kind0_website": "https://jeffreybooth.com",
+      "followed_by_roster": [
+        "jack",
+        "odell"
+      ],
+      "notes_24h": 0,
+      "top_level_24h": 0,
+      "top_level_2h": 0
+    },
+    {
+      "id": "parkerl",
+      "name": "Parker Lewis",
+      "tier": 1,
+      "nip05": "parker@uncointurnedstone.com",
+      "nip05_status": "error:URLError",
+      "pubkey": null
+    },
+    {
+      "id": "gladstein",
+      "name": "Alex Gladstein",
+      "tier": 1,
+      "nip05": "alex@hrf.org",
+      "nip05_status": "error:redirect_301",
+      "pubkey": null
+    },
+    {
+      "id": "jackmallers",
+      "name": "Jack Mallers",
+      "tier": 1,
+      "nip05": "jackmallers@zap.store",
+      "nip05_status": "error:URLError",
+      "pubkey": null
+    },
+    {
+      "id": "jack",
+      "name": "Jack Dorsey",
+      "tier": 1,
+      "nip05": "jack@cash.app",
+      "nip05_status": "ok",
+      "pubkey": "82341f882b6eabcd2ba7f1ef90aad961cf074af15b9ef44a09f9d2a8fbfbe6a2",
+      "npub": "npub1sg6plzptd64u62a878hep2kev88swjh3tw00gjsfl8f237lmu63q0uf63m",
+      "kind0_found": true,
+      "kind0_nip05": "jack@primal.net",
+      "kind0_nip05_match": false,
+      "kind0_name": "jack",
+      "kind0_website": "",
+      "followed_by_roster": [
+        "jeffbooth",
+        "lopp",
+        "odell"
+      ],
+      "notes_24h": 0,
+      "top_level_24h": 0,
+      "top_level_2h": 0
+    },
+    {
+      "id": "proff",
+      "name": "Willy Woo",
+      "tier": 2,
+      "nip05": "willy@primal.net",
+      "nip05_status": "absent",
+      "pubkey": null
+    },
+    {
+      "id": "checkmate",
+      "name": "Checkmate",
+      "tier": 2,
+      "nip05": "checkmate@nostr.com",
+      "nip05_status": "absent",
+      "pubkey": null
+    },
+    {
+      "id": "ki_young",
+      "name": "Ki Young Ju",
+      "tier": 2,
+      "nip05": "ki@cryptoquant.com",
+      "nip05_status": "error:http_403",
+      "pubkey": null
+    },
+    {
+      "id": "petermc",
+      "name": "Peter McCormack",
+      "tier": 2,
+      "nip05": "peter@whatbitcoindid.com",
+      "nip05_status": "error:redirect_301",
+      "pubkey": null
+    },
+    {
+      "id": "martyb",
+      "name": "Marty Bent",
+      "tier": 2,
+      "nip05": "marty@tftc.io",
+      "nip05_status": "error:redirect_308",
+      "pubkey": null
+    },
+    {
+      "id": "odell",
+      "name": "Matt Odell",
+      "tier": 2,
+      "nip05": "odell@werunbtc.com",
+      "nip05_status": "ok",
+      "pubkey": "04c915daefee38317fa734444acee390a8269fe5810b2241e5e6dd343dfbecc9",
+      "npub": "npub1qny3tkh0acurzla8x3zy4nhrjz5zd8l9sy9jys09umwng00manysew95gx",
+      "kind0_found": true,
+      "kind0_nip05": "odell@primal.net",
+      "kind0_nip05_match": false,
+      "kind0_name": "ODELL",
+      "kind0_website": "https://odell.xyz",
+      "followed_by_roster": [
+        "jack",
+        "jeffbooth",
+        "lopp"
+      ],
+      "notes_24h": 0,
+      "top_level_24h": 0,
+      "top_level_2h": 0
+    },
+    {
+      "id": "pricedinbtc",
+      "name": "Priced in BTC",
+      "tier": 2,
+      "nip05": "pricedinbtc@nostr.com",
+      "nip05_status": "absent",
+      "pubkey": null
+    },
+    {
+      "id": "caitlong",
+      "name": "Caitlin Long",
+      "tier": 2,
+      "nip05": "caitlin@custodia.bank",
+      "nip05_status": "error:URLError",
+      "pubkey": null
+    },
+    {
+      "id": "bitstein",
+      "name": "Michael Goldstein",
+      "tier": 2,
+      "nip05": "bitstein@bitstein.org",
+      "nip05_status": "error:URLError",
+      "pubkey": null
+    },
+    {
+      "id": "beautyon_",
+      "name": "Beautyon",
+      "tier": 2,
+      "nip05": "beautyon@primal.net",
+      "nip05_status": "absent",
+      "pubkey": null
+    },
+    {
+      "id": "gigi",
+      "name": "Gigi",
+      "tier": 2,
+      "nip05": "gigi@dergigi.com",
+      "nip05_status": "absent",
+      "pubkey": null
+    },
+    {
+      "id": "thestr",
+      "name": "The Str",
+      "tier": 2,
+      "nip05": "thestr@primal.net",
+      "nip05_status": "absent",
+      "pubkey": null
+    },
+    {
+      "id": "gregzavala",
+      "name": "Greg Cipolaro",
+      "tier": 2,
+      "nip05": "greg@digitalassets.nyc",
+      "nip05_status": "error:URLError",
+      "pubkey": null
+    },
+    {
+      "id": "luxor",
+      "name": "Luxor Mining",
+      "tier": 2,
+      "nip05": "luxor@luxor.tech",
+      "nip05_status": "absent",
+      "pubkey": null
+    },
+    {
+      "id": "f2pool",
+      "name": "F2Pool",
+      "tier": 2,
+      "nip05": "f2pool@nostr.com",
+      "nip05_status": "absent",
+      "pubkey": null
+    },
+    {
+      "id": "btcmagazine",
+      "name": "Bitcoin Magazine",
+      "tier": 3,
+      "nip05": "btcmag@bitcoinmagazine.com",
+      "nip05_status": "absent",
+      "pubkey": null
+    },
+    {
+      "id": "documenting",
+      "name": "Documenting BTC",
+      "tier": 3,
+      "nip05": "doc@nostr.com",
+      "nip05_status": "absent",
+      "pubkey": null
+    },
+    {
+      "id": "saifedean",
+      "name": "Saifedean Ammous",
+      "tier": 3,
+      "nip05": "saif@saifedean.com",
+      "nip05_status": "absent",
+      "pubkey": null
+    },
+    {
+      "id": "lawrencele",
+      "name": "Lawrence Lepard",
+      "tier": 3,
+      "nip05": "lawrence@primal.net",
+      "nip05_status": "ok",
+      "pubkey": "cbef0542c04de8eaa27e78dc7451834b4a3fa98240097291c277c434e858df41",
+      "npub": "npub1e0hs2skqfh5w4gn70rw8g5vrfd9rl2vzgqyh9ywzwlzrf6zcmaqsdlhyaa",
+      "kind0_found": false,
+      "kind0_nip05": "",
+      "kind0_nip05_match": false,
+      "kind0_name": "",
+      "kind0_website": "",
+      "followed_by_roster": [],
+      "notes_24h": 0,
+      "top_level_24h": 0,
+      "top_level_2h": 0
+    },
+    {
+      "id": "nwoodfine",
+      "name": "Natalie Smolenski",
+      "tier": 3,
+      "nip05": "natalie@primal.net",
+      "nip05_status": "ok",
+      "pubkey": "edcd20558f17d99327d841e4582f9b006331ac4010806efa020ef0d40078e6da",
+      "npub": "npub1ahxjq4v0zlvexf7cg8j9stumqp3nrtzqzzqxa7szpmcdgqrcumdq0h5ech",
+      "kind0_found": true,
+      "kind0_nip05": "natalie@primal.net",
+      "kind0_nip05_match": true,
+      "kind0_name": "nat brunell",
+      "kind0_website": "https://podcasts.apple.com/us/podcast/coin-stories-with-nata",
+      "followed_by_roster": [
+        "jack",
+        "jeffbooth",
+        "odell"
+      ],
+      "notes_24h": 0,
+      "top_level_24h": 0,
+      "top_level_2h": 0
+    }
+  ]
+}

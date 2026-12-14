@@ -36,45 +36,53 @@ DB_PATH.parent.mkdir(parents=True, exist_ok=True)
 # Tier 2 = top analysts, builders, journalists
 # Tier 3 = influential community voices
 
+# pubkey: hex, the only form live matching compares (nostr_signal_service.get_live_signals_from_feed_worker),
+# and the authors nostr_feed_worker subscribes to. Set 2026-12-11 ET only where ALL hold: the entry's NIP-05
+# resolves to the key (services/nostr_nip05_resolver.py, outcomes in data/nostr_nip05_cache.json); the key's
+# newest signed kind-0 profile names this person and claims a NIP-05 that resolves to the same key (jack and
+# odell claim jack@primal.net / odell@primal.net); at least 2 other roster keys follow it (kind 3). An entry
+# without a pubkey can never be matched; set one only after the same checks. Never take it from a NIP-05 alone:
+# a name on a shared domain can belong to someone else (natalie@primal.net does).
+# Re-checked live 2026-12-14 ET: the same 5 keys pass every check and every other lookup gives the same outcome.
 OG_ROSTER: List[Dict] = [
     # Tier 1 — Core Protocol & Monetary Theory
-    {"id": "saylor",     "name": "Michael Saylor",      "tier": 1, "nip05": "saylor@saylor.org",        "specialty": ["treasury", "macro", "adoption"]},
-    {"id": "fiatjaf",    "name": "fiatjaf",             "tier": 1, "nip05": "fiatjaf@fiatjaf.com",       "specialty": ["nostr", "protocol", "dev"]},
-    {"id": "adam3us",    "name": "Adam Back",           "tier": 1, "nip05": "adam@cypherspace.org",      "specialty": ["proof-of-work", "cryptography", "hashcash"]},
-    {"id": "nszabo",     "name": "Nick Szabo",          "tier": 1, "nip05": "nszabo@nostr.com",          "specialty": ["smart-contracts", "monetary-theory", "history"]},
-    {"id": "snowden",    "name": "Edward Snowden",      "tier": 1, "nip05": "snowden@freedom.press",     "specialty": ["privacy", "surveillance", "sovereignty"]},
-    {"id": "lopp",       "name": "Jameson Lopp",        "tier": 1, "nip05": "lopp@lopp.net",             "specialty": ["security", "self-custody", "lightning"]},
+    {"id": "saylor",     "name": "Michael Saylor",      "tier": 1, "nip05": "saylor@saylor.org",        "specialty": ["treasury", "macro", "adoption"]},  # no pubkey: lookup failed (not_json)
+    {"id": "fiatjaf",    "name": "fiatjaf",             "tier": 1, "nip05": "fiatjaf@fiatjaf.com",       "specialty": ["nostr", "protocol", "dev"]},  # no pubkey: fiatjaf.com does not list this name
+    {"id": "adam3us",    "name": "Adam Back",           "tier": 1, "nip05": "adam@cypherspace.org",      "specialty": ["proof-of-work", "cryptography", "hashcash"]},  # no pubkey: lookup failed (URLError)
+    {"id": "nszabo",     "name": "Nick Szabo",          "tier": 1, "nip05": "nszabo@nostr.com",          "specialty": ["smart-contracts", "monetary-theory", "history"]},  # no pubkey: nostr.com does not list this name
+    {"id": "snowden",    "name": "Edward Snowden",      "tier": 1, "nip05": "snowden@freedom.press",     "specialty": ["privacy", "surveillance", "sovereignty"]},  # no pubkey: freedom.press does not list this name
+    {"id": "lopp",       "name": "Jameson Lopp",        "tier": 1, "nip05": "lopp@lopp.net", "pubkey": "f728d9e6e7048358e70930f5ca64b097770d989ccd86854fe618eda9c8a38106",             "specialty": ["security", "self-custody", "lightning"]},
     # Tier 1 — Macro & Institutional
-    {"id": "lyalden",    "name": "Lyn Alden",           "tier": 1, "nip05": "lyn@primal.net",            "specialty": ["macro", "debt-cycles", "energy"]},
-    {"id": "jeffbooth",  "name": "Jeff Booth",          "tier": 1, "nip05": "jeffbooth@nostrverified.com","specialty": ["deflation", "technology", "abundance"]},
-    {"id": "parkerl",    "name": "Parker Lewis",        "tier": 1, "nip05": "parker@uncointurnedstone.com","specialty": ["economics", "adoption", "fixed-supply"]},
-    {"id": "gladstein",  "name": "Alex Gladstein",      "tier": 1, "nip05": "alex@hrf.org",              "specialty": ["human-rights", "freedom", "global"]},
+    {"id": "lyalden",    "name": "Lyn Alden",           "tier": 1, "nip05": "lyn@primal.net", "pubkey": "eab0e756d32b80bcd464f3d844b8040303075a13eabc3599a762c9ac7ab91f4f",            "specialty": ["macro", "debt-cycles", "energy"]},
+    {"id": "jeffbooth",  "name": "Jeff Booth",          "tier": 1, "nip05": "jeffbooth@nostrverified.com", "pubkey": "83e818dfbeccea56b0f551576b3fd39a7a50e1d8159343500368fa085ccd964b","specialty": ["deflation", "technology", "abundance"]},
+    {"id": "parkerl",    "name": "Parker Lewis",        "tier": 1, "nip05": "parker@uncointurnedstone.com","specialty": ["economics", "adoption", "fixed-supply"]},  # no pubkey: lookup failed (URLError)
+    {"id": "gladstein",  "name": "Alex Gladstein",      "tier": 1, "nip05": "alex@hrf.org",              "specialty": ["human-rights", "freedom", "global"]},  # no pubkey: lookup failed (redirect_301)
     # Tier 1 — Builders
-    {"id": "jackmallers","name": "Jack Mallers",        "tier": 1, "nip05": "jackmallers@zap.store",     "specialty": ["lightning", "strike", "payments"]},
-    {"id": "jack",       "name": "Jack Dorsey",         "tier": 1, "nip05": "jack@cash.app",             "specialty": ["nostr", "twitter", "payments"]},
+    {"id": "jackmallers","name": "Jack Mallers",        "tier": 1, "nip05": "jackmallers@zap.store",     "specialty": ["lightning", "strike", "payments"]},  # no pubkey: lookup failed (URLError)
+    {"id": "jack",       "name": "Jack Dorsey",         "tier": 1, "nip05": "jack@cash.app", "pubkey": "82341f882b6eabcd2ba7f1ef90aad961cf074af15b9ef44a09f9d2a8fbfbe6a2",             "specialty": ["nostr", "twitter", "payments"]},
     # Tier 2 — Analysts & Builders
-    {"id": "proff",      "name": "Willy Woo",           "tier": 2, "nip05": "willy@primal.net",          "specialty": ["on-chain", "metrics", "price"]},
-    {"id": "checkmate",  "name": "Checkmate",           "tier": 2, "nip05": "checkmate@nostr.com",       "specialty": ["on-chain", "glassnode", "mining"]},
-    {"id": "ki_young",   "name": "Ki Young Ju",         "tier": 2, "nip05": "ki@cryptoquant.com",        "specialty": ["on-chain", "exchange-flows", "korea"]},
-    {"id": "petermc",    "name": "Peter McCormack",     "tier": 2, "nip05": "peter@whatbitcoindid.com",  "specialty": ["media", "interviews", "education"]},
-    {"id": "martyb",     "name": "Marty Bent",          "tier": 2, "nip05": "marty@tftc.io",             "specialty": ["tftc", "media", "mining"]},
-    {"id": "odell",      "name": "Matt Odell",          "tier": 2, "nip05": "odell@werunbtc.com",        "specialty": ["privacy", "self-sovereignty", "citadel"]},
-    {"id": "pricedinbtc","name": "Priced in BTC",       "tier": 2, "nip05": "pricedinbtc@nostr.com",     "specialty": ["price", "metrics", "stack-sats"]},
-    {"id": "caitlong",   "name": "Caitlin Long",        "tier": 2, "nip05": "caitlin@custodia.bank",     "specialty": ["banking", "regulation", "wyoming"]},
-    {"id": "bitstein",   "name": "Michael Goldstein",   "tier": 2, "nip05": "bitstein@bitstein.org",     "specialty": ["mises", "austrian", "monetary-theory"]},
-    {"id": "beautyon_",  "name": "Beautyon",            "tier": 2, "nip05": "beautyon@primal.net",       "specialty": ["privacy", "regulation", "history"]},
-    {"id": "gigi",       "name": "Gigi",                "tier": 2, "nip05": "gigi@dergigi.com",          "specialty": ["philosophy", "time", "nodes"]},
-    {"id": "thestr",     "name": "The Str",             "tier": 2, "nip05": "thestr@primal.net",         "specialty": ["lightning", "protocol", "dev"]},
-    {"id": "gregzavala", "name": "Greg Cipolaro",       "tier": 2, "nip05": "greg@digitalassets.nyc",    "specialty": ["etf", "institutional", "derivatives"]},
+    {"id": "proff",      "name": "Willy Woo",           "tier": 2, "nip05": "willy@primal.net",          "specialty": ["on-chain", "metrics", "price"]},  # no pubkey: primal.net does not list this name
+    {"id": "checkmate",  "name": "Checkmate",           "tier": 2, "nip05": "checkmate@nostr.com",       "specialty": ["on-chain", "glassnode", "mining"]},  # no pubkey: nostr.com does not list this name
+    {"id": "ki_young",   "name": "Ki Young Ju",         "tier": 2, "nip05": "ki@cryptoquant.com",        "specialty": ["on-chain", "exchange-flows", "korea"]},  # no pubkey: lookup failed (http_403)
+    {"id": "petermc",    "name": "Peter McCormack",     "tier": 2, "nip05": "peter@whatbitcoindid.com",  "specialty": ["media", "interviews", "education"]},  # no pubkey: lookup failed (redirect_301)
+    {"id": "martyb",     "name": "Marty Bent",          "tier": 2, "nip05": "marty@tftc.io",             "specialty": ["tftc", "media", "mining"]},  # no pubkey: lookup failed (redirect_308)
+    {"id": "odell",      "name": "Matt Odell",          "tier": 2, "nip05": "odell@werunbtc.com", "pubkey": "04c915daefee38317fa734444acee390a8269fe5810b2241e5e6dd343dfbecc9",        "specialty": ["privacy", "self-sovereignty", "citadel"]},
+    {"id": "pricedinbtc","name": "Priced in BTC",       "tier": 2, "nip05": "pricedinbtc@nostr.com",     "specialty": ["price", "metrics", "stack-sats"]},  # no pubkey: nostr.com does not list this name
+    {"id": "caitlong",   "name": "Caitlin Long",        "tier": 2, "nip05": "caitlin@custodia.bank",     "specialty": ["banking", "regulation", "wyoming"]},  # no pubkey: lookup failed (URLError)
+    {"id": "bitstein",   "name": "Michael Goldstein",   "tier": 2, "nip05": "bitstein@bitstein.org",     "specialty": ["mises", "austrian", "monetary-theory"]},  # no pubkey: lookup failed (URLError)
+    {"id": "beautyon_",  "name": "Beautyon",            "tier": 2, "nip05": "beautyon@primal.net",       "specialty": ["privacy", "regulation", "history"]},  # no pubkey: primal.net does not list this name
+    {"id": "gigi",       "name": "Gigi",                "tier": 2, "nip05": "gigi@dergigi.com",          "specialty": ["philosophy", "time", "nodes"]},  # no pubkey: dergigi.com does not list this name
+    {"id": "thestr",     "name": "The Str",             "tier": 2, "nip05": "thestr@primal.net",         "specialty": ["lightning", "protocol", "dev"]},  # no pubkey: primal.net does not list this name
+    {"id": "gregzavala", "name": "Greg Cipolaro",       "tier": 2, "nip05": "greg@digitalassets.nyc",    "specialty": ["etf", "institutional", "derivatives"]},  # no pubkey: lookup failed (URLError)
     # Tier 2 — Mining
-    {"id": "luxor",      "name": "Luxor Mining",        "tier": 2, "nip05": "luxor@luxor.tech",          "specialty": ["mining", "hashrate", "hardware"]},
-    {"id": "f2pool",     "name": "F2Pool",              "tier": 2, "nip05": "f2pool@nostr.com",          "specialty": ["mining", "pool", "hashrate"]},
+    {"id": "luxor",      "name": "Luxor Mining",        "tier": 2, "nip05": "luxor@luxor.tech",          "specialty": ["mining", "hashrate", "hardware"]},  # no pubkey: luxor.tech does not list this name
+    {"id": "f2pool",     "name": "F2Pool",              "tier": 2, "nip05": "f2pool@nostr.com",          "specialty": ["mining", "pool", "hashrate"]},  # no pubkey: nostr.com does not list this name
     # Tier 3 — Community & Media
-    {"id": "btcmagazine","name": "Bitcoin Magazine",    "tier": 3, "nip05": "btcmag@bitcoinmagazine.com","specialty": ["news", "media", "events"]},
-    {"id": "documenting","name": "Documenting BTC",     "tier": 3, "nip05": "doc@nostr.com",             "specialty": ["price", "milestones", "history"]},
-    {"id": "saifedean",  "name": "Saifedean Ammous",    "tier": 3, "nip05": "saif@saifedean.com",        "specialty": ["bitcoin-standard", "economics", "education"]},
-    {"id": "lawrencele", "name": "Lawrence Lepard",     "tier": 3, "nip05": "lawrence@primal.net",       "specialty": ["macro", "gold", "hard-money"]},
-    {"id": "nwoodfine",  "name": "Natalie Smolenski",   "tier": 3, "nip05": "natalie@primal.net",        "specialty": ["identity", "privacy", "cbdc"]},
+    {"id": "btcmagazine","name": "Bitcoin Magazine",    "tier": 3, "nip05": "btcmag@bitcoinmagazine.com","specialty": ["news", "media", "events"]},  # no pubkey: bitcoinmagazine.com does not list this name
+    {"id": "documenting","name": "Documenting BTC",     "tier": 3, "nip05": "doc@nostr.com",             "specialty": ["price", "milestones", "history"]},  # no pubkey: nostr.com does not list this name
+    {"id": "saifedean",  "name": "Saifedean Ammous",    "tier": 3, "nip05": "saif@saifedean.com",        "specialty": ["bitcoin-standard", "economics", "education"]},  # no pubkey: saifedean.com does not list this name
+    {"id": "lawrencele", "name": "Lawrence Lepard",     "tier": 3, "nip05": "lawrence@primal.net",       "specialty": ["macro", "gold", "hard-money"]},  # no pubkey: resolves, but the key has no kind-0 profile and no roster OG follows it
+    {"id": "nwoodfine",  "name": "Natalie Smolenski",   "tier": 3, "nip05": "natalie@primal.net",        "specialty": ["identity", "privacy", "cbdc"]},  # no pubkey: resolves to a profile named 'nat brunell' (Natalie Brunell), not this entry's person
 ]
 
 # ─── Signal Keywords ─────────────────────────────────────────────────────────
@@ -562,7 +570,7 @@ def get_live_signals_from_feed_worker(limit: int = 30) -> List[Dict]:
             og_match = None
             og_tier = 3
             for og in OG_ROSTER:
-                if og.get("pubkey") == pubkey or og.get("npub") == pubkey:
+                if og.get("pubkey") == pubkey:  # hex; an npub could never equal an event's hex pubkey
                     og_match = og
                     og_tier = og.get("tier", 3)
                     break
