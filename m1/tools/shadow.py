@@ -7,7 +7,7 @@ Usage:
     python3 m1/tools/shadow.py probe [--backend NAME]
     python3 m1/tools/shadow.py status
 
-Status 20:50 ET 13 Dec 2026: budget lifted (999999). Step A full held-out complete: gemma 4/11 WP (standard), 4/11 WP (two-step, net zero). Hook mimo 10/12 unanimous. Panel test running (json_mode fix applied). Out-edge proposal ready.
+Status 20:05 ET 13 Dec 2026: budget lifted per 19:52 ET main-chat order (999999). Step A held-out done: gemma 4/11 WP (standard + two-step, net zero). Hook mimo 10/12 unanimous. Panel + exclusion tests running (json_mode fix applied to deepseek/glm).
 Midnight runner (PID 3475795) sleeping until 00:01 ET to run step_a + hook tests (82
 calls). Budget 2000/2000 exhausted. Two-step prompt for P1b conditionals prepared.
 """
