@@ -86,33 +86,37 @@ def get_article_priority_topic(min_score: float = 70.0, hours: int = 12) -> Opti
 
 def _generate_tweet_with_llm(signal: dict) -> str:
     """
-    Generate original tweet content from Nostr OG signal using Claude.
-    Voice: lowercase, no hashtags, no em-dashes, no emoji clutter.
+    Generate original tweet content from Nostr OG signal using xAI/Grok-3.
+    Voice: proper capitalization, no hashtags, no em-dashes, no emoji clutter.
     """
     import os
+    import json as _json
+    import urllib.request
     import logging
     logger = logging.getLogger(__name__)
-    
+
     try:
-        import anthropic
-        client = anthropic.Anthropic()
-        
+        xai_key = os.environ.get("XAI_API_KEY", "")
+        if not xai_key:
+            logger.warning("[NOSTR] XAI_API_KEY not set, cannot generate tweet")
+            return None
+
         og_name = signal.get("author_name", "bitcoin og")
         content = signal.get("content", "")[:500]
         tier = signal.get("author_tier", 3)
-        
+
         tier_context = {
             1: "legendary bitcoin figure",
-            2: "respected bitcoin voice", 
+            2: "respected bitcoin voice",
             3: "notable bitcoin commentator"
         }.get(tier, "bitcoin commentator")
-        
+
         prompt = f"""Write a single tweet (under 280 chars) reacting to this signal from {og_name}, a {tier_context}.
 
 Their take: {content}
 
 Rules:
-- lowercase only
+- proper capitalization (sentence case, capitalize proper nouns)
 - no hashtags
 - no em-dashes
 - no emoji
@@ -123,19 +127,28 @@ Rules:
 
 Just the tweet text, nothing else."""
 
-        response = client.messages.create(
-            model="claude-sonnet-4-20250514",
-            max_tokens=100,
-            messages=[{"role": "user", "content": prompt}]
+        payload = _json.dumps({
+            "model": "grok-3",
+            "max_tokens": 300,
+            "temperature": 0.8,
+            "messages": [{"role": "user", "content": prompt}],
+        }).encode()
+
+        req = urllib.request.Request(
+            "https://api.x.ai/v1/chat/completions",
+            data=payload,
+            headers={"Content-Type": "application/json", "Authorization": "Bearer " + xai_key},
         )
-        
-        tweet = response.content[0].text.strip()
-        # Clean any quotes that Claude might add
+        resp = urllib.request.urlopen(req, timeout=30)
+        data = _json.loads(resp.read())
+        tweet = data["choices"][0]["message"]["content"].strip()
+
+        # Clean any quotes the model might add
         tweet = tweet.strip('"').strip("'")
-        
+
         logger.info(f"[NOSTR] Generated tweet from {og_name} signal: {tweet[:50]}...")
         return tweet
-        
+
     except Exception as e:
         logger.error(f"[NOSTR] LLM tweet generation failed: {e}")
         return None
