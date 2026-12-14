@@ -26,7 +26,7 @@ if ROOT not in sys.path:
 sys.path.insert(0, os.path.join(ROOT, "pipeline"))
 
 SHADOW_OUT = os.environ.get("PP_SHADOW_OUT", "/home/ultron/pp_shadow_out")
-BACKEND = "heimdall:google/diffusiongemma-26b-a4b"
+DEFAULT_BACKEND = "heimdall:google/diffusiongemma-26b-a4b"
 
 
 def load_held_out():
@@ -153,8 +153,9 @@ def parse_step_a(raw_text, cut_id):
     return view, answer, "ok"
 
 
-def run_test(seed=7, dry_run=False, two_step=False):
-    """Run diffusiongemma on all 46 held-out items."""
+def run_test(seed=7, dry_run=False, two_step=False, backend=None):
+    """Run a fleet model on all 46 held-out items."""
+    BACKEND = backend or DEFAULT_BACKEND
     items = load_held_out()
     passes = [i for i in items if i["label"] == "own_sincere"]
     refuses = [i for i in items if i["label"] != "own_sincere"]
@@ -283,6 +284,9 @@ def run_test(seed=7, dry_run=False, two_step=False):
         "results": results,
     }
     suffix = "_twostep" if two_step else ""
+    model_tag = BACKEND.split("/")[-1].replace(".", "_") if BACKEND != DEFAULT_BACKEND else ""
+    if model_tag:
+        suffix = f"_{model_tag}{suffix}"
     outpath = os.path.join(SHADOW_OUT, f"step_a_held_out_full_test{suffix}.json")
     with open(outpath, "w") as f:
         json.dump(output, f, indent=1, default=str)
@@ -295,5 +299,7 @@ if __name__ == "__main__":
     parser.add_argument("--seed", type=int, default=7)
     parser.add_argument("--two-step", action="store_true",
                         help="Use two-step prompt with condition_scan/assertion_scan")
+    parser.add_argument("--backend", type=str, default=None,
+                        help="Override backend (e.g. heimdall:xiaomi/mimo-v2.6-flash-rl)")
     args = parser.parse_args()
-    run_test(seed=args.seed, dry_run=args.dry_run, two_step=args.two_step)
+    run_test(seed=args.seed, dry_run=args.dry_run, two_step=args.two_step, backend=args.backend)
