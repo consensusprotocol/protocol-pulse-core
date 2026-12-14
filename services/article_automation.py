@@ -940,6 +940,11 @@ def run_article_generation_cycle() -> Dict:
 
         logger.info(f"Article saved: id={article_id}, published={should_publish}, grok_score={grok_score}")
 
+        # Mark URL as used so it won't be selected again this session
+        if article_data.get('source_url'):
+            generator.used_urls.add(article_data['source_url'])
+            logger.info(f"Marked URL as used: {article_data['source_url'][:60]}...")
+
         if review.get('revised_title'):
             logger.info(f"  REVISED TITLE: {review['revised_title']}")
 
