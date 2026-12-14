@@ -22,6 +22,7 @@ from services.story_dedup import is_topic_oversaturated_v2
 # Nostr OG signal intelligence (free, no X API budget)
 try:
     from services.nostr_radar_bridge import get_article_priority_topic as get_nostr_topic, get_feed_status as get_nostr_status
+    from services.nostr_feed_worker import NOSTR_OG_LOOKBACK_HOURS  # the worker's REQ window, so both agree
     NOSTR_BRIDGE_AVAILABLE = True
 except ImportError:
     NOSTR_BRIDGE_AVAILABLE = False
@@ -397,7 +398,7 @@ class RealNewsArticleGenerator:
         author_name, author_tier, score). Only a signal with a real Nostr event id is used:
         the article cites its URL, and demo signals or signal-DB rows have no event to cite.
         """
-        topic = get_nostr_topic(min_score=40.0, hours=24)
+        topic = get_nostr_topic(min_score=40.0, hours=NOSTR_OG_LOOKBACK_HOURS)
         if not topic:
             return None
         sig = topic.get('source_signal') or {}

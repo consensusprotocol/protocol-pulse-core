@@ -439,6 +439,30 @@ class AttributionChainTests(unittest.TestCase):
         gen.used_urls = {source["url"]}
         self.assertIsNone(gen._nostr_og_source())
 
+    def test_note_inside_the_lookback_is_asked_for_and_used_and_one_past_it_is_neither(self):
+        # One window for both ends: what the relays are asked for (the REQ's since) and what the
+        # article source accepts. A worker window wider than the article's would fetch notes that
+        # are never used; a narrower one would never fetch notes the article would use.
+        from services.article_automation import RealNewsArticleGenerator
+        now = int(time.time())
+        lookback_s = w.NOSTR_OG_LOOKBACK_HOURS * 3600
+        since = json.loads(w._build_req([OG_A], now=now))[2]["since"]
+        gen = object.__new__(RealNewsArticleGenerator)  # skip __init__: no OpenAI client, no DB
+        gen.used_urls = set()
+
+        inside = signed_note(OG_A_PRIV, OG_A, NOTE_TEXT, created_at=now - lookback_s + 3600)
+        self.assertGreaterEqual(inside["created_at"], since)  # the relays are asked for it
+        self.assertTrue(w._record_event("wss://relay.test", inside))
+        source = gen._nostr_og_source()
+        self.assertIsNotNone(source)
+        self.assertEqual(source["url"], f"https://primal.net/e/{inside['id']}")
+
+        reset_worker()
+        past = signed_note(OG_A_PRIV, OG_A, NOTE_TEXT, created_at=now - lookback_s - 3600)
+        self.assertLess(past["created_at"], since)  # not asked for
+        self.assertTrue(w._record_event("wss://relay.test", past))  # and not used, even if a relay sends it
+        self.assertIsNone(gen._nostr_og_source())
+
 
 if __name__ == "__main__":
     unittest.main()

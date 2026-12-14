@@ -41,6 +41,14 @@ except ImportError:  # checked in start_worker
 
 logger = logging.getLogger(__name__)
 
+# How old a note may be, in hours, for both the REQ sent to relays (SINCE_S) and the article
+# source (article_automation._nostr_og_source passes it to get_nostr_topic). One value for both:
+# a note the article source accepts must also be asked for.
+# 72 h, not 24 h: the keyed OGs post a few top-level notes a week (8 in the 7 days to 2026-12-14,
+# all by Lopp and Jeff Booth). At 24 h the relays sent 0 events at 09:17 ET on 2026-12-14, and at
+# 72 h they sent 10.
+NOSTR_OG_LOOKBACK_HOURS = 72
+
 # ── Default relay list ─────────────────────────────────────────────────────
 DEFAULT_RELAYS: List[Dict[str, Any]] = [
     {
@@ -70,10 +78,7 @@ DEFAULT_RELAYS: List[Dict[str, Any]] = [
 ]
 
 SUB_ID = "pp_og_feed"
-# The roster OGs post a few top-level notes a week (measured 2026-12-11: 8 in 7 days from the 5
-# keyed entries), so a short window is usually empty. 24 h matches the article source's window
-# (article_automation._nostr_og_source -> get_nostr_topic(hours=24)).
-SINCE_S = 24 * 3600
+SINCE_S = NOSTR_OG_LOOKBACK_HOURS * 3600
 REQ_LIMIT = 100
 CACHE_SIZE = 50
 
