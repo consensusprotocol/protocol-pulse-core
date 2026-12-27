@@ -1,0 +1,2901 @@
+{
+ "checked_at_et": "2026-11-24 18:08:35 EST",
+ "cases": [
+  {
+   "latest": false,
+   "play": false,
+   "watchCta": false,
+   "gateChips": 0,
+   "qaPanel": false,
+   "qaGatesTable": false,
+   "fixtureLabel": false,
+   "unavailableCard": true,
+   "psEyebrow": "Pulse Check",
+   "devTitle": "Latest reporting",
+   "verifiedItems": 0,
+   "verifiedFixtureItems": 0,
+   "unverifiedRows": 3,
+   "shownHrefs": [
+    "https://protocolpulse.io/articles/coldcards-weak-seeds-led-to-242m-bitcoin-thefts",
+    "https://protocolpulse.io/articles/unicredits-bitcoin-bond-a-game-of-patience-in-italy",
+    "https://protocolpulse.io/articles/north-koreas-247m-binance-heist-routed-through-one-mixer",
+    "https://protocolpulse.io/articles/mining-revenue-hits-record-high",
+    "https://protocolpulse.io/articles/bitcoins-long-term-case-strengthened-by-market-entry",
+    "https://protocolpulse.io/articles/bitcoin-price-dips-amid-market-volatility",
+    "https://protocolpulse.io/articles/strive-buys-no-bitcoin-holdings-flat"
+   ],
+   "unverifiedMarkers": 7,
+   "dots": [
+    {
+     "id": "price",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "blocks",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "fees",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "hash",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "diff",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "blocks",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "fees",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "diff",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "hash",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "mempool",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    }
+   ],
+   "details": [
+    "BTC / USD \u2014 https://mempool.space/api/v1/prices \u2014 source time 18:05 ET \u2014 checked 18:06 ET",
+    "BTC price 24 h ago \u2014 https://mempool.space/api/v1/historical-price \u2014 a reference price from 24 h ago; freshness judged on the check time \u2014 checked 18:06 ET",
+    "Latest blocks \u2014 https://mempool.space/api/v1/blocks \u2014 freshness judged on the check time (blocks arrive irregularly) \u2014 checked 18:06 ET",
+    "Next-block fees \u2014 https://mempool.space/api/v1/fees/recommended \u2014 the source gives no timestamp for this value \u2014 checked 18:06 ET",
+    "Hashrate (estimate) \u2014 https://mempool.space/api/v1/mining/hashrate/1m \u2014 the source gives no timestamp for this value \u2014 checked 18:06 ET",
+    "Difficulty epoch \u2014 https://mempool.space/api/v1/difficulty-adjustment \u2014 the source gives no timestamp for this value \u2014 checked 18:06 ET",
+    "Mempool backlog \u2014 https://mempool.space/api/mempool \u2014 the source gives no timestamp for this value \u2014 checked 18:06 ET"
+   ],
+   "mono": [],
+   "vocab": [],
+   "sywh": "",
+   "order": {
+    "devBeforeRiver": true,
+    "riverBeforeRail": true
+   },
+   "rects": {
+    "strip": {
+     "top": 79,
+     "bottom": 146
+    },
+    "h1": {
+     "top": 162,
+     "bottom": 224
+    },
+    "poster": {
+     "top": 240,
+     "bottom": 460
+    },
+    "psCap": {
+     "top": 472,
+     "bottom": 568
+    },
+    "devHead": {
+     "top": 609,
+     "bottom": 624
+    },
+    "firstHeadline": {
+     "top": 646,
+     "bottom": 689
+    },
+    "tabbar": {
+     "top": 780,
+     "bottom": 844
+    }
+   },
+   "innerHeight": 844,
+   "case": "default",
+   "url": "http://127.0.0.1:5078/D/",
+   "viewport": "mobile",
+   "shown_not_eligible": []
+  },
+  {
+   "latest": false,
+   "play": false,
+   "watchCta": false,
+   "gateChips": 0,
+   "qaPanel": false,
+   "qaGatesTable": false,
+   "fixtureLabel": false,
+   "unavailableCard": true,
+   "psEyebrow": "Pulse Check",
+   "devTitle": "Latest reporting",
+   "verifiedItems": 0,
+   "verifiedFixtureItems": 0,
+   "unverifiedRows": 3,
+   "shownHrefs": [
+    "https://protocolpulse.io/articles/coldcards-weak-seeds-led-to-242m-bitcoin-thefts",
+    "https://protocolpulse.io/articles/unicredits-bitcoin-bond-a-game-of-patience-in-italy",
+    "https://protocolpulse.io/articles/north-koreas-247m-binance-heist-routed-through-one-mixer",
+    "https://protocolpulse.io/articles/mining-revenue-hits-record-high",
+    "https://protocolpulse.io/articles/bitcoins-long-term-case-strengthened-by-market-entry",
+    "https://protocolpulse.io/articles/bitcoin-price-dips-amid-market-volatility",
+    "https://protocolpulse.io/articles/strive-buys-no-bitcoin-holdings-flat"
+   ],
+   "unverifiedMarkers": 7,
+   "dots": [
+    {
+     "id": "price",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "blocks",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "fees",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "hash",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "diff",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "blocks",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "fees",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "diff",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "hash",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "mempool",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    }
+   ],
+   "details": [
+    "BTC / USD \u2014 https://mempool.space/api/v1/prices \u2014 source time 18:05 ET \u2014 checked 18:06 ET",
+    "BTC price 24 h ago \u2014 https://mempool.space/api/v1/historical-price \u2014 a reference price from 24 h ago; freshness judged on the check time \u2014 checked 18:06 ET",
+    "Latest blocks \u2014 https://mempool.space/api/v1/blocks \u2014 freshness judged on the check time (blocks arrive irregularly) \u2014 checked 18:06 ET",
+    "Next-block fees \u2014 https://mempool.space/api/v1/fees/recommended \u2014 the source gives no timestamp for this value \u2014 checked 18:06 ET",
+    "Hashrate (estimate) \u2014 https://mempool.space/api/v1/mining/hashrate/1m \u2014 the source gives no timestamp for this value \u2014 checked 18:06 ET",
+    "Difficulty epoch \u2014 https://mempool.space/api/v1/difficulty-adjustment \u2014 the source gives no timestamp for this value \u2014 checked 18:06 ET",
+    "Mempool backlog \u2014 https://mempool.space/api/mempool \u2014 the source gives no timestamp for this value \u2014 checked 18:06 ET"
+   ],
+   "mono": [],
+   "vocab": [],
+   "sywh": "",
+   "order": {
+    "devBeforeRiver": true,
+    "riverBeforeRail": true
+   },
+   "rects": {
+    "strip": {
+     "top": 87,
+     "bottom": 132
+    },
+    "h1": {
+     "top": 275,
+     "bottom": 353
+    },
+    "poster": {
+     "top": 166,
+     "bottom": 557
+    },
+    "psCap": {
+     "top": 571,
+     "bottom": 649
+    },
+    "devHead": {
+     "top": 733,
+     "bottom": 748
+    },
+    "firstHeadline": {
+     "top": 771,
+     "bottom": 796
+    },
+    "tabbar": {
+     "top": 0,
+     "bottom": 0
+    }
+   },
+   "innerHeight": 900,
+   "case": "default",
+   "url": "http://127.0.0.1:5078/D/",
+   "viewport": "desktop",
+   "shown_not_eligible": []
+  },
+  {
+   "latest": false,
+   "play": false,
+   "watchCta": false,
+   "gateChips": 0,
+   "qaPanel": false,
+   "qaGatesTable": false,
+   "fixtureLabel": false,
+   "unavailableCard": true,
+   "psEyebrow": "Pulse Check",
+   "devTitle": "Latest reporting",
+   "verifiedItems": 0,
+   "verifiedFixtureItems": 0,
+   "unverifiedRows": 3,
+   "shownHrefs": [
+    "https://protocolpulse.io/articles/coldcards-weak-seeds-led-to-242m-bitcoin-thefts",
+    "https://protocolpulse.io/articles/unicredits-bitcoin-bond-a-game-of-patience-in-italy",
+    "https://protocolpulse.io/articles/north-koreas-247m-binance-heist-routed-through-one-mixer",
+    "https://protocolpulse.io/articles/mining-revenue-hits-record-high",
+    "https://protocolpulse.io/articles/bitcoins-long-term-case-strengthened-by-market-entry",
+    "https://protocolpulse.io/articles/bitcoin-price-dips-amid-market-volatility",
+    "https://protocolpulse.io/articles/strive-buys-no-bitcoin-holdings-flat"
+   ],
+   "unverifiedMarkers": 7,
+   "dots": [
+    {
+     "id": "price",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "blocks",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "fees",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "hash",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "diff",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "blocks",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "fees",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "diff",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "hash",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "mempool",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    }
+   ],
+   "details": [
+    "BTC / USD \u2014 https://mempool.space/api/v1/prices \u2014 source time 18:00 ET \u2014 checked 18:06 ET",
+    "BTC price 24 h ago \u2014 https://mempool.space/api/v1/historical-price \u2014 a reference price from 24 h ago; freshness judged on the check time \u2014 checked 18:06 ET",
+    "Latest blocks \u2014 https://mempool.space/api/v1/blocks \u2014 freshness judged on the check time (blocks arrive irregularly) \u2014 checked 18:06 ET",
+    "Next-block fees \u2014 https://mempool.space/api/v1/fees/recommended \u2014 the source gives no timestamp for this value \u2014 checked 18:06 ET",
+    "Hashrate (estimate) \u2014 https://mempool.space/api/v1/mining/hashrate/1m \u2014 the source gives no timestamp for this value \u2014 checked 18:06 ET",
+    "Difficulty epoch \u2014 https://mempool.space/api/v1/difficulty-adjustment \u2014 the source gives no timestamp for this value \u2014 checked 18:06 ET",
+    "Mempool backlog \u2014 https://mempool.space/api/mempool \u2014 the source gives no timestamp for this value \u2014 checked 18:06 ET"
+   ],
+   "mono": [],
+   "vocab": [],
+   "sywh": "",
+   "order": {
+    "devBeforeRiver": true,
+    "riverBeforeRail": true
+   },
+   "rects": {
+    "strip": {
+     "top": 87,
+     "bottom": 132
+    },
+    "h1": {
+     "top": 275,
+     "bottom": 353
+    },
+    "poster": {
+     "top": 166,
+     "bottom": 557
+    },
+    "psCap": {
+     "top": 571,
+     "bottom": 649
+    },
+    "devHead": {
+     "top": 733,
+     "bottom": 748
+    },
+    "firstHeadline": {
+     "top": 771,
+     "bottom": 796
+    },
+    "tabbar": {
+     "top": 0,
+     "bottom": 0
+    }
+   },
+   "innerHeight": 900,
+   "case": "pulse=absent",
+   "url": "http://127.0.0.1:5078/D/?pulse=absent",
+   "viewport": "desktop",
+   "shown_not_eligible": []
+  },
+  {
+   "latest": true,
+   "play": true,
+   "watchCta": true,
+   "gateChips": 0,
+   "qaPanel": false,
+   "qaGatesTable": false,
+   "fixtureLabel": true,
+   "unavailableCard": false,
+   "psEyebrow": "Pulse Check \u00b7 latest edition",
+   "devTitle": "Latest reporting",
+   "verifiedItems": 0,
+   "verifiedFixtureItems": 0,
+   "unverifiedRows": 3,
+   "shownHrefs": [
+    "https://protocolpulse.io/articles/coldcards-weak-seeds-led-to-242m-bitcoin-thefts",
+    "https://protocolpulse.io/articles/unicredits-bitcoin-bond-a-game-of-patience-in-italy",
+    "https://protocolpulse.io/articles/north-koreas-247m-binance-heist-routed-through-one-mixer",
+    "https://protocolpulse.io/articles/mining-revenue-hits-record-high",
+    "https://protocolpulse.io/articles/bitcoins-long-term-case-strengthened-by-market-entry",
+    "https://protocolpulse.io/articles/bitcoin-price-dips-amid-market-volatility",
+    "https://protocolpulse.io/articles/strive-buys-no-bitcoin-holdings-flat"
+   ],
+   "unverifiedMarkers": 7,
+   "dots": [
+    {
+     "id": "price",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "blocks",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "fees",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "hash",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "diff",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "blocks",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "fees",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "diff",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "hash",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "mempool",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    }
+   ],
+   "details": [
+    "BTC / USD \u2014 https://mempool.space/api/v1/prices \u2014 source time 18:00 ET \u2014 checked 18:06 ET",
+    "BTC price 24 h ago \u2014 https://mempool.space/api/v1/historical-price \u2014 a reference price from 24 h ago; freshness judged on the check time \u2014 checked 18:06 ET",
+    "Latest blocks \u2014 https://mempool.space/api/v1/blocks \u2014 freshness judged on the check time (blocks arrive irregularly) \u2014 checked 18:06 ET",
+    "Next-block fees \u2014 https://mempool.space/api/v1/fees/recommended \u2014 the source gives no timestamp for this value \u2014 checked 18:06 ET",
+    "Hashrate (estimate) \u2014 https://mempool.space/api/v1/mining/hashrate/1m \u2014 the source gives no timestamp for this value \u2014 checked 18:06 ET",
+    "Difficulty epoch \u2014 https://mempool.space/api/v1/difficulty-adjustment \u2014 the source gives no timestamp for this value \u2014 checked 18:06 ET",
+    "Mempool backlog \u2014 https://mempool.space/api/mempool \u2014 the source gives no timestamp for this value \u2014 checked 18:06 ET"
+   ],
+   "mono": [],
+   "vocab": [],
+   "sywh": "",
+   "order": {
+    "devBeforeRiver": true,
+    "riverBeforeRail": true
+   },
+   "rects": {
+    "strip": {
+     "top": 87,
+     "bottom": 132
+    },
+    "h1": {
+     "top": 275,
+     "bottom": 353
+    },
+    "poster": {
+     "top": 166,
+     "bottom": 557
+    },
+    "psCap": {
+     "top": 571,
+     "bottom": 649
+    },
+    "devHead": {
+     "top": 733,
+     "bottom": 748
+    },
+    "firstHeadline": {
+     "top": 771,
+     "bottom": 796
+    },
+    "tabbar": {
+     "top": 0,
+     "bottom": 0
+    }
+   },
+   "innerHeight": 900,
+   "case": "pulse=approved",
+   "url": "http://127.0.0.1:5078/D/?pulse=approved",
+   "viewport": "desktop",
+   "shown_not_eligible": []
+  },
+  {
+   "latest": false,
+   "play": true,
+   "watchCta": true,
+   "gateChips": 0,
+   "qaPanel": false,
+   "qaGatesTable": false,
+   "fixtureLabel": true,
+   "unavailableCard": false,
+   "psEyebrow": "Pulse Check \u00b7 previous edition",
+   "devTitle": "Latest reporting",
+   "verifiedItems": 0,
+   "verifiedFixtureItems": 0,
+   "unverifiedRows": 3,
+   "shownHrefs": [
+    "https://protocolpulse.io/articles/coldcards-weak-seeds-led-to-242m-bitcoin-thefts",
+    "https://protocolpulse.io/articles/unicredits-bitcoin-bond-a-game-of-patience-in-italy",
+    "https://protocolpulse.io/articles/north-koreas-247m-binance-heist-routed-through-one-mixer",
+    "https://protocolpulse.io/articles/mining-revenue-hits-record-high",
+    "https://protocolpulse.io/articles/bitcoins-long-term-case-strengthened-by-market-entry",
+    "https://protocolpulse.io/articles/bitcoin-price-dips-amid-market-volatility",
+    "https://protocolpulse.io/articles/strive-buys-no-bitcoin-holdings-flat"
+   ],
+   "unverifiedMarkers": 7,
+   "dots": [
+    {
+     "id": "price",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "blocks",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "fees",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "hash",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "diff",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "blocks",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "fees",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "diff",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "hash",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "mempool",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    }
+   ],
+   "details": [
+    "BTC / USD \u2014 https://mempool.space/api/v1/prices \u2014 source time 18:00 ET \u2014 checked 18:06 ET",
+    "BTC price 24 h ago \u2014 https://mempool.space/api/v1/historical-price \u2014 a reference price from 24 h ago; freshness judged on the check time \u2014 checked 18:06 ET",
+    "Latest blocks \u2014 https://mempool.space/api/v1/blocks \u2014 freshness judged on the check time (blocks arrive irregularly) \u2014 checked 18:06 ET",
+    "Next-block fees \u2014 https://mempool.space/api/v1/fees/recommended \u2014 the source gives no timestamp for this value \u2014 checked 18:06 ET",
+    "Hashrate (estimate) \u2014 https://mempool.space/api/v1/mining/hashrate/1m \u2014 the source gives no timestamp for this value \u2014 checked 18:06 ET",
+    "Difficulty epoch \u2014 https://mempool.space/api/v1/difficulty-adjustment \u2014 the source gives no timestamp for this value \u2014 checked 18:06 ET",
+    "Mempool backlog \u2014 https://mempool.space/api/mempool \u2014 the source gives no timestamp for this value \u2014 checked 18:06 ET"
+   ],
+   "mono": [],
+   "vocab": [],
+   "sywh": "",
+   "order": {
+    "devBeforeRiver": true,
+    "riverBeforeRail": true
+   },
+   "rects": {
+    "strip": {
+     "top": 87,
+     "bottom": 132
+    },
+    "h1": {
+     "top": 275,
+     "bottom": 353
+    },
+    "poster": {
+     "top": 166,
+     "bottom": 557
+    },
+    "psCap": {
+     "top": 571,
+     "bottom": 649
+    },
+    "devHead": {
+     "top": 733,
+     "bottom": 748
+    },
+    "firstHeadline": {
+     "top": 771,
+     "bottom": 796
+    },
+    "tabbar": {
+     "top": 0,
+     "bottom": 0
+    }
+   },
+   "innerHeight": 900,
+   "case": "pulse=stale",
+   "url": "http://127.0.0.1:5078/D/?pulse=stale",
+   "viewport": "desktop",
+   "shown_not_eligible": []
+  },
+  {
+   "latest": false,
+   "play": true,
+   "watchCta": true,
+   "gateChips": 0,
+   "qaPanel": false,
+   "qaGatesTable": false,
+   "fixtureLabel": true,
+   "unavailableCard": false,
+   "psEyebrow": "Pulse Check \u00b7 previous edition",
+   "devTitle": "Latest reporting",
+   "verifiedItems": 0,
+   "verifiedFixtureItems": 0,
+   "unverifiedRows": 3,
+   "shownHrefs": [
+    "https://protocolpulse.io/articles/coldcards-weak-seeds-led-to-242m-bitcoin-thefts",
+    "https://protocolpulse.io/articles/unicredits-bitcoin-bond-a-game-of-patience-in-italy",
+    "https://protocolpulse.io/articles/north-koreas-247m-binance-heist-routed-through-one-mixer",
+    "https://protocolpulse.io/articles/mining-revenue-hits-record-high",
+    "https://protocolpulse.io/articles/bitcoins-long-term-case-strengthened-by-market-entry",
+    "https://protocolpulse.io/articles/bitcoin-price-dips-amid-market-volatility",
+    "https://protocolpulse.io/articles/strive-buys-no-bitcoin-holdings-flat"
+   ],
+   "unverifiedMarkers": 7,
+   "dots": [
+    {
+     "id": "price",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "blocks",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "fees",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "hash",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "diff",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "blocks",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "fees",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "diff",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "hash",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "mempool",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    }
+   ],
+   "details": [
+    "BTC / USD \u2014 https://mempool.space/api/v1/prices \u2014 source time 18:00 ET \u2014 checked 18:07 ET",
+    "BTC price 24 h ago \u2014 https://mempool.space/api/v1/historical-price \u2014 a reference price from 24 h ago; freshness judged on the check time \u2014 checked 18:07 ET",
+    "Latest blocks \u2014 https://mempool.space/api/v1/blocks \u2014 freshness judged on the check time (blocks arrive irregularly) \u2014 checked 18:07 ET",
+    "Next-block fees \u2014 https://mempool.space/api/v1/fees/recommended \u2014 the source gives no timestamp for this value \u2014 checked 18:07 ET",
+    "Hashrate (estimate) \u2014 https://mempool.space/api/v1/mining/hashrate/1m \u2014 the source gives no timestamp for this value \u2014 checked 18:07 ET",
+    "Difficulty epoch \u2014 https://mempool.space/api/v1/difficulty-adjustment \u2014 the source gives no timestamp for this value \u2014 checked 18:07 ET",
+    "Mempool backlog \u2014 https://mempool.space/api/mempool \u2014 the source gives no timestamp for this value \u2014 checked 18:07 ET"
+   ],
+   "mono": [],
+   "vocab": [],
+   "sywh": "",
+   "order": {
+    "devBeforeRiver": true,
+    "riverBeforeRail": true
+   },
+   "rects": {
+    "strip": {
+     "top": 87,
+     "bottom": 132
+    },
+    "h1": {
+     "top": 275,
+     "bottom": 353
+    },
+    "poster": {
+     "top": 166,
+     "bottom": 557
+    },
+    "psCap": {
+     "top": 571,
+     "bottom": 649
+    },
+    "devHead": {
+     "top": 733,
+     "bottom": 748
+    },
+    "firstHeadline": {
+     "top": 771,
+     "bottom": 796
+    },
+    "tabbar": {
+     "top": 0,
+     "bottom": 0
+    }
+   },
+   "innerHeight": 900,
+   "case": "pulse=old",
+   "url": "http://127.0.0.1:5078/D/?pulse=old",
+   "viewport": "desktop",
+   "shown_not_eligible": []
+  },
+  {
+   "latest": false,
+   "play": false,
+   "watchCta": false,
+   "gateChips": 0,
+   "qaPanel": false,
+   "qaGatesTable": false,
+   "fixtureLabel": false,
+   "unavailableCard": true,
+   "psEyebrow": "Pulse Check",
+   "devTitle": "Latest reporting",
+   "verifiedItems": 0,
+   "verifiedFixtureItems": 0,
+   "unverifiedRows": 3,
+   "shownHrefs": [
+    "https://protocolpulse.io/articles/coldcards-weak-seeds-led-to-242m-bitcoin-thefts",
+    "https://protocolpulse.io/articles/unicredits-bitcoin-bond-a-game-of-patience-in-italy",
+    "https://protocolpulse.io/articles/north-koreas-247m-binance-heist-routed-through-one-mixer",
+    "https://protocolpulse.io/articles/mining-revenue-hits-record-high",
+    "https://protocolpulse.io/articles/bitcoins-long-term-case-strengthened-by-market-entry",
+    "https://protocolpulse.io/articles/bitcoin-price-dips-amid-market-volatility",
+    "https://protocolpulse.io/articles/strive-buys-no-bitcoin-holdings-flat"
+   ],
+   "unverifiedMarkers": 7,
+   "dots": [
+    {
+     "id": "price",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "blocks",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "fees",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "hash",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "diff",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "blocks",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "fees",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "diff",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "hash",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "mempool",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    }
+   ],
+   "details": [
+    "BTC / USD \u2014 https://mempool.space/api/v1/prices \u2014 source time 18:05 ET \u2014 checked 18:07 ET",
+    "BTC price 24 h ago \u2014 https://mempool.space/api/v1/historical-price \u2014 a reference price from 24 h ago; freshness judged on the check time \u2014 checked 18:07 ET",
+    "Latest blocks \u2014 https://mempool.space/api/v1/blocks \u2014 freshness judged on the check time (blocks arrive irregularly) \u2014 checked 18:07 ET",
+    "Next-block fees \u2014 https://mempool.space/api/v1/fees/recommended \u2014 the source gives no timestamp for this value \u2014 checked 18:07 ET",
+    "Hashrate (estimate) \u2014 https://mempool.space/api/v1/mining/hashrate/1m \u2014 the source gives no timestamp for this value \u2014 checked 18:07 ET",
+    "Difficulty epoch \u2014 https://mempool.space/api/v1/difficulty-adjustment \u2014 the source gives no timestamp for this value \u2014 checked 18:07 ET",
+    "Mempool backlog \u2014 https://mempool.space/api/mempool \u2014 the source gives no timestamp for this value \u2014 checked 18:07 ET"
+   ],
+   "mono": [],
+   "vocab": [],
+   "sywh": "",
+   "order": {
+    "devBeforeRiver": true,
+    "riverBeforeRail": true
+   },
+   "rects": {
+    "strip": {
+     "top": 87,
+     "bottom": 132
+    },
+    "h1": {
+     "top": 275,
+     "bottom": 353
+    },
+    "poster": {
+     "top": 166,
+     "bottom": 557
+    },
+    "psCap": {
+     "top": 571,
+     "bottom": 649
+    },
+    "devHead": {
+     "top": 733,
+     "bottom": 748
+    },
+    "firstHeadline": {
+     "top": 771,
+     "bottom": 796
+    },
+    "tabbar": {
+     "top": 0,
+     "bottom": 0
+    }
+   },
+   "innerHeight": 900,
+   "case": "pulse=pending",
+   "url": "http://127.0.0.1:5078/D/?pulse=pending",
+   "viewport": "desktop",
+   "shown_not_eligible": []
+  },
+  {
+   "latest": false,
+   "play": false,
+   "watchCta": false,
+   "gateChips": 0,
+   "qaPanel": false,
+   "qaGatesTable": false,
+   "fixtureLabel": false,
+   "unavailableCard": true,
+   "psEyebrow": "Pulse Check",
+   "devTitle": "Latest reporting",
+   "verifiedItems": 0,
+   "verifiedFixtureItems": 0,
+   "unverifiedRows": 3,
+   "shownHrefs": [
+    "https://protocolpulse.io/articles/coldcards-weak-seeds-led-to-242m-bitcoin-thefts",
+    "https://protocolpulse.io/articles/unicredits-bitcoin-bond-a-game-of-patience-in-italy",
+    "https://protocolpulse.io/articles/north-koreas-247m-binance-heist-routed-through-one-mixer",
+    "https://protocolpulse.io/articles/mining-revenue-hits-record-high",
+    "https://protocolpulse.io/articles/bitcoins-long-term-case-strengthened-by-market-entry",
+    "https://protocolpulse.io/articles/bitcoin-price-dips-amid-market-volatility",
+    "https://protocolpulse.io/articles/strive-buys-no-bitcoin-holdings-flat"
+   ],
+   "unverifiedMarkers": 7,
+   "dots": [
+    {
+     "id": "price",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "blocks",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "fees",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "hash",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "diff",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "blocks",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "fees",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "diff",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "hash",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "mempool",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    }
+   ],
+   "details": [
+    "BTC / USD \u2014 https://mempool.space/api/v1/prices \u2014 source time 18:05 ET \u2014 checked 18:07 ET",
+    "BTC price 24 h ago \u2014 https://mempool.space/api/v1/historical-price \u2014 a reference price from 24 h ago; freshness judged on the check time \u2014 checked 18:07 ET",
+    "Latest blocks \u2014 https://mempool.space/api/v1/blocks \u2014 freshness judged on the check time (blocks arrive irregularly) \u2014 checked 18:07 ET",
+    "Next-block fees \u2014 https://mempool.space/api/v1/fees/recommended \u2014 the source gives no timestamp for this value \u2014 checked 18:07 ET",
+    "Hashrate (estimate) \u2014 https://mempool.space/api/v1/mining/hashrate/1m \u2014 the source gives no timestamp for this value \u2014 checked 18:07 ET",
+    "Difficulty epoch \u2014 https://mempool.space/api/v1/difficulty-adjustment \u2014 the source gives no timestamp for this value \u2014 checked 18:07 ET",
+    "Mempool backlog \u2014 https://mempool.space/api/mempool \u2014 the source gives no timestamp for this value \u2014 checked 18:07 ET"
+   ],
+   "mono": [],
+   "vocab": [],
+   "sywh": "",
+   "order": {
+    "devBeforeRiver": true,
+    "riverBeforeRail": true
+   },
+   "rects": {
+    "strip": {
+     "top": 87,
+     "bottom": 132
+    },
+    "h1": {
+     "top": 275,
+     "bottom": 353
+    },
+    "poster": {
+     "top": 166,
+     "bottom": 557
+    },
+    "psCap": {
+     "top": 571,
+     "bottom": 649
+    },
+    "devHead": {
+     "top": 733,
+     "bottom": 748
+    },
+    "firstHeadline": {
+     "top": 771,
+     "bottom": 796
+    },
+    "tabbar": {
+     "top": 0,
+     "bottom": 0
+    }
+   },
+   "innerHeight": 900,
+   "case": "pulse=rejected",
+   "url": "http://127.0.0.1:5078/D/?pulse=rejected",
+   "viewport": "desktop",
+   "shown_not_eligible": []
+  },
+  {
+   "latest": false,
+   "play": false,
+   "watchCta": false,
+   "gateChips": 0,
+   "qaPanel": false,
+   "qaGatesTable": false,
+   "fixtureLabel": false,
+   "unavailableCard": true,
+   "psEyebrow": "Pulse Check",
+   "devTitle": "Latest reporting",
+   "verifiedItems": 0,
+   "verifiedFixtureItems": 0,
+   "unverifiedRows": 3,
+   "shownHrefs": [
+    "https://protocolpulse.io/articles/coldcards-weak-seeds-led-to-242m-bitcoin-thefts",
+    "https://protocolpulse.io/articles/unicredits-bitcoin-bond-a-game-of-patience-in-italy",
+    "https://protocolpulse.io/articles/north-koreas-247m-binance-heist-routed-through-one-mixer",
+    "https://protocolpulse.io/articles/mining-revenue-hits-record-high",
+    "https://protocolpulse.io/articles/bitcoins-long-term-case-strengthened-by-market-entry",
+    "https://protocolpulse.io/articles/bitcoin-price-dips-amid-market-volatility",
+    "https://protocolpulse.io/articles/strive-buys-no-bitcoin-holdings-flat"
+   ],
+   "unverifiedMarkers": 7,
+   "dots": [
+    {
+     "id": "price",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "blocks",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "fees",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "hash",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "diff",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "blocks",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "fees",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "diff",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "hash",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "mempool",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    }
+   ],
+   "details": [
+    "BTC / USD \u2014 https://mempool.space/api/v1/prices \u2014 source time 18:00 ET \u2014 checked 18:07 ET",
+    "BTC price 24 h ago \u2014 https://mempool.space/api/v1/historical-price \u2014 a reference price from 24 h ago; freshness judged on the check time \u2014 checked 18:07 ET",
+    "Latest blocks \u2014 https://mempool.space/api/v1/blocks \u2014 freshness judged on the check time (blocks arrive irregularly) \u2014 checked 18:07 ET",
+    "Next-block fees \u2014 https://mempool.space/api/v1/fees/recommended \u2014 the source gives no timestamp for this value \u2014 checked 18:07 ET",
+    "Hashrate (estimate) \u2014 https://mempool.space/api/v1/mining/hashrate/1m \u2014 the source gives no timestamp for this value \u2014 checked 18:07 ET",
+    "Difficulty epoch \u2014 https://mempool.space/api/v1/difficulty-adjustment \u2014 the source gives no timestamp for this value \u2014 checked 18:07 ET",
+    "Mempool backlog \u2014 https://mempool.space/api/mempool \u2014 the source gives no timestamp for this value \u2014 checked 18:07 ET"
+   ],
+   "mono": [],
+   "vocab": [],
+   "sywh": "",
+   "order": {
+    "devBeforeRiver": true,
+    "riverBeforeRail": true
+   },
+   "rects": {
+    "strip": {
+     "top": 87,
+     "bottom": 132
+    },
+    "h1": {
+     "top": 275,
+     "bottom": 353
+    },
+    "poster": {
+     "top": 166,
+     "bottom": 557
+    },
+    "psCap": {
+     "top": 571,
+     "bottom": 649
+    },
+    "devHead": {
+     "top": 733,
+     "bottom": 748
+    },
+    "firstHeadline": {
+     "top": 771,
+     "bottom": 796
+    },
+    "tabbar": {
+     "top": 0,
+     "bottom": 0
+    }
+   },
+   "innerHeight": 900,
+   "case": "pulse=withdrawn",
+   "url": "http://127.0.0.1:5078/D/?pulse=withdrawn",
+   "viewport": "desktop",
+   "shown_not_eligible": []
+  },
+  {
+   "latest": false,
+   "play": false,
+   "watchCta": false,
+   "gateChips": 0,
+   "qaPanel": false,
+   "qaGatesTable": false,
+   "fixtureLabel": false,
+   "unavailableCard": true,
+   "psEyebrow": "Pulse Check",
+   "devTitle": "Latest reporting",
+   "verifiedItems": 0,
+   "verifiedFixtureItems": 0,
+   "unverifiedRows": 3,
+   "shownHrefs": [
+    "https://protocolpulse.io/articles/coldcards-weak-seeds-led-to-242m-bitcoin-thefts",
+    "https://protocolpulse.io/articles/unicredits-bitcoin-bond-a-game-of-patience-in-italy",
+    "https://protocolpulse.io/articles/north-koreas-247m-binance-heist-routed-through-one-mixer",
+    "https://protocolpulse.io/articles/mining-revenue-hits-record-high",
+    "https://protocolpulse.io/articles/bitcoins-long-term-case-strengthened-by-market-entry",
+    "https://protocolpulse.io/articles/bitcoin-price-dips-amid-market-volatility",
+    "https://protocolpulse.io/articles/strive-buys-no-bitcoin-holdings-flat"
+   ],
+   "unverifiedMarkers": 7,
+   "dots": [
+    {
+     "id": "price",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "blocks",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "fees",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "hash",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "diff",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "blocks",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "fees",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "diff",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "hash",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "mempool",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    }
+   ],
+   "details": [
+    "BTC / USD \u2014 https://mempool.space/api/v1/prices \u2014 source time 18:00 ET \u2014 checked 18:07 ET",
+    "BTC price 24 h ago \u2014 https://mempool.space/api/v1/historical-price \u2014 a reference price from 24 h ago; freshness judged on the check time \u2014 checked 18:07 ET",
+    "Latest blocks \u2014 https://mempool.space/api/v1/blocks \u2014 freshness judged on the check time (blocks arrive irregularly) \u2014 checked 18:07 ET",
+    "Next-block fees \u2014 https://mempool.space/api/v1/fees/recommended \u2014 the source gives no timestamp for this value \u2014 checked 18:07 ET",
+    "Hashrate (estimate) \u2014 https://mempool.space/api/v1/mining/hashrate/1m \u2014 the source gives no timestamp for this value \u2014 checked 18:07 ET",
+    "Difficulty epoch \u2014 https://mempool.space/api/v1/difficulty-adjustment \u2014 the source gives no timestamp for this value \u2014 checked 18:07 ET",
+    "Mempool backlog \u2014 https://mempool.space/api/mempool \u2014 the source gives no timestamp for this value \u2014 checked 18:07 ET"
+   ],
+   "mono": [],
+   "vocab": [],
+   "sywh": "",
+   "order": {
+    "devBeforeRiver": true,
+    "riverBeforeRail": true
+   },
+   "rects": {
+    "strip": {
+     "top": 87,
+     "bottom": 132
+    },
+    "h1": {
+     "top": 275,
+     "bottom": 353
+    },
+    "poster": {
+     "top": 166,
+     "bottom": 557
+    },
+    "psCap": {
+     "top": 571,
+     "bottom": 649
+    },
+    "devHead": {
+     "top": 733,
+     "bottom": 748
+    },
+    "firstHeadline": {
+     "top": 771,
+     "bottom": 796
+    },
+    "tabbar": {
+     "top": 0,
+     "bottom": 0
+    }
+   },
+   "innerHeight": 900,
+   "case": "pulse=invalid",
+   "url": "http://127.0.0.1:5078/D/?pulse=invalid",
+   "viewport": "desktop",
+   "shown_not_eligible": []
+  },
+  {
+   "latest": false,
+   "play": false,
+   "watchCta": false,
+   "gateChips": 0,
+   "qaPanel": false,
+   "qaGatesTable": false,
+   "fixtureLabel": true,
+   "unavailableCard": false,
+   "psEyebrow": "Featured \u00b7 sources checked",
+   "devTitle": "The Intelligence Brief",
+   "verifiedItems": 3,
+   "verifiedFixtureItems": 3,
+   "unverifiedRows": 0,
+   "shownHrefs": [
+    "https://protocolpulse.io/articles/coldcards-weak-seeds-led-to-242m-bitcoin-thefts",
+    "https://protocolpulse.io/articles/unicredits-bitcoin-bond-a-game-of-patience-in-italy",
+    "https://protocolpulse.io/articles/north-koreas-247m-binance-heist-routed-through-one-mixer",
+    "https://protocolpulse.io/articles/mining-revenue-hits-record-high",
+    "https://protocolpulse.io/articles/bitcoins-long-term-case-strengthened-by-market-entry",
+    "https://protocolpulse.io/articles/bitcoin-price-dips-amid-market-volatility"
+   ],
+   "unverifiedMarkers": 6,
+   "dots": [
+    {
+     "id": "price",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "blocks",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "fees",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "hash",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "diff",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "blocks",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "fees",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "diff",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "hash",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "mempool",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    }
+   ],
+   "details": [
+    "BTC / USD \u2014 https://mempool.space/api/v1/prices \u2014 source time 18:00 ET \u2014 checked 18:07 ET",
+    "BTC price 24 h ago \u2014 https://mempool.space/api/v1/historical-price \u2014 a reference price from 24 h ago; freshness judged on the check time \u2014 checked 18:07 ET",
+    "Latest blocks \u2014 https://mempool.space/api/v1/blocks \u2014 freshness judged on the check time (blocks arrive irregularly) \u2014 checked 18:07 ET",
+    "Next-block fees \u2014 https://mempool.space/api/v1/fees/recommended \u2014 the source gives no timestamp for this value \u2014 checked 18:07 ET",
+    "Hashrate (estimate) \u2014 https://mempool.space/api/v1/mining/hashrate/1m \u2014 the source gives no timestamp for this value \u2014 checked 18:07 ET",
+    "Difficulty epoch \u2014 https://mempool.space/api/v1/difficulty-adjustment \u2014 the source gives no timestamp for this value \u2014 checked 18:07 ET",
+    "Mempool backlog \u2014 https://mempool.space/api/mempool \u2014 the source gives no timestamp for this value \u2014 checked 18:07 ET"
+   ],
+   "mono": [],
+   "vocab": [],
+   "sywh": "",
+   "order": {
+    "devBeforeRiver": true,
+    "riverBeforeRail": true
+   },
+   "rects": {
+    "strip": {
+     "top": 87,
+     "bottom": 132
+    },
+    "h1": {
+     "top": 314,
+     "bottom": 392
+    },
+    "poster": {
+     "top": 166,
+     "bottom": 557
+    },
+    "psCap": {
+     "top": 571,
+     "bottom": 727
+    },
+    "devHead": {
+     "top": 811,
+     "bottom": 826
+    },
+    "firstHeadline": {
+     "top": 897,
+     "bottom": 951
+    },
+    "tabbar": {
+     "top": 0,
+     "bottom": 0
+    }
+   },
+   "innerHeight": 900,
+   "case": "pulse=old&verify=fixture",
+   "url": "http://127.0.0.1:5078/D/?pulse=old&verify=fixture",
+   "viewport": "desktop",
+   "shown_not_eligible": []
+  },
+  {
+   "latest": false,
+   "play": false,
+   "watchCta": false,
+   "gateChips": 0,
+   "qaPanel": false,
+   "qaGatesTable": false,
+   "fixtureLabel": true,
+   "unavailableCard": false,
+   "psEyebrow": "Featured \u00b7 sources checked",
+   "devTitle": "The Intelligence Brief",
+   "verifiedItems": 3,
+   "verifiedFixtureItems": 3,
+   "unverifiedRows": 0,
+   "shownHrefs": [
+    "https://protocolpulse.io/articles/coldcards-weak-seeds-led-to-242m-bitcoin-thefts",
+    "https://protocolpulse.io/articles/unicredits-bitcoin-bond-a-game-of-patience-in-italy",
+    "https://protocolpulse.io/articles/north-koreas-247m-binance-heist-routed-through-one-mixer",
+    "https://protocolpulse.io/articles/mining-revenue-hits-record-high",
+    "https://protocolpulse.io/articles/bitcoins-long-term-case-strengthened-by-market-entry",
+    "https://protocolpulse.io/articles/bitcoin-price-dips-amid-market-volatility"
+   ],
+   "unverifiedMarkers": 6,
+   "dots": [
+    {
+     "id": "price",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "blocks",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "fees",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "hash",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "diff",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "blocks",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "fees",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "diff",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "hash",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "mempool",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    }
+   ],
+   "details": [
+    "BTC / USD \u2014 https://mempool.space/api/v1/prices \u2014 source time 18:00 ET \u2014 checked 18:07 ET",
+    "BTC price 24 h ago \u2014 https://mempool.space/api/v1/historical-price \u2014 a reference price from 24 h ago; freshness judged on the check time \u2014 checked 18:07 ET",
+    "Latest blocks \u2014 https://mempool.space/api/v1/blocks \u2014 freshness judged on the check time (blocks arrive irregularly) \u2014 checked 18:07 ET",
+    "Next-block fees \u2014 https://mempool.space/api/v1/fees/recommended \u2014 the source gives no timestamp for this value \u2014 checked 18:07 ET",
+    "Hashrate (estimate) \u2014 https://mempool.space/api/v1/mining/hashrate/1m \u2014 the source gives no timestamp for this value \u2014 checked 18:07 ET",
+    "Difficulty epoch \u2014 https://mempool.space/api/v1/difficulty-adjustment \u2014 the source gives no timestamp for this value \u2014 checked 18:07 ET",
+    "Mempool backlog \u2014 https://mempool.space/api/mempool \u2014 the source gives no timestamp for this value \u2014 checked 18:07 ET"
+   ],
+   "mono": [],
+   "vocab": [],
+   "sywh": "",
+   "order": {
+    "devBeforeRiver": true,
+    "riverBeforeRail": true
+   },
+   "rects": {
+    "strip": {
+     "top": 87,
+     "bottom": 132
+    },
+    "h1": {
+     "top": 298,
+     "bottom": 376
+    },
+    "poster": {
+     "top": 166,
+     "bottom": 557
+    },
+    "psCap": {
+     "top": 571,
+     "bottom": 696
+    },
+    "devHead": {
+     "top": 780,
+     "bottom": 795
+    },
+    "firstHeadline": {
+     "top": 865,
+     "bottom": 919
+    },
+    "tabbar": {
+     "top": 0,
+     "bottom": 0
+    }
+   },
+   "innerHeight": 900,
+   "case": "verify=fixture",
+   "url": "http://127.0.0.1:5078/D/?verify=fixture",
+   "viewport": "desktop",
+   "shown_not_eligible": []
+  },
+  {
+   "latest": false,
+   "play": false,
+   "watchCta": false,
+   "gateChips": 0,
+   "qaPanel": true,
+   "qaGatesTable": true,
+   "fixtureLabel": false,
+   "unavailableCard": true,
+   "psEyebrow": "Pulse Check",
+   "devTitle": "Latest reporting",
+   "verifiedItems": 0,
+   "verifiedFixtureItems": 0,
+   "unverifiedRows": 3,
+   "shownHrefs": [
+    "https://protocolpulse.io/articles/coldcards-weak-seeds-led-to-242m-bitcoin-thefts",
+    "https://protocolpulse.io/articles/unicredits-bitcoin-bond-a-game-of-patience-in-italy",
+    "https://protocolpulse.io/articles/north-koreas-247m-binance-heist-routed-through-one-mixer",
+    "https://protocolpulse.io/articles/mining-revenue-hits-record-high",
+    "https://protocolpulse.io/articles/bitcoins-long-term-case-strengthened-by-market-entry",
+    "https://protocolpulse.io/articles/bitcoin-price-dips-amid-market-volatility",
+    "https://protocolpulse.io/articles/strive-buys-no-bitcoin-holdings-flat"
+   ],
+   "unverifiedMarkers": 7,
+   "dots": [
+    {
+     "id": "price",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "blocks",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "fees",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "hash",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "diff",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "blocks",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "fees",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "diff",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "hash",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "mempool",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    }
+   ],
+   "details": [
+    "BTC / USD \u2014 https://mempool.space/api/v1/prices \u2014 source time 18:05 ET \u2014 checked 18:07 ET",
+    "BTC price 24 h ago \u2014 https://mempool.space/api/v1/historical-price \u2014 a reference price from 24 h ago; freshness judged on the check time \u2014 checked 18:07 ET",
+    "Latest blocks \u2014 https://mempool.space/api/v1/blocks \u2014 freshness judged on the check time (blocks arrive irregularly) \u2014 checked 18:07 ET",
+    "Next-block fees \u2014 https://mempool.space/api/v1/fees/recommended \u2014 the source gives no timestamp for this value \u2014 checked 18:07 ET",
+    "Hashrate (estimate) \u2014 https://mempool.space/api/v1/mining/hashrate/1m \u2014 the source gives no timestamp for this value \u2014 checked 18:07 ET",
+    "Difficulty epoch \u2014 https://mempool.space/api/v1/difficulty-adjustment \u2014 the source gives no timestamp for this value \u2014 checked 18:07 ET",
+    "Mempool backlog \u2014 https://mempool.space/api/mempool \u2014 the source gives no timestamp for this value \u2014 checked 18:07 ET"
+   ],
+   "mono": [],
+   "vocab": [],
+   "sywh": "",
+   "order": {
+    "devBeforeRiver": true,
+    "riverBeforeRail": true
+   },
+   "rects": {
+    "strip": {
+     "top": 87,
+     "bottom": 132
+    },
+    "h1": {
+     "top": 275,
+     "bottom": 353
+    },
+    "poster": {
+     "top": 166,
+     "bottom": 557
+    },
+    "psCap": {
+     "top": 571,
+     "bottom": 649
+    },
+    "devHead": {
+     "top": 733,
+     "bottom": 748
+    },
+    "firstHeadline": {
+     "top": 771,
+     "bottom": 796
+    },
+    "tabbar": {
+     "top": 0,
+     "bottom": 0
+    }
+   },
+   "innerHeight": 900,
+   "case": "qa=gates",
+   "url": "http://127.0.0.1:5078/D/?qa=gates",
+   "viewport": "desktop",
+   "shown_not_eligible": []
+  },
+  {
+   "latest": false,
+   "play": false,
+   "watchCta": false,
+   "gateChips": 0,
+   "qaPanel": true,
+   "qaGatesTable": false,
+   "fixtureLabel": false,
+   "unavailableCard": true,
+   "psEyebrow": "Pulse Check",
+   "devTitle": "Latest reporting",
+   "verifiedItems": 0,
+   "verifiedFixtureItems": 0,
+   "unverifiedRows": 3,
+   "shownHrefs": [
+    "https://protocolpulse.io/articles/coldcards-weak-seeds-led-to-242m-bitcoin-thefts",
+    "https://protocolpulse.io/articles/unicredits-bitcoin-bond-a-game-of-patience-in-italy",
+    "https://protocolpulse.io/articles/north-koreas-247m-binance-heist-routed-through-one-mixer",
+    "https://protocolpulse.io/articles/mining-revenue-hits-record-high",
+    "https://protocolpulse.io/articles/bitcoins-long-term-case-strengthened-by-market-entry",
+    "https://protocolpulse.io/articles/bitcoin-price-dips-amid-market-volatility",
+    "https://protocolpulse.io/articles/strive-buys-no-bitcoin-holdings-flat"
+   ],
+   "unverifiedMarkers": 7,
+   "dots": [
+    {
+     "id": "price",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "blocks",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "fees",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "hash",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "diff",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "blocks",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "fees",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "diff",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "hash",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "mempool",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    }
+   ],
+   "details": [
+    "BTC / USD \u2014 https://mempool.space/api/v1/prices \u2014 source time 18:00 ET \u2014 checked 18:07 ET",
+    "BTC price 24 h ago \u2014 https://mempool.space/api/v1/historical-price \u2014 a reference price from 24 h ago; freshness judged on the check time \u2014 checked 18:07 ET",
+    "Latest blocks \u2014 https://mempool.space/api/v1/blocks \u2014 freshness judged on the check time (blocks arrive irregularly) \u2014 checked 18:07 ET",
+    "Next-block fees \u2014 https://mempool.space/api/v1/fees/recommended \u2014 the source gives no timestamp for this value \u2014 checked 18:07 ET",
+    "Hashrate (estimate) \u2014 https://mempool.space/api/v1/mining/hashrate/1m \u2014 the source gives no timestamp for this value \u2014 checked 18:07 ET",
+    "Difficulty epoch \u2014 https://mempool.space/api/v1/difficulty-adjustment \u2014 the source gives no timestamp for this value \u2014 checked 18:07 ET",
+    "Mempool backlog \u2014 https://mempool.space/api/mempool \u2014 the source gives no timestamp for this value \u2014 checked 18:07 ET"
+   ],
+   "mono": [],
+   "vocab": [],
+   "sywh": "",
+   "order": {
+    "devBeforeRiver": true,
+    "riverBeforeRail": true
+   },
+   "rects": {
+    "strip": {
+     "top": 87,
+     "bottom": 132
+    },
+    "h1": {
+     "top": 275,
+     "bottom": 353
+    },
+    "poster": {
+     "top": 166,
+     "bottom": 557
+    },
+    "psCap": {
+     "top": 571,
+     "bottom": 649
+    },
+    "devHead": {
+     "top": 733,
+     "bottom": 748
+    },
+    "firstHeadline": {
+     "top": 771,
+     "bottom": 796
+    },
+    "tabbar": {
+     "top": 0,
+     "bottom": 0
+    }
+   },
+   "innerHeight": 900,
+   "case": "qa=eligibility",
+   "url": "http://127.0.0.1:5078/D/?qa=eligibility",
+   "viewport": "desktop",
+   "shown_not_eligible": []
+  },
+  {
+   "latest": false,
+   "play": false,
+   "watchCta": false,
+   "gateChips": 0,
+   "qaPanel": false,
+   "qaGatesTable": false,
+   "fixtureLabel": false,
+   "unavailableCard": true,
+   "psEyebrow": "Pulse Check",
+   "devTitle": "Latest reporting",
+   "verifiedItems": 0,
+   "verifiedFixtureItems": 0,
+   "unverifiedRows": 3,
+   "shownHrefs": [
+    "https://protocolpulse.io/articles/coldcards-weak-seeds-led-to-242m-bitcoin-thefts",
+    "https://protocolpulse.io/articles/unicredits-bitcoin-bond-a-game-of-patience-in-italy",
+    "https://protocolpulse.io/articles/north-koreas-247m-binance-heist-routed-through-one-mixer",
+    "https://protocolpulse.io/articles/mining-revenue-hits-record-high",
+    "https://protocolpulse.io/articles/bitcoins-long-term-case-strengthened-by-market-entry",
+    "https://protocolpulse.io/articles/bitcoin-price-dips-amid-market-volatility",
+    "https://protocolpulse.io/articles/strive-buys-no-bitcoin-holdings-flat"
+   ],
+   "unverifiedMarkers": 7,
+   "dots": [
+    {
+     "id": "price",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "blocks",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "fees",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "hash",
+     "st": "unavailable",
+     "bg": "rgba(0, 0, 0, 0)",
+     "border": "rgba(255, 255, 255, 0.58) 1px"
+    },
+    {
+     "id": "diff",
+     "st": "stale",
+     "bg": "rgb(248, 193, 92)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "blocks",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "fees",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "diff",
+     "st": "stale",
+     "bg": "rgb(248, 193, 92)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "hash",
+     "st": "unavailable",
+     "bg": "rgba(0, 0, 0, 0)",
+     "border": "rgba(255, 255, 255, 0.58) 1px"
+    },
+    {
+     "id": "mempool",
+     "st": "unavailable",
+     "bg": "rgba(0, 0, 0, 0)",
+     "border": "rgba(255, 255, 255, 0.58) 1px"
+    }
+   ],
+   "details": [
+    "BTC / USD \u2014 https://mempool.space/api/v1/prices \u2014 source time 18:00 ET \u2014 checked 18:07 ET",
+    "BTC price 24 h ago \u2014 https://mempool.space/api/v1/historical-price \u2014 a reference price from 24 h ago; freshness judged on the check time \u2014 checked 18:07 ET",
+    "Latest blocks \u2014 https://mempool.space/api/v1/blocks \u2014 freshness judged on the check time (blocks arrive irregularly) \u2014 checked 18:07 ET",
+    "Next-block fees \u2014 https://mempool.space/api/v1/fees/recommended \u2014 the source gives no timestamp for this value \u2014 checked 18:07 ET",
+    "Hashrate (estimate) \u2014 https://mempool.space/api/v1/mining/hashrate/1m \u2014 the source gives no timestamp for this value \u2014 not yet fetched",
+    "Difficulty epoch \u2014 https://mempool.space/api/v1/difficulty-adjustment \u2014 the source gives no timestamp for this value \u2014 checked 15:33 ET (snapshot 2026-11-24 15:33:14 EST)",
+    "Mempool backlog \u2014 https://mempool.space/api/mempool \u2014 the source gives no timestamp for this value \u2014 checked 15:33 ET (snapshot 2026-11-24 15:33:14 EST)"
+   ],
+   "mono": [],
+   "vocab": [],
+   "sywh": "",
+   "order": {
+    "devBeforeRiver": true,
+    "riverBeforeRail": true
+   },
+   "rects": {
+    "strip": {
+     "top": 87,
+     "bottom": 132
+    },
+    "h1": {
+     "top": 275,
+     "bottom": 353
+    },
+    "poster": {
+     "top": 166,
+     "bottom": 557
+    },
+    "psCap": {
+     "top": 571,
+     "bottom": 649
+    },
+    "devHead": {
+     "top": 733,
+     "bottom": 748
+    },
+    "firstHeadline": {
+     "top": 771,
+     "bottom": 796
+    },
+    "tabbar": {
+     "top": 0,
+     "bottom": 0
+    }
+   },
+   "innerHeight": 900,
+   "case": "demo=mixed",
+   "url": "http://127.0.0.1:5078/D/?demo=mixed",
+   "viewport": "desktop",
+   "shown_not_eligible": []
+  },
+  {
+   "latest": false,
+   "play": false,
+   "watchCta": false,
+   "gateChips": 0,
+   "qaPanel": false,
+   "qaGatesTable": false,
+   "fixtureLabel": false,
+   "unavailableCard": true,
+   "psEyebrow": "Pulse Check",
+   "devTitle": "Latest reporting",
+   "verifiedItems": 0,
+   "verifiedFixtureItems": 0,
+   "unverifiedRows": 3,
+   "shownHrefs": [
+    "https://protocolpulse.io/articles/coldcards-weak-seeds-led-to-242m-bitcoin-thefts",
+    "https://protocolpulse.io/articles/unicredits-bitcoin-bond-a-game-of-patience-in-italy",
+    "https://protocolpulse.io/articles/north-koreas-247m-binance-heist-routed-through-one-mixer",
+    "https://protocolpulse.io/articles/mining-revenue-hits-record-high",
+    "https://protocolpulse.io/articles/bitcoins-long-term-case-strengthened-by-market-entry",
+    "https://protocolpulse.io/articles/bitcoin-price-dips-amid-market-volatility",
+    "https://protocolpulse.io/articles/strive-buys-no-bitcoin-holdings-flat"
+   ],
+   "unverifiedMarkers": 7,
+   "dots": [
+    {
+     "id": "price",
+     "st": "unavailable",
+     "bg": "rgba(0, 0, 0, 0)",
+     "border": "rgba(255, 255, 255, 0.58) 1px"
+    },
+    {
+     "id": "blocks",
+     "st": "unavailable",
+     "bg": "rgba(0, 0, 0, 0)",
+     "border": "rgba(255, 255, 255, 0.58) 1px"
+    },
+    {
+     "id": "fees",
+     "st": "unavailable",
+     "bg": "rgba(0, 0, 0, 0)",
+     "border": "rgba(255, 255, 255, 0.58) 1px"
+    },
+    {
+     "id": "hash",
+     "st": "unavailable",
+     "bg": "rgba(0, 0, 0, 0)",
+     "border": "rgba(255, 255, 255, 0.58) 1px"
+    },
+    {
+     "id": "diff",
+     "st": "unavailable",
+     "bg": "rgba(0, 0, 0, 0)",
+     "border": "rgba(255, 255, 255, 0.58) 1px"
+    },
+    {
+     "id": "blocks",
+     "st": "unavailable",
+     "bg": "rgba(0, 0, 0, 0)",
+     "border": "rgba(255, 255, 255, 0.58) 1px"
+    },
+    {
+     "id": "fees",
+     "st": "unavailable",
+     "bg": "rgba(0, 0, 0, 0)",
+     "border": "rgba(255, 255, 255, 0.58) 1px"
+    },
+    {
+     "id": "diff",
+     "st": "unavailable",
+     "bg": "rgba(0, 0, 0, 0)",
+     "border": "rgba(255, 255, 255, 0.58) 1px"
+    },
+    {
+     "id": "hash",
+     "st": "unavailable",
+     "bg": "rgba(0, 0, 0, 0)",
+     "border": "rgba(255, 255, 255, 0.58) 1px"
+    },
+    {
+     "id": "mempool",
+     "st": "unavailable",
+     "bg": "rgba(0, 0, 0, 0)",
+     "border": "rgba(255, 255, 255, 0.58) 1px"
+    }
+   ],
+   "details": [
+    "BTC / USD \u2014 https://mempool.space/api/v1/prices \u2014 source time not given \u2014 not yet fetched",
+    "BTC price 24 h ago \u2014 https://mempool.space/api/v1/historical-price \u2014 a reference price from 24 h ago; freshness judged on the check time \u2014 not yet fetched",
+    "Latest blocks \u2014 https://mempool.space/api/v1/blocks \u2014 freshness judged on the check time (blocks arrive irregularly) \u2014 not yet fetched",
+    "Next-block fees \u2014 https://mempool.space/api/v1/fees/recommended \u2014 the source gives no timestamp for this value \u2014 not yet fetched",
+    "Hashrate (estimate) \u2014 https://mempool.space/api/v1/mining/hashrate/1m \u2014 the source gives no timestamp for this value \u2014 not yet fetched",
+    "Difficulty epoch \u2014 https://mempool.space/api/v1/difficulty-adjustment \u2014 the source gives no timestamp for this value \u2014 not yet fetched",
+    "Mempool backlog \u2014 https://mempool.space/api/mempool \u2014 the source gives no timestamp for this value \u2014 not yet fetched"
+   ],
+   "mono": [],
+   "vocab": [],
+   "sywh": "",
+   "order": {
+    "devBeforeRiver": true,
+    "riverBeforeRail": true
+   },
+   "rects": {
+    "strip": {
+     "top": 87,
+     "bottom": 132
+    },
+    "h1": {
+     "top": 275,
+     "bottom": 353
+    },
+    "poster": {
+     "top": 166,
+     "bottom": 557
+    },
+    "psCap": {
+     "top": 571,
+     "bottom": 649
+    },
+    "devHead": {
+     "top": 733,
+     "bottom": 748
+    },
+    "firstHeadline": {
+     "top": 771,
+     "bottom": 796
+    },
+    "tabbar": {
+     "top": 0,
+     "bottom": 0
+    }
+   },
+   "innerHeight": 900,
+   "case": "demo=unavailable",
+   "url": "http://127.0.0.1:5078/D/?demo=unavailable",
+   "viewport": "desktop",
+   "shown_not_eligible": []
+  },
+  {
+   "latest": false,
+   "play": false,
+   "watchCta": false,
+   "gateChips": 0,
+   "qaPanel": false,
+   "qaGatesTable": false,
+   "fixtureLabel": false,
+   "unavailableCard": true,
+   "psEyebrow": "Pulse Check",
+   "devTitle": "Latest reporting",
+   "verifiedItems": 0,
+   "verifiedFixtureItems": 0,
+   "unverifiedRows": 3,
+   "shownHrefs": [
+    "https://protocolpulse.io/articles/coldcards-weak-seeds-led-to-242m-bitcoin-thefts",
+    "https://protocolpulse.io/articles/unicredits-bitcoin-bond-a-game-of-patience-in-italy",
+    "https://protocolpulse.io/articles/north-koreas-247m-binance-heist-routed-through-one-mixer",
+    "https://protocolpulse.io/articles/mining-revenue-hits-record-high",
+    "https://protocolpulse.io/articles/bitcoins-long-term-case-strengthened-by-market-entry",
+    "https://protocolpulse.io/articles/bitcoin-price-dips-amid-market-volatility",
+    "https://protocolpulse.io/articles/strive-buys-no-bitcoin-holdings-flat"
+   ],
+   "unverifiedMarkers": 7,
+   "dots": [
+    {
+     "id": "price",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "blocks",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "fees",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "hash",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "diff",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "blocks",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "fees",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "diff",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "hash",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "mempool",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    }
+   ],
+   "details": [
+    "BTC / USD \u2014 https://mempool.space/api/v1/prices \u2014 source time 18:05 ET \u2014 checked 18:07 ET",
+    "BTC price 24 h ago \u2014 https://mempool.space/api/v1/historical-price \u2014 a reference price from 24 h ago; freshness judged on the check time \u2014 checked 18:07 ET",
+    "Latest blocks \u2014 https://mempool.space/api/v1/blocks \u2014 freshness judged on the check time (blocks arrive irregularly) \u2014 checked 18:07 ET",
+    "Next-block fees \u2014 https://mempool.space/api/v1/fees/recommended \u2014 the source gives no timestamp for this value \u2014 checked 18:07 ET",
+    "Hashrate (estimate) \u2014 https://mempool.space/api/v1/mining/hashrate/1m \u2014 the source gives no timestamp for this value \u2014 checked 18:07 ET",
+    "Difficulty epoch \u2014 https://mempool.space/api/v1/difficulty-adjustment \u2014 the source gives no timestamp for this value \u2014 checked 18:07 ET",
+    "Mempool backlog \u2014 https://mempool.space/api/mempool \u2014 the source gives no timestamp for this value \u2014 checked 18:07 ET"
+   ],
+   "mono": [],
+   "vocab": [],
+   "sywh": "",
+   "order": {
+    "devBeforeRiver": true,
+    "riverBeforeRail": true
+   },
+   "rects": {
+    "strip": {
+     "top": 79,
+     "bottom": 146
+    },
+    "h1": {
+     "top": 162,
+     "bottom": 224
+    },
+    "poster": {
+     "top": 240,
+     "bottom": 460
+    },
+    "psCap": {
+     "top": 472,
+     "bottom": 568
+    },
+    "devHead": {
+     "top": 609,
+     "bottom": 624
+    },
+    "firstHeadline": {
+     "top": 646,
+     "bottom": 689
+    },
+    "tabbar": {
+     "top": 780,
+     "bottom": 844
+    }
+   },
+   "innerHeight": 844,
+   "case": "sywh first visit",
+   "url": "http://127.0.0.1:5078/D/",
+   "viewport": "mobile",
+   "shown_not_eligible": []
+  },
+  {
+   "latest": false,
+   "play": false,
+   "watchCta": false,
+   "gateChips": 0,
+   "qaPanel": false,
+   "qaGatesTable": false,
+   "fixtureLabel": false,
+   "unavailableCard": true,
+   "psEyebrow": "Pulse Check",
+   "devTitle": "Latest reporting",
+   "verifiedItems": 0,
+   "verifiedFixtureItems": 0,
+   "unverifiedRows": 3,
+   "shownHrefs": [
+    "https://protocolpulse.io/articles/coldcards-weak-seeds-led-to-242m-bitcoin-thefts",
+    "https://protocolpulse.io/articles/unicredits-bitcoin-bond-a-game-of-patience-in-italy",
+    "https://protocolpulse.io/articles/north-koreas-247m-binance-heist-routed-through-one-mixer",
+    "https://protocolpulse.io/articles/mining-revenue-hits-record-high",
+    "https://protocolpulse.io/articles/bitcoins-long-term-case-strengthened-by-market-entry",
+    "https://protocolpulse.io/articles/bitcoin-price-dips-amid-market-volatility",
+    "https://protocolpulse.io/articles/strive-buys-no-bitcoin-holdings-flat"
+   ],
+   "unverifiedMarkers": 7,
+   "dots": [
+    {
+     "id": "price",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "blocks",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "fees",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "hash",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "diff",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "blocks",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "fees",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "diff",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "hash",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "mempool",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    }
+   ],
+   "details": [
+    "BTC / USD \u2014 https://mempool.space/api/v1/prices \u2014 source time 18:00 ET \u2014 checked 18:08 ET",
+    "BTC price 24 h ago \u2014 https://mempool.space/api/v1/historical-price \u2014 a reference price from 24 h ago; freshness judged on the check time \u2014 checked 18:08 ET",
+    "Latest blocks \u2014 https://mempool.space/api/v1/blocks \u2014 freshness judged on the check time (blocks arrive irregularly) \u2014 checked 18:08 ET",
+    "Next-block fees \u2014 https://mempool.space/api/v1/fees/recommended \u2014 the source gives no timestamp for this value \u2014 checked 18:08 ET",
+    "Hashrate (estimate) \u2014 https://mempool.space/api/v1/mining/hashrate/1m \u2014 the source gives no timestamp for this value \u2014 checked 18:08 ET",
+    "Difficulty epoch \u2014 https://mempool.space/api/v1/difficulty-adjustment \u2014 the source gives no timestamp for this value \u2014 checked 18:08 ET",
+    "Mempool backlog \u2014 https://mempool.space/api/mempool \u2014 the source gives no timestamp for this value \u2014 checked 18:08 ET"
+   ],
+   "mono": [],
+   "vocab": [],
+   "sywh": "",
+   "order": {
+    "devBeforeRiver": true,
+    "riverBeforeRail": true
+   },
+   "rects": {
+    "strip": {
+     "top": 79,
+     "bottom": 146
+    },
+    "h1": {
+     "top": 162,
+     "bottom": 224
+    },
+    "poster": {
+     "top": 240,
+     "bottom": 460
+    },
+    "psCap": {
+     "top": 472,
+     "bottom": 568
+    },
+    "devHead": {
+     "top": 609,
+     "bottom": 624
+    },
+    "firstHeadline": {
+     "top": 646,
+     "bottom": 689
+    },
+    "tabbar": {
+     "top": 780,
+     "bottom": 844
+    }
+   },
+   "innerHeight": 844,
+   "case": "sywh returning <30 min",
+   "url": "http://127.0.0.1:5078/D/",
+   "viewport": "mobile",
+   "shown_not_eligible": []
+  },
+  {
+   "latest": false,
+   "play": false,
+   "watchCta": false,
+   "gateChips": 0,
+   "qaPanel": false,
+   "qaGatesTable": false,
+   "fixtureLabel": false,
+   "unavailableCard": true,
+   "psEyebrow": "Pulse Check",
+   "devTitle": "Latest reporting",
+   "verifiedItems": 0,
+   "verifiedFixtureItems": 0,
+   "unverifiedRows": 3,
+   "shownHrefs": [
+    "https://protocolpulse.io/articles/coldcards-weak-seeds-led-to-242m-bitcoin-thefts",
+    "https://protocolpulse.io/articles/unicredits-bitcoin-bond-a-game-of-patience-in-italy",
+    "https://protocolpulse.io/articles/north-koreas-247m-binance-heist-routed-through-one-mixer",
+    "https://protocolpulse.io/articles/mining-revenue-hits-record-high",
+    "https://protocolpulse.io/articles/bitcoins-long-term-case-strengthened-by-market-entry",
+    "https://protocolpulse.io/articles/bitcoin-price-dips-amid-market-volatility",
+    "https://protocolpulse.io/articles/strive-buys-no-bitcoin-holdings-flat"
+   ],
+   "unverifiedMarkers": 7,
+   "dots": [
+    {
+     "id": "price",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "blocks",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "fees",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "hash",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "diff",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "blocks",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "fees",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "diff",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "hash",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "mempool",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    }
+   ],
+   "details": [
+    "BTC / USD \u2014 https://mempool.space/api/v1/prices \u2014 source time 18:00 ET \u2014 checked 18:08 ET",
+    "BTC price 24 h ago \u2014 https://mempool.space/api/v1/historical-price \u2014 a reference price from 24 h ago; freshness judged on the check time \u2014 checked 18:08 ET",
+    "Latest blocks \u2014 https://mempool.space/api/v1/blocks \u2014 freshness judged on the check time (blocks arrive irregularly) \u2014 checked 18:08 ET",
+    "Next-block fees \u2014 https://mempool.space/api/v1/fees/recommended \u2014 the source gives no timestamp for this value \u2014 checked 18:08 ET",
+    "Hashrate (estimate) \u2014 https://mempool.space/api/v1/mining/hashrate/1m \u2014 the source gives no timestamp for this value \u2014 checked 18:08 ET",
+    "Difficulty epoch \u2014 https://mempool.space/api/v1/difficulty-adjustment \u2014 the source gives no timestamp for this value \u2014 checked 18:08 ET",
+    "Mempool backlog \u2014 https://mempool.space/api/mempool \u2014 the source gives no timestamp for this value \u2014 checked 18:08 ET"
+   ],
+   "mono": [],
+   "vocab": [],
+   "sywh": "Since 16:08 ET \u00b7 17 blocks found \u00b7 BTC \u25b2 0.7%",
+   "order": {
+    "devBeforeRiver": true,
+    "riverBeforeRail": true
+   },
+   "rects": {
+    "strip": {
+     "top": 79,
+     "bottom": 146
+    },
+    "h1": {
+     "top": 162,
+     "bottom": 224
+    },
+    "poster": {
+     "top": 299,
+     "bottom": 519
+    },
+    "psCap": {
+     "top": 531,
+     "bottom": 627
+    },
+    "devHead": {
+     "top": 668,
+     "bottom": 683
+    },
+    "firstHeadline": {
+     "top": 705,
+     "bottom": 748
+    },
+    "tabbar": {
+     "top": 780,
+     "bottom": 844
+    }
+   },
+   "innerHeight": 844,
+   "case": "sywh returning 2 h (live)",
+   "url": "http://127.0.0.1:5078/D/",
+   "viewport": "mobile",
+   "shown_not_eligible": []
+  },
+  {
+   "latest": false,
+   "play": false,
+   "watchCta": false,
+   "gateChips": 0,
+   "qaPanel": false,
+   "qaGatesTable": false,
+   "fixtureLabel": false,
+   "unavailableCard": true,
+   "psEyebrow": "Pulse Check",
+   "devTitle": "Latest reporting",
+   "verifiedItems": 0,
+   "verifiedFixtureItems": 0,
+   "unverifiedRows": 3,
+   "shownHrefs": [
+    "https://protocolpulse.io/articles/coldcards-weak-seeds-led-to-242m-bitcoin-thefts",
+    "https://protocolpulse.io/articles/unicredits-bitcoin-bond-a-game-of-patience-in-italy",
+    "https://protocolpulse.io/articles/north-koreas-247m-binance-heist-routed-through-one-mixer",
+    "https://protocolpulse.io/articles/mining-revenue-hits-record-high",
+    "https://protocolpulse.io/articles/bitcoins-long-term-case-strengthened-by-market-entry",
+    "https://protocolpulse.io/articles/bitcoin-price-dips-amid-market-volatility",
+    "https://protocolpulse.io/articles/strive-buys-no-bitcoin-holdings-flat"
+   ],
+   "unverifiedMarkers": 7,
+   "dots": [
+    {
+     "id": "price",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "blocks",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "fees",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "hash",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "diff",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "blocks",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "fees",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "diff",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "hash",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "mempool",
+     "st": "live",
+     "bg": "rgb(34, 197, 94)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    }
+   ],
+   "details": [
+    "BTC / USD \u2014 https://mempool.space/api/v1/prices \u2014 source time 18:00 ET \u2014 checked 18:08 ET",
+    "BTC price 24 h ago \u2014 https://mempool.space/api/v1/historical-price \u2014 a reference price from 24 h ago; freshness judged on the check time \u2014 checked 18:08 ET",
+    "Latest blocks \u2014 https://mempool.space/api/v1/blocks \u2014 freshness judged on the check time (blocks arrive irregularly) \u2014 checked 18:08 ET",
+    "Next-block fees \u2014 https://mempool.space/api/v1/fees/recommended \u2014 the source gives no timestamp for this value \u2014 checked 18:08 ET",
+    "Hashrate (estimate) \u2014 https://mempool.space/api/v1/mining/hashrate/1m \u2014 the source gives no timestamp for this value \u2014 checked 18:08 ET",
+    "Difficulty epoch \u2014 https://mempool.space/api/v1/difficulty-adjustment \u2014 the source gives no timestamp for this value \u2014 checked 18:08 ET",
+    "Mempool backlog \u2014 https://mempool.space/api/mempool \u2014 the source gives no timestamp for this value \u2014 checked 18:08 ET"
+   ],
+   "mono": [],
+   "vocab": [],
+   "sywh": "Since 15:33 ET \u00b7 17 blocks found \u00b7 BTC \u25b2 0.7%\nQA seed: previous visit taken from the snapshot captured 15:33 ET.",
+   "order": {
+    "devBeforeRiver": true,
+    "riverBeforeRail": true
+   },
+   "rects": {
+    "strip": {
+     "top": 79,
+     "bottom": 146
+    },
+    "h1": {
+     "top": 162,
+     "bottom": 224
+    },
+    "poster": {
+     "top": 339,
+     "bottom": 559
+    },
+    "psCap": {
+     "top": 571,
+     "bottom": 667
+    },
+    "devHead": {
+     "top": 708,
+     "bottom": 723
+    },
+    "firstHeadline": {
+     "top": 745,
+     "bottom": 788
+    },
+    "tabbar": {
+     "top": 780,
+     "bottom": 844
+    }
+   },
+   "innerHeight": 844,
+   "case": "sywh seeded (?demo=returning)",
+   "url": "http://127.0.0.1:5078/D/?demo=returning",
+   "viewport": "mobile",
+   "shown_not_eligible": []
+  },
+  {
+   "latest": false,
+   "play": false,
+   "watchCta": false,
+   "gateChips": 0,
+   "qaPanel": false,
+   "qaGatesTable": false,
+   "fixtureLabel": false,
+   "unavailableCard": true,
+   "psEyebrow": "Pulse Check",
+   "devTitle": "Latest reporting",
+   "verifiedItems": 0,
+   "verifiedFixtureItems": 0,
+   "unverifiedRows": 3,
+   "shownHrefs": [
+    "https://protocolpulse.io/articles/coldcards-weak-seeds-led-to-242m-bitcoin-thefts",
+    "https://protocolpulse.io/articles/unicredits-bitcoin-bond-a-game-of-patience-in-italy",
+    "https://protocolpulse.io/articles/north-koreas-247m-binance-heist-routed-through-one-mixer",
+    "https://protocolpulse.io/articles/mining-revenue-hits-record-high",
+    "https://protocolpulse.io/articles/bitcoins-long-term-case-strengthened-by-market-entry",
+    "https://protocolpulse.io/articles/bitcoin-price-dips-amid-market-volatility",
+    "https://protocolpulse.io/articles/strive-buys-no-bitcoin-holdings-flat"
+   ],
+   "unverifiedMarkers": 7,
+   "dots": [
+    {
+     "id": "price",
+     "st": "stale",
+     "bg": "rgb(248, 193, 92)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "blocks",
+     "st": "stale",
+     "bg": "rgb(248, 193, 92)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "fees",
+     "st": "unavailable",
+     "bg": "rgba(0, 0, 0, 0)",
+     "border": "rgba(255, 255, 255, 0.58) 1px"
+    },
+    {
+     "id": "hash",
+     "st": "stale",
+     "bg": "rgb(248, 193, 92)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "diff",
+     "st": "stale",
+     "bg": "rgb(248, 193, 92)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "blocks",
+     "st": "stale",
+     "bg": "rgb(248, 193, 92)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "fees",
+     "st": "unavailable",
+     "bg": "rgba(0, 0, 0, 0)",
+     "border": "rgba(255, 255, 255, 0.58) 1px"
+    },
+    {
+     "id": "diff",
+     "st": "stale",
+     "bg": "rgb(248, 193, 92)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "hash",
+     "st": "stale",
+     "bg": "rgb(248, 193, 92)",
+     "border": "rgba(255, 255, 255, 0.58) 0px"
+    },
+    {
+     "id": "mempool",
+     "st": "unavailable",
+     "bg": "rgba(0, 0, 0, 0)",
+     "border": "rgba(255, 255, 255, 0.58) 1px"
+    }
+   ],
+   "details": [
+    "BTC / USD \u2014 https://mempool.space/api/v1/prices \u2014 source time 15:30 ET \u2014 checked 15:33 ET (snapshot 2026-11-24 15:33:14 EST)",
+    "BTC price 24 h ago \u2014 https://mempool.space/api/v1/historical-price \u2014 a reference price from 24 h ago; freshness judged on the check time \u2014 checked 15:33 ET (snapshot 2026-11-24 15:33:14 EST)",
+    "Latest blocks \u2014 https://mempool.space/api/v1/blocks \u2014 freshness judged on the check time (blocks arrive irregularly) \u2014 checked 15:33 ET (snapshot 2026-11-24 15:33:14 EST)",
+    "Next-block fees \u2014 https://mempool.space/api/v1/fees/recommended \u2014 the source gives no timestamp for this value \u2014 checked 15:33 ET (snapshot 2026-11-24 15:33:14 EST)",
+    "Hashrate (estimate) \u2014 https://mempool.space/api/v1/mining/hashrate/1m \u2014 the source gives no timestamp for this value \u2014 checked 15:33 ET (snapshot 2026-11-24 15:33:14 EST)",
+    "Difficulty epoch \u2014 https://mempool.space/api/v1/difficulty-adjustment \u2014 the source gives no timestamp for this value \u2014 checked 15:33 ET (snapshot 2026-11-24 15:33:14 EST)",
+    "Mempool backlog \u2014 https://mempool.space/api/mempool \u2014 the source gives no timestamp for this value \u2014 checked 15:33 ET (snapshot 2026-11-24 15:33:14 EST)"
+   ],
+   "mono": [],
+   "vocab": [],
+   "sywh": "Since 16:08 ET \u00b7 nothing new to report yet",
+   "order": {
+    "devBeforeRiver": true,
+    "riverBeforeRail": true
+   },
+   "rects": {
+    "strip": {
+     "top": 79,
+     "bottom": 146
+    },
+    "h1": {
+     "top": 162,
+     "bottom": 224
+    },
+    "poster": {
+     "top": 299,
+     "bottom": 519
+    },
+    "psCap": {
+     "top": 531,
+     "bottom": 627
+    },
+    "devHead": {
+     "top": 668,
+     "bottom": 683
+    },
+    "firstHeadline": {
+     "top": 705,
+     "bottom": 748
+    },
+    "tabbar": {
+     "top": 780,
+     "bottom": 844
+    }
+   },
+   "innerHeight": 844,
+   "case": "sywh 2 h, metrics forced STALE",
+   "url": "http://127.0.0.1:5078/D/?demo=stale",
+   "viewport": "mobile",
+   "shown_not_eligible": []
+  }
+ ]
+}

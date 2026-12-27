@@ -1,0 +1,584 @@
+{
+  "runs": {
+    "mobile": {
+      "target": "F_verify_updated_light",
+      "url": "http://127.0.0.1:5078/F/?verify=updated",
+      "viewport": "mobile",
+      "label": "iPhone 390x844 @3x",
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "touch": true,
+      "throttle": null,
+      "captured_at_et": "2026-11-25 17:40:41 EST",
+      "wall_s": 10.8,
+      "settle_ms": 4000,
+      "nav_error": null,
+      "dcl_ms": 152,
+      "load_ms": 705,
+      "ttfb_ms": 29,
+      "html_transfer_bytes": 109556,
+      "fcp_ms": 640,
+      "lcp_ms": 640,
+      "lcp_element": "p",
+      "cls": 0,
+      "layout_shifts": 0,
+      "inner_width": 413,
+      "scroll_width": 413,
+      "doc_height": 6915,
+      "dom_nodes": 760,
+      "h1": [
+        "The future is happening."
+      ],
+      "heading_sequence": "H4 H4 H4 H4 H4 H1 H2 H3 H2 H3 H3 H3 H2 H3 H3 H3 H3 H3 H3 H3 H2 H3 H2 H3 H3 H2 H2 H2 H3 H3 H3 H3 H2",
+      "title": "F \u00b7 Final consolidation \u2014 Protocol Pulse homepage prototype",
+      "horizontal_overflow_px": 23,
+      "layout_viewport_width": 413,
+      "horizontal_overflow_after_scroll_px": 23,
+      "requests": 21,
+      "transfer_bytes": 288866,
+      "transfer_by_type": {
+        "document": 109446,
+        "font": 85385,
+        "image": 46340,
+        "fetch": 46035,
+        "stylesheet": 1660
+      },
+      "hosts": {
+        "mempool.space": 7,
+        "127.0.0.1:5078": 5,
+        "i.ytimg.com": 4,
+        "fonts.gstatic.com": 3,
+        "fonts.googleapis.com": 2
+      },
+      "heaviest_requests": [
+        {
+          "url": "http://127.0.0.1:5078/F/?verify=updated",
+          "type": "document",
+          "bytes": 109446
+        },
+        {
+          "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+          "type": "font",
+          "bytes": 48839
+        },
+        {
+          "url": "http://127.0.0.1:5078/_data/snapshot.json",
+          "type": "fetch",
+          "bytes": 23069
+        },
+        {
+          "url": "https://fonts.gstatic.com/s/fraunces/v38/6NUh8FyLNQOQZAnv9bYEvDiIdE9Ea92uemAk_WBq8U_9v0c2Wa0K7iN7hzFUPJH58njr1K03gg7S2nfgRYIcaRyTCf7Tp0hGNw.woff2",
+          "type": "font",
+          "bytes": 18566
+        },
+        {
+          "url": "http://127.0.0.1:5078/F/assets/space-grotesk-600-latin.woff2",
+          "type": "font",
+          "bytes": 12890
+        },
+        {
+          "url": "https://i.ytimg.com/vi/svVsoaqLD1s/mqdefault.jpg",
+          "type": "image",
+          "bytes": 12591
+        },
+        {
+          "url": "https://i.ytimg.com/vi/-1S096mbL7c/mqdefault.jpg",
+          "type": "image",
+          "bytes": 12533
+        },
+        {
+          "url": "https://i.ytimg.com/vi/bzCENpB8esc/mqdefault.jpg",
+          "type": "image",
+          "bytes": 12298
+        },
+        {
+          "url": "https://mempool.space/api/v1/blocks",
+          "type": "fetch",
+          "bytes": 9514
+        },
+        {
+          "url": "https://i.ytimg.com/vi/TmiE245d0z8/mqdefault.jpg",
+          "type": "image",
+          "bytes": 8918
+        },
+        {
+          "url": "http://127.0.0.1:5078/_data/eligibility.json",
+          "type": "fetch",
+          "bytes": 6166
+        },
+        {
+          "url": "https://fonts.gstatic.com/l/font?kit=tDbY2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8FqtjOFmSsaepoCvlRHWiAjnT9xIXqNqqIf6cVCeaC3tWkP3UOnNg2n8D8HOQq05p&skey=48ad01c60053c",
+          "type": "font",
+          "bytes": 5090
+        },
+        {
+          "url": "http://127.0.0.1:5078/_data/books_placeholder.json",
+          "type": "fetch",
+          "bytes": 1540
+        },
+        {
+          "url": "https://mempool.space/api/v1/mining/hashrate/1m",
+          "type": "fetch",
+          "bytes": 1346
+        },
+        {
+          "url": "https://mempool.space/api/mempool",
+          "type": "fetch",
+          "bytes": 1144
+        }
+      ],
+      "all_requests": [
+        {
+          "url": "http://127.0.0.1:5078/F/?verify=updated",
+          "type": "document",
+          "bytes": 109446
+        },
+        {
+          "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+          "type": "font",
+          "bytes": 48839
+        },
+        {
+          "url": "http://127.0.0.1:5078/_data/snapshot.json",
+          "type": "fetch",
+          "bytes": 23069
+        },
+        {
+          "url": "https://fonts.gstatic.com/s/fraunces/v38/6NUh8FyLNQOQZAnv9bYEvDiIdE9Ea92uemAk_WBq8U_9v0c2Wa0K7iN7hzFUPJH58njr1K03gg7S2nfgRYIcaRyTCf7Tp0hGNw.woff2",
+          "type": "font",
+          "bytes": 18566
+        },
+        {
+          "url": "http://127.0.0.1:5078/F/assets/space-grotesk-600-latin.woff2",
+          "type": "font",
+          "bytes": 12890
+        },
+        {
+          "url": "https://i.ytimg.com/vi/svVsoaqLD1s/mqdefault.jpg",
+          "type": "image",
+          "bytes": 12591
+        },
+        {
+          "url": "https://i.ytimg.com/vi/-1S096mbL7c/mqdefault.jpg",
+          "type": "image",
+          "bytes": 12533
+        },
+        {
+          "url": "https://i.ytimg.com/vi/bzCENpB8esc/mqdefault.jpg",
+          "type": "image",
+          "bytes": 12298
+        },
+        {
+          "url": "https://mempool.space/api/v1/blocks",
+          "type": "fetch",
+          "bytes": 9514
+        },
+        {
+          "url": "https://i.ytimg.com/vi/TmiE245d0z8/mqdefault.jpg",
+          "type": "image",
+          "bytes": 8918
+        },
+        {
+          "url": "http://127.0.0.1:5078/_data/eligibility.json",
+          "type": "fetch",
+          "bytes": 6166
+        },
+        {
+          "url": "https://fonts.gstatic.com/l/font?kit=tDbY2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8FqtjOFmSsaepoCvlRHWiAjnT9xIXqNqqIf6cVCeaC3tWkP3UOnNg2n8D8HOQq05p&skey=48ad01c60053c",
+          "type": "font",
+          "bytes": 5090
+        },
+        {
+          "url": "http://127.0.0.1:5078/_data/books_placeholder.json",
+          "type": "fetch",
+          "bytes": 1540
+        },
+        {
+          "url": "https://mempool.space/api/v1/mining/hashrate/1m",
+          "type": "fetch",
+          "bytes": 1346
+        },
+        {
+          "url": "https://mempool.space/api/mempool",
+          "type": "fetch",
+          "bytes": 1144
+        },
+        {
+          "url": "https://mempool.space/api/v1/difficulty-adjustment",
+          "type": "fetch",
+          "bytes": 972
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@36,600,0,0&family=Inter:wght@400;500;600;700&display=swap",
+          "type": "stylesheet",
+          "bytes": 967
+        },
+        {
+          "url": "https://mempool.space/api/v1/historical-price?currency=USD&timestamp=1795560030",
+          "type": "fetch",
+          "bytes": 830
+        },
+        {
+          "url": "https://mempool.space/api/v1/prices",
+          "type": "fetch",
+          "bytes": 746
+        },
+        {
+          "url": "https://mempool.space/api/v1/fees/recommended",
+          "type": "fetch",
+          "bytes": 708
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600&text=0123456789%24%2C.%25%2B-%E2%88%92%E2%96%B2%E2%96%BC~%2F%20satvBEHhnx&display=swap",
+          "type": "stylesheet",
+          "bytes": 693
+        }
+      ],
+      "failed_requests": [],
+      "http_errors": [],
+      "console_errors": [],
+      "console_warnings_count": 0,
+      "console_warnings_sample": [],
+      "page_errors": [],
+      "stubbed_requests": [],
+      "small_tap_targets": 4,
+      "small_tap_samples": [
+        {
+          "tag": "a",
+          "text": "Source-checked \u00b7 3 claims",
+          "w": 181,
+          "h": 24
+        },
+        {
+          "tag": "a",
+          "text": "Source-checked \u00b7 3 claims",
+          "w": 181,
+          "h": 24
+        },
+        {
+          "tag": "a",
+          "text": "Source-checked \u00b7 3 claims",
+          "w": 181,
+          "h": 24
+        },
+        {
+          "tag": "a",
+          "text": "Source-checked \u00b7 3 claims",
+          "w": 181,
+          "h": 24
+        }
+      ],
+      "screens": {
+        "viewport": {
+          "path": "mobile_viewport.png",
+          "size": [
+            1170,
+            2532
+          ],
+          "stddev": 47.7,
+          "nonblank": true,
+          "size_ok": true,
+          "expected": [
+            1170,
+            2532
+          ]
+        },
+        "full": {
+          "path": "mobile_full.png",
+          "scale": "css",
+          "size": [
+            413,
+            6915
+          ],
+          "stddev": 44.48,
+          "nonblank": true,
+          "size_ok": false,
+          "expected": [
+            390,
+            null
+          ]
+        }
+      },
+      "color_scheme": "light"
+    },
+    "desktop": {
+      "target": "F_verify_updated_light",
+      "url": "http://127.0.0.1:5078/F/?verify=updated",
+      "viewport": "desktop",
+      "label": "Desktop 1440x900",
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "touch": false,
+      "throttle": null,
+      "captured_at_et": "2026-11-25 17:40:51 EST",
+      "wall_s": 10.4,
+      "settle_ms": 4000,
+      "nav_error": null,
+      "dcl_ms": 119,
+      "load_ms": 757,
+      "ttfb_ms": 11,
+      "html_transfer_bytes": 109556,
+      "fcp_ms": 400,
+      "lcp_ms": 716,
+      "lcp_element": "h3",
+      "cls": 0.0282,
+      "layout_shifts": 2,
+      "inner_width": 1440,
+      "scroll_width": 1440,
+      "doc_height": 4880,
+      "dom_nodes": 760,
+      "h1": [
+        "The future is happening."
+      ],
+      "heading_sequence": "H4 H4 H4 H4 H4 H1 H2 H3 H2 H3 H3 H3 H2 H3 H3 H3 H3 H3 H3 H3 H2 H3 H2 H3 H3 H2 H2 H2 H3 H3 H3 H3 H2",
+      "title": "F \u00b7 Final consolidation \u2014 Protocol Pulse homepage prototype",
+      "horizontal_overflow_px": 0,
+      "layout_viewport_width": 1440,
+      "horizontal_overflow_after_scroll_px": 0,
+      "requests": 21,
+      "transfer_bytes": 288842,
+      "transfer_by_type": {
+        "document": 109446,
+        "font": 85280,
+        "image": 46313,
+        "fetch": 46036,
+        "stylesheet": 1767
+      },
+      "hosts": {
+        "mempool.space": 7,
+        "127.0.0.1:5078": 5,
+        "i.ytimg.com": 4,
+        "fonts.gstatic.com": 3,
+        "fonts.googleapis.com": 2
+      },
+      "heaviest_requests": [
+        {
+          "url": "http://127.0.0.1:5078/F/?verify=updated",
+          "type": "document",
+          "bytes": 109446
+        },
+        {
+          "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2",
+          "type": "font",
+          "bytes": 48807
+        },
+        {
+          "url": "http://127.0.0.1:5078/_data/snapshot.json",
+          "type": "fetch",
+          "bytes": 23069
+        },
+        {
+          "url": "https://fonts.gstatic.com/s/fraunces/v38/6NUh8FyLNQOQZAnv9bYEvDiIdE9Ea92uemAk_WBq8U_9v0c2Wa0K7iN7hzFUPJH58njr1K03gg7S2nfgRYIcaRyTCf7T.woff2",
+          "type": "font",
+          "bytes": 18603
+        },
+        {
+          "url": "http://127.0.0.1:5078/F/assets/space-grotesk-600-latin.woff2",
+          "type": "font",
+          "bytes": 12890
+        },
+        {
+          "url": "https://i.ytimg.com/vi/svVsoaqLD1s/mqdefault.jpg",
+          "type": "image",
+          "bytes": 12564
+        },
+        {
+          "url": "https://i.ytimg.com/vi/-1S096mbL7c/mqdefault.jpg",
+          "type": "image",
+          "bytes": 12549
+        },
+        {
+          "url": "https://i.ytimg.com/vi/bzCENpB8esc/mqdefault.jpg",
+          "type": "image",
+          "bytes": 12282
+        },
+        {
+          "url": "https://mempool.space/api/v1/blocks",
+          "type": "fetch",
+          "bytes": 9504
+        },
+        {
+          "url": "https://i.ytimg.com/vi/TmiE245d0z8/mqdefault.jpg",
+          "type": "image",
+          "bytes": 8918
+        },
+        {
+          "url": "http://127.0.0.1:5078/_data/eligibility.json",
+          "type": "fetch",
+          "bytes": 6166
+        },
+        {
+          "url": "https://fonts.gstatic.com/l/font?kit=tDbY2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8FqtjOEG2mYO-rSfsT3G-HiXP8xYTrNamVYzsDA2xMG5IhvBCxJn8rkVzhFk&skey=48ad01c60053c2ae&v",
+          "type": "font",
+          "bytes": 4980
+        },
+        {
+          "url": "http://127.0.0.1:5078/_data/books_placeholder.json",
+          "type": "fetch",
+          "bytes": 1540
+        },
+        {
+          "url": "https://mempool.space/api/v1/mining/hashrate/1m",
+          "type": "fetch",
+          "bytes": 1346
+        },
+        {
+          "url": "https://mempool.space/api/mempool",
+          "type": "fetch",
+          "bytes": 1146
+        }
+      ],
+      "all_requests": [
+        {
+          "url": "http://127.0.0.1:5078/F/?verify=updated",
+          "type": "document",
+          "bytes": 109446
+        },
+        {
+          "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2",
+          "type": "font",
+          "bytes": 48807
+        },
+        {
+          "url": "http://127.0.0.1:5078/_data/snapshot.json",
+          "type": "fetch",
+          "bytes": 23069
+        },
+        {
+          "url": "https://fonts.gstatic.com/s/fraunces/v38/6NUh8FyLNQOQZAnv9bYEvDiIdE9Ea92uemAk_WBq8U_9v0c2Wa0K7iN7hzFUPJH58njr1K03gg7S2nfgRYIcaRyTCf7T.woff2",
+          "type": "font",
+          "bytes": 18603
+        },
+        {
+          "url": "http://127.0.0.1:5078/F/assets/space-grotesk-600-latin.woff2",
+          "type": "font",
+          "bytes": 12890
+        },
+        {
+          "url": "https://i.ytimg.com/vi/svVsoaqLD1s/mqdefault.jpg",
+          "type": "image",
+          "bytes": 12564
+        },
+        {
+          "url": "https://i.ytimg.com/vi/-1S096mbL7c/mqdefault.jpg",
+          "type": "image",
+          "bytes": 12549
+        },
+        {
+          "url": "https://i.ytimg.com/vi/bzCENpB8esc/mqdefault.jpg",
+          "type": "image",
+          "bytes": 12282
+        },
+        {
+          "url": "https://mempool.space/api/v1/blocks",
+          "type": "fetch",
+          "bytes": 9504
+        },
+        {
+          "url": "https://i.ytimg.com/vi/TmiE245d0z8/mqdefault.jpg",
+          "type": "image",
+          "bytes": 8918
+        },
+        {
+          "url": "http://127.0.0.1:5078/_data/eligibility.json",
+          "type": "fetch",
+          "bytes": 6166
+        },
+        {
+          "url": "https://fonts.gstatic.com/l/font?kit=tDbY2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8FqtjOEG2mYO-rSfsT3G-HiXP8xYTrNamVYzsDA2xMG5IhvBCxJn8rkVzhFk&skey=48ad01c60053c2ae&v",
+          "type": "font",
+          "bytes": 4980
+        },
+        {
+          "url": "http://127.0.0.1:5078/_data/books_placeholder.json",
+          "type": "fetch",
+          "bytes": 1540
+        },
+        {
+          "url": "https://mempool.space/api/v1/mining/hashrate/1m",
+          "type": "fetch",
+          "bytes": 1346
+        },
+        {
+          "url": "https://mempool.space/api/mempool",
+          "type": "fetch",
+          "bytes": 1146
+        },
+        {
+          "url": "https://mempool.space/api/v1/difficulty-adjustment",
+          "type": "fetch",
+          "bytes": 983
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@36,600,0,0&family=Inter:wght@400;500;600;700&display=swap",
+          "type": "stylesheet",
+          "bytes": 950
+        },
+        {
+          "url": "https://mempool.space/api/v1/historical-price?currency=USD&timestamp=1795560041",
+          "type": "fetch",
+          "bytes": 830
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600&text=0123456789%24%2C.%25%2B-%E2%88%92%E2%96%B2%E2%96%BC~%2F%20satvBEHhnx&display=swap",
+          "type": "stylesheet",
+          "bytes": 817
+        },
+        {
+          "url": "https://mempool.space/api/v1/prices",
+          "type": "fetch",
+          "bytes": 744
+        },
+        {
+          "url": "https://mempool.space/api/v1/fees/recommended",
+          "type": "fetch",
+          "bytes": 708
+        }
+      ],
+      "failed_requests": [],
+      "http_errors": [],
+      "console_errors": [],
+      "console_warnings_count": 0,
+      "console_warnings_sample": [],
+      "page_errors": [],
+      "stubbed_requests": [],
+      "small_tap_targets": 0,
+      "small_tap_samples": [],
+      "screens": {
+        "viewport": {
+          "path": "desktop_viewport.png",
+          "size": [
+            1440,
+            900
+          ],
+          "stddev": 37.39,
+          "nonblank": true,
+          "size_ok": true,
+          "expected": [
+            1440,
+            900
+          ]
+        },
+        "full": {
+          "path": "desktop_full.png",
+          "scale": "device",
+          "size": [
+            1440,
+            4880
+          ],
+          "stddev": 40.41,
+          "nonblank": true,
+          "size_ok": true,
+          "expected": [
+            1440,
+            null
+          ]
+        }
+      },
+      "color_scheme": "light"
+    }
+  },
+  "updated_at_et": "2026-11-25 17:40:52 EST"
+}

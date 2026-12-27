@@ -1,0 +1,20 @@
+{
+ "url": "http://127.0.0.1:5078/F/",
+ "viewport": "mobile",
+ "color_scheme": "dark",
+ "contrast": {
+  "elements_with_text": 190,
+  "measured": 173,
+  "unmeasured": 17,
+  "fail": 0,
+  "failures": [],
+  "min_p05": 5.25,
+  "rule": "pass if the 5th-percentile ratio over the background pixels behind the glyphs meets AA"
+ },
+ "focus": {
+  "tab_stops": 46,
+  "visible": 46,
+  "not_visible": 0,
+  "failures": []
+ }
+}

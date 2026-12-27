@@ -1,0 +1,14 @@
+editorial_fields — read-only (?mode=ro&immutable=1: main DB file only, un-checkpointed WAL pages not included)
+queried 2026-11-24 16:52:09 EST by the resumed homepage-reforge session
+published articles: total=3823 | published_at set=0 | created_at set=3823
+published articles: fact_check_passed values = [(None, 3823)]
+last 200 published by created_at: window (UTC) = 2026-11-13 02:45:57.975487 .. 2026-11-24 20:07:21.926517
+  source_url           set on 200 of 200
+  fact_check_passed    set on 0 of 200
+  grok_review_score    set on 0 of 200
+  gemini_review_score  set on 0 of 200
+  quality_tier         set on 0 of 200
+  sentiment            set on 0 of 200
+  narrative_label      set on 0 of 200
+  source_type = [('rss', 200)]
+  category    = [('Bitcoin', 200)]

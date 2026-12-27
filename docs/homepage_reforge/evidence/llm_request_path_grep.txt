@@ -1,0 +1,10 @@
+# text search for LLM client calls in the homepage request path, 2026-11-24 17:02:52 EST, code at aff5e601b
+# pattern (case-insensitive): aiservice|ai_service|anthropic|openai|grok|gemini|xai|ollama|claude|llm|chat\.completions|messages\.create
+# scope: the index() body and the six API handler bodies the prototypes read; services they call were NOT traced
+index() core/routes_pages.py:114-221 : 0 matching lines
+/api/articles handler at core/routes_api.py:1900 : 0 matching lines
+/api/media/highlights handler at core/routes_api.py:4306 : 0 matching lines
+/api/media/video-feed handler at core/routes_api.py:3712 : 0 matching lines
+/api/latest-episodes handler at core/routes_api.py:1046 : 0 matching lines
+/api/intelligence/signal/public handler at core/routes_api.py:1817 : 0 matching lines
+/api/media/telemetry handler at core/routes_api.py:7117 : 0 matching lines

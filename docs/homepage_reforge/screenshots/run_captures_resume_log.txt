@@ -1,0 +1,102 @@
+RESUME 2026-11-24 16:33:52 EST — steps not reached by the batch that was killed at 16:00 ET (contact sheets, verify), run by the resumed session
+$ python3 capture.py sheets --sets 'A,B,C' 'current,A,B,C'
+built screenshots/contact/mobile_viewport__A_B_C.png (1851, 1354)
+built screenshots/contact/mobile_full__A_B_C.png (1851, 7324)
+built screenshots/contact/se_viewport__A_B_C.png (1785, 1089)
+built screenshots/contact/se_full__A_B_C.png (1785, 7375)
+built screenshots/contact/ipad_viewport__A_B_C.png (2556, 1268)
+built screenshots/contact/ipad_full__A_B_C.png (2256, 4417)
+built screenshots/contact/desktop_viewport__A_B_C.png (2976, 688)
+built screenshots/contact/desktop_full__A_B_C.png (2256, 1906)
+built screenshots/contact/desktop_xl_viewport__A_B_C.png (2976, 628)
+built screenshots/contact/desktop_xl_full__A_B_C.png (2256, 1451)
+built screenshots/contact/mobile_viewport__current_A_B_C.png (2460, 1354)
+built screenshots/contact/mobile_full__current_A_B_C.png (2460, 14088)
+built screenshots/contact/se_viewport__current_A_B_C.png (2372, 1089)
+built screenshots/contact/se_full__current_A_B_C.png (2372, 14088)
+built screenshots/contact/ipad_viewport__current_A_B_C.png (3400, 1268)
+built screenshots/contact/ipad_full__current_A_B_C.png (3000, 7582)
+built screenshots/contact/desktop_viewport__current_A_B_C.png (3960, 688)
+built screenshots/contact/desktop_full__current_A_B_C.png (3000, 3761)
+built screenshots/contact/desktop_xl_viewport__current_A_B_C.png (3960, 628)
+built screenshots/contact/desktop_xl_full__current_A_B_C.png (3000, 2876)
+$ python3 capture.py verify
+OK  A/mobile_viewport.png [1170, 2532] sd=40.49 console_errors=0 page_errors=0
+OK  A/mobile_full.png [1170, 12750] sd=38.98 console_errors=0 page_errors=0
+OK  A/se_viewport.png [750, 1334] sd=41.33 console_errors=0 page_errors=0
+OK  A/se_full.png [750, 8634] sd=40.49 console_errors=0 page_errors=0
+OK  A/ipad_viewport.png [1640, 2360] sd=29.91 console_errors=0 page_errors=0
+OK  A/ipad_full.png [1640, 8190] sd=25.86 console_errors=0 page_errors=0
+OK  A/desktop_viewport.png [1440, 900] sd=41.89 console_errors=0 page_errors=0
+OK  A/desktop_full.png [1440, 1744] sd=37.54 console_errors=0 page_errors=0
+OK  A/desktop_xl_viewport.png [1920, 1080] sd=35.32 console_errors=0 page_errors=0
+OK  A/desktop_xl_full.png [1920, 1744] sd=32.73 console_errors=0 page_errors=0
+OK  A/mobile_4g_viewport.png [1170, 2532] sd=40.44 console_errors=0 page_errors=0
+OK  A/mobile_4g_full.png [1170, 12750] sd=38.94 console_errors=0 page_errors=0
+OK  B/mobile_viewport.png [1170, 2532] sd=50.37 console_errors=0 page_errors=0
+OK  B/mobile_full.png [1170, 14472] sd=52.89 console_errors=0 page_errors=0
+OK  B/se_viewport.png [750, 1334] sd=50.55 console_errors=0 page_errors=0
+OK  B/se_full.png [750, 9708] sd=52.9 console_errors=0 page_errors=0
+OK  B/ipad_viewport.png [1640, 2360] sd=35.07 console_errors=0 page_errors=0
+OK  B/ipad_full.png [1640, 9862] sd=39.43 console_errors=0 page_errors=0
+OK  B/desktop_viewport.png [1440, 900] sd=45.69 console_errors=0 page_errors=0
+OK  B/desktop_full.png [1440, 3636] sd=44.53 console_errors=0 page_errors=0
+OK  B/desktop_xl_viewport.png [1920, 1080] sd=39.43 console_errors=0 page_errors=0
+OK  B/desktop_xl_full.png [1920, 3636] sd=39.59 console_errors=0 page_errors=0
+OK  B/mobile_4g_viewport.png [1170, 2532] sd=50.33 console_errors=0 page_errors=0
+OK  B/mobile_4g_full.png [1170, 14472] sd=52.95 console_errors=0 page_errors=0
+OK  C/mobile_viewport.png [1170, 2532] sd=36.64 console_errors=0 page_errors=0
+OK  C/mobile_full.png [1170, 11544] sd=43.28 console_errors=0 page_errors=0
+OK  C/se_viewport.png [750, 1334] sd=34.33 console_errors=0 page_errors=0
+OK  C/se_full.png [750, 7744] sd=41.68 console_errors=0 page_errors=0
+OK  C/ipad_viewport.png [1640, 2360] sd=28.24 console_errors=0 page_errors=0
+OK  C/ipad_full.png [1640, 8102] sd=40.11 console_errors=0 page_errors=0
+OK  C/desktop_viewport.png [1440, 900] sd=31.6 console_errors=0 page_errors=0
+OK  C/desktop_full.png [1440, 2405] sd=35.68 console_errors=0 page_errors=0
+OK  C/desktop_xl_viewport.png [1920, 1080] sd=29.03 console_errors=0 page_errors=0
+OK  C/desktop_xl_full.png [1920, 2405] sd=30.88 console_errors=0 page_errors=0
+OK  C/mobile_4g_viewport.png [1170, 2532] sd=36.92 console_errors=0 page_errors=0
+OK  C/mobile_4g_full.png [1170, 11544] sd=43.22 console_errors=0 page_errors=0
+OK  current/mobile_viewport.png [1170, 2532] sd=32.19 console_errors=3 page_errors=1
+OK  current/mobile_full.png [390, 11394] sd=46.69 console_errors=3 page_errors=1
+OK  current/se_viewport.png [750, 1334] sd=33.52 console_errors=2 page_errors=1
+OK  current/se_full.png [375, 11464] sd=49.61 console_errors=2 page_errors=1
+OK  current/ipad_viewport.png [1640, 2360] sd=25.53 console_errors=3 page_errors=1
+OK  current/ipad_full.png [820, 8535] sd=39.92 console_errors=3 page_errors=1
+OK  current/desktop_viewport.png [1440, 900] sd=24.02 console_errors=3 page_errors=1
+OK  current/desktop_full.png [1440, 7346] sd=30.59 console_errors=3 page_errors=1
+OK  current/desktop_xl_viewport.png [1920, 1080] sd=18.86 console_errors=2 page_errors=1
+OK  current/desktop_xl_full.png [1920, 7436] sd=31.48 console_errors=2 page_errors=1
+OK  current/mobile_4g_viewport.png [1170, 2532] sd=32.2 console_errors=3 page_errors=1
+OK  current/mobile_4g_full.png [390, 11394] sd=30.1 console_errors=3 page_errors=1
+OK  states/A_mixed/mobile_viewport.png [1170, 2532] sd=39.34 console_errors=0 page_errors=0
+OK  states/A_mixed/mobile_full.png [1170, 12750] sd=37.8 console_errors=0 page_errors=0
+OK  states/A_mixed/desktop_viewport.png [1440, 900] sd=41.84 console_errors=0 page_errors=0
+OK  states/A_mixed/desktop_full.png [1440, 1754] sd=37.57 console_errors=0 page_errors=0
+OK  states/A_stale/mobile_viewport.png [1170, 2532] sd=37.86 console_errors=0 page_errors=0
+OK  states/A_stale/mobile_full.png [1170, 12774] sd=45.96 console_errors=0 page_errors=0
+OK  states/A_unavailable/mobile_viewport.png [1170, 2532] sd=28.9 console_errors=0 page_errors=0
+OK  states/A_unavailable/mobile_full.png [1170, 12576] sd=44.27 console_errors=0 page_errors=0
+OK  states/B_mixed/mobile_viewport.png [1170, 2532] sd=50.66 console_errors=0 page_errors=0
+OK  states/B_mixed/mobile_full.png [1170, 14472] sd=52.76 console_errors=0 page_errors=0
+OK  states/B_mixed/desktop_viewport.png [1440, 900] sd=46.68 console_errors=0 page_errors=0
+OK  states/B_mixed/desktop_full.png [1440, 3636] sd=44.79 console_errors=0 page_errors=0
+OK  states/B_pulse_absent/mobile_viewport.png [1170, 2532] sd=49.85 console_errors=0 page_errors=0
+OK  states/B_pulse_absent/mobile_full.png [1170, 14070] sd=50.1 console_errors=0 page_errors=0
+OK  states/B_pulse_absent/desktop_viewport.png [1440, 900] sd=43.26 console_errors=0 page_errors=0
+OK  states/B_pulse_absent/desktop_full.png [1440, 3636] sd=43.39 console_errors=0 page_errors=0
+OK  states/C_returning/mobile_viewport.png [1170, 2532] sd=37.92 console_errors=0 page_errors=0
+OK  states/C_returning/mobile_full.png [1170, 12150] sd=40.94 console_errors=0 page_errors=0
+OK  states/C_returning/desktop_viewport.png [1440, 900] sd=32.37 console_errors=0 page_errors=0
+OK  states/C_returning/desktop_full.png [1440, 2595] sd=36.02 console_errors=0 page_errors=0
+OK  states/C_unavailable_absent/mobile_viewport.png [1170, 2532] sd=33.38 console_errors=0 page_errors=0
+OK  states/C_unavailable_absent/mobile_full.png [1170, 11025] sd=40.31 console_errors=0 page_errors=0
+verify: PASS
+verify exit=0
+$ python3 check_brand.py
+/home/ultron/worktrees/homepage-reforge/docs/homepage_reforge/prototypes/A/index.html: 117 colour literals scanned, 0 banned
+/home/ultron/worktrees/homepage-reforge/docs/homepage_reforge/prototypes/B/index.html: 97 colour literals scanned, 0 banned
+/home/ultron/worktrees/homepage-reforge/docs/homepage_reforge/prototypes/C/index.html: 112 colour literals scanned, 0 banned
+brand check: PASS
+check_brand exit=0
+END 2026-11-24 16:38:41 EST

@@ -1,0 +1,14 @@
+# asset check for prototypes/E/index.html — 2026-11-25 11:53:40 EST
+# local files the page loads (relative to prototypes/E/), each checked with git ls-files --error-unmatch:
+tracked   prototypes/_data/books_placeholder.json
+tracked   prototypes/_data/eligibility.json
+tracked   prototypes/_data/snapshot.json
+# external references by host (links, fonts, live network API; article and clip images come from the snapshot data at run time):
+external fonts.googleapis.com
+external fonts.gstatic.com
+external mempool.space
+external protocolpulse.io
+external twitter.com
+# relative src/href in the markup: 0
+# favicon: inline data: URI (brand/master/favicon.svg); icons, heartbeat and lockup: inline SVG sprite; no image files of its own
+# result: 3 local files, 3 tracked in git; no untracked local asset

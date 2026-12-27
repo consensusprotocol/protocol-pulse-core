@@ -1,0 +1,27 @@
+# tmux server and session times (tmux ls -F, read-only), captured 2026-11-24 16:56:23 EST
+tmux server pid 6334 | server start 2026-11-06 15:26:37 EST
+session watchdog_llm                 created 2026-11-06 15:26:37 EST
+session yespbx_site                  created 2026-11-06 15:26:47 EST
+session yespbx_tunnel                created 2026-11-06 15:26:52 EST
+session pipeline_heimdall_agent      created 2026-11-07 20:59:52 EST
+session pipeline_pp_dod              created 2026-11-11 01:37:16 EST
+session golds_site_pipeline          created 2026-11-11 20:05:41 EST
+session pipeline_pp_backtest         created 2026-11-12 00:36:41 EST
+session pipeline_pp_selectid         created 2026-11-12 00:36:41 EST
+session pipeline_pp_tests            created 2026-11-12 00:36:41 EST
+session pipeline_pp_ingest           created 2026-11-12 02:31:15 EST
+session pipeline_pp_wordpass         created 2026-11-13 01:45:39 EST
+session pipeline_pp_lockcheck        created 2026-11-13 21:13:17 EST
+session pipeline_pp_judge            created 2026-11-13 22:26:30 EST
+session pipeline_pp_scorer           created 2026-11-14 00:46:04 EST
+session pipeline_pi_receipts         created 2026-11-15 16:44:01 EST
+session golds_research               created 2026-11-16 06:15:40 EST
+session pipeline_pp_ingest_watch     created 2026-11-18 10:20:31 EST
+session pipeline_pp_sessionwatch     created 2026-11-24 00:31:11 EST
+session favicon                      created 2026-11-24 12:57:45 EST
+session pipeline_pp_lean             created 2026-11-24 13:38:47 EST
+session book_terminal_r2             created 2026-11-24 15:54:28 EST
+session homepage_reforge             created 2026-11-24 16:23:17 EST
+session homepage_preview             created 2026-11-24 16:28:43 EST
+# tmux server process start (ps lstart):
+   6334 Fri Nov  6 15:26:37 2026

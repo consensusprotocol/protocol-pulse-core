@@ -1,0 +1,8 @@
+# crontab -l lines mentioning kill/tmux/pkill (read-only), captured 2026-11-24 16:57:03 EST
+21:0 */2 * * * /bin/bash ~/protocol_pulse/scripts/tmux_cleanup.sh
+106:@reboot sleep 30 && tmux new-session -d -s watchdog_llm -x 220 -y 50 && tmux send-keys -t watchdog_llm "cd ~/protocol_pulse && python3 services/local_watchdog.py --mode reactive" Enter
+120:@reboot sleep 40 && tmux new-session -d -s yespbx_site /home/ultron/yespbx/run_site.sh
+121:@reboot sleep 45 && tmux new-session -d -s yespbx_tunnel /home/ultron/yespbx/run_tunnel.sh
+122:*/5 * * * * tmux has-session -t yespbx_site 2>/dev/null || tmux new-session -d -s yespbx_site /home/ultron/yespbx/run_site.sh
+123:*/5 * * * * tmux has-session -t yespbx_tunnel 2>/dev/null || tmux new-session -d -s yespbx_tunnel /home/ultron/yespbx/run_tunnel.sh
+# (end)

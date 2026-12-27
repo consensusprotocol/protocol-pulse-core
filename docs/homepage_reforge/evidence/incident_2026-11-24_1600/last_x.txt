@@ -1,0 +1,11 @@
+# last -x | head   — captured 2026-11-24 16:55:54 EST by the resumed homepage-reforge session (read-only; token-like strings redacted)
+ultron   pts/24       tmux(6334).%179  Tue Nov 24 16:28   still logged in
+ultron   pts/22       tmux(6334).%178  Tue Nov 24 16:23   still logged in
+ultron   pts/23       tmux(6334).%177  Tue Nov 24 15:54   still logged in
+ultron   pts/24       tmux(6334).%176  Tue Nov 24 15:20 - 16:00  (00:39)
+ultron   pts/23       tmux(6334).%175  Tue Nov 24 14:40 - 15:54  (01:14)
+ultron   pts/22       tmux(6334).%174  Tue Nov 24 14:40 - 16:00  (01:19)
+ultron   pts/20       tmux(6334).%173  Tue Nov 24 13:38   still logged in
+ultron   pts/11       tmux(6334).%172  Tue Nov 24 12:57   still logged in
+ultron   pts/11       tmux(6334).%171  Tue Nov 24 12:12 - 12:55  (00:43)
+ultron   pts/21       tmux(6334).%87   Tue Nov 24 08:36   still logged in

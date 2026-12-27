@@ -1,0 +1,345 @@
+{
+  "runs": {
+    "mobile": {
+      "target": "C_returning",
+      "url": "http://127.0.0.1:5078/C/?demo=returning",
+      "viewport": "mobile",
+      "label": "iPhone 390x844 @3x",
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "touch": true,
+      "throttle": null,
+      "captured_at_et": "2026-11-24 15:56:57 EST",
+      "wall_s": 15.4,
+      "settle_ms": 4000,
+      "nav_error": null,
+      "dcl_ms": 156,
+      "load_ms": 732,
+      "ttfb_ms": 22,
+      "html_transfer_bytes": 73936,
+      "fcp_ms": 1104,
+      "lcp_ms": 1120,
+      "lcp_element": "p.qa-note",
+      "cls": 0.0001,
+      "layout_shifts": 1,
+      "inner_width": 390,
+      "scroll_width": 390,
+      "doc_height": 4050,
+      "dom_nodes": 470,
+      "h1": [
+        "Today\nTue \u00b7 Nov 24, 15:56 ET"
+      ],
+      "heading_sequence": "H4 H4 H4 H4 H4 H1 H2 H2 H3 H3 H3 H2 H2 H2 H2 H3",
+      "title": "C \u00b7 Sovereign Superapp \u2014 Protocol Pulse homepage prototype",
+      "horizontal_overflow_px": 0,
+      "layout_viewport_width": 390,
+      "horizontal_overflow_after_scroll_px": 0,
+      "requests": 21,
+      "transfer_bytes": 422174,
+      "transfer_by_type": {
+        "font": 165886,
+        "image": 140540,
+        "document": 73825,
+        "fetch": 40520,
+        "stylesheet": 1403
+      },
+      "hosts": {
+        "mempool.space": 7,
+        "i.ytimg.com": 4,
+        "127.0.0.1:5078": 3,
+        "fonts.gstatic.com": 3,
+        "images.pexels.com": 3,
+        "fonts.googleapis.com": 1
+      },
+      "heaviest_requests": [
+        {
+          "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7W0Q5n-wU.woff2",
+          "type": "font",
+          "bytes": 85435
+        },
+        {
+          "url": "http://127.0.0.1:5078/C/?demo=returning",
+          "type": "document",
+          "bytes": 73825
+        },
+        {
+          "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+          "type": "font",
+          "bytes": 48983
+        },
+        {
+          "url": "https://images.pexels.com/photos/32442906/pexels-photo-32442906.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=640&h=400&dpr=1",
+          "type": "image",
+          "bytes": 40162
+        },
+        {
+          "url": "https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwgknk-4.woff2",
+          "type": "font",
+          "bytes": 31468
+        },
+        {
+          "url": "https://images.pexels.com/photos/6686134/pexels-photo-6686134.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=640&h=400&dpr=1",
+          "type": "image",
+          "bytes": 28456
+        },
+        {
+          "url": "https://images.pexels.com/photos/35461885/pexels-photo-35461885.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=640&h=400&dpr=1",
+          "type": "image",
+          "bytes": 25647
+        },
+        {
+          "url": "http://127.0.0.1:5078/_data/snapshot.json",
+          "type": "fetch",
+          "bytes": 23069
+        },
+        {
+          "url": "https://i.ytimg.com/vi/svVsoaqLD1s/mqdefault.jpg",
+          "type": "image",
+          "bytes": 12601
+        },
+        {
+          "url": "https://i.ytimg.com/vi/bzCENpB8esc/mqdefault.jpg",
+          "type": "image",
+          "bytes": 12599
+        },
+        {
+          "url": "https://i.ytimg.com/vi/-1S096mbL7c/mqdefault.jpg",
+          "type": "image",
+          "bytes": 12505
+        },
+        {
+          "url": "https://mempool.space/api/v1/blocks",
+          "type": "fetch",
+          "bytes": 9899
+        },
+        {
+          "url": "https://i.ytimg.com/vi/TmiE245d0z8/mqdefault.jpg",
+          "type": "image",
+          "bytes": 8570
+        },
+        {
+          "url": "http://127.0.0.1:5078/_data/books_placeholder.json",
+          "type": "fetch",
+          "bytes": 1540
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap",
+          "type": "stylesheet",
+          "bytes": 1403
+        }
+      ],
+      "failed_requests": [],
+      "http_errors": [],
+      "console_errors": [],
+      "console_warnings_count": 0,
+      "console_warnings_sample": [],
+      "page_errors": [],
+      "stubbed_requests": [],
+      "small_tap_targets": 0,
+      "small_tap_samples": [],
+      "screens": {
+        "viewport": {
+          "path": "mobile_viewport.png",
+          "size": [
+            1170,
+            2532
+          ],
+          "stddev": 37.92,
+          "nonblank": true,
+          "size_ok": true,
+          "expected": [
+            1170,
+            2532
+          ]
+        },
+        "full": {
+          "path": "mobile_full.png",
+          "scale": "device",
+          "size": [
+            1170,
+            12150
+          ],
+          "stddev": 40.94,
+          "nonblank": true,
+          "size_ok": true,
+          "expected": [
+            1170,
+            null
+          ]
+        }
+      }
+    },
+    "desktop": {
+      "target": "C_returning",
+      "url": "http://127.0.0.1:5078/C/?demo=returning",
+      "viewport": "desktop",
+      "label": "Desktop 1440x900",
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "touch": false,
+      "throttle": null,
+      "captured_at_et": "2026-11-24 15:57:07 EST",
+      "wall_s": 10.4,
+      "settle_ms": 4000,
+      "nav_error": null,
+      "dcl_ms": 334,
+      "load_ms": 939,
+      "ttfb_ms": 10,
+      "html_transfer_bytes": 73936,
+      "fcp_ms": 680,
+      "lcp_ms": 680,
+      "lcp_element": "div.poster__word",
+      "cls": 0.074,
+      "layout_shifts": 4,
+      "inner_width": 1440,
+      "scroll_width": 1440,
+      "doc_height": 2595,
+      "dom_nodes": 470,
+      "h1": [
+        "Today\nTue \u00b7 Nov 24, 15:57 ET"
+      ],
+      "heading_sequence": "H4 H4 H4 H4 H4 H1 H2 H2 H3 H3 H3 H2 H2 H2 H2 H3",
+      "title": "C \u00b7 Sovereign Superapp \u2014 Protocol Pulse homepage prototype",
+      "horizontal_overflow_px": 0,
+      "layout_viewport_width": 1440,
+      "horizontal_overflow_after_scroll_px": 0,
+      "requests": 21,
+      "transfer_bytes": 422013,
+      "transfer_by_type": {
+        "font": 165598,
+        "image": 140576,
+        "document": 73825,
+        "fetch": 40519,
+        "stylesheet": 1495
+      },
+      "hosts": {
+        "mempool.space": 7,
+        "i.ytimg.com": 4,
+        "127.0.0.1:5078": 3,
+        "fonts.gstatic.com": 3,
+        "images.pexels.com": 3,
+        "fonts.googleapis.com": 1
+      },
+      "heaviest_requests": [
+        {
+          "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7SUc.woff2",
+          "type": "font",
+          "bytes": 85232
+        },
+        {
+          "url": "http://127.0.0.1:5078/C/?demo=returning",
+          "type": "document",
+          "bytes": 73825
+        },
+        {
+          "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2",
+          "type": "font",
+          "bytes": 48807
+        },
+        {
+          "url": "https://images.pexels.com/photos/32442906/pexels-photo-32442906.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=640&h=400&dpr=1",
+          "type": "image",
+          "bytes": 40162
+        },
+        {
+          "url": "https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwg.woff2",
+          "type": "font",
+          "bytes": 31559
+        },
+        {
+          "url": "https://images.pexels.com/photos/6686134/pexels-photo-6686134.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=640&h=400&dpr=1",
+          "type": "image",
+          "bytes": 28458
+        },
+        {
+          "url": "https://images.pexels.com/photos/35461885/pexels-photo-35461885.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=640&h=400&dpr=1",
+          "type": "image",
+          "bytes": 25648
+        },
+        {
+          "url": "http://127.0.0.1:5078/_data/snapshot.json",
+          "type": "fetch",
+          "bytes": 23069
+        },
+        {
+          "url": "https://i.ytimg.com/vi/svVsoaqLD1s/mqdefault.jpg",
+          "type": "image",
+          "bytes": 12564
+        },
+        {
+          "url": "https://i.ytimg.com/vi/-1S096mbL7c/mqdefault.jpg",
+          "type": "image",
+          "bytes": 12549
+        },
+        {
+          "url": "https://i.ytimg.com/vi/bzCENpB8esc/mqdefault.jpg",
+          "type": "image",
+          "bytes": 12277
+        },
+        {
+          "url": "https://mempool.space/api/v1/blocks",
+          "type": "fetch",
+          "bytes": 9883
+        },
+        {
+          "url": "https://i.ytimg.com/vi/TmiE245d0z8/mqdefault.jpg",
+          "type": "image",
+          "bytes": 8918
+        },
+        {
+          "url": "http://127.0.0.1:5078/_data/books_placeholder.json",
+          "type": "fetch",
+          "bytes": 1540
+        },
+        {
+          "url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap",
+          "type": "stylesheet",
+          "bytes": 1495
+        }
+      ],
+      "failed_requests": [],
+      "http_errors": [],
+      "console_errors": [],
+      "console_warnings_count": 0,
+      "console_warnings_sample": [],
+      "page_errors": [],
+      "stubbed_requests": [],
+      "small_tap_targets": 0,
+      "small_tap_samples": [],
+      "screens": {
+        "viewport": {
+          "path": "desktop_viewport.png",
+          "size": [
+            1440,
+            900
+          ],
+          "stddev": 32.37,
+          "nonblank": true,
+          "size_ok": true,
+          "expected": [
+            1440,
+            900
+          ]
+        },
+        "full": {
+          "path": "desktop_full.png",
+          "scale": "device",
+          "size": [
+            1440,
+            2595
+          ],
+          "stddev": 36.02,
+          "nonblank": true,
+          "size_ok": true,
+          "expected": [
+            1440,
+            null
+          ]
+        }
+      }
+    }
+  },
+  "updated_at_et": "2026-11-24 15:57:08 EST"
+}

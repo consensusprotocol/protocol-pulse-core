@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="robots" content="noindex">
+<title>C · Sovereign Superapp — Protocol Pulse homepage prototype</title>
+<meta name="description" content="Prototype C: mobile-first app home with cards, tab bar, pull-to-refresh, saved items and a device-local since-you-were-here ledger.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://mempool.space" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+<style>
+/*@CORE_CSS@*/
+/* ================= C · SOVEREIGN SUPERAPP ================= */
+body{background:#050505}
+.card{border:1px solid transparent;border-radius:18px;background:linear-gradient(#0c0c0c,#0c0c0c) padding-box,linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.035)) border-box}
+.shell{max-width:1360px;margin:0 auto;padding:20px 24px;display:grid;grid-template-columns:220px minmax(0,680px) 360px;gap:28px;justify-content:center;align-items:start}
+.lrail,.rrail{position:sticky;top:84px;display:flex;flex-direction:column;gap:16px}
+.lnav a{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border-radius:10px;font:500 15px/1 var(--font);color:var(--text-2)}
+.lnav a:hover{background:rgba(255,255,255,.04);color:#fff}
+.lnav a[aria-current="page"]{background:rgba(204,0,0,.12);color:#fff}
+.lnav a[aria-current="page"] svg{color:var(--red-text)}
+.lnav .cnt{margin-left:auto;font:600 11px/1 var(--mono);color:var(--text-3)}
+.kbd{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 5px;border:1px solid var(--line-2);border-radius:5px;font:600 11px/1 var(--mono);color:var(--text-2)}
+.lhint{font:500 12px/1.5 var(--font);color:var(--text-3);padding:0 12px}
+.feed{display:flex;flex-direction:column;gap:18px;min-width:0}
+.today{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:6px 2px 0}
+.today h1{font:700 30px/1.05 var(--font);letter-spacing:-.03em}
+.today h1 span{display:block;font:500 13px/1.4 var(--mono);letter-spacing:.02em;color:var(--text-3);margin-top:6px}
+.today .thesis{font:600 13px/1.3 var(--font);color:var(--text-2);margin-top:8px}
+.today .thesis b{color:var(--red-text);font-weight:600}
+.ptr{display:none;align-items:center;justify-content:center;gap:8px;height:0;overflow:hidden;font:500 12px/1 var(--mono);color:var(--text-3);transition:height .2s var(--ease)}
+.ptr-hint{display:none;align-items:center;gap:8px;font:500 11.5px/1 var(--mono);color:var(--text-3)}
+.sec{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 2px -4px}
+.sec h2{font:650 16px/1 var(--font);letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+.sec h2 .pill{font:600 10.5px/1 var(--mono);color:var(--text-3);border:1px solid var(--line-2);border-radius:999px;padding:3px 7px}
+.sec a{font:600 13px/1 var(--font);color:var(--red-text);display:inline-flex;align-items:center;justify-content:flex-end;min-height:44px;min-width:44px}
+/* ledger */
+.ledger{padding:16px 18px}
+.ledger__h{display:flex;align-items:center;gap:10px;font:650 15px/1.2 var(--font)}
+.ledger__h svg{color:var(--red-text)}
+.ledger p{font-size:14px;color:var(--text-2);margin-top:8px}
+.lg{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+.lg>div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#0a0a0a}
+.lg .k{font:500 11px/1.2 var(--mono);color:var(--text-3);letter-spacing:.04em}
+.lg .v{font:600 18px/1.2 var(--mono);margin-top:4px}
+.lg .s{font:500 11px/1.3 var(--mono);color:var(--text-3);margin-top:2px}
+.up{color:var(--up)} .down{color:var(--down)}
+/* wallet rail card */
+.wallet{padding:18px;background:linear-gradient(160deg,#1a0303 0%,#0c0c0c 45%) padding-box,linear-gradient(160deg,rgba(204,0,0,.55),rgba(255,255,255,.05) 60%) border-box}
+.wallet__top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.wallet__lbl{display:flex;align-items:center;gap:8px;font:600 12px/1 var(--mono);letter-spacing:.08em;color:var(--text-2)}
+.btc{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--btc);color:#000;font:800 14px/1 var(--font)}
+.wallet__p{font:600 40px/1.05 var(--mono);letter-spacing:-.03em;margin-top:12px}
+.wallet__c{display:flex;align-items:center;gap:10px;margin-top:6px;font:600 13px/1 var(--mono)}
+.chip{display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:7px;font:700 12px/1 var(--mono)}
+.chip.up{background:rgba(34,197,94,.12)} .chip.down{background:rgba(255,77,77,.12)}
+.minis{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:16px}
+.mini{border-radius:12px;background:rgba(255,255,255,.035);padding:10px;min-height:68px;min-width:0}
+.mini .k{display:flex;align-items:center;gap:6px;font:500 10.5px/1 var(--mono);color:var(--text-3);letter-spacing:.04em}
+.mini .val{font:600 14px/1.2 var(--mono);margin-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini .unav{margin-top:8px;display:none;font-size:11px}
+.mini.is-unavailable .unav{display:block}
+.wallet__foot{display:flex;justify-content:space-between;gap:10px;margin-top:12px}
+/* pulse */
+.pulse .poster{aspect-ratio:16/9;border-radius:17px 17px 0 0;display:flex;flex-direction:column;justify-content:space-between;padding:16px 18px}
+.pulse .poster>*:not(.poster__horizon){position:relative;z-index:1}
+.pulse__top{display:flex;justify-content:space-between;align-items:center}
+.pulse__mid{display:flex;flex-direction:column;align-items:center;gap:12px}
+.pulse .poster__word{font-size:clamp(34px,9vw,58px)}
+.pulse__body{padding:14px 18px 16px;display:flex;flex-direction:column;gap:10px}
+.pulse__t{font:700 18px/1.25 var(--font);letter-spacing:-.01em}
+.pulse__m{font:500 12px/1.3 var(--mono);color:var(--text-3)}
+.pulse__acts{display:flex;gap:8px}
+.pulse .absent{padding:22px 18px}
+.pulse .absent h3{font:700 20px/1.2 var(--font)}
+.pulse .absent p{font-size:14px;color:var(--text-2);margin-top:8px}
+/* brief cards */
+.bcard{display:grid;grid-template-columns:1fr 88px;gap:12px;padding:14px;align-items:start;position:relative}
+.bcard a.main{position:absolute;inset:0;border-radius:18px}
+.bcard .rk{font:700 11px/1 var(--mono);color:var(--red-text);letter-spacing:.1em}
+.bcard h3{font:650 16.5px/1.3 var(--font);letter-spacing:-.01em;margin-top:6px}
+.bcard .tm{font:500 11.5px/1 var(--mono);color:var(--text-3);margin-top:8px}
+.bcard img,.bcard .ph{width:88px;height:88px;border-radius:12px;object-fit:cover;background:#151515}
+.savebtn{position:relative;z-index:2;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin:-8px 0 -14px -12px;border-radius:12px;color:var(--text-3)}
+.savebtn svg{width:19px;height:19px}
+.savebtn[aria-pressed="true"]{color:var(--red-text)}
+.savebtn[aria-pressed="true"] svg{fill:currentColor}
+.saved-empty{padding:16px 18px;font-size:14px;color:var(--text-2)}
+.srow{display:flex;align-items:center;gap:12px;padding:12px 14px;border-top:1px solid var(--line);min-height:56px}
+.srow:first-child{border-top:0}
+.srow .ti{font:600 14px/1.3 var(--font)}
+.srow .m{font:500 11px/1.3 var(--mono);color:var(--text-3);margin-top:3px}
+/* amplified grid */
+.agrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.aclip{display:block;padding:8px;min-height:44px}
+.aclip .im{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#151515}
+.aclip img{width:100%;height:100%;object-fit:cover}
+.aclip .tag{position:absolute;right:6px;bottom:6px;font:700 9.5px/1 var(--mono);background:rgba(0,0,0,.75);padding:3px 5px;border-radius:4px}
+.aclip .ti{font:600 13.5px/1.3 var(--font);margin:8px 4px 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.aclip .ch{font:500 11px/1.3 var(--mono);color:var(--text-3);margin:4px 4px 2px}
+/* network tiles */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{padding:14px;min-height:118px;display:flex;flex-direction:column;gap:6px}
+.tile .k{display:flex;align-items:center;justify-content:space-between;font:500 11px/1 var(--mono);color:var(--text-3);letter-spacing:.06em;text-transform:uppercase}
+.tile .val{font:600 20px/1.1 var(--mono);letter-spacing:-.02em}
+.tile .big{white-space:nowrap}
+.tile.wide{grid-column:1/-1}
+.tile .sub{font:500 11.5px/1.35 var(--mono);color:var(--text-2)}
+.tile [data-age]{margin-top:auto}
+.bar{height:6px;border-radius:3px;background:#1d1d1d;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--red-deep),var(--red-text))}
+.minib{display:flex;gap:6px}
+.minib span{flex:1;border:1px solid var(--line);border-radius:8px;padding:6px;font:500 10.5px/1.3 var(--mono);color:var(--text-3);min-width:0}
+.minib b{display:block;color:#fff;font-size:12px}
+/* library */
+.lib{padding:14px}
+.lib .shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.lib .shelf a{display:block;min-height:44px}
+.lib p{font:500 11.5px/1.45 var(--mono);color:var(--text-3);margin-top:10px}
+.nlc{padding:18px}
+.nlc h3{font:700 18px/1.2 var(--font)}
+.nlc p{font-size:14px;color:var(--text-2);margin:6px 0 12px}
+.nl{display:flex;gap:8px}
+.nl input{flex:1;min-width:0;height:46px;border-radius:12px;border:1px solid var(--line-2);background:#0a0a0a;color:#fff;padding:0 14px;font:500 15px var(--font)}
+.qa-note{font:500 11px/1.4 var(--mono);color:var(--gold)}
+@media (min-width:901px){ .rrail .tiles{grid-template-columns:1fr 1fr} [data-brief-list]{min-height:372px} }
+@media (max-width:1180px){ .shell{grid-template-columns:minmax(0,640px) 340px} .lrail{display:none} }
+@media (max-width:900px){
+  .shell{display:flex;flex-direction:column;align-items:stretch;padding:10px 14px 0;gap:16px}
+  .today{flex-direction:column;align-items:flex-start;gap:10px}
+  .today>div:last-child{align-items:flex-start!important}
+  .lrail{display:none}
+  .rrail{position:static;display:contents}
+  .feed{display:contents}
+  .ptr{display:flex} .ptr-hint{display:inline-flex}
+  .today .refresh{display:none}
+  .order-1{order:1}.order-2{order:2}.order-3{order:3}.order-4{order:4}.order-5{order:5}.order-6{order:6}.order-7{order:7}.order-8{order:8}.order-9{order:9}.order-10{order:10}.order-11{order:11}.order-12{order:12}.order-13{order:13}
+  .today h1{font-size:28px}
+  .wallet__p{font-size:36px}
+  .minis{grid-template-columns:repeat(2,1fr)}
+}
+@media (pointer:coarse){ .today .refresh{display:none} }
+</style>
+</head>
+<body>
+<!--@ICONS@-->
+<!--@CHROME_TOP name="C · SOVEREIGN SUPERAPP"@-->
+<div class="shell" id="main" role="main">
+  <aside class="lrail" aria-label="App sections">
+    <nav class="lnav card" style="padding:8px">
+      <a href="#top" aria-current="page"><svg class="svg-i" aria-hidden="true"><use href="#i-home"/></svg>Home</a>
+      <a href="https://protocolpulse.io/articles"><svg class="svg-i" aria-hidden="true"><use href="#i-news"/></svg>News</a>
+      <a href="https://protocolpulse.io/terminal"><svg class="svg-i" aria-hidden="true"><use href="#i-intel"/></svg>Intel</a>
+      <a href="https://protocolpulse.io/media"><svg class="svg-i" aria-hidden="true"><use href="#i-media"/></svg>Media</a>
+      <a href="https://protocolpulse.io/media#books"><svg class="svg-i" aria-hidden="true"><use href="#i-books"/></svg>Books</a>
+      <a href="#saved"><svg class="svg-i" aria-hidden="true"><use href="#i-save"/></svg>Saved <span class="cnt" data-saved-count>0</span></a>
+    </nav>
+    <p class="lhint">Press <span class="kbd">R</span> to refresh live data. Saved items and the "since you were here" card live only in this browser.</p>
+  </aside>
+
+  <div class="feed">
+    <div class="ptr order-1" data-ptr aria-hidden="true"><svg class="svg-i" style="width:16px;height:16px"><use href="#i-refresh"/></svg><span data-ptr-t>Pull to refresh</span></div>
+    <header class="today order-1">
+      <div>
+        <h1>Today<span data-today>—</span></h1>
+        <p class="thesis">Bitcoin intelligence. <b>Without the noise.</b></p>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px">
+        <button class="btn btn--ghost btn--sm refresh" type="button" data-refresh><svg class="svg-i" style="width:16px;height:16px" aria-hidden="true"><use href="#i-refresh"/></svg>Refresh</button>
+        <span class="ptr-hint"><svg class="svg-i" style="width:14px;height:14px" aria-hidden="true"><use href="#i-refresh"/></svg>Pull down to refresh</span>
+      </div>
+    </header>
+
+    <section class="card ledger order-3" aria-labelledby="lg-h" data-ledger>
+      <div class="ledger__h" id="lg-h"><svg class="svg-i" aria-hidden="true"><use href="#i-clock"/></svg>Since you were here</div>
+      <p class="sk">&nbsp;</p>
+    </section>
+
+    <section class="card pulse order-4" aria-labelledby="pc-h">
+      <div class="poster" data-pc>
+        <div class="poster__horizon" aria-hidden="true"></div>
+        <div class="pulse__top"><div class="poster__brand"><svg aria-hidden="true"><use href="#i-logo"/></svg>Today's Pulse</div><span class="badge-latest">LATEST</span></div>
+        <div class="pulse__mid"><div class="poster__word">Pulse <span>Check</span></div><button class="play" type="button" aria-label="Play Pulse Check" data-play><svg aria-hidden="true"><use href="#i-play"/></svg></button></div>
+        <div class="poster__kicker" style="text-align:center">Daily Bitcoin Briefing</div>
+      </div>
+      <div class="pulse__body" data-pc-body>
+        <h2 class="pulse__t" id="pc-h"><span class="sk">Episode title placeholder</span></h2>
+        <div class="pulse__m sk">&nbsp;</div>
+      </div>
+    </section>
+
+    <div class="sec order-5"><h2>Your brief <span class="pill" data-snap-badge>snapshot</span></h2><a href="https://protocolpulse.io/articles">All</a></div>
+    <div class="order-6" data-brief-list style="display:flex;flex-direction:column;gap:12px">
+      <div class="card sk" style="height:116px"></div><div class="card sk" style="height:116px"></div><div class="card sk" style="height:116px"></div>
+    </div>
+
+    <div class="sec order-7" id="saved"><h2>Saved &amp; continue <span class="pill" data-saved-pill>0</span></h2></div>
+    <section class="card order-8" aria-label="Saved items" data-saved></section>
+
+    <div class="sec order-9"><h2>Amplified <span class="pill" data-snap-badge>snapshot</span></h2><a href="https://protocolpulse.io/media">Media</a></div>
+    <div class="agrid order-10" data-clips><div class="card sk" style="height:170px"></div><div class="card sk" style="height:170px"></div></div>
+    <div class="order-10" data-pod></div>
+  </div>
+
+  <aside class="rrail" aria-label="Live network">
+    <section class="card wallet order-2" aria-label="Bitcoin price and network">
+      <div data-state="price">
+        <div class="wallet__top"><div class="wallet__lbl"><span class="btc" aria-hidden="true">₿</span>BITCOIN · USD</div><i class="st-dot"></i></div>
+        <div class="wallet__p"><span class="val sk" data-w-price>$00,000</span><span class="unav">Price unavailable</span></div>
+        <div class="wallet__c"><span class="chip val" data-w-chg>&nbsp;</span><span data-age="price">loading…</span></div>
+      </div>
+      <div class="minis">
+        <div class="mini" data-state="blocks"><div class="k"><i class="st-dot"></i>BLOCK</div><div class="val sk" data-w-block>000,000</div><span class="unav">unavailable</span></div>
+        <div class="mini" data-state="fees"><div class="k"><i class="st-dot"></i>FEE</div><div class="val sk" data-w-fee>0 sat/vB</div><span class="unav">unavailable</span></div>
+        <div class="mini" data-state="hash"><div class="k"><i class="st-dot"></i>HASHRATE</div><div class="val sk" data-w-hash>0,000 EH/s</div><span class="unav">unavailable</span></div>
+        <div class="mini" data-state="diff"><div class="k"><i class="st-dot"></i>EPOCH</div><div class="val sk" data-w-diff>+0.00%</div><span class="unav">unavailable</span></div>
+      </div>
+      <div class="wallet__foot"><span class="qa-note" data-qa hidden></span><a href="https://protocolpulse.io/terminal" style="display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-left:auto;font:600 13px var(--font);color:var(--red-text)">Open terminal <svg class="svg-i" style="width:16px;height:16px" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+    </section>
+
+    <div class="sec order-11"><h2>Network</h2><a href="https://protocolpulse.io/live">Live</a></div>
+    <div class="tiles order-12">
+      <div class="card tile wide" data-state="blocks"><div class="k">Latest blocks <i class="st-dot"></i></div><div class="minib val" data-t-blocks><span class="sk">&nbsp;</span><span class="sk">&nbsp;</span></div><span class="unav">unavailable</span><span data-age="blocks">loading…</span></div>
+      <div class="card tile" data-state="diff"><div class="k">Next adjustment <i class="st-dot"></i></div><div class="val big sk" data-t-diff>+0.00%</div><div class="bar val"><i data-t-bar style="width:0"></i></div><div class="sub val" data-t-diff-sub>&nbsp;</div><span class="unav">unavailable</span><span data-age="diff">loading…</span></div>
+      <div class="card tile" data-state="mempool"><div class="k">Mempool <i class="st-dot"></i></div><div class="val big sk" data-t-mem>00,000 tx</div><div class="sub val" data-t-mem-sub>&nbsp;</div><span class="unav">unavailable</span><span data-age="mempool">loading…</span></div>
+      <div class="card tile" data-state="hash"><div class="k">Hashrate <i class="st-dot"></i></div><div class="val big sk" data-t-hash>0,000 EH/s</div><div class="sub val">3-day estimate</div><span class="unav">unavailable</span><span data-age="hash">loading…</span></div>
+    </div>
+
+    <section class="card lib order-13" aria-labelledby="lib-h">
+      <div class="sec" style="margin:0 0 10px"><h2 id="lib-h">Library <span class="ill-badge">placeholder</span></h2><a href="https://protocolpulse.io/media#books">Explore</a></div>
+      <div class="shelf" data-books></div>
+      <p>Registry-driven: {title, author, cover_url, href} from the Book Terminal feed. Placeholder entries.</p>
+    </section>
+
+    <section class="card nlc order-13" aria-labelledby="nl-h">
+      <h3 id="nl-h">The daily brief</h3>
+      <p>One email each morning. Signal only.</p>
+      <form class="nl" data-newsletter><label class="sr-only" for="nl-c">Email address</label><input id="nl-c" type="email" placeholder="you@domain.com" autocomplete="email" required><button class="btn btn--red" type="submit">Join</button></form>
+    </section>
+  </aside>
+</div>
+<!--@CHROME_BOTTOM@-->
+<script>
+/*@CORE_JS@*/
+(function () {
+  'use strict';
+  var P = PP, f = P.fmt, esc = P.esc, SITE_DATA = null;
+  function q(s, r) { return (r || document).querySelector(s); }
+  function qa(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function set(sel, html) { qa(sel).forEach(function (el) { el.innerHTML = html; el.classList.remove('sk'); }); }
+
+  P.tick(function () { var el = q('[data-today]'); if (el) el.textContent = new Intl.DateTimeFormat('en-US', {timeZone: 'America/New_York', weekday: 'short', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'}).format(Date.now()).replace(',', ' ·') + ' ET'; });
+
+  /* ---- live rail ---- */
+  function pct24() { var r = P.rec('price'), r24 = P.rec('price24'); var p0 = r24 && r24.data && r24.data.prices && r24.data.prices[0]; return (r && p0) ? (r.data.USD - p0.USD) / p0.USD * 100 : null; }
+  function renderPrice() {
+    var r = P.rec('price'); if (!r) return;
+    set('[data-w-price]', f.usd(r.data.USD));
+    var c = pct24(), el = q('[data-w-chg]');
+    if (c == null) { el.textContent = '24h n/a'; el.className = 'chip val'; } else { el.textContent = f.pct(c) + ' 24h'; el.className = 'chip val ' + (c >= 0 ? 'up' : 'down'); }
+    ledger();
+  }
+  P.on('price', renderPrice); P.on('price24', renderPrice);
+  P.on('blocks', function (st, d) {
+    if (!d || !d.length) return;
+    set('[data-w-block]', f.int(d[0].height));
+    set('[data-t-blocks]', d.slice(0, 3).map(function (b) { return '<span><b>' + f.int(b.height) + '</b><span data-bt="' + b.t + '">' + P.ago(b.t) + '</span><br>~' + (b.fee != null ? f.fee(b.fee) : '?') + ' sat/vB</span>'; }).join(''));
+    ledger();
+  });
+  P.tick(function () { qa('[data-bt]').forEach(function (el) { el.textContent = P.ago(+el.getAttribute('data-bt')); }); });
+  P.on('fees', function (st, d) { if (!d) return; set('[data-w-fee]', f.fee(d.fastestFee) + ' sat/vB'); ledger(); });
+  P.on('hash', function (st, d) { if (!d) return; set('[data-w-hash],[data-t-hash]', f.eh(d.currentHashrate) + ' EH/s'); });
+  P.on('diff', function (st, d) {
+    if (!d) return; set('[data-w-diff],[data-t-diff]', f.pct(d.difficultyChange, 2));
+    var bar = q('[data-t-bar]'); if (bar) bar.style.width = Math.max(0, Math.min(100, d.progressPercent)).toFixed(1) + '%';
+    set('[data-t-diff-sub]', d.progressPercent.toFixed(1) + '% of epoch · ' + f.int(d.remainingBlocks) + ' blocks · ~' + P.etDate(d.estimatedRetargetDate));
+    ledger();
+  });
+  P.on('mempool', function (st, d) { if (!d) return; set('[data-t-mem]', f.int(d.count) + ' tx'); set('[data-t-mem-sub]', f.vmb(d.vsize) + ' vMB ≈ ' + f.int(Math.ceil(d.vsize / 1e6)) + ' blocks'); });
+
+  /* ---- since you were here (device-local) ---- */
+  var prev = P.lsGet('visit', null), seeded = false;
+  function current() {
+    var p = P.rec('price'), b = P.rec('blocks'), fe = P.rec('fees'), d = P.rec('diff');
+    if (!p || !b || !fe || !d) return null;
+    return {t: Date.now(), price: p.data.USD, height: b.data[0].height, fee: fe.data.fastestFee, epoch: d.data.progressPercent,
+      articles: SITE_DATA ? SITE_DATA.articles.map(function (a) { return a.id; }) : []};
+  }
+  function ledger() {
+    var box = q('[data-ledger]'); if (!box) return;
+    if (!prev) {
+      box.innerHTML = '<div class="ledger__h" id="lg-h"><svg class="svg-i" aria-hidden="true"><use href="#i-clock"/></svg>Since you were here</div><p>First visit on this device. Next time, this card shows what changed while you were away: blocks found, price, fees, the difficulty epoch and new briefs. It is computed in your browser; nothing leaves it.</p>';
+      return;
+    }
+    var cur = current(); if (!cur) return;
+    var dp = (cur.price - prev.price) / prev.price * 100, nb = cur.height - prev.height;
+    var newBriefs = cur.articles.filter(function (id) { return prev.articles.indexOf(id) < 0; }).length;
+    box.innerHTML = '<div class="ledger__h" id="lg-h"><svg class="svg-i" aria-hidden="true"><use href="#i-clock"/></svg>Since you were here · ' + P.etStamp(prev.t) + ' (' + P.ago(prev.t) + ')</div>' +
+      (seeded ? '<p class="qa-note">QA seed: previous visit taken from the snapshot captured ' + P.etStamp(prev.t) + '. Real values, forced for review.</p>' : '') +
+      '<div class="lg">' +
+      '<div><div class="k">Blocks found</div><div class="v">+' + f.int(nb) + '</div><div class="s">' + f.int(prev.height) + ' → ' + f.int(cur.height) + '</div></div>' +
+      '<div><div class="k">BTC</div><div class="v ' + (dp >= 0 ? 'up' : 'down') + '">' + f.pct(dp, 2) + '</div><div class="s">' + f.usd(prev.price) + ' → ' + f.usd(cur.price) + '</div></div>' +
+      '<div><div class="k">Next-block fee</div><div class="v">' + f.fee(prev.fee) + ' → ' + f.fee(cur.fee) + '</div><div class="s">sat/vB</div></div>' +
+      '<div><div class="k">Difficulty epoch</div><div class="v">' + prev.epoch.toFixed(1) + ' → ' + cur.epoch.toFixed(1) + '%</div><div class="s">progress</div></div>' +
+      '</div><p style="margin-top:10px">' + (newBriefs ? newBriefs + ' new brief' + (newBriefs > 1 ? 's' : '') : 'No new briefs') + ' in the site snapshot since then.</p>';
+  }
+  function saveVisit() { if (P.DEMO) return; var c = current(); if (c) P.lsSet('visit', c); }
+  document.addEventListener('visibilitychange', function () { if (document.hidden) saveVisit(); });
+  window.addEventListener('pagehide', saveVisit);
+
+  /* ---- saved ---- */
+  function savedRender() {
+    var ids = P.saved.all(), box = q('[data-saved]');
+    qa('[data-saved-count],[data-saved-pill]').forEach(function (el) { el.textContent = ids.length; });
+    if (!SITE_DATA) return;
+    var items = ids.map(function (id) { return SITE_DATA.articles.filter(function (a) { return String(a.id) === String(id); })[0]; }).filter(Boolean);
+    box.innerHTML = items.length ? items.map(function (a) { return '<a class="srow" href="' + esc(a.url) + '"><svg class="svg-i" aria-hidden="true" style="color:var(--red-text)"><use href="#i-save"/></svg><div><div class="ti">' + esc(a.title) + '</div><div class="m">Saved on this device · ' + P.etStamp(a.t) + '</div></div></a>'; }).join('')
+      : '<div class="saved-empty">Nothing saved yet. Tap the bookmark on any brief to keep it here. Stored on this device only.</div>';
+    qa('[data-save]').forEach(function (b) { b.setAttribute('aria-pressed', String(P.saved.has(b.getAttribute('data-save')))); });
+  }
+
+  P.site().then(function (S) {
+    SITE_DATA = S;
+    qa('[data-snap-badge]').forEach(function (b) { b.textContent = 'snapshot ' + P.etTime(S.capturedAt); b.title = 'Captured ' + S.capturedEt + ' by tools/snapshot_feeds.py; protocolpulse.io sends no CORS headers to the preview host.'; });
+    if (P.DEMO === 'returning') {
+      P.snap().then(function (SN) {
+        var m = SN.mempool; prev = {t: SN.captured_at_unix * 1000, price: m.prices.USD, height: m.blocks[0].height, fee: m.fees.fastestFee, epoch: m.difficulty.progressPercent, articles: S.articles.map(function (a) { return a.id; })};
+        seeded = true; if (!P.saved.all().length) P.saved.toggle(String(S.articles[1].id));
+        var qn = q('[data-qa]'); qn.hidden = false; qn.textContent = 'QA: returning-visitor seed';
+        ledger(); savedRender();
+      });
+    }
+    q('[data-brief-list]').innerHTML = S.articles.slice(0, 3).map(function (a, i) {
+      return '<article class="card bcard"><a class="main" href="' + esc(a.url) + '" aria-label="' + esc(a.title) + '"></a><div><div class="rk">0' + (i + 1) + ' / ' + esc((a.category || 'Uncategorised').toUpperCase()) + '</div><h3>' + esc(a.title) + '</h3><div class="tm">' + P.etStamp(a.t) + '</div>' +
+        '<button class="savebtn" type="button" aria-pressed="false" aria-label="Save this brief" data-save="' + a.id + '"><svg class="svg-i" aria-hidden="true"><use href="#i-save"/></svg></button></div>' +
+        (a.image ? '<img src="' + esc(a.image) + '" alt="" width="88" height="88" loading="lazy" decoding="async">' : '<div class="ph" aria-hidden="true"></div>') + '</article>';
+    }).join('') + '<p style="font:500 11px/1.4 var(--mono);color:var(--text-3);margin:0 4px">Ranked newest first (PLACEHOLDER until an editorial ranking exists). Category = CMS category as filed.</p>';
+    qa('[data-save]').forEach(function (b) { b.addEventListener('click', function (e) { e.preventDefault(); var on = P.saved.toggle(b.getAttribute('data-save')); savedRender(); P.toast(on ? 'Saved on this device.' : 'Removed from saved.'); }); });
+    q('[data-clips]').innerHTML = S.clips.slice(0, 4).map(function (c) {
+      return '<a class="card aclip" href="' + esc(c.url) + '" rel="noopener"><div class="im">' + (c.image ? '<img src="' + esc(c.image) + '" alt="" width="320" height="180" loading="lazy" decoding="async">' : '') + '<span class="tag">' + (c.short ? 'SHORT' : 'VIDEO') + '</span></div><div class="ti">' + esc(c.title) + '</div><div class="ch">' + esc(c.channel) + ' · ' + P.etDate(c.t) + '</div></a>';
+    }).join('');
+    var p = S.podcast[0];
+    if (p) q('[data-pod]').innerHTML = '<div class="card srow" style="border-top:1px solid transparent"><svg class="svg-i" aria-hidden="true"><use href="#i-media"/></svg><div><div class="ti">' + esc(p.show) + ': ' + esc(p.title.length > 64 ? p.title.slice(0, 62) + '…' : p.title) + '</div><div class="m">Latest podcast episode in the feed · ' + P.etDate(p.t) + ', ' + new Date(p.t).getFullYear() + ' · ' + esc(p.duration) + '</div></div></div>';
+    savedRender(); ledger(); renderPulse(P.pulse(S));
+  }).catch(function () { qa('[data-brief-list],[data-clips]').forEach(function (el) { el.innerHTML = '<p class="muted">Unavailable: snapshot could not be read.</p>'; }); });
+
+  function renderPulse(p) {
+    var body = q('[data-pc-body]');
+    if (p.mode === 'absent') {
+      q('[data-pc]').outerHTML = '<div class="absent"><div class="poster__brand" style="color:var(--text-2)"><svg aria-hidden="true"><use href="#i-logo"/></svg>Today’s Pulse</div><h3 style="margin-top:12px">No approved episode yet</h3><p>Shown only after editorial approval, review-channel approval and the owner’s public authorization. Nothing stands in for it.</p></div>';
+      body.innerHTML = '<div class="gates">' + ['Editorial', 'Review channel', 'Public authorization'].map(function (g) { return '<span class="gate"><i></i>' + g + ': none</span>'; }).join('') + '</div>';
+      return;
+    }
+    body.innerHTML = '<h2 class="pulse__t" id="pc-h">Episode title appears here <span class="muted">(illustrative)</span></h2><div class="pulse__m">MMM DD · HH:MM ET · MM:SS — ILLUSTRATIVE: no episode has passed all three publication gates yet.</div>' +
+      '<div class="pulse__acts"><button class="btn btn--red" type="button" data-play2><svg class="svg-i" aria-hidden="true" style="fill:#fff;stroke:none"><use href="#i-play"/></svg>Watch</button><button class="btn btn--ghost" type="button" data-later><svg class="svg-i" aria-hidden="true"><use href="#i-save"/></svg>Watch later</button></div>';
+    function nope() { P.toast('Illustrative card: there is no approved Pulse Check episode to play yet.'); }
+    q('[data-play]').addEventListener('click', nope); q('[data-play2]').addEventListener('click', nope);
+    q('[data-later]').addEventListener('click', function () { P.toast('Watch later is saved per device once real episodes exist.'); });
+  }
+
+  P.books().then(function (b) {
+    q('[data-books]').innerHTML = b.slice(0, 3).map(function (x) { return '<a href="' + esc(x.href) + '" aria-label="' + esc(x.title) + ' by ' + esc(x.author) + ' (placeholder)"><div class="cover-ph"><span class="ph">PLACEHOLDER</span><span class="t">' + esc(x.title) + '</span><span class="a">' + esc(x.author) + '</span></div></a>'; }).join('');
+  }).catch(function () { q('[data-books]').innerHTML = '<p class="muted">Unavailable: shelf feed could not be read.</p>'; });
+
+  /* ---- refresh: button, R key, pull-to-refresh ---- */
+  function doRefresh() { P.refreshAll().then(function () { P.toast(P.DEMO && P.DEMO !== 'returning' ? 'QA state is forced; refresh is disabled.' : 'Live data refreshed.'); }); }
+  var rb = q('[data-refresh]'); if (rb) rb.addEventListener('click', doRefresh);
+  document.addEventListener('keydown', function (e) { if ((e.key === 'r' || e.key === 'R') && !e.metaKey && !e.ctrlKey && !/input|textarea/i.test(e.target.tagName)) doRefresh(); });
+  var ptr = q('[data-ptr]'), ptrT = q('[data-ptr-t]'), y0 = null, dy = 0;
+  window.addEventListener('touchstart', function (e) { if (window.scrollY <= 0) { y0 = e.touches[0].clientY; dy = 0; } }, {passive: true});
+  window.addEventListener('touchmove', function (e) { if (y0 == null) return; dy = Math.max(0, e.touches[0].clientY - y0); ptr.style.height = Math.min(64, dy / 2) + 'px'; ptrT.textContent = dy > 120 ? 'Release to refresh' : 'Pull to refresh'; }, {passive: true});
+  window.addEventListener('touchend', function () { if (y0 == null) return; if (dy > 120) { ptrT.textContent = 'Refreshing…'; doRefresh(); } setTimeout(function () { ptr.style.height = '0px'; }, 400); y0 = null; });
+
+  P.start(['price', 'price24', 'blocks', 'fees', 'hash', 'diff', 'mempool']);
+})();
+</script>
+</body>
+</html>

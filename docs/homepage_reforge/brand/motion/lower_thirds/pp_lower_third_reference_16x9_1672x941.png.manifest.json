@@ -1,0 +1,24 @@
+{
+ "asset": "Protocol Pulse lower-third creative reference (horizontal)",
+ "category": "motion identity",
+ "status": "CREATIVE REFERENCE, not a production-approved overlay; NOT integrated into the Pulse Check pipeline (integration follows the pipeline acceptance milestone and separate authorization)",
+ "intended_implementation": "a reusable animated background; speaker names, source attribution and optional editorial metadata rendered programmatically by the pipeline; all text stays editable and dynamically generated; no text is baked into this reference",
+ "file": "pp_lower_third_reference_16x9_1672x941.png",
+ "original_filename": "ChatGPT_Image_Nov_25_2026_12_58_43_PM-1.png",
+ "received": "2026-11-25 13:05 ET, from PBX",
+ "sha256": "ab55d9a1c0d29daef19fd8635f5a2c64d08b886a40acf6ed48b313ab1f3099cc",
+ "bytes": 503273,
+ "preservation": "byte-for-byte copy of the file as received",
+ "pixels": "1672x941 RGBA PNG",
+ "aspect": "1.7768 (16:9 is 1.7778)",
+ "panel_box_pct": "left 2.8, right 3.4, top 70.1, bottom margin 5.7; panel 24.0% of frame height, 93.7% of width",
+ "transparency": "real alpha channel; background fully transparent; panel alpha median 253 of 255 (not fully opaque); faint stray alpha of 1-2 of 255 outside the panel (invisible, should be cleaned in a production asset)",
+ "heartbeat": "the icon is a drawn approximation, not the canonical heartbeat.svg geometry (aspect about 1.4-1.5 against 1.73, stroke about half the canonical weight or less); a production overlay should render the canonical vector",
+ "open_before_production": [
+  "production resolution (1920x1080 / 1080x1920 or the 2560x1440 masters)",
+  "vertical placement sits in the bottom 12% of the frame, inside mobile platform interface zones",
+  "horizontal panel sits where bottom-centre captions go",
+  "no animation supplied: still references only",
+  "text slots, fonts and maximum line lengths to be specified"
+ ]
+}

@@ -1,0 +1,5 @@
+cls_probe 2026-11-24 18:08:35 EST url=http://127.0.0.1:5078/D/ viewport=mobile runs=3
+run 0: CLS 0 (0 shifts)
+run 1: CLS 0 (0 shifts)
+run 2: CLS 0 (0 shifts)
+worst CLS over 3 loads: 0.0

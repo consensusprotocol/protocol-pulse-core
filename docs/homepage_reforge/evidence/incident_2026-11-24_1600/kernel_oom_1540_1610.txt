@@ -1,0 +1,5 @@
+# kernel journal 15:40-16:10 (journalctl -k), captured 2026-11-24 16:56:23 EST, read-only
+# total lines returned: 15
+# first line: Nov 24 15:50:01 ultron kernel: audit: type=1400 audit(1795553401.265:1149): apparmor="STATUS" operation="profile_replace" info="same as current profile, skippin
+# lines matching oom|killed process|out of memory:
+# (end; no lines above = no match)

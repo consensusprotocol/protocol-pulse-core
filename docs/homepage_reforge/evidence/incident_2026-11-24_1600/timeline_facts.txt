@@ -1,0 +1,11 @@
+# timeline facts generated 2026-11-24 16:57:03 EST from files on disk (no inference)
+
+interrupted session transcript: first record 14:40:05.978 ET, last record 16:00:02.115 ET (2249 records)
+interrupted session ran `tmux new-session -d -s homepage_preview ...` at 15:20:25.516 ET
+interrupted session ran `tmux new-session -d -s homepage_preview ...` at 15:51:36.430 ET
+its last tool call started 15:58:53.116 ET: "Wait for capture batch to end, then summarise"
+that call's result recorded 16:00:02.115 ET: 'Exit code 137' (exit 137 = 128 + 9, i.e. SIGKILL; the sender is not recorded)
+last file write by the interrupted work: see 'contact sheets at the interruption' below (the batch was writing sheets)
+contact sheets at the interruption: 17 of 20 existed in the operator WIP commit; the 3 missing were written by the resumed session at 16:33-16:38 ET
+capture batch log last modified 15:57:24.531 ET (it stops after the last capture; no sheets/verify/END lines)
+operator WIP commit: 46c0efbaac65804507371094d5ce66b50b03a027 2026-11-24 16:22:30 Ultron ET

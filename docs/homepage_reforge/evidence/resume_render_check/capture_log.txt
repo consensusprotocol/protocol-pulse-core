@@ -1,0 +1,20 @@
+START 2026-11-24 16:28:52 EST
+[A:mobile] dcl=164ms load=605ms fcp=912ms lcp=912ms cls=0.0592 req=21 bytes=337,455 console_errors=0 page_errors=0 overflow=0px overflow_after_scroll=0px taps<44=0 vp=[1170, 2532] vp_ok=True nonblank=True full=[1170, 12750](device) full_ok=True
+[A:se] dcl=243ms load=685ms fcp=292ms lcp=292ms cls=0.0626 req=21 bytes=328,519 console_errors=0 page_errors=0 overflow=0px overflow_after_scroll=0px taps<44=0 vp=[750, 1334] vp_ok=True nonblank=True full=[750, 8634](device) full_ok=True
+[A:ipad] dcl=354ms load=677ms fcp=224ms lcp=716ms cls=0.2838 req=21 bytes=337,456 console_errors=0 page_errors=0 overflow=0px overflow_after_scroll=0px taps<44=0 vp=[1640, 2360] vp_ok=True nonblank=True full=[1640, 8190](device) full_ok=True
+[A:desktop] dcl=243ms load=505ms fcp=392ms lcp=392ms cls=0.0194 req=21 bytes=337,471 console_errors=0 page_errors=0 overflow=0px overflow_after_scroll=0px taps<44=0 vp=[1440, 900] vp_ok=True nonblank=True full=[1440, 1744](device) full_ok=True
+[A:desktop_xl] dcl=260ms load=538ms fcp=600ms lcp=600ms cls=0.0185 req=21 bytes=337,509 console_errors=0 page_errors=0 overflow=0px overflow_after_scroll=0px taps<44=0 vp=[1920, 1080] vp_ok=True nonblank=True full=[1920, 1744](device) full_ok=True
+metrics -> /tmp/claude-1000/-home-ultron-worktrees-homepage-reforge/664ebc07-4252-4dc9-88d5-2b9e5080f8f8/scratchpad/resume_check/A/metrics.json
+[B:mobile] dcl=129ms load=339ms fcp=728ms lcp=728ms cls=0 req=23 bytes=361,742 console_errors=0 page_errors=0 overflow=0px overflow_after_scroll=0px taps<44=0 vp=[1170, 2532] vp_ok=True nonblank=True full=[1170, 14472](device) full_ok=True
+[B:se] dcl=380ms load=930ms fcp=500ms lcp=1056ms cls=0 req=23 bytes=361,774 console_errors=0 page_errors=0 overflow=0px overflow_after_scroll=0px taps<44=0 vp=[750, 1334] vp_ok=True nonblank=True full=[750, 9708](device) full_ok=True
+[B:ipad] dcl=307ms load=779ms fcp=568ms lcp=920ms cls=0 req=23 bytes=361,737 console_errors=0 page_errors=0 overflow=0px overflow_after_scroll=0px taps<44=0 vp=[1640, 2360] vp_ok=True nonblank=True full=[1640, 9862](device) full_ok=True
+[B:desktop] dcl=527ms load=826ms fcp=868ms lcp=868ms cls=0.0115 req=23 bytes=361,821 console_errors=0 page_errors=0 overflow=0px overflow_after_scroll=0px taps<44=0 vp=[1440, 900] vp_ok=True nonblank=True full=[1440, 3636](device) full_ok=True
+[B:desktop_xl] dcl=250ms load=602ms fcp=344ms lcp=344ms cls=0.0067 req=23 bytes=361,816 console_errors=0 page_errors=0 overflow=0px overflow_after_scroll=0px taps<44=0 vp=[1920, 1080] vp_ok=True nonblank=True full=[1920, 3636](device) full_ok=True
+metrics -> /tmp/claude-1000/-home-ultron-worktrees-homepage-reforge/664ebc07-4252-4dc9-88d5-2b9e5080f8f8/scratchpad/resume_check/B/metrics.json
+[C:mobile] dcl=171ms load=1187ms fcp=688ms lcp=1432ms cls=0.0011 req=21 bytes=423,694 console_errors=0 page_errors=0 overflow=0px overflow_after_scroll=0px taps<44=0 vp=[1170, 2532] vp_ok=True nonblank=True full=[1170, 11544](device) full_ok=True
+[C:se] dcl=391ms load=971ms fcp=124ms lcp=1244ms cls=0.0013 req=21 bytes=423,712 console_errors=0 page_errors=0 overflow=0px overflow_after_scroll=0px taps<44=0 vp=[750, 1334] vp_ok=True nonblank=True full=[750, 7744](device) full_ok=True
+[C:ipad] dcl=326ms load=640ms fcp=668ms lcp=668ms cls=0 req=21 bytes=423,678 console_errors=0 page_errors=0 overflow=0px overflow_after_scroll=0px taps<44=0 vp=[1640, 2360] vp_ok=True nonblank=True full=[1640, 8102](device) full_ok=True
+[C:desktop] dcl=209ms load=526ms fcp=588ms lcp=992ms cls=0.0323 req=21 bytes=423,466 console_errors=0 page_errors=0 overflow=0px overflow_after_scroll=0px taps<44=0 vp=[1440, 900] vp_ok=True nonblank=True full=[1440, 2405](device) full_ok=True
+[C:desktop_xl] dcl=273ms load=510ms fcp=608ms lcp=988ms cls=0.0318 req=21 bytes=423,446 console_errors=0 page_errors=0 overflow=0px overflow_after_scroll=0px taps<44=0 vp=[1920, 1080] vp_ok=True nonblank=True full=[1920, 2405](device) full_ok=True
+metrics -> /tmp/claude-1000/-home-ultron-worktrees-homepage-reforge/664ebc07-4252-4dc9-88d5-2b9e5080f8f8/scratchpad/resume_check/C/metrics.json
+END 2026-11-24 16:32:21 EST

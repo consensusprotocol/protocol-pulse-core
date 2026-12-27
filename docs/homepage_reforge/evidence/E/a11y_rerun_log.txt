@@ -1,0 +1,12 @@
+A11Y RERUN START 2026-11-25 11:42:58 EST (tool fix: wait for in-view images before the two shots)
+mobile dark 0 contrast fails; 46 / 46 focus
+se dark 0 contrast fails; 46 / 46 focus
+ipad dark 0 contrast fails; 46 / 46 focus
+desktop dark 0 contrast fails; 49 / 49 focus
+desktop_xl dark 0 contrast fails; 49 / 49 focus
+mobile light 0 contrast fails; 46 / 46 focus
+se light 0 contrast fails; 46 / 46 focus
+ipad light 0 contrast fails; 46 / 46 focus
+desktop light 0 contrast fails; 49 / 49 focus
+desktop_xl light 0 contrast fails; 49 / 49 focus
+A11Y RERUN END 2026-11-25 11:50:29 EST

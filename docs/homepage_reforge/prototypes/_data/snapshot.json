@@ -1,0 +1,676 @@
+{
+ "schema": "pp-homepage-snapshot/1",
+ "captured_at_unix": 1795552394,
+ "captured_at_et": "2026-11-24 15:33:14 EST",
+ "note": "Read-only GET snapshot for the localhost prototypes. Site content is SNAPSHOT data (no CORS on protocolpulse.io); mempool values here feed only the STALE demo state.",
+ "sources": {
+  "articles": {
+   "url": "https://protocolpulse.io/api/articles?limit=15",
+   "status": 200,
+   "ms": 326
+  },
+  "highlights": {
+   "url": "https://protocolpulse.io/api/media/highlights",
+   "status": 200,
+   "ms": 268
+  },
+  "article_count": {
+   "url": "https://protocolpulse.io/api/articles/count",
+   "status": 200,
+   "ms": 233
+  },
+  "signal": {
+   "url": "https://protocolpulse.io/api/intelligence/signal/public",
+   "status": 200,
+   "ms": 1428
+  },
+  "pulse_check_json": {
+   "url": "https://protocolpulse.io/static/data/pulse_check.json",
+   "status": 200,
+   "ms": 185
+  },
+  "video_feed": {
+   "url": "https://protocolpulse.io/api/media/video-feed",
+   "status": 200,
+   "ms": 292
+  },
+  "podcast_episodes": {
+   "url": "https://protocolpulse.io/api/latest-episodes",
+   "status": 200,
+   "ms": 1272
+  },
+  "bitnodes": {
+   "url": "https://protocolpulse.io/api/proxy/bitnodes/snapshot",
+   "status": 200,
+   "ms": 1246
+  },
+  "mempool_prices": {
+   "url": "https://mempool.space/api/v1/prices",
+   "status": 200,
+   "ms": 132
+  },
+  "mempool_price_24h": {
+   "url": "https://mempool.space/api/v1/historical-price?currency=USD&timestamp=1795465994",
+   "status": 200,
+   "ms": 300
+  },
+  "mempool_blocks": {
+   "url": "https://mempool.space/api/v1/blocks",
+   "status": 200,
+   "ms": 155
+  },
+  "mempool_fees": {
+   "url": "https://mempool.space/api/v1/fees/recommended",
+   "status": 200,
+   "ms": 130
+  },
+  "mempool_difficulty": {
+   "url": "https://mempool.space/api/v1/difficulty-adjustment",
+   "status": 200,
+   "ms": 266
+  },
+  "mempool_mempool": {
+   "url": "https://mempool.space/api/mempool",
+   "status": 200,
+   "ms": 122
+  },
+  "mempool_hashrate_1m": {
+   "url": "https://mempool.space/api/v1/mining/hashrate/1m",
+   "status": 200,
+   "ms": 131
+  },
+  "mempool_lightning": {
+   "url": "https://mempool.space/api/v1/lightning/statistics/latest",
+   "status": 200,
+   "ms": 132
+  }
+ },
+ "site": {
+  "articles": [
+   {
+    "id": 3878,
+    "title": "Coldcard's Weak Seeds Led to $242M Bitcoin Thefts",
+    "slug": "coldcards-weak-seeds-led-to-242m-bitcoin-thefts",
+    "published_at_utc": "2026-11-24T20:07:21.926517",
+    "url": "https://protocolpulse.io/articles/coldcards-weak-seeds-led-to-242m-bitcoin-thefts",
+    "image": "https://images.pexels.com/photos/35461885/pexels-photo-35461885.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=640&h=400&dpr=1",
+    "excerpt": "Coinkite, the maker of Coldcard wallets, has released a postmortem revealing that weak wallet seeds were responsible for over 242 reported thefts amounting to $242 million in Bitcoin losses.",
+    "category": "Bitcoin"
+   },
+   {
+    "id": 3877,
+    "title": "UniCredit's Bitcoin Bond: A Game of Patience in Italy",
+    "slug": "unicredits-bitcoin-bond-a-game-of-patience-in-italy",
+    "published_at_utc": "2026-11-24T16:14:53.902412",
+    "url": "https://protocolpulse.io/articles/unicredits-bitcoin-bond-a-game-of-patience-in-italy",
+    "image": "https://images.pexels.com/photos/6686134/pexels-photo-6686134.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=640&h=400&dpr=1",
+    "excerpt": "UniCredit, a major Italian bank, launches a six-year Bitcoin bond with gains capped at 65%. This move positions Italy as a forefront adopter of blockchain technology tied to the global cryptocurrency",
+    "category": "Bitcoin"
+   },
+   {
+    "id": 3876,
+    "title": "DOJ Cracks Down on $1.1B Stolen USDC",
+    "slug": "doj-cracks-down-on-11b-stolen-usdc",
+    "published_at_utc": "2026-11-24T14:55:02.177356",
+    "url": "https://protocolpulse.io/articles/doj-cracks-down-on-11b-stolen-usdc",
+    "image": "https://images.pexels.com/photos/32442906/pexels-photo-32442906.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=640&h=400&dpr=1",
+    "excerpt": "The Justice Department moved to forfeit over $1.1 billion in stolen USDC from the Binance hack, marking a significant step forward for blockchain forensics and digital asset regulation.",
+    "category": "Bitcoin"
+   },
+   {
+    "id": 3875,
+    "title": "Swiss Central Bank, UBS and SIX Explore Tokenized Settlement",
+    "slug": "swiss-central-bank-ubs-and-six-explore-tokenized-settlement",
+    "published_at_utc": "2026-11-24T14:08:16.547074",
+    "url": "https://protocolpulse.io/articles/swiss-central-bank-ubs-and-six-explore-tokenized-settlement",
+    "image": "https://images.pexels.com/photos/29464866/pexels-photo-29464866.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=640&h=400&dpr=1",
+    "excerpt": "Swiss central bank, UBS, and SIX are conducting a study to assess the feasibility of using a shared ledger for tokenized settlements involving central bank money, commercial bank money, and securities",
+    "category": "Bitcoin"
+   },
+   {
+    "id": 3874,
+    "title": "North Korea's $247M Binance Heist Routed Through One Mixer",
+    "slug": "north-koreas-247m-binance-heist-routed-through-one-mixer",
+    "published_at_utc": "2026-11-24T10:52:04.957339",
+    "url": "https://protocolpulse.io/articles/north-koreas-247m-binance-heist-routed-through-one-mixer",
+    "image": "https://images.pexels.com/photos/38654746/pexels-photo-38654746.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=640&h=400&dpr=1",
+    "excerpt": "Elliptic reports North Korea moved $247 million from the $6.4 billion Binance hack through Bitcoin mixers. Nearly all coinjoin mixing was coordinated by a single operator who \"refuses to block funds s",
+    "category": "Bitcoin"
+   },
+   {
+    "id": 3873,
+    "title": "OpenAI Pays $8,000 Monthly to Sell ChatGPT Door-to-Door",
+    "slug": "openai-pays-8000-monthly-to-sell-chatgpt-door-to-door",
+    "published_at_utc": "2026-11-24T07:58:33.614902",
+    "url": "https://protocolpulse.io/articles/openai-pays-8000-monthly-to-sell-chatgpt-door-to-door",
+    "image": "https://images.pexels.com/photos/29509486/pexels-photo-29509486.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=640&h=400&dpr=1",
+    "excerpt": "OpenAI's OpenWorks program pays local \"AI evangelists\" up to $8,000 per month to help small businesses adopt and use ChatGPT. The stipend is performance-conditional: you must demonstrate that business",
+    "category": "Bitcoin"
+   },
+   {
+    "id": 3872,
+    "title": "AI's Math Triumph Raises Questions About Human Oversight",
+    "slug": "ais-math-triumph-raises-questions-about-human-oversight",
+    "published_at_utc": "2026-11-24T05:06:50.568855",
+    "url": "https://protocolpulse.io/articles/ais-math-triumph-raises-questions-about-human-oversight",
+    "image": "https://images.pexels.com/photos/8617727/pexels-photo-8617727.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=640&h=400&dpr=1",
+    "excerpt": "AI powerhouse DeepSeek has used a verified Riemann Hypothesis proof to signal a pivotal moment, raising concerns about the ability of humans to effectively supervise increasingly self-improving machin",
+    "category": "Bitcoin"
+   },
+   {
+    "id": 3871,
+    "title": "US Seeks to Recover $1.1B in Crypto Stolen in North Korea-Linked Hack",
+    "slug": "us-seeks-to-recover-11b-in-crypto-stolen-in-north-korea-linked-hack",
+    "published_at_utc": "2026-11-24T04:46:57.062998",
+    "url": "https://protocolpulse.io/articles/us-seeks-to-recover-11b-in-crypto-stolen-in-north-korea-linked-hack",
+    "image": "https://images.pexels.com/photos/7267532/pexels-photo-7267532.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=640&h=400&dpr=1",
+    "excerpt": "US prosecutors are seeking control of stolen USDC, while hackers have moved over $247 million through Bitcoin mixers.",
+    "category": "Bitcoin"
+   },
+   {
+    "id": 3870,
+    "title": "China's Z.ai Unveils AI Model Capable of Four Times the Thinking",
+    "slug": "chinas-zai-unveils-ai-model-capable-of-four-times-the-thinking",
+    "published_at_utc": "2026-11-24T04:01:13.051199",
+    "url": "https://protocolpulse.io/articles/chinas-zai-unveils-ai-model-capable-of-four-times-the-thinking",
+    "image": "https://images.pexels.com/photos/34166619/pexels-photo-34166619.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=640&h=400&dpr=1",
+    "excerpt": "China's Z.ai introduces GLM-5.4, an AI model that delivers four times more reasoning power compared to its predecessor without increasing computational resources.",
+    "category": "Bitcoin"
+   },
+   {
+    "id": 3869,
+    "title": "Google's AI Dreams Big with Your Personal Movie Magic",
+    "slug": "googles-ai-dreams-big-with-your-personal-movie-magic",
+    "published_at_utc": "2026-11-24T03:47:14.038489",
+    "url": "https://protocolpulse.io/articles/googles-ai-dreams-big-with-your-personal-movie-magic",
+    "image": "https://images.pexels.com/photos/18068462/pexels-photo-18068462.png?auto=compress&cs=tinysrgb&fit=crop&w=640&h=400&dpr=1",
+    "excerpt": "Google is flexing its creative muscles, letting you be the star of your own low-budget movie adventure. This could mean popping up as a crowd scene favorite at cricket games or starring in your very o",
+    "category": "Bitcoin"
+   },
+   {
+    "id": 3868,
+    "title": "Mining Revenue Hits Record High",
+    "slug": "mining-revenue-hits-record-high",
+    "published_at_utc": "2026-11-24T03:01:55.399591",
+    "url": "https://protocolpulse.io/articles/mining-revenue-hits-record-high",
+    "image": "https://images.pexels.com/photos/10410019/pexels-photo-10410019.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=640&h=400&dpr=1",
+    "excerpt": "Bitcoin mining revenue surged to an all-time high this month, fueled by increased transaction volumes and stable electricity costs.",
+    "category": "Bitcoin"
+   },
+   {
+    "id": 3867,
+    "title": "Kalshi Secures Temporary Win in New York Gambling Law Dispute",
+    "slug": "kalshi-secures-temporary-win-in-new-york-gambling-law-dispute",
+    "published_at_utc": "2026-11-24T02:47:23.222203",
+    "url": "https://protocolpulse.io/articles/kalshi-secures-temporary-win-in-new-york-gambling-law-dispute",
+    "image": "https://images.pexels.com/photos/17504471/pexels-photo-17504471.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=640&h=400&dpr=1",
+    "excerpt": "Kalshi, a prediction market platform, has won a temporary reprieve from the legal battle with New York over sports-related event contracts. The ruling allows it to continue operating while its case mo",
+    "category": "Bitcoin"
+   },
+   {
+    "id": 3866,
+    "title": "Bitcoin's Long-Term Case Strengthened by Market Entry",
+    "slug": "bitcoins-long-term-case-strengthened-by-market-entry",
+    "published_at_utc": "2026-11-24T02:06:16.554402",
+    "url": "https://protocolpulse.io/articles/bitcoins-long-term-case-strengthened-by-market-entry",
+    "image": "https://images.pexels.com/photos/6863278/pexels-photo-6863278.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=640&h=400&dpr=1",
+    "excerpt": "UTXO\u2019s Loren Asmus believes Bitcoin's long-term prospects remain robust despite recent market volatility.",
+    "category": "Bitcoin"
+   },
+   {
+    "id": 3865,
+    "title": "Bitcoin Price Dips Amid Market Volatility",
+    "slug": "bitcoin-price-dips-amid-market-volatility",
+    "published_at_utc": "2026-11-24T01:47:00.125450",
+    "url": "https://protocolpulse.io/articles/bitcoin-price-dips-amid-market-volatility",
+    "image": "https://images.pexels.com/photos/7947707/pexels-photo-7947707.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=640&h=400&dpr=1",
+    "excerpt": "The bitcoin price fell from near $64,000 to around $61,000 today as broader market volatility affected crypto shares.",
+    "category": "Bitcoin"
+   },
+   {
+    "id": 3864,
+    "title": "Strive Buys No Bitcoin, Holdings Flat",
+    "slug": "strive-buys-no-bitcoin-holdings-flat",
+    "published_at_utc": "2026-11-24T01:01:58.982297",
+    "url": "https://protocolpulse.io/articles/strive-buys-no-bitcoin-holdings-flat",
+    "image": "https://images.pexels.com/photos/37770939/pexels-photo-37770939.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=640&h=400&dpr=1",
+    "excerpt": "Strive (ASST) did not buy or sell any Bitcoin last week, maintaining its holdings at 43,404 BTC. The company's shares traded near $15.55.",
+    "category": "Bitcoin"
+   }
+  ],
+  "article_count": 3823,
+  "signal": {
+   "composite": 59.6,
+   "label": "NEUTRAL",
+   "computed_at_utc": "2026-11-24T20:33:17.566480",
+   "components": {
+    "article_volume": {
+     "label": "Article Volume",
+     "score": 99.16666666666667,
+     "description": "17 articles (7d avg: 8.6/day)"
+    },
+    "fear_greed": {
+     "label": "Fear & Greed",
+     "score": 11.0,
+     "description": "Extreme Fear"
+    },
+    "hashrate": {
+     "label": "Hash Rate",
+     "score": 100.0,
+     "description": "1038 EH/s"
+    },
+    "price_momentum": {
+     "label": "Price Momentum",
+     "score": 43.0458,
+     "description": "-2.78% 24h"
+    },
+    "sentiment": {
+     "label": "Narrative Sentiment",
+     "score": 50.0,
+     "description": "50/100 based on article analysis"
+    }
+   },
+   "dominant_narrative": "",
+   "fear_greed": 11,
+   "fear_greed_label": "Extreme Fear"
+  },
+  "pulse_check_json": {
+   "video_id": null,
+   "url": null,
+   "title": "Pulse Check \u2014 Daily Bitcoin Intelligence",
+   "x_url": null,
+   "published_at": null
+  },
+  "clips": [
+   {
+    "channel": "Bitcoin Audible",
+    "title": "Will Bitcoiners Even Survive $250K? [Clip]",
+    "url": "https://www.youtube.com/watch?v=svVsoaqLD1s",
+    "published_at_utc": "2026-11-24T12:26:55",
+    "image": "https://i.ytimg.com/vi/svVsoaqLD1s/mqdefault.jpg",
+    "is_short": false
+   },
+   {
+    "channel": "Natalie Brunell",
+    "title": "How One $100 Million Phone Call Changed Bitcoin Forever",
+    "url": "https://www.youtube.com/shorts/TmiE245d0z8",
+    "published_at_utc": "2026-11-24T15:29:43",
+    "image": "https://i.ytimg.com/vi/TmiE245d0z8/mqdefault.jpg",
+    "is_short": true
+   },
+   {
+    "channel": "Robert Breedlove",
+    "title": "Bitcoin Should Be Easier Than Banking w/Ben Howard",
+    "url": "https://www.youtube.com/watch?v=bzCENpB8esc",
+    "published_at_utc": "2026-11-20T15:00:10",
+    "image": "https://i.ytimg.com/vi/bzCENpB8esc/mqdefault.jpg",
+    "is_short": false
+   },
+   {
+    "channel": "What Bitcoin Did",
+    "title": "The AI Bubble Is About to Force the Biggest Money Print Yet | Lawrence Lepard",
+    "url": "https://www.youtube.com/watch?v=-1S096mbL7c",
+    "published_at_utc": "2026-11-20T19:06:21",
+    "image": "https://i.ytimg.com/vi/-1S096mbL7c/mqdefault.jpg",
+    "is_short": false
+   },
+   {
+    "channel": "Coin Bureau",
+    "title": "Why 42 MACRO Thinks Bitcoin Could Still Crash to $38,400",
+    "url": "https://www.youtube.com/shorts/iQoaNL2CqWw",
+    "published_at_utc": "2026-11-24T15:53:08",
+    "image": "https://i.ytimg.com/vi/iQoaNL2CqWw/mqdefault.jpg",
+    "is_short": true
+   },
+   {
+    "channel": "Bitcoin Magazine",
+    "title": "Inside the UAE\u2019s $1.5 Billion Bitcoin & Real Estate Play",
+    "url": "https://www.youtube.com/watch?v=jj0nnTibwmI",
+    "published_at_utc": "2026-11-24T19:34:31",
+    "image": "https://i.ytimg.com/vi/jj0nnTibwmI/mqdefault.jpg",
+    "is_short": false
+   },
+   {
+    "channel": "Blockware Solutions",
+    "title": "AI Is Hacking Everything (Except Bitcoin)",
+    "url": "https://www.youtube.com/watch?v=CKqRhXWBl3U",
+    "published_at_utc": "2026-11-19T18:20:15",
+    "image": "https://i.ytimg.com/vi/CKqRhXWBl3U/mqdefault.jpg",
+    "is_short": false
+   },
+   {
+    "channel": "Simply Bitcoin",
+    "title": "Bitcoin\u2019s Brutal Selloff: Is the Bottom Finally Near?",
+    "url": "https://www.youtube.com/shorts/8OMxE4AuUy0",
+    "published_at_utc": "2026-11-24T19:24:52",
+    "image": "https://i.ytimg.com/vi/8OMxE4AuUy0/mqdefault.jpg",
+    "is_short": true
+   }
+  ],
+  "clips_updated_at_utc": "2026-11-24T12:26:55",
+  "podcast": [
+   {
+    "show": "Cypherpunk'd",
+    "title": "The System Is Broken: Why Capitalism, Healthcare, and Education Are Failing (And What Comes Next)",
+    "duration": "01:07:21",
+    "published_at_utc": "2026-04-10T22:00:01"
+   },
+   {
+    "show": "Cypherpunk'd",
+    "title": "The Bitcoin Inheritance Problem | Jason Leibowitz on Meanwhile, Taxes & Legacy",
+    "duration": "01:10:37",
+    "published_at_utc": "2026-04-05T00:00:00"
+   },
+   {
+    "show": "Cypherpunk'd",
+    "title": "Bitcoin, Fatherhood, Adoption & Why Modern Families Are Falling Apart | Peter Saddington",
+    "duration": "01:14:15",
+    "published_at_utc": "2026-03-19T23:58:55"
+   }
+  ],
+  "nodes": {
+   "count": 22163,
+   "timestamp_unix": 1795443408
+  }
+ },
+ "mempool": {
+  "fetched_at_ms": 1795552401381,
+  "prices": {
+   "time": 1795552202,
+   "USD": 59470,
+   "EUR": 54324,
+   "GBP": 45515,
+   "CAD": 84932,
+   "CHF": 49746,
+   "AUD": 89683,
+   "JPY": 9483318
+  },
+  "price_24h": {
+   "prices": [
+    {
+     "time": 1795464000,
+     "USD": 61191
+    }
+   ],
+   "exchangeRates": {
+    "USDEUR": 0.92,
+    "USDGBP": 0.76,
+    "USDCAD": 1.43,
+    "USDCHF": 0.84,
+    "USDAUD": 1.51,
+    "USDJPY": 159.5
+   }
+  },
+  "blocks": [
+   {
+    "height": 977411,
+    "timestamp": 1795551479,
+    "tx_count": 7106,
+    "size": 1601797,
+    "medianFee": 0.12145454545454547,
+    "pool": "SECPOOL"
+   },
+   {
+    "height": 977410,
+    "timestamp": 1795551348,
+    "tx_count": 2702,
+    "size": 1911845,
+    "medianFee": 0.7011945743960927,
+    "pool": "Foundry USA"
+   },
+   {
+    "height": 977409,
+    "timestamp": 1795551255,
+    "tx_count": 2768,
+    "size": 1488328,
+    "medianFee": 1.0090736823108313,
+    "pool": "ViaBTC"
+   },
+   {
+    "height": 977408,
+    "timestamp": 1795550949,
+    "tx_count": 2871,
+    "size": 1720566,
+    "medianFee": 2.349608864925864,
+    "pool": "F2Pool"
+   },
+   {
+    "height": 977407,
+    "timestamp": 1795550121,
+    "tx_count": 3213,
+    "size": 1699928,
+    "medianFee": 1.9243422911659749,
+    "pool": "F2Pool"
+   },
+   {
+    "height": 977406,
+    "timestamp": 1795549970,
+    "tx_count": 4098,
+    "size": 1597275,
+    "medianFee": 3.5660399668913327,
+    "pool": "Foundry USA"
+   },
+   {
+    "height": 977405,
+    "timestamp": 1795548451,
+    "tx_count": 3552,
+    "size": 1732787,
+    "medianFee": 3,
+    "pool": "AntPool"
+   },
+   {
+    "height": 977404,
+    "timestamp": 1795547979,
+    "tx_count": 3849,
+    "size": 1544506,
+    "medianFee": 4.367206305925315,
+    "pool": "Foundry USA"
+   },
+   {
+    "height": 977403,
+    "timestamp": 1795545720,
+    "tx_count": 3614,
+    "size": 1552616,
+    "medianFee": 3.0515876755339573,
+    "pool": "Foundry USA"
+   },
+   {
+    "height": 977402,
+    "timestamp": 1795544307,
+    "tx_count": 7936,
+    "size": 1629559,
+    "medianFee": 0.12109090909090905,
+    "pool": "SpiderPool"
+   }
+  ],
+  "fees": {
+   "fastestFee": 3,
+   "halfHourFee": 1,
+   "hourFee": 1,
+   "economyFee": 1,
+   "minimumFee": 1
+  },
+  "difficulty": {
+   "progressPercent": 82.68849206349206,
+   "difficultyChange": 8.80247697405614,
+   "estimatedRetargetDate": 1795744976012,
+   "remainingBlocks": 349,
+   "remainingTime": 192574012,
+   "previousRetarget": -9.126656385443539,
+   "previousTime": 1794632570,
+   "nextRetargetHeight": 977760,
+   "timeAvg": 551788,
+   "adjustedTimeAvg": 551788,
+   "timeOffset": 0,
+   "expectedBlocks": 1533.0533333333333
+  },
+  "mempool": {
+   "count": 70612,
+   "vsize": 31865240
+  },
+  "hashrate_1m": {
+   "hashrates": [
+    {
+     "timestamp": 1792886400,
+     "avgHashrate": 1.00699931123892e+21
+    },
+    {
+     "timestamp": 1792972800,
+     "avgHashrate": 1.095302950403567e+21
+    },
+    {
+     "timestamp": 1793059200,
+     "avgHashrate": 1.124381176973027e+21
+    },
+    {
+     "timestamp": 1793145600,
+     "avgHashrate": 1.105322203304151e+21
+    },
+    {
+     "timestamp": 1793232000,
+     "avgHashrate": 1.010896058541474e+21
+    },
+    {
+     "timestamp": 1793318400,
+     "avgHashrate": 964260200280453300000
+    },
+    {
+     "timestamp": 1793404800,
+     "avgHashrate": 1.064675822922194e+21
+    },
+    {
+     "timestamp": 1793491200,
+     "avgHashrate": 1.086907013360998e+21
+    },
+    {
+     "timestamp": 1793577600,
+     "avgHashrate": 1.127922809496689e+21
+    },
+    {
+     "timestamp": 1793664000,
+     "avgHashrate": 910298796634376900000
+    },
+    {
+     "timestamp": 1793750400,
+     "avgHashrate": 1.033722190761908e+21
+    },
+    {
+     "timestamp": 1793836800,
+     "avgHashrate": 1.076619342022353e+21
+    },
+    {
+     "timestamp": 1793923200,
+     "avgHashrate": 955238112349098700000
+    },
+    {
+     "timestamp": 1794009600,
+     "avgHashrate": 1.001009169562849e+21
+    },
+    {
+     "timestamp": 1794096000,
+     "avgHashrate": 989408346668629400000
+    },
+    {
+     "timestamp": 1794182400,
+     "avgHashrate": 826267196366358300000
+    },
+    {
+     "timestamp": 1794268800,
+     "avgHashrate": 824956594219126200000
+    },
+    {
+     "timestamp": 1794355200,
+     "avgHashrate": 984472256655275700000
+    },
+    {
+     "timestamp": 1794441600,
+     "avgHashrate": 982418957655495700000
+    },
+    {
+     "timestamp": 1794528000,
+     "avgHashrate": 900941552978139700000
+    },
+    {
+     "timestamp": 1794614400,
+     "avgHashrate": 810872104980435000000
+    },
+    {
+     "timestamp": 1794700800,
+     "avgHashrate": 925773422368779800000
+    },
+    {
+     "timestamp": 1794787200,
+     "avgHashrate": 1.147471462806631e+21
+    },
+    {
+     "timestamp": 1794873600,
+     "avgHashrate": 1.10230448392204e+21
+    },
+    {
+     "timestamp": 1794960000,
+     "avgHashrate": 1.009829456101236e+21
+    },
+    {
+     "timestamp": 1795046400,
+     "avgHashrate": 1.051070335988507e+21
+    },
+    {
+     "timestamp": 1795132800,
+     "avgHashrate": 1.016313430532484e+21
+    },
+    {
+     "timestamp": 1795219200,
+     "avgHashrate": 976108134531118700000
+    },
+    {
+     "timestamp": 1795305600,
+     "avgHashrate": 1.100847828949546e+21
+    },
+    {
+     "timestamp": 1795392000,
+     "avgHashrate": 1.065679488737551e+21
+    },
+    {
+     "timestamp": 1795478400,
+     "avgHashrate": 1.125857627558675e+21
+    }
+   ],
+   "difficulty": [
+    {
+     "time": 1793301298,
+     "height": 973728,
+     "difficulty": 148364561003867.4,
+     "adjustment": 1.0553920269012451
+    },
+    {
+     "time": 1794632570,
+     "height": 975744,
+     "difficulty": 134823837323272.7,
+     "adjustment": 0.9087330102920532
+    }
+   ],
+   "currentHashrate": 1.037875602659841e+21,
+   "currentDifficulty": 134823837323272.7
+  },
+  "lightning": {
+   "latest": {
+    "id": 164408,
+    "added": "2026-08-20T00:00:00.000Z",
+    "channel_count": 33101,
+    "node_count": 16420,
+    "total_capacity": 375019291916,
+    "tor_nodes": 8120,
+    "clearnet_nodes": 4637,
+    "unannounced_nodes": 2014,
+    "avg_capacity": 11329546,
+    "avg_fee_rate": 826,
+    "avg_base_fee_mtokens": 904,
+    "med_capacity": 2000100,
+    "med_fee_rate": 100,
+    "med_base_fee_mtokens": 500,
+    "clearnet_tor_nodes": 1649
+   }
+  }
+ },
+ "dropped_images": []
+}

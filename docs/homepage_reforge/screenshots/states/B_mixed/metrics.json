@@ -1,0 +1,345 @@
+{
+  "runs": {
+    "mobile": {
+      "target": "B_mixed",
+      "url": "http://127.0.0.1:5078/B/?demo=mixed",
+      "viewport": "mobile",
+      "label": "iPhone 390x844 @3x",
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "touch": true,
+      "throttle": null,
+      "captured_at_et": "2026-11-24 15:55:56 EST",
+      "wall_s": 17.1,
+      "settle_ms": 4000,
+      "nav_error": null,
+      "dcl_ms": 206,
+      "load_ms": 1328,
+      "ttfb_ms": 29,
+      "html_transfer_bytes": 66109,
+      "fcp_ms": 1364,
+      "lcp_ms": 1364,
+      "lcp_element": "p.pcl__note",
+      "cls": 0,
+      "layout_shifts": 0,
+      "inner_width": 390,
+      "scroll_width": 390,
+      "doc_height": 4824,
+      "dom_nodes": 464,
+      "h1": [
+        "Bitcoin intelligence.\nWithout the noise."
+      ],
+      "heading_sequence": "H4 H4 H4 H4 H4 H1 H2 H2 H3 H3 H3 H2 H3 H3 H3 H3 H3 H3 H2 H3 H2 H2",
+      "title": "B \u00b7 Cinematic Newsroom \u2014 Protocol Pulse homepage prototype",
+      "horizontal_overflow_px": 0,
+      "layout_viewport_width": 390,
+      "horizontal_overflow_after_scroll_px": 0,
+      "requests": 20,
+      "transfer_bytes": 356595,
+      "transfer_by_type": {
+        "image": 171959,
+        "font": 80451,
+        "document": 65998,
+        "fetch": 36784,
+        "stylesheet": 1403
+      },
+      "hosts": {
+        "images.pexels.com": 6,
+        "mempool.space": 4,
+        "i.ytimg.com": 4,
+        "127.0.0.1:5078": 3,
+        "fonts.gstatic.com": 2,
+        "fonts.googleapis.com": 1
+      },
+      "heaviest_requests": [
+        {
+          "url": "http://127.0.0.1:5078/B/?demo=mixed",
+          "type": "document",
+          "bytes": 65998
+        },
+        {
+          "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+          "type": "font",
+          "bytes": 48568
+        },
+        {
+          "url": "https://images.pexels.com/photos/34166619/pexels-photo-34166619.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=640&h=400&dpr=1",
+          "type": "image",
+          "bytes": 36123
+        },
+        {
+          "url": "https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwgknk-4.woff2",
+          "type": "font",
+          "bytes": 31883
+        },
+        {
+          "url": "https://images.pexels.com/photos/29464866/pexels-photo-29464866.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=640&h=400&dpr=1",
+          "type": "image",
+          "bytes": 31269
+        },
+        {
+          "url": "https://images.pexels.com/photos/8617727/pexels-photo-8617727.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=640&h=400&dpr=1",
+          "type": "image",
+          "bytes": 24588
+        },
+        {
+          "url": "http://127.0.0.1:5078/_data/snapshot.json",
+          "type": "fetch",
+          "bytes": 23069
+        },
+        {
+          "url": "https://images.pexels.com/photos/38654746/pexels-photo-38654746.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=640&h=400&dpr=1",
+          "type": "image",
+          "bytes": 13778
+        },
+        {
+          "url": "https://i.ytimg.com/vi/svVsoaqLD1s/mqdefault.jpg",
+          "type": "image",
+          "bytes": 12912
+        },
+        {
+          "url": "https://i.ytimg.com/vi/-1S096mbL7c/mqdefault.jpg",
+          "type": "image",
+          "bytes": 12533
+        },
+        {
+          "url": "https://i.ytimg.com/vi/bzCENpB8esc/mqdefault.jpg",
+          "type": "image",
+          "bytes": 12298
+        },
+        {
+          "url": "https://images.pexels.com/photos/29509486/pexels-photo-29509486.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=640&h=400&dpr=1",
+          "type": "image",
+          "bytes": 10159
+        },
+        {
+          "url": "https://mempool.space/api/v1/blocks",
+          "type": "fetch",
+          "bytes": 9891
+        },
+        {
+          "url": "https://images.pexels.com/photos/7267532/pexels-photo-7267532.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=640&h=400&dpr=1",
+          "type": "image",
+          "bytes": 9728
+        },
+        {
+          "url": "https://i.ytimg.com/vi/TmiE245d0z8/mqdefault.jpg",
+          "type": "image",
+          "bytes": 8571
+        }
+      ],
+      "failed_requests": [],
+      "http_errors": [],
+      "console_errors": [],
+      "console_warnings_count": 0,
+      "console_warnings_sample": [],
+      "page_errors": [],
+      "stubbed_requests": [],
+      "small_tap_targets": 0,
+      "small_tap_samples": [],
+      "screens": {
+        "viewport": {
+          "path": "mobile_viewport.png",
+          "size": [
+            1170,
+            2532
+          ],
+          "stddev": 50.66,
+          "nonblank": true,
+          "size_ok": true,
+          "expected": [
+            1170,
+            2532
+          ]
+        },
+        "full": {
+          "path": "mobile_full.png",
+          "scale": "device",
+          "size": [
+            1170,
+            14472
+          ],
+          "stddev": 52.76,
+          "nonblank": true,
+          "size_ok": true,
+          "expected": [
+            1170,
+            null
+          ]
+        }
+      }
+    },
+    "desktop": {
+      "target": "B_mixed",
+      "url": "http://127.0.0.1:5078/B/?demo=mixed",
+      "viewport": "desktop",
+      "label": "Desktop 1440x900",
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "touch": false,
+      "throttle": null,
+      "captured_at_et": "2026-11-24 15:56:09 EST",
+      "wall_s": 12.8,
+      "settle_ms": 4000,
+      "nav_error": null,
+      "dcl_ms": 401,
+      "load_ms": 1058,
+      "ttfb_ms": 24,
+      "html_transfer_bytes": 66109,
+      "fcp_ms": 684,
+      "lcp_ms": 684,
+      "lcp_element": "div.poster__word",
+      "cls": 0.0093,
+      "layout_shifts": 6,
+      "inner_width": 1440,
+      "scroll_width": 1440,
+      "doc_height": 3636,
+      "dom_nodes": 464,
+      "h1": [
+        "Bitcoin intelligence.\nWithout the noise."
+      ],
+      "heading_sequence": "H4 H4 H4 H4 H4 H1 H2 H2 H3 H3 H3 H2 H3 H3 H3 H3 H3 H3 H2 H3 H2 H2",
+      "title": "B \u00b7 Cinematic Newsroom \u2014 Protocol Pulse homepage prototype",
+      "horizontal_overflow_px": 0,
+      "layout_viewport_width": 1440,
+      "horizontal_overflow_after_scroll_px": 0,
+      "requests": 20,
+      "transfer_bytes": 356605,
+      "transfer_by_type": {
+        "image": 171973,
+        "font": 80365,
+        "document": 65998,
+        "fetch": 36774,
+        "stylesheet": 1495
+      },
+      "hosts": {
+        "images.pexels.com": 6,
+        "mempool.space": 4,
+        "i.ytimg.com": 4,
+        "127.0.0.1:5078": 3,
+        "fonts.gstatic.com": 2,
+        "fonts.googleapis.com": 1
+      },
+      "heaviest_requests": [
+        {
+          "url": "http://127.0.0.1:5078/B/?demo=mixed",
+          "type": "document",
+          "bytes": 65998
+        },
+        {
+          "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2",
+          "type": "font",
+          "bytes": 48391
+        },
+        {
+          "url": "https://images.pexels.com/photos/34166619/pexels-photo-34166619.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=640&h=400&dpr=1",
+          "type": "image",
+          "bytes": 35905
+        },
+        {
+          "url": "https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwg.woff2",
+          "type": "font",
+          "bytes": 31974
+        },
+        {
+          "url": "https://images.pexels.com/photos/29464866/pexels-photo-29464866.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=640&h=400&dpr=1",
+          "type": "image",
+          "bytes": 31293
+        },
+        {
+          "url": "https://images.pexels.com/photos/8617727/pexels-photo-8617727.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=640&h=400&dpr=1",
+          "type": "image",
+          "bytes": 24794
+        },
+        {
+          "url": "http://127.0.0.1:5078/_data/snapshot.json",
+          "type": "fetch",
+          "bytes": 23069
+        },
+        {
+          "url": "https://images.pexels.com/photos/38654746/pexels-photo-38654746.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=640&h=400&dpr=1",
+          "type": "image",
+          "bytes": 13778
+        },
+        {
+          "url": "https://i.ytimg.com/vi/svVsoaqLD1s/mqdefault.jpg",
+          "type": "image",
+          "bytes": 12564
+        },
+        {
+          "url": "https://i.ytimg.com/vi/-1S096mbL7c/mqdefault.jpg",
+          "type": "image",
+          "bytes": 12549
+        },
+        {
+          "url": "https://i.ytimg.com/vi/bzCENpB8esc/mqdefault.jpg",
+          "type": "image",
+          "bytes": 12282
+        },
+        {
+          "url": "https://images.pexels.com/photos/29509486/pexels-photo-29509486.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=640&h=400&dpr=1",
+          "type": "image",
+          "bytes": 10162
+        },
+        {
+          "url": "https://mempool.space/api/v1/blocks",
+          "type": "fetch",
+          "bytes": 9882
+        },
+        {
+          "url": "https://images.pexels.com/photos/7267532/pexels-photo-7267532.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=640&h=400&dpr=1",
+          "type": "image",
+          "bytes": 9727
+        },
+        {
+          "url": "https://i.ytimg.com/vi/TmiE245d0z8/mqdefault.jpg",
+          "type": "image",
+          "bytes": 8919
+        }
+      ],
+      "failed_requests": [],
+      "http_errors": [],
+      "console_errors": [],
+      "console_warnings_count": 0,
+      "console_warnings_sample": [],
+      "page_errors": [],
+      "stubbed_requests": [],
+      "small_tap_targets": 0,
+      "small_tap_samples": [],
+      "screens": {
+        "viewport": {
+          "path": "desktop_viewport.png",
+          "size": [
+            1440,
+            900
+          ],
+          "stddev": 46.68,
+          "nonblank": true,
+          "size_ok": true,
+          "expected": [
+            1440,
+            900
+          ]
+        },
+        "full": {
+          "path": "desktop_full.png",
+          "scale": "device",
+          "size": [
+            1440,
+            3636
+          ],
+          "stddev": 44.79,
+          "nonblank": true,
+          "size_ok": true,
+          "expected": [
+            1440,
+            null
+          ]
+        }
+      }
+    }
+  },
+  "updated_at_et": "2026-11-24 15:56:09 EST"
+}

@@ -1,0 +1,619 @@
+{
+ "site_pairs": [
+  {
+   "theme": "dark",
+   "token": "accent",
+   "colour": "#F7931A",
+   "role": "orange text: links, kickers, any size",
+   "surface": "bg #141C18",
+   "ratio": 7.56,
+   "need": 4.5,
+   "pass": true
+  },
+  {
+   "theme": "dark",
+   "token": "accent",
+   "colour": "#F7931A",
+   "role": "orange text: links, kickers, any size",
+   "surface": "surface #1E2621",
+   "ratio": 6.75,
+   "need": 4.5,
+   "pass": true
+  },
+  {
+   "theme": "dark",
+   "token": "accent",
+   "colour": "#F7931A",
+   "role": "orange text: links, kickers, any size",
+   "surface": "surface-2 #282F2B",
+   "ratio": 5.97,
+   "need": 4.5,
+   "pass": true
+  },
+  {
+   "theme": "dark",
+   "token": "mark",
+   "colour": "#F7931A",
+   "role": "heartbeat, rules, logotype accent",
+   "surface": "bg #141C18",
+   "ratio": 7.56,
+   "need": 3.0,
+   "pass": true
+  },
+  {
+   "theme": "dark",
+   "token": "mark",
+   "colour": "#F7931A",
+   "role": "heartbeat, rules, logotype accent",
+   "surface": "surface #1E2621",
+   "ratio": 6.75,
+   "need": 3.0,
+   "pass": true
+  },
+  {
+   "theme": "dark",
+   "token": "mark",
+   "colour": "#F7931A",
+   "role": "heartbeat, rules, logotype accent",
+   "surface": "surface-2 #282F2B",
+   "ratio": 5.97,
+   "need": 3.0,
+   "pass": true
+  },
+  {
+   "theme": "dark",
+   "token": "focus",
+   "colour": "#F7931A",
+   "role": "focus ring",
+   "surface": "bg #141C18",
+   "ratio": 7.56,
+   "need": 3.0,
+   "pass": true
+  },
+  {
+   "theme": "dark",
+   "token": "focus",
+   "colour": "#F7931A",
+   "role": "focus ring",
+   "surface": "surface #1E2621",
+   "ratio": 6.75,
+   "need": 3.0,
+   "pass": true
+  },
+  {
+   "theme": "dark",
+   "token": "focus",
+   "colour": "#F7931A",
+   "role": "focus ring",
+   "surface": "surface-2 #282F2B",
+   "ratio": 5.97,
+   "need": 3.0,
+   "pass": true
+  },
+  {
+   "theme": "dark",
+   "token": "on-accent on button",
+   "colour": "#141C18",
+   "role": "button label",
+   "surface": "button #F7931A",
+   "ratio": 7.56,
+   "need": 4.5,
+   "pass": true
+  },
+  {
+   "theme": "dark",
+   "token": "on-accent on button-hover",
+   "colour": "#141C18",
+   "role": "button label",
+   "surface": "button-hover #F7A440",
+   "ratio": 8.55,
+   "need": 4.5,
+   "pass": true
+  },
+  {
+   "theme": "light",
+   "token": "accent",
+   "colour": "#995802",
+   "role": "orange text: links, kickers, any size",
+   "surface": "bg #F6F3EB",
+   "ratio": 5.05,
+   "need": 4.5,
+   "pass": true
+  },
+  {
+   "theme": "light",
+   "token": "accent",
+   "colour": "#995802",
+   "role": "orange text: links, kickers, any size",
+   "surface": "surface #FBFAF7",
+   "ratio": 5.36,
+   "need": 4.5,
+   "pass": true
+  },
+  {
+   "theme": "light",
+   "token": "accent",
+   "colour": "#995802",
+   "role": "orange text: links, kickers, any size",
+   "surface": "surface-2 #ECE9E2",
+   "ratio": 4.62,
+   "need": 4.5,
+   "pass": true
+  },
+  {
+   "theme": "light",
+   "token": "mark",
+   "colour": "#C17003",
+   "role": "heartbeat, rules, logotype accent",
+   "surface": "bg #F6F3EB",
+   "ratio": 3.39,
+   "need": 3.0,
+   "pass": true
+  },
+  {
+   "theme": "light",
+   "token": "mark",
+   "colour": "#C17003",
+   "role": "heartbeat, rules, logotype accent",
+   "surface": "surface #FBFAF7",
+   "ratio": 3.6,
+   "need": 3.0,
+   "pass": true
+  },
+  {
+   "theme": "light",
+   "token": "mark",
+   "colour": "#C17003",
+   "role": "heartbeat, rules, logotype accent",
+   "surface": "surface-2 #ECE9E2",
+   "ratio": 3.1,
+   "need": 3.0,
+   "pass": true
+  },
+  {
+   "theme": "light",
+   "token": "focus",
+   "colour": "#995802",
+   "role": "focus ring",
+   "surface": "bg #F6F3EB",
+   "ratio": 5.05,
+   "need": 3.0,
+   "pass": true
+  },
+  {
+   "theme": "light",
+   "token": "focus",
+   "colour": "#995802",
+   "role": "focus ring",
+   "surface": "surface #FBFAF7",
+   "ratio": 5.36,
+   "need": 3.0,
+   "pass": true
+  },
+  {
+   "theme": "light",
+   "token": "focus",
+   "colour": "#995802",
+   "role": "focus ring",
+   "surface": "surface-2 #ECE9E2",
+   "ratio": 4.62,
+   "need": 3.0,
+   "pass": true
+  },
+  {
+   "theme": "light",
+   "token": "on-accent on button",
+   "colour": "#141C18",
+   "role": "button label",
+   "surface": "button #F7931A",
+   "ratio": 7.56,
+   "need": 4.5,
+   "pass": true
+  },
+  {
+   "theme": "light",
+   "token": "on-accent on button-hover",
+   "colour": "#141C18",
+   "role": "button label",
+   "surface": "button-hover #E98C1A",
+   "ratio": 6.81,
+   "need": 4.5,
+   "pass": true
+  },
+  {
+   "theme": "light",
+   "token": "(not permitted)",
+   "colour": "#F7931A",
+   "role": "canonical orange as mark on light",
+   "surface": "bg #F6F3EB",
+   "ratio": 2.07,
+   "need": 3.0,
+   "pass": false
+  },
+  {
+   "theme": "light",
+   "token": "(not permitted)",
+   "colour": "#F7931A",
+   "role": "canonical orange as mark on light",
+   "surface": "surface #FBFAF7",
+   "ratio": 2.2,
+   "need": 3.0,
+   "pass": false
+  },
+  {
+   "theme": "light",
+   "token": "(not permitted)",
+   "colour": "#F7931A",
+   "role": "canonical orange as mark on light",
+   "surface": "surface-2 #ECE9E2",
+   "ratio": 1.89,
+   "need": 3.0,
+   "pass": false
+  }
+ ],
+ "banners": {
+  "v1_line_colours_in_gpt_script": [
+   "#668675",
+   "#65947C"
+  ],
+  "files": [
+   {
+    "file": "banners/facebook-cover-1920x1080.svg",
+    "line_elements": 0,
+    "thin_rects": 0,
+    "horizontal_only_paths": 0,
+    "v1_line_colours_present": [],
+    "png_vs_render_mean_abs": 0.0,
+    "png_vs_render_pixels_over_8": 2
+   },
+   {
+    "file": "banners/linkedin-company-cover-1512x256.svg",
+    "line_elements": 0,
+    "thin_rects": 0,
+    "horizontal_only_paths": 0,
+    "v1_line_colours_present": [],
+    "png_vs_render_mean_abs": 0.0,
+    "png_vs_render_pixels_over_8": 1
+   },
+   {
+    "file": "banners/nostr-banner-1500x500.svg",
+    "line_elements": 0,
+    "thin_rects": 0,
+    "horizontal_only_paths": 0,
+    "v1_line_colours_present": [],
+    "png_vs_render_mean_abs": 0.0,
+    "png_vs_render_pixels_over_8": 1
+   },
+   {
+    "file": "banners/open-graph-1200x630.svg",
+    "line_elements": 0,
+    "thin_rects": 0,
+    "horizontal_only_paths": 0,
+    "v1_line_colours_present": [],
+    "png_vs_render_mean_abs": 0.0,
+    "png_vs_render_pixels_over_8": 3
+   },
+   {
+    "file": "banners/open-graph-ivory-1200x630.svg",
+    "line_elements": 0,
+    "thin_rects": 0,
+    "horizontal_only_paths": 0,
+    "v1_line_colours_present": [],
+    "png_vs_render_mean_abs": 0.0,
+    "png_vs_render_pixels_over_8": 3
+   },
+   {
+    "file": "banners/universal-header-3000x1000.svg",
+    "line_elements": 0,
+    "thin_rects": 0,
+    "horizontal_only_paths": 0,
+    "v1_line_colours_present": [],
+    "png_vs_render_mean_abs": 0.0,
+    "png_vs_render_pixels_over_8": 1
+   },
+   {
+    "file": "banners/x-header-1500x500.svg",
+    "line_elements": 0,
+    "thin_rects": 0,
+    "horizontal_only_paths": 0,
+    "v1_line_colours_present": [],
+    "png_vs_render_mean_abs": 0.0,
+    "png_vs_render_pixels_over_8": 1
+   },
+   {
+    "file": "banners/x-header-ivory-1500x500.svg",
+    "line_elements": 0,
+    "thin_rects": 0,
+    "horizontal_only_paths": 0,
+    "v1_line_colours_present": [],
+    "png_vs_render_mean_abs": 0.0,
+    "png_vs_render_pixels_over_8": 2
+   },
+   {
+    "file": "banners/youtube-banner-2560x1440.svg",
+    "line_elements": 0,
+    "thin_rects": 0,
+    "horizontal_only_paths": 0,
+    "v1_line_colours_present": [],
+    "png_vs_render_mean_abs": 0.0,
+    "png_vs_render_pixels_over_8": 5
+   },
+   {
+    "file": "banners/youtube-banner-ivory-2560x1440.svg",
+    "line_elements": 0,
+    "thin_rects": 0,
+    "horizontal_only_paths": 0,
+    "v1_line_colours_present": [],
+    "png_vs_render_mean_abs": 0.0,
+    "png_vs_render_pixels_over_8": 5
+   },
+   {
+    "file": "templates/brand-card-1080x1080.svg",
+    "line_elements": 0,
+    "thin_rects": 0,
+    "horizontal_only_paths": 0,
+    "v1_line_colours_present": [],
+    "png_vs_render_mean_abs": 0.0,
+    "png_vs_render_pixels_over_8": 3
+   },
+   {
+    "file": "templates/brand-card-1080x1920.svg",
+    "line_elements": 0,
+    "thin_rects": 0,
+    "horizontal_only_paths": 0,
+    "v1_line_colours_present": [],
+    "png_vs_render_mean_abs": 0.0,
+    "png_vs_render_pixels_over_8": 3
+   },
+   {
+    "file": "templates/brand-card-1920x1080.svg",
+    "line_elements": 0,
+    "thin_rects": 0,
+    "horizontal_only_paths": 0,
+    "v1_line_colours_present": [],
+    "png_vs_render_mean_abs": 0.0,
+    "png_vs_render_pixels_over_8": 9
+   }
+  ]
+ },
+ "banner_marks": [
+  {
+   "file": "facebook-cover-1920x1080.svg",
+   "surface": "charcoal",
+   "with_tint": {
+    "pixels": 20587,
+    "#F7931A": {
+     "min": 4.86,
+     "median": 5.22
+    }
+   },
+   "without_tint": {
+    "pixels": 20587,
+    "#F7931A": {
+     "min": 6.02,
+     "median": 6.17
+    }
+   }
+  },
+  {
+   "file": "linkedin-company-cover-1512x256.svg",
+   "surface": "charcoal",
+   "with_tint": {
+    "pixels": 5453,
+    "#F7931A": {
+     "min": 4.53,
+     "median": 4.98
+    }
+   },
+   "without_tint": {
+    "pixels": 5453,
+    "#F7931A": {
+     "min": 5.72,
+     "median": 6.08
+    }
+   }
+  },
+  {
+   "file": "nostr-banner-1500x500.svg",
+   "surface": "charcoal",
+   "with_tint": {
+    "pixels": 7341,
+    "#F7931A": {
+     "min": 4.84,
+     "median": 5.27
+    }
+   },
+   "without_tint": {
+    "pixels": 7341,
+    "#F7931A": {
+     "min": 6.01,
+     "median": 6.17
+    }
+   }
+  },
+  {
+   "file": "open-graph-1200x630.svg",
+   "surface": "charcoal",
+   "with_tint": {
+    "pixels": 7672,
+    "#F7931A": {
+     "min": 4.78,
+     "median": 5.17
+    }
+   },
+   "without_tint": {
+    "pixels": 7672,
+    "#F7931A": {
+     "min": 5.95,
+     "median": 6.17
+    }
+   }
+  },
+  {
+   "file": "open-graph-ivory-1200x630.svg",
+   "surface": "ivory",
+   "with_tint": {
+    "pixels": 7715,
+    "#A95808": {
+     "min": 3.91,
+     "median": 4.02
+    },
+    "#C17003": {
+     "min": 2.86,
+     "median": 2.94
+    }
+   },
+   "without_tint": {
+    "pixels": 7708,
+    "#A95808": {
+     "min": 4.29,
+     "median": 4.34
+    },
+    "#C17003": {
+     "min": 3.14,
+     "median": 3.17
+    }
+   }
+  },
+  {
+   "file": "universal-header-3000x1000.svg",
+   "surface": "charcoal",
+   "with_tint": {
+    "pixels": 31508,
+    "#F7931A": {
+     "min": 4.84,
+     "median": 5.27
+    }
+   },
+   "without_tint": {
+    "pixels": 31508,
+    "#F7931A": {
+     "min": 6.01,
+     "median": 6.17
+    }
+   }
+  },
+  {
+   "file": "x-header-1500x500.svg",
+   "surface": "charcoal",
+   "with_tint": {
+    "pixels": 7341,
+    "#F7931A": {
+     "min": 4.84,
+     "median": 5.27
+    }
+   },
+   "without_tint": {
+    "pixels": 7341,
+    "#F7931A": {
+     "min": 6.01,
+     "median": 6.17
+    }
+   }
+  },
+  {
+   "file": "x-header-ivory-1500x500.svg",
+   "surface": "ivory",
+   "with_tint": {
+    "pixels": 7401,
+    "#A95808": {
+     "min": 3.91,
+     "median": 4.05
+    },
+    "#C17003": {
+     "min": 2.86,
+     "median": 2.96
+    }
+   },
+   "without_tint": {
+    "pixels": 7388,
+    "#A95808": {
+     "min": 4.29,
+     "median": 4.34
+    },
+    "#C17003": {
+     "min": 3.14,
+     "median": 3.17
+    }
+   }
+  },
+  {
+   "file": "youtube-banner-2560x1440.svg",
+   "surface": "charcoal",
+   "with_tint": {
+    "pixels": 17363,
+    "#F7931A": {
+     "min": 5.06,
+     "median": 5.37
+    }
+   },
+   "without_tint": {
+    "pixels": 17363,
+    "#F7931A": {
+     "min": 6.17,
+     "median": 6.24
+    }
+   }
+  },
+  {
+   "file": "youtube-banner-ivory-2560x1440.svg",
+   "surface": "ivory",
+   "with_tint": {
+    "pixels": 17457,
+    "#A95808": {
+     "min": 3.98,
+     "median": 4.08
+    },
+    "#C17003": {
+     "min": 2.91,
+     "median": 2.99
+    }
+   },
+   "without_tint": {
+    "pixels": 17448,
+    "#A95808": {
+     "min": 4.34,
+     "median": 4.34
+    },
+    "#C17003": {
+     "min": 3.17,
+     "median": 3.18
+    }
+   }
+  }
+ ],
+ "tint_limit_for_C17003": {
+  "open-graph-ivory-1200x630.svg": 0.07,
+  "x-header-ivory-1500x500.svg": 0.071,
+  "youtube-banner-ivory-2560x1440.svg": 0.105
+ },
+ "favicon": {
+  "canonical_stroke": 20.0,
+  "reinforced_stroke": 29.0,
+  "reinforced_up_to_px": 48,
+  "reinforcement": 1.45,
+  "compact_px": 16,
+  "compact_stroke_factor_of_size": 0.095,
+  "measured_stroke_over_ink_width": {
+   "16": 0.1304,
+   "32": 0.0996,
+   "48": 0.0811,
+   "64": 0.0521,
+   "128": 0.0487,
+   "512": 0.0487
+  },
+  "note": "units are the mark's 456 x 332 viewBox; area / skeleton length overstates small sizes (anti-aliasing)"
+ },
+ "tabs": [
+  {
+   "tab": "white light tab",
+   "hex": "#FFFFFF",
+   "ratio": 2.3
+  },
+  {
+   "tab": "dark tab",
+   "hex": "#202124",
+   "ratio": 7.01
+  }
+ ]
+}

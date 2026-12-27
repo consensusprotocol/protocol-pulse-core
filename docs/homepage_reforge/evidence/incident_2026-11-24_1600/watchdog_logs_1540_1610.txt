@@ -1,0 +1,173 @@
+# watchdog logs: files, mtimes, and lines stamped 15:4x-16:0x (read-only), captured 2026-11-24 16:56:23 EST
+-rw-rw-r-- 1 ultron ultron     57839 2026-03-22 16:28:01 /home/ultron/protocol_pulse/logs/avatar_watchdog.log
+-rw-rw-r-- 1 ultron ultron        24 2026-03-24 22:20:05 /home/ultron/protocol_pulse/logs/gunicorn_watchdog.log
+-rw-rw-r-- 1 ultron ultron     10660 2026-04-01 19:55:01 /home/ultron/protocol_pulse/logs/health_watchdog.log
+-rw-rw-r-- 1 ultron ultron 508408438 2026-11-24 16:55:28 /home/ultron/protocol_pulse/logs/image_watchdog.log
+-rw-rw-r-- 1 ultron ultron      1971 2026-03-26 21:00:50 /home/ultron/protocol_pulse/logs/relay_watchdog.log
+-rw-rw-r-- 1 ultron ultron         0 2026-11-16 06:08:42 /home/ultron/protocol_pulse/logs/session_watchdog.console.log
+-rw-rw-r-- 1 ultron ultron    395508 2026-11-24 16:51:29 /home/ultron/protocol_pulse/logs/session_watchdog.log
+-rw-rw-r-- 1 ultron ultron   9745762 2026-11-24 16:30:03 /home/ultron/protocol_pulse/logs/staleness_watchdog.log
+-rw-rw-r-- 1 ultron ultron      2424 2026-03-22 18:01:09 /home/ultron/protocol_pulse/logs/watchdog_analysis_20260322.md
+-rw-rw-r-- 1 ultron ultron      3139 2026-03-23 18:01:31 /home/ultron/protocol_pulse/logs/watchdog_analysis_20260323.md
+-rw-rw-r-- 1 ultron ultron      3533 2026-03-24 18:01:42 /home/ultron/protocol_pulse/logs/watchdog_analysis_20260324.md
+-rw-rw-r-- 1 ultron ultron      4001 2026-03-25 18:01:42 /home/ultron/protocol_pulse/logs/watchdog_analysis_20260325.md
+-rw-rw-r-- 1 ultron ultron      3838 2026-03-26 18:01:28 /home/ultron/protocol_pulse/logs/watchdog_analysis_20260326.md
+-rw-rw-r-- 1 ultron ultron      3464 2026-03-27 18:01:22 /home/ultron/protocol_pulse/logs/watchdog_analysis_20260327.md
+-rw-rw-r-- 1 ultron ultron      3471 2026-03-28 18:01:21 /home/ultron/protocol_pulse/logs/watchdog_analysis_20260328.md
+-rw-rw-r-- 1 ultron ultron      2122 2026-03-29 18:00:58 /home/ultron/protocol_pulse/logs/watchdog_analysis_20260329.md
+-rw-rw-r-- 1 ultron ultron      3816 2026-03-30 18:01:30 /home/ultron/protocol_pulse/logs/watchdog_analysis_20260330.md
+-rw-rw-r-- 1 ultron ultron      2169 2026-03-31 18:00:56 /home/ultron/protocol_pulse/logs/watchdog_analysis_20260331.md
+-rw-rw-r-- 1 ultron ultron      3329 2026-04-01 18:01:19 /home/ultron/protocol_pulse/logs/watchdog_analysis_20260401.md
+-rw-rw-r-- 1 ultron ultron      2578 2026-04-02 18:01:04 /home/ultron/protocol_pulse/logs/watchdog_analysis_20260402.md
+-rw-rw-r-- 1 ultron ultron      2856 2026-04-03 18:01:15 /home/ultron/protocol_pulse/logs/watchdog_analysis_20260403.md
+-rw-rw-r-- 1 ultron ultron      2440 2026-04-04 18:01:00 /home/ultron/protocol_pulse/logs/watchdog_analysis_20260404.md
+-rw-rw-r-- 1 ultron ultron      2646 2026-04-05 18:01:13 /home/ultron/protocol_pulse/logs/watchdog_analysis_20260405.md
+-rw-rw-r-- 1 ultron ultron      2178 2026-04-06 18:01:13 /home/ultron/protocol_pulse/logs/watchdog_analysis_20260406.md
+-rw-rw-r-- 1 ultron ultron      2965 2026-04-07 18:01:12 /home/ultron/protocol_pulse/logs/watchdog_analysis_20260407.md
+-rw-rw-r-- 1 ultron ultron      2999 2026-04-08 18:01:19 /home/ultron/protocol_pulse/logs/watchdog_analysis_20260408.md
+-rw-rw-r-- 1 ultron ultron      2793 2026-04-09 18:01:16 /home/ultron/protocol_pulse/logs/watchdog_analysis_20260409.md
+-rw-rw-r-- 1 ultron ultron      3491 2026-04-10 18:01:25 /home/ultron/protocol_pulse/logs/watchdog_analysis_20260410.md
+-rw-rw-r-- 1 ultron ultron      2732 2026-04-11 18:01:12 /home/ultron/protocol_pulse/logs/watchdog_analysis_20260411.md
+-rw-rw-r-- 1 ultron ultron      2566 2026-04-12 18:01:05 /home/ultron/protocol_pulse/logs/watchdog_analysis_20260412.md
+-rw-rw-r-- 1 ultron ultron      3186 2026-04-13 18:01:17 /home/ultron/protocol_pulse/logs/watchdog_analysis_20260413.md
+-rw-rw-r-- 1 ultron ultron      2585 2026-04-14 18:01:07 /home/ultron/protocol_pulse/logs/watchdog_analysis_20260414.md
+-rw-rw-r-- 1 ultron ultron      2040 2026-04-15 18:00:55 /home/ultron/protocol_pulse/logs/watchdog_analysis_20260415.md
+-rw-rw-r-- 1 ultron ultron      3517 2026-04-16 18:01:23 /home/ultron/protocol_pulse/logs/watchdog_analysis_20260416.md
+-rw-rw-r-- 1 ultron ultron      2830 2026-04-17 18:01:08 /home/ultron/protocol_pulse/logs/watchdog_analysis_20260417.md
+-rw-rw-r-- 1 ultron ultron      2599 2026-04-18 18:01:41 /home/ultron/protocol_pulse/logs/watchdog_analysis_20260418.md
+-rw-rw-r-- 1 ultron ultron      2562 2026-04-19 18:01:40 /home/ultron/protocol_pulse/logs/watchdog_analysis_20260419.md
+-rw-rw-r-- 1 ultron ultron      3009 2026-04-20 12:01:28 /home/ultron/protocol_pulse/logs/watchdog_analysis_20260420.md
+-rw-rw-r-- 1 ultron ultron      3202 2026-11-04 18:00:19 /home/ultron/protocol_pulse/logs/watchdog_analysis_20261104.md
+-rw-rw-r-- 1 ultron ultron      3504 2026-11-05 18:00:18 /home/ultron/protocol_pulse/logs/watchdog_analysis_20261105.md
+-rw-rw-r-- 1 ultron ultron      3595 2026-11-06 18:00:20 /home/ultron/protocol_pulse/logs/watchdog_analysis_20261106.md
+-rw-rw-r-- 1 ultron ultron      4299 2026-11-07 18:00:28 /home/ultron/protocol_pulse/logs/watchdog_analysis_20261107.md
+-rw-rw-r-- 1 ultron ultron      3106 2026-11-08 18:00:17 /home/ultron/protocol_pulse/logs/watchdog_analysis_20261108.md
+-rw-rw-r-- 1 ultron ultron      3615 2026-11-09 18:00:20 /home/ultron/protocol_pulse/logs/watchdog_analysis_20261109.md
+-rw-rw-r-- 1 ultron ultron      3766 2026-11-10 18:00:20 /home/ultron/protocol_pulse/logs/watchdog_analysis_20261110.md
+-rw-rw-r-- 1 ultron ultron      3704 2026-11-11 18:00:21 /home/ultron/protocol_pulse/logs/watchdog_analysis_20261111.md
+-rw-rw-r-- 1 ultron ultron      4180 2026-11-12 18:00:22 /home/ultron/protocol_pulse/logs/watchdog_analysis_20261112.md
+-rw-rw-r-- 1 ultron ultron      3756 2026-11-13 00:00:50 /home/ultron/protocol_pulse/logs/watchdog_analysis_20261113.md
+-rw-rw-r-- 1 ultron ultron      4272 2026-11-15 06:00:46 /home/ultron/protocol_pulse/logs/watchdog_analysis_20261115.md
+-rw-rw-r-- 1 ultron ultron      3687 2026-11-24 00:00:40 /home/ultron/protocol_pulse/logs/watchdog_analysis_20261124.md
+-rw-rw-r-- 1 ultron ultron 135682769 2026-11-24 16:55:15 /home/ultron/protocol_pulse/logs/watchdog_llm.log
+-rw-rw-r-- 1 ultron ultron    863608 2026-03-14 14:28:49 /home/ultron/protocol_pulse/logs/watchdog.log
+-rw-rw-r-- 1 ultron ultron    129574 2026-03-22 04:21:00 /home/ultron/protocol_pulse/logs/watchdog_pulse.log
+-rw-rw-r-- 1 ultron ultron        66 2026-02-12 06:19:08 /home/ultron/protocol_pulse/logs/watchdog_state.json
+-rw-r--r-- 1 ultron ultron       438 2026-03-14 14:25:49 /home/ultron/protocol_pulse/logs/watchdog_status.json
+## /home/ultron/protocol_pulse/logs/avatar_watchdog.log
+## /home/ultron/protocol_pulse/logs/gunicorn_watchdog.log
+## /home/ultron/protocol_pulse/logs/health_watchdog.log
+## /home/ultron/protocol_pulse/logs/image_watchdog.log
+5106060:[img_watchdog] 2026-11-24 16:05:26,541 PCAF data collector started. Training dir: /home/ultron/protocol_pulse/data/pcaf_training
+5106061:[SENTINEL INFO] 2026-11-24 16:05:26,542 — PCAF v1 data collector thread started
+5106062:[img_watchdog] 2026-11-24 16:05:26,542 PCAF v1 data collector thread started
+5106063:[img_watchdog] 2026-11-24 16:05:26,805 Adding job tentatively -- it will be properly scheduled when the scheduler starts
+5106064:[img_watchdog] 2026-11-24 16:05:26,805 Adding job tentatively -- it will be properly scheduled when the scheduler starts
+5106065:[img_watchdog] 2026-11-24 16:05:26,807 Adding job tentatively -- it will be properly scheduled when the scheduler starts
+5106066:[img_watchdog] 2026-11-24 16:05:26,807 APScheduler: media_feed_sync added (every 30 min)
+5106067:[img_watchdog] 2026-11-24 16:05:26,808 Added job "_newsletter_daily_dispatch" to job store "default"
+5106068:[img_watchdog] 2026-11-24 16:05:26,808 Added job "_onboarding_milestone_check" to job store "default"
+5106069:[img_watchdog] 2026-11-24 16:05:26,808 Added job "_media_feed_sync_job" to job store "default"
+5106070:[img_watchdog] 2026-11-24 16:05:26,808 Scheduler started
+5106071:[img_watchdog] 2026-11-24 16:05:26,810 APScheduler started — newsletter_daily 12:00 UTC, onboarding_milestones 14:00 UTC
+5106072:[SENTINEL INFO] 2026-11-24 16:05:26,857 — WebSocket connected to mempool.space
+5106073:[img_watchdog] 2026-11-24 16:05:26,857 WebSocket connected to mempool.space
+5106074:[img_watchdog] 2026-11-24 16:05:26,860 All published articles have valid images. Nothing to do.
+## /home/ultron/protocol_pulse/logs/relay_watchdog.log
+## /home/ultron/protocol_pulse/logs/session_watchdog.console.log
+## /home/ultron/protocol_pulse/logs/session_watchdog.log
+3794:2026-11-24 15:41:28 ET pass 2420: 14 sessions, 0 findings, 0 lines sent
+3795:2026-11-24 15:46:28 ET pass 2421: 14 sessions, 0 findings, 0 lines sent
+3796:2026-11-24 15:51:28 ET pass 2422: 14 sessions, 0 findings, 0 lines sent
+3797:2026-11-24 15:56:28 ET pass 2423: 14 sessions, 0 findings, 0 lines sent
+3798:2026-11-24 16:01:29 ET pass 2424: 14 sessions, 0 findings, 0 lines sent
+3799:2026-11-24 16:06:29 ET pass 2425: 14 sessions, 0 findings, 0 lines sent
+## /home/ultron/protocol_pulse/logs/staleness_watchdog.log
+116179:2026-11-24 16:00:03 [WATCHDOG] INFO === Staleness Watchdog Run ===
+116180:2026-11-24 16:00:03 [WATCHDOG] INFO signals.json: age=4m status=OK
+116181:2026-11-24 16:00:03 [WATCHDOG] INFO sovereign_context/latest.json: age=4m status=OK
+116182:2026-11-24 16:00:03 [WATCHDOG] INFO signal_matrix/MCX (Miner Conviction): age=4m status=OK
+116183:2026-11-24 16:00:03 [WATCHDOG] INFO signal_matrix/EPX (Exchange Pressure): age=4m status=OK
+116184:2026-11-24 16:00:03 [WATCHDOG] INFO signal_matrix/IHX (Insider Heat): age=4m status=OK
+116185:2026-11-24 16:00:03 [WATCHDOG] INFO signal_matrix/Convergence Score: age=4m status=OK
+116186:2026-11-24 16:00:03 [WATCHDOG] WARNING morning_intelligence_brief.json: age=4.8h status=WARNING
+116187:2026-11-24 16:00:03 [WATCHDOG] CRITICAL narrative_context.json: age=6.5h status=CRITICAL
+116188:2026-11-24 16:00:03 [WATCHDOG] WARNING raw_tweets.json: age=3.8h status=WARNING
+116189:2026-11-24 16:00:03 [WATCHDOG] CRITICAL STALENESS ALERT: 1 CRITICAL, 2 WARNING sources
+## /home/ultron/protocol_pulse/logs/watchdog_analysis_20260322.md
+## /home/ultron/protocol_pulse/logs/watchdog_analysis_20260323.md
+## /home/ultron/protocol_pulse/logs/watchdog_analysis_20260324.md
+## /home/ultron/protocol_pulse/logs/watchdog_analysis_20260325.md
+## /home/ultron/protocol_pulse/logs/watchdog_analysis_20260326.md
+## /home/ultron/protocol_pulse/logs/watchdog_analysis_20260327.md
+## /home/ultron/protocol_pulse/logs/watchdog_analysis_20260328.md
+## /home/ultron/protocol_pulse/logs/watchdog_analysis_20260329.md
+## /home/ultron/protocol_pulse/logs/watchdog_analysis_20260330.md
+## /home/ultron/protocol_pulse/logs/watchdog_analysis_20260331.md
+## /home/ultron/protocol_pulse/logs/watchdog_analysis_20260401.md
+## /home/ultron/protocol_pulse/logs/watchdog_analysis_20260402.md
+## /home/ultron/protocol_pulse/logs/watchdog_analysis_20260403.md
+## /home/ultron/protocol_pulse/logs/watchdog_analysis_20260404.md
+## /home/ultron/protocol_pulse/logs/watchdog_analysis_20260405.md
+## /home/ultron/protocol_pulse/logs/watchdog_analysis_20260406.md
+## /home/ultron/protocol_pulse/logs/watchdog_analysis_20260407.md
+## /home/ultron/protocol_pulse/logs/watchdog_analysis_20260408.md
+## /home/ultron/protocol_pulse/logs/watchdog_analysis_20260409.md
+## /home/ultron/protocol_pulse/logs/watchdog_analysis_20260410.md
+## /home/ultron/protocol_pulse/logs/watchdog_analysis_20260411.md
+## /home/ultron/protocol_pulse/logs/watchdog_analysis_20260412.md
+## /home/ultron/protocol_pulse/logs/watchdog_analysis_20260413.md
+## /home/ultron/protocol_pulse/logs/watchdog_analysis_20260414.md
+## /home/ultron/protocol_pulse/logs/watchdog_analysis_20260415.md
+## /home/ultron/protocol_pulse/logs/watchdog_analysis_20260416.md
+## /home/ultron/protocol_pulse/logs/watchdog_analysis_20260417.md
+## /home/ultron/protocol_pulse/logs/watchdog_analysis_20260418.md
+## /home/ultron/protocol_pulse/logs/watchdog_analysis_20260419.md
+## /home/ultron/protocol_pulse/logs/watchdog_analysis_20260420.md
+## /home/ultron/protocol_pulse/logs/watchdog_analysis_20261104.md
+## /home/ultron/protocol_pulse/logs/watchdog_analysis_20261105.md
+## /home/ultron/protocol_pulse/logs/watchdog_analysis_20261106.md
+## /home/ultron/protocol_pulse/logs/watchdog_analysis_20261107.md
+## /home/ultron/protocol_pulse/logs/watchdog_analysis_20261108.md
+## /home/ultron/protocol_pulse/logs/watchdog_analysis_20261109.md
+## /home/ultron/protocol_pulse/logs/watchdog_analysis_20261110.md
+## /home/ultron/protocol_pulse/logs/watchdog_analysis_20261111.md
+## /home/ultron/protocol_pulse/logs/watchdog_analysis_20261112.md
+## /home/ultron/protocol_pulse/logs/watchdog_analysis_20261113.md
+## /home/ultron/protocol_pulse/logs/watchdog_analysis_20261115.md
+## /home/ultron/protocol_pulse/logs/watchdog_analysis_20261124.md
+## /home/ultron/protocol_pulse/logs/watchdog_llm.log
+1410086:2026-11-24 16:02:35,173 [WATCHDOG] ERROR: Ollama call failed: GPU1 Gpu0Foreign: swap_to(ollama:qwen3-coder:30b): GPU1 is used by something that is not this run's, still there after a 600s wait: pid 3119100 python3 394 MiB, pid 3988667 python3 480 MiB
+1410087:2026-11-24 16:02:35,174 [WATCHDOG] INFO: WATCHDOG RUN COMPLETE — mode=health
+1410088:2026-11-24 16:02:35,174 [WATCHDOG] INFO: WATCHDOG RUN COMPLETE — mode=health
+1410090:2026-11-24 16:05:01,364 [WATCHDOG] INFO: ==================================================
+1410091:2026-11-24 16:05:01,364 [WATCHDOG] INFO: ==================================================
+1410092:2026-11-24 16:05:01,368 [WATCHDOG] INFO: WATCHDOG RUN — mode=reactive — 2026-11-24 21:05 UTC
+1410093:2026-11-24 16:05:01,368 [WATCHDOG] INFO: WATCHDOG RUN — mode=reactive — 2026-11-24 21:05 UTC
+1410094:2026-11-24 16:05:01,368 [WATCHDOG] INFO: ==================================================
+1410095:2026-11-24 16:05:01,368 [WATCHDOG] INFO: ==================================================
+1410096:2026-11-24 16:05:01,368 [WATCHDOG] INFO: -- REACTIVE CHECK --
+1410097:2026-11-24 16:05:01,368 [WATCHDOG] INFO: -- REACTIVE CHECK --
+1410098:2026-11-24 16:05:02,013 [WATCHDOG] INFO: No crash patterns detected — all clear
+1410099:2026-11-24 16:05:02,013 [WATCHDOG] INFO: No crash patterns detected — all clear
+1410100:2026-11-24 16:05:02,014 [WATCHDOG] INFO: WATCHDOG RUN COMPLETE — mode=reactive
+1410101:2026-11-24 16:05:02,014 [WATCHDOG] INFO: WATCHDOG RUN COMPLETE — mode=reactive
+## /home/ultron/protocol_pulse/logs/watchdog.log
+## /home/ultron/protocol_pulse/logs/watchdog_pulse.log
+1825:[15:52:55] STALL: no output for 651min. PID=3773898
+1827:[15:52:55] AUTO-RESTART: killing stale processes
+1828:[15:53:00] AUTO-RESTART: relaunching loop in avatar tmux session
+1829:[15:53:07] AUTO-RESTART: success — PID 3776956
+1830:[15:55:07] STALL: no output for 654min. PID=3777743. Restarting...
+1831:[15:57:07] STALL: no output for 656min. PID=3778082. Restarting...
+1832:[15:59:08] STALL: no output for 658min. PID=3779504. Restarting...
+1833:[16:01:08] STALL: no output for 660min. PID=3779960. Restarting...
+1834:[16:03:08] STALL: no output for 662min. PID=3780330. Restarting...
+1835:[16:03:08] AUTO-RESTART: killing stale processes
+1836:[16:03:13] AUTO-RESTART: relaunching loop in avatar tmux session
+1837:[16:03:20] AUTO-RESTART: success — PID 3780372
+1838:[16:05:20] STALL: no output for 664min. PID=3780795. Restarting...
+1839:[16:07:20] STALL: no output for 666min. PID=3781177. Restarting...
+1840:[16:09:20] STALL: no output for 668min. PID=3781507. Restarting...
+## /home/ultron/protocol_pulse/logs/watchdog_state.json
+## /home/ultron/protocol_pulse/logs/watchdog_status.json

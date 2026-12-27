@@ -1,0 +1,206 @@
+{
+ "file": "motion/outro/Protocol_Pulse_cinematic_branded_outro_vertical.mp4",
+ "sha256": "2357fe052d0b49ac5198cb16fe98d9be0d3a7a9fa19569d09453e3de589c6d3c",
+ "bytes": 1557621,
+ "sha256_matches_owner_record": true,
+ "bytes_match_owner_record": true,
+ "container": {
+  "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+  "duration_s": 4.459,
+  "bit_rate": 2794565,
+  "tags": {
+   "minor_version": "512",
+   "major_brand": "isom",
+   "compatible_brands": "isomiso2avc1mp41",
+   "encoder": "Lavf58.76.100"
+  },
+  "aigc_label": {
+   "Label": "1",
+   "ContentProducer": "MiniMax",
+   "ProduceID": "c27f2521b8e97b86e86d8ae8a1bb8d46",
+   "ContentPropagator": "MiniMax",
+   "PropagateID": "c27f2521b8e97b86e86d8ae8a1bb8d46",
+   "signed_security_data": true
+  }
+ },
+ "streams": [
+  {
+   "type": "video",
+   "codec_name": "h264",
+   "profile": "High",
+   "level": 50,
+   "pix_fmt": "yuv420p",
+   "width": 1440,
+   "height": 2560,
+   "r_frame_rate": "24/1",
+   "avg_frame_rate": "24/1",
+   "duration": "4.458333",
+   "nb_frames": "107",
+   "bit_rate": "2651139",
+   "has_b_frames": 2
+  },
+  {
+   "type": "audio",
+   "codec_name": "aac",
+   "profile": "LC",
+   "r_frame_rate": "0/0",
+   "avg_frame_rate": "0/0",
+   "duration": "4.458344",
+   "nb_frames": "141",
+   "bit_rate": "131020",
+   "sample_rate": "32000",
+   "channels": 2,
+   "channel_layout": "stereo",
+   "sample_fmt": "fltp"
+  }
+ ],
+ "loudness": {
+  "mean_volume_db": -11.4,
+  "max_volume_db": -0.1,
+  "integrated_lufs": -11.3,
+  "lra_lu": 0.7,
+  "true_peak_dbtp": -0.1
+ },
+ "palette": {
+  "background_border": {
+   "rgb_median": [
+    0,
+    3,
+    5
+   ],
+   "hex": "#000305",
+   "lch": [
+    0.7,
+    1.2,
+    243.9
+   ]
+  },
+  "background_centre": {
+   "rgb_median": [
+    0,
+    12,
+    12
+   ],
+   "hex": "#000C0C",
+   "lch": [
+    2.6,
+    3.4,
+    199.4
+   ]
+  },
+  "tube_core": {
+   "rgb_median": [
+    237,
+    104,
+    3
+   ],
+   "hex": "#ED6803",
+   "lch": [
+    59.8,
+    82.9,
+    55.0
+   ]
+  },
+  "glow_ring": {
+   "rgb_median": [
+    89,
+    41,
+    2
+   ],
+   "hex": "#592902",
+   "lch": [
+    22.7,
+    37.3,
+    58.4
+   ]
+  },
+  "light_text": {
+   "rgb_median": [
+    250,
+    240,
+    224
+   ],
+   "hex": "#FAF0E0",
+   "lch": [
+    95.2,
+    8.9,
+    85.4
+   ]
+  },
+  "reference": {
+   "forest_charcoal": {
+    "hex": "#141C18",
+    "lch": [
+     9.4,
+     5.0,
+     161.9
+    ]
+   },
+   "protocol_orange": {
+    "hex": "#F7931A",
+    "lch": [
+     70.0,
+     77.2,
+     66.9
+    ]
+   },
+   "warm_ivory": {
+    "hex": "#F6F3EB",
+    "lch": [
+     95.9,
+     4.2,
+     95.1
+    ]
+   }
+  },
+  "delta_e76": {
+   "background_centre_vs_charcoal": 7.4,
+   "background_border_vs_charcoal": 10.0,
+   "tube_core_vs_orange": 20.3,
+   "glow_ring_vs_orange": 62.4,
+   "light_text_vs_ivory": 4.9
+  },
+  "cyan_blue_purple_pixels": {
+   "count": 13,
+   "share": 0.0,
+   "rule": "chroma > 12, hue 200-330°"
+  },
+  "verdict": {
+   "tolerance": "token match: delta E76 <= 5",
+   "orange_on_forest_charcoal": "FAIL",
+   "ivory_type": "PASS",
+   "no_cyan_blue_purple": "PASS"
+  }
+ },
+ "geometry": {
+  "outro_final_frame": {
+   "peak": 0.43,
+   "trough": 0.195,
+   "left_hump": 0.168,
+   "left_dip": 0.13,
+   "right_hump": 0.168,
+   "peak_x": 0.507,
+   "trough_x": 0.649,
+   "flat_left": 0.061,
+   "flat_right": 0.076,
+   "stroke_over_width": 0.0626
+  },
+  "gpt_v2": {
+   "peak": 0.432,
+   "trough": 0.26,
+   "left_hump": 0.155,
+   "left_dip": 0.145,
+   "right_hump": 0.155,
+   "peak_x": 0.502,
+   "trough_x": 0.652,
+   "flat_left": 0.107,
+   "flat_right": 0.098,
+   "stroke_over_width": 0.0465
+  },
+  "iou_tube_vs_gpt_at_outro_stroke": 0.71,
+  "gpt_centreline_inside_outro_tube": 0.928,
+  "outro_stroke_px": 53.0,
+  "outro_centreline_width_px": 847.0,
+  "method": "final frame (106): the tube = bright saturated orange pixels above the wordmark, largest component, holes filled. Its centre line is read from the tube's top and bottom envelopes half a stroke inside, which is exact wherever the line is level (every extremum and the flat ends); stroke = the tube's height on the flat ends; centre-line ends half a stroke inside the round caps. GPT V2: its path sampled (4000 points). Both normalised to ends 0..1 and the flat baseline. IoU: the outro's tube against GPT's path stroked at the outro's own stroke-to-width ratio. Containment: share of GPT's centre-line samples that fall inside the outro's tube."
+ }
+}

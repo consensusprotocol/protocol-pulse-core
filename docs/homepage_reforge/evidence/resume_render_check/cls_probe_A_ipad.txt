@@ -1,0 +1,30 @@
+cls_probe 2026-11-24 16:47:43 EST url=http://127.0.0.1:5078/A/ viewport=ipad runs=5
+run 0: CLS 0 (0 shifts)
+run 1: CLS 0 (0 shifts)
+run 2: CLS 0 (0 shifts)
+run 3: CLS 0 (0 shifts)
+run 4: CLS 0 (0 shifts)
+worst CLS over 5 loads: 0.0
+cls_probe 2026-11-24 16:48:16 EST url=http://127.0.0.1:5078/A/ viewport=ipad runs=10
+run 0: CLS 0 (0 shifts)
+run 1: CLS 0.001 (1 shift)
+    t=785 ms value=0.001: div.cell__sub y 231→234
+run 2: CLS 0.0489 (1 shift)
+    t=806 ms value=0.0489: div.grid3 y 894→888, div.cell c-blocks is-live y 624→618, div.cell c-diff is-live y 443→437, div.cell c-hash is-live y 443→437
+run 3: CLS 0 (0 shifts)
+run 4: CLS 0.0489 (1 shift)
+    t=744 ms value=0.0489: div.grid3 y 894→888, div.cell c-blocks is-live y 624→618, div.cell c-diff is-live y 443→437, div.cell c-hash is-live y 443→437
+run 5: CLS 0.0489 (1 shift)
+    t=936 ms value=0.0489: div.grid3 y 894→888, div.cell c-blocks is-live y 624→618, div.cell c-diff is-live y 443→437, div.cell c-hash is-live y 443→437
+run 6: CLS 0.001 (1 shift)
+    t=780 ms value=0.001: div.cell__sub y 231→234
+run 7: CLS 0.0051 (3 shifts)
+    t=648 ms value=0.0007: span. y 107→107, div.poster__word y 1077→1077, span. y 1077→1077, div.r y 909→909
+    t=746 ms value=0.0034: div.grid3 y 894→888, div.cell c-blocks is-live y 624→618, div.cell c-hash is-live y 443→437, div.cell c-diff is-live y 443→437
+    t=1037 ms value=0.001: div.cell__sub y 231→234
+run 8: CLS 0.0044 (2 shifts)
+    t=685 ms value=0.0034: div.grid3 y 894→888, div.cell c-blocks is-live y 624→618, div.cell c-hash is-live y 443→437, div.cell c-diff is-live y 443→437
+    t=946 ms value=0.001: div.cell__sub y 231→234
+run 9: CLS 0.001 (1 shift)
+    t=879 ms value=0.001: div.cell__sub y 231→234
+worst CLS over 10 loads: 0.0489

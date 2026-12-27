@@ -1,0 +1,48 @@
+# scheduled tmux cleanup: crontab line, script, log (read-only), captured 2026-11-24 16:57:54 EST
+## crontab -l line 21: 0 */2 * * * /bin/bash ~/protocol_pulse/scripts/tmux_cleanup.sh
+## script: ~/protocol_pulse/scripts/tmux_cleanup.sh (mtime 2026-11-01 08:02:08; last commit d77380df9 2026-11-01)
+     1	#!/bin/bash
+     2	# Auto-cleanup dead/idle tmux sessions older than 2 hours
+     3	# Preserves: watchdog_llm, yespbx_* (yespbx.com site + tunnel, see ~/yespbx/GUIDE.md), pipeline, render_forensic, media_audit, intel_audit, oracle_forensic, sovereign_context, panopticon
+     4	
+     5	KEEP_SESSIONS="watchdog_llm|yespbx_|hanson|hh_|ep18_|boomers_|codex|pipeline|render_forensic|media_audit|intel_audit|oracle_forensic|sovereign_context|panopticon|zombie_fix|join_redesign"
+     6	
+     7	CLEANED=0
+     8	while IFS= read -r line; do
+     9	    SESSION=$(echo "$line" | cut -d: -f1)
+    10	    # Skip sessions we want to keep
+    11	    if echo "$SESSION" | grep -qE "$KEEP_SESSIONS"; then
+    12	        continue
+    13	    fi
+    14	    # Check if session has any running processes (not just idle shell)
+    15	    PANE_OUTPUT=$(tmux capture-pane -t "$SESSION" -p 2>/dev/null | tail -3)
+    16	    # If session shows "running" or recent CC activity, keep it
+    17	    if echo "$PANE_OUTPUT" | grep -qE "Running|running|bypass permissions|Rendering|Encoding|Auditing"; then
+    18	        continue
+    19	    fi
+    20	    # Kill idle sessions
+    21	    tmux kill-session -t "$SESSION" 2>/dev/null && CLEANED=$((CLEANED+1))
+    22	done < <(tmux ls 2>/dev/null)
+    23	
+    24	echo "[$(date '+%Y-%m-%d %H:%M')] Tmux cleanup: removed $CLEANED idle sessions. Active: $(tmux ls 2>/dev/null | wc -l)" >> ~/protocol_pulse/logs/tmux_cleanup.log
+## log: /home/ultron/protocol_pulse/logs/tmux_cleanup.log (mtime 2026-11-24 16:00:02), entries for 2026-11-23/24:
+2763:[2026-11-23 02:00] Tmux cleanup: removed 0 idle sessions. Active: 18
+2764:[2026-11-23 04:00] Tmux cleanup: removed 0 idle sessions. Active: 18
+2765:[2026-11-23 06:00] Tmux cleanup: removed 0 idle sessions. Active: 18
+2766:[2026-11-23 08:00] Tmux cleanup: removed 0 idle sessions. Active: 18
+2767:[2026-11-23 10:00] Tmux cleanup: removed 0 idle sessions. Active: 18
+2768:[2026-11-23 12:00] Tmux cleanup: removed 0 idle sessions. Active: 18
+2769:[2026-11-23 14:00] Tmux cleanup: removed 0 idle sessions. Active: 18
+2770:[2026-11-23 16:00] Tmux cleanup: removed 1 idle sessions. Active: 18
+2771:[2026-11-23 18:00] Tmux cleanup: removed 0 idle sessions. Active: 18
+2772:[2026-11-23 20:00] Tmux cleanup: removed 0 idle sessions. Active: 18
+2773:[2026-11-23 22:00] Tmux cleanup: removed 0 idle sessions. Active: 18
+2774:[2026-11-24 00:00] Tmux cleanup: removed 0 idle sessions. Active: 18
+2775:[2026-11-24 02:00] Tmux cleanup: removed 0 idle sessions. Active: 18
+2776:[2026-11-24 04:00] Tmux cleanup: removed 0 idle sessions. Active: 18
+2777:[2026-11-24 06:00] Tmux cleanup: removed 0 idle sessions. Active: 18
+2778:[2026-11-24 08:00] Tmux cleanup: removed 0 idle sessions. Active: 19
+2779:[2026-11-24 10:00] Tmux cleanup: removed 1 idle sessions. Active: 18
+2780:[2026-11-24 12:00] Tmux cleanup: removed 0 idle sessions. Active: 18
+2781:[2026-11-24 14:00] Tmux cleanup: removed 0 idle sessions. Active: 20
+2782:[2026-11-24 16:00] Tmux cleanup: removed 2 idle sessions. Active: 21

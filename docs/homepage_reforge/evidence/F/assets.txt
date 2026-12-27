@@ -1,0 +1,23 @@
+# asset check for prototypes/F/index.html — 2026-11-25 18:06:23 EST
+# local files the page loads, each checked with git ls-files --error-unmatch:
+tracked   prototypes/_data/books_placeholder.json
+tracked   prototypes/_data/eligibility.json
+tracked   prototypes/_data/snapshot.json
+tracked   prototypes/F/assets/OFL-SpaceGrotesk.txt
+tracked   prototypes/F/assets/favicon.ico
+tracked   prototypes/F/assets/icon-180.png
+tracked   prototypes/F/assets/icon-192.png
+tracked   prototypes/F/assets/icon-512.png
+tracked   prototypes/F/assets/icon-maskable-192.png
+tracked   prototypes/F/assets/icon-maskable-512.png
+tracked   prototypes/F/assets/space-grotesk-600-latin.woff2
+tracked   prototypes/F/site.webmanifest
+# external references by host (links, fonts, live network API; article and clip images come from the snapshot data at run time):
+external example.org
+external fonts.googleapis.com
+external fonts.gstatic.com
+external mempool.space
+external protocolpulse.io
+external twitter.com
+# icons, heartbeat, Signal Marker and lockup: inline SVG sprite from brand/canonical; favicon, app icons and the display font: prototypes/F/assets/ (copies of brand/canonical)
+# result: 12 local files, 12 tracked in git; no untracked local asset

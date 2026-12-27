@@ -1,0 +1,182 @@
+{
+ "horizontal": {
+  "file": "motion/lower_thirds/pp_lower_third_reference_16x9_1672x941.png",
+  "sha256": "ab55d9a1c0d29daef19fd8635f5a2c64d08b886a40acf6ed48b313ab1f3099cc",
+  "sha256_matches_owner_record": true,
+  "bytes": 503273,
+  "pixels": [
+   1672,
+   941
+  ],
+  "mode": "RGBA",
+  "frames": 1,
+  "production_resolution": {
+   "pipeline_size": [
+    1920,
+    1080
+   ],
+   "is_production_size": false,
+   "scale_needed": 1.148
+  },
+  "transparency": {
+   "has_alpha": true,
+   "fully_transparent_share": 0.7412,
+   "panel_alpha_median": 253,
+   "panel_alpha_min_inner": 251,
+   "stray_alpha_pixels_outside_panel": 52275,
+   "stray_alpha_max": 3,
+   "edge_ramp_px_row_through_middle": 10,
+   "edge_ramp_px_column_through_middle": 10,
+   "semi_transparent_share_in_panel_box": 0.0268
+  },
+  "panel_box_pct": {
+   "left": 2.8,
+   "right": 3.4,
+   "top": 70.1,
+   "bottom_margin": 5.7,
+   "height_share": 24.1,
+   "width_share": 93.8,
+   "panel_spans_height_pct": [
+    70.1,
+    94.3
+   ]
+  },
+  "text_like_pixels_inside_panel": 0,
+  "palette": {
+   "panel_base": "#172920",
+   "panel_base_de76_vs_charcoal": 7.8,
+   "panel_base_de76_vs_surface": 5.4,
+   "orange_elements": "#F39431",
+   "orange_de76_vs_protocol_orange": 7.7,
+   "cyan_blue_purple_pixels_in_panel": 0
+  },
+  "icon": {
+   "bbox_px": [
+    133,
+    93
+   ],
+   "stroked_aspect": 1.43,
+   "stroke_px": 6.0,
+   "features": {
+    "peak": 0.425,
+    "trough": 0.258,
+    "left_hump": 0.147,
+    "left_dip": 0.139,
+    "right_hump": 0.147,
+    "peak_x": 0.492,
+    "trough_x": 0.643,
+    "flat_left": 0.111,
+    "flat_right": 0.103,
+    "stroke_over_width": 0.0476
+   },
+   "gpt_v2_features": {
+    "peak": 0.432,
+    "trough": 0.26,
+    "left_hump": 0.155,
+    "left_dip": 0.145,
+    "right_hump": 0.155,
+    "peak_x": 0.502,
+    "trough_x": 0.652,
+    "flat_left": 0.107,
+    "flat_right": 0.098,
+    "stroke_over_width": 0.0465
+   },
+   "gpt_v2_stroked_aspect": 1.416,
+   "v1_master_stroked_aspect": 1.73,
+   "stroke_ratio_vs_gpt_v2": 1.02,
+   "iou_vs_gpt_v2_at_icon_stroke": 0.89,
+   "gpt_centreline_inside_icon": 1.0,
+   "note": "the icon is small: its centre line is read from about 133 px, so features carry roughly \u00b10.008 of width per pixel"
+  }
+ },
+ "vertical": {
+  "file": "motion/lower_thirds/pp_lower_third_reference_9x16_941x1672.png",
+  "sha256": "61cf4e2ccb106315016b3c8e2e783946feee4ed8d4be78c99ea41e6317f1c7b3",
+  "sha256_matches_owner_record": true,
+  "bytes": 239312,
+  "pixels": [
+   941,
+   1672
+  ],
+  "mode": "RGBA",
+  "frames": 1,
+  "production_resolution": {
+   "pipeline_size": [
+    1080,
+    1920
+   ],
+   "is_production_size": false,
+   "scale_needed": 1.148
+  },
+  "transparency": {
+   "has_alpha": true,
+   "fully_transparent_share": 0.9106,
+   "panel_alpha_median": 253,
+   "panel_alpha_min_inner": 252,
+   "stray_alpha_pixels_outside_panel": 1447,
+   "stray_alpha_max": 1,
+   "edge_ramp_px_row_through_middle": 6,
+   "edge_ramp_px_column_through_middle": 6,
+   "semi_transparent_share_in_panel_box": 0.0269
+  },
+  "panel_box_pct": {
+   "left": 4.0,
+   "right": 3.6,
+   "top": 88.5,
+   "bottom_margin": 1.7,
+   "height_share": 9.7,
+   "width_share": 92.3,
+   "panel_spans_height_pct": [
+    88.5,
+    98.3
+   ]
+  },
+  "text_like_pixels_inside_panel": 0,
+  "palette": {
+   "panel_base": "#182A20",
+   "panel_base_de76_vs_charcoal": 8.4,
+   "panel_base_de76_vs_surface": 5.9,
+   "orange_elements": "#EA9331",
+   "orange_de76_vs_protocol_orange": 10.5,
+   "cyan_blue_purple_pixels_in_panel": 0
+  },
+  "icon": {
+   "bbox_px": [
+    102,
+    66
+   ],
+   "stroked_aspect": 1.545,
+   "stroke_px": 4.5,
+   "features": {
+    "peak": 0.394,
+    "trough": 0.233,
+    "left_hump": 0.135,
+    "left_dip": 0.119,
+    "right_hump": 0.145,
+    "peak_x": 0.484,
+    "trough_x": 0.63,
+    "flat_left": 0.111,
+    "flat_right": 0.111,
+    "stroke_over_width": 0.0466
+   },
+   "gpt_v2_features": {
+    "peak": 0.432,
+    "trough": 0.26,
+    "left_hump": 0.155,
+    "left_dip": 0.145,
+    "right_hump": 0.155,
+    "peak_x": 0.502,
+    "trough_x": 0.652,
+    "flat_left": 0.107,
+    "flat_right": 0.098,
+    "stroke_over_width": 0.0465
+   },
+   "gpt_v2_stroked_aspect": 1.416,
+   "v1_master_stroked_aspect": 1.73,
+   "stroke_ratio_vs_gpt_v2": 1.0,
+   "iou_vs_gpt_v2_at_icon_stroke": 0.769,
+   "gpt_centreline_inside_icon": 0.95,
+   "note": "the icon is small: its centre line is read from about 102 px, so features carry roughly \u00b10.010 of width per pixel"
+  }
+ }
+}

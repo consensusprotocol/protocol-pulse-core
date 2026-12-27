@@ -1,0 +1,11 @@
+cls_probe 2026-11-25 17:17:56 EST url=http://127.0.0.1:5078/F/ viewport=desktop_xl runs=3 color_scheme=light
+run 0: CLS 0 (0 shifts)
+run 1: CLS 0.0007 (3 shifts)
+    t=596 ms value=0.0002: span. y 5→5, span. y 5→5, div.r y 755→755
+    t=717 ms value=0.0004: div.strip__status y 87→87, div.topnav__right y 34→34, span. y 5→5, span.si m-hide is-loading y 93→93
+    t=900 ms value=0.0001: span.si m-hide is-live y 93→93, span.si m-hide is-live y 93→93, span.si is-live y 93→93, span.si is-live y 93→93
+run 2: CLS 0.0007 (3 shifts)
+    t=630 ms value=0.0002: span. y 5→5, span. y 5→5, div.r y 755→755
+    t=785 ms value=0.0004: div.strip__status y 87→87, div.topnav__right y 34→34, span. y 5→5, span.si m-hide is-live y 93→93
+    t=871 ms value=0.0001: span.si m-hide is-live y 93→93, span.si m-hide is-live y 93→93, span.si is-live y 93→93, span.si is-live y 93→93
+worst CLS over 3 loads: 0.0007

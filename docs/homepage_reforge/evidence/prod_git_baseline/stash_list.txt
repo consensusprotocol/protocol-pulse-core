@@ -1,0 +1,20 @@
+stash@{0}: WIP on dev-selenium-integration: 06eb524e feat: integrate Selenium charts into /intelligence — on-chain chart panel + real Glassnode values
+stash@{1}: WIP on dev-batch2: 50496fc3 feat: Stripe $29 verification + Dossier entity directory + Reply engine voice foundation
+stash@{2}: WIP on dev-batch1-fixes: 5a76db1b fix(podcasts): Genesis Book real video IDs + Hanson Hash @HansonHash handle
+stash@{3}: WIP on dev-social-broadcaster: c6019ae0 feat: unified social_broadcaster — X + Nostr fan-out in one call
+stash@{4}: WIP on main: 6ee1a874 fix(congress-tweet): strict filtering — notable politicians only, $15K+ threshold, max 3/day, no spam
+stash@{5}: WIP on dev-newsletter-onboarding: 5d030b6b feat: legendary newsletter + onboarding fix + homepage stability
+stash@{6}: WIP on dev-fix-onchain-congress: 82c48682 fix: onchain metrics S2F+exchange_flows+MVRV+Puell derivation + congress tweet debugging
+stash@{7}: WIP on main: 87d3a7b2 feat: Oracle hold music, async poll, premium gate on Q+A
+stash@{8}: WIP on dev-data-congress-tweet: 87d3a7b2 feat: Oracle hold music, async poll, premium gate on Q+A
+stash@{9}: WIP on main: 78f82838 fix: /briefing 500 - inject _next_briefing_utc_epoch, add market_briefings.summary column
+stash@{10}: WIP on main: fed1ef51 fix(oracle): busy watchdog + stale timeout cleanup — prevents mic lock after multi-turn
+stash@{11}: WIP on main: da90f7a2 fix: all gpt-4o -> grok-3 (affiliate, freedom_tech, headline rewrite, primary generator)
+stash@{12}: WIP on dev-audio-first-frontend-fix: 8f47eb98 fix(oracle): audio-first frontend race condition — _audioFirstMode guard prevents .finally() state reset
+stash@{13}: WIP on main: 9b262a5a [HOTFIX-EXEMPT] fix: narrator audio fade 0.03s->0.3s for smooth transitions
+stash@{14}: WIP on dev-audio-first-surgical: f1ee31b3 [HOTFIX-EXEMPT] AV SYNC: re-apply per-clip itsoffset fix (overwrote by other agent)
+stash@{15}: WIP on main: 69302cb0 [HOTFIX-EXEMPT] AV SYNC ROOT CAUSE: per-clip itsoffset fixes YouTube VFR drift + cache cleared
+stash@{16}: WIP on main: 69302cb0 [HOTFIX-EXEMPT] AV SYNC ROOT CAUSE: per-clip itsoffset fixes YouTube VFR drift + cache cleared
+stash@{17}: WIP on main: 9c271e87 perf(avatar): NVENC encoding + Kokoro cuda:0 separation + audio-first default + cache stagger — target 50pct latency reduction
+stash@{18}: WIP on dev-oracle-audio-first: 30c98aae [HOTFIX-EXEMPT] AV SYNC BULLETPROOF: post-encode stream-copy remux — tested 0.000s on V21
+stash@{19}: WIP on main: 06b81281 fix(site): force CF cache bust - bump all CSS versions

@@ -1,0 +1,116 @@
+/home/ultron/protocol_pulse                                                                                                    aff5e601b [combo-letterbox-quoteonly-v2]
+/home/ultron/worktrees/alarm-106                                                                                               bb1def3ba [alarm-106]
+/home/ultron/worktrees/backtest-run                                                                                            394ffe5ad (detached HEAD)
+/home/ultron/worktrees/batch15-entities                                                                                        5dde8179d [batch15-entities]
+/home/ultron/worktrees/book-terminal                                                                                           0704f9fe5 [book-terminal]
+/home/ultron/worktrees/bt709                                                                                                   0340f0485 [bt709]
+/home/ultron/worktrees/canon-401k                                                                                              077407dc0 [canon-401k]
+/home/ultron/worktrees/check-4ca4b426                                                                                          4ca4b4261 (detached HEAD)
+/home/ultron/worktrees/credits-labels                                                                                          4088b6897 [credits-labels]
+/home/ultron/worktrees/f-async-agents                                                                                          043d6a61c [feature/f-async-agents]
+/home/ultron/worktrees/f-dune-lunar                                                                                            8959506a9 [feature/f-dune-lunar]
+/home/ultron/worktrees/f-lsat-nostr                                                                                            0b3492593 [feature/f-lsat-nostr]
+/home/ultron/worktrees/fix-services-pkg                                                                                        5097a34c7 [fix/services-pkg-collision]
+/home/ultron/worktrees/g9tags                                                                                                  e65056de9 [g9-vert-colour-tags]
+/home/ultron/worktrees/gpu-lease                                                                                               ca0dab6db [gpu-lease]
+/home/ultron/worktrees/hardening                                                                                               c14510474 [hardening-redteam]
+/home/ultron/worktrees/homepage-reforge                                                                                        8fcfa057c [homepage-reforge]
+/home/ultron/worktrees/hook-lead                                                                                               3e34c8309 [hook-lead]
+/home/ultron/worktrees/kit                                                                                                     df07bad82 [kit-sealed-copy]
+/home/ultron/worktrees/local-judge                                                                                             b24cb992c [local-judge]
+/home/ultron/worktrees/loudness                                                                                                1239a475b [loudness]
+/home/ultron/worktrees/lr-wait                                                                                                 0e223fd86 [lr-wait]
+/home/ultron/worktrees/lv3-recency                                                                                             2d5b6bd5b [lv3-recency]
+/home/ultron/worktrees/ly-shape                                                                                                5431166fd [ly-shape]
+/home/ultron/worktrees/m114                                                                                                    8a748684c (detached HEAD)
+/home/ultron/worktrees/m115                                                                                                    5e743a2c4 (detached HEAD)
+/home/ultron/worktrees/merge-ll                                                                                                5afefb298 [merge-ll-hardening]
+/home/ultron/worktrees/merge-pp-tests                                                                                          cdc6c8db3 [merge-pp-tests]
+/home/ultron/worktrees/newsletter_tracking                                                                                     04428ca54 [newsletter-tracking]
+/home/ultron/worktrees/p4-article-page                                                                                         a74e80c69 [p4-article-page]
+/home/ultron/worktrees/pp-backtest                                                                                             3e5f5df83 [pp-backtest]
+/home/ultron/worktrees/pp-ingest                                                                                               922aad686 [pp-ingest]
+/home/ultron/worktrees/pp-lean                                                                                                 31a6658ca [pp-lean]
+/home/ultron/worktrees/pp-lean-release                                                                                         7f4317bb0 [lean-release]
+/home/ultron/worktrees/pp-selectid                                                                                             88ffce7b6 [pp-selectid]
+/home/ultron/worktrees/pp-tests                                                                                                0f964d313 [pp-tests]
+/home/ultron/worktrees/pulse-4b                                                                                                23cd5d5f3 [pulse-4b-wip]
+/home/ultron/worktrees/r103-r133                                                                                               4ba4d9e3b [r103-r133]
+/home/ultron/worktrees/r133-heartbeat                                                                                          ad0016c95 [r133-heartbeat]
+/home/ultron/worktrees/r142-postlive-timeout                                                                                   3397692f8 [r142-postlive-timeout]
+/home/ultron/worktrees/r143-material                                                                                           36896978e [r143-material]
+/home/ultron/worktrees/r143-tests                                                                                              2d600b198 [r143-tests]
+/home/ultron/worktrees/r145-tenant                                                                                             ba001e63f [r145-tenant]
+/home/ultron/worktrees/r145-wordpass                                                                                           29cd76d96 [r145-wordpass]
+/home/ultron/worktrees/r146-g17a                                                                                               7c1bed553 [r146-g17a]
+/home/ultron/worktrees/r148-runtime                                                                                            71c71286d [r148-runtime]
+/home/ultron/worktrees/r158-v1ad                                                                                               ce32a4572 [r158-v1ad]
+/home/ultron/worktrees/r159-g18                                                                                                c04de9a73 [r159-g18]
+/home/ultron/worktrees/r160-g18floor                                                                                           b974873d9 [r160-g18floor]
+/home/ultron/worktrees/r160-readiness                                                                                          7a684a965 [r160-readiness]
+/home/ultron/worktrees/r160-watchdog                                                                                           0f6b47b51 [r160-watchdog]
+/home/ultron/worktrees/r161-v1info                                                                                             074359d02 [r161-v1info]
+/home/ultron/worktrees/r162-render                                                                                             99519ffa3 [r162-render]
+/home/ultron/worktrees/r163-item2-7                                                                                            a3a211228 [r163-item2-7]
+/home/ultron/worktrees/r163-size                                                                                               555aae2e0 (detached HEAD)
+/home/ultron/worktrees/r163-v4                                                                                                 f9992cfc4 (detached HEAD)
+/home/ultron/worktrees/r60                                                                                                     8a6cfaadf [r60]
+/home/ultron/worktrees/r68                                                                                                     ae55ac061 [r68-lock-precheck]
+/home/ultron/worktrees/r71                                                                                                     0e258fd42 [r71-snap-parity]
+/home/ultron/worktrees/r72                                                                                                     924efc24a [r72-lock-as-spoken]
+/home/ultron/worktrees/r73                                                                                                     e3422a49b [r73-cut-follows-lock]
+/home/ultron/worktrees/r84                                                                                                     ec2a82ca4 [r84-adopt-class]
+/home/ultron/worktrees/r87                                                                                                     6e6e05b01 [r87-judge-service]
+/home/ultron/worktrees/r90                                                                                                     f3098fabf [r90-spotlight]
+/home/ultron/worktrees/r91-takeaway                                                                                            ef6025804 [ruling91-medley-takeaway]
+/home/ultron/worktrees/r93                                                                                                     3f7fecb00 [r93-lower-third]
+/home/ultron/worktrees/r94                                                                                                     8e2efae4d [r94-hook-opener]
+/home/ultron/worktrees/review-drop                                                                                             e78db744a [review-drop]
+/home/ultron/worktrees/ruling12                                                                                                05b440cbd [ruling12]
+/home/ultron/worktrees/ruling20                                                                                                5c156a5e1 [ruling20]
+/home/ultron/worktrees/ruling7                                                                                                 dbc71c676 [ruling7]
+/home/ultron/worktrees/rulings21-22                                                                                            12e020165 [rulings21-22]
+/home/ultron/worktrees/scorer-svc                                                                                              1eb92df82 [scorer-svc]
+/home/ultron/worktrees/site-fix                                                                                                abb3ea68d [site-fix-20261104]
+/home/ultron/worktrees/speaker-tags                                                                                            f38782901 [speaker-tags]
+/home/ultron/worktrees/stage163                                                                                                5f8724a44 [stage163]
+/home/ultron/worktrees/v1-local                                                                                                663407874 [v1-local]
+/home/ultron/worktrees/verify-builder                                                                                          9ebdbcd41 (detached HEAD)
+/home/ultron/worktrees/word-pass                                                                                               514dd7041 [word-pass]
+/home/ultron/worktrees/wp-fast                                                                                                 91c3f9909 [wp-fast]
+/home/ultron/worktrees/wp774                                                                                                   b23f05aeb [wp-tiers-77-4]
+/tmp/claude-1000/-home-ultron-worktrees-pp-selectid/78350be5-3205-458e-8d99-dd8a5a469c1f/scratchpad/wt10                       23bd1b06c [pp-selectid-ten]
+/tmp/claude-1000/-home-ultron-worktrees-pp-selectid/78350be5-3205-458e-8d99-dd8a5a469c1f/scratchpad/wt161                      3adb0fccd [pp-selectid-r161]
+/tmp/claude-1000/-home-ultron-worktrees-pp-selectid/78350be5-3205-458e-8d99-dd8a5a469c1f/scratchpad/wt162                      d42059a62 [pp-selectid-r162]
+/tmp/claude-1000/-home-ultron-worktrees-pp-selectid/78350be5-3205-458e-8d99-dd8a5a469c1f/scratchpad/wt1622                     9dd136ce8 [pp-selectid-r162b]
+/tmp/claude-1000/-home-ultron-worktrees-pp-selectid/78350be5-3205-458e-8d99-dd8a5a469c1f/scratchpad/wt5                        a9d5fc1b8 [pp-selectid-item5]
+/tmp/claude-1000/-home-ultron-worktrees-pp-selectid/78350be5-3205-458e-8d99-dd8a5a469c1f/scratchpad/wt9                        25ff34645 [pp-selectid-nine]
+/tmp/claude-1000/-home-ultron-worktrees-pp-selectid/78350be5-3205-458e-8d99-dd8a5a469c1f/scratchpad/wt9t                       895d4a15a [pp-selectid-nine-tests]
+/tmp/claude-1000/-home-ultron-worktrees-pp-selectid/78350be5-3205-458e-8d99-dd8a5a469c1f/scratchpad/wtint                      7d2110535 [pp-selectid-int]
+/tmp/claude-1000/-home-ultron-worktrees-pp-selectid/78350be5-3205-458e-8d99-dd8a5a469c1f/scratchpad/wtlock                     032ee6a93 [pp-selectid-lock]
+/tmp/claude-1000/-home-ultron-worktrees-pp-selectid/78350be5-3205-458e-8d99-dd8a5a469c1f/scratchpad/wtrows                     c3aee13e2 [pp-selectid-rows]
+/tmp/claude-1000/-home-ultron-worktrees-pp-tests/aae4c497-e5ff-4a6e-8f3c-e29317b68181/scratchpad/acceptance/baseline_0915/B    c477106e3 (detached HEAD)
+/tmp/claude-1000/-home-ultron-worktrees-pp-tests/aae4c497-e5ff-4a6e-8f3c-e29317b68181/scratchpad/acceptance/baseline_0915/R    355ab4c82 (detached HEAD)
+/tmp/claude-1000/-home-ultron-worktrees-pp-tests/aae4c497-e5ff-4a6e-8f3c-e29317b68181/scratchpad/acceptance/baseline_b/B       c477106e3 (detached HEAD)
+/tmp/claude-1000/-home-ultron-worktrees-pp-tests/aae4c497-e5ff-4a6e-8f3c-e29317b68181/scratchpad/acceptance/baseline_b/R       355ab4c82 (detached HEAD)
+/tmp/claude-1000/-home-ultron-worktrees-pp-tests/aae4c497-e5ff-4a6e-8f3c-e29317b68181/scratchpad/acceptance/full_b/R           2c50bad75 (detached HEAD)
+/tmp/claude-1000/-home-ultron-worktrees-pp-tests/aae4c497-e5ff-4a6e-8f3c-e29317b68181/scratchpad/acceptance/full_c/R           2c50bad75 (detached HEAD)
+/tmp/claude-1000/-home-ultron-worktrees-pp-tests/aae4c497-e5ff-4a6e-8f3c-e29317b68181/scratchpad/acceptance/full_d/R           2c50bad75 (detached HEAD)
+/tmp/claude-1000/-home-ultron-worktrees-pp-tests/aae4c497-e5ff-4a6e-8f3c-e29317b68181/scratchpad/acceptance/full_e/R           555aae2e0 (detached HEAD)
+/tmp/claude-1000/-home-ultron-worktrees-pp-tests/aae4c497-e5ff-4a6e-8f3c-e29317b68181/scratchpad/acceptance/full_f/R           555aae2e0 (detached HEAD)
+/tmp/claude-1000/-home-ultron-worktrees-pp-tests/aae4c497-e5ff-4a6e-8f3c-e29317b68181/scratchpad/acceptance/full_g_items/R     f9992cfc4 (detached HEAD)
+/tmp/claude-1000/-home-ultron-worktrees-pp-tests/aae4c497-e5ff-4a6e-8f3c-e29317b68181/scratchpad/acceptance/full_g_runs/R      f9992cfc4 (detached HEAD)
+/tmp/claude-1000/-home-ultron-worktrees-pp-tests/aae4c497-e5ff-4a6e-8f3c-e29317b68181/scratchpad/acceptance/item7_size/R       2c50bad75 (detached HEAD)
+/tmp/claude-1000/-home-ultron-worktrees-pp-tests/aae4c497-e5ff-4a6e-8f3c-e29317b68181/scratchpad/acceptance/items12_fix/R      2c50bad75 (detached HEAD)
+/tmp/claude-1000/-home-ultron-worktrees-pp-tests/aae4c497-e5ff-4a6e-8f3c-e29317b68181/scratchpad/acceptance/items_e611/R       2c50bad75 (detached HEAD)
+/tmp/claude-1000/-home-ultron-worktrees-pp-tests/aae4c497-e5ff-4a6e-8f3c-e29317b68181/scratchpad/acceptance/nine_baseline/B    bb064b140 (detached HEAD)
+/tmp/claude-1000/-home-ultron-worktrees-pp-tests/aae4c497-e5ff-4a6e-8f3c-e29317b68181/scratchpad/acceptance/nine_baseline/R    355ab4c82 (detached HEAD)
+/tmp/claude-1000/-home-ultron-worktrees-pp-tests/aae4c497-e5ff-4a6e-8f3c-e29317b68181/scratchpad/acceptance/nine_baseline3/B   bb064b140 (detached HEAD)
+/tmp/claude-1000/-home-ultron-worktrees-pp-tests/aae4c497-e5ff-4a6e-8f3c-e29317b68181/scratchpad/acceptance/nine_baseline3/R   355ab4c82 (detached HEAD)
+/tmp/claude-1000/-home-ultron-worktrees-pp-tests/aae4c497-e5ff-4a6e-8f3c-e29317b68181/scratchpad/acceptance/nov11_preview/R    555aae2e0 (detached HEAD)
+/tmp/claude-1000/-home-ultron-worktrees-pp-tests/aae4c497-e5ff-4a6e-8f3c-e29317b68181/scratchpad/acceptance/nov11_preview_b/R  f9992cfc4 (detached HEAD)
+/tmp/claude-1000/-home-ultron-worktrees-pp-tests/aae4c497-e5ff-4a6e-8f3c-e29317b68181/scratchpad/acceptance/replay_e611/R      2c50bad75 (detached HEAD)
+/tmp/claude-1000/-home-ultron-worktrees-pp-tests/aae4c497-e5ff-4a6e-8f3c-e29317b68181/scratchpad/acceptance/run_r56df/B        bb064b140 (detached HEAD)
+/tmp/claude-1000/-home-ultron-worktrees-pp-tests/aae4c497-e5ff-4a6e-8f3c-e29317b68181/scratchpad/acceptance/run_r56df/R        2c50bad75 (detached HEAD)
+/tmp/claude-1000/-home-ultron-worktrees-pp-tests/aae4c497-e5ff-4a6e-8f3c-e29317b68181/scratchpad/rel24                         0e840cf2c (detached HEAD)
+/tmp/claude-1000/-home-ultron-worktrees-pp-tests/aae4c497-e5ff-4a6e-8f3c-e29317b68181/scratchpad/sel24                         b8b409c0d (detached HEAD)

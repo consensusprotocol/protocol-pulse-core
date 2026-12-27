@@ -1,0 +1,19 @@
+{
+ "url": "http://127.0.0.1:5078/D/",
+ "viewport": "desktop_xl",
+ "contrast": {
+  "elements_with_text": 190,
+  "measured": 187,
+  "unmeasured": 3,
+  "fail": 0,
+  "failures": [],
+  "min_p05": 5.89,
+  "rule": "pass if the 5th-percentile ratio over the background pixels behind the glyphs meets AA"
+ },
+ "focus": {
+  "tab_stops": 51,
+  "visible": 51,
+  "not_visible": 0,
+  "failures": []
+ }
+}

@@ -1,0 +1,891 @@
+{
+ "schema": "pp-evidence-manifest/1",
+ "generated_at_et": "2026-11-24 18:08:36 EST",
+ "tool": "tools/capture.py@daae26a41",
+ "entries": [
+  {
+   "path": "screenshots/D/mobile_viewport.png",
+   "bytes": 421341,
+   "pixels": [
+    1170,
+    2532
+   ],
+   "sha256": "0f40a565a2ccc29043f211e59eb1b49cdb54a58518b6347ba64d1336adb4adc4",
+   "kind": "viewport",
+   "run": "mobile",
+   "url": "http://127.0.0.1:5078/D/",
+   "viewport": "mobile",
+   "dpr": 3,
+   "throttle": null,
+   "captured_at_et": "2026-11-24 18:00:36 EST",
+   "metrics": "screenshots/D/metrics.json"
+  },
+  {
+   "path": "screenshots/D/mobile_full.png",
+   "bytes": 2225344,
+   "pixels": [
+    1170,
+    13374
+   ],
+   "sha256": "13ebce18ad1494e53ab4a53fde3118881b9c15048f4227965236b8544d91217e",
+   "kind": "full",
+   "run": "mobile",
+   "url": "http://127.0.0.1:5078/D/",
+   "viewport": "mobile",
+   "dpr": 3,
+   "throttle": null,
+   "captured_at_et": "2026-11-24 18:00:36 EST",
+   "metrics": "screenshots/D/metrics.json"
+  },
+  {
+   "path": "screenshots/D/se_viewport.png",
+   "bytes": 168865,
+   "pixels": [
+    750,
+    1334
+   ],
+   "sha256": "ea2643f58b3f8272c67b74485ce546a4a59549a595cfdbca4e3e6e72c1642bf3",
+   "kind": "viewport",
+   "run": "se",
+   "url": "http://127.0.0.1:5078/D/",
+   "viewport": "se",
+   "dpr": 2,
+   "throttle": null,
+   "captured_at_et": "2026-11-24 18:00:47 EST",
+   "metrics": "screenshots/D/metrics.json"
+  },
+  {
+   "path": "screenshots/D/se_full.png",
+   "bytes": 1268324,
+   "pixels": [
+    750,
+    9138
+   ],
+   "sha256": "64483f67406ed7953f5ba0eb778af2c17f8f6b98c471677c0e381fc44021648e",
+   "kind": "full",
+   "run": "se",
+   "url": "http://127.0.0.1:5078/D/",
+   "viewport": "se",
+   "dpr": 2,
+   "throttle": null,
+   "captured_at_et": "2026-11-24 18:00:47 EST",
+   "metrics": "screenshots/D/metrics.json"
+  },
+  {
+   "path": "screenshots/D/ipad_viewport.png",
+   "bytes": 438645,
+   "pixels": [
+    1640,
+    2360
+   ],
+   "sha256": "9a7f08fc994b319e21a232af3468aed0c14838f0d4fb82064296ea0b7b0d4809",
+   "kind": "viewport",
+   "run": "ipad",
+   "url": "http://127.0.0.1:5078/D/",
+   "viewport": "ipad",
+   "dpr": 2,
+   "throttle": null,
+   "captured_at_et": "2026-11-24 18:01:02 EST",
+   "metrics": "screenshots/D/metrics.json"
+  },
+  {
+   "path": "screenshots/D/ipad_full.png",
+   "bytes": 2435957,
+   "pixels": [
+    1640,
+    9894
+   ],
+   "sha256": "7ca03c5d8f6da7b9e8e3e0dde4923fc5c33c8bdb00e614c1d1d3b4d4aff91c71",
+   "kind": "full",
+   "run": "ipad",
+   "url": "http://127.0.0.1:5078/D/",
+   "viewport": "ipad",
+   "dpr": 2,
+   "throttle": null,
+   "captured_at_et": "2026-11-24 18:01:02 EST",
+   "metrics": "screenshots/D/metrics.json"
+  },
+  {
+   "path": "screenshots/D/desktop_viewport.png",
+   "bytes": 216880,
+   "pixels": [
+    1440,
+    900
+   ],
+   "sha256": "dbc833db6cfe8c0335bfc0e2e655fbf455cf8629076961dc401755e9883d45e5",
+   "kind": "viewport",
+   "run": "desktop",
+   "url": "http://127.0.0.1:5078/D/",
+   "viewport": "desktop",
+   "dpr": 1,
+   "throttle": null,
+   "captured_at_et": "2026-11-24 18:01:13 EST",
+   "metrics": "screenshots/D/metrics.json"
+  },
+  {
+   "path": "screenshots/D/desktop_full.png",
+   "bytes": 1071631,
+   "pixels": [
+    1440,
+    3615
+   ],
+   "sha256": "cc61f1b37a9588f8aefb0c3d44fc6de0e358f1dd31071b9613d46e996b02c464",
+   "kind": "full",
+   "run": "desktop",
+   "url": "http://127.0.0.1:5078/D/",
+   "viewport": "desktop",
+   "dpr": 1,
+   "throttle": null,
+   "captured_at_et": "2026-11-24 18:01:13 EST",
+   "metrics": "screenshots/D/metrics.json"
+  },
+  {
+   "path": "screenshots/D/desktop_xl_viewport.png",
+   "bytes": 300255,
+   "pixels": [
+    1920,
+    1080
+   ],
+   "sha256": "1429c41ef1393bcf39ead1238482f944bc1d35e54948ddbbe574217f846396f9",
+   "kind": "viewport",
+   "run": "desktop_xl",
+   "url": "http://127.0.0.1:5078/D/",
+   "viewport": "desktop_xl",
+   "dpr": 1,
+   "throttle": null,
+   "captured_at_et": "2026-11-24 18:01:24 EST",
+   "metrics": "screenshots/D/metrics.json"
+  },
+  {
+   "path": "screenshots/D/desktop_xl_full.png",
+   "bytes": 1093897,
+   "pixels": [
+    1920,
+    3615
+   ],
+   "sha256": "a34bd69c8f34a8a81ed583ddafa1062708c7491a0988b61025e1e4c37554bd97",
+   "kind": "full",
+   "run": "desktop_xl",
+   "url": "http://127.0.0.1:5078/D/",
+   "viewport": "desktop_xl",
+   "dpr": 1,
+   "throttle": null,
+   "captured_at_et": "2026-11-24 18:01:24 EST",
+   "metrics": "screenshots/D/metrics.json"
+  },
+  {
+   "path": "screenshots/D/mobile_4g_viewport.png",
+   "bytes": 421475,
+   "pixels": [
+    1170,
+    2532
+   ],
+   "sha256": "73b91f60e516fed3b3aff92bdb112ff2bbc4843afe2a5d029f7dfacd03d21f10",
+   "kind": "viewport",
+   "run": "mobile_4g",
+   "url": "http://127.0.0.1:5078/D/",
+   "viewport": "mobile",
+   "dpr": 3,
+   "throttle": "4g",
+   "captured_at_et": "2026-11-24 18:01:43 EST",
+   "metrics": "screenshots/D/metrics.json"
+  },
+  {
+   "path": "screenshots/D/mobile_4g_full.png",
+   "bytes": 2227094,
+   "pixels": [
+    1170,
+    13374
+   ],
+   "sha256": "85cd2cd88b16756de72233890d177287e9dcbd82cf3797d976cbab382f392147",
+   "kind": "full",
+   "run": "mobile_4g",
+   "url": "http://127.0.0.1:5078/D/",
+   "viewport": "mobile",
+   "dpr": 3,
+   "throttle": "4g",
+   "captured_at_et": "2026-11-24 18:01:43 EST",
+   "metrics": "screenshots/D/metrics.json"
+  },
+  {
+   "path": "screenshots/states/D_all_unavailable/mobile_viewport.png",
+   "bytes": 417774,
+   "pixels": [
+    1170,
+    2532
+   ],
+   "sha256": "3b4fb8003a3702c62544cab5dd41abc1187bc2a272c00db390dadf56011a6605",
+   "kind": "viewport",
+   "run": "mobile",
+   "url": "http://127.0.0.1:5078/D/?demo=unavailable",
+   "viewport": "mobile",
+   "dpr": 3,
+   "throttle": null,
+   "captured_at_et": "2026-11-24 18:03:54 EST",
+   "metrics": "screenshots/states/D_all_unavailable/metrics.json"
+  },
+  {
+   "path": "screenshots/states/D_all_unavailable/mobile_full.png",
+   "bytes": 2137109,
+   "pixels": [
+    1170,
+    12831
+   ],
+   "sha256": "6bb321be185f531e15d1aa79c32285a93692824fddc5198afc4f49f7e6c02696",
+   "kind": "full",
+   "run": "mobile",
+   "url": "http://127.0.0.1:5078/D/?demo=unavailable",
+   "viewport": "mobile",
+   "dpr": 3,
+   "throttle": null,
+   "captured_at_et": "2026-11-24 18:03:54 EST",
+   "metrics": "screenshots/states/D_all_unavailable/metrics.json"
+  },
+  {
+   "path": "screenshots/states/D_all_unavailable/desktop_viewport.png",
+   "bytes": 216904,
+   "pixels": [
+    1440,
+    900
+   ],
+   "sha256": "76dcad44f7f21dca86483ba9c84724b33ed8cb51862d50e764a3043f897bc077",
+   "kind": "viewport",
+   "run": "desktop",
+   "url": "http://127.0.0.1:5078/D/?demo=unavailable",
+   "viewport": "desktop",
+   "dpr": 1,
+   "throttle": null,
+   "captured_at_et": "2026-11-24 18:04:04 EST",
+   "metrics": "screenshots/states/D_all_unavailable/metrics.json"
+  },
+  {
+   "path": "screenshots/states/D_all_unavailable/desktop_full.png",
+   "bytes": 1047246,
+   "pixels": [
+    1440,
+    3544
+   ],
+   "sha256": "648f47019518c9c31688c67464d77a3d49f809d9cd1dcc28411fa24834f3ee8d",
+   "kind": "full",
+   "run": "desktop",
+   "url": "http://127.0.0.1:5078/D/?demo=unavailable",
+   "viewport": "desktop",
+   "dpr": 1,
+   "throttle": null,
+   "captured_at_et": "2026-11-24 18:04:04 EST",
+   "metrics": "screenshots/states/D_all_unavailable/metrics.json"
+  },
+  {
+   "path": "screenshots/states/D_authorized_fresh/mobile_viewport.png",
+   "bytes": 425590,
+   "pixels": [
+    1170,
+    2532
+   ],
+   "sha256": "555d470c2376dc3c244de946b3a4941b6aa4d44c45c244fdc3dcdd7ec4d05ded",
+   "kind": "viewport",
+   "run": "mobile",
+   "url": "http://127.0.0.1:5078/D/?pulse=approved",
+   "viewport": "mobile",
+   "dpr": 3,
+   "throttle": null,
+   "captured_at_et": "2026-11-24 18:02:29 EST",
+   "metrics": "screenshots/states/D_authorized_fresh/metrics.json"
+  },
+  {
+   "path": "screenshots/states/D_authorized_fresh/mobile_full.png",
+   "bytes": 2228497,
+   "pixels": [
+    1170,
+    13374
+   ],
+   "sha256": "bac21e716330308659c21646eefdf27e018c1c73224127d74d04386f4f3bed47",
+   "kind": "full",
+   "run": "mobile",
+   "url": "http://127.0.0.1:5078/D/?pulse=approved",
+   "viewport": "mobile",
+   "dpr": 3,
+   "throttle": null,
+   "captured_at_et": "2026-11-24 18:02:29 EST",
+   "metrics": "screenshots/states/D_authorized_fresh/metrics.json"
+  },
+  {
+   "path": "screenshots/states/D_authorized_fresh/desktop_viewport.png",
+   "bytes": 225506,
+   "pixels": [
+    1440,
+    900
+   ],
+   "sha256": "9403a66dd256a087442411631f6bee8d73a691c8dcdfd51a03a15b3589359d88",
+   "kind": "viewport",
+   "run": "desktop",
+   "url": "http://127.0.0.1:5078/D/?pulse=approved",
+   "viewport": "desktop",
+   "dpr": 1,
+   "throttle": null,
+   "captured_at_et": "2026-11-24 18:02:40 EST",
+   "metrics": "screenshots/states/D_authorized_fresh/metrics.json"
+  },
+  {
+   "path": "screenshots/states/D_authorized_fresh/desktop_full.png",
+   "bytes": 1079064,
+   "pixels": [
+    1440,
+    3615
+   ],
+   "sha256": "1ba6c00976aa945ee9561a48011b68282f51a9e3e1392ffbb059efd18ced2bf5",
+   "kind": "full",
+   "run": "desktop",
+   "url": "http://127.0.0.1:5078/D/?pulse=approved",
+   "viewport": "desktop",
+   "dpr": 1,
+   "throttle": null,
+   "captured_at_et": "2026-11-24 18:02:40 EST",
+   "metrics": "screenshots/states/D_authorized_fresh/metrics.json"
+  },
+  {
+   "path": "screenshots/states/D_eligibility/mobile_viewport.png",
+   "bytes": 421462,
+   "pixels": [
+    1170,
+    2532
+   ],
+   "sha256": "62a0ab66a1037bdf620646c6f8c4d5690fed0c176ad348edc01adc0620edb503",
+   "kind": "viewport",
+   "run": "mobile",
+   "url": "http://127.0.0.1:5078/D/?qa=eligibility",
+   "viewport": "mobile",
+   "dpr": 3,
+   "throttle": null,
+   "captured_at_et": "2026-11-24 18:06:12 EST",
+   "metrics": "screenshots/states/D_eligibility/metrics.json"
+  },
+  {
+   "path": "screenshots/states/D_eligibility/mobile_full.png",
+   "bytes": 562493,
+   "pixels": [
+    390,
+    6696
+   ],
+   "sha256": "f6593263bdc298eb0675cfefacc4cf97a0045ad0ebe84e0626ae6509ace663e3",
+   "kind": "full",
+   "run": "mobile",
+   "url": "http://127.0.0.1:5078/D/?qa=eligibility",
+   "viewport": "mobile",
+   "dpr": 3,
+   "throttle": null,
+   "captured_at_et": "2026-11-24 18:06:12 EST",
+   "metrics": "screenshots/states/D_eligibility/metrics.json"
+  },
+  {
+   "path": "screenshots/states/D_eligibility/desktop_viewport.png",
+   "bytes": 220041,
+   "pixels": [
+    1440,
+    900
+   ],
+   "sha256": "8ec1bd9256d64829e44b00934a3816adaf6a596f05dde376495dc3249e2eec42",
+   "kind": "viewport",
+   "run": "desktop",
+   "url": "http://127.0.0.1:5078/D/?qa=eligibility",
+   "viewport": "desktop",
+   "dpr": 1,
+   "throttle": null,
+   "captured_at_et": "2026-11-24 18:06:22 EST",
+   "metrics": "screenshots/states/D_eligibility/metrics.json"
+  },
+  {
+   "path": "screenshots/states/D_eligibility/desktop_full.png",
+   "bytes": 1208060,
+   "pixels": [
+    1440,
+    4570
+   ],
+   "sha256": "6c40fbf7e9069f4fd147ebd2df7d58c1bbb6ad5ec586c92b502b9121e80b037e",
+   "kind": "full",
+   "run": "desktop",
+   "url": "http://127.0.0.1:5078/D/?qa=eligibility",
+   "viewport": "desktop",
+   "dpr": 1,
+   "throttle": null,
+   "captured_at_et": "2026-11-24 18:06:22 EST",
+   "metrics": "screenshots/states/D_eligibility/metrics.json"
+  },
+  {
+   "path": "screenshots/states/D_gates_diagnostics/mobile_viewport.png",
+   "bytes": 422001,
+   "pixels": [
+    1170,
+    2532
+   ],
+   "sha256": "5df14ed25cd1274e2352b5c34217fbc10818780f7ad03251a8e591c73462d2c7",
+   "kind": "viewport",
+   "run": "mobile",
+   "url": "http://127.0.0.1:5078/D/?qa=gates",
+   "viewport": "mobile",
+   "dpr": 3,
+   "throttle": null,
+   "captured_at_et": "2026-11-24 18:05:19 EST",
+   "metrics": "screenshots/states/D_gates_diagnostics/metrics.json"
+  },
+  {
+   "path": "screenshots/states/D_gates_diagnostics/mobile_full.png",
+   "bytes": 2290368,
+   "pixels": [
+    1170,
+    14295
+   ],
+   "sha256": "66813c1af673bb022d1f5f204e37d693ddcb03c5a86a0d97c73c4712dcf0568f",
+   "kind": "full",
+   "run": "mobile",
+   "url": "http://127.0.0.1:5078/D/?qa=gates",
+   "viewport": "mobile",
+   "dpr": 3,
+   "throttle": null,
+   "captured_at_et": "2026-11-24 18:05:19 EST",
+   "metrics": "screenshots/states/D_gates_diagnostics/metrics.json"
+  },
+  {
+   "path": "screenshots/states/D_gates_diagnostics/desktop_viewport.png",
+   "bytes": 219526,
+   "pixels": [
+    1440,
+    900
+   ],
+   "sha256": "dd66ecdc82d69974f86bd5a7cbef32aa5c3b30968fb3d2632524ebfaba98cce3",
+   "kind": "viewport",
+   "run": "desktop",
+   "url": "http://127.0.0.1:5078/D/?qa=gates",
+   "viewport": "desktop",
+   "dpr": 1,
+   "throttle": null,
+   "captured_at_et": "2026-11-24 18:05:29 EST",
+   "metrics": "screenshots/states/D_gates_diagnostics/metrics.json"
+  },
+  {
+   "path": "screenshots/states/D_gates_diagnostics/desktop_full.png",
+   "bytes": 1094718,
+   "pixels": [
+    1440,
+    3868
+   ],
+   "sha256": "ac8895a80348ec2fc340666d7485f79321788191787bbe7f55a5c39601b39d92",
+   "kind": "full",
+   "run": "desktop",
+   "url": "http://127.0.0.1:5078/D/?qa=gates",
+   "viewport": "desktop",
+   "dpr": 1,
+   "throttle": null,
+   "captured_at_et": "2026-11-24 18:05:29 EST",
+   "metrics": "screenshots/states/D_gates_diagnostics/metrics.json"
+  },
+  {
+   "path": "screenshots/states/D_mixed_data/mobile_viewport.png",
+   "bytes": 421705,
+   "pixels": [
+    1170,
+    2532
+   ],
+   "sha256": "53c74988eef29f5dde5475577af36de1e7db0db8ac57e700ca3f91ee9fe72f5f",
+   "kind": "viewport",
+   "run": "mobile",
+   "url": "http://127.0.0.1:5078/D/?demo=mixed",
+   "viewport": "mobile",
+   "dpr": 3,
+   "throttle": null,
+   "captured_at_et": "2026-11-24 18:04:21 EST",
+   "metrics": "screenshots/states/D_mixed_data/metrics.json"
+  },
+  {
+   "path": "screenshots/states/D_mixed_data/mobile_full.png",
+   "bytes": 2191021,
+   "pixels": [
+    1170,
+    13191
+   ],
+   "sha256": "f34e50f7c001f54db68947d35afb3e1c801ce0ad6b46c0f978ac7d401b75f583",
+   "kind": "full",
+   "run": "mobile",
+   "url": "http://127.0.0.1:5078/D/?demo=mixed",
+   "viewport": "mobile",
+   "dpr": 3,
+   "throttle": null,
+   "captured_at_et": "2026-11-24 18:04:21 EST",
+   "metrics": "screenshots/states/D_mixed_data/metrics.json"
+  },
+  {
+   "path": "screenshots/states/D_mixed_data/desktop_viewport.png",
+   "bytes": 219840,
+   "pixels": [
+    1440,
+    900
+   ],
+   "sha256": "54bba1119d19ed0ff94a584341e90f4844aa7ebc64186cc6f810b1ef5eab539a",
+   "kind": "viewport",
+   "run": "desktop",
+   "url": "http://127.0.0.1:5078/D/?demo=mixed",
+   "viewport": "desktop",
+   "dpr": 1,
+   "throttle": null,
+   "captured_at_et": "2026-11-24 18:04:32 EST",
+   "metrics": "screenshots/states/D_mixed_data/metrics.json"
+  },
+  {
+   "path": "screenshots/states/D_mixed_data/desktop_full.png",
+   "bytes": 1064028,
+   "pixels": [
+    1440,
+    3549
+   ],
+   "sha256": "260e4e21b4869ba21beea4da524e083166af8323bec91105e59bed89eb82a9dc",
+   "kind": "full",
+   "run": "desktop",
+   "url": "http://127.0.0.1:5078/D/?demo=mixed",
+   "viewport": "desktop",
+   "dpr": 1,
+   "throttle": null,
+   "captured_at_et": "2026-11-24 18:04:32 EST",
+   "metrics": "screenshots/states/D_mixed_data/metrics.json"
+  },
+  {
+   "path": "screenshots/states/D_no_episode/mobile_viewport.png",
+   "bytes": 422616,
+   "pixels": [
+    1170,
+    2532
+   ],
+   "sha256": "64024419101d7fa796623a476c0c2759eacde31f83d2e9093e0a86a0ad97da9a",
+   "kind": "viewport",
+   "run": "mobile",
+   "url": "http://127.0.0.1:5078/D/?pulse=absent",
+   "viewport": "mobile",
+   "dpr": 3,
+   "throttle": null,
+   "captured_at_et": "2026-11-24 18:02:01 EST",
+   "metrics": "screenshots/states/D_no_episode/metrics.json"
+  },
+  {
+   "path": "screenshots/states/D_no_episode/mobile_full.png",
+   "bytes": 2226508,
+   "pixels": [
+    1170,
+    13374
+   ],
+   "sha256": "b03b7031bf778104c6b5ca3c97fb39ff2dd96681a06df8b6d8c28fd1bc143579",
+   "kind": "full",
+   "run": "mobile",
+   "url": "http://127.0.0.1:5078/D/?pulse=absent",
+   "viewport": "mobile",
+   "dpr": 3,
+   "throttle": null,
+   "captured_at_et": "2026-11-24 18:02:01 EST",
+   "metrics": "screenshots/states/D_no_episode/metrics.json"
+  },
+  {
+   "path": "screenshots/states/D_no_episode/desktop_viewport.png",
+   "bytes": 219587,
+   "pixels": [
+    1440,
+    900
+   ],
+   "sha256": "ee0d4264fcc7a4fdd933e5ba57234b934b4c8324069c699b70a1464300070df6",
+   "kind": "viewport",
+   "run": "desktop",
+   "url": "http://127.0.0.1:5078/D/?pulse=absent",
+   "viewport": "desktop",
+   "dpr": 1,
+   "throttle": null,
+   "captured_at_et": "2026-11-24 18:02:11 EST",
+   "metrics": "screenshots/states/D_no_episode/metrics.json"
+  },
+  {
+   "path": "screenshots/states/D_no_episode/desktop_full.png",
+   "bytes": 1073254,
+   "pixels": [
+    1440,
+    3615
+   ],
+   "sha256": "86b6ac06df037e5b235fce47de365d6f7c42069090d4f0ac0f1a217d052de647",
+   "kind": "full",
+   "run": "desktop",
+   "url": "http://127.0.0.1:5078/D/?pulse=absent",
+   "viewport": "desktop",
+   "dpr": 1,
+   "throttle": null,
+   "captured_at_et": "2026-11-24 18:02:11 EST",
+   "metrics": "screenshots/states/D_no_episode/metrics.json"
+  },
+  {
+   "path": "screenshots/states/D_old_episode/mobile_viewport.png",
+   "bytes": 428849,
+   "pixels": [
+    1170,
+    2532
+   ],
+   "sha256": "88ea0a969b3a0c4bcd1307fbc666612eb5a5023db4a48490993a453ab38991c5",
+   "kind": "viewport",
+   "run": "mobile",
+   "url": "http://127.0.0.1:5078/D/?pulse=old",
+   "viewport": "mobile",
+   "dpr": 3,
+   "throttle": null,
+   "captured_at_et": "2026-11-24 18:03:26 EST",
+   "metrics": "screenshots/states/D_old_episode/metrics.json"
+  },
+  {
+   "path": "screenshots/states/D_old_episode/mobile_full.png",
+   "bytes": 2228276,
+   "pixels": [
+    1170,
+    13374
+   ],
+   "sha256": "b3f24b8536811a890af2e473dacdf088493f32d2edf97ed0ddc8ab9288c731dc",
+   "kind": "full",
+   "run": "mobile",
+   "url": "http://127.0.0.1:5078/D/?pulse=old",
+   "viewport": "mobile",
+   "dpr": 3,
+   "throttle": null,
+   "captured_at_et": "2026-11-24 18:03:26 EST",
+   "metrics": "screenshots/states/D_old_episode/metrics.json"
+  },
+  {
+   "path": "screenshots/states/D_old_episode/desktop_viewport.png",
+   "bytes": 225808,
+   "pixels": [
+    1440,
+    900
+   ],
+   "sha256": "ffa5019e105668d5b120f72b1b346ed1a8fbe6305fc4d035e8ef0a7866532b85",
+   "kind": "viewport",
+   "run": "desktop",
+   "url": "http://127.0.0.1:5078/D/?pulse=old",
+   "viewport": "desktop",
+   "dpr": 1,
+   "throttle": null,
+   "captured_at_et": "2026-11-24 18:03:37 EST",
+   "metrics": "screenshots/states/D_old_episode/metrics.json"
+  },
+  {
+   "path": "screenshots/states/D_old_episode/desktop_full.png",
+   "bytes": 1078976,
+   "pixels": [
+    1440,
+    3615
+   ],
+   "sha256": "74ad583b12f2190aee56a62aa8d342233b649dd502ab64b2ef1d0b2fc3b22deb",
+   "kind": "full",
+   "run": "desktop",
+   "url": "http://127.0.0.1:5078/D/?pulse=old",
+   "viewport": "desktop",
+   "dpr": 1,
+   "throttle": null,
+   "captured_at_et": "2026-11-24 18:03:37 EST",
+   "metrics": "screenshots/states/D_old_episode/metrics.json"
+  },
+  {
+   "path": "screenshots/states/D_stale_episode/mobile_viewport.png",
+   "bytes": 428999,
+   "pixels": [
+    1170,
+    2532
+   ],
+   "sha256": "900666ae85ca28558092ff599d5f68ec1d90e276ee1ae333a9112039f22bf2fd",
+   "kind": "viewport",
+   "run": "mobile",
+   "url": "http://127.0.0.1:5078/D/?pulse=stale",
+   "viewport": "mobile",
+   "dpr": 3,
+   "throttle": null,
+   "captured_at_et": "2026-11-24 18:02:58 EST",
+   "metrics": "screenshots/states/D_stale_episode/metrics.json"
+  },
+  {
+   "path": "screenshots/states/D_stale_episode/mobile_full.png",
+   "bytes": 2230805,
+   "pixels": [
+    1170,
+    13374
+   ],
+   "sha256": "eceb9fd5a2e7015af6e07a35f0e5fb20cf2a8ef9b91ab376661e24a54ba80bfb",
+   "kind": "full",
+   "run": "mobile",
+   "url": "http://127.0.0.1:5078/D/?pulse=stale",
+   "viewport": "mobile",
+   "dpr": 3,
+   "throttle": null,
+   "captured_at_et": "2026-11-24 18:02:58 EST",
+   "metrics": "screenshots/states/D_stale_episode/metrics.json"
+  },
+  {
+   "path": "screenshots/states/D_stale_episode/desktop_viewport.png",
+   "bytes": 225872,
+   "pixels": [
+    1440,
+    900
+   ],
+   "sha256": "9bc03cee8c6ed54b7914fd7f956b5498b6f816440e8079852c301bcf93965c47",
+   "kind": "viewport",
+   "run": "desktop",
+   "url": "http://127.0.0.1:5078/D/?pulse=stale",
+   "viewport": "desktop",
+   "dpr": 1,
+   "throttle": null,
+   "captured_at_et": "2026-11-24 18:03:08 EST",
+   "metrics": "screenshots/states/D_stale_episode/metrics.json"
+  },
+  {
+   "path": "screenshots/states/D_stale_episode/desktop_full.png",
+   "bytes": 1079587,
+   "pixels": [
+    1440,
+    3615
+   ],
+   "sha256": "62200a51f44d6d159bc96ec9fe3256de9ed6bc0e023ff98aff1456867ac4b2f4",
+   "kind": "full",
+   "run": "desktop",
+   "url": "http://127.0.0.1:5078/D/?pulse=stale",
+   "viewport": "desktop",
+   "dpr": 1,
+   "throttle": null,
+   "captured_at_et": "2026-11-24 18:03:08 EST",
+   "metrics": "screenshots/states/D_stale_episode/metrics.json"
+  },
+  {
+   "path": "screenshots/states/D_sywh_populated/mobile_viewport.png",
+   "bytes": 388327,
+   "pixels": [
+    1170,
+    2532
+   ],
+   "sha256": "6ea7d9b7acdb95cb985938f928e38049c405ccbeca70315fdb29e3c355453fb4",
+   "kind": "viewport",
+   "run": "mobile",
+   "url": "http://127.0.0.1:5078/D/?demo=returning",
+   "viewport": "mobile",
+   "dpr": 3,
+   "throttle": null,
+   "captured_at_et": "2026-11-24 18:04:49 EST",
+   "metrics": "screenshots/states/D_sywh_populated/metrics.json"
+  },
+  {
+   "path": "screenshots/states/D_sywh_populated/mobile_full.png",
+   "bytes": 2299761,
+   "pixels": [
+    1170,
+    13671
+   ],
+   "sha256": "b66524464ab7510cdd01871ef27d5f286adf355a50e2b7f3d5d1ea1ac0715a00",
+   "kind": "full",
+   "run": "mobile",
+   "url": "http://127.0.0.1:5078/D/?demo=returning",
+   "viewport": "mobile",
+   "dpr": 3,
+   "throttle": null,
+   "captured_at_et": "2026-11-24 18:04:49 EST",
+   "metrics": "screenshots/states/D_sywh_populated/metrics.json"
+  },
+  {
+   "path": "screenshots/states/D_sywh_populated/desktop_viewport.png",
+   "bytes": 226579,
+   "pixels": [
+    1440,
+    900
+   ],
+   "sha256": "7586e730ea9728014b7fc9c4e9cd02dd3d0d8a71b33e93482ebdd47c34de1407",
+   "kind": "viewport",
+   "run": "desktop",
+   "url": "http://127.0.0.1:5078/D/?demo=returning",
+   "viewport": "desktop",
+   "dpr": 1,
+   "throttle": null,
+   "captured_at_et": "2026-11-24 18:05:00 EST",
+   "metrics": "screenshots/states/D_sywh_populated/metrics.json"
+  },
+  {
+   "path": "screenshots/states/D_sywh_populated/desktop_full.png",
+   "bytes": 1079710,
+   "pixels": [
+    1440,
+    3615
+   ],
+   "sha256": "e956cfe4a855fa6fd04a4a17d096d977067e42c1cfd28cf8669b73b556723cab",
+   "kind": "full",
+   "run": "desktop",
+   "url": "http://127.0.0.1:5078/D/?demo=returning",
+   "viewport": "desktop",
+   "dpr": 1,
+   "throttle": null,
+   "captured_at_et": "2026-11-24 18:05:00 EST",
+   "metrics": "screenshots/states/D_sywh_populated/metrics.json"
+  },
+  {
+   "path": "screenshots/states/D_verified_fixture/mobile_viewport.png",
+   "bytes": 301948,
+   "pixels": [
+    1170,
+    2532
+   ],
+   "sha256": "b30a3066bd1bab7a529932ea1ad2fc775d7a9c324a2cb7ad9ff7a109025093ed",
+   "kind": "viewport",
+   "run": "mobile",
+   "url": "http://127.0.0.1:5078/D/?verify=fixture",
+   "viewport": "mobile",
+   "dpr": 3,
+   "throttle": null,
+   "captured_at_et": "2026-11-24 18:05:47 EST",
+   "metrics": "screenshots/states/D_verified_fixture/metrics.json"
+  },
+  {
+   "path": "screenshots/states/D_verified_fixture/mobile_full.png",
+   "bytes": 2340038,
+   "pixels": [
+    1170,
+    15060
+   ],
+   "sha256": "3e5ca5232486a1748f50f6e50df25828c690912c117b59e285632e7982f6fee2",
+   "kind": "full",
+   "run": "mobile",
+   "url": "http://127.0.0.1:5078/D/?verify=fixture",
+   "viewport": "mobile",
+   "dpr": 3,
+   "throttle": null,
+   "captured_at_et": "2026-11-24 18:05:47 EST",
+   "metrics": "screenshots/states/D_verified_fixture/metrics.json"
+  },
+  {
+   "path": "screenshots/states/D_verified_fixture/desktop_viewport.png",
+   "bytes": 160092,
+   "pixels": [
+    1440,
+    900
+   ],
+   "sha256": "e1afd3a47fcd3e304dc17ada19d337f9af118fe78ba54ae15a9ecc945bfecea8",
+   "kind": "viewport",
+   "run": "desktop",
+   "url": "http://127.0.0.1:5078/D/?verify=fixture",
+   "viewport": "desktop",
+   "dpr": 1,
+   "throttle": null,
+   "captured_at_et": "2026-11-24 18:05:58 EST",
+   "metrics": "screenshots/states/D_verified_fixture/metrics.json"
+  },
+  {
+   "path": "screenshots/states/D_verified_fixture/desktop_full.png",
+   "bytes": 1018524,
+   "pixels": [
+    1440,
+    3428
+   ],
+   "sha256": "01c25c4775b75e806d1e9ed6c12e18661e752f6f38bc0267122362f8fb48009f",
+   "kind": "full",
+   "run": "desktop",
+   "url": "http://127.0.0.1:5078/D/?verify=fixture",
+   "viewport": "desktop",
+   "dpr": 1,
+   "throttle": null,
+   "captured_at_et": "2026-11-24 18:05:58 EST",
+   "metrics": "screenshots/states/D_verified_fixture/metrics.json"
+  }
+ ]
+}
