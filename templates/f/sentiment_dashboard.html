@@ -82,9 +82,9 @@
         <span class="g-eyebrow">Sentiment Score</span>
         {% set score = latest_report[2]|default(50)|int if latest_report else 50 %}
         {% set sentiment = latest_report[1]|default('neutral') if latest_report else 'neutral' %}
-        {% if score >= 65 %}{% set gauge_color = '#89ffb8' %}
-        {% elif score >= 45 %}{% set gauge_color = '#f8c15c' %}
-        {% else %}{% set gauge_color = '#ff8ba0' %}{% endif %}
+        {% if score >= 65 %}{% set gauge_color = '#67D8A0' %}
+        {% elif score >= 45 %}{% set gauge_color = '#F7931A' %}
+        {% else %}{% set gauge_color = '#F8665E' %}{% endif %}
         <div class="gauge-wrap mb-3">
           <svg class="gauge-svg" viewBox="0 0 200 200" aria-label="Sentiment gauge">
             <defs>

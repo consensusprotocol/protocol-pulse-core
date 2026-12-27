@@ -23,7 +23,7 @@ OLD, NEW, CSS = ROOT / 'templates', ROOT / 'templates' / 'f', ROOT / 'static' / 
 GLOBAL_SHEETS = ('pp-main.css', 'pp-style.css', 'pp-coindesk.css', 'pp-fixes.css', 'stealth-alpha.css', 'pp-homepage.css')
 DARK = {'bitcoin_wall.html', 'charts.html', 'commander_onboarding.html', 'intelligence_page.html', 'intelligence_terminal.html', 'live_terminal.html',
         'mining_risk.html', 'nodes.html', 'panopticon.html', 'sentiment_dashboard.html', 'signal_terminal.html', 'charts_embed.html', 'sponsor_dashboard.html',
-        'predictive_hud.html'}
+        'predictive_hud.html', 'sovereign_money.html'}
 
 # ── Colours ──────────────────────────────────────────────────────────────────────────────────────────────────────────
 NAMED = {'white': (255, 255, 255), 'black': (0, 0, 0), 'red': (220, 38, 38), 'orange': (247, 147, 26), 'gold': (247, 147, 26), 'green': (34, 197, 94),
@@ -427,8 +427,20 @@ def headings(s):
     return head + sep + ''.join(parts)
 
 
+def enshell(raw):
+    """A page that was its own <html> document: title, description, styles and body move into the shell's blocks."""
+    if re.search(r'\{%-?\s*extends', raw):
+        return raw
+    head, body = re.search(r'<head[^>]*>(.*?)</head>', raw, re.S)[1], re.search(r'<body[^>]*>(.*)</body>', raw, re.S)[1]
+    title = re.search(r'<title>(.*?)</title>', head, re.S)
+    head = re.sub(r'\s*<title>.*?</title>|\s*<meta\s+(?:charset|name="(?:viewport|theme-color|robots|apple-[^"]*|mobile-[^"]*)")[^>]*>|\s*<link[^>]+rel="(?:icon|shortcut icon|apple-touch-icon|manifest)"[^>]*>',
+                  '', head, flags=re.S)
+    return ('{% extends "base.html" %}\n{% block title %}' + title[1].strip() + '{% endblock %}\n{% block head %}' + head + '\n{% endblock %}\n'
+            '{% block content %}\n' + body.strip() + '\n{% endblock %}\n')
+
+
 def migrate(name):
-    raw = (OLD / name).read_text(encoding='utf-8')
+    raw = enshell((OLD / name).read_text(encoding='utf-8'))
     raw = re.sub(r'\{% block title %\}\s*(\{% block head %\}.*?\{% endblock %\})(.*?)\{% endblock %\}', r'{% block title %}\2{% endblock %}\n\1', raw, flags=re.S)
     table = variables(*re.findall(r'<style[^>]*>(.*?)</style>', raw, re.S), *GLOBALS)
     page = Page(name, table, name in DARK)
@@ -492,6 +504,10 @@ def migrate(name):
         t = re.sub(r'(\s(?:fill|stroke|stop-color|color))="(#[0-9a-fA-F]{3,8}|rgba?\([^"]*\)|white|black|red|orange)"', lambda m: f'{m[1]}="{page.colours(m[2], "fill")}"', t)
         parts[i] = t
     s = show(''.join(parts))
+
+    # colours the passes above cannot see: inside Jinja expressions, and "rgba(220,38,38," + alpha built in scripts
+    s = re.sub(r'\{\{.*?\}\}|\{%.*?%\}', lambda m: COLOR.sub(lambda c: page.paint(parse(c[0]), 'text'), m[0]), s, flags=re.S)
+    s = re.sub(r"rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*,(?=\s*['\"`$])", lambda m: 'rgba(%d,%d,%d,' % CH_HEX[CHANNEL[role(int(m[1]), int(m[2]), int(m[3]))]], s)
 
     s = headings(s)
 

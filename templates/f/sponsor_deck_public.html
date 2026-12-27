@@ -1,14 +1,12 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Protocol Pulse × Bitcoin Boomers — Sponsor Intelligence Brief{% if prospect_company %} for {{ prospect_company }}{% endif %}</title>
-<meta name="description" content="Premium Bitcoin media bundle — Protocol Pulse daily intelligence + The Bitcoin Boomers podcast. Dual-property sponsor brief.">
-<meta name="robots" content="noindex,nofollow">
+{% extends "_legacy.html" %}
+{% block title %}Protocol Pulse × Bitcoin Boomers — Sponsor Intelligence Brief{% if prospect_company %} for {{ prospect_company }}{% endif %}{% endblock %}
+{% block meta_description %}Premium Bitcoin media bundle — Protocol Pulse daily intelligence + The Bitcoin Boomers podcast. Dual-property sponsor brief.{% endblock %}
+{% block og_meta %}
 <meta property="og:title" content="Protocol Pulse × Bitcoin Boomers — Sponsor Brief">
 <meta property="og:description" content="Dual-property Bitcoin media package: 970k+ monthly reach + Boomer/Gen X HNW podcast audience.">
 <meta property="og:type" content="website">
+{% endblock %}
+{% block head %}
 <style>
 :where(.legacy) *{box-sizing:border-box;margin:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .legacy,.legacy{background:var(--bg);color:var(--text);font-family:var(--font);font-size:14px;line-height:1.55}
@@ -109,8 +107,8 @@
 @media print{.legacy,.legacy{background:var(--bg)}:where(.legacy) .deck{padding:28px 34px 40px;max-width:100%;border:none}:where(.legacy) .cta-btns{display:none}:where(.legacy) .cta{page-break-inside:avoid}:where(.legacy) .property,:where(.legacy) .price-card,:where(.legacy) .proof-quote,:where(.legacy) .proof-recent,:where(.legacy) .section{page-break-inside:avoid}:where(.legacy) .cta::after{content:'Book: calendly.com/protocolpulse · partnerships@protocolpulse.io';display:block;margin-top:10px;color:var(--text);font-family:var(--font);font-size:11px;letter-spacing:.1em;position:relative;z-index:1}}
 @media (max-width: 780px){:where(.legacy) .deck{padding:22px 18px 40px}:where(.legacy) .properties{grid-template-columns:1fr}:where(.legacy) .audience-grid{grid-template-columns:repeat(2,1fr)}:where(.legacy) .pricing{grid-template-columns:1fr}:where(.legacy) .price-card.bundle{grid-column:1}:where(.legacy) .proof{grid-template-columns:1fr}:where(.legacy) .deck-title h1{font-size:26px}}
 </style>
-</head>
-<body>
+{% endblock %}
+{% block content %}
 <div class="deck">
   <header class="deck-header">
     <div class="deck-brand">
@@ -315,7 +313,7 @@
         </div>
       </div>
       <div class="proof-recent">
-        <h5>Recent coverage &amp; formats</h5>
+        <h5 aria-level="4">Recent coverage &amp; formats</h5>
         <ul>
           <li><span class="tag">Video</span>Daily Pulse Check intelligence broadcast</li>
           <li><span class="tag">Podcast</span>Boomers weekly long-form with Lepard / Burnett</li>
@@ -347,5 +345,4 @@
     <div class="mono">BRIEF · {{ deck_id or 'PP-SB-2026' }} · {{ issued_date }}</div>
   </footer>
 </div>
-</body>
-</html>
+{% endblock %}

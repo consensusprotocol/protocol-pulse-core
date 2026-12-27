@@ -1,11 +1,7 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-<meta name="theme-color" content="#0A0A0A" />
-<title>Faye — Is it real?</title>
-<meta name="description" content="Point your phone at anything. Find out if it's a scam before you lose everything." />
+{% extends "_legacy.html" %}
+{% block title %}Faye — Is it real?{% endblock %}
+{% block meta_description %}Point your phone at anything. Find out if it's a scam before you lose everything.{% endblock %}
+{% block head %}
 <script src="{{ asset_url('vendor/qrcode.min.js') }}"></script>
 <style>
 :where(.legacy) *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -107,8 +103,9 @@
 :where(.legacy) .karen-quote{margin-top:24px;padding:26px 24px 0;border-top:1px solid var(--line);text-align:center;font-family:var(--font);font-style:italic;font-size:14px;color:var(--text-3);line-height:1.6}
 :where(.legacy) .karen-quote .attr{display:block;margin-top:8px;font-family:var(--font);font-style:normal;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3)}
 </style>
-</head>
-<body>
+{% endblock %}
+{% block content %}
+<h1 class="sr-only">{{ self.title()|replace(" | Protocol Pulse", "")|replace(" - Protocol Pulse", "")|replace(" — Protocol Pulse", "") }}</h1>
 <div class="stage">
   <header>
     <div class="mark">faye<em>.</em></div>
@@ -620,5 +617,4 @@ function copyAddr(){
   }
 }
 </script>
-</body>
-</html>
+{% endblock %}

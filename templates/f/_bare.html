@@ -1,0 +1,27 @@
+{# For pages that must work when the database, the session or the network does not: no user, no scripts, styles inline. #}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{% block title %}{% endblock %} | Protocol Pulse</title><meta name="robots" content="noindex"><meta name="color-scheme" content="dark light">
+<style>
+:root{--bg:#141C18;--text:#F6F3EB;--text-2:#A4B8AD;--line:#717873;--wm-text:#F6F3EB;--wm-accent:#F7931A;--mark:#F7931A;--accent:#F7931A}
+@media (prefers-color-scheme:light){:root{--bg:#F6F3EB;--text:#141C18;--text-2:#475851;--line:#7C857F;--wm-text:#141C18;--wm-accent:#C17003;--mark:#C17003;--accent:#995802}}
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--text);font:400 17px/1.6 Inter,system-ui,-apple-system,'Segoe UI',Arial,sans-serif;padding:20px}
+.home{display:inline-flex;align-items:center;align-self:flex-start;min-height:44px}
+.lockup{display:block;width:180px;height:26px}
+main{flex:1;display:flex;flex-direction:column;justify-content:center;max-width:560px;width:100%;margin:0 auto;padding:40px 0 80px}
+h1{font:600 clamp(28px,5vw,42px)/1.1 'Space Grotesk',Inter,system-ui,Arial,sans-serif;letter-spacing:-.02em}
+p{color:var(--text-2);margin-top:14px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.b{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border:1px solid var(--line);border-radius:10px;color:var(--text);font:600 15px/1 inherit;font-family:inherit;text-decoration:none;background:none;cursor:pointer}
+.b--p{background:#F7931A;border-color:#F7931A;color:#141C18}
+a:focus-visible,button:focus-visible{outline:2px solid var(--wm-accent);outline-offset:3px}
+</style>
+</head>
+<body>
+{% include '_icons.html' %}
+<a class="home" href="/" aria-label="Protocol Pulse home"><svg class="lockup" viewBox="0 0 775 109" aria-hidden="true" focusable="false"><use href="#f-lockup"/></svg></a>
+<main>{% block content %}{% endblock %}</main>
+</body>
+</html>

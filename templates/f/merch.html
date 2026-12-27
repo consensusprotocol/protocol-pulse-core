@@ -255,7 +255,7 @@
                             <div class="rtsa-statement">"{{ statement.statement }}"</div>
                             <div class="rtsa-meta">
                                 <span><i class="ic ic-landmark" aria-hidden="true"></i> FOUNDATIONAL</span>
-                                <span style="color:{{ 'var(--accent-red)' if statement.text_color == '#DC2626' else 'white' }}">
+                                <span style="color:{{ 'var(--accent-red)' if statement.text_color == 'var(--accent)' else 'white' }}">
                                     <i class="ic ic-tshirt" aria-hidden="true"></i> {{ 'Badge' if statement.placement == 'left_chest_badge' else 'Center' }}
                                 </span>
                             </div>
@@ -396,7 +396,7 @@ if (cyberCanvas) {
             }
             // Draw particle with glow
             const gradient = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.size * 3);
-            gradient.addColorStop(0, `rgba(220, 38, 38, ${p.alpha})`);
+            gradient.addColorStop(0, `rgba(247,147,26, ${p.alpha})`);
             gradient.addColorStop(1, 'transparent');
             ctx.beginPath();
             ctx.arc(p.x, p.y, p.size * 3, 0, Math.PI * 2);
@@ -405,7 +405,7 @@ if (cyberCanvas) {
             // Core
             ctx.beginPath();
             ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(255, 100, 100, ${p.alpha * 1.5})`;
+            ctx.fillStyle = `rgba(248,102,94, ${p.alpha * 1.5})`;
             ctx.fill();
         });
     }
@@ -416,7 +416,7 @@ if (cyberCanvas) {
             if (burst.alpha <= 0) return false;
             ctx.beginPath();
             ctx.arc(burst.x, burst.y, burst.radius, 0, Math.PI * 2);
-            ctx.strokeStyle = `rgba(220, 38, 38, ${burst.alpha})`;
+            ctx.strokeStyle = `rgba(247,147,26, ${burst.alpha})`;
             ctx.lineWidth = 2;
             ctx.stroke();
             return true;
@@ -434,7 +434,7 @@ if (cyberCanvas) {
                     ctx.beginPath();
                     ctx.moveTo(particles[i].x, particles[i].y);
                     ctx.lineTo(particles[j].x, particles[j].y);
-                    ctx.strokeStyle = `rgba(220, 38, 38, ${alpha})`;
+                    ctx.strokeStyle = `rgba(247,147,26, ${alpha})`;
                     ctx.lineWidth = 0.5;
                     ctx.stroke();
                 }

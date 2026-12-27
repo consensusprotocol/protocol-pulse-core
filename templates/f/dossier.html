@@ -1,10 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Dossier — Protocol Pulse</title>
-<meta name="description" content="Seven intelligence briefs on the history of money and why Bitcoin wins. A guided briefing for the sovereign mind.">
+{% extends "_legacy.html" %}
+{% block icons %}{{ icon_css('arrow-left broadcast-tower chevron-down external-link-alt folder-open play shield-alt terminal unlock-alt') }}{% endblock %}
+{% block title %}The Dossier — Protocol Pulse{% endblock %}
+{% block meta_description %}Seven intelligence briefs on the history of money and why Bitcoin wins. A guided briefing for the sovereign mind.{% endblock %}
+{% block og_meta %}
 <meta property="og:title" content="The Dossier — Protocol Pulse">
 <meta property="og:description" content="Seven intelligence briefs on the history of money and why Bitcoin wins. A guided briefing for the sovereign mind.">
 <meta property="og:type" content="website">
@@ -13,8 +11,8 @@
 <meta property="og:url" content="https://protocolpulse.io/dossier">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@ProtocolPulse">
-<link rel="canonical" href="https://protocolpulse.io/dossier">
-<link rel="icon" href="/static/images/favicon.ico">
+{% endblock %}
+{% block head %}
 <style>
 :where(.legacy) *,:where(.legacy) *::before,:where(.legacy) *::after{box-sizing:border-box;margin:0;padding:0}
 .legacy{scroll-behavior:smooth}
@@ -117,8 +115,8 @@
 :where(.legacy) .elink:hover{opacity:.8;text-decoration:underline}
 :where(.legacy) #entitySearch:focus{border-color:var(--mark);box-shadow:none}
 </style>
-</head>
-<body>
+{% endblock %}
+{% block content %}
 <div class="hud">
   <a href="/" class="hud-back"><i class="ic ic-arrow-left" aria-hidden="true"></i> Protocol Pulse</a>
   <a href="/" class="hud-logo">PROTOCOL PULSE</a>
@@ -627,5 +625,4 @@ function toggleDD(btn) {
   if (search) search.addEventListener('input', applyFilter);
 })();
 </script>
-</body>
-</html>
+{% endblock %}

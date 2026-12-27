@@ -253,27 +253,27 @@
         <div class="eyebrow">PROPRIETARY INDICES</div>
         <div id="idx-list" style="display:flex;flex-direction:column;gap:2px;margin-top:8px">
           {% set idx_data = [
-            ('MCX', 'Miner Conviction', 0, '#dc2626',
+            ('MCX', 'Miner Conviction', 0, '#F7931A',
              sovereign_ctx.indices.miner_conviction if sovereign_ctx and sovereign_ctx.indices else {},
              'Hashrate: ' ~ (sovereign_ctx.network.hashrate_eh|round(0)|int if sovereign_ctx and sovereign_ctx.network else '—') ~ ' EH/s · Next adj: ' ~ (sovereign_ctx.network.next_adj_pct if sovereign_ctx and sovereign_ctx.network else '—') ~ '%',
              sovereign_ctx.pro_metrics.mpi.description if sovereign_ctx and sovereign_ctx.pro_metrics and sovereign_ctx.pro_metrics.mpi else ''),
-            ('EPX', 'Exchange Pressure', 1, '#f97316',
+            ('EPX', 'Exchange Pressure', 1, '#F7931A',
              sovereign_ctx.indices.exchange_pressure if sovereign_ctx and sovereign_ctx.indices else {},
              'Exchange flow: ' ~ (sovereign_ctx.exchange_flow if sovereign_ctx else '—'),
              ''),
-            ('IHX', 'Insider Heat', 2, '#8b5cf6',
+            ('IHX', 'Insider Heat', 2, '#A4B8AD',
              sovereign_ctx.indices.insider_heat if sovereign_ctx and sovereign_ctx.indices else {},
              'Congress trades active · Polymarket: ' ~ (sovereign_ctx.polymarket.macro_sentiment if sovereign_ctx and sovereign_ctx.polymarket else '—') ~ '/100',
              ''),
-            ('OPX', 'Options Pressure', 3, '#a855f7',
+            ('OPX', 'Options Pressure', 3, '#A4B8AD',
              {'score': (sovereign_ctx.options.put_call_ratio * 100)|round(0)|int if sovereign_ctx and sovereign_ctx.options else 50, 'signal': 'bullish' if (sovereign_ctx.options.put_call_ratio < 0.8 if sovereign_ctx and sovereign_ctx.options else False) else 'neutral'},
              'P/C Ratio: ' ~ (sovereign_ctx.options.put_call_ratio if sovereign_ctx and sovereign_ctx.options else '—') ~ ' · DVOL: ' ~ (sovereign_ctx.options.dvol if sovereign_ctx and sovereign_ctx.options else '—') ~ ' · Max pain: $' ~ (sovereign_ctx.options.max_pain|int if sovereign_ctx and sovereign_ctx.options else '—'),
              'Total OI: ' ~ (sovereign_ctx.options.total_oi_btc|round(0)|int if sovereign_ctx and sovereign_ctx.options else '—') ~ ' BTC'),
-            ('FDX', 'Futures/Derivatives', 4, '#06b6d4',
+            ('FDX', 'Futures/Derivatives', 4, '#A4B8AD',
              {'score': 50 + (sovereign_ctx.futures.funding_rate * 1e6)|round(0)|int if sovereign_ctx and sovereign_ctx.futures else 50, 'signal': 'bullish' if (sovereign_ctx.futures.funding_rate > 0 if sovereign_ctx and sovereign_ctx.futures else False) else 'neutral'},
              'Funding: ' ~ ('%.5f'|format(sovereign_ctx.futures.funding_rate) if sovereign_ctx and sovereign_ctx.futures else '—') ~ ' · Basis: ' ~ (sovereign_ctx.futures.annualized_basis if sovereign_ctx and sovereign_ctx.futures else '—') ~ '%',
              'OI: ' ~ (sovereign_ctx.futures.open_interest_usd|round(-6)|int // 1000000 if sovereign_ctx and sovereign_ctx.futures else '—') ~ 'M USD'),
-            ('OCX', 'On-Chain Activity', 5, '#22c55e',
+            ('OCX', 'On-Chain Activity', 5, '#67D8A0',
              {'score': (sovereign_ctx.on_chain.accumulation_score if sovereign_ctx and sovereign_ctx.on_chain else 50), 'signal': 'bullish' if (sovereign_ctx.on_chain.accumulation_score > 65 if sovereign_ctx and sovereign_ctx.on_chain else False) else 'neutral'},
              'Active addrs 7d: ' ~ ('{:,}'.format(sovereign_ctx.on_chain.active_addresses_7d|int) if sovereign_ctx and sovereign_ctx.on_chain else '—') ~ ' · NVT: ' ~ (sovereign_ctx.on_chain.nvt_ratio if sovereign_ctx and sovereign_ctx.on_chain else '—'),
              'TX vol 7d: $' ~ (sovereign_ctx.on_chain.tx_volume_usd_7d|round(-9)|int // 1000000000 if sovereign_ctx and sovereign_ctx.on_chain else '—') ~ 'B · Accum score: ' ~ (sovereign_ctx.on_chain.accumulation_score if sovereign_ctx and sovereign_ctx.on_chain else '—')),
@@ -909,7 +909,7 @@
       for (var ring = 1; ring <= 5; ring++) {
         var r = (ring / 5) * maxR * Math.min(1, prog * 1.2);
         var alpha = 0.06 + (ring / 5) * 0.12;
-        rctx.strokeStyle = 'rgba(255,59,95,' + alpha.toFixed(3) + ')';
+        rctx.strokeStyle = 'rgba(247,147,26,' + alpha.toFixed(3) + ')';
         rctx.lineWidth = 0.5;
         rctx.beginPath();
         for (var i = 0; i <= n; i++) {
@@ -953,7 +953,7 @@
         // Sine wave: amplitude 2px, period 30px, phase = i*60°, speed 2px/frame
         var perp = angle + Math.PI / 2;
         var isActive = (hoveredAxis === i || selectedAxis === i);
-        rctx.strokeStyle = 'rgba(255,59,95,' + (isActive ? '0.24' : '0.08') + ')';
+        rctx.strokeStyle = 'rgba(247,147,26,' + (isActive ? '0.24' : '0.08') + ')';
         rctx.lineWidth = isActive ? 1.2 : 0.8;
         rctx.beginPath();
         for (var d = 0; d <= ap; d += 0.012) {
@@ -979,7 +979,7 @@
         var ly = cy + Math.sin(angle) * labelR + yShift;
         var isActive = (hoveredAxis === i || selectedAxis === i);
         var labelAlpha = (isActive ? 0.85 : 0.3) * lp;
-        rctx.fillStyle = 'rgba(255,255,255,' + labelAlpha.toFixed(3) + ')';
+        rctx.fillStyle = 'rgba(246,243,235,' + labelAlpha.toFixed(3) + ')';
         rctx.font = '700 ' + (W > 500 ? '10' : '8') + 'px "JetBrains Mono", monospace';
         rctx.textAlign = 'center';
         rctx.textBaseline = 'middle';
@@ -1012,8 +1012,8 @@
       var sx = cx + Math.cos(sa) * maxR * 0.3;
       var sy = cy + Math.sin(sa) * maxR * 0.3;
       var grad = rctx.createRadialGradient(sx, sy, 0, cx, cy, maxR);
-      grad.addColorStop(0, 'rgba(255,59,95,' + (0.16 * fp).toFixed(3) + ')');
-      grad.addColorStop(1, 'rgba(255,59,95,' + (0.06 * fp).toFixed(3) + ')');
+      grad.addColorStop(0, 'rgba(247,147,26,' + (0.16 * fp).toFixed(3) + ')');
+      grad.addColorStop(1, 'rgba(247,147,26,' + (0.06 * fp).toFixed(3) + ')');
       rctx.fillStyle = grad;
       rctx.beginPath();
       for (var i = 0; i < n; i++) {
@@ -1022,7 +1022,7 @@
       }
       rctx.closePath();
       rctx.fill();
-      rctx.strokeStyle = 'rgba(255,59,95,' + (0.55 * fp).toFixed(3) + ')';
+      rctx.strokeStyle = 'rgba(247,147,26,' + (0.55 * fp).toFixed(3) + ')';
       rctx.lineWidth = 1.5;
       rctx.beginPath();
       for (var i = 0; i < n; i++) {
@@ -1066,7 +1066,7 @@
         // White flash on score change
         if (flashAlpha[i] > 0) {
           var fg = rctx.createRadialGradient(x, y, 0, x, y, dotR * 7);
-          fg.addColorStop(0, 'rgba(255,255,255,' + (flashAlpha[i] * 0.9).toFixed(3) + ')');
+          fg.addColorStop(0, 'rgba(246,243,235,' + (flashAlpha[i] * 0.9).toFixed(3) + ')');
           fg.addColorStop(1, 'transparent');
           rctx.fillStyle = fg;
           rctx.beginPath();

@@ -124,6 +124,23 @@ window.PP = (function () {
     ids.forEach(function (id) { c[state(id)]++; if (recs[id] && recs[id].polledAt > c.checked) c.checked = recs[id].polledAt; });
     return c;
   }
+  /* A panel with its own feed: PP.panel(el, at, max) says LIVE, STALE or UNAVAILABLE from `at`, the time (ms) its values were
+     read at the source, and `max`, how long they count as current. at = 0 when there is nothing real to show. Call it after
+     every read; the label keeps itself up to date. In the panel: [data-chip] gets the word, [data-read] the time, and .val /
+     .unav inside it follow the state (pp-system.css). */
+  var panels = [];
+  function drawPanel(p) {
+    var age = now() - p.at, st = !p.at || age > p.max * 12 ? 'unavailable' : age > p.max ? 'stale' : 'live', chip = q('[data-chip]', p.el), read = q('[data-read]', p.el);
+    p.el.classList.remove('is-live', 'is-stale', 'is-unavailable', 'is-loading'); p.el.classList.add('is-' + st); p.el.setAttribute('data-st', st);
+    if (chip) { chip.className = 'state state--' + st; chip.textContent = st; }
+    if (read) read.textContent = st === 'unavailable' ? 'no reading' : (st === 'stale' ? 'last read ' : 'read ') + etStamp(p.at);
+  }
+  function panel(el, at, max) {
+    el = typeof el === 'string' ? q(el) : el; if (!el) return;
+    var p = panels.filter(function (x) { return x.el === el; })[0];
+    if (!p) { p = {el: el}; if (!panels.length) setInterval(function () { panels.forEach(drawPanel); }, 5000); panels.push(p); }
+    p.at = typeof at === 'string' ? Date.parse(at) || 0 : at > 0 && at < 1e11 ? at * 1000 : at || 0; p.max = max || 10 * MIN; drawPanel(p);
+  }
   function spark(v, w, h, pad) {
     if (!v || v.length < 2) return '';
     var mn = Math.min.apply(null, v), mx = Math.max.apply(null, v), rg = (mx - mn) || 1;
@@ -256,6 +273,6 @@ window.PP = (function () {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', chrome); else chrome();
 
   return {DEFS: DEFS, fmt: fmt, esc: esc, q: q, qa: qa, now: now, etTime: etTime, etTimeS: etTimeS, etDate: etDate, etStamp: etStamp, ago: ago, state: state, ageText: ageText,
-    rec: function (id) { return recs[id]; }, on: on, start: start, counts: counts, spark: spark, saved: saved, lsGet: lsGet, lsSet: lsSet, toast: toast, theme: theme,
+    rec: function (id) { return recs[id]; }, on: on, start: start, panel: panel, counts: counts, spark: spark, saved: saved, lsGet: lsGet, lsSet: lsSet, toast: toast, theme: theme,
     getJSON: getJSON, tick: function (fn) { ticks.push(fn); }};
 })();

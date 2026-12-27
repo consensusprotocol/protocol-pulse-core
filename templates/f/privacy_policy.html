@@ -1,46 +1,36 @@
-{% extends "_legacy.html" %}
-{% block icons %}{{ icon_css('home') }}{% endblock %}
-{% block title %}Privacy Policy — Protocol Pulse | Intelligence for Transactors{% endblock %}
-{% block head %}
-<style>
-:where(.legacy) .privacy-page{min-height:100vh;padding:100px 24px 80px;font-family:var(--font);max-width:720px;margin:0 auto}
-:where(.legacy) .privacy-page h1{font-family:var(--font);font-size:clamp(2rem, 4vw, 2.5rem);font-weight:700;letter-spacing:-0.04em;color:var(--pp-text-primary);margin-bottom:12px}
-:where(.legacy) .privacy-page .updated{font-size:0.9rem;color:var(--text-3);margin-bottom:32px}
-:where(.legacy) .privacy-page h2{font-family:var(--font);font-size:1.25rem;font-weight:700;color:var(--pp-text-primary);margin-top:32px;margin-bottom:12px}
-:where(.legacy) .privacy-page p,:where(.legacy) .privacy-page li{font-size:0.95rem;color:var(--text-2);line-height:1.65;margin-bottom:12px}
-:where(.legacy) .privacy-page ul{padding-left:1.25rem;margin-bottom:16px}
-:where(.legacy) .privacy-page a{color:var(--pp-accent);text-decoration:none}
-:where(.legacy) .privacy-page a:hover{text-decoration:underline}
-:where(.legacy) .privacy-cta{margin-top:48px;padding-top:24px;border-top:1px solid var(--pp-border-subtle)}
-:where(.legacy) .privacy-cta a{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;background:var(--pp-accent);border:none;border-radius:12px;color:var(--text);font-weight:600;font-size:0.95rem;text-decoration:none;transition:opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1)}
-:where(.legacy) .privacy-cta a:hover{opacity:0.95;color:var(--text)}
-</style>
-{% endblock %}
+{% extends '_shell.html' %}
+{% block title %}Privacy Policy | Protocol Pulse{% endblock %}
+{% block meta_description %}What data Protocol Pulse collects, how it is used, and your choices.{% endblock %}
 {% block content %}
-<div class="privacy-page pp-page">
-    <h1>Privacy Policy</h1>
-    <p class="updated">Last updated: February 2026</p>
-    <p>Protocol Pulse (“we”, “our”) respects your privacy. This policy describes what data we collect, how we use it, and your choices.</p>
-    <h2>Information we collect</h2>
-    <ul>
-        <li><strong>Account data:</strong> If you sign up, we store email, password hash, and optional profile details (e.g. tier, preferences) to provide the Hub, drills, and intel alerts.</li>
-        <li><strong>Usage:</strong> We may log requests (e.g. IP, path, user-agent) for security and operations. We do not sell this data.</li>
-        <li><strong>Cookies &amp; session:</strong> We use session cookies to keep you signed in. You can disable cookies; some features may not work.</li>
-    </ul>
-    <h2>How we use it</h2>
-    <p>We use your data to run the site, deliver the Premium Hub and content, process donations (e.g. Stripe, Lightning), respond to contact requests, and improve the service. We do not sell or rent your personal information to third parties.</p>
-    <h2>Third parties</h2>
-    <p>We may use services such as Stripe (payments), email delivery, and analytics. Their use of data is governed by their own policies. We prefer privacy-preserving options where possible.</p>
-    <h2>Security</h2>
-    <p>We use industry-standard measures (e.g. hashed passwords, HTTPS) to protect your data. No system is perfectly secure; we do not store payment card details on our servers.</p>
-    <h2>Your rights</h2>
-    <p>You can request access, correction, or deletion of your data by <a href="/contact">contacting us</a>. For account deletion, we will remove your account and associated data within a reasonable time, except where we must retain data for legal or operational reasons.</p>
-    <h2>Changes</h2>
-    <p>We may update this policy occasionally. The “Last updated” date at the top will change. Continued use of the site after changes means you accept the updated policy.</p>
-    <h2>Contact</h2>
-    <p>Questions about privacy? <a href="/contact">Contact us</a>.</p>
-    <div class="privacy-cta">
-        <a href="/"><i class="ic ic-home" aria-hidden="true"></i> Back to Home</a>
-    </div>
-</div>
+<div class="narrow">
+<header class="phead"><h1 class="ph1">Privacy Policy</h1><p class="note">Last updated: February 2026</p></header>
+{# The policy's wording is unchanged. #}
+<div class="prose prose--page">
+<p>Protocol Pulse (“we”, “our”) respects your privacy. This policy describes what data we collect, how we use it, and your choices.</p>
+
+<h2>Information we collect</h2>
+<ul>
+<li><strong>Account data:</strong> If you sign up, we store email, password hash, and optional profile details (e.g. tier, preferences) to provide the Hub, drills, and intel alerts.</li>
+<li><strong>Usage:</strong> We may log requests (e.g. IP, path, user-agent) for security and operations. We do not sell this data.</li>
+<li><strong>Cookies &amp; session:</strong> We use session cookies to keep you signed in. You can disable cookies; some features may not work.</li>
+</ul>
+
+<h2>How we use it</h2>
+<p>We use your data to run the site, deliver the Premium Hub and content, process donations (e.g. Stripe, Lightning), respond to contact requests, and improve the service. We do not sell or rent your personal information to third parties.</p>
+
+<h2>Third parties</h2>
+<p>We may use services such as Stripe (payments), email delivery, and analytics. Their use of data is governed by their own policies. We prefer privacy-preserving options where possible.</p>
+
+<h2>Security</h2>
+<p>We use industry-standard measures (e.g. hashed passwords, HTTPS) to protect your data. No system is perfectly secure; we do not store payment card details on our servers.</p>
+
+<h2>Your rights</h2>
+<p>You can request access, correction, or deletion of your data by <a href="/contact">contacting us</a>. For account deletion, we will remove your account and associated data within a reasonable time, except where we must retain data for legal or operational reasons.</p>
+
+<h2>Changes</h2>
+<p>We may update this policy occasionally. The “Last updated” date at the top will change. Continued use of the site after changes means you accept the updated policy.</p>
+
+<h2>Contact</h2>
+<p>Questions about privacy? <a href="/contact">Contact us</a>.</p>
+</div></div>
 {% endblock %}

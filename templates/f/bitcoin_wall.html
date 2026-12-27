@@ -1,17 +1,16 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<title>Bitcoin Intelligence Wall | Protocol Pulse</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
+{% extends "_legacy.html" %}
+{% block theme_scope %} data-theme="dark"{% endblock %}
+{% block title %}Bitcoin Intelligence Wall | Protocol Pulse{% endblock %}
+{% block head %}
 <style>
 :where(.legacy) *{margin:0;padding:0;box-sizing:border-box}
 .legacy,.legacy{width:100%;height:100%;overflow:hidden;background:var(--bg);font-family:var(--font)}
 :where(.legacy) canvas{display:block;width:100vw;height:100vh}
 :where(.legacy) .cursor-hidden{cursor:none}
 </style>
-</head>
-<body>
+{% endblock %}
+{% block content %}
+<h1 class="sr-only">{{ self.title()|replace(" | Protocol Pulse", "")|replace(" - Protocol Pulse", "")|replace(" — Protocol Pulse", "") }}</h1>
 <canvas id="wall"></canvas>
 <script src="{{ asset_url('vendor/d3.min.js') }}"></script>
 <script src="{{ asset_url('vendor/topojson-client.min.js') }}"></script>
@@ -418,14 +417,14 @@ function drawWorldMap(now) {
         var alpha = 0.4 * (1 - progress);
         ctx.beginPath();
         ctx.arc(mapX + rip.x, mapY + rip.y, radius, 0, Math.PI * 2);
-        ctx.strokeStyle = 'rgba(220,38,38,' + alpha.toFixed(3) + ')';
+        ctx.strokeStyle = 'rgba(247,147,26,' + alpha.toFixed(3) + ')';
         ctx.lineWidth = 2 * (1 - progress) + 0.5;
         ctx.stroke();
         // Inner ripple
         if (radius > 10) {
             ctx.beginPath();
             ctx.arc(mapX + rip.x, mapY + rip.y, radius * 0.6, 0, Math.PI * 2);
-            ctx.strokeStyle = 'rgba(220,38,38,' + (alpha * 0.5).toFixed(3) + ')';
+            ctx.strokeStyle = 'rgba(247,147,26,' + (alpha * 0.5).toFixed(3) + ')';
             ctx.lineWidth = 1;
             ctx.stroke();
         }
@@ -440,12 +439,12 @@ function drawWorldMap(now) {
         // Glow
         ctx.beginPath();
         ctx.arc(mapX + dot.x, mapY + dot.y, r + 4, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(220,38,38,' + (alpha * 0.15).toFixed(3) + ')';
+        ctx.fillStyle = 'rgba(247,147,26,' + (alpha * 0.15).toFixed(3) + ')';
         ctx.fill();
         // Core
         ctx.beginPath();
         ctx.arc(mapX + dot.x, mapY + dot.y, Math.max(1, r), 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(220,38,38,' + alpha.toFixed(3) + ')';
+        ctx.fillStyle = 'rgba(247,147,26,' + alpha.toFixed(3) + ')';
         ctx.fill();
     }
 }
@@ -561,7 +560,7 @@ function drawRadar(now) {
             if (i === 0) ctx.moveTo(x, y);
             else ctx.lineTo(x, y);
         }
-        ctx.strokeStyle = 'rgba(220,38,38,' + (0.04 + ring * 0.02) + ')';
+        ctx.strokeStyle = 'rgba(247,147,26,' + (0.04 + ring * 0.02) + ')';
         ctx.lineWidth = 0.5;
         ctx.stroke();
     }
@@ -598,7 +597,7 @@ function drawRadar(now) {
             else ctx.lineTo(x, y);
         }
         ctx.closePath();
-        ctx.strokeStyle = 'rgba(220,38,38,' + ghostAlphas[g] + ')';
+        ctx.strokeStyle = 'rgba(247,147,26,' + ghostAlphas[g] + ')';
         ctx.lineWidth = g === ghostPhases.length - 1 ? 1.5 : 1;
         ctx.stroke();
         if (g === ghostPhases.length - 1) {
@@ -753,12 +752,12 @@ function drawReactor(now) {
     var outerGrad = ctx.createRadialGradient(cx, cy, coreRadius * 0.3, cx, cy, outerR);
     if (pressure > 0.8) {
         outerGrad.addColorStop(0, '#8A9A91');
-        outerGrad.addColorStop(0.3, 'rgba(220,38,38,' + (0.3 + pulse) + ')');
+        outerGrad.addColorStop(0.3, 'rgba(247,147,26,' + (0.3 + pulse) + ')');
     } else if (pressure > 0.4) {
-        outerGrad.addColorStop(0, 'rgba(220,38,38,' + (0.15 + pulse) + ')');
-        outerGrad.addColorStop(0.3, 'rgba(220,38,38,' + (0.08 + pulse * 0.5) + ')');
+        outerGrad.addColorStop(0, 'rgba(247,147,26,' + (0.15 + pulse) + ')');
+        outerGrad.addColorStop(0.3, 'rgba(247,147,26,' + (0.08 + pulse * 0.5) + ')');
     } else {
-        outerGrad.addColorStop(0, 'rgba(220,38,38,' + (0.06 + pulse * 0.3) + ')');
+        outerGrad.addColorStop(0, 'rgba(247,147,26,' + (0.06 + pulse * 0.3) + ')');
         outerGrad.addColorStop(0.3, '#F7931A');
     }
     outerGrad.addColorStop(1, 'transparent');
@@ -771,12 +770,12 @@ function drawReactor(now) {
     // Core circle
     var coreGrad = ctx.createRadialGradient(cx, cy, 0, cx, cy, coreRadius);
     if (coolAlpha > 0) {
-        coreGrad.addColorStop(0, 'rgba(40,40,60,' + (0.8 - coolAlpha * 0.3) + ')');
+        coreGrad.addColorStop(0, 'rgba(246,243,235,' + (0.8 - coolAlpha * 0.3) + ')');
         coreGrad.addColorStop(1, '#A4B8AD');
     } else {
         var coreIntensity = 0.03 + pressure * 0.12;
-        coreGrad.addColorStop(0, 'rgba(220,38,38,' + coreIntensity + ')');
-        coreGrad.addColorStop(0.7, 'rgba(60,10,10,' + (0.3 + pressure * 0.2) + ')');
+        coreGrad.addColorStop(0, 'rgba(247,147,26,' + coreIntensity + ')');
+        coreGrad.addColorStop(0.7, 'rgba(20,28,24,' + (0.3 + pressure * 0.2) + ')');
         coreGrad.addColorStop(1, '#A4B8AD');
     }
     ctx.beginPath();
@@ -784,7 +783,7 @@ function drawReactor(now) {
     ctx.fillStyle = coreGrad;
     ctx.fill();
     // Core border
-    ctx.strokeStyle = 'rgba(220,38,38,' + (0.15 + pressure * 0.25) + ')';
+    ctx.strokeStyle = 'rgba(247,147,26,' + (0.15 + pressure * 0.25) + ')';
     ctx.lineWidth = 1.5;
     ctx.stroke();
     // High pressure pulsing border
@@ -792,7 +791,7 @@ function drawReactor(now) {
         var flashAlpha = (Math.sin(now / 200) * 0.5 + 0.5) * 0.3;
         ctx.beginPath();
         ctx.arc(cx, cy, coreRadius + 3, 0, Math.PI * 2);
-        ctx.strokeStyle = 'rgba(220,38,38,' + flashAlpha + ')';
+        ctx.strokeStyle = 'rgba(247,147,26,' + flashAlpha + ')';
         ctx.lineWidth = 2;
         ctx.stroke();
     }
@@ -807,10 +806,10 @@ function drawReactor(now) {
         ctx.save();
         ctx.translate(cx, cy);
         ctx.rotate(angle);
-        ctx.fillStyle = 'rgba(220,38,38,' + (0.2 + Math.min(fee / 100, 0.5)) + ')';
+        ctx.fillStyle = 'rgba(247,147,26,' + (0.2 + Math.min(fee / 100, 0.5)) + ')';
         ctx.fillRect(rodDist, -rodW / 2, rodH, rodW);
         // Rod cap
-        ctx.fillStyle = 'rgba(220,38,38,' + (0.4 + Math.min(fee / 80, 0.4)) + ')';
+        ctx.fillStyle = 'rgba(247,147,26,' + (0.4 + Math.min(fee / 80, 0.4)) + ')';
         ctx.fillRect(rodDist + rodH - 3, -rodW / 2 - 1, 3, rodW + 2);
         ctx.restore();
     }
@@ -818,7 +817,7 @@ function drawReactor(now) {
     var fontSize = Math.max(10, Math.floor(rSize * 0.14));
     ctx.font = '500 ' + fontSize + 'px ' + FONT;
     ctx.textAlign = 'center';
-    ctx.fillStyle = 'rgba(220,38,38,' + (0.4 + pressure * 0.3) + ')';
+    ctx.fillStyle = 'rgba(247,147,26,' + (0.4 + pressure * 0.3) + ')';
     ctx.fillText(formatNum(mempoolCount) + ' txs', cx, cy + fontSize * 0.4);
     // "MEMPOOL" label above
     ctx.font = '300 ' + Math.floor(fontSize * 0.7) + 'px ' + FONT;
@@ -927,7 +926,7 @@ function drawWatermark() {
 function drawBlockFlash() {
     if (blockFlash <= 0) return;
     var alpha = Math.min(0.08, blockFlash * 0.04);
-    ctx.fillStyle = 'rgba(220,38,38,' + alpha.toFixed(4) + ')';
+    ctx.fillStyle = 'rgba(247,147,26,' + alpha.toFixed(4) + ')';
     ctx.fillRect(0, 0, W, H);
 }
 /* ═══════════════════════════════════════════════════════════════════════════
@@ -1054,5 +1053,4 @@ if (document.fonts && document.fonts.ready) {
 }
 })();
 </script>
-</body>
-</html>
+{% endblock %}

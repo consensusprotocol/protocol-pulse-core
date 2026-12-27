@@ -1462,7 +1462,7 @@
                 var ty = segments[j].p1[1] + (segments[j].p2[1]-segments[j].p1[1]) * t3;
                 rctx.beginPath();
                 rctx.arc(tx, ty, 2 - tr * 0.3, 0, Math.PI*2);
-                rctx.fillStyle = 'rgba(255,59,95,' + (0.4 - tr*0.08).toFixed(2) + ')';
+                rctx.fillStyle = 'rgba(247,147,26,' + (0.4 - tr*0.08).toFixed(2) + ')';
                 rctx.fill();
                 break;
               }
@@ -1551,7 +1551,7 @@
       for (var ring = 1; ring <= 5; ring++) {
         var r = (ring / 5) * maxR * Math.min(1, prog * 1.2);
         var alpha = 0.06 + (ring / 5) * 0.12;
-        rctx.strokeStyle = 'rgba(255,59,95,' + alpha.toFixed(3) + ')';
+        rctx.strokeStyle = 'rgba(247,147,26,' + alpha.toFixed(3) + ')';
         rctx.lineWidth = 0.5;
         rctx.beginPath();
         for (var i = 0; i <= n; i++) {
@@ -1595,7 +1595,7 @@
         // Sine wave: amplitude 2px, period 30px, phase = i*60°, speed 2px/frame
         var perp = angle + Math.PI / 2;
         var isActive = (hoveredAxis === i || selectedAxis === i);
-        rctx.strokeStyle = 'rgba(255,59,95,' + (isActive ? '0.24' : '0.08') + ')';
+        rctx.strokeStyle = 'rgba(247,147,26,' + (isActive ? '0.24' : '0.08') + ')';
         rctx.lineWidth = isActive ? 1.2 : 0.8;
         rctx.beginPath();
         for (var d = 0; d <= ap; d += 0.012) {
@@ -1621,7 +1621,7 @@
         var ly = cy + Math.sin(angle) * labelR + yShift;
         var isActive = (hoveredAxis === i || selectedAxis === i);
         var labelAlpha = (isActive ? 0.85 : 0.3) * lp;
-        rctx.fillStyle = 'rgba(255,255,255,' + labelAlpha.toFixed(3) + ')';
+        rctx.fillStyle = 'rgba(246,243,235,' + labelAlpha.toFixed(3) + ')';
         rctx.font = '700 ' + (W > 500 ? '13' : '10') + 'px "JetBrains Mono", monospace';
         rctx.textAlign = 'center';
         rctx.textBaseline = 'middle';
@@ -1654,8 +1654,8 @@
       var sx = cx + Math.cos(sa) * maxR * 0.3;
       var sy = cy + Math.sin(sa) * maxR * 0.3;
       var grad = rctx.createRadialGradient(sx, sy, 0, cx, cy, maxR);
-      grad.addColorStop(0, 'rgba(255,59,95,' + (0.16 * fp).toFixed(3) + ')');
-      grad.addColorStop(1, 'rgba(255,59,95,' + (0.06 * fp).toFixed(3) + ')');
+      grad.addColorStop(0, 'rgba(247,147,26,' + (0.16 * fp).toFixed(3) + ')');
+      grad.addColorStop(1, 'rgba(247,147,26,' + (0.06 * fp).toFixed(3) + ')');
       rctx.fillStyle = grad;
       rctx.beginPath();
       for (var i = 0; i < n; i++) {
@@ -1664,7 +1664,7 @@
       }
       rctx.closePath();
       rctx.fill();
-      rctx.strokeStyle = 'rgba(255,59,95,' + (0.55 * fp).toFixed(3) + ')';
+      rctx.strokeStyle = 'rgba(247,147,26,' + (0.55 * fp).toFixed(3) + ')';
       rctx.lineWidth = 1.5;
       rctx.beginPath();
       for (var i = 0; i < n; i++) {
@@ -1708,7 +1708,7 @@
         // White flash on score change
         if (flashAlpha[i] > 0) {
           var fg = rctx.createRadialGradient(x, y, 0, x, y, dotR * 7);
-          fg.addColorStop(0, 'rgba(255,255,255,' + (flashAlpha[i] * 0.9).toFixed(3) + ')');
+          fg.addColorStop(0, 'rgba(246,243,235,' + (flashAlpha[i] * 0.9).toFixed(3) + ')');
           fg.addColorStop(1, 'transparent');
           rctx.fillStyle = fg;
           rctx.beginPath();
@@ -2118,7 +2118,7 @@
     div.appendChild(flashBg);
     div.innerHTML+='<span style="color:#8A9A91;min-width:56px;flex-shrink:0;font-size:12px;">'+ts+'</span>'
       +'<span style="color:'+color+';min-width:32px;font-weight:700;flex-shrink:0;font-size:13px;">'+tag+'</span>'
-      +'<span style="color:rgba(255,255,255,' +(opacity||0.7)+');font-size:13px;">'+message+'</span>';
+      +'<span style="color:rgba(246,243,235,' +(opacity||0.7)+');font-size:13px;">'+message+'</span>';
     el.appendChild(div);
     if(el.children.length>100)el.removeChild(el.firstChild);
     if(cnt)cnt.textContent=_intelCount;
@@ -2335,7 +2335,7 @@
       html+='<div class="whale-card'+(isNew?' whale-new':'')+'" style="'
         +'background:'+tierBg+';'
         +'backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);'
-        +'border:1px solid rgba(249,115,22,'+(isNew?'0.25':'0.08')+');'
+        +'border:1px solid rgba(247,147,26,'+(isNew?'0.25':'0.08')+');'
         +'border-radius:6px;padding:8px 10px;margin-bottom:4px;'
         +'transition:border-color 0.3s,box-shadow 0.3s;'
         +(isNew?'animation:whaleGlow 2s ease-out;':'')

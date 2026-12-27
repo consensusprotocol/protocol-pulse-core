@@ -1,107 +1,32 @@
-{% extends "_legacy.html" %}
-{% block icons %}{{ icon_css('bitcoin bolt clock envelope eye search target') }}{% endblock %}
-{% block title %}About Us - Protocol Pulse{% endblock %}
-{% block og_meta %}
-<meta property="og:title" content="About Protocol Pulse — Bitcoin Intelligence">
-<meta property="og:description" content="Protocol Pulse delivers peer-to-peer Bitcoin intelligence briefings for sophisticated investors.">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Protocol Pulse">
-<meta property="og:image" content="{{ asset_url('brand/open-graph-1200x630.png') }}">
-<meta property="og:url" content="{{ request.url }}">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:site" content="@ProtocolPulse">
-<meta name="twitter:title" content="About Protocol Pulse — Bitcoin Intelligence">
-<meta name="twitter:description" content="Protocol Pulse delivers peer-to-peer Bitcoin intelligence briefings for sophisticated investors.">
-{% endblock %}
+{% extends '_shell.html' %}
+{% import '_macros.html' as m with context %}
+{% block title %}About | Protocol Pulse{% endblock %}
+{% block meta_description %}Protocol Pulse is independent intelligence on the technologies reshaping money, power and freedom. How we report, how we check, and what our labels mean.{% endblock %}
 {% block content %}
-<section class="py-5">
-    <div class="container">
-        <div class="row mb-5">
-            <div class="col-12 text-center">
-                <h1 class="display-4 fw-bold mb-4">
-                    About <span class="text-primary">Protocol Pulse</span>
-                </h1>
-                <p class="lead text-muted">Your trusted source for Bitcoin and DeFi news, delivering timely insights and expert analysis</p>
-            </div>
-        </div>
-        <div class="row mb-5">
-            <div class="col-lg-6 mb-4">
-                <div class="card bg-secondary border-0 h-100">
-                    <div class="card-body p-4">
-                        <div class="text-center mb-4">
-                            <i class="ic ic-target text-primary ic-3x" aria-hidden="true"></i>
-                        </div>
-                        <h3 aria-level="2" class="text-center mb-3">Our Mission</h3>
-                        <p class="text-muted text-center">
-                            To democratize access to high-quality Bitcoin journalism, delivering timely, 
-                            accurate, and insightful coverage of the Bitcoin and DeFi ecosystem.
-                        </p>
-                    </div>
-                </div>
-            </div>
-            <div class="col-lg-6 mb-4">
-                <div class="card bg-secondary border-0 h-100">
-                    <div class="card-body p-4">
-                        <div class="text-center mb-4">
-                            <i class="ic ic-eye text-primary ic-3x" aria-hidden="true"></i>
-                        </div>
-                        <h3 class="text-center mb-3">Our Vision</h3>
-                        <p class="text-muted text-center">
-                            To become the leading media network in the Bitcoin space, combining cutting-edge 
-                            insights with expert analysis to help our readers navigate the future of finance.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="row mb-5">
-            <div class="col-12">
-                <h2 class="text-center mb-5">Our Approach</h2>
-                <div class="row g-4">
-                    <div class="col-md-3 col-sm-6">
-                        <div class="card bg-secondary border-0 text-center p-3">
-                            <i class="ic ic-bitcoin text-primary ic-2x mb-3" aria-hidden="true"></i>
-                            <h6 aria-level="3">Bitcoin-First Focus</h6>
-                            <small class="text-muted">Dedicated coverage</small>
-                        </div>
-                    </div>
-                    <div class="col-md-3 col-sm-6">
-                        <div class="card bg-secondary border-0 text-center p-3">
-                            <i class="ic ic-search text-primary ic-2x mb-3" aria-hidden="true"></i>
-                            <h6 aria-level="4">Deep Research</h6>
-                            <small class="text-muted">Thorough analysis</small>
-                        </div>
-                    </div>
-                    <div class="col-md-3 col-sm-6">
-                        <div class="card bg-secondary border-0 text-center p-3">
-                            <i class="ic ic-bolt text-primary ic-2x mb-3" aria-hidden="true"></i>
-                            <h6 aria-level="5">Breaking News</h6>
-                            <small class="text-muted">Real-time updates</small>
-                        </div>
-                    </div>
-                    <div class="col-md-3 col-sm-6">
-                        <div class="card bg-secondary border-0 text-center p-3">
-                            <i class="ic ic-clock text-primary ic-2x mb-3" aria-hidden="true"></i>
-                            <h6>24/7 Coverage</h6>
-                            <small class="text-muted">Always on</small>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-12 text-center">
-                <div class="card bg-primary text-white">
-                    <div class="card-body p-5">
-                        <h2 class="mb-3">Stay Connected</h2>
-                        <p class="mb-4">Join our community for the latest Bitcoin and DeFi insights.</p>
-                        <a href="{{ url_for('pages.contact') }}" class="btn btn-light btn-lg">
-                            <i class="ic ic-envelope me-2" aria-hidden="true"></i>Contact Us
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
+<header class="phead about-h"><h1 class="ph1">The future is happening.</h1><p class="lede">Protocol Pulse is independent intelligence on the technologies reshaping money, power and freedom. Our reporting starts with Bitcoin.</p></header>
+<div class="cols2 cols2--text">
+  <div class="prose prose--page">
+    <h2>What we do</h2>
+    <p>We follow the Bitcoin network, the markets around it, the people building on it and the rules being written for it. You will find daily reporting, live network data, video and a library of books worth owning.</p>
+    <h2>How reports are made</h2>
+    <p>Our reports are written with AI from published reporting, and every report says so. Each names the article it is based on, so you can read the original and judge for yourself.</p>
+    <p>Being fast is not the same as being right. That is why we keep two things apart: a report can be published, and a report can be checked. The label under each headline tells you which.</p>
+    <h2>What the labels mean</h2>
+    <dl class="defs">
+      <dt>{{ m.icon('shield') }} Source-checked</dt><dd>Each claim in the report was compared with a primary source by a named person. The record is published with the report: the claim, the source, the result and the date.</dd>
+      <dt>Not yet source-checked</dt><dd>The report names its source, but nobody has checked its claims yet. Treat it as a pointer to the original.</dd>
+      <dt><i class="dot dot--live"></i> Live</dt><dd>The figure was read recently enough to rely on. The time of the reading is shown with it.</dd>
+      <dt><i class="dot dot--stale"></i> Stale</dt><dd>The last good reading is older than it should be. We show it with its age instead of hiding it.</dd>
+      <dt><i class="dot dot--off"></i> Unavailable</dt><dd>The source did not answer. We leave the space empty rather than fill it with a guess.</dd>
+    </dl>
+    <h2>When we get it wrong</h2>
+    <p>Tell us. Send the report's address and the right information through the <a href="/contact">contact page</a>.</p>
+    <h2>How we are paid</h2>
+    <p>By readers who <a href="/donate">support us</a>, by subscribers, by sponsors and by affiliate links. Where a link earns us a commission, the page says so. Nothing here is financial advice.</p>
+  </div>
+  <aside class="aside" aria-labelledby="st"><h2 id="st">Start here</h2>
+    <ul class="links"><li><a href="/articles">News <span>Every report, newest first</span></a></li><li><a href="/terminal">Terminal <span>The network, live</span></a></li><li><a href="/media">Media <span>Podcasts and video</span></a></li><li><a href="/books">The Sovereign Library <span>Books worth owning</span></a></li></ul>
+    {{ m.newsletter('nl') }}
+  </aside>
+</div>
 {% endblock %}

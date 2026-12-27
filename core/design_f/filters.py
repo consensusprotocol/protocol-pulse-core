@@ -68,6 +68,16 @@ def card(a, limit=220):
     return c
 
 
+def csrf():
+    """The session's form token, created on first use, for forms whose handler checks it (contact)."""
+    import secrets
+
+    from flask import session
+    if not session.get('csrf_token'):
+        session['csrf_token'] = secrets.token_hex(32)
+    return session['csrf_token']
+
+
 def install(app):
-    app.jinja_env.globals.update(pp_cover=covers.cover, pp_card=card, pp_article_path=article_path, icon_css=icons.css)
+    app.jinja_env.globals.update(pp_cover=covers.cover, pp_card=card, pp_article_path=article_path, icon_css=icons.css, pp_csrf=csrf)
     app.jinja_env.filters.update(stamp=stamp, plain=plain, host=host)

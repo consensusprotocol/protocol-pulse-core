@@ -35,7 +35,7 @@ def section(path):
 
 
 def install(app):
-    from flask import request, send_from_directory
+    from flask import render_template, request, send_from_directory
     from jinja2 import ChoiceLoader, FileSystemLoader
 
     from . import covers, filters
@@ -61,4 +61,13 @@ def install(app):
     app.add_url_rule('/favicon.ico', 'design_favicon', lambda: send_from_directory(ROOT / 'static' / 'brand', 'favicon.ico', max_age=604800))
     app.add_url_rule('/site.webmanifest', 'design_manifest',
                      lambda: send_from_directory(ROOT / 'static' / 'brand', 'site.webmanifest', mimetype='application/manifest+json', max_age=86400))
+    app.add_url_rule('/newsletter', 'design_newsletter', lambda: render_template('newsletter.html'))  # linked from old pages, 404 until now
+
+    @app.errorhandler(429)
+    def too_many(error):
+        """The limits are web-rc9's. Pages get a readable answer; API callers get the answer they always got."""
+        if request.path.startswith('/api/') or not request.accept_mimetypes.accept_html:
+            return error
+        return render_template('429.html'), 429
+
     app.extensions['design_f'] = True

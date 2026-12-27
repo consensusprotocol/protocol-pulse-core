@@ -1,36 +1,9 @@
-{% extends "_legacy.html" %}
-{% block icons %}{{ icon_css('home search terminal') }}{% endblock %}
-{% block title %}404 — Block Not Found | Protocol Pulse{% endblock %}
-{% block head %}
-<style>
-:where(.legacy) .pp-error{min-height:70vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:48px 20px}
-:where(.legacy) .pp-error__code{font-family:var(--mono);font-size:clamp(5rem, 15vw, 8rem);font-weight:700;line-height:1;margin-bottom:8px;color:var(--text)}
-:where(.legacy) .pp-error__title{font-size:1.25rem;font-weight:600;color:var(--text);margin-bottom:8px}
-:where(.legacy) .pp-error__desc{color:var(--text-2);font-size:0.9375rem;line-height:1.6;margin-bottom:32px;max-width:400px}
-:where(.legacy) .pp-error__actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-:where(.legacy) .pp-error__hash{font-family:var(--mono);font-size:0.6875rem;color:var(--text-3);margin-top:32px;opacity:0.5}
-</style>
-{% endblock %}
+{% extends '_shell.html' %}
+{% block title %}Page not found | Protocol Pulse{% endblock %}
+{% block robots %}noindex, follow{% endblock %}
+{% block canonical %}/{% endblock %}
 {% block content %}
-<div class="pp-error" role="main">
-    <div>
-        <div class="pp-error__code">404</div>
-        <h1 class="pp-error__title">Block Not Found</h1>
-        <p class="pp-error__desc">
-            This block hasn't been mined yet. The page you're looking for doesn't exist or has been reorganized.
-        </p>
-        <div class="pp-error__actions">
-            <a href="/" class="pp-btn pp-btn--primary">
-                <i class="ic ic-home" aria-hidden="true"></i> Return to Base
-            </a>
-            <a href="/articles" class="pp-btn pp-btn--ghost">
-                <i class="ic ic-terminal" aria-hidden="true"></i> Intel Briefs
-            </a>
-            <a href="/search" class="pp-btn pp-btn--ghost">
-                <i class="ic ic-search" aria-hidden="true"></i> Search
-            </a>
-        </div>
-        <div class="pp-error__hash">TX: 0x{{ range(1000000, 9999999)|random }}...{{ range(100, 999)|random }}</div>
-    </div>
-</div>
+<div class="fpage"><div class="fpage__in"><p class="kick">Error 404</p><h1 class="ph1">We cannot find that page</h1><p class="lede">The address may be mistyped, or the page may have moved. Search for it, or pick a place to start.</p>
+<form class="searchf" action="/search" method="get" role="search"><label class="sr-only" for="q">Search our reporting</label><input class="input" id="q" name="q" type="search" placeholder="Search our reporting" maxlength="120"><button class="btn btn--primary" type="submit">Search</button></form>
+<ul class="links"><li><a href="/">Home <span>What is happening now</span></a></li><li><a href="/articles">News <span>Every report, newest first</span></a></li><li><a href="/terminal">Terminal <span>The network, live</span></a></li><li><a href="/books">The Sovereign Library <span>Books worth owning</span></a></li></ul></div></div>
 {% endblock %}

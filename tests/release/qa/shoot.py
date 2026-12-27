@@ -46,6 +46,9 @@ async def one(ctx_factory, a, path, view, theme, out):
         rec['templates'] = r.headers.get('x-preview-templates', '')
         await page.wait_for_timeout(a.settle)
         rec['initial_bytes'], rec['initial_requests'] = rec['bytes'], rec['requests']
+        if r.status == a.expect != 200:  # the page's own status is intended; anything else that fails still counts
+            rec['http'] = [x for x in rec['http'] if x != f'{r.status} {(a.base + path)[:160]}']
+            rec['console'] = [x for x in rec['console'] if f'status of {r.status}' not in x]
         rec['audit'] = await page.evaluate(AUDIT, {'mobile': view < 700})
         if not a.no_shots:
             name = re.sub(r'[^a-z0-9]+', '-', path.lower()).strip('-') or 'home'
@@ -67,6 +70,8 @@ async def main():
     ap.add_argument('--views', nargs='+', type=int, default=[390, 1440]); ap.add_argument('--themes', nargs='+', default=['dark'])
     ap.add_argument('--full', action='store_true'); ap.add_argument('--jobs', type=int, default=6); ap.add_argument('--settle', type=int, default=1200)
     ap.add_argument('--no-shots', action='store_true'); ap.add_argument('--maxh', type=int, default=9000); ap.add_argument('--quiet', action='store_true')
+    ap.add_argument('--storage', help='signed-in browser state from session.py')
+    ap.add_argument('--expect', type=int, default=200, help='the status these pages should answer with, e.g. 404')
     a = ap.parse_args()
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     from playwright.async_api import async_playwright
@@ -76,7 +81,7 @@ async def main():
         async def ctx_factory(view, theme):
             h = {320: 640, 390: 844, 430: 932, 768: 1024, 1024: 768}.get(view, 900)
             c = await b.new_context(viewport={'width': view, 'height': h}, device_scale_factor=1, is_mobile=view < 700, has_touch=view < 700,
-                                    color_scheme=theme, reduced_motion='reduce', locale='en-US', timezone_id='America/New_York')
+                                    color_scheme=theme, reduced_motion='reduce', storage_state=a.storage, locale='en-US', timezone_id='America/New_York')
             await c.add_init_script(f"try{{localStorage.setItem('pp-theme','{theme}')}}catch(e){{}}" + VITALS)
             return c
         sem = asyncio.Semaphore(a.jobs)
@@ -90,13 +95,13 @@ async def main():
     bad = 0
     for r in res:
         au = r.get('audit') or {}
-        hard = bool(r['errors'] or r['console'] or r['http'] or r.get('status') != 200 or au.get('overflow') or au.get('contrast') or au.get('legacy') or au.get('small'))
+        hard = bool(r['errors'] or r['console'] or r['http'] or r.get('status') != a.expect or au.get('overflow') or au.get('contrast') or au.get('legacy') or au.get('small'))
         bad += hard
         if a.quiet and not hard:
             continue
         print(f"{'FAIL' if hard else 'ok  '} {r['path']:<30} {r['view']:>4} {r['theme']:<5} {r.get('status')} {r.get('initial_bytes', 0) / 1024:6.0f}KB {r.get('initial_requests', 0):>3}req "
               f"fcp {au.get('fcp')} lcp {au.get('lcp')} cls {au.get('cls')} ovf {au.get('overflow')} contrast {len(au.get('contrast', []))} small {len(au.get('small', []))} legacy {len(au.get('legacy', []))} "
-              f"head {len(au.get('headings', []))} err {len(r['errors']) + len(r['console'])} http {len(r['http'])}")
+              f"head {len(au.get('headings', []))} tiny {len(au.get('tinyDisplay', []))} mono {len(au.get('monoText', []))} err {len(r['errors']) + len(r['console'])} http {len(r['http'])}")
     print(f'{len(res)} loads, {bad} with a hard finding -> {out}/results.json')
     return 1 if bad else 0
 
