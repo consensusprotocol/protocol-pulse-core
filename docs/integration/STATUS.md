@@ -1,4 +1,4 @@
-PHASE 0 | DONE (snapshot, guard, preflight) | 2026-12-27 12:38 ET
+PHASE 2 | RECONCILED, rc9 base next (reconciliation done, build not started) | 2026-12-27 12:57 ET
 
 # Website integration status (F500, owner authorization 2026-12-27 12:30 ET)
 
@@ -11,10 +11,67 @@ Scope of this session: Phases 0-4. No cutover (Phase 5) and no close-out (Phase 
 3. **Cutover collision.** Four of those untracked files are tracked on `book-terminal` (`core/books_registry.py` and `data/books/registry.json` identical; `core/routes_books.py` and `templates/books/library.html` differ), so a plain `git merge` in production will refuse until they are moved aside.
 4. **Live homepage is `pp26` (`news26.html`), not `index.html`:** `index()` returns it whenever `core/pp26.enabled` exists.
 5. **`import app` is not inert:** live DB by default with ALTER TABLE, billable Grok/Gemini probes, Sentinel (Telegram, TTS), schedulers that email real users. Every import and preview in this session goes through a wrapper that prevents all of it.
-6. **A second release line exists:** `web-rc9` (`~/pp_phase0_20261217/web1`, HOLD, 65 target files, contains the Phase 0 security fixes). It overlaps this branch. Whichever ships second must be rebased.
+6. **A second release line exists:** `web-rc9` (`~/pp_phase0_20261217/web1`, HOLD, 65 target files, contains the Phase 0 security fixes). By owner directive (12:39 ET) it is now the base of this work. See `16_RECONCILIATION.md`.
+7. **The GitHub repository is public** (`isPrivate: false`, checked 2026-12-27). Nothing is pushed until the owner decides.
+8. **Four files in `core/services/` are symlinks to absolute production paths**, so an app started from this worktree would load production code. It runs only inside the sandbox.
 
 ## Phase log
 - 2026-12-27 12:38 ET Phase 0 done. PROD_HEAD=087f0c5a6f7b924560e9fab3772d846875415bc0. Patch `live_tree_snapshot_20261227.patch` (5 files, sha256 3be05413f607e09f). Disk free 147G; Playwright 1.58.0 with Chromium 1208; brand fonts present; `git ls-remote origin HEAD` answers.
+- 2026-12-27 12:57 ET Phase 1 merges done: `7ddda3c2b`, `238c84ab3`, `d1db6b54b`, `4f86d457d`. Book tests 113 passed.
+- 2026-12-27 12:57 ET Phase 2 paused by owner directive 12:39 ET. Reconciliation written (`16_RECONCILIATION.md`). web-rc9's own suite on this branch plus rc9: 359 of 359 passed.
+
+## Advisory chain (REPORTING_PROTOCOL_V1)
+
+SHA-256 computed from the files on 2026-12-27 12:57 ET. Inbox, website and protocol paths are under `/home/ultron/pp_operations/coordination/`; the others are under `/home/ultron/`.
+
+| Record | SHA-256 | Use |
+|---|---|---|
+| `inbox/0038_GPT2_WEBSITE_CLAUDE_RC8_QUALIFICATION_20261222.md` | `5e082db8397857496f6738ceb72b77845c7cf32fe4f82a1f920a6b81d81305d8` | read |
+| `inbox/0039_GPT1_PRODUCT_FINISHING_COORDINATION_20261222.md` | `64bfc8f453fbbbafec0bd0a0e265b1cac77daf32b4cb88f3c4d93d2beb633942` | read |
+| `inbox/0040_GPT2_RC8_RECOVERY_AND_VIEW_RESULTS_20261222.md` | `092777e9dc9988ecbaf0ca62aa71a9cf70398d40b8f8e7448860a2667890cce8` | read |
+| `inbox/0041_GPT1_RC8_RELEASE_CLOSURE_PRIORITY_20261222.md` | `e8fd8d002681b2db7fcb2ba4b4c1eef0bf1062e815fa88f75cec7c7db493fbf7` | read |
+| `inbox/0043_GPT2_RC8_PROTECTED_HUB_EVIDENCE_20261222.md` | `b528066b035cea39adbf6a26f2310008534ad6303ad47f4000da15d3a99a0810` | read |
+| `inbox/0044_GPT2_WEBSITE_CLAUDE_R1_CHART_CONTRACT_20261222.md` | `7fe1b013fcd7e61efcd23db90bd291997e1bbc814915f4619bdc4ccf605148c7` | read |
+| `inbox/0045_GPT2_RC8_INDEPENDENT_DECISION_20261222.md` | `190c73c32c65e7f9b8aadbed65afb09fdef48395e3aa77465efa686f695dac54` | read |
+| `inbox/0046_GPT1_RELEASE_AND_PULSE_FAILURE_RECONCILIATION_20261222.md` | `f68b4c7d694109d5c4b81f4d64e8df355ef3da692b1447eb86e70fc8eb93bebd` | read |
+| `inbox/0047_GPT1_FOUNDER_FEEDBACK_AND_ZERO_SPEND_RECOVERY_20261222.md` | `f5bacba3a7599671cc45a3108af382a24ba8d330050323d9f48f4c095c5c406e` | read |
+| `inbox/0048_GPT1_OVERNIGHT_CLOSEOUT_20261222.md` | `9bb5ef41931a5b59d90e7161e8ca733b62b3d0e478b0b88d8b4718e5661a483f` | read |
+| `inbox/0049_GPT2_0048_WEB_AND_NEWSROOM_RECEIPTS_20261222.md` | `3145ef8861b4e00beeec277cc9f0a240750f8eae475e5edd3c8575be79282354` | read |
+| `inbox/0051_GPT1_OVERNIGHT_SECONDARY_BACKLOG_20261222.md` | `254941f3ba02ac35542034238be06f897980514818d4cb02af830b67c14687c1` | read |
+| `inbox/0052_GPT1_DEC23_RELEASE_AND_REPAIR_SPRINT_20261223.md` | `50f1cfdc31248c21f6c6985f2bbf4c1d919c26499eebddd9307608ff78c531aa` | read |
+| `inbox/0054_GPT1_HUB_BROWSER_REACHABILITY_20261223.md` | `5cd35f31e1a432153805f51fdad555e654e140eefa045b0a1420fa80e4ec9970` | read |
+| `inbox/0057_GPT2_RC9_RUNTIME_CORRECTIONS_20261223.md` | `0043851a6af7c457a887595599c769a2e41d27018aaadeed5990cb9377d20de3` | read |
+| `inbox/0058_GPT1_AUTHORIZED_HUB_CLI_QUALIFICATION_PATH_20261223.md` | `06ea522dd370c954dd4100cebc3651f3605c5a07c85a0aeee549da3db76aa295` | read |
+| `inbox/0059_GPT2_0057_OWNER_REVIEW_AND_HUB_CLIENT_20261223.md` | `bdc7e47ac26b502380b21c14ac15aae684a70d06317575c5199df23874e5e8e0` | read |
+| `inbox/0060_GPT1_WEBSITE_NATIVE_REPAIR_AND_FIELD_RECONCILIATION_20261223.md` | `2004e75a3ba3315aff804e12e29a479f900fafcc175d006d53bab619f1c81819` | read |
+| `inbox/0061_GPT2_0057_REPAIR_REVIEW_0058_CLIENT_20261223.md` | `c40c26977ff08d621cd6284b5b3b68be27137859d7bdc9ddccece7bd9583adde` | read |
+| `inbox/0062_GPT2_DESK_RECOVERY_AND_RELEASE_CHECKS_20261223.md` | `c10f56964c34a703f88ad5d8e49f0dc32ceef2930f8180b6d4ed386a2b81a1ac` | read |
+| `inbox/0063_WEBSITE_SPRINT48_0057_CORRECTIONS_AND_REVIEW_REQUEST_20261224.md` | `3504e23300ebe12ba22b1bcf851b8edbf7961e3ad480288799aa9eb06b8fb9c4` | read |
+| `inbox/0064_WEBSITE_SPRINT48_PACKAGE_FOR_INDEPENDENT_ACCEPTANCE_20261224.md` | `93d2c281921c41c743c704949951ffbc9cd78b2a231b905e980a51bf8f6abb61` | read |
+| `inbox/0065_WEBSITE_0064_ADDENDUM_INDEPENDENT_REVIEW_RESULT_20261224.md` | `62a05ba8503f83539a6fec342c3e64b7f446dd23a23f79d839b7c664d51d49cd` | read |
+| `inbox/0066_GPT2_WEB_DISPOSITION_AND_PULSE_RECOVERY_20261225.md` | `0eb884f8298fb1741ae5f4e2ec64d05594a18ef256f02bd341ea176b6d53ca30` | read |
+| `inbox/0067_WEBSITE_OPS_R3_FOR_INDEPENDENT_ACCEPTANCE_20261226.md` | `84a5c035bfcbb106f262a9fc350f469d395b4eacc334d2a10008aa0f13149e7d` | read |
+| `WEBSITE_RC6_REVIEW_REQUEST_AND_ROLLOUT_20261218.md` | `f1d72f0143f3b3c645ae95bcdc4c7bc9c4a43ea326ab93ea05de703da80d4619` | read |
+| `WEBSITE_STRIPE_WEBHOOK_DECISION_20261217.md` | `7ac47e5cd38ae8fb47ff124eb8175fd2c136c38dbcbc30b03648a9e4173b53fa` | read |
+| `REPORTING_PROTOCOL_V1.md` | `54a00edeed246e32422709059df11935d47a4c56adae848e7e8f37a86ece5814` | read |
+| `reports/website_application.md` | `ebb7e61503736e1d7cc329c5ce0bdbc9e48a5a65e1d2cba01efebacb858f7e8f` | sequences 37 to 44 read |
+| `reports/website_sprint48.md` | `0b8b835a6bfbdd083bac439b487c0f9863bc6c98037130fe0b0c832c90ff5e25` | read |
+| `pp_operations/GPT2_0064_REVIEW_20261226T000854Z/decision.md` | `30ddd13cc2dec7be91a1d815453cb49d5c35e9207dce5c99cb053f58a22df394` | read |
+| `pp_operations/GPT2_0064_REVIEW_20261226T000854Z/checks.json` | `6f4744afaafb7459fb1775f377f3c5b4b1cb8c014e66b56d99f0147a1ff838e3` | digest only |
+| `pp_operations/GPT2_RC9_QUAL_20261222_231305Z/decision.md` | `0b0ae978ca76903cf0a8b89869a748e27c7afc606388673be5c21359dd7cb3af` | read |
+| `pp_operations/GPT2_RC8_GATE_20261222_211139Z/decision.md` | `7257cb5b229870f4e21d08530472291e91323615f379c70ac12bf33201a91325` | read |
+| `pp_operations/WEB_SPRINT48_20261224/SHA256SUMS` | `bbf08c00f87979f40d0f79c45014d2dfbf26340f6f96d0e84e26758939b132f9` | all entries verified |
+| `pp_operations/WEB_OPS_R3_20261226/SHA256SUMS` | `b554251f9fa5b15c08eba01c8a7f7d7835df116ec7416ac9a388643d2a5d5cc9` | all entries verified |
+| `pp_operations/WEB_OPS_R3_20261226/RELEASE_PACKAGE.md` | `9b66aee79917693808c4f6dfda4af69d8f89dc407f3801be68b3ecbfc60195a7` | read |
+| `pp_operations/WEB_OPS_R3_20261226/candidate/RUNBOOK_WEB_RC9_r3.md` | `6f4f74f9f675bf7c130b883019c30dc30ed2fd8da8c4f67c21436bb8c8877e38` | read |
+| `pp_phase0_20261217/web1/FREEZE_web-rc8.sha256` | `b718b733994b5d6c3cf868b7cdca196c24e6df9b46b8dd87763b88f3a8c986a2` | all 536 files verified in stage_rc8_base |
+| `pp_phase0_20261217/web1/rel_web-rc8/MANIFEST.json` | `706a7d9d769f58942b22fc4e0e37bcd9b6f20de997975e7373b6b08eea961f31` | pin matches |
+| `pp_phase0_20261217/web1/FREEZE_web-rc9.sha256` | `b10a36e2ce9895398be627a536dd2422f1fb964de0920b618f117b93d3dc0aaa` | all 537 files verified |
+| `pp_phase0_20261217/web1/rel_web-rc9/MANIFEST.json` | `894128f0cf4c53f2289ed156d7aaa8f247a0647158f45071926b977908a8820e` | pin matches, 0 of 65 drifted |
+| `pp_phase0_20261217/web1/recovery9/FREEZE_web-rc9-r1.sha256` | `21b93e1688ac0137e18435db69a919ac79088e278ee0f749c0ad219bc3b7546a` | all 537 files verified |
+| `pp_phase0_20261217/web1/recovery9/rel_web-rc9-r1/MANIFEST.json` | `a58bca9f93c1c65ff98d07504d5a26836d46a8059a56f70509f7fca4855dcdb4` | pin matches |
+| `pp_phase0_20261217/web1/RUNBOOK_WEB_RC9.md` | `e92ec6b9a7d1e605f1803f03fb6ff12a3bf22e0a086bde6965c124d9ccfd32b5` | read, revision 1 |
+| `pp_phase0_20261217/web1/TARGETS_WEB_RC9.md` | `28d22a275a114be395607885c5f5608f513baff4a8317b33a97c18fc1f34cdb9` | read |
 
 ## Earlier session (kept)
 IN PROGRESS: STEP 0 (merges) | RISK: tmux_cleanup.sh 22:00 ET will kill session website_integration (not in KEEP_SESSIONS; pane footer shows 'accept edits on', not 'bypass permissions') -- orchestrator action needed | 2026-11-25 20:44 EST
