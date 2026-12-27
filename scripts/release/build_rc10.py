@@ -33,7 +33,11 @@ PINS = {RC9 / 'MANIFEST.json': '894128f0cf4c53f2289ed156d7aaa8f247a0647158f45071
         RC9 / 'deploy_phase0.py': 'ccca19a1bea1170f8f11790efd5b475d84f7522398588307f7597c1f3113e63e'}
 LIVE_TREE = '238c84ab3'  # this branch's commit of the tree that production serves
 SHIPPED = ('core/', 'templates/', 'static/', 'data/', 'services/', 'config/')  # what the site reads; docs, tests and scripts stay here
+UNPACK = ('core/design_f/', 'core/blueprints/', 'templates/f/', 'static/css/', 'static/js/', 'static/fonts/', 'static/vendor/', 'static/brand/', 'static/images/books/')
 NAME = 'web-rc10'
+# The tool's "rollback --presentation" would leave a mixture that nobody tested (and with an empty list it would roll back
+# everything, past its own interlock). No file has this name, so the command stops before it changes anything.
+NOT_OFFERED = {'presentation': ['not offered for this release: turn PP_FEATURE_DESIGN_F off and restart instead']}
 
 sys.path.insert(0, str(REPO / 'tests/release'))
 sys.dont_write_bytecode = True
@@ -62,7 +66,7 @@ def put(src, dst):
     shutil.copyfile(src, dst)
 
 
-def bundle(out, tree, before, paths, facts, presentation=None):
+def bundle(out, tree, before, paths, facts):
     """One bundle: files/ from tree, original/ from before(path) (a file, or None when the path is new)."""
     files = {}
     for rel in sorted(paths):
@@ -74,8 +78,7 @@ def bundle(out, tree, before, paths, facts, presentation=None):
             put(old, out / 'original' / rel)
         files[rel] = [sha(old) if old else None, sha(new)]
     shutil.copyfile(RC9 / 'deploy_phase0.py', out / 'deploy_phase0.py')
-    shown = presentation or [f for f in files if f.startswith(('templates/', 'static/', 'data/', 'core/design_f/'))]
-    (out / 'MANIFEST.json').write_text(json.dumps({**facts, 'files': files, 'groups': {'presentation': shown}}, indent=1) + '\n')
+    (out / 'MANIFEST.json').write_text(json.dumps({**facts, 'files': files, 'groups': NOT_OFFERED}, indent=1) + '\n')
     return files
 
 
@@ -88,12 +91,6 @@ def main():
         assert sha(p) == want, f'not the reviewed file: {p}'
     commit, out = git('rev-parse', a.commit).strip(), a.out.resolve()
     out.mkdir(parents=True, mode=0o700)
-    tree = out / 'tree'
-    with tarfile.open(fileobj=io.BytesIO(git('archive', '--format=tar', commit, *(d.rstrip('/') for d in SHIPPED), binary=True))) as t:
-        t.extractall(tree)
-    for rel, digest in make_box.PRIVATE.items():
-        put(RC9 / 'files' / rel, tree / rel)
-        assert sha(tree / rel) == digest
 
     # What is released: every file of the site that this branch changed against the live tree. The tests run on a tree whose
     # list is made another way (make_box.release_json): both lists must be the same.
@@ -102,6 +99,13 @@ def main():
     rc9 = json.loads((RC9 / 'MANIFEST.json').read_text())
     rc9_list = json.loads((RC9 / 'files/core/RELEASE.json').read_text())['files']
     want = ({d[1] for d in diff} | set(rc9_list)) - {'core/RELEASE.json'}
+    tree, there = out / 'tree', set(git('ls-tree', '-r', '--name-only', commit).splitlines())
+    unpack = [f for f in there if f in want or f.startswith(UNPACK)]
+    with tarfile.open(fileobj=io.BytesIO(git('archive', '--format=tar', commit, *sorted(unpack), binary=True))) as t:
+        t.extractall(tree)
+    for rel, pinned in make_box.PRIVATE.items():
+        put(RC9 / 'files' / rel, tree / rel)
+        assert sha(tree / rel) == pinned
     release = make_box.release_json(tree, NAME)
     assert set(release['files']) == want, f"the tested list and the changed files differ: {sorted(set(release['files']) ^ want)}"
     (tree / 'core/RELEASE.json').write_text(json.dumps(release, indent=1) + '\n')
@@ -110,16 +114,18 @@ def main():
     # The live tree must still be the one web-rc9 was built against.
     drift = [f for f, (old, _) in rc9['files'].items() if sha(PROD / f) != old]
     assert not drift, f'production has changed under web-rc9: {drift}'
+    links = [f for f in paths if (PROD / f).is_symlink() or (PROD / f).parent.resolve() != (PROD / f).parent]
+    assert not links, f'the tool refuses links in production: {links}'
     now = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds')
     base = {'release': NAME, 'created_utc': now, 'commit': commit, 'expected_startup': {'release': NAME, 'digest': digest, 'integrity': 'ok'}}
     rc9_start = {'release': 'web-rc9', 'digest': startup(rc9_list), 'integrity': 'ok'}
 
     one = bundle(out / 'rel_web-rc10', tree, lambda f: PROD / f if (PROD / f).is_file() else None, paths,
-                 {**base, 'base': 'production as served at build time', 'reopen_paths': rc9['reopen_paths'], 'legacy_bearer_paths': rc9['legacy_bearer_paths'],
+                 {**base, 'original_is': 'production as served at build time', 'reopen_paths': rc9['reopen_paths'], 'legacy_bearer_paths': rc9['legacy_bearer_paths'],
                   'full_rollback_reopens': rc9['full_rollback_reopens'],
                   'notes': ['web-rc9 plus the design; everything new is off unless PP_FEATURE_DESIGN_F=1',
-                            'never "rollback --full" of this bundle: it would bring the insecure original code back',
-                            'never "rollback --presentation": the mixed state was never tested. Turn the design off instead']})
+                            'never "rollback --full" of this bundle: it would bring the code before web-rc9 back',
+                            'the way back is rel_web-rc10-over-rc9: its "rollback --full" gives exact web-rc9']})
 
     def in_rc9(f):
         p = RC9 / 'files' / f
@@ -147,10 +153,11 @@ def main():
                     'expected_startup': {'release': NAME + '-r1', 'digest': startup(r1_files), 'integrity': 'ok'}, 'return_startup': base['expected_startup'],
                     'reopen_paths': [], 'legacy_bearer_paths': [], 'full_rollback_reopens': [], 'sources': r1['sources'],
                     'notes': ['recovery for web-rc10 with every PP_FEATURE_* switch off; the same six pages in the same form as web-rc9-r1',
-                              '"rollback --full" of this bundle restores exact web-rc10; it reopens nothing']}, pages)
-    shutil.rmtree(r1_tree)
+                              '"rollback --full" of this bundle restores exact web-rc10; it reopens nothing']})
 
     changed = sorted(f for f in rc9_list if sha(tree / f) != rc9_list[f])
+    for d in (tree, r1_tree):  # everything that counts is in the bundles now
+        shutil.rmtree(d)
     freeze = '\n'.join(f'{sha(p)}  {p.relative_to(out)}' for p in sorted(out.glob('rel_*/**/*')) if p.is_file()) + '\n'
     (out / f'FREEZE_{NAME}.sha256').write_text(freeze)
     facts = {'release': NAME, 'commit': commit, 'created_utc': now, 'startup': f'{NAME} {digest} ok', 'startup_r1': f"{NAME}-r1 {startup(r1_files)} ok",
