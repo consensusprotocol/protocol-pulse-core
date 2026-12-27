@@ -25,6 +25,12 @@ def local(url, width):
     return f'/media/cover/{m[1]}/{width}/{quote(m[2])}' if m and _NAME.match(m[2]) else None
 
 
+def book(slug, url, width=400):
+    """A book's cover from our own copy (eight come from Open Library), else the registry's address."""
+    own = f'/static/images/books/{slug}.jpg'
+    return local(own if (_SETS['books'] / f'{slug}.jpg').is_file() else url, width) or url
+
+
 def cover(article, ratio=1.6):
     """{'src', 'srcset', 'full'} for an article's cover. ratio is the box's width / height (Pexels crops to it)."""
     url = (getattr(article, 'cover_image_url', None) or '').strip()

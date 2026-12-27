@@ -31,6 +31,8 @@
     if (e.tagName === 'A' && s.display === 'inline' && e.parentElement.textContent.trim().length > e.textContent.trim().length + 8) return; /* a link inside a sentence (WCAG 2.5.8 exception) */
     if (e.matches('.ev a') && r.height >= 23.5) return; /* evidence links: 24 px minimum target with spacing */
     let h = r.height, wd = r.width; const lab = e.matches('input[type=checkbox],input[type=radio]') && e.closest('label'); if (lab) { const l = lab.getBoundingClientRect(); h = l.height; wd = l.width; }
+    /* a link stretched over its card or row with ::after: the target is that card or row */
+    const af = getComputedStyle(e, '::after'); if (s.position === 'static' && af.content !== 'none' && af.position === 'absolute' && ['top', 'right', 'bottom', 'left'].every((k) => af[k] === '0px')) { let p = e.parentElement; while (p && getComputedStyle(p).position === 'static') p = p.parentElement; if (p) { const l = p.getBoundingClientRect(); h = l.height; wd = l.width; } }
     /* a text link whose block is the target (cards, headlines): 24 px is enough when it has its own line */
     const headline = e.closest('h1,h2,h3,h4,p,li,td,dd') && h >= 20 && wd >= 44;
     if ((h < 43.5 || wd < 43.5) && !headline && out.small.length < 40) out.small.push([Math.round(wd), Math.round(h), name(e), (e.getAttribute('aria-label') || e.textContent || e.placeholder || '').trim().slice(0, 30)]); });

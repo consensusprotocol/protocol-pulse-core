@@ -34,7 +34,7 @@ _SUBNAV = {
 _BY_SEGMENT = {seg: name for name, segs in _SECTIONS.items() for seg in segs}
 
 # Files that never change under one name (fonts), or whose URL carries their content hash.
-_HASHED = re.compile(r'^/static/(css/pp-(system|pages|legacy)\.css|js/pp-[a-z-]+\.js|(brand|vendor)/[\w.-]+)$')
+_HASHED = re.compile(r'^/static/(css/pp-(system|pages|legacy|books)\.css|js/pp-[a-z-]+\.js|(brand|vendor)/[\w.-]+)$')
 
 
 def section(path):

@@ -6,7 +6,7 @@ from zoneinfo import ZoneInfo
 
 from markupsafe import Markup
 
-from . import covers, editorial, icons
+from . import covers, editorial, icons, shows
 
 ET = ZoneInfo('America/New_York')
 
@@ -85,5 +85,5 @@ def dayname(value):
 
 
 def install(app):
-    app.jinja_env.globals.update(pp_cover=covers.cover, pp_card=card, pp_article_path=article_path, icon_css=icons.css, pp_csrf=csrf)
+    app.jinja_env.globals.update(pp_cover=covers.cover, pp_book=covers.book, pp_series=shows.of_book, pp_card=card, pp_article_path=article_path, icon_css=icons.css, pp_csrf=csrf)
     app.jinja_env.filters.update(stamp=stamp, plain=plain, host=host, dayname=dayname)

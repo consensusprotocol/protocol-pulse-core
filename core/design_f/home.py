@@ -59,7 +59,7 @@ def shelf(limit=6):
     for b in books_registry.load_registry():
         url = books_registry.cover_url(b)
         if url:
-            out.append({'slug': b['slug'], 'title': b['title'], 'author': b['author'], 'cover': covers.local(url, 400) or url})
+            out.append({'slug': b['slug'], 'title': b['title'], 'author': b['author'], 'cover': covers.book(b['slug'], url)})
         if len(out) == limit:
             break
     return out

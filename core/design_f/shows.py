@@ -73,6 +73,11 @@ def boomers(limit=6):
     return (entry['value'] if entry else _BOOMERS)[:limit]
 
 
+def of_book(slug):
+    """The address of the series about a book, or ''."""
+    return next((f"/podcasts#{s['key']}" for s in SERIES if s['book'] == slug), '')
+
+
 def poster(video, size='mqdefault'):
     """YouTube's picture for a video: mqdefault is 320 x 180, maxresdefault 1280 x 720."""
     return f'https://i.ytimg.com/vi_webp/{video}/{size}.webp'
