@@ -68,7 +68,7 @@
     <figure class="ch" data-chart="c-price"><div class="ch__plot" tabindex="0" role="img" aria-label="Bitcoin price in US dollars over the chosen time range. The table below lists monthly prices."></div></figure>
     <script type="application/json" id="c-price">{{ price_chart|tojson }}</script>
     <details class="ch__table"><summary>Prices as a table</summary><div class="scroll-x"><table><thead><tr><th scope="col">Day</th><th scope="col">Price</th></tr></thead><tbody>{% for d, usd in tables.months %}<tr><th scope="row">{{ d }}</th><td>${{ '{:,}'.format(usd) }}</td></tr>{% endfor %}</tbody></table></div></details>
-    {% else %}<p class="empty">The price history is being loaded. It appears the next time you open this page.</p>{% endif %}
+    {% else %}<p class="empty">The price history has not been read yet. It appears here once the source has answered.</p>{% endif %}
     <dl class="facts">
       <div data-state="price"><dt>Sats for a dollar</dt><dd class="val" data-sats>n/a</dd></div>
       <div data-state="price"><dt>Value of all bitcoin</dt><dd class="val" data-cap>n/a</dd></div>

@@ -226,7 +226,11 @@ window.PP = (function () {
       } else if ((e.metaKey || e.ctrlKey) && e.key === 'k') { e.preventDefault(); location.href = '/search'; }
     });
     qa('[data-dismiss]').forEach(function (b) { b.addEventListener('click', function () { var t = b.closest(b.getAttribute('data-dismiss')); if (t) t.remove(); }); });
-    qa('[data-img] img, img[data-img]').forEach(function (i) { function h() { i.style.visibility = 'hidden'; } i.addEventListener('error', h); if (i.complete && i.src && !i.naturalWidth) h(); });
+    /* a picture that does not load leaves its empty frame, not a broken-image sign */
+    qa('[data-img] img, img[data-img]').forEach(function (i) {
+      function h() { i.removeEventListener('error', h); i.removeAttribute('srcset'); i.src = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='; }
+      i.addEventListener('error', h); if (i.complete && i.src && !i.naturalWidth) h();
+    });
     drawSaved(); newsletter(); video(); housekeeping();
   }
 

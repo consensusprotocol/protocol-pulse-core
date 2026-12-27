@@ -55,6 +55,8 @@
 .alt>p{font:400 15.5px/1.55 var(--font);color:var(--text-2);margin-top:10px;max-width:56ch}
 .alt__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
 .alt__grid>div{border-top:1px solid var(--line);padding-top:10px;font:500 12px/1.4 var(--font);color:var(--text-3)}
+.alt__grid .is-unavailable .unav{display:block;margin-top:4px}
+.dkp+.empty{margin-top:16px;max-width:none}
 .alt__grid b{display:block;font:600 19px/1.2 var(--mono);color:var(--text);margin-top:4px}
 .dev{padding:36px 0 0}
 .devs{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
