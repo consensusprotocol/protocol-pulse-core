@@ -6,7 +6,7 @@
   function put(k, title, value) { q('[data-t="' + k + '"]').textContent = title; q('[data-r="' + k + '"]').textContent = value; }
   function draw() {
     var a = parseFloat(q('#mo-a').value), y = q('#mo-y').value, r = P.rec('price'), usd = r && P.state('price') !== 'unavailable' ? r.data.USD : 0, below = q('[data-below]'), sum;
-    if (below && usd) { var gap = (1 - usd / below.getAttribute('data-below')) * 100; below.textContent = gap > 0 ? gap.toFixed(0) + '% below' : 'above'; }
+    if (below) { var gap = (1 - usd / below.getAttribute('data-below')) * 100; below.textContent = !usd ? '' : gap > 0 ? '; it now stands ' + gap.toFixed(0) + '% lower' : '; it now stands higher'; }
     if (!(a > 0) || !d.cpi[y]) { put('same', 'Please enter an amount and a year from 1913 to 2025', 'n/a'); put('cash', 'Kept in cash', 'n/a'); put('btc', 'Put into bitcoin', 'n/a'); return; }
     sum = '$' + a.toLocaleString('en-US');
     put('same', 'What ' + sum + ' bought in ' + y + ' costs, in November 2026', money(a * d.now / d.cpi[y]));

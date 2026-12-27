@@ -35,7 +35,7 @@
   {% if d.rows %}<table class="lt"><thead><tr><th scope="col">Paid out</th><th scope="col">At today's price</th><th scope="col">Block</th><th scope="col">Mined</th><th scope="col">Fee</th><th scope="col">Transaction</th></tr></thead><tbody>
   {% for r in d.rows %}<tr><td><b>{{ '{:,.2f}'.format(r.btc) }} BTC</b>{% if r.again %}<small>{{ r.again + 1 }} transactions with almost this amount, most likely the same coins moving on</small>{% endif %}</td><td data-btc="{{ r.btc }}"></td><td data-l="Block ">{{ '{:,}'.format(r.height) }}</td><td>{{ r.time|stamp }}</td><td data-l="Fee ">{{ '{:,}'.format(r.fee) }} sats</td><td><a href="https://mempool.space/tx/{{ r.id }}" rel="noopener nofollow" target="_blank">{{ r.id[:8] }}…{{ r.id[-6:] }}<span class="sr-only"> (opens mempool.space in a new tab)</span></a></td></tr>
   {% endfor %}</tbody></table>
-  <p class="note">{% if d.rows|length == 25 %}The 25 largest are listed. {% endif %}Source: <a href="https://mempool.space" rel="noopener">mempool.space</a>, block contents. The list is read again as new blocks arrive.</p>
+  <p class="note val">{% if d.rows|length == 25 %}The 25 largest are listed. {% endif %}Source: <a href="https://mempool.space" rel="noopener">mempool.space</a>, block contents. The list is read again as new blocks arrive.</p>
   {% else %}<p class="empty">No transaction of {{ large }} BTC or more in these blocks.</p>{% endif %}
   {% else %}<p class="empty">The blocks are being read. This takes a few seconds, and the list appears here by itself.</p>{% endif %}
 </section>

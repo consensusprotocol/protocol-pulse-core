@@ -117,7 +117,7 @@
 <div class="sec two--dk">
   {% if cycle_chart %}<section class="pn" aria-labelledby="cy-h">
     <h2 class="pn__h" id="cy-h">The price after each halving</h2>
-    <p class="lede2">Today is day {{ '{:,}'.format(p.day) }} since the halving of April 20, 2024. The price is now <b data-mult="{{ p.cycles[-1].base }}">{{ '%.2f'|format(p.cycles[-1].points[-1][1]) }}</b> times what it was that day.</p>
+    <p class="lede2">Today is day {{ '{:,}'.format(p.day) }} since the halving of April 20, 2024. Price now, as a multiple of that day: <b data-mult="{{ p.cycles[-1].base }}">{{ '%.2f'|format(p.cycles[-1].points[-1][1]) }}</b>.</p>
     <figure class="ch ch--tall" data-chart="c-cycles"><div class="ch__plot" tabindex="0" role="img" aria-label="Bitcoin price as a multiple of the price on halving day, for the halvings of 2012, 2016, 2020 and 2024. The table below lists every hundredth day."></div></figure>
     <script type="application/json" id="c-cycles">{{ cycle_chart|tojson }}</script>
     <details class="ch__table"><summary>Multiples as a table</summary><div class="scroll-x"><table><thead><tr><th scope="col">Day</th>{% for c in p.cycles %}<th scope="col">{{ c.year }}</th>{% endfor %}</tr></thead><tbody>{% for n, cells in tables.cycles %}<tr><th scope="row">{{ '{:,}'.format(n) }}</th>{% for v in cells %}<td>{{ '%.2f×'|format(v) if v is not none else '' }}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div></details>

@@ -60,7 +60,7 @@
   <div class="how">
     <div><h3>Cash is not savings</h3><p>The line shows a banknote in a drawer. Money in a savings account earned interest, and wages rose too. Whether they kept up depends on the years and on the person.</p></div>
     <div><h3>The basket changes</h3><p>The index compares what households bought then with what they buy now, and those are not the same things. Over a century it is a careful estimate.</p></div>
-    <div><h3>Bitcoin falls as well</h3><p>After its highs of 2013, 2017 and 2021 it lost more than three quarters of its value each time.{% if high %} It now stands <span data-below="{{ high.usd }}">below</span> its high of ${{ '{:,}'.format(high.usd) }} on {{ high.at|dayname }}.{% endif %}</p></div>
+    <div><h3>Bitcoin falls as well</h3><p>After its highs of 2013, 2017 and 2021 it lost more than three quarters of its value each time.{% if high %} Its high was ${{ '{:,}'.format(high.usd) }} on {{ high.at|dayname }}<span data-below="{{ high.usd }}"></span>.{% endif %}</p></div>
   </div>
 </section>
 <section class="sec narrow"><blockquote class="qt"><p>“The root problem with conventional currency is all the trust that's required to make it work.”</p><footer>Satoshi Nakamoto, <a class="link" href="https://satoshi.nakamotoinstitute.org/posts/p2pfoundation/1/" rel="noopener">P2P Foundation forum</a>, February 11, 2009</footer></blockquote></section>

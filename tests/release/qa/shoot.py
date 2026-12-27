@@ -98,9 +98,6 @@ async def one(ctx_factory, a, path, view, theme, out):
             rec['console'] = [x for x in rec['console'] if f'status of {r.status}' not in x]
         rec['audit'] = await page.evaluate(AUDIT, {'mobile': view < 700})
         rec['links'] = await page.evaluate("[...new Set([...document.querySelectorAll('a[href]')].map(e=>e.href))].filter(h=>/^https?:/.test(h))")
-        if a.focus:
-            rec['focus'] = await focus(page)
-            await page.evaluate('document.activeElement.blur();scrollTo(0,0)')
         if not a.no_shots:
             name = re.sub(r'[^a-z0-9]+', '-', path.lower()).strip('-') or 'home'
             f = out / f'{name}_{view}_{theme}.jpg'
@@ -109,6 +106,8 @@ async def one(ctx_factory, a, path, view, theme, out):
             size = await page.evaluate('[document.documentElement.scrollWidth,document.documentElement.scrollHeight]')
             await page.screenshot(path=str(f), type='jpeg', quality=72, full_page=a.full, clip={'x': 0, 'y': 0, 'width': view, 'height': min(size[1], a.maxh)} if a.full else None)
             rec['shot'] = str(f)
+        if a.focus:  # after the picture: the walk scrolls the page and its menus
+            rec['focus'] = await focus(page)
     except Exception as e:  # a page that cannot be measured is a failure, not a skipped row
         rec['errors'].append(f'{type(e).__name__}: {str(e)[:200]}')
     await ctx.close()

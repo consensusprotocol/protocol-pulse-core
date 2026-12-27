@@ -32,7 +32,6 @@
 .rb i{display:block;height:12px;min-width:2px;border-radius:0 4px 4px 0;background:var(--data-line)}
 .rb b{font:600 14px/1.3 var(--mono);color:var(--text);text-align:right;font-variant-numeric:tabular-nums}
 .rb b small{font:500 12.5px/1.3 var(--font);color:var(--text-3);margin-left:6px}
-.is-unavailable .ch,.is-unavailable .ch__ranges,.is-unavailable .ch__table,.is-unavailable .rb{display:none}
 .emb pre{margin:14px 0 0;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font:500 13px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
 .emb code{font:500 13.5px/1.6 var(--mono);color:var(--text)}
 @media(max-width:960px){.duo{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:14px}}
@@ -44,7 +43,7 @@
 {% if price %}<section class="pn" id="c-price-s" data-fresh="3600" aria-labelledby="c-price-h">
   <div class="hd" data-state="price"><h2 class="pn__h" id="c-price-h">Price</h2><div class="hd__r"><span class="hd__v val sk" data-v-price>$00,000</span><span class="unav">Live price not available.</span><span data-age="price">loading…</span></div></div>
   {{ ranges('c-price', ((1, '1 day'), (7, '1 week'), (30, '1 month'), (90, '3 months'), (365, '1 year'), (1461, '4 years'), (0, 'All')), 365) }}{{ plot('c-price', price, true) }}
-  <dl class="facts" data-stats="c-price"><div><dt>Change in this range</dt><dd data-s="chg">n/a</dd><small>since <span data-s="since"></span></small></div><div><dt>Highest in this data</dt><dd data-s="high">n/a</dd><small data-s="highat"></small></div><div><dt>Lowest in this data</dt><dd data-s="low">n/a</dd><small data-s="lowat"></small></div></dl>
+  <dl class="facts" data-stats="c-price"><div><dt>Change in this range</dt><dd data-s="chg">n/a</dd><small><span data-s="since"></span> to <span data-s="until"></span></small></div><div><dt>Highest in this data</dt><dd data-s="high">n/a</dd><small data-s="highat"></small></div><div><dt>Lowest in this data</dt><dd data-s="low">n/a</dd><small data-s="lowat"></small></div></dl>
   {{ table(price) }}
   <p class="note">{{ price.note }} The last point is the live price. “All” uses a logarithmic scale, where equal steps are equal percentages. Source: <a href="{{ price.url }}" rel="noopener">{{ price.source }}</a>.</p>
 </section>{% else %}{{ missing('c-price', 'Price') }}{% endif %}
@@ -60,7 +59,7 @@
   </section>
   {% if pools %}<section class="pn" id="c-pool-s" data-fresh="3600" aria-labelledby="c-pool-h" data-panel data-at="{{ pools.at }}" data-max="{{ pools.max }}">
     <div class="hd"><h2 class="pn__h" id="c-pool-h">Who finds the blocks</h2><div class="hd__r"><span class="state" data-chip></span><span class="read" data-read></span></div></div>
-    <p class="lede2">The three largest pools found {{ '%.0f'|format(pools.three) }}% of the {{ '{:,}'.format(pools.blocks) }} blocks of the last seven days.</p>
+    <p class="lede2 val">The three largest pools found {{ '%.0f'|format(pools.three) }}% of the {{ '{:,}'.format(pools.blocks) }} blocks of the last seven days.</p>
     <ol class="rb">{% for name, n, share in pools.rows %}<li><span>{{ name }}</span><span><i style="width:{{ '%.1f'|format(100 * share / pools.rows[0][2]) }}%"></i></span><b>{{ '%.1f'|format(share) }}%<small>{{ n }}</small></b></li>{% endfor %}<li><span>All others</span><span><i style="width:{{ '%.1f'|format(100 * pools.rest[1] / pools.rows[0][2]) }}%"></i></span><b>{{ '%.1f'|format(pools.rest[1]) }}%<small>{{ pools.rest[0] }}</small></b></li></ol>
     <p class="note">Share and number of blocks. A pool joins the work of many miners, who can leave it at any time. Source: <a href="{{ pools.url }}" rel="noopener">{{ pools.source }}</a>.</p>
   </section>{% else %}{{ missing('c-pool', 'Who finds the blocks') }}{% endif %}

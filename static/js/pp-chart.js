@@ -5,7 +5,7 @@
    x is days since 1970 (date; a fraction is an hour) or a plain count (day). Also: "lo" and "hi" fix the scale; "gap" is the number of
    days without a value after which the line breaks; "live":"price" adds a last point that follows the live price.
    Optional: <div data-ranges="ID"><button data-days="90" aria-pressed="true">, data-log for a log scale, and [data-stats="ID"] with
-   [data-s="chg|high|low|since|highat|lowat"], the figures of the chosen range. A readout follows the pointer, a finger or the arrow
+   [data-s="chg|high|low|since|until|highat|lowat"], the figures of the chosen range. A readout follows the pointer, a finger or the arrow
    keys; every chart also has a table beside it, so nothing is only in the readout. PP.charts() draws charts added later. */
 (function () {
   'use strict';
@@ -64,7 +64,7 @@
     function stats() {
       if (!box) return; var p = cut(d.series[0].p), a = p[0], z = p[p.length - 1], hi = a, lo = a, out;
       p.forEach(function (v) { if (v[1] > hi[1]) hi = v; if (v[1] < lo[1]) lo = v; }); var times = z[1] / a[1], close = view.days && view.days <= 31;
-      out = {chg: times > 20 ? num(times) + '\u00d7' : P.fmt.arrow((times - 1) * 100), high: fmt[0](hi[1]), low: fmt[0](lo[1]), since: when(a[0], close), highat: when(hi[0], close), lowat: when(lo[0], close)};
+      out = {chg: times > 20 ? num(times) + '\u00d7' : P.fmt.arrow((times - 1) * 100), high: fmt[0](hi[1]), low: fmt[0](lo[1]), since: when(a[0], close), until: when(z[0], close), highat: when(hi[0], close), lowat: when(lo[0], close)};
       Object.keys(out).forEach(function (k) { qa('[data-s="' + k + '"]', box).forEach(function (e) { e.textContent = out[k]; }); });
     }
     function draw() {

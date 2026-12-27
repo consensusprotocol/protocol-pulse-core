@@ -25,7 +25,7 @@
   function chance(p) { return p > .99 ? 'over 99%' : p >= .1 ? (p * 100).toFixed(0) + '%' : p >= .001 ? (p * 100).toFixed(2) + '%' : p > 0 ? '1 in ' + P.fmt.int(+(1 / p).toPrecision(3)) : 'none'; }
   function alone() {
     var h = live('hash'), b = live('blocks'), p = live('price'), own = num('#so-h') * +q('#so-u').value;
-    if (!h) { ['block', 'year', 'wait'].forEach(function (k) { put(k, 'n/a'); }); return; }
+    if (!h) { ['block', 'year', 'wait'].forEach(function (k) { put(k, 'n/a'); }); put('net', 'not available'); put('prize', 'not available'); return; }
     var share = own / (h.currentHashrate + own), year = share * 52560, reward = b ? 50 / Math.pow(2, Math.floor(b[0].height / 210000)) : 0;
     put('block', own ? '1 in ' + P.fmt.int(+(1 / share).toPrecision(3)) : 'none'); put('year', chance(1 - Math.exp(-year))); put('wait', own ? every(1 / year) : 'for ever');
     put('prize', reward ? reward + ' BTC and the fees' + (p ? ', about ' + P.fmt.usd(reward * p.USD) : '') : ''); put('net', P.fmt.eh(h.currentHashrate) + ' EH/s');

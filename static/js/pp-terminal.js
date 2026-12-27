@@ -14,9 +14,10 @@
     var p = P.rec('price'), old = P.rec('price24'), b = P.rec('blocks'), fee = P.rec('fees'), usd = p && P.state('price') !== 'unavailable' ? p.data.USD : 0, height = b && P.state('blocks') !== 'unavailable' ? b.data[0].height : 0, left, day, hi;
     if (usd) {
       change('1', usd, old && old.data.prices && old.data.prices[0] && old.data.prices[0].USD); ['7', '30', '365'].forEach(function (n) { change(n, usd, ago[n]); });
-      put('[data-sats]', f.int(1e8 / usd)); qa('[data-mult]').forEach(function (e) { e.textContent = (usd / e.getAttribute('data-mult')).toFixed(2); }); hi = q('[data-high]'); if (hi) hi.textContent = f.pct((usd / hi.getAttribute('data-high') - 1) * 100, 0);
+      put('[data-sats]', f.int(1e8 / usd)); hi = q('[data-high]'); if (hi) hi.textContent = f.pct((usd / hi.getAttribute('data-high') - 1) * 100, 0);
       if (height) put('[data-cap]', '$' + (usd * issued(height) / 1e12).toFixed(2) + ' trillion');
     }
+    qa('[data-mult]').forEach(function (e) { e.textContent = usd ? (usd / e.getAttribute('data-mult')).toFixed(2) : 'n/a'; });
     if (height) {
       put('[data-issued]', f.int(Math.floor(issued(height)))); put('[data-issued-sub]', (issued(height) / 21e4).toFixed(1) + '% of 21 million');
       left = 210000 - height % 210000; day = new Date(P.now() + left * 6e5);
