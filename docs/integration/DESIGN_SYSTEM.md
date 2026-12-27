@@ -57,7 +57,7 @@ Page-only CSS goes in a `<style>` inside `{% block head %}`. On a converted page
 - Under 600 KB for the first load of any page (homepage 400 KB). Pictures: right size, `loading="lazy"`, `width` and `height`.
 - Libraries come from `static/vendor/`, not from a CDN. No Three.js. Video is click-to-load: `[data-video="ID"]` with a `[data-play]` button.
 - The only third parties a page may contact by itself: mempool.space data, map tiles on the map, Cloudflare Turnstile beside a form, cover
-  pictures from images.pexels.com.
+  pictures from images.pexels.com, video stills from i.ytimg.com (`loading="lazy"`, `referrerpolicy="no-referrer"`).
 - No page view may call a paid or AI service.
 
 ## Do not touch

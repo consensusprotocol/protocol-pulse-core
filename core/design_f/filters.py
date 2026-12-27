@@ -78,6 +78,12 @@ def csrf():
     return session['csrf_token']
 
 
+def dayname(value):
+    """'Oct 6, 2025' from seconds since 1970 or from an ISO date (both UTC)."""
+    d = datetime.fromtimestamp(value, timezone.utc) if isinstance(value, (int, float)) else datetime.fromisoformat(str(value)[:10])
+    return f'{d:%b} {d.day}, {d.year}'
+
+
 def install(app):
     app.jinja_env.globals.update(pp_cover=covers.cover, pp_card=card, pp_article_path=article_path, icon_css=icons.css, pp_csrf=csrf)
-    app.jinja_env.filters.update(stamp=stamp, plain=plain, host=host)
+    app.jinja_env.filters.update(stamp=stamp, plain=plain, host=host, dayname=dayname)

@@ -69,7 +69,7 @@
   });
   /* start after the page's other scripts have subscribed */
   document.addEventListener('DOMContentLoaded', function () {
-    var need = Object.keys(P.DEFS).filter(function (id) { return q('[data-state="' + id + '"]') || (id === 'price24' && q('[data-v-chg]')); });
+    var need = Object.keys(P.DEFS).filter(function (id) { return q('[data-state="' + id + '"]') || (id === 'price24' && q('[data-v-chg],[data-chg="1"]')); });
     if (need.length) P.start(need);
   });
 })();

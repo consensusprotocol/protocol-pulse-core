@@ -478,6 +478,7 @@ def _term_v2_on():
 
 @pages_bp.route('/terminal')
 @pages_bp.route('/signal-terminal')
+@features.design('terminal.desk')
 def signal_terminal():
     """Signal Terminal — Bloomberg-grade Bitcoin intelligence dashboard."""
     import requests as _req
@@ -1223,6 +1224,7 @@ def _get_podcast_sections(per_section=6):
     return sections_list
 
 @pages_bp.route('/podcasts')
+@features.design('media.ours')
 def podcasts():
     """Cypherpunk'd series showcase — dedicated podcast page."""
     series_config = {
@@ -1401,6 +1403,7 @@ def _get_media_hub_books():
 
 @pages_bp.route('/media')
 @pages_bp.route('/media-hub')
+@features.design('media.hub')
 def media_hub():
     """Bitcoin Media Command Center — RSS feeds, YouTube, D3 network, signal scores"""
     import features
@@ -2363,6 +2366,7 @@ def subscribe_ghl():
         return redirect(url_for('pages.subscribe_ghl'))
 
 @pages_bp.route('/series/<series_slug>')
+@features.design('media.series')
 def watch_series(series_slug):
     """
     Watch a video series with episode navigation sidebar.

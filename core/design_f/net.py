@@ -11,6 +11,8 @@ import threading
 import time
 import urllib.request
 
+from . import ROOT
+
 BASE = 'https://mempool.space'
 _EVERY = {'price': 60, 'price24': 1800, 'blocks': 45, 'fees': 60, 'diff': 300, 'hash': 1800, 'mempool': 60}
 _PATH = {'price': '/api/v1/prices', 'blocks': '/api/v1/blocks', 'fees': '/api/v1/fees/recommended',
@@ -74,3 +76,51 @@ def seed():
             threading.Thread(target=_refresh, args=(due,), daemon=True, name='net-seed').start()
     with _lock:
         return {k: v for k, v in _data.items() if now * 1000 - v['polled_at'] < _DROP_AFTER * 1000}
+
+
+# ---- slower data (price history, fear and greed): the last value read, kept on disk so a restart does not lose it ----
+_CACHE = ROOT / 'data' / 'cache'
+_slow = {}
+_reading = set()
+_retry = {}
+
+
+def fetch(url, limit=2_000_000, timeout=20):
+    req = urllib.request.Request(url, headers={'User-Agent': 'website/1.0', 'Accept': 'application/json'})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return json.loads(r.read(limit))
+
+
+def _read_slow(key, read):
+    try:
+        entry = {'at': time.time(), 'value': read()}
+        _slow[key] = entry
+        _CACHE.mkdir(parents=True, exist_ok=True)
+        tmp = _CACHE / f'.{key}.tmp'
+        tmp.write_text(json.dumps(entry, separators=(',', ':')))
+        tmp.replace(_CACHE / f'{key}.json')
+    except Exception as e:  # keep the last value; its time shows how old it is
+        logging.info('slow read %s: %s', key, type(e).__name__)
+        _retry[key] = time.time() + 300
+    finally:
+        with _lock:
+            _reading.discard(key)
+
+
+def cached(key, read, every, keep):
+    """The last value of read() as {'at': seconds, 'value': ...}, or None when it is older than `keep` seconds or was never
+    read. Never waits: a value older than `every` seconds is read again by one background thread."""
+    now = time.time()
+    entry = _slow.get(key)
+    if entry is None:
+        try:
+            entry = _slow[key] = json.loads((_CACHE / f'{key}.json').read_text())
+        except (OSError, ValueError):
+            entry = None
+    if (entry is None or now - entry['at'] > every) and _retry.get(key, 0) <= now:
+        with _lock:
+            start = key not in _reading
+            _reading.add(key)
+        if start:
+            threading.Thread(target=_read_slow, args=(key, read), daemon=True, name='read-' + key).start()
+    return entry if entry and now - entry['at'] < keep else None

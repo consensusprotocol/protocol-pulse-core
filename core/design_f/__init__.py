@@ -17,12 +17,19 @@ TEMPLATES = ROOT / 'templates' / 'f'
 
 # First path segment -> the section shown as current in the header and the tab bar.
 _SECTIONS = {
-    'news': ('articles', 'article', 'category', 'bitcoin', 'defi', 'innovation', 'privacy', 'regulation', 'briefing', 'search', 'newsletter'),
+    'news': ('articles', 'article', 'category', 'bitcoin', 'defi', 'innovation', 'privacy', 'regulation', 'search', 'newsletter'),
     'intel': ('terminal', 'signal-terminal', 'intelligence', 'intelligence-terminal', 'intelligence-v2', 'panopticon', 'charts', 'sentiment',
-              'dossier', 'live', 'mining', 'mining-risk', 'nodes', 'whale-watcher', 'hud', 'value-stream', 'scorecard', 'solo-slayers',
-              'operator-costs', 'ai-tracker', 'disruption-tracker', 'kill-list'),
+              'dossier', 'live', 'mining', 'mining-risk', 'nodes', 'whale-watcher', 'hud', 'scorecard', 'solo-slayers', 'briefing',
+              'sarah-briefing', 'operator-costs', 'ai-tracker', 'disruption-tracker', 'kill-list'),
     'media': ('media', 'media-hub', 'podcasts', 'podcast', 'bitcoin-music', 'bitcoin-artists', 'bitcoin-boomers', 'events', 'series'),
     'books': ('books', 'sovereign-money'),
+}
+# The pages shown in the bar under the header on every page of a section.
+_SUBNAV = {
+    'intel': ('Intelligence', (('/terminal', 'Terminal'), ('/live', 'Live network'), ('/charts', 'Charts'), ('/mining', 'Mining'), ('/sentiment', 'Sentiment'),
+                               ('/panopticon', 'Panopticon'), ('/dossier', 'Dossier'), ('/briefing', 'Briefings'))),
+    'media': ('Media', (('/media', 'Media Hub'), ('/podcasts', 'Our Shows'), ('/bitcoin-music', 'Bitcoin Music'), ('/bitcoin-artists', 'Artists'),
+                        ('/bitcoin-boomers', 'Bitcoin Boomers'), ('/events', 'Events'))),
 }
 _BY_SEGMENT = {seg: name for name, segs in _SECTIONS.items() for seg in segs}
 
@@ -45,7 +52,8 @@ def install(app):
 
     @app.context_processor
     def design_context():
-        return {'pp_section': section(request.path), 'pp_now_ms': int(time.time() * 1000)}
+        now = section(request.path)
+        return {'pp_section': now, 'pp_subnav': _SUBNAV.get(now), 'pp_now_ms': int(time.time() * 1000)}
 
     @app.after_request
     def design_cache_headers(response):

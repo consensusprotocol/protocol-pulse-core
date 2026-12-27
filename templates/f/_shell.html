@@ -42,7 +42,7 @@
 {%- set links = (('news', '/articles', 'News'), ('intel', '/terminal', 'Intelligence'), ('media', '/media', 'Media'), ('books', '/books', 'Books')) %}
 {%- set menu = (
   ('Intelligence', (('/terminal', 'Terminal'), ('/panopticon', 'Panopticon'), ('/charts', 'Charts'), ('/sentiment', 'Sentiment'), ('/dossier', 'Dossier'), ('/briefing', 'Briefings'))),
-  ('Media', (('/media', 'Media Hub'), ('/podcasts', 'Podcasts'), ('/bitcoin-music', 'Bitcoin Music'), ('/bitcoin-artists', 'Artists'), ('/bitcoin-boomers', 'Bitcoin Boomers'))),
+  ('Media', (('/media', 'Media Hub'), ('/podcasts', 'Our Shows'), ('/bitcoin-music', 'Bitcoin Music'), ('/bitcoin-artists', 'Artists'), ('/bitcoin-boomers', 'Bitcoin Boomers'))),
   ('Sovereign Library', (('/books', 'The Library'), ('/sovereign-money', 'Sovereign Money'), ('/freedom-tech', 'Freedom Tech'), ('/cypherpunks', 'Cypherpunks'))),
   ('Network', (('/map', 'Bitcoin Maps'), ('/nostr', 'Nostr'), ('/events', 'Events'), ('/merch', 'Merch'), ('/about', 'About'))),
   ('Partners', (('/affiliates', 'Affiliates'), ('/curated-mining', 'Curated Mining'), ('/sponsors', 'Sponsor Us')))) %}
@@ -77,7 +77,7 @@
   <div class="sheet__scrim" data-sheet-close></div>
   <div class="sheet__panel">
     <div class="sheet__grab" aria-hidden="true"></div>
-    <div class="sheet__grid">{% for href, name in (('/articles', 'News'), ('/terminal', 'Intelligence'), ('/media', 'Media'), ('/books', 'Books'), ('/panopticon', 'Panopticon'), ('/podcasts', 'Podcasts'), ('/charts', 'Charts'), ('/map', 'Bitcoin Maps')) %}<a href="{{ href }}">{{ name }}</a>{% endfor %}</div>
+    <div class="sheet__grid">{% for href, name in (('/articles', 'News'), ('/terminal', 'Intelligence'), ('/media', 'Media'), ('/books', 'Books'), ('/panopticon', 'Panopticon'), ('/podcasts', 'Our Shows'), ('/charts', 'Charts'), ('/map', 'Bitcoin Maps')) %}<a href="{{ href }}">{{ name }}</a>{% endfor %}</div>
     {% for name, items in menu %}<details class="sheet__more"><summary>{{ name }} {{ m.icon('chev-d', 'svg-i--s') }}</summary><div class="sheet__grid">{% for href, n in items %}<a href="{{ href }}">{{ n }}</a>{% endfor %}</div></details>{% endfor %}
     <div class="sheet__foot">
       {% if current_user.is_authenticated %}{% if current_user.is_admin %}<a class="btn btn--ghost" href="/admin">Admin</a>{% endif %}<a class="btn btn--ghost" href="/logout">Log out</a>
@@ -86,6 +86,7 @@
     <div class="sheet__foot"><button class="btn btn--ghost btn--wide" type="button" data-sheet-close>Close</button></div>
   </div>
 </div>
+{% block subnav %}{% if pp_subnav %}<nav class="subnav" aria-label="{{ pp_subnav[0] }} pages"><div class="subnav__in">{% for href, name in pp_subnav[1] %}<a href="{{ href }}"{% if request.path == href %} aria-current="page"{% endif %}>{{ name }}</a>{% endfor %}</div></nav>{% endif %}{% endblock %}
 {% block strip %}{% endblock %}
 <main id="main" class="{% block main_class %}page{% endblock %}"{% block theme_scope %}{% endblock %} tabindex="-1">
 {% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}<div class="page flashes">{% for category, message in messages %}<div class="flash flash--{{ category }}" role="alert"><span>{{ message }}</span><button type="button" aria-label="Dismiss" data-dismiss=".flash">&times;</button></div>{% endfor %}</div>{% endif %}{% endwith %}
@@ -96,7 +97,7 @@
     <div class="foot__top">
       <div class="foot__brand"><a class="brand" href="/" aria-label="Protocol Pulse home"><svg class="lockup" viewBox="0 0 775 109" aria-hidden="true" focusable="false"><use href="#f-lockup"/></svg></a>
         <p>The future is happening. Independent intelligence on money, technology and freedom.</p></div>
-      <nav aria-label="Read and watch"><h2>Read and watch</h2><ul><li><a href="/articles">News</a></li><li><a href="/briefing">Briefings</a></li><li><a href="/media">Media Hub</a></li><li><a href="/podcasts">Podcasts</a></li><li><a href="/books">The Sovereign Library</a></li></ul></nav>
+      <nav aria-label="Read and watch"><h2>Read and watch</h2><ul><li><a href="/articles">News</a></li><li><a href="/briefing">Briefings</a></li><li><a href="/media">Media Hub</a></li><li><a href="/podcasts">Our Shows</a></li><li><a href="/books">The Sovereign Library</a></li></ul></nav>
       <nav aria-label="Tools"><h2>Tools</h2><ul><li><a href="/terminal">Terminal</a></li><li><a href="/panopticon">Panopticon</a></li><li><a href="/charts">Charts</a></li><li><a href="/map">Bitcoin Maps</a></li><li><a href="/sovereign-custody">Cold storage guide</a></li></ul></nav>
       <nav aria-label="Protocol Pulse"><h2>Protocol Pulse</h2><ul><li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li><li><a href="/donate">Support Us</a></li><li><a href="/merch">Merch</a></li><li><a href="/privacy-policy">Privacy</a></li></ul></nav>
     </div>

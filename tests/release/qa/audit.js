@@ -37,7 +37,8 @@
   let last = 0; document.querySelectorAll('h1,h2,h3,h4,h5,h6').forEach((h) => { if (!vis(h) && !h.closest('.sr-only')) return; const l = +(h.getAttribute('aria-level') || h.tagName[1]); if (last && l > last + 1) out.headings.push(`h${last}->h${l} ${h.textContent.trim().slice(0, 40)}`); last = l; });
   const h1 = document.querySelectorAll('h1:not([aria-level])').length; if (h1 !== 1) out.headings.push(`${h1} h1`);
   /* old identity: painted colours, not just source text */
-  const red = (c) => c[3] > .3 && c[0] > 150 && c[1] < 62 && c[2] < 62, cool = (c) => { const mx = Math.max(c[0], c[1], c[2]), mn = Math.min(c[0], c[1], c[2]); return c[3] > .3 && mx - mn > 60 && c[2] === mx; };
+  // the brand's own Signal Red on light surfaces (#C03130) is allowed; every other strong red is the old identity
+  const red = (c) => c[3] > .3 && c[0] > 150 && c[1] < 62 && c[2] < 62 && !(c[0] === 192 && c[1] === 49 && c[2] === 48), cool = (c) => { const mx = Math.max(c[0], c[1], c[2]), mn = Math.min(c[0], c[1], c[2]); return c[3] > .3 && mx - mn > 60 && c[2] === mx; };
   const tally = {}; document.querySelectorAll('body *').forEach((e) => { if (!vis(e) || e.closest('.cf-turnstile')) return; const s = getComputedStyle(e);
     for (const p of ['color', 'backgroundColor', 'borderTopColor', 'fill', 'stroke']) { if (p === 'borderTopColor' && s.borderTopWidth === '0px') continue; if ((p === 'fill' || p === 'stroke') && !e.closest('svg')) continue; if (p === 'color' && ![...e.childNodes].some((n) => n.nodeType === 3 && n.nodeValue.trim())) continue;
       const v = s[p]; if (!v || v === 'none' || v.startsWith('url')) continue; const c = rgba(v), k = red(c) ? 'red' : cool(c) ? 'blue/purple' : null; if (k) { const id = `${k} ${p} ${v} ${name(e)}`; tally[id] = (tally[id] || 0) + 1; } } });

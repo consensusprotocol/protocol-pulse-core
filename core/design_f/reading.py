@@ -17,16 +17,16 @@ def _page():
     return max(1, min(request.args.get('page', 1, type=int) or 1, 100000))
 
 
-def _pager(page, total, **args):
+def _pager(page, total, per=PER_PAGE, **args):
     """Addresses for the pager; every other query value (topic, search words) is kept."""
-    pages = max(1, -(-total // PER_PAGE))
+    pages = max(1, -(-total // per))
     page = min(page, pages)
 
     def at(n):
         q = {k: v for k, v in {**args, 'page': n if n > 1 else None}.items() if v}
         return request.path + ('?' + '&'.join(f'{k}={quote_plus(str(v))}' for k, v in q.items()) if q else '')
     near = [n for n in range(page - 2, page + 3) if 1 <= n <= pages]
-    return {'page': page, 'pages': pages, 'total': total, 'offset': (page - 1) * PER_PAGE, 'near': [(n, at(n)) for n in near],
+    return {'page': page, 'pages': pages, 'total': total, 'offset': (page - 1) * per, 'near': [(n, at(n)) for n in near],
             'first': at(1) if near[0] > 1 else '', 'last': (pages, at(pages)) if near[-1] < pages else None,
             'newer': at(page - 1) if page > 1 else '', 'older': at(page + 1) if page < pages else ''}
 

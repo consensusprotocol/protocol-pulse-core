@@ -197,6 +197,7 @@ window.PP = (function () {
     qa('[data-theme-toggle]').forEach(function (b) { b.addEventListener('click', function () { setTheme(theme() === 'dark' ? 'light' : 'dark', true); }); });
     try { matchMedia('(prefers-color-scheme: light)').addEventListener('change', function (e) { if (!localStorage.getItem('pp-theme')) setTheme(e.matches ? 'light' : 'dark', false); }); } catch (e) { /* older browser */ }
 
+    var here = q('.subnav [aria-current]'), bar = here && here.parentNode; if (bar && bar.scrollWidth > bar.clientWidth) bar.scrollLeft = here.offsetLeft - (bar.clientWidth - here.offsetWidth) / 2;
     var more = q('[data-more]'), btn = q('[data-more-btn]');
     function setMore(o) { if (more) { more.setAttribute('data-open', o ? '1' : '0'); btn.setAttribute('aria-expanded', String(o)); } }
     if (more) {
