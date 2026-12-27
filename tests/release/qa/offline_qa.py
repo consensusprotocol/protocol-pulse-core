@@ -27,7 +27,8 @@ PROBE = r"""() => {
   return out; }"""
 
 
-OWN = re.compile(r'^is-live Unusual today|^state state--live live$')  # our own recorded readings, kept on this server: not an outside source
+# our own recorded readings, kept on this server: not an outside source
+OWN = re.compile(r'is-live (Unusual today|Morning brief|Network monitor|On the network|On the chain|Options|Futures|Mood|Outside Bitcoin)|^state state--live live$')
 
 
 async def main():

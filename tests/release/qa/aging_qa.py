@@ -50,6 +50,7 @@ async def main():
     ap.add_argument('--base', default='http://127.0.0.1:5079')
     ap.add_argument('--paths', nargs='+', required=True)
     ap.add_argument('--shots')
+    ap.add_argument('--storage', help='signed-in browser state from session.py')
     ap.add_argument('--jobs', type=int, default=6)
     ap.add_argument('--plant', action='store_true', help='test of this checker: serve the style sheet without the rule that hides expired values; every page must fail')
     a = ap.parse_args()
@@ -60,7 +61,7 @@ async def main():
         b = await pw.chromium.launch()
 
         async def one(path):
-            ctx = await b.new_context(viewport={'width': 1280, 'height': 900}, color_scheme='light', service_workers='block')
+            ctx = await b.new_context(storage_state=a.storage, viewport={'width': 1280, 'height': 900}, color_scheme='light', service_workers='block')
             page = await ctx.new_page()
             errors, steps = [], {}
             page.on('pageerror', lambda e: errors.append(str(e)[:160]))
