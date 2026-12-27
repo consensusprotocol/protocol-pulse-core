@@ -64,6 +64,9 @@ PACKAGES = {
     'pages2': [F + n for n in ('bitcoin_life_insurance.html', 'digital_residency.html', 'disruption_tracker.html', 'donate.html', 'donate_thanks.html', 'extension.html', 'freedom_tech.html',
                                'guides/cold_storage.html', 'logistics.html', 'operator_costs.html', 'privacy_policy.html', 'recovery_drill.html', 'sovereign_scorecard.html',
                                'sponsor_deck_public.html', 'charts_embed.html', 'sarah_briefing.html', 'subscribe_success.html')] + [J + n for n in ('pp-costs.js', 'pp-drill.js', 'pp-scorecard.js')],
+    'release': ['scripts/release/build_rc10.py', 'scripts/release/drill_rc10.py', 'scripts/release/rehearse_rc10.py', 'scripts/design/build_assets.py', 'static/css/pp-books.css', J + 'pp-curated.js', J + 'pp-sponsors.js',
+                *(F + n for n in ('_bare.html', '404.html', '429.html', '500.html', 'offline.html', 'newsletter.html', 'unsubscribe.html', 'set_password.html', 'terminal_dashboard.html',
+                                  'terminal_playground.html', 'boomers/social_card.html', 'macros/intel_subnav.html'))],
 }
 QUESTIONS = {
     'switch': """1. With the switch off, can any request reach code or files of the design? Can an error in core/design_f stop the app from starting while it is off?
@@ -111,4 +114,12 @@ QUESTIONS = {
 3. Money, tax, insurance, custody and law: which advice could cost a reader money or their coins when they follow it to the letter?
 4. Markup: heading order, a control or a link without a name, a table without headers, a language or a date that a screen reader gets wrong, broken nesting.
 5. The calculators and check-lists (costs, recovery drill, scorecard): wrong sums, lost entries, a result that says more than the answers allow?""",
+    'release': """1. build_rc10.py puts together the files that will be copied over the live site; drill_rc10.py and rehearse_rc10.py try them out in copies. The tool that copies and rolls
+   back (deploy_phase0.py) is web-rc9's, unchanged, and not in this package. Name a case in which a wrong, missing or extra file gets through, in which
+   something outside the given folders is written, or in which a drill or the rehearsal reports success without having checked.
+2. unsubscribe.html, set_password.html, newsletter.html: their handlers are web-rc9's. What does each page show for a missing, used or foreign token? Can a token reach
+   another site (referrer), a script or a cache?
+3. 404, 429, 500 and offline must work without the database, the session and the network: what in them could fail?
+4. pp-books.css, the small scripts and the social card: what breaks at 320 or 390 pixels, with text at 200 %, in forced colours or with the keyboard only?
+5. Which text goes into a page or an attribute unescaped?""",
 }

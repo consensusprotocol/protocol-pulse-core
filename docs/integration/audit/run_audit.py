@@ -13,7 +13,10 @@ counts production's spend of the day on top: a call that could take the sum over
   run_audit.py MIRROR ping                                    one tiny call per reviewer (Grok: a free look at the key)
   run_audit.py MIRROR 1 [names] --models gemini gpt4o grok    cycle 1
   run_audit.py MIRROR consensus1 [names]                      the tool's own summary of cycle 1 (needs Anthropic credit)
-  run_audit.py MIRROR 2 [names] --models ...                  cycle 2: every reviewer sees the others' findings and the summary
+  run_audit.py MIRROR 2 [names] --models ...                  cycle 2 on the code after the fixes (build again first): every reviewer sees all
+                                                              findings of cycle 1 in full and what became of each (CYCLE1_DISPOSITIONS.md)
+  run_audit.py MIRROR summary2 [names]                        the tool's own summary of cycle 2, written by Claude through the API: a second
+                                                              opinion on FINAL_CONSENSUS.md, which is written by hand after trying each claim
 """
 import argparse
 import concurrent.futures as cf
@@ -108,6 +111,8 @@ def build(t, mirror, names, commit):
         faults += bool(found)
         out = t.AUDITS / f'f500-{name}'
         out.mkdir(parents=True, exist_ok=True)
+        if (out / 'C1_GEMINI.md').exists() and not (out / 'C1_PACKAGE.json').exists():
+            (out / 'PACKAGE.json').rename(out / 'C1_PACKAGE.json')  # what cycle 1 read
         (out / 'AUDIT_PACKAGE.md').write_text(text)
         (out / 'PACKAGE.json').write_text(json.dumps({'commit': commit, 'files': PACKAGES[name], 'chars': len(text),
                                                       'sha256': hashlib.sha256(text.encode()).hexdigest()}, indent=1))
@@ -175,12 +180,46 @@ def replies(out, n):
     return {m: (out / f'C{n}_{m.upper()}.md').read_text() for m in MODELS if (out / f'C{n}_{m.upper()}.md').exists()}
 
 
+AFTER = """## THE CODE AFTER THE FIXES (commit {commit}). This is NOT the code of cycle 1
+Every finding of cycle 1 was tried against the running site or the code; the table above says what became of it. Before you repeat a finding, look for
+the fix below. Say for each finding that you made or support: FIXED, NOT FIXED or WRONGLY FIXED, with file and line. Where the table says that a finding
+is not a fault or was kept, say whether the reason holds. Then look for what nobody has seen yet, above all in what the fixes changed.
+If there is no output of yours above, this is your first look: review the code as in cycle 1.
+
+{questions}
+"""
+
+
+def second_prompt(t, name, out):
+    """The tool's own prompt, but with the findings in full (it cuts them) and with the new code announced as new."""
+    first, text = replies(out, 1), (HERE / 'CYCLE1_DISPOSITIONS.md').read_text()
+    mine = re.search(rf'^## Package `{name}`.*?(?=^## |\Z)', text, re.M | re.S)[0]
+    prompt = t.build_cycle2_prompt(f'f500-{name}', (out / 'AUDIT_PACKAGE.md').read_text(), first, 'CONSENSUS-GOES-HERE')
+    old = "## ORIGINAL CODE (same code as Cycle 1)"
+    assert prompt.count(old) == 1 and prompt.count('CONSENSUS-GOES-HERE') == 1
+    prompt = prompt.replace('CONSENSUS-GOES-HERE', text[:text.index('## Package')] + mine)
+    for m, reply in first.items():
+        cut = f'CYCLE 1 OUTPUT\n{reply[:5000]}'
+        assert cut in prompt, m
+        prompt = prompt.replace(cut, f'CYCLE 1 OUTPUT\n{reply}')
+    commit = json.loads((out / 'PACKAGE.json').read_text())['commit'][:9]
+    return prompt.replace(old, AFTER.format(commit=commit, questions='The questions of cycle 1, still the ones to answer:\n' + QUESTIONS[name]))
+
+
+def summary(t, name, out):
+    """The tool reads the first 8,000 characters of a reply; the list of what to change stands at its end, so that goes first."""
+    def front(text):
+        at = max(text.upper().rfind(k) for k in ('FINAL PRIORITY LIST', 'PRIORITY ACTION PLAN'))
+        return (text[at:] + '\n\n' if at > 0 else '') + text
+    return t.synthesize_consensus(f'f500-{name}', 2, {m: front(x) for m, x in replies(out, 2).items()}, {}, replies(out, 1))
+
+
 def cycle(t, n, names, models, use):
     def one(name):
         out = t.AUDITS / f'f500-{name}'
         prompt = (out / 'AUDIT_PACKAGE.md').read_text()
         if n == 2:
-            prompt = t.build_cycle2_prompt(f'f500-{name}', prompt, replies(out, 1), (out / 'C1_CONSENSUS.md').read_text())
+            prompt = second_prompt(t, name, out)
             (out / 'C2_PROMPT.md').write_text(prompt)
         t0 = time.time()
         results, errors = ask(t, models, prompt)
@@ -222,7 +261,7 @@ def ping(t, use):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument('mirror', type=Path)
-    p.add_argument('step', choices=['build', 'ping', '1', 'consensus1', '2'])
+    p.add_argument('step', choices=['build', 'ping', '1', 'consensus1', '2', 'summary2'])
     p.add_argument('names', nargs='*')
     p.add_argument('--models', nargs='+', default=list(MODELS), choices=MODELS)
     p.add_argument('--commit', default='HEAD')
@@ -244,6 +283,12 @@ def main():
             got = replies(out, 1)
             (out / 'C1_CONSENSUS.md').write_text(t.synthesize_consensus(f'f500-{name}', 1, got, {}))
             print(name, 'summary written from', list(got))
+        return
+    if a.step == 'summary2':
+        with cf.ThreadPoolExecutor(3) as pool:
+            for name, text in zip(names, pool.map(lambda name: summary(t, name, t.AUDITS / f'f500-{name}'), names)):
+                (t.AUDITS / f'f500-{name}' / 'C2_SUMMARY.md').write_text(text)
+                print(name, len(text), 'characters')
         return
     cycle(t, int(a.step), names, a.models, use)
 

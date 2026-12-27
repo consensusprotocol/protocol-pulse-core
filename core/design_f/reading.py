@@ -66,6 +66,25 @@ def category(category):
     return _listing(category.strip())
 
 
+# Some twenty stored texts still carry labels of the writing template ("[HOOK]", "[ANALYSIS \u2014 paragraph 1]"). They are no words of the article.
+_LABEL = re.compile(r'(?<=>)\s*\[(?:hook|facts?|analysis|bitcoin lens|shareable line|close)\b[^\]<]{0,60}\]\s*', re.I)
+
+
+def _body(html):
+    html = re.sub(r'<(/?)h1\b', r'<\1h2', html)  # the page's own title is the h1
+    if _LABEL.search(html):
+        html = _LABEL.sub('', html)
+        for tag in ('strong', 'p'):
+            html = re.sub(rf'<{tag}\b[^>]*>\s*</{tag}>\s*', '', html)
+    return html
+
+
+def _description(article, body):
+    """For search engines and shared links. Over a hundred stored descriptions only repeat the headline: then the text begins it."""
+    first = re.search(r'<p\b[^>]*>(.*?)</p>', body, re.S)
+    return next((t for t in (plain(x, 158) for x in (article.seo_description, article.summary, first and first[1])) if len(t) >= 50), plain(article.title, 158))
+
+
 def article(article):
     import models
     import routes_helpers
@@ -75,10 +94,9 @@ def article(article):
     more = (routes_helpers.public_articles().filter(models.Article.category == article.category, models.Article.id != article.id)
             .order_by(models.Article.created_at.desc()).limit(8).all())
     words = len(plain(article.content).split())
+    body = _body(pages._article_body_without_tldr(article.content or ''))
     return render_template('article_detail.html', article=article, a=a, points=points[:4],
-                           body_html=re.sub(r'<(/?)h1\b', r'<\1h2', pages._article_body_without_tldr(article.content or '')),  # the page's own title is the h1
-                          
-                           more=[c for c in map(card, more) if c['eligible']][:3], minutes=max(1, round(words / 230)), words=words,
+                           body_html=body, desc=_description(article, body), more=[c for c in map(card, more) if c['eligible']][:3], minutes=max(1, round(words / 230)), words=words,
                            share_image=covers.share(article.cover_image_url), canonical=url_for('pages.article_detail_by_slug', slug=article.slug) if article.slug else request.path)
 
 

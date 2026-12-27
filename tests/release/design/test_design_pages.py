@@ -136,6 +136,20 @@ def test_admin_and_old_look_untouched():
             assert Path(env.get_template(name).filename) == box.ROOT / 'templates' / name
 
 
+def test_article_texts_as_they_are_stored():
+    """Labels of the writing template stay off the page, a word in square brackets that belongs to the text stays; a description that only repeats the headline gives way."""
+    from design_f import reading
+    body = reading._body('<h1>Title</h1>\n<p class="x">[HOOK] Miners sold.</p><p>[BITCOIN LENS \u2014 only if natural, otherwise skip]</p><p><strong>[ANALYSIS \u2014 paragraph 2]</strong> Fees rose.</p>'
+                         '<p>[CLOSE]So it goes.</p><p>"[Trump] won", the paper said, in a [close] race.</p>')
+    assert body == '<h2>Title</h2>\n<p class="x">Miners sold.</p><p>Fees rose.</p><p>So it goes.</p><p>"[Trump] won", the paper said, in a [close] race.</p>', body
+    a = type('A', (), {'title': 'State of the Network', 'summary': '', 'seo_description': '<h2>State of the Network</h2>'})()
+    text = 'The hashrate rose for the third week in a row while fees stayed low, two pools said.'
+    assert reading._description(a, f'<h2>State of the Network</h2><p>{text}</p>') == text
+    assert reading._description(a, '') == a.title
+    a.seo_description = 'Two miners published figures for the quarter, and both of them sold bitcoin.'
+    assert reading._description(a, f'<p>{text}</p>') == a.seo_description
+
+
 def test_withdrawn_articles_appear_nowhere():
     assert box.get(m, '/articles/design-hidden').status_code == 404
     for path in ('/', '/articles', '/search?q=withdrawn', '/category/Bitcoin', '/sitemap.xml', '/articles/design-0'):
