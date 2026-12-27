@@ -30,12 +30,12 @@
   var form = q('[data-case]'), out = q('[data-case-out]');
   if (form) form.addEventListener('submit', function (e) {
     e.preventDefault();
-    var b = q('button', form); b.disabled = true; b.textContent = 'Writing…'; out.hidden = false; out.textContent = '';
+    var b = q('button', form); PP.off(b, true); b.textContent = 'Writing…'; out.hidden = false; out.textContent = '';
     fetch('/api/panopticon/make-bitcoin-case', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({event_summary: form.event_summary.value})})
       .then(function (r) { return r.json(); })
       .then(function (d) { /* without its model the service answers with a fixed text: that is not an answer to the question asked */
         out.textContent = d.case_text && d.model && d.model !== 'fallback' ? d.case_text + '\n\nWritten by an AI model.' : 'The writing service is not available right now.';
       }).catch(function () { out.textContent = 'The writing service did not answer. Try again in a minute.'; })
-      .then(function () { b.disabled = false; b.textContent = 'Write it'; });
+      .then(function () { PP.off(b, false); b.textContent = 'Write it'; });
   });
 })();

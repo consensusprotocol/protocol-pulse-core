@@ -6,7 +6,7 @@
   var PP = window.PP, L = window.L, q = PP.q, esc = PP.esc, box = q('[data-map]'); if (!L) return;
   var what = box.getAttribute('data-map'), many = what === 'places' ? 'places' : 'communities', one = what === 'places' ? 'place' : 'community';
   var panel = q('[data-side]'), list = q('[data-list]', panel), note = q('[data-note]', panel), more = q('[data-showall]', panel);
-  var kind = '', lightning = '', last = '', asked = 0, marks = {}, fixed = {}, open = null, drawing = false, data = null;
+  var kind = '', lightning = '', last = '', asked = 0, marks = {}, fixed = {}, open = null, drawing = false, data = null, hand = false, from = null;
 
   function where() { var m = /^#(\d{1,2})\/(-?[\d.]+)\/(-?[\d.]+)$/.exec(location.hash); return m && Math.abs(m[2]) <= 85 ? {at: [+m[2], +m[3]], z: Math.min(+m[1], 19)} : null; }
   var start = where() || {at: [28, 8], z: 2};
@@ -18,12 +18,21 @@
   map.on('click focus', function () { map.scrollWheelZoom.enable(); }).on('blur mouseout', function () { map.scrollWheelZoom.disable(); });
   var layer = L.layerGroup().addTo(map);
 
-  function pin(at, cls, text, label) {
-    return L.marker(at, {title: label, alt: label, icon: L.divIcon({className: 'mk ' + cls, html: '<span>' + text + '</span>', iconSize: [44, 44], popupAnchor: [0, -10]})});
+  function pin(at, cls, text, label, tab) {
+    return L.marker(at, {title: label, alt: label, keyboard: tab, icon: L.divIcon({className: 'mk ' + cls, html: '<span>' + text + '</span>', iconSize: [44, 44], popupAnchor: [0, -10]})});
   }
-  function mark(id, at, cls, name, html, group) {
-    return marks[id] = pin(at, cls, '', name).addTo(group).bindPopup('<h3>' + esc(name) + '</h3>' + html, {maxWidth: 260, minWidth: 200})
-      .on('popupopen', function () { open = String(id); }).on('popupclose', function () { if (!drawing) open = null; });
+  function press(e) { var k = e.originalEvent.key; if (k === ' ') L.DomEvent.preventDefault(e.originalEvent); return k === ' ' || k === 'Enter'; }
+  /* The keyboard's place: a popup opened from a list or by key takes it (`hand`) and gives it back when it closes. A marker
+     that a list on the page also names is no tab stop of its own: there can be hundreds. */
+  function mark(id, at, cls, name, html, group, tab) {
+    return marks[id] = pin(at, cls, '', name, tab).on('keypress', function (e) { hand = press(e); if (e.originalEvent.key === ' ') marks[id].openPopup(); }).addTo(group)
+      .bindPopup('<h3 tabindex="-1">' + esc(name) + '</h3>' + html, {maxWidth: 260, minWidth: 200})
+      .on('popupopen', function (e) { open = String(id); if (hand) q('h3', e.popup.getElement()).focus({preventScroll: true}); hand = false; })
+      .on('popupclose', function (e) {
+        if (drawing) return;
+        open = null; if (!e.popup.getElement().contains(document.activeElement)) return;
+        var b = from && from.isConnected ? from : q('[data-id="' + id + '"]', list); (b && b.offsetParent ? b : box).focus({preventScroll: true});
+      });
   }
   function line(p) { return [p.type, p.address].filter(Boolean).join(', '); }
   function day(iso) { return iso ? 'Checked ' + new Date(iso + 'T12:00:00Z').toLocaleDateString('en-US', {day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'}) : 'Not checked by anyone yet'; }
@@ -39,19 +48,25 @@
     var b = map.getBounds(), some = data.list && what === 'places', seen = (data.list || data.places).filter(function (p) { return b.contains([p.lat, p.lon]); });
     var n = !some ? seen.length : data.groups.concat(data.places.map(function (p) { return [p.lat, p.lon, 1]; })).reduce(function (sum, g) { return sum + (b.contains([g[0], g[1]]) ? g[2] : 0); }, 0);
     note.textContent = !n ? 'Nothing here. Move the map or zoom out.' : plural(n) + '.' + (some && seen.length ? ' Checked most recently:' : '');
+    var held = list.contains(document.activeElement);
     list.innerHTML = seen.map(function (p) {
       return '<li><button type="button" data-id="' + esc(p.id) + '" data-to="' + p.lat + ',' + p.lon + '"><b>' + esc(p.name) + '</b>' + (what === 'places' ? '<span>' + esc(line(p)) + '</span><span>' + day(p.checked) + '</span>' : '') + '</button></li>';
     }).join('');
-    list.scrollTop = 0; list.removeAttribute('data-all'); more.hidden = seen.length <= 8;
+    list.scrollTop = 0; list.removeAttribute('data-all'); list.toggleAttribute('data-many', seen.length > 40);
+    more.hidden = seen.length <= 8; more.textContent = 'Show all ' + PP.fmt.int(seen.length);
+    if (held) box.focus({preventScroll: true});
   }
   function draw() {
-    var keep = open; drawing = true; layer.clearLayers(); marks = Object.assign({}, fixed); drawing = false;
+    var keep = open, was = document.activeElement, there = q('.leaflet-marker-pane', box).contains(was);
+    hand = hand || q('.leaflet-popup-pane', box).contains(was); drawing = true; layer.clearLayers(); marks = Object.assign({}, fixed); drawing = false;
     data.groups.forEach(function (g) {
-      pin([g[0], g[1]], 'mk--g' + (g[2] > 99 ? ' mk--l' : ''), g[2] > 9999 ? Math.round(g[2] / 1000) + 'k' : g[2], plural(g[2]) + ', zoom in').addTo(layer)
-        .on('click', function () { map.setView([g[0], g[1]], Math.min(map.getZoom() + (map.getZoom() < 5 ? 2 : 3), 19)); });
+      function closer() { map.setView([g[0], g[1]], Math.min(map.getZoom() + (map.getZoom() < 5 ? 2 : 3), 19)); }
+      pin([g[0], g[1]], 'mk--g' + (g[2] > 99 ? ' mk--l' : ''), g[2] > 9999 ? Math.round(g[2] / 1000) + 'k' : g[2], plural(g[2]) + ', zoom in', true).addTo(layer)
+        .on('click', closer).on('keypress', function (e) { if (press(e)) closer(); });
     });
-    data.places.forEach(function (p) { mark(p.id, [p.lat, p.lon], 'mk--p', p.name, card(p), layer); });
-    if (marks[keep]) marks[keep].openPopup();
+    data.places.forEach(function (p) { mark(p.id, [p.lat, p.lon], 'mk--p', p.name, card(p), layer, !!data.list && what === 'places'); });
+    if (marks[keep] && !marks[keep].isPopupOpen()) marks[keep].openPopup();  // Leaflet writes an open popup's text anew
+    if (there && !box.contains(document.activeElement)) box.focus({preventScroll: true});
     side(); PP.panel(box.parentNode, data.at, 36 * 3600e3);
   }
   function load() {
@@ -68,17 +83,21 @@
     });
   }
   map.on('moveend', load);
+  box.addEventListener('keydown', function (e) { if (e.key === 'Escape') map.closePopup(); });
   addEventListener('hashchange', function () { var w = where(); if (w) { map.setView(w.at, w.z); box.scrollIntoView({block: 'center'}); } });
 
-  function show(to, id) {
-    map.closePopup(); open = id; map.setView(to.split(','), Math.max(map.getZoom(), what === 'places' ? 17 : 9)); if (marks[id]) marks[id].openPopup();
+  function show(to, id, button) {
+    map.closePopup(); open = id; hand = true; from = button; map.setView(to.split(','), Math.max(map.getZoom(), what === 'places' ? 17 : 9)); if (marks[id]) marks[id].openPopup();
     box.scrollIntoView({block: 'nearest'});
   }
   panel.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
     if (b.hasAttribute('data-again')) return load();
-    if (b === more) { list.setAttribute('data-all', ''); more.hidden = true; return; }
-    show(b.getAttribute('data-to'), b.getAttribute('data-id'));
+    if (b === more) {
+      var next = [].filter.call(list.children, function (li) { return !li.offsetParent; })[0];
+      list.setAttribute('data-all', ''); more.hidden = true; if (next) q('button', next).focus(); return;
+    }
+    show(b.getAttribute('data-to'), b.getAttribute('data-id'), b);
   });
   PP.qa('[data-kind]').forEach(function (b, i, all) {
     b.addEventListener('click', function () { kind = b.getAttribute('data-kind'); all.forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); load(); });
@@ -90,8 +109,8 @@
   /* events with a date: from the list on the page */
   PP.qa('[data-event]').forEach(function (li) {
     var link = q('h3 a', li), at = li.getAttribute('data-event'), id = 'e' + at;
-    fixed[id] = mark(id, at.split(','), 'mk--e', link.textContent, '<p>' + esc(q('time', li).textContent) + '</p><p><a href="' + esc(link.href) + '" rel="noopener">The organizer\u2019s page</a></p>', map);
-    q('button', li).addEventListener('click', function () { show(at, id); });
+    fixed[id] = mark(id, at.split(','), 'mk--e', link.textContent, '<p>' + esc(q('time', li).textContent) + '</p><p><a href="' + esc(link.href) + '" rel="noopener">The organizer\u2019s page</a></p>', map, false);
+    q('button', li).addEventListener('click', function () { show(at, id, this); });
   });
 
   var form = q('[data-find]'), said = q('[data-said]');

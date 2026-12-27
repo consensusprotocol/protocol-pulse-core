@@ -187,6 +187,12 @@ window.PP = (function () {
   }
 
   /* ---- theme: the visitor's choice, else the system's ---- */
+  /* A button that waits for an answer, or has nothing to do now, keeps the keyboard's place: `disabled` would take it away. */
+  function off(b, is) { if (is) b.setAttribute('aria-disabled', 'true'); else b.removeAttribute('aria-disabled'); }
+  document.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('button[aria-disabled="true"]')) { e.preventDefault(); e.stopImmediatePropagation(); }
+  }, true);
+
   var root = document.documentElement;
   function theme() { return root.getAttribute('data-theme') === 'light' ? 'light' : 'dark'; }
   function setTheme(t, persist) {
@@ -254,12 +260,12 @@ window.PP = (function () {
         var msg = q('[data-nl-msg]', f), b = q('button[type=submit]', f), tok = q('[name="cf-turnstile-response"]', f), box = q('.cf-turnstile', f);
         function say(t, kind) { msg.textContent = t; msg.setAttribute('data-kind', kind || ''); }
         if (!tok || !tok.value) { load(); say('One moment: the spam check has not finished. Please try again.', ''); return; }
-        b.disabled = true; say('Subscribing\u2026');
+        off(b, true); say('Subscribing\u2026');
         fetch('/api/newsletter/subscribe', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({email: f.elements.email.value, 'cf-turnstile-response': tok.value})})
           .then(function (r) { return r.json().catch(function () { return {}; }); })
           .then(function (d) { if (d.success) { say('You are subscribed. Check your inbox for a confirmation.', 'ok'); f.elements.email.value = ''; } else say(d.message || 'That did not work. Please try again.', /already/i.test(d.message || '') ? 'ok' : 'error'); })
           .catch(function () { say('We could not reach the server. Please try again.', 'error'); })
-          .then(function () { b.disabled = false; try { window.turnstile.reset(box); } catch (x) { /* widget not ready */ } });
+          .then(function () { off(b, false); try { window.turnstile.reset(box); } catch (x) { /* widget not ready */ } });
       });
     });
   }
@@ -284,7 +290,7 @@ window.PP = (function () {
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', chrome); else chrome();
 
-  return {DEFS: DEFS, fmt: fmt, esc: esc, q: q, qa: qa, now: now, etTime: etTime, etTimeS: etTimeS, etDate: etDate, etStamp: etStamp, ago: ago, state: state, ageText: ageText,
+  return {DEFS: DEFS, fmt: fmt, esc: esc, q: q, qa: qa, off: off, now: now, etTime: etTime, etTimeS: etTimeS, etDate: etDate, etStamp: etStamp, ago: ago, state: state, ageText: ageText,
     rec: function (id) { return recs[id]; }, on: on, GONE: GONE, start: start, panel: panel, counts: counts, spark: spark, saved: saved, lsGet: lsGet, lsSet: lsSet, toast: toast, theme: theme,
     getJSON: getJSON, tick: function (fn) { ticks.push(fn); }};
 })();

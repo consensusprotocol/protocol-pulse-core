@@ -34,7 +34,7 @@ The two commits give the same numbers because none of rc9's target files differ 
 - **Security.** Request-forgery protection for signed-in users, real visitor addresses for rate limits, CAPTCHA that refuses when it cannot verify, stricter API and payment tokens, admin checks, debug and test routes removed, and no paid AI calls at startup.
 - **Published articles only,** on every public page, search and API.
 - **Flags.** Articles, Media, Home Library and Commander redesigns each have a switch, all off by default.
-- **Route aliases.** `/media-hub` and `/signal-terminal` run the same code as `/media` and `/terminal`.
+- **Route aliases.** `/media-hub` and `/signal-terminal` run the same code as `/media` and `/terminal`. The integration adds permanent redirects for old addresses by the same means (`pages/old-addresses.md`).
 - **Chart contract (0044).** Chart.js is served from the site itself, with pinned bytes.
 - **Stripe.** The second Stripe webhook refuses requests until its secret is set. GPT 1 separately recorded a Cloudflare block for it on 17 Dec. The live endpoint list was checked then. I did not retest it.
 - **Startup identity.** `/health` reports the release and whether every file matches.

@@ -24,21 +24,21 @@
   /* API dashboard */
   on('[data-replace]', function (b, box) {
     if (!b.hasAttribute('data-sure')) { b.setAttribute('data-sure', ''); b.textContent = 'Yes, replace it'; say(box, 'You get a new key. The old one keeps working for one more hour.'); return; }
-    b.disabled = true;
+    PP.off(b, true);
     send('/api/dashboard/rotate-key', post(box.getAttribute('data-apikey'))).then(function (j) {
       open(box, j.new_api_key); b.hidden = true; say(box, 'This is your new key. The old one stops working in one hour.');
       return send('/api/dashboard/auth', post('', {api_key: j.new_api_key}));
-    }).catch(function (e) { b.disabled = false; say(box, e.message, true); });
+    }).catch(function (e) { PP.off(b, false); say(box, e.message, true); });
   });
   on('[data-billing]', function (b) {
-    var box = b.parentNode; b.disabled = true;
-    send('/api/dashboard/billing-portal', post(q('[data-apikey]').getAttribute('data-apikey'))).then(function (j) { location.href = j.portal_url; }).catch(function (e) { b.disabled = false; say(box, e.message, true); });
+    var box = b.parentNode; PP.off(b, true);
+    send('/api/dashboard/billing-portal', post(q('[data-apikey]').getAttribute('data-apikey'))).then(function (j) { location.href = j.portal_url; }).catch(function (e) { PP.off(b, false); say(box, e.message, true); });
   });
   var enter = q('#key-form');
   if (enter) enter.addEventListener('submit', function (e) {
-    e.preventDefault(); var b = q('[type=submit]', enter); b.disabled = true;
+    e.preventDefault(); var b = q('[type=submit]', enter); PP.off(b, true);
     send('/api/dashboard/auth', post('', {api_key: q('#key').value.trim()})).then(function () { location.href = '/api/dashboard'; })
-      .catch(function (x) { b.disabled = false; say(enter, x.message + (x.message === 'Invalid API key' ? '. Please check it and try again.' : ''), true); });
+      .catch(function (x) { PP.off(b, false); say(enter, x.message + (x.message === 'Invalid API key' ? '. Please check it and try again.' : ''), true); });
   });
   var bars = q('[data-usage]');
   if (bars) {
@@ -58,14 +58,14 @@
     var read = function () { return send(url).then(function (j) { draw(j.keys.filter(function (k) { return k.active; })[0]); }).catch(function () { q('[data-state-text]', mine).textContent = 'We could not look up your key. Please load the page again.'; }); };
     make.addEventListener('click', function () {
       if (now && !make.hasAttribute('data-sure')) { make.setAttribute('data-sure', ''); make.textContent = 'Yes, replace it'; say(mine, 'The key you use now stops working at once.'); return; }
-      make.disabled = true;
+      PP.off(make, true);
       send(url, post('')).then(function (j) { open(mine, j.api_key); q('[data-copy]', mine).hidden = false; say(mine, 'Copy it now. We show it only this once.'); make.removeAttribute('data-sure'); return read(); })
-        .catch(function (e) { say(mine, e.message, true); }).then(function () { make.disabled = false; });
+        .catch(function (e) { say(mine, e.message, true); }).then(function () { PP.off(make, false); });
     });
     off.addEventListener('click', function () {
-      off.disabled = true;
+      PP.off(off, true);
       send(url + '/' + encodeURIComponent(now.key_prefix), {method: 'DELETE'}).then(function () { q('[data-key]', mine).hidden = true; q('[data-copy]', mine).hidden = true; say(mine, 'The key is off.'); return read(); })
-        .catch(function (e) { say(mine, e.message, true); }).then(function () { off.disabled = false; });
+        .catch(function (e) { say(mine, e.message, true); }).then(function () { PP.off(off, false); });
     });
     read();
   }

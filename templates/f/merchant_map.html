@@ -24,7 +24,8 @@
 .side li b{display:block;font:600 15.5px/1.35 var(--font)}
 .side li span{display:block;font:400 14px/1.45 var(--font);color:var(--text-2)}
 .side .link{min-height:44px}
-.side [data-showall]{display:none}
+.side li:nth-child(n+41){display:none}.side ul[data-all] li{display:list-item}
+.side [data-showall]{display:none}.side ul[data-many]~[data-showall]{display:inline-flex;align-self:flex-start;margin-top:14px}
 .leaflet-container{font:400 14px/1.5 var(--font)}
 .leaflet-tile-pane{filter:var(--tiles)}
 :root{--tiles:grayscale(1) invert(1) sepia(.35) hue-rotate(72deg) saturate(.75) brightness(1.15) contrast(.82)}
@@ -41,7 +42,7 @@
 .mk--l span{min-width:42px;height:42px;border-radius:21px}
 .mk--p span{width:18px;height:18px}
 .mk--e span{width:20px;height:20px;border-radius:5px;transform:rotate(45deg);background:var(--live)}
-.mk:focus-visible{outline:2px solid var(--focus);outline-offset:-2px;border-radius:50%}
+.mk:focus-visible{outline:2px solid var(--focus);outline-offset:-2px;border-radius:50%;z-index:9999!important}
 .leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--surface);color:var(--text);box-shadow:var(--shadow);border-radius:12px}
 .leaflet-popup-content{margin:16px 18px;font:400 14px/1.5 var(--font)}
 .leaflet-popup-content h3{font:600 16px/1.35 var(--font);padding-right:18px}
@@ -50,7 +51,7 @@
 .leaflet-container a.leaflet-popup-close-button{width:44px;height:44px;font-size:20px;line-height:44px;color:var(--text-2)}
 @media (max-width:900px){
   .board{grid-template-columns:1fr;gap:18px}.map{height:56vh;min-height:340px}.side{height:auto}
-  .side li:nth-child(n+9){display:none}.side ul[data-all] li{display:list-item}.side [data-showall]{display:inline-flex;align-self:flex-start;margin-top:14px}
+  .side li:nth-child(n+9){display:none}.side [data-showall]{display:inline-flex;align-self:flex-start;margin-top:14px}
 }
 @media (max-width:640px){.find{grid-template-columns:minmax(0,1fr) auto}.find input{grid-column:1/-1}.find .btn{justify-content:center}.find .btn--ghost{grid-row:2;grid-column:1}
   .kinds{flex-wrap:nowrap;overflow-x:auto;margin:10px -16px 14px;padding:2px 16px;scrollbar-width:none}.kinds button{flex:none}}
@@ -65,7 +66,7 @@
   <div class="map" data-map="{{ what }}" role="region" aria-label="Map of {{ what }}"></div>
   <section class="side" data-side aria-labelledby="view"><div class="sh"><h2 id="view">In this view</h2><div class="r"><span class="state" data-chip></span><span class="read" data-read></span></div></div>
     <p data-note aria-live="polite">Loading the map&hellip;</p><noscript><p>The map needs JavaScript. <a class="link" href="https://btcmap.org/map" rel="noopener">BTC Map</a> has the same data.</p></noscript>
-    <ul data-list></ul><button class="btn btn--ghost btn--sm" type="button" data-showall hidden>Show more</button></section>
+    <ul data-list></ul><button class="btn btn--ghost btn--sm" type="button" data-showall hidden>Show all</button></section>
 </div>
 {% block below %}
 <section class="sec" aria-labelledby="about-map">{{ m.head('About this map', 'about-map') }}

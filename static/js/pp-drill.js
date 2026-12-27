@@ -16,7 +16,7 @@
     q('[data-slots]', box).innerHTML = slots.map(function (w, i) {
       return item(i, w ? '<button type="button" data-slot="' + i + '" aria-label="Place ' + (i + 1) + ', ' + w + ': press to remove">#' + w + '</button>' : '<span>#</span>');
     }).join('');
-    PP.qa('[data-word]', box).forEach(function (b) { b.disabled = full || slots.indexOf(b.getAttribute('data-word')) >= 0; });
+    PP.qa('[data-word]', box).forEach(function (b) { PP.off(b, full || slots.indexOf(b.getAttribute('data-word')) >= 0); });
     q('[data-step="2"] [data-go="3"]', box).disabled = !full;
     q('[data-count]', box).textContent = slots.filter(Boolean).length + ' of 12 places filled';
   }
@@ -46,8 +46,10 @@
   box.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b || b.disabled) return;
     if (b.hasAttribute('data-go')) return step(Number(b.getAttribute('data-go')));
-    if (b.hasAttribute('data-slot')) slots[Number(b.getAttribute('data-slot'))] = '';
-    else slots[slots.indexOf('')] = b.getAttribute('data-word');
-    draw();
+    if (b.hasAttribute('data-slot')) {
+      var i = Number(b.getAttribute('data-slot')), w = slots[i];
+      slots[i] = ''; draw(); q('[data-word="' + w + '"]', box).focus(); return;
+    }
+    slots[slots.indexOf('')] = b.getAttribute('data-word'); draw();
   });
 })();

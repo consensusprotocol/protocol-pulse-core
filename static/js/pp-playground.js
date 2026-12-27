@@ -16,14 +16,14 @@
     lang = b.getAttribute('data-lang'); qa('[data-lang]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); draw();
   }); });
   q('#pg-form').addEventListener('submit', function (e) {
-    e.preventDefault(); var b = q('[type=submit]', this), t = performance.now(); b.disabled = true; st.textContent = 'Sending\u2026';
+    e.preventDefault(); var b = q('[type=submit]', this), t = performance.now(); PP.off(b, true); st.textContent = 'Sending\u2026';
     fetch(path(), {headers: {'X-API-Key': key}}).then(function (r) {
       var ms = Math.round(performance.now() - t);
       return r.json().then(function (j) {
         out.textContent = JSON.stringify(j, null, 2);
         st.textContent = (r.status === 429 ? 'The demo key has reached its limit. Try again later. ' : '') + 'Code ' + r.status + ', ' + ms + ' ms';
       });
-    }).catch(function () { out.textContent = 'No answer.'; st.textContent = 'The request failed. Please try again.'; }).then(function () { b.disabled = false; });
+    }).catch(function () { out.textContent = 'No answer.'; st.textContent = 'The request failed. Please try again.'; }).then(function () { PP.off(b, false); });
   });
   draw();
 })();

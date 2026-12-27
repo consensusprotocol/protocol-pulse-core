@@ -69,12 +69,29 @@ at the top of `pp-chart.js` lists both. `PP.charts()` draws all of them again af
 buttons, `[data-stats="ID"]` the figures for the chosen range. Each chart has a name, a table or
 text with the same facts, a tooltip by mouse, finger and arrow keys, and at most three series, each labelled at its end.
 
+## The keyboard's place
+
+A control that is pressed must never leave the keyboard on nothing: a screen reader then starts again at the top of the page.
+
+- A button that waits for an answer is switched off with `PP.off(button, true)`, not with `disabled`, which takes the focus away.
+- When a pressed control disappears or its list is drawn anew, the script says where the focus goes: the next one of its kind, what was
+  opened, or the start of the content.
+- What opens over the page closes with Escape and gives the focus back to the button that opened it.
+- A page that reads itself again leaves the part alone in which the keyboard is.
+- Long lists show 40 entries and a "Show all" button. A map marker that the list beside it also names is no tab stop of its own.
+- `keys_qa.py` presses every button on a page by key and finds what breaks these rules, and buttons that do nothing.
+
+## High contrast and paper
+
+In forced colours backgrounds vanish: a coloured dot, bar or track that carries meaning needs `forced-color-adjust:none` (list in
+`pp-system.css`). On paper, bars and buttons that belong to the screen are left out by the `@media print` rule there.
+
 ## Speed and privacy
 
 - Under 600 KB for the first load of any page (homepage 400 KB). Pictures: right size, `loading="lazy"`, `width` and `height`.
 - Libraries come from `static/vendor/`, not from a CDN. No Three.js. Video is click-to-load: `[data-video="ID"]` with a `[data-play]` button.
 - The only third parties a page may contact by itself: mempool.space data, map tiles on the map, Cloudflare Turnstile beside a form, cover
-  pictures from images.pexels.com, three book covers from their publishers' hosts, video stills from i.ytimg.com (`loading="lazy"`,
+  pictures from images.pexels.com, three book covers from m.media-amazon.com (their addresses are in web-rc9's book list), video stills from i.ytimg.com (`loading="lazy"`,
   `referrerpolicy="no-referrer"`). A town search on the maps goes to OpenStreetMap when the visitor sends it.
 - No page view may call a paid or AI service.
 
@@ -96,6 +113,7 @@ python3 tests/release/qa/shoot.py $S/out --base http://127.0.0.1:PORT --paths /a
 
 `--storage` takes a signed-in state made by `tests/release/qa/session.py`; `--expect 404` is for pages that should answer with an error.
 The other checkers beside it: `aging_qa.py` (a page left open), `offline_qa.py` (every source down), `state_qa.py` (the state engine),
-`charts_qa.py`, `seo_qa.py`, `links_qa.py`, `home_qa.py` (the 46 homepage criteria). `--plant` on `aging_qa.py` and `state_qa.py` puts a
-fault in and must fail.
+`keys_qa.py` (every button by key), `routes_qa.py` (every address the application knows, for three kinds of visitor), `charts_qa.py`,
+`seo_qa.py`, `links_qa.py`, `home_qa.py` (the 46 homepage criteria). `--plant` on `aging_qa.py`, `state_qa.py` and `keys_qa.py` puts faults
+in, and each must be noticed. Preview servers accept 100 connections, as production does: keep to about 14 browser pages at a time on one.
 A page is done when there are no hard findings in both themes at 390, 768 and 1440 px **and** you have looked at the pictures.

@@ -112,7 +112,7 @@ def search():
 _MAP = ('/ /articles /terminal /media /join /briefing /dossier /live /charts /mining /mining-risk /sentiment /nodes /whale-watcher /panopticon '
         '/intelligence-v2 /intelligence/alerts /intelligence/scenarios /intelligence/backtest /intelligence/stats /intelligence/api /ai-tracker '
         '/solo-slayers /sovereign-money /wall /hud /podcasts /bitcoin-music /bitcoin-artists /bitcoin-boomers /clips /events /cypherpunks /philosophy '
-        '/nostr /faye /freedom-tech /map /meetup-map /guides/cold-storage /drill /scorecard /operator-costs /commander /premium /api-access '
+        '/nostr /faye /freedom-tech /map /meetup-map /sovereign-custody /drill /scorecard /operator-costs /commander /premium /api-access '
         '/sponsors /affiliates /newsletter /about /contact /donate /donate/bitcoin /privacy-policy').split()
 
 

@@ -79,7 +79,7 @@
 /kill-list
 /clips
 /meetup-map
-/guides/cold-storage
+/sovereign-custody
 /briefing/archive
 /intelligence/demo
 /intelligence/stats

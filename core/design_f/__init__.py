@@ -19,8 +19,8 @@ TEMPLATES = ROOT / 'templates' / 'f'
 _SECTIONS = {
     'news': ('articles', 'article', 'category', 'bitcoin', 'defi', 'innovation', 'privacy', 'regulation', 'search', 'newsletter'),
     'intel': ('terminal', 'signal-terminal', 'intelligence', 'intelligence-terminal', 'intelligence-v2', 'panopticon', 'charts', 'sentiment',
-              'dossier', 'live', 'mining', 'mining-risk', 'nodes', 'whale-watcher', 'hud', 'scorecard', 'solo-slayers', 'briefing',
-              'sarah-briefing', 'operator-costs', 'ai-tracker', 'disruption-tracker', 'kill-list'),
+              'dossier', 'live', 'mining', 'mining-risk', 'nodes', 'whale-watcher', 'hud', 'solo-slayers', 'briefing',
+              'sarah-briefing', 'ai-tracker', 'disruption-tracker', 'kill-list'),
     'media': ('media', 'media-hub', 'podcasts', 'podcast', 'bitcoin-music', 'bitcoin-artists', 'bitcoin-boomers', 'events', 'series', 'clips'),
     'books': ('books', 'sovereign-money'),
 }

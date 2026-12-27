@@ -1,6 +1,7 @@
 {% extends '_shell.html' %}
 {% import '_macros.html' as m with context %}
 {% block title %}Cold storage guide: hold your own bitcoin | Protocol Pulse{% endblock %}
+{# two addresses, one guide #}{% block canonical %}/sovereign-custody{% endblock %}
 {% block meta_description %}Move bitcoin from an exchange to a hardware wallet in nine steps, with a test before any large amount moves. Backups, device differences and current security notices from the makers.{% endblock %}
 {% set steps = (
   ('buy', 'Buy the device from its maker', 'Order from the maker’s own shop, or from a seller that the maker names on its website today. In autumn 2026 both <a class="link" href="https://support.ledger.com/article/Update-on-the-Hardware-Implant-Incident-Investigation" rel="noopener">Ledger</a> and <a class="link" href="https://trezor.io/blog/news/our-cryptobilis-investigation-what-we-found-and-what-weve-changed" rel="noopener">Trezor</a> confirmed devices sold by resellers with a hidden circuit board that copied the seed words. If a device arrives with words already filled in or a PIN already set, do not use it.'),

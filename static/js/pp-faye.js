@@ -21,7 +21,7 @@
     why.textContent = ''; (notes || []).forEach(function (n) { var li = document.createElement('li'); li.textContent = n; why.appendChild(li); }); why.hidden = !why.children.length;
     ways.hidden = done || state === 'looking'; again.hidden = !done;
     if (state !== 'idle') { form.hidden = true; typed.setAttribute('aria-expanded', 'false'); }
-    qa('button', ways).forEach(function (b) { b.disabled = state === 'listening' && b !== voice; });
+    qa('button', ways).forEach(function (b) { window.PP.off(b, state === 'listening' && b !== voice); });
     q('[data-voice]', voice).textContent = state === 'listening' ? 'Stop listening' : 'Read it aloud';
     if (done && document.activeElement === document.body) again.focus({preventScroll: true});
     if (state !== 'idle') box.scrollIntoView({block: 'nearest', behavior: 'smooth'});

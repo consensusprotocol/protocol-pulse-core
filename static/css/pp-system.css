@@ -86,7 +86,7 @@ img,video,iframe,canvas,svg{max-width:100%}
 .btn--ghost{border-color:var(--line-strong);color:var(--text)}
 .btn--ghost:hover{background:var(--hover)}
 .btn--wide{width:100%}
-.btn[disabled]{opacity:.55;cursor:not-allowed}
+.btn[disabled],button[aria-disabled="true"]{opacity:.55;cursor:not-allowed}
 .mob-only{display:none}
 
 /* The pages of a section, under the header */

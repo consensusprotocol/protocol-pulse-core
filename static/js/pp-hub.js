@@ -24,7 +24,8 @@
     say.textContent = on ? 'Use the buttons in a panel, or drag it to a new place.' : ''; draw();
   });
   reset.addEventListener('click', function () {
-    if (window.confirm('Go back to the standard layout?')) fetch('/api/hub/layout/reset', {method: 'POST'}).then(function (r) { if (r.ok) location.reload(); else say.textContent = 'Not changed. Reload the page and try again.'; });
+    if (window.confirm('Go back to the standard layout?')) fetch('/api/hub/layout/reset', {method: 'POST'}).then(function (r) { if (!r.ok) throw new Error(r.status); location.reload(); })
+      .catch(function () { say.textContent = 'Not changed. Reload the page and try again.'; });
   });
   hub.addEventListener('click', function (e) {
     var b = e.target.closest('[data-do]'), el = b && b.closest('[data-w]'); if (!el) return;
@@ -54,7 +55,7 @@
     }).then(function (t) {
       var page = new DOMParser().parseFromString(t, 'text/html');
       all().forEach(function (el) {
-        var now = q('[data-w="' + el.dataset.w + '"]', page); if (!now || el.hasAttribute('data-odds')) return;
+        var now = q('[data-w="' + el.dataset.w + '"]', page); if (!now || el.hasAttribute('data-odds') || el.contains(document.activeElement)) return;  /* never take away the link the keyboard is on */
         q('.hb__b', el).innerHTML = q('.hb__b', now).innerHTML; P.panel(el, +now.dataset.at, +now.dataset.max * 6e4);
       });
     }).catch(function () {});

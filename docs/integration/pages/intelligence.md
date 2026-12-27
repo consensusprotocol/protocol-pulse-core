@@ -43,6 +43,11 @@ No page waits for another server: our server reads in the background and keeps t
 | `/dossier/classic` | Forwards to `/dossier`. | | 32 slides whose captions do not match their pictures, "DECLASSIFIED", and a quiz of five questions, "Grade My Sovereignty", that ended in "—% Sovereign-Ready". | The page's 32 pictures in `static/images/dossier/` are no longer used; the owner decides what happens to them. |
 | `/ai-tracker`, `/disruption-tracker`, `/kill-list` | Rebuilt as a dated list of eight days on which a report named AI as the reason and a share closed at least 7% lower: what happened, the source, that day's change, the change until now, and Bitcoin on the same day. The page says it is a selection. | Shares: closing prices (Yahoo Finance). "Until now" compares the last close before the news with the newest close; 5 of 15 stand higher. Bitcoin: Coinbase's daily prices for the days, mempool.space for now. All eight reports were read and all changes calculated again. | "Live Tracking", "7 Events Tracked" (the page listed five), "$280B+ Market Cap Destroyed", "12 Sectors Under Threat", "Bitcoin Signal: Bullish", "AI Kill Events".<br>"Feb 3 2025" and "Feb 2025": both happened in 2026.<br>"−10%" for Thomson Reuters, LexisNexis and LegalZoom alike (Thomson Reuters fell 15.7%, LegalZoom 19.7%; LexisNexis is a part of RELX, 14.1%).<br>"Wealth Mgmt Sector −15–25% AUM", "AI Coding Assistants Reach 80%+ Code Authorship", "Autonomous Agents Replace $50B/yr BPO Industry".<br>Sentences in quotation marks under the names of Chamath Palihapitiya, Aaron Levie and Elon Musk, without a source.<br>A form that only opened the visitor's mail program and then said "We'll review and add it to the tracker." The page now links to `/contact`. | New days are added by hand in `_AI_DAYS` in `core/design_f/intel.py`. |
 
+## Who may see the alert statistics
+
+`/intelligence/stats` shows counts of alerts to everybody, as in web-rc9. `/intelligence/alerts/stats` keeps its handler's rule: the
+figures for members, and for everybody else what `/intelligence/demo` shows.
+
 ## Sources of the dossier
 
 | Chapter | Sources |
