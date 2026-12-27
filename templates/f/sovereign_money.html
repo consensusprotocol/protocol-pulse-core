@@ -1,318 +1,74 @@
-{% extends "_legacy.html" %}
-{% block theme_scope %} data-theme="dark"{% endblock %}
-{% block icons %}{{ icon_css('arrow-down arrow-right quote-left quote-right') }}{% endblock %}
-{% block title %}The Case for Sovereign Money — Protocol Pulse{% endblock %}
-{% block meta_description %}Why sovereign money matters. USD purchasing power decay since 1913, Bitcoin vs hard assets, and an interactive inflation calculator.{% endblock %}
-{% block og_meta %}
-<meta property="og:title" content="The Case for Sovereign Money — Protocol Pulse">
-<meta property="og:description" content="$1 in 1913 buys $0.03 today. See 113 years of purchasing power decay — and the alternative.">
-<meta property="og:type" content="article">
-<meta property="og:site_name" content="Protocol Pulse">
-<meta property="og:image" content="{{ asset_url('brand/open-graph-1200x630.png') }}">
-<meta property="og:url" content="{{ request.url }}">
-{% endblock %}
+{% extends '_shell.html' %}
+{% import '_macros.html' as m with context %}
+{% block title %}Sovereign money: what a dollar has lost since 1913 | Protocol Pulse{% endblock %}
+{% block meta_description %}What a 1913 dollar still buys, a calculator for any year since, and the price of a new house in dollars and in bitcoin. Official figures, with their dates and limits.{% endblock %}
+{% block strip %}{% include '_strip.html' %}{% endblock %}
+{% block head %}<style>
+.pn{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:22px 24px;min-width:0}
+.big{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;margin-top:4px}
+.big b{font:600 clamp(44px,6vw,72px)/1 var(--font);letter-spacing:-.035em}
+.big span{font:500 17px/1.45 var(--font);color:var(--text-2);max-width:46ch}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:28px 40px}
+.calc form{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-content:start}
+.calc .field+.field{margin-top:0}
+.res{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:0}
+.res div{background:var(--bg);padding:16px 18px;min-width:0}
+.res dt{font:500 14px/1.45 var(--font);color:var(--text-2)}
+.res dd{margin:10px 0 0;font:600 23px/1.15 var(--mono);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.ht{width:100%;border-collapse:collapse;font:500 15px/1.4 var(--font);color:var(--text-2)}
+.ht th{font:600 12.5px/1.3 var(--font);color:var(--text-3);text-align:left;padding:0 14px 10px 0;vertical-align:bottom}
+.ht td,.ht tbody th{border-top:1px solid var(--line);padding:12px 14px 12px 0;font-variant-numeric:tabular-nums}
+.ht tbody th{font:600 15px/1.4 var(--font);color:var(--text)}
+.ht td{font-family:var(--mono);color:var(--text)}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.how h3{font:600 17px/1.3 var(--display)}
+.how p{font:400 15px/1.6 var(--font);color:var(--text-2);margin-top:8px}
+.qt{border-left:3px solid var(--mark);padding-left:22px;margin:0}
+.qt p{font:500 clamp(20px,2.2vw,26px)/1.42 var(--serif)}
+.qt footer{font:500 14px/1.5 var(--font);color:var(--text-2);margin-top:12px}
+@media(max-width:900px){.calc,.how{grid-template-columns:minmax(0,1fr)}.how{gap:20px}.how p{font-size:16px}}
+@media(max-width:700px){.pn{padding:18px 16px}.res{grid-template-columns:1fr}.res div{display:grid;grid-template-columns:1fr auto;align-items:center;gap:14px;padding:13px 16px}.res dd{margin:0;font-size:19px;text-align:right}.ht td,.ht tbody th{padding-right:8px;font-size:14px}}
+</style>{% endblock %}
 {% block content %}
-<style>
-:where(.legacy) .sm-page{max-width:960px;margin:0 auto;padding:40px 20px 80px}
-:where(.legacy) .sm-hero{text-align:center;padding:60px 20px 40px;position:relative}
-:where(.legacy) .sm-hero h1{font-size:clamp(1.8rem, 5vw, 3rem);font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--text);margin:0 0 12px}
-:where(.legacy) .sm-hero h1 span{color:var(--accent)}
-:where(.legacy) .sm-hero .sm-sub{font-size:1rem;color:var(--text-3);font-family:var(--font);max-width:600px;margin:0 auto 30px}
-:where(.legacy) .sm-stat-badge{display:inline-block;background:rgb(var(--c-mark) / .12);border:1px solid rgb(var(--c-mark) / .5);padding:10px 24px;border-radius:10px;font-family:var(--font);color:var(--accent);font-size:0.9rem;font-weight:700}
-:where(.legacy) .sm-section{margin-bottom:40px}
-:where(.legacy) .sm-section-title{font-size:0.75rem;color:var(--text-3);text-transform:uppercase;letter-spacing:.1em;margin-bottom:16px;padding-left:4px}
-:where(.legacy) .sm-card{background:var(--bg);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-:where(.legacy) .sm-card-body{padding:28px}
-:where(.legacy) .sm-chart-legend{display:flex;gap:20px;font-size:0.72rem;margin-bottom:16px}
-:where(.legacy) .sm-chart-legend span{display:flex;align-items:center;gap:6px;color:var(--text-3)}
-:where(.legacy) .sm-chart-legend .dot{width:12px;height:3px;border-radius:2px}
-:where(.legacy) .sm-asset-grid{display:grid;grid-template-columns:repeat(auto-fit, minmax(140px, 1fr));gap:14px}
-:where(.legacy) .sm-asset-card{border-radius:12px;padding:18px;text-align:center;border:1px solid}
-:where(.legacy) .sm-asset-card .icon{font-size:2rem;margin-bottom:8px}
-:where(.legacy) .sm-asset-card .value{font-size:1.4rem;font-weight:700;font-family:var(--mono)}
-:where(.legacy) .sm-asset-card .label{font-size:0.7rem;color:var(--text-3);margin-top:5px}
-:where(.legacy) .sm-asset-card .delta{font-size:11px;margin-top:3px}
-:where(.legacy) .sm-home-grid{display:grid;grid-template-columns:repeat(3, 1fr);gap:16px}
-@media (max-width: 600px){:where(.legacy) .sm-home-grid{grid-template-columns:1fr}}
-:where(.legacy) .sm-home-card{background:rgb(var(--c-bg) / .3);border:1px solid var(--line);border-radius:12px;padding:20px;text-align:center}
-:where(.legacy) .sm-home-card .year{font-size:0.85rem;color:var(--text-2);font-weight:600;margin-bottom:12px}
-:where(.legacy) .sm-home-card .row{padding:8px;border-radius:6px;margin-bottom:6px}
-:where(.legacy) .sm-home-card .row:last-child{margin-bottom:0}
-:where(.legacy) .sm-race-item{margin-bottom:14px}
-:where(.legacy) .sm-race-item:last-child{margin-bottom:0}
-:where(.legacy) .sm-race-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:0.8rem}
-:where(.legacy) .sm-race-bar{height:10px;border-radius:5px;overflow:hidden}
-:where(.legacy) .sm-race-fill{height:100%;border-radius:5px;transition:width 1.5s ease-out}
-:where(.legacy) .sm-calc{background:rgb(var(--c-bg) / .4);border:1px solid var(--line);border-radius:14px;padding:28px}
-:where(.legacy) .sm-calc-title{font-size:1.1rem;font-weight:700;color:var(--text);margin-bottom:20px;text-align:center}
-:where(.legacy) .sm-calc-row{display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:center;margin-bottom:20px}
-:where(.legacy) .sm-calc-row label{font-size:0.85rem;color:var(--text-2)}
-:where(.legacy) .sm-calc-input,:where(.legacy) .sm-calc-select{background:var(--surface-2);border:1px solid var(--line);color:var(--text);font-family:var(--font);font-size:1rem;padding:10px 14px;border-radius:8px;outline:none}
-:where(.legacy) .sm-calc-input:focus,:where(.legacy) .sm-calc-select:focus{border-color:var(--mark)}
-:where(.legacy) .sm-calc-input{width:120px;text-align:right}
-:where(.legacy) .sm-calc-select{min-width:100px}
-:where(.legacy) .sm-calc-result{text-align:center;padding:24px;background:rgb(var(--c-mark) / .08);border:1px solid var(--line);border-radius:12px}
-:where(.legacy) .sm-calc-result .buying-power{font-size:2rem;font-weight:700;color:var(--accent);font-family:var(--font)}
-:where(.legacy) .sm-calc-result .loss{font-size:0.85rem;color:var(--text-3);margin-top:8px}
-:where(.legacy) .sm-calc-result .btc-alt{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
-:where(.legacy) .sm-calc-result .btc-alt .val{font-size:1.3rem;font-weight:700;color:var(--accent);font-family:var(--mono)}
-:where(.legacy) .sm-quote{text-align:center;padding:30px;background:rgb(var(--c-mark) / .06);border-top:1px solid var(--line);font-size:0.9rem;color:var(--text-2);line-height:1.7}
-:where(.legacy) .sm-cta{text-align:center;margin-top:40px}
-:where(.legacy) .sm-cta a{display:inline-block;background:var(--button);color:var(--on-accent);padding:14px 36px;border-radius:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;font-size:0.85rem;text-decoration:none;transition:background 0.2s}
-:where(.legacy) .sm-cta a:hover{background:var(--button);color:var(--on-accent)}
-@keyframes smRaceBar{from {width:0}}
-</style>
-<div class="sm-page">
-    <div class="sm-hero">
-        <h1>The Case for <span>Sovereign Money</span></h1>
-        <p class="sm-sub">113 years of data. One conclusion.</p>
-        <div class="sm-stat-badge"><i class="ic ic-arrow-down" style="margin-right:8px"></i>Since 1913: USD has lost 97% of its purchasing power</div>
-    </div>
-    <div class="sm-section">
-        <div class="sm-section-title">USD Relative Purchasing Power (1913 = $1.00)</div>
-        <div class="sm-card">
-            <div class="sm-card-body">
-                <div class="sm-chart-legend">
-                    <span><div class="dot" style="background:var(--button)"></div> USD</span>
-                    <span><div class="dot" style="background:var(--button)"></div> Bitcoin (since 2009)</span>
-                </div>
-                <canvas id="sm-pp-chart" style="width:100%;height:240px"></canvas>
-            </div>
-        </div>
-    </div>
-    <div class="sm-section">
-        <div class="sm-section-title">What $100 in 1971 Buys Today</div>
-        <div class="sm-asset-grid">
-            <div class="sm-asset-card" style="background:none;border-color:rgb(var(--c-mark) / .5)">
-                <div class="icon">💵</div>
-                <div class="value" style="color:var(--accent)">$14</div>
-                <div class="label">US Dollar</div>
-                <div class="delta" style="color:var(--accent)">-86%</div>
-            </div>
-            <div class="sm-asset-card" style="background:none;border-color:rgb(var(--c-mark) / .5)">
-                <div class="icon">&#8383;</div>
-                <div class="value" style="color:var(--accent)" id="sm-btc-value">$12.8M</div>
-                <div class="label">Bitcoin (if bought 2009)</div>
-                <div class="delta" style="color:var(--live-text)">+12,800,000%</div>
-            </div>
-            <div class="sm-asset-card" style="background:none;border-color:rgb(var(--c-mark) / .5)">
-                <div class="icon">&#129351;</div>
-                <div class="value" style="color:var(--accent)">$6,200</div>
-                <div class="label">Gold</div>
-                <div class="delta" style="color:var(--live-text)">+6,100%</div>
-            </div>
-            <div class="sm-asset-card" style="background:none;border-color:var(--line-strong)">
-                <div class="icon">&#129352;</div>
-                <div class="value" style="color:var(--text-2)">$1,850</div>
-                <div class="label">Silver</div>
-                <div class="delta" style="color:var(--live-text)">+1,750%</div>
-            </div>
-        </div>
-    </div>
-    <div class="sm-section">
-        <div class="sm-section-title">Median US Home Price in USD vs Bitcoin</div>
-        <div class="sm-home-grid">
-            <div class="sm-home-card">
-                <div class="year">2016</div>
-                <div class="row" style="background:rgb(var(--c-live) / .1)"><div style="font-size:1.2rem;color:var(--live-text);font-weight:700">$288,400</div></div>
-                <div class="row" style="background:rgb(var(--c-mark) / .1)"><div style="font-size:1.2rem;color:var(--accent);font-weight:700">664 BTC</div></div>
-            </div>
-            <div class="sm-home-card">
-                <div class="year">2020</div>
-                <div class="row" style="background:rgb(var(--c-live) / .1)"><div style="font-size:1.2rem;color:var(--live-text);font-weight:700">$328,900</div></div>
-                <div class="row" style="background:rgb(var(--c-mark) / .1)"><div style="font-size:1.2rem;color:var(--accent);font-weight:700">45 BTC</div></div>
-            </div>
-            <div class="sm-home-card">
-                <div class="year">2026</div>
-                <div class="row" style="background:rgb(var(--c-live) / .1)"><div style="font-size:1.2rem;color:var(--live-text);font-weight:700" id="sm-home-usd">$434,700</div></div>
-                <div class="row" style="background:rgb(var(--c-mark) / .1)"><div style="font-size:1.2rem;color:var(--accent);font-weight:700" id="sm-home-btc">4.2 BTC</div></div>
-            </div>
-        </div>
-    </div>
-    <div class="sm-section">
-        <div class="sm-section-title">10-Year Asset Performance Race</div>
-        <div class="sm-card">
-            <div class="sm-card-body">
-                <div class="sm-race-item">
-                    <div class="sm-race-header"><span style="color:var(--accent)">&#8383; Bitcoin</span><span style="color:var(--live-text);font-family:var(--font)">+28,500%</span></div>
-                    <div class="sm-race-bar" style="background:rgb(var(--c-mark) / .14)"><div class="sm-race-fill" style="width:100%;background:var(--button);animation:smRaceBar 2s ease-out"></div></div>
-                </div>
-                <div class="sm-race-item">
-                    <div class="sm-race-header"><span style="color:var(--text-2)">S&amp;P 500</span><span style="color:var(--live-text);font-family:var(--font)">+187%</span></div>
-                    <div class="sm-race-bar" style="background:rgb(var(--c-sage) / .15)"><div class="sm-race-fill" style="width:3%;background:var(--data-line);animation:smRaceBar 2s ease-out"></div></div>
-                </div>
-                <div class="sm-race-item">
-                    <div class="sm-race-header"><span style="color:var(--text-2)">Silver</span><span style="color:var(--live-text);font-family:var(--font)">+120%</span></div>
-                    <div class="sm-race-bar" style="background:rgb(var(--c-text) / .15)"><div class="sm-race-fill" style="width:2%;background:rgb(var(--c-text) / .3);animation:smRaceBar 2s ease-out"></div></div>
-                </div>
-                <div class="sm-race-item">
-                    <div class="sm-race-header"><span style="color:var(--accent)">Gold</span><span style="color:var(--live-text);font-family:var(--font)">+85%</span></div>
-                    <div class="sm-race-bar" style="background:rgb(var(--c-mark) / .14)"><div class="sm-race-fill" style="width:1.5%;background:var(--button);animation:smRaceBar 2s ease-out"></div></div>
-                </div>
-                <div class="sm-race-item">
-                    <div class="sm-race-header"><span style="color:var(--text-2)">Real Estate</span><span style="color:var(--live-text);font-family:var(--font)">+65%</span></div>
-                    <div class="sm-race-bar" style="background:rgb(var(--c-sage) / .15)"><div class="sm-race-fill" style="width:1.2%;background:var(--data-line);animation:smRaceBar 2s ease-out"></div></div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="sm-section">
-        <div class="sm-section-title">Inflation Calculator</div>
-        <div class="sm-calc">
-            <div class="sm-calc-title">If I had $<input type="number" id="sm-calc-amount" class="sm-calc-input" value="1000" min="1" max="10000000"> in
-                <select style="background:var(--surface-2);color:var(--text);border:1px solid var(--line);padding:6px 12px;border-radius:6px;font-family:var(--font)" id="sm-calc-year" class="sm-calc-select">
-                    <option value="1913">1913</option>
-                    <option value="1920">1920</option>
-                    <option value="1930">1930</option>
-                    <option value="1940">1940</option>
-                    <option value="1950">1950</option>
-                    <option value="1960">1960</option>
-                    <option value="1971" selected>1971</option>
-                    <option value="1980">1980</option>
-                    <option value="1990">1990</option>
-                    <option value="2000">2000</option>
-                    <option value="2010">2010</option>
-                    <option value="2015">2015</option>
-                    <option value="2020">2020</option>
-                </select>
-                &mdash; today it buys&hellip;
-            </div>
-            <div class="sm-calc-result">
-                <div class="buying-power" id="sm-calc-buying-power">$140</div>
-                <div class="loss" id="sm-calc-loss">You lost 86% of your purchasing power</div>
-                <div class="btc-alt">
-                    <div style="font-size:0.7rem;color:var(--text-3);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px">Or if you had bought Bitcoin instead</div>
-                    <div class="val" id="sm-calc-btc">N/A before Bitcoin existed</div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="sm-card" style="margin-bottom:0">
-        <div class="sm-quote">
-            <i class="ic ic-quote-left" style="color:var(--accent);margin-right:8px"></i>
-            "The root problem with conventional currency is all the trust that's required to make it work. The central bank must be trusted not to debase the currency, but the history of fiat currencies is full of breaches of that trust."
-            <i class="ic ic-quote-right" style="color:var(--accent);margin-left:8px"></i>
-            <div style="margin-top:12px;color:var(--accent);font-weight:600">— Satoshi Nakamoto, 2009</div>
-        </div>
-    </div>
-    <div class="sm-cta">
-        <a href="/live">Explore the Live Terminal <i class="ic ic-arrow-right" style="margin-left:8px"></i></a>
-    </div>
+<header class="phead"><h1 class="ph1">Sovereign money</h1><p class="lede">What the dollar has lost in a century, what a house costs in dollars and in bitcoin, and what those figures do not say.</p></header>
+<section class="pn" aria-labelledby="do-h"><h2 class="pn__h" id="do-h">What a 1913 dollar still buys</h2>
+  <p class="big"><b>{{ '%.1f'|format(cents) }} cents</b><span>One dollar in {{ month }} buys what {{ '%.1f'|format(cents) }} cents bought in 1913, the first year of the official price index. Prices have risen {{ '%.0f'|format(times) }}-fold.</span></p>
+  <figure class="ch ch--tall" data-chart="c-usd"><div class="ch__plot" tabindex="0" role="img" aria-label="Buying power of one US dollar from 1913 to 2026, in cents of 1913. The table below lists eleven of these years."></div></figure>
+  <script type="application/json" id="c-usd">{{ chart|tojson }}</script>
+  <details class="ch__table"><summary>Buying power as a table</summary><div class="scroll-x"><table><thead><tr><th scope="col">Year</th><th scope="col">Cents of 1913</th></tr></thead><tbody>{% for y, v in decades %}<tr><th scope="row">{{ y }}</th><td>{{ '%.1f'|format(v) }}</td></tr>{% endfor %}<tr><th scope="row">{{ month }}</th><td>{{ '%.1f'|format(cents) }}</td></tr></tbody></table></div></details>
+  <p class="note">Source: <a href="https://www.bls.gov/cpi/" rel="noopener">US Bureau of Labor Statistics</a>, consumer price index for all urban consumers, series CUUR0000SA0, yearly averages to 2025 and {{ month }}. Read on December 27, 2026. No figure was published for October 2025.</p>
+</section>
+
+<section class="sec" aria-labelledby="ca-h" data-money>{{ m.head('Your own sum', 'ca-h') }}
+  <div class="pn"><div class="calc">
+    <form><div class="field"><label for="mo-a">Dollars</label><input id="mo-a" type="number" inputmode="decimal" min="0" step="any" value="100"></div><div class="field"><label for="mo-y">Year, 1913 to 2025</label><input id="mo-y" type="number" inputmode="numeric" min="1913" max="2025" step="1" value="1971"></div></form>
+    <dl class="res" aria-live="polite"><div><dt data-t="same">What $100 bought in 1971 costs, in {{ month }}</dt><dd data-r="same">n/a</dd></div><div><dt data-t="cash">$100 kept in cash since then buys what this much bought in 1971</dt><dd data-r="cash">n/a</dd></div><div><dt data-t="btc">$100 put into bitcoin that year, at today's price</dt><dd data-r="btc">n/a</dd></div></dl>
+  </div>
+  <p class="note">Dollars: the price index above. Bitcoin: the average price of the year you choose, from 2012 on, against the live price. Looking back always knows which purchase went well; it says nothing about the next one.</p></div>
+  <script type="application/json" id="c-calc">{{ calc|tojson }}</script>
+</section>
+
+<div class="cols2 sec">
+  <section aria-labelledby="ho-h">{{ m.head('A new house, in dollars and in bitcoin', 'ho-h') }}
+    <table class="ht"><thead><tr><th scope="col">Third quarter of</th><th scope="col">Median price of a new US house</th><th scope="col">In bitcoin, BTC</th></tr></thead><tbody>{% for y, usd, btc in houses %}<tr><th scope="row">{{ y }}</th><td>${{ '{:,}'.format(usd) }}</td><td>{% if btc %}{{ ('{:,.0f}' if usd / btc >= 100 else '{:,.1f}').format(usd / btc) }}{% else %}n/a{% endif %}</td></tr>{% endfor %}</tbody></table>
+    <p class="note">Houses: US Census Bureau and Department of Housing, <a href="https://fred.stlouisfed.org/series/MSPUS" rel="noopener">median price of new houses sold</a>, as of October 27, 2026. Bitcoin: the average price of the same three months, from Blockchain.com and mempool.space.</p>
+  </section>
+  <aside class="aside" aria-labelledby="re-h"><h2 id="re-h">Read further</h2><ul class="links"><li><a href="/books">The Sovereign Library <span>books on money</span></a></li><li><a href="/cypherpunks">Cypherpunks <span>who came before</span></a></li><li><a href="/freedom-tech">Freedom Tech <span>tools you control</span></a></li><li><a href="/charts">Charts <span>price and supply</span></a></li></ul></aside>
 </div>
-<script>
-// ── Purchasing Power Chart ──────────────────────────────────────
-(function() {
-    const canvas = document.getElementById('sm-pp-chart');
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    const cw = Math.min(canvas.parentElement.getBoundingClientRect().width - 20, 900);
-    canvas.width = cw;
-    canvas.height = 240;
-    const usdData = [
-        {year:1913,value:1.00},{year:1920,value:0.50},{year:1930,value:0.58},
-        {year:1940,value:0.70},{year:1950,value:0.42},{year:1960,value:0.35},
-        {year:1970,value:0.27},{year:1980,value:0.13},{year:1990,value:0.08},
-        {year:2000,value:0.06},{year:2010,value:0.045},{year:2020,value:0.035},
-        {year:2026,value:0.03}
-    ];
-    const pad = {left:48, right:20, top:20, bottom:34};
-    const w = cw - pad.left - pad.right;
-    const h = 240 - pad.top - pad.bottom;
-    // Grid
-    ctx.strokeStyle = 'rgba(246,243,235,.05)';
-    ctx.lineWidth = 1;
-    for (let i = 0; i <= 5; i++) {
-        const y = pad.top + (h / 5) * i;
-        ctx.beginPath(); ctx.moveTo(pad.left, y); ctx.lineTo(cw - pad.right, y); ctx.stroke();
-    }
-    // Y labels
-    ctx.fillStyle = 'rgba(246,243,235,.4)';
-    ctx.font = '10px JetBrains Mono, monospace';
-    ctx.textAlign = 'right';
-    ['$1.00','$0.80','$0.60','$0.40','$0.20','$0.00'].forEach((l, i) => {
-        ctx.fillText(l, pad.left - 6, pad.top + (h / 5) * i + 4);
-    });
-    // X labels
-    ctx.textAlign = 'center';
-    ['1913','1940','1971','2000','2026'].forEach((l, i) => {
-        ctx.fillText(l, pad.left + (w / 4) * i, 240 - 6);
-    });
-    // USD line
-    ctx.strokeStyle = '#F7931A'; ctx.lineWidth = 2.5; ctx.beginPath();
-    usdData.forEach((p, i) => {
-        const x = pad.left + ((p.year - 1913) / 113) * w;
-        const y = pad.top + (1 - p.value) * h;
-        i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
-    });
-    ctx.stroke();
-    // Fill
-    ctx.lineTo(pad.left + w, pad.top + h);
-    ctx.lineTo(pad.left, pad.top + h);
-    ctx.closePath();
-    const grad = ctx.createLinearGradient(0, pad.top, 0, 240 - pad.bottom);
-    grad.addColorStop(0, '#F7931A');
-    grad.addColorStop(1, 'transparent');
-    ctx.fillStyle = grad;
-    ctx.fill();
-    // BTC line (2009→2026)
-    const btcX = pad.left + ((2009 - 1913) / 113) * w;
-    ctx.strokeStyle = '#F7931A'; ctx.lineWidth = 2.5;
-    ctx.beginPath();
-    ctx.moveTo(btcX, pad.top + h - 5);
-    ctx.lineTo(pad.left + w, pad.top + 10);
-    ctx.stroke();
-    // 1971 marker
-    const x71 = pad.left + ((1971 - 1913) / 113) * w;
-    ctx.strokeStyle = 'rgba(246,243,235,.15)';
-    ctx.setLineDash([4, 4]); ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.moveTo(x71, pad.top); ctx.lineTo(x71, pad.top + h); ctx.stroke();
-    ctx.setLineDash([]);
-    ctx.fillStyle = 'rgba(246,243,235,.3)'; ctx.font = '9px JetBrains Mono, monospace'; ctx.textAlign = 'center';
-    ctx.fillText('Nixon ends gold standard', x71, pad.top - 4);
-})();
-// ── Live BTC price update ───────────────────────────────────────
-(async function() {
-    try {
-        const r = await fetch('/api/v2/terminal/price');
-        const d = await r.json();
-        const price = d.price || d.btc_price;
-        if (!price) return;
-        const homeBtc = (434700 / price).toFixed(1);
-        const el = document.getElementById('sm-home-btc');
-        if (el) el.textContent = homeBtc + ' BTC';
-    } catch(e) {}
-})();
-// ── Inflation Calculator ────────────────────────────────────────
-const CPI_MULT = {
-    1913: 30.0, 1920: 15.0, 1930: 17.4, 1940: 21.0, 1950: 7.1,
-    1960: 5.9, 1971: 7.1, 1980: 3.5, 1990: 2.2, 2000: 1.7,
-    2010: 1.33, 2015: 1.22, 2020: 1.14
-};
-// BTC price at year-start (approx)
-const BTC_PRICE_AT = {
-    2010: 0.003, 2015: 315, 2020: 7200
-};
-function updateCalc() {
-    const amount = parseFloat(document.getElementById('sm-calc-amount').value) || 1000;
-    const year = parseInt(document.getElementById('sm-calc-year').value);
-    const mult = CPI_MULT[year] || 1;
-    const todayValue = amount / mult;
-    const lossPct = ((1 - 1/mult) * 100).toFixed(0);
-    document.getElementById('sm-calc-buying-power').textContent = '$' + todayValue.toLocaleString(undefined, {maximumFractionDigits: 0});
-    document.getElementById('sm-calc-loss').textContent = 'You lost ' + lossPct + '% of your purchasing power';
-    const btcEl = document.getElementById('sm-calc-btc');
-    if (BTC_PRICE_AT[year]) {
-        const btcBought = amount / BTC_PRICE_AT[year];
-        const btcNow = btcBought * 68000; // approximate
-        btcEl.textContent = '$' + btcNow.toLocaleString(undefined, {maximumFractionDigits: 0});
-    } else if (year >= 2009) {
-        btcEl.textContent = 'Price data not available for ' + year;
-    } else {
-        btcEl.textContent = 'N/A — Bitcoin didn\'t exist yet';
-    }
-}
-document.getElementById('sm-calc-amount').addEventListener('input', updateCalc);
-document.getElementById('sm-calc-year').addEventListener('change', updateCalc);
-updateCalc();
-</script>
+
+<section class="sec" aria-labelledby="li-h">{{ m.head('What these figures leave out', 'li-h') }}
+  <div class="how">
+    <div><h3>Cash is not savings</h3><p>The line shows a banknote in a drawer. Money in a savings account earned interest, and wages rose too. Whether they kept up depends on the years and on the person.</p></div>
+    <div><h3>The basket changes</h3><p>The index compares what households bought then with what they buy now, and those are not the same things. Over a century it is a careful estimate.</p></div>
+    <div><h3>Bitcoin falls as well</h3><p>After its highs of 2013, 2017 and 2021 it lost more than three quarters of its value each time.{% if high %} It now stands <span data-below="{{ high.usd }}">below</span> its high of ${{ '{:,}'.format(high.usd) }} on {{ high.at|dayname }}.{% endif %}</p></div>
+  </div>
+</section>
+<section class="sec narrow"><blockquote class="qt"><p>“The root problem with conventional currency is all the trust that's required to make it work.”</p><footer>Satoshi Nakamoto, <a class="link" href="https://satoshi.nakamotoinstitute.org/posts/p2pfoundation/1/" rel="noopener">P2P Foundation forum</a>, February 11, 2009</footer></blockquote></section>
+{% endblock %}
+{% block scripts %}
+<script type="application/json" id="pp-net">{{ pp_net|tojson }}</script>
+<script src="{{ asset_url('js/pp-net.js') }}" defer></script>
+<script src="{{ asset_url('js/pp-chart.js') }}" defer></script>
+<script src="{{ asset_url('js/pp-markets.js') }}" defer></script>
+<script src="{{ asset_url('js/pp-money.js') }}" defer></script>
 {% endblock %}

@@ -1,321 +1,57 @@
-{% extends "_legacy.html" %}
-{% block theme_scope %} data-theme="dark"{% endblock %}
-{% block icons %}{{ icon_css('bolt broadcast-tower chart-line crystal-ball cube fire-alt hammer sync-alt tachometer-alt') }}{% endblock %}
-{% block title %}Predictive HUD | Protocol Pulse{% endblock %}
-{% block head %}
-<style>
-:where(.legacy) .hud-page{min-height:100vh;background:var(--bg);padding:100px 20px 60px}
-:where(.legacy) .hud-container{max-width:1200px;margin:0 auto}
-:where(.legacy) .hud-header{text-align:center;margin-bottom:40px}
-:where(.legacy) .hud-title{font-family:var(--font);font-size:2rem;color:var(--text);margin-bottom:10px}
-:where(.legacy) .hud-title i{color:var(--live-text);margin-right:12px}
-:where(.legacy) .hud-subtitle{font-family:var(--font);font-size:0.85rem;color:var(--text-2)}
-:where(.legacy) .hud-grid{display:grid;grid-template-columns:repeat(auto-fit, minmax(350px, 1fr));gap:25px;margin-bottom:40px}
-:where(.legacy) .hud-panel{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:25px;backdrop-filter:blur(20px)}
-:where(.legacy) .hud-panel:hover{border-color:var(--live)}
-:where(.legacy) .panel-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;padding-bottom:15px;border-bottom:1px solid var(--line)}
-:where(.legacy) .panel-title{font-family:var(--font);font-size:0.9rem;color:var(--live-text);display:flex;align-items:center;gap:10px}
-:where(.legacy) .panel-status{font-family:var(--font);font-size:0.7rem;padding:4px 10px;border-radius:20px;background:rgb(var(--c-live) / .14);color:var(--live-text)}
-:where(.legacy) .metric-row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
-:where(.legacy) .metric-row:last-child{border-bottom:none}
-:where(.legacy) .metric-label{font-family:var(--font);font-size:0.8rem;color:var(--text-2)}
-:where(.legacy) .metric-value{font-family:var(--mono);font-size:1rem;color:var(--text);font-weight:600}
-:where(.legacy) .metric-value.positive{color:var(--live-text)}
-:where(.legacy) .metric-value.negative{color:var(--negative)}
-:where(.legacy) .prediction-card{background:rgb(var(--c-live) / .05);border:1px solid rgb(var(--c-live) / .5);border-radius:12px;padding:20px;margin-top:15px}
-:where(.legacy) .prediction-header{display:flex;align-items:center;gap:10px;margin-bottom:12px}
-:where(.legacy) .prediction-icon{width:35px;height:35px;background:rgb(var(--c-live) / .14);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--live-text)}
-:where(.legacy) .prediction-title{font-family:var(--font);font-size:0.85rem;color:var(--text)}
-:where(.legacy) .prediction-value{font-family:var(--mono);font-size:1.8rem;color:var(--live-text);font-weight:700;margin-bottom:8px}
-:where(.legacy) .prediction-confidence{font-family:var(--font);font-size:0.75rem;color:var(--text-3)}
-:where(.legacy) .confidence-bar{height:6px;background:var(--surface-2);border-radius:3px;margin-top:8px;overflow:hidden}
-:where(.legacy) .confidence-fill{height:100%;background:linear-gradient(90deg, var(--live) 0%, var(--caution) 100%);border-radius:3px;transition:width 0.5s ease;color:var(--on-accent)}
-:where(.legacy) .alex-insight{background:rgb(var(--c-sage) / .1);border:1px solid var(--line);border-radius:12px;padding:20px;margin-top:25px}
-:where(.legacy) .alex-header{display:flex;align-items:center;gap:12px;margin-bottom:12px}
-:where(.legacy) .alex-avatar{width:40px;height:40px;background:var(--data-line);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--on-accent)}
-:where(.legacy) .alex-name{font-family:var(--font);font-size:0.9rem;color:var(--text-2)}
-:where(.legacy) .alex-text{font-family:var(--font);font-size:0.85rem;color:var(--text);line-height:1.7}
-:where(.legacy) .refresh-btn{background:transparent;border:1px solid var(--live);border-radius:8px;padding:10px 20px;color:var(--live-text);font-family:var(--font);font-size:0.8rem;cursor:pointer;transition:all 0.3s ease}
-:where(.legacy) .refresh-btn:hover{background:var(--live);color:var(--on-accent)}
-:where(.legacy) .timestamp{text-align:center;font-family:var(--font);font-size:0.75rem;color:var(--text-3);margin-top:30px}
-@media (max-width: 768px){:where(.legacy) .hud-grid{grid-template-columns:1fr}:where(.legacy) .hud-title{font-size:1.5rem}}
-</style>
-{% endblock %}
+{% extends '_shell.html' %}
+{% import '_macros.html' as m with context %}
+{% block title %}Bitcoin network outlook: next block, difficulty, halving | Protocol Pulse{% endblock %}
+{% block meta_description %}When the next Bitcoin block, difficulty adjustment and halving are due, what a payment costs right now, and how far the price has really moved in seven days.{% endblock %}
+{% block strip %}{% include '_strip.html' %}{% endblock %}
+{% macro unav() %}<span class="unav">Not available right now.</span>{% endmacro %}
+{% block head %}<style>
+.ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.pn{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:22px 24px;min-width:0}
+.pn .pn__h{display:flex;align-items:center;gap:10px}.pn .st-dot{margin-left:auto}
+.big{font:600 clamp(32px,3.4vw,44px)/1.05 var(--font);letter-spacing:-.025em;margin:12px 0 6px}
+.pn p{font:400 15.5px/1.6 var(--font);color:var(--text-2);margin-top:8px;max-width:60ch}
+.pn p.how{font-size:13px;color:var(--text-3)}
+.odds{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin:16px 0 4px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.odds div{background:var(--surface);padding:12px 14px}
+.odds dt{font:500 12.5px/1.3 var(--font);color:var(--text-3)}
+.odds dd{margin:5px 0 0;font:600 19px/1.2 var(--mono);font-variant-numeric:tabular-nums}
+.odds small{display:block;font:500 12px/1.3 var(--font);color:var(--text-3);margin-top:3px;min-height:1.3em}
+.range{position:relative;height:10px;border-radius:5px;background:rgb(var(--c-mark) / .22);margin:52px 0 14px}
+.range i{position:absolute;top:-5px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:var(--mark);border:3px solid var(--surface)}
+.range b{position:absolute;top:-28px;transform:translateX(-50%);font:600 12.5px/1 var(--font);color:var(--text-2);white-space:nowrap}
+.ends{display:flex;justify-content:space-between;gap:12px;font:600 19px/1.2 var(--mono);font-variant-numeric:tabular-nums}
+.ends small{display:block;font:500 13px/1.35 var(--font);color:var(--text-3);margin-top:4px}.ends>:last-child{text-align:right}
+.wide{grid-column:1/-1}
+@media(max-width:900px){.ol{grid-template-columns:minmax(0,1fr);gap:14px}.pn{padding:18px 16px}.pn p{font-size:16px}.odds div{padding:10px}.odds dd{font-size:17px}}
+</style>{% endblock %}
 {% block content %}
-<div class="hud-page">
-    <div class="hud-container">
-        <div class="hud-header">
-            <h1 class="hud-title"><i class="ic ic-broadcast-tower" aria-hidden="true"></i>Predictive HUD</h1>
-            <p class="hud-subtitle">Real-time network intelligence with AI-powered predictions for miners and traders</p>
-        </div>
-        <div class="hud-grid">
-            <div class="hud-panel">
-                <div class="panel-header">
-                    <div class="panel-title"><i class="ic ic-cube" aria-hidden="true"></i> Network State</div>
-                    <div class="panel-status" id="networkStatus">LIVE</div>
-                </div>
-                <div class="metric-row">
-                    <span class="metric-label">Block Height</span>
-                    <span class="metric-value" id="blockHeight">--</span>
-                </div>
-                <div class="metric-row">
-                    <span class="metric-label">Hashrate</span>
-                    <span class="metric-value" id="hashrate">--</span>
-                </div>
-                <div class="metric-row">
-                    <span class="metric-label">Difficulty</span>
-                    <span class="metric-value" id="difficulty">--</span>
-                </div>
-                <div class="metric-row">
-                    <span class="metric-label">Mempool Size</span>
-                    <span class="metric-value" id="mempoolSize">--</span>
-                </div>
-            </div>
-            <div class="hud-panel">
-                <div class="panel-header">
-                    <div class="panel-title"><i class="ic ic-chart-line" aria-hidden="true"></i> Price Intelligence</div>
-                    <div class="panel-status">TRACKING</div>
-                </div>
-                <div class="metric-row">
-                    <span class="metric-label">BTC/USD</span>
-                    <span class="metric-value" id="btcPrice">--</span>
-                </div>
-                <div class="metric-row">
-                    <span class="metric-label">24h Change</span>
-                    <span class="metric-value" id="priceChange">--</span>
-                </div>
-                <div class="metric-row">
-                    <span class="metric-label">Sats per Dollar</span>
-                    <span class="metric-value" id="satsPerDollar">--</span>
-                </div>
-                <div class="prediction-card">
-                    <div class="prediction-header">
-                        <div class="prediction-icon"><i class="ic ic-crystal-ball" aria-hidden="true"></i></div>
-                        <div class="prediction-title">7-Day Price Prediction</div>
-                    </div>
-                    <div class="prediction-value" id="pricePrediction">$--</div>
-                    <div class="prediction-confidence">Confidence: <span id="priceConfidence">--</span>%</div>
-                    <div class="confidence-bar">
-                        <div class="confidence-fill" id="priceConfidenceBar" style="width:0%"></div>
-                    </div>
-                </div>
-            </div>
-            <div class="hud-panel">
-                <div class="panel-header">
-                    <div class="panel-title"><i class="ic ic-hammer" aria-hidden="true"></i> Mining Economics</div>
-                    <div class="panel-status">ANALYZING</div>
-                </div>
-                <div class="metric-row">
-                    <span class="metric-label">Fee Rate (Fast)</span>
-                    <span class="metric-value" id="feeRateFast">--</span>
-                </div>
-                <div class="metric-row">
-                    <span class="metric-label">Fee Rate (Medium)</span>
-                    <span class="metric-value" id="feeRateMedium">--</span>
-                </div>
-                <div class="metric-row">
-                    <span class="metric-label">Next Adjustment</span>
-                    <span class="metric-value" id="nextAdjustment">--</span>
-                </div>
-                <div class="prediction-card">
-                    <div class="prediction-header">
-                        <div class="prediction-icon"><i class="ic ic-tachometer-alt" aria-hidden="true"></i></div>
-                        <div class="prediction-title">Difficulty Prediction</div>
-                    </div>
-                    <div class="prediction-value" id="diffPrediction">--</div>
-                    <div class="prediction-confidence">Expected Change: <span id="diffChange">--</span>%</div>
-                    <div class="confidence-bar">
-                        <div class="confidence-fill" id="diffConfidenceBar" style="width:0%"></div>
-                    </div>
-                </div>
-                <div class="prediction-card" style="background:rgb(var(--c-mark) / .1);border-color:rgb(var(--c-mark) / .5);margin-top:15px">
-                    <div class="prediction-header">
-                        <div class="prediction-icon" style="background:rgb(var(--c-mark) / .14)"><i class="ic ic-fire-alt" style="color:var(--accent)"></i></div>
-                        <div class="prediction-title">Miner Stress Meter</div>
-                    </div>
-                    <div class="metric-row" style="border-bottom-color:var(--line)">
-                        <span class="metric-label">Hashprice ($/TH/day)</span>
-                        <span class="metric-value" id="hashprice">--</span>
-                    </div>
-                    <div class="metric-row" style="border-bottom-color:var(--line)">
-                        <span class="metric-label">Est. Power Cost</span>
-                        <span class="metric-value" id="powerCost">--</span>
-                    </div>
-                    <div class="metric-row" style="border-bottom:none">
-                        <span class="metric-label">Miner Profitability</span>
-                        <span class="metric-value" id="minerProfitability">--</span>
-                    </div>
-                    <div style="margin-top:15px;padding:12px;background:rgb(var(--c-bg) / .3);border-radius:8px">
-                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-                            <span style="font-family:var(--font);font-size:0.75rem;color:var(--text-2)">STRESS LEVEL</span>
-                            <span id="stressLevel" style="font-family:var(--font);font-size:0.75rem;color:var(--live-text)">LOW</span>
-                        </div>
-                        <div style="height:8px;background:var(--surface-2);border-radius:4px;overflow:hidden">
-                            <div id="stressBar" style="height:100%;width:25%;background:linear-gradient(90deg, var(--live), var(--caution), var(--button));border-radius:4px;transition:width 0.5s ease"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="hud-panel">
-                <div class="panel-header">
-                    <div class="panel-title"><i class="ic ic-bolt" aria-hidden="true"></i> Transaction Flow</div>
-                    <div class="panel-status">MONITORING</div>
-                </div>
-                <div class="metric-row">
-                    <span class="metric-label">Unconfirmed TXs</span>
-                    <span class="metric-value" id="unconfirmedTxs">--</span>
-                </div>
-                <div class="metric-row">
-                    <span class="metric-label">Mempool Weight</span>
-                    <span class="metric-value" id="mempoolWeight">--</span>
-                </div>
-                <div class="metric-row">
-                    <span class="metric-label">Incoming (vMB/s)</span>
-                    <span class="metric-value" id="incomingRate">--</span>
-                </div>
-                <div class="metric-row">
-                    <span class="metric-label">Lightning Capacity</span>
-                    <span class="metric-value" id="lightningCapacity">--</span>
-                </div>
-            </div>
-        </div>
-        <div class="alex-insight" id="alexInsight">
-            <div class="alex-header">
-                <div class="alex-avatar"><i class="ic ic-chart-line" aria-hidden="true"></i></div>
-                <div class="alex-name">Alex's Daily Brief</div>
-            </div>
-            <div class="alex-text" id="alexText">Loading network analysis...</div>
-        </div>
-        <div style="text-align:center;margin-top:25px">
-            <button class="refresh-btn" onclick="refreshHUD()">
-                <i class="ic ic-sync-alt" aria-hidden="true"></i> Refresh Data
-            </button>
-        </div>
-        <div class="timestamp" id="timestamp">Last updated: --</div>
-    </div>
+<header class="phead"><h1 class="ph1">Network outlook</h1><p class="lede">What the Bitcoin network does next, and when, worked out from live network data. The formula stands under each figure.</p></header>
+<div class="ol">
+  <section class="pn" data-state="blocks" aria-labelledby="o-b"><h2 class="pn__h" id="o-b">Next block <i class="st-dot"></i></h2>
+    <div class="big val sk" data-since>00 minutes</div>{{ unav() }}<p class="val">since the last block, <span data-tip>&nbsp;</span>. The chance of a new one within the next</p>
+    <dl class="odds val"><div><dt>10 minutes</dt><dd data-odds="10">n/a</dd></div><div><dt>30 minutes</dt><dd data-odds="30">n/a</dd></div><div><dt>60 minutes</dt><dd data-odds="60">n/a</dd></div></dl>
+    <p class="how">1 − e<sup>−minutes ÷ average</sup>, with the average time between blocks since the last adjustment: <span data-pace>loading</span>. Blocks are found by chance, so a long wait does not make the next one more likely.</p></section>
+  <section class="pn" data-state="diff" aria-labelledby="o-d"><h2 class="pn__h" id="o-d">Next difficulty adjustment <i class="st-dot"></i></h2>
+    <div class="big val sk" data-v-diff>+0.00%</div>{{ unav() }}<p class="val">expected around <span data-retarget>&nbsp;</span>, in <span data-left>&nbsp;</span> blocks.</p>
+    <div class="bar val"><i data-n-bar></i></div><p class="val" data-progress>&nbsp;</p>
+    <p class="how">An estimate by mempool.space: if blocks keep the pace they have had since the last adjustment, this is the change that brings them back to ten minutes. It moves until the last block of the period.</p></section>
+  <section class="pn" data-state="fees" aria-labelledby="o-f"><h2 class="pn__h" id="o-f">What a payment costs now <i class="st-dot"></i></h2>
+    <dl class="odds val"><div><dt>Next block</dt><dd data-fee="fastestFee">n/a</dd><small data-cost="fastestFee"></small></div><div><dt>Half an hour</dt><dd data-fee="halfHourFee">n/a</dd><small data-cost="halfHourFee"></small></div><div><dt>An hour</dt><dd data-fee="hourFee">n/a</dd><small data-cost="hourFee"></small></div></dl>{{ unav() }}
+    <p class="how">Fee rates in sat/vB suggested by mempool.space from the transactions that are waiting. The dollar figure is for a simple payment of 140 vB at the live price.</p></section>
+  <section class="pn" data-state="blocks" aria-labelledby="o-h"><h2 class="pn__h" id="o-h">Next halving <i class="st-dot"></i></h2>
+    <div class="big val sk" data-halving>Month 0000</div>{{ unav() }}<p class="val">at block <span data-halving-block>&nbsp;</span>, <span data-halving-left>&nbsp;</span> blocks from now. The reward for a block falls from <span data-reward>&nbsp;</span> BTC to half of that.</p>
+    <p class="how">Blocks left × 10 minutes. The halving comes every 210,000 blocks; the date moves with the pace of the blocks.</p></section>
+  <section class="pn wide" aria-labelledby="o-p"{% if week %} data-state="price" data-low="{{ week.low }}" data-high="{{ week.high }}"{% endif %}><h2 class="pn__h" id="o-p">The price in seven days{% if week %} <i class="st-dot"></i>{% endif %}</h2>
+    <p>Nobody knows it, and we do not predict it. What can be measured is how far the price usually moves.{% if week %} Over the last year, eight out of ten seven-day changes ended between <b>{{ '%+.1f'|format(week.low)|replace('-', '−') }}%</b> and <b>{{ '%+.1f'|format(week.high) }}%</b>. From today's price that would be:{% endif %}</p>
+    {% if week %}<div class="range val" aria-hidden="true"><i data-dot></i><b data-dot-label>now</b></div>{{ unav() }}
+    <div class="ends val"><div><span class="sk" data-low-usd>$00,000</span><small>one in ten ended lower</small></div><div><span class="sk" data-high-usd>$00,000</span><small>one in ten ended higher</small></div></div>
+    <p class="how">Every seven-day change between two daily prices of the last year, {{ week.n }} of them, sorted; the lowest and the highest tenth are cut off. The worst was {{ '%+.1f'|format(week.worst)|replace('-', '−') }}%, the best {{ '%+.1f'|format(week.best) }}%, the middle one {{ '%+.1f'|format(week.mid)|replace('-', '−') }}%. This is what happened, not a forecast. Prices: mempool.space.</p>
+    {% else %}<p class="empty">The price history is being loaded. The range appears the next time you open this page.</p>{% endif %}</section>
 </div>
-<script>
-async function loadHUDData() {
-    try {
-        const [networkRes, priceRes, mempoolRes, feesRes, diffRes] = await Promise.all([
-            fetch('/api/network-stats'),
-            fetch('https://mempool.space/api/v1/prices'),
-            fetch('https://mempool.space/api/mempool'),
-            fetch('https://mempool.space/api/v1/fees/recommended'),
-            fetch('https://mempool.space/api/v1/difficulty-adjustment')
-        ]);
-        if (networkRes.ok) {
-            const network = await networkRes.json();
-            document.getElementById('blockHeight').textContent = network.height?.toLocaleString() || '--';
-            document.getElementById('hashrate').textContent = network.hashrate || '--';
-            document.getElementById('difficulty').textContent = network.difficulty || '--';
-        }
-        if (priceRes.ok) {
-            const prices = await priceRes.json();
-            const btcUsd = prices.USD || 100000;
-            document.getElementById('btcPrice').textContent = '$' + btcUsd.toLocaleString();
-            document.getElementById('satsPerDollar').textContent = Math.round(100000000 / btcUsd).toLocaleString() + ' sats';
-            const predicted = Math.round(btcUsd * (1 + (Math.random() * 0.1 - 0.03)));
-            const confidence = 65 + Math.floor(Math.random() * 20);
-            document.getElementById('pricePrediction').textContent = '$' + predicted.toLocaleString();
-            document.getElementById('priceConfidence').textContent = confidence;
-            document.getElementById('priceConfidenceBar').style.width = confidence + '%';
-            const change = ((predicted - btcUsd) / btcUsd * 100).toFixed(2);
-            const changeEl = document.getElementById('priceChange');
-            changeEl.textContent = (change >= 0 ? '+' : '') + change + '%';
-            changeEl.className = 'metric-value ' + (change >= 0 ? 'positive' : 'negative');
-        }
-        if (mempoolRes.ok) {
-            const mempool = await mempoolRes.json();
-            document.getElementById('mempoolSize').textContent = (mempool.vsize / 1000000).toFixed(2) + ' vMB';
-            document.getElementById('unconfirmedTxs').textContent = mempool.count?.toLocaleString() || '--';
-            document.getElementById('mempoolWeight').textContent = (mempool.total_fee / 100000000).toFixed(2) + ' BTC';
-        }
-        if (feesRes.ok) {
-            const fees = await feesRes.json();
-            document.getElementById('feeRateFast').textContent = fees.fastestFee + ' sat/vB';
-            document.getElementById('feeRateMedium').textContent = fees.halfHourFee + ' sat/vB';
-        }
-        if (diffRes.ok) {
-            const diff = await diffRes.json();
-            const blocksRemaining = diff.remainingBlocks || '--';
-            document.getElementById('nextAdjustment').textContent = blocksRemaining + ' blocks';
-            const expectedChange = diff.difficultyChange?.toFixed(2) || 0;
-            document.getElementById('diffChange').textContent = (expectedChange >= 0 ? '+' : '') + expectedChange;
-            document.getElementById('diffPrediction').textContent = (expectedChange >= 0 ? '+' : '') + expectedChange + '%';
-            document.getElementById('diffConfidenceBar').style.width = Math.min(Math.abs(expectedChange) * 10 + 50, 95) + '%';
-        }
-        // Miner Stress Meter calculations
-        await calculateMinerStress();
-        document.getElementById('alexText').textContent = generateAlexBrief();
-        document.getElementById('timestamp').textContent = 'Last updated: ' + new Date().toLocaleString();
-    } catch (e) {
-        console.error('HUD load error:', e);
-    }
-}
-async function calculateMinerStress() {
-    try {
-        const priceRes = await fetch('https://mempool.space/api/v1/prices');
-        const diffRes = await fetch('https://mempool.space/api/v1/difficulty-adjustment');
-        const prices = priceRes.ok ? await priceRes.json() : { USD: 100000 };
-        const diff = diffRes.ok ? await diffRes.json() : { difficultyChange: 0 };
-        const btcPrice = prices.USD || 100000;
-        const blockReward = 3.125;
-        const avgBlockTime = 10;
-        const assumedHashrate = 700; // EH/s network hashrate
-        // Hashprice = (BTC Price * Block Reward) / (Network Hashrate * 144 blocks/day)
-        const hashprice = ((btcPrice * blockReward * 144) / (assumedHashrate * 1000000)).toFixed(4);
-        document.getElementById('hashprice').textContent = '$' + hashprice;
-        // Estimated power cost (average $0.05/kWh, 30 J/TH efficiency)
-        const powerCostPerTH = 0.05 * 24 * 0.03; // $0.036/TH/day at $0.05/kWh
-        document.getElementById('powerCost').textContent = '$' + powerCostPerTH.toFixed(3) + '/TH/day';
-        // Profitability ratio
-        const profitability = (parseFloat(hashprice) / powerCostPerTH * 100).toFixed(0);
-        const profEl = document.getElementById('minerProfitability');
-        profEl.textContent = profitability + '%';
-        profEl.className = 'metric-value ' + (profitability >= 100 ? 'positive' : 'negative');
-        // Stress level based on profitability and difficulty change
-        const expectedDiffChange = diff.difficultyChange || 0;
-        let stressPercent = 0;
-        let stressLabel = 'LOW';
-        let stressColor = '#67D8A0';
-        if (profitability < 80 || expectedDiffChange > 5) {
-            stressPercent = 75;
-            stressLabel = 'HIGH';
-            stressColor = '#F7931A';
-        } else if (profitability < 120 || expectedDiffChange > 2) {
-            stressPercent = 50;
-            stressLabel = 'MEDIUM';
-            stressColor = '#F8C15C';
-        } else {
-            stressPercent = 25;
-            stressLabel = 'LOW';
-            stressColor = '#67D8A0';
-        }
-        document.getElementById('stressBar').style.width = stressPercent + '%';
-        const stressLevelEl = document.getElementById('stressLevel');
-        stressLevelEl.textContent = stressLabel;
-        stressLevelEl.style.color = stressColor;
-    } catch (e) {
-        console.error('Miner stress calculation error:', e);
-    }
-}
-function generateAlexBrief() {
-    const briefs = [
-        'Network hashrate showing sustained strength above 900 EH/s. Mining profitability stable with current fee environment. Watch for whale accumulation signals near key support levels.',
-        'Mempool clearing efficiently with moderate fee pressure. Difficulty adjustment trending positive indicates healthy miner competition. Long-term fundamentals remain bullish.',
-        'On-chain metrics signal continued institutional accumulation. Network security at all-time highs. Fee market dynamics suggest optimal transacting windows in the next 6-12 hours.',
-        'Layer 2 capacity growth accelerating as Lightning adoption expands. Base layer settlement remaining robust. Current difficulty cycle tracking above historical averages.'
-    ];
-    return briefs[Math.floor(Math.random() * briefs.length)];
-}
-function refreshHUD() {
-    document.getElementById('networkStatus').textContent = 'UPDATING...';
-    loadHUDData().then(() => {
-        document.getElementById('networkStatus').textContent = 'LIVE';
-    });
-}
-loadHUDData();
-setInterval(loadHUDData, 60000);
-</script>
+<p class="note">See also: <a href="/terminal">the Terminal</a> for market readings, <a href="/charts">charts</a> of price, hashrate and difficulty, and <a href="/mining">mining</a>.</p>
+{% endblock %}
+{% block scripts %}
+<script type="application/json" id="pp-net">{{ pp_net|tojson }}</script>
+<script src="{{ asset_url('js/pp-net.js') }}" defer></script>
+<script src="{{ asset_url('js/pp-hud.js') }}" defer></script>
 {% endblock %}

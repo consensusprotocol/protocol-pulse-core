@@ -1,297 +1,60 @@
-{% extends "_legacy.html" %}
-{% block theme_scope %} data-theme="dark"{% endblock %}
-{% block title %}Bitcoin Node Watch — Protocol Pulse{% endblock %}
-{% block meta_description %}Live Bitcoin network node count monitor. Track reachable nodes, geographic distribution, version breakdown, and real-time alerts.{% endblock %}
-{% block og_meta %}
-<meta property="og:title" content="Bitcoin Node Watch — Protocol Pulse">
-<meta property="og:description" content="Live Bitcoin network node count monitor. Reachable nodes, version breakdown, and 24-hour history.">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Protocol Pulse">
-<meta property="og:url" content="{{ request.url }}">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:site" content="@ProtocolPulse">
-{% endblock %}
-{% block extra_css %}
-<style>
-:where(.legacy) .nw-hero{background:var(--bg);border-bottom:1px solid var(--line);padding:56px 0 40px}
-:where(.legacy) .nw-hero__label{font-family:var(--font);font-size:0.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
-:where(.legacy) .nw-hero__count{font-family:var(--font);font-size:clamp(3rem, 8vw, 5.5rem);font-weight:700;color:var(--text);line-height:1;letter-spacing:-0.02em;transition:color 0.3s ease}
-:where(.legacy) .nw-hero__count--loading{color:var(--text-3)}
-:where(.legacy) .nw-hero__count--error{color:var(--negative)}
-:where(.legacy) .nw-hero__subtitle{color:var(--text-3);font-size:0.9rem;margin-top:10px}
-:where(.legacy) .nw-pulse-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--button);margin-right:6px;color:var(--on-accent)}
-:where(.legacy) .nw-cards{display:grid;grid-template-columns:repeat(2, 1fr);gap:16px;margin:32px 0}
-@media (min-width: 768px){:where(.legacy) .nw-cards{grid-template-columns:repeat(4, 1fr)}}
-:where(.legacy) .nw-card{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:20px 16px;text-align:center;transition:border-color 0.2s ease}
-:where(.legacy) .nw-card:hover{border-color:var(--mark)}
-:where(.legacy) .nw-card__val{font-family:var(--mono);font-size:1.6rem;font-weight:600;color:var(--text)}
-:where(.legacy) .nw-card__lbl{font-size:0.72rem;color:var(--text-3);text-transform:uppercase;letter-spacing:0.1em;margin-top:4px}
-:where(.legacy) .nw-chart-wrap{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:24px;margin-bottom:32px}
-:where(.legacy) .nw-chart-wrap h2{font-family:var(--font);font-size:0.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3);margin-bottom:20px}
-:where(.legacy) .nw-chart-canvas-wrap{position:relative;height:220px}
-:where(.legacy) canvas#nodeChart{width:100% !important;height:100% !important}
-:where(.legacy) .nw-two-col{display:grid;grid-template-columns:1fr;gap:24px;margin-bottom:32px}
-@media (min-width: 768px){:where(.legacy) .nw-two-col{grid-template-columns:1fr 1fr}}
-:where(.legacy) .nw-table-wrap{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:20px}
-:where(.legacy) .nw-table-wrap h3{font-family:var(--font);font-size:0.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3);margin-bottom:16px}
-:where(.legacy) .nw-bar-row{display:flex;align-items:center;gap:12px;margin-bottom:10px}
-:where(.legacy) .nw-bar-label{font-family:var(--font);font-size:0.72rem;color:var(--text-2);width:130px;flex-shrink:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-:where(.legacy) .nw-bar-track{flex:1;height:6px;background:var(--surface-2);border-radius:3px;overflow:hidden}
-:where(.legacy) .nw-bar-fill{height:100%;background:var(--button);border-radius:3px;transition:width 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);color:var(--on-accent)}
-:where(.legacy) .nw-bar-count{font-family:var(--mono);font-size:0.72rem;color:var(--text-3);width:48px;text-align:right;flex-shrink:0}
-:where(.legacy) .nw-skeleton{background:var(--surface);background-size:200% 100%;border-radius:4px;height:1.6rem}
-:where(.legacy) .nw-error-msg{color:var(--text-3);font-size:0.85rem;text-align:center;padding:32px}
-:where(.legacy) .nw-updated{font-family:var(--font);font-size:11px;color:var(--text-3);margin-top:8px}
-</style>
-{% endblock %}
+{% extends '_shell.html' %}
+{% import '_macros.html' as m with context %}
+{% block title %}How many Bitcoin nodes can be reached today | Protocol Pulse{% endblock %}
+{% block meta_description %}The number of Bitcoin nodes that accept connections, the networks they use and the software they run, as counted by BTC Nodes. With what the count leaves out.{% endblock %}
+{% block strip %}{% include '_strip.html' %}{% endblock %}
+{% block head %}<style>
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0 20px}
+.pn{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:22px 24px;min-width:0;display:flex;flex-direction:column}
+.pn>.note{margin-top:auto;padding-top:14px}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:20px}
+.read{font:500 13px/1.3 var(--font);color:var(--text-3)}
+.rb{display:grid;gap:12px;margin:18px 0 4px}
+.rb li{display:grid;grid-template-columns:184px minmax(0,1fr) 128px;gap:14px;align-items:center;font:500 14px/1.3 var(--font);color:var(--text-2)}
+.rb i{display:block;height:12px;min-width:2px;border-radius:0 4px 4px 0;background:var(--data-line)}
+.rb b{font:600 14px/1.3 var(--mono);color:var(--text);text-align:right;font-variant-numeric:tabular-nums}
+.rb b small{font:500 12.5px/1.3 var(--font);color:var(--text-3);margin-left:8px}
+.is-unavailable .tl,.is-unavailable .pn{display:none}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.how h3{font:600 17px/1.3 var(--display)}
+.how p{font:400 15px/1.6 var(--font);color:var(--text-2);margin-top:8px}
+@media(max-width:900px){.tl{grid-template-columns:1fr 1fr}.duo,.how{grid-template-columns:minmax(0,1fr)}.duo{gap:14px;margin-top:14px}.how{gap:20px}.how p{font-size:16px}}
+@media(max-width:700px){.pn{padding:18px 16px}.rb li{grid-template-columns:128px minmax(0,1fr) 72px;gap:10px}.rb b small{display:block;margin:2px 0 0}}
+</style>{% endblock %}
 {% block content %}
-<h1 class="sr-only">{{ self.title()|replace(" | Protocol Pulse", "")|replace(" - Protocol Pulse", "")|replace(" — Protocol Pulse", "") }}</h1>
-<section class="nw-hero">
-    <div class="pp-container">
-        <div class="nw-hero__label">
-            <span class="nw-pulse-dot" id="heroPulseDot" style="display:none"></span>
-            Bitcoin Network — Reachable Nodes
-        </div>
-        <div class="nw-hero__count nw-hero__count--loading" id="heroCount">
-            {{ node_count | default('—') }}
-        </div>
-        <div class="nw-hero__subtitle" id="heroSubtitle">
-            Fetching live data from Bitnodes&hellip;
-        </div>
-        <div class="nw-updated" id="heroUpdated"></div>
-    </div>
+<header class="phead"><h1 class="ph1">Reachable Bitcoin nodes</h1><p class="lede">Computers that check every Bitcoin transaction and block for themselves, and that answer when a stranger calls. BTC Nodes calls all of them and counts the answers.</p></header>
+<section id="nodes" data-panel data-fresh="3600" data-at="{{ d.at if d else 0 }}" data-max="{{ d.max if d else 1 }}"{% if not d %} data-wait{% endif %} aria-labelledby="n-h">
+  <div class="sh"><h2 id="n-h">The latest count</h2><div class="r"><span class="state" data-chip></span><span class="read" data-read></span></div></div>
+  {% if d %}
+  <div class="tl">
+    <div class="np"><h3 class="np__h">Reachable</h3><div class="np__v">{{ '{:,}'.format(d.total) }}</div><div class="np__s">nodes that answered</div></div>
+    <div class="np"><h3 class="np__h">Against a day before</h3><div class="np__v">{{ ('{:+,}'.format(d.change)|replace('-', '−')) if d.change is not none else 'n/a' }}</div><div class="np__s">{{ 'nodes' if d.change is not none else 'no count from that hour' }}</div></div>
+    <div class="np"><h3 class="np__h">Hidden address</h3><div class="np__v">{{ '%.0f'|format(d.hidden) }}%</div><div class="np__s">on Tor, I2P or CJDNS</div></div>
+    <div class="np"><h3 class="np__h">Whole history</h3><div class="np__v">{{ '%.0f'|format(d.full_share) }}%</div><div class="np__s">{{ '{:,}'.format(d.full) }} offer every block since 2009, {{ '{:,}'.format(d.pruned) }} only recent ones</div></div>
+  </div>
+  <div class="pn"><h3 class="pn__h">The last four days</h3>
+    <figure class="ch" data-chart="c-nodes"><div class="ch__plot" tabindex="0" role="img" aria-label="Number of reachable Bitcoin nodes, hour by hour over about four days. The table below lists every sixth count."></div></figure>
+    <script type="application/json" id="c-nodes">{{ chart|tojson }}</script>
+    <details class="ch__table"><summary>Counts as a table</summary><div class="scroll-x"><table><thead><tr><th scope="col">Time</th><th scope="col">Nodes</th></tr></thead><tbody>{% for t, n in rows %}<tr><th scope="row">{{ t|stamp }}</th><td>{{ '{:,}'.format(n) }}</td></tr>{% endfor %}</tbody></table></div></details>
+    <p class="note">The scale does not start at zero, so small changes look large.{% if d.cut %} {{ d.cut }} count{{ 's' if d.cut > 1 }} more than a fifth below the usual number {{ 'are' if d.cut > 1 else 'is' }} left out as incomplete.{% endif %}</p></div>
+  <div class="duo">
+    <div class="pn"><h3 class="pn__h">Software</h3><ol class="rb">{% for name, n, share in d.software %}<li><span>{{ name }}</span><span><i style="width:{{ '%.1f'|format(100 * share / d.software[0][2]) }}%"></i></span><b>{{ '%.1f'|format(share) }}%<small>{{ '{:,}'.format(n) }}</small></b></li>{% endfor %}</ol><p class="note">What each node says about itself. The name can be changed by its owner.</p></div>
+    <div class="pn"><h3 class="pn__h">Network</h3><ol class="rb">{% for name, n, share in d.networks %}<li><span>{{ name }}</span><span><i style="width:{{ '%.1f'|format(100 * share / d.networks[0][2]) }}%"></i></span><b>{{ '%.1f'|format(share) if share >= 0.1 else '&lt; 0.1'|safe }}%<small>{{ '{:,}'.format(n) }}</small></b></li>{% endfor %}</ol><p class="note">Tor, I2P and CJDNS hide where a node is. One computer can answer on several networks and is then counted more than once.</p></div>
+  </div>
+  <p class="note">Source: <a href="https://btcnodes.io/" rel="noopener">BTC Nodes</a>, the service bitnodes.io now forwards to. We ask for a new count every six hours.</p>
+  {% else %}<p class="empty">The count is not available right now. It appears here by itself as soon as BTC Nodes answers.</p>{% endif %}
 </section>
-<div class="pp-container" style="padding-top:32px;padding-bottom:64px">
-    <div class="nw-cards">
-        <div class="nw-card">
-            <div class="nw-card__val" id="cardIpv4">—</div>
-            <div class="nw-card__lbl">IPv4 Nodes</div>
-        </div>
-        <div class="nw-card">
-            <div class="nw-card__val" id="cardIpv6">—</div>
-            <div class="nw-card__lbl">IPv6 Nodes</div>
-        </div>
-        <div class="nw-card">
-            <div class="nw-card__val" id="cardDelta">—</div>
-            <div class="nw-card__lbl">24hr Change</div>
-        </div>
-        <div class="nw-card">
-            <div class="nw-card__val" id="cardPct">—</div>
-            <div class="nw-card__lbl">24hr % Change</div>
-        </div>
-    </div>
-    <div class="nw-chart-wrap">
-        <h2>Node Count — Last 24 Hours</h2>
-        <div class="nw-chart-canvas-wrap" id="chartWrap">
-            <div class="nw-skeleton" style="height:100%;border-radius:6px" id="chartSkeleton"></div>
-            <canvas id="nodeChart" style="display:none"></canvas>
-        </div>
-    </div>
-    <div class="nw-two-col">
-        <div class="nw-table-wrap">
-            <h3>Top Client Versions</h3>
-            <div id="versionsWrap">
-                <div class="nw-skeleton" style="height:1rem;margin-bottom:8px"></div>
-                <div class="nw-skeleton" style="height:1rem;margin-bottom:8px;width:80%"></div>
-                <div class="nw-skeleton" style="height:1rem;margin-bottom:8px;width:65%"></div>
-                <div class="nw-skeleton" style="height:1rem;width:50%"></div>
-            </div>
-        </div>
-        <div class="nw-table-wrap">
-            <h3>Top Countries</h3>
-            <div id="countriesWrap">
-                <div class="nw-skeleton" style="height:1rem;margin-bottom:8px"></div>
-                <div class="nw-skeleton" style="height:1rem;margin-bottom:8px;width:80%"></div>
-                <div class="nw-skeleton" style="height:1rem;margin-bottom:8px;width:65%"></div>
-                <div class="nw-skeleton" style="height:1rem;width:50%"></div>
-            </div>
-        </div>
-    </div>
-    <p style="font-size:0.72rem;color:var(--text-3);text-align:center">
-        Data sourced from <a href="https://bitnodes.io" target="_blank" rel="noopener" style="color:var(--text-3)">Bitnodes.io</a>.
-        Local cron polls every 15 min.
-    </p>
-</div>
+<section class="sec" aria-labelledby="how-h">{{ m.head('What the count leaves out', 'how-h') }}
+  <div class="how">
+    <div><h3>Most home nodes</h3><p>A node behind a home router usually calls others but cannot be called. It checks the rules just the same, yet it is missing here. Nobody knows the number of all nodes.</p></div>
+    <div><h3>Nodes are not miners</h3><p>Miners build new blocks. Nodes decide whether those blocks follow the rules, and refuse the ones that do not. Most nodes never mine.</p></div>
+    <div><h3>Running your own</h3><p>It lets you check your own payments without asking anyone. The software is free: <a class="link" href="https://bitcoincore.org/en/download/" rel="noopener">Bitcoin Core</a> is the one most nodes run. More tools are on our <a class="link" href="/freedom-tech">Freedom Tech</a> page.</p></div>
+  </div>
+</section>
 {% endblock %}
-{% block extra_js %}
-<script src="{{ asset_url('vendor/chart.umd.min.js') }}" defer></script>
-<script>
-(function() {
-'use strict';
-function fmt(n) { return Number(n).toLocaleString('en-US'); }
-function setEl(id, val) { var e = document.getElementById(id); if (e) e.textContent = val; }
-function renderBars(containerId, rows, total) {
-    var wrap = document.getElementById(containerId);
-    if (!wrap) return;
-    if (!rows || rows.length === 0) {
-        wrap.innerHTML = '<p class="nw-error-msg">No data</p>';
-        return;
-    }
-    wrap.innerHTML = '';
-    rows.forEach(function(row) {
-        var label = row[0] || 'unknown';
-        var count = row[1] || 0;
-        var pct = total > 0 ? Math.round((count / total) * 100) : 0;
-        var div = document.createElement('div');
-        div.className = 'nw-bar-row';
-        div.innerHTML =
-            '<div class="nw-bar-label" title="' + label + '">' + label + '</div>' +
-            '<div class="nw-bar-track"><div class="nw-bar-fill" style="width:0%"></div></div>' +
-            '<div class="nw-bar-count">' + fmt(count) + '</div>';
-        wrap.appendChild(div);
-        requestAnimationFrame(function() {
-            requestAnimationFrame(function() {
-                var fill = div.querySelector('.nw-bar-fill');
-                if (fill) fill.style.width = pct + '%';
-            });
-        });
-    });
-}
-function loadSnapshot() {
-    fetch('/api/proxy/bitnodes/snapshot', { signal: AbortSignal.timeout(8000) })
-        .then(function(r) { return r.ok ? r.json() : Promise.reject('HTTP ' + r.status); })
-        .then(function(d) {
-            var count = d.node_count;
-            if (!count) throw new Error('no node_count');
-            var heroEl = document.getElementById('heroCount');
-            if (heroEl) {
-                heroEl.textContent = fmt(count);
-                heroEl.classList.remove('nw-hero__count--loading');
-            }
-            var dot = document.getElementById('heroPulseDot');
-            if (dot) dot.style.display = 'inline-block';
-            var sub = document.getElementById('heroSubtitle');
-            if (sub) sub.textContent = 'Reachable nodes on the Bitcoin mainnet right now.';
-            setEl('cardIpv4', d.ipv4 ? fmt(d.ipv4) : '—');
-            setEl('cardIpv6', d.ipv6 ? fmt(d.ipv6) : '—');
-            if (d.timestamp) {
-                var dt = new Date(d.timestamp * 1000);
-                setEl('heroUpdated', 'Snapshot: ' + dt.toUTCString());
-            }
-            renderBars('versionsWrap',  d.versions,  count);
-            renderBars('countriesWrap', d.countries, count);
-        })
-        .catch(function(err) {
-            console.warn('snapshot error:', err);
-            var heroEl = document.getElementById('heroCount');
-            if (heroEl) { heroEl.classList.add('nw-hero__count--error'); heroEl.textContent = 'N/A'; }
-            var sub = document.getElementById('heroSubtitle');
-            if (sub) sub.textContent = 'Could not reach Bitnodes API. Retrying…';
-            ['versionsWrap','countriesWrap'].forEach(function(id) {
-                var el = document.getElementById(id);
-                if (el) el.innerHTML = '<p class="nw-error-msg">Data temporarily unavailable</p>';
-            });
-        });
-}
-function loadHistory() {
-    fetch('/api/proxy/bitnodes/history', { signal: AbortSignal.timeout(10000) })
-        .then(function(r) { return r.ok ? r.json() : Promise.reject('HTTP ' + r.status); })
-        .then(function(data) {
-            if (!Array.isArray(data) || data.length === 0) throw new Error('empty');
-            var sorted = data.slice().reverse();  // oldest → newest
-            var labels = sorted.map(function(d) {
-                var dt = new Date(d.timestamp * 1000);
-                return dt.getUTCHours().toString().padStart(2,'0') + ':' +
-                       dt.getUTCMinutes().toString().padStart(2,'0');
-            });
-            var counts = sorted.map(function(d) { return d.node_count; });
-            if (sorted.length >= 2) {
-                var delta = counts[counts.length-1] - counts[0];
-                var pct   = counts[0] > 0 ? ((delta / counts[0]) * 100).toFixed(2) : '0.00';
-                var sign  = delta >= 0 ? '+' : '';
-                setEl('cardDelta', sign + fmt(delta));
-                setEl('cardPct',   sign + pct + '%');
-                var dEl = document.getElementById('cardDelta');
-                var pEl = document.getElementById('cardPct');
-                if (dEl) dEl.style.color = delta >= 0 ? '#67D8A0' : '#F8665E';
-                if (pEl) pEl.style.color = delta >= 0 ? '#67D8A0' : '#F8665E';
-            }
-            waitForChartJs(function() { drawChart(labels, counts); });
-        })
-        .catch(function(err) {
-            console.warn('history error:', err);
-            var sk = document.getElementById('chartSkeleton');
-            if (sk) sk.innerHTML = '<p class="nw-error-msg">Chart data temporarily unavailable</p>';
-        });
-}
-function waitForChartJs(cb, attempts) {
-    attempts = attempts || 0;
-    if (typeof Chart !== 'undefined') { cb(); return; }
-    if (attempts > 40) return;
-    setTimeout(function() { waitForChartJs(cb, attempts + 1); }, 100);
-}
-function drawChart(labels, counts) {
-    var skeleton = document.getElementById('chartSkeleton');
-    var canvas   = document.getElementById('nodeChart');
-    if (!canvas) return;
-    if (skeleton) skeleton.style.display = 'none';
-    canvas.style.display = 'block';
-    var minVal  = Math.min.apply(null, counts);
-    var maxVal  = Math.max.apply(null, counts);
-    var padding = Math.max(50, Math.round((maxVal - minVal) * 0.1));
-    new Chart(canvas.getContext('2d'), {
-        type: 'line',
-        data: {
-            labels: labels,
-            datasets: [{
-                label: 'Reachable Nodes',
-                data: counts,
-                borderColor: '#F7931A',
-                backgroundColor: 'rgba(247,147,26,.08)',
-                borderWidth: 2,
-                pointRadius: 0,
-                pointHoverRadius: 4,
-                fill: true,
-                tension: 0.4,
-            }]
-        },
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            interaction: { mode: 'index', intersect: false },
-            plugins: {
-                legend: { display: false },
-                tooltip: {
-                    backgroundColor: '#1E2621',
-                    borderColor: '#343A36',
-                    borderWidth: 1,
-                    titleColor: '#8A9A91',
-                    bodyColor: '#F6F3EB',
-                    bodyFont: { family: 'JetBrains Mono', size: 12 },
-                    callbacks: {
-                        label: function(ctx) {
-                            return ' ' + ctx.parsed.y.toLocaleString('en-US') + ' nodes';
-                        }
-                    }
-                }
-            },
-            scales: {
-                x: {
-                    ticks: {
-                        color: '#8A9A91',
-                        font: { family: 'JetBrains Mono', size: 10 },
-                        maxTicksLimit: 8,
-                        maxRotation: 0,
-                    },
-                    grid: { color: '#A4B8AD' },
-                },
-                y: {
-                    min: Math.max(0, minVal - padding),
-                    max: maxVal + padding,
-                    ticks: {
-                        color: '#8A9A91',
-                        font: { family: 'JetBrains Mono', size: 10 },
-                        callback: function(v) { return v.toLocaleString('en-US'); }
-                    },
-                    grid: { color: '#A4B8AD' },
-                }
-            }
-        }
-    });
-}
-loadSnapshot();
-loadHistory();
-setInterval(loadSnapshot, 5 * 60 * 1000);
-})();
-</script>
+{% block scripts %}
+<script type="application/json" id="pp-net">{{ pp_net|tojson }}</script>
+<script src="{{ asset_url('js/pp-net.js') }}" defer></script>
+<script src="{{ asset_url('js/pp-chart.js') }}" defer></script>
+<script src="{{ asset_url('js/pp-markets.js') }}" defer></script>
 {% endblock %}

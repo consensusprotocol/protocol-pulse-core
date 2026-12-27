@@ -1,389 +1,75 @@
-{% extends "_legacy.html" %}
-{% block theme_scope %} data-theme="dark"{% endblock %}
-{% block title %}Bitcoin Sentiment Intelligence | Protocol Pulse{% endblock %}
-{% block meta_description %}Real-time AI-powered Bitcoin sentiment classification, narrative intelligence, and anomaly detection.{% endblock %}
-{% block extra_css %}
-<style>
-:where(.legacy) .sent-page{min-height:100vh;background:var(--bg);padding:100px 24px 80px}
-:where(.legacy) .sent-container{max-width:1400px;margin:0 auto}
-:where(.legacy) .sent-eyebrow{font-family:var(--font);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
-:where(.legacy) .sent-headline{font-size:2.4rem;font-weight:700;color:var(--text);letter-spacing:-0.03em;line-height:1.1;margin-bottom:8px}
-:where(.legacy) .g-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;height:100%}
-:where(.legacy) .g-card.accent-red{border-color:var(--line)}
-:where(.legacy) .g-card.accent-green{border-color:var(--line)}
-:where(.legacy) .g-card.accent-gold{border-color:var(--line)}
-:where(.legacy) .g-eyebrow{font-family:var(--font);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:16px;display:block}
-:where(.legacy) .gauge-wrap{position:relative;display:flex;flex-direction:column;align-items:center}
-:where(.legacy) .gauge-svg{width:200px;height:200px}
-:where(.legacy) .gauge-composite{font-family:var(--font);font-size:4.5rem;font-weight:700;letter-spacing:-0.05em;line-height:1;transition:color 0.5s ease}
-:where(.legacy) .gauge-label{font-family:var(--font);font-size:14px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-top:6px}
-:where(.legacy) .sparkline-canvas{width:100%;height:80px;display:block}
-:where(.legacy) .narr-card-text{font-size:14px;color:var(--text-2);line-height:1.7}
-:where(.legacy) .signal-list{list-style:none;padding:0;margin:0}
-:where(.legacy) .signal-list li{padding:8px 0;border-bottom:1px solid var(--line);font-size:13px;color:var(--text);display:flex;align-items:flex-start;gap:8px}
-:where(.legacy) .signal-list li:last-child{border-bottom:none}
-:where(.legacy) .signal-arrow-up{color:var(--live-text);font-weight:700}
-:where(.legacy) .signal-arrow-down{color:var(--negative);font-weight:700}
-:where(.legacy) .s-badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font-family:var(--font);font-size:11px;font-weight:700;letter-spacing:0.10em;text-transform:uppercase}
-:where(.legacy) .s-badge.bullish{background:rgb(var(--c-live) / .1);color:var(--live-text)}
-:where(.legacy) .s-badge.bearish{background:rgb(var(--c-negative) / .1);color:var(--negative)}
-:where(.legacy) .s-badge.neutral{background:rgb(var(--c-mark) / .1);color:var(--accent)}
-:where(.legacy) .s-badge.unclassified{background:rgb(var(--c-text) / .08);color:var(--text-2)}
-:where(.legacy) .narr-chip{font-family:var(--font);font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-2);background:rgb(var(--c-text) / .07);border-radius:4px;padding:2px 5px}
-:where(.legacy) .anomaly-banner{background:rgb(var(--c-mark) / .08);border:2px solid rgb(var(--c-mark) / .5);border-radius:12px;padding:16px 20px;margin-bottom:24px;display:flex;align-items:center;gap:12px}
-:where(.legacy) .anomaly-banner .dismiss-btn{margin-left:auto;background:none;border:1px solid var(--line-strong);color:var(--text-2);border-radius:6px;padding:4px 10px;font-size:11px;cursor:pointer;font-family:var(--font)}
-:where(.legacy) .art-item{display:grid;grid-template-columns:1fr auto;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:start}
-:where(.legacy) .art-item:last-child{border-bottom:none}
-:where(.legacy) .art-title-link{font-size:13px;font-weight:600;color:var(--text);text-decoration:none;line-height:1.4;margin-bottom:4px;display:block}
-:where(.legacy) .art-title-link:hover{color:var(--accent)}
-:where(.legacy) .art-meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-:where(.legacy) .art-conf{font-family:var(--font);font-size:11px;font-weight:700;color:var(--text-2)}
-:where(.legacy) .pct-bar-wrap{display:flex;height:8px;border-radius:4px;overflow:hidden;margin:12px 0}
-:where(.legacy) .pct-bar-fill{height:100%;transition:width 0.8s ease}
-:where(.legacy) .pct-labels{display:flex;justify-content:space-between;font-family:var(--font);font-size:11px;font-weight:700}
-:where(.legacy) .sse-dot{width:8px;height:8px;border-radius:50%;background:var(--surface-2);display:inline-block;margin-right:6px}
-:where(.legacy) .sse-dot.connected{background:var(--live);color:var(--on-accent)}
-:where(.legacy) .art-item.sse-new{animation:sseFadeIn 0.8s ease-out}
-@keyframes sseFadeIn{from {opacity:0;transform:translateY(-8px)} to {opacity:1;transform:translateY(0)}}
-@media (max-width: 768px){:where(.legacy) .sent-headline{font-size:1.8rem}:where(.legacy) .gauge-composite{font-size:3rem}:where(.legacy) .sent-page{padding:90px 16px 60px}}
-</style>
-{% endblock %}
+{% extends '_shell.html' %}
+{% import '_macros.html' as m with context %}
+{% block title %}Bitcoin market sentiment: fear and greed today | Protocol Pulse{% endblock %}
+{% block meta_description %}The fear and greed index today, a week, a month and a year ago, with its last twelve months, how it is made and what it can and cannot tell you.{% endblock %}
+{% block strip %}{% include '_strip.html' %}{% endblock %}
+{% block head %}<style>
+.md{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px}
+.pn{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:22px 24px;min-width:0;display:flex;flex-direction:column}
+.pn>.note{margin-top:auto;padding-top:14px}
+.hd{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 20px}.hd .pn__h{margin:0}
+.hd__r{display:flex;align-items:center;gap:12px}
+.read{font:500 13px/1.3 var(--font);color:var(--text-3)}
+.big{display:flex;align-items:baseline;gap:16px;margin:16px 0 22px;font:600 clamp(56px,7vw,84px)/1 var(--font);letter-spacing:-.04em}
+.big span{font:600 clamp(20px,2.2vw,26px)/1.2 var(--display);letter-spacing:-.01em}
+.scale{position:relative;height:10px;border-radius:5px;background:var(--surface-2)}
+.scale::before{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;width:1px;background:var(--line-strong)}
+.scale i{position:absolute;top:-6px;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:var(--mark);border:3px solid var(--surface)}
+.ends{display:flex;justify-content:space-between;font:500 13px/1.3 var(--font);color:var(--text-3);margin-top:12px}
+.then{display:grid;margin:14px 0 0}
+.then div{display:grid;grid-template-columns:1fr 3ch minmax(108px,auto);gap:14px;align-items:baseline;border-top:1px solid var(--line);padding:13px 0;font:500 15px/1.3 var(--font);color:var(--text-2)}
+.then div:first-child{border-top:0}
+.then dt{color:var(--text)}
+.then dd{margin:0}.then .n{font:600 20px/1.1 var(--mono);color:var(--text);text-align:right;font-variant-numeric:tabular-nums}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:20px}
+.rb{display:grid;gap:12px;margin:18px 0 4px}
+.rb li{display:grid;grid-template-columns:140px minmax(0,1fr) 104px;gap:14px;align-items:center;font:500 14px/1.3 var(--font);color:var(--text-2)}
+.rb i{display:block;height:12px;min-width:2px;border-radius:0 4px 4px 0;background:var(--data-line)}
+.rb b{font:600 14px/1.3 var(--mono);color:var(--text);text-align:right;font-variant-numeric:tabular-nums}
+.rb b small{font:500 12.5px/1.3 var(--font);color:var(--text-3);margin-left:5px}
+.is-unavailable .md,.is-unavailable .duo,.is-unavailable .chp{display:none}
+.chp{margin-top:20px}
+@media(max-width:960px){.md,.duo{grid-template-columns:minmax(0,1fr);gap:14px}.duo,.chp{margin-top:14px}}
+@media(max-width:700px){.pn{padding:18px 16px}.rb li{grid-template-columns:104px minmax(0,1fr) 78px;gap:10px}}
+</style>{% endblock %}
 {% block content %}
-<div class="sent-page">
-<div class="sent-container">
-  <div class="mb-4">
-    <div class="sent-eyebrow">SENTIMENT INTELLIGENCE &bull; AI CLASSIFICATION</div>
-    <h1 class="sent-headline">Bitcoin Sentiment Dashboard</h1>
-    <p style="color:var(--text-2);font-size:1rem">
-      Real-time AI-powered sentiment classification, narrative intelligence, and anomaly detection.
-      <a href="/intelligence" style="color:var(--accent);text-decoration:none;margin-left:12px">View Intelligence &rarr;</a>
-    </p>
+<header class="phead"><h1 class="ph1">Market sentiment</h1><p class="lede">How the bitcoin market feels, in one number a day: the fear and greed index of Alternative.me. Zero is extreme fear, 100 is extreme greed.</p></header>
+<div id="mood" data-panel data-fresh="1800" data-at="{{ chart.at if chart else 0 }}" data-max="{{ chart.max if chart else 1 }}"{% if not chart %} data-wait{% endif %}>
+  <div class="sh"><h2>Fear and greed</h2><div class="r"><span class="state" data-chip></span><span class="read">{% if now %}published for {{ now.day }}{% else %}no reading{% endif %}</span></div></div>
+  {% if now %}
+  <div class="md">
+    <section class="pn" aria-labelledby="md-h"><h3 class="pn__h" id="md-h">Today</h3>
+      <div class="big val">{{ now.value }}<span>{{ now.word|capitalize }}</span></div>
+      <div class="scale val" aria-hidden="true"><i style="left:{{ now.value }}%"></i></div><div class="ends val"><span>0, extreme fear</span><span>100, extreme greed</span></div>
+      <p class="note">{% if now.lower > now.higher %}Higher than on {{ now.lower }}{% else %}Lower than on {{ now.higher }}{% endif %} of the {{ now.n - 1 }} days before. Source: <a href="https://alternative.me/crypto/fear-and-greed-index/" rel="noopener">Alternative.me</a>.</p></section>
+    <section class="pn" aria-labelledby="th-h"><h3 class="pn__h" id="th-h">Before</h3>
+      <dl class="then">{% for name, r in now.before %}<div><dt>{{ name }}</dt><dd class="n">{{ r[0] if r else 'n/a' }}</dd><dd>{{ r[1]|capitalize if r else '' }}</dd></div>{% endfor %}</dl></section>
   </div>
-  {% if anomaly_events %}
-  {% for evt in anomaly_events[:1] %}
-  <div class="anomaly-banner" id="anomaly-banner">
-    <span style="font-size:1.4rem">&#9888;&#65039;</span>
-    <div>
-      <div style="font-family:var(--font);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--negative);margin-bottom:2px">
-        SENTIMENT ANOMALY DETECTED
-      </div>
-      <div style="font-size:13px;color:var(--text)">{{ evt.description }}</div>
-      <div style="font-family:var(--font);font-size:11px;color:var(--text-3);margin-top:2px">
-        {{ evt.type|replace('_', ' ')|upper }} &bull; {{ evt.created_at }}
-      </div>
-    </div>
-    <button class="dismiss-btn" onclick="document.getElementById('anomaly-banner').style.display='none'">Dismiss</button>
+  <section class="pn chp" aria-labelledby="yr-h"><h3 class="pn__h" id="yr-h">The last twelve months</h3>
+    <div class="ch__ranges" role="group" aria-label="Time range" data-ranges="c-mood"><button type="button" data-days="30" aria-pressed="false">1 month</button><button type="button" data-days="90" aria-pressed="false">3 months</button><button type="button" data-days="0" aria-pressed="true">1 year</button></div>
+    <figure class="ch" data-chart="c-mood"><div class="ch__plot" tabindex="0" role="img" aria-label="{{ chart.label }}, day by day over the last year. The table below lists one value a month."></div></figure>
+    <script type="application/json" id="c-mood">{{ chart.data|tojson }}</script>
+    <details class="ch__table"><summary>The index as a table</summary><div class="scroll-x"><table><thead><tr><th scope="col">Day</th><th scope="col">Index</th></tr></thead><tbody>{% for d, v in chart.rows %}<tr><th scope="row">{{ d }}</th><td>{{ v }}</td></tr>{% endfor %}</tbody></table></div></details>
+    <p class="note">Data: <a href="https://alternative.me/crypto/fear-and-greed-index/" rel="noopener">Alternative.me</a>, one value a day.</p></section>
+  <div class="duo">
+    <section class="pn" aria-labelledby="zn-h"><h3 class="pn__h" id="zn-h">Days in each mood</h3>
+      {% set top = now.words|map(attribute=1)|max %}<ol class="rb">{% for w, n, share in now.words %}<li><span>{{ w|capitalize }}</span><span><i style="width:{{ '%.1f'|format(100 * n / top) }}%"></i></span><b>{{ n }}<small>{{ '%.0f'|format(share) if share >= 1 or not n else 'under 1' }}%</small></b></li>{% endfor %}</ol>
+      <p class="note">The last {{ now.n }} days, in the words Alternative.me gives each value.</p></section>
+    <section class="pn" aria-labelledby="mk-h"><h3 class="pn__h" id="mk-h">How the number is made</h3>
+      <ol class="rb">{% for name, w in (('Price swings', 25), ('Volume, momentum', 25), ('Social media', 15), ('Surveys', 15), ('Bitcoin’s share', 10), ('Google searches', 10)) %}<li><span>{{ name }}</span><span><i style="width:{{ w * 4 }}%"></i></span><b>{{ w }}%</b></li>{% endfor %}</ol>
+      <p class="note">Weights published by Alternative.me, which says the surveys are paused at the moment. “Bitcoin’s share” is its part of the value of all cryptocurrencies.</p></section>
   </div>
-  {% endfor %}
-  {% endif %}
-  <div class="row g-4 mb-4">
-    <div class="col-lg-3">
-      <div class="g-card accent-red text-center">
-        <span class="g-eyebrow">Sentiment Score</span>
-        {% set score = latest_report[2]|default(50)|int if latest_report else 50 %}
-        {% set sentiment = latest_report[1]|default('neutral') if latest_report else 'neutral' %}
-        {% if score >= 65 %}{% set gauge_color = '#67D8A0' %}
-        {% elif score >= 45 %}{% set gauge_color = '#F7931A' %}
-        {% else %}{% set gauge_color = '#F8665E' %}{% endif %}
-        <div class="gauge-wrap mb-3">
-          <svg class="gauge-svg" viewBox="0 0 200 200" aria-label="Sentiment gauge">
-            <defs>
-              <linearGradient id="sent-grad" x1="0" y1="1" x2="1" y2="0">
-                <stop offset="0%" stop-color="var(--mark)"/>
-                <stop offset="40%" stop-color="var(--mark)"/>
-                <stop offset="100%" stop-color="var(--live)"/>
-              </linearGradient>
-            </defs>
-            <circle cx="100" cy="100" r="80" fill="none" stroke="rgb(var(--c-text) / .05)" stroke-width="12"/>
-            <circle id="sent-arc" cx="100" cy="100" r="80" fill="none" stroke="url(#sent-grad)"
-                    stroke-width="12" stroke-linecap="round"
-                    stroke-dasharray="502" stroke-dashoffset="502"
-                    transform="rotate(-90 100 100)"/>
-          </svg>
-        </div>
-        <div class="gauge-composite" id="sent-num" style="color:{{ gauge_color }}">{{ score }}</div>
-        <div class="gauge-label" style="color:{{ gauge_color }}">{{ sentiment|upper }}</div>
-        {% if latest_report %}
-        {% set bull_pct = latest_report[3]|default(33)|float %}
-        {% set bear_pct = latest_report[4]|default(33)|float %}
-        {% set neut_pct = latest_report[5]|default(34)|float %}
-        <div style="margin-top:20px">
-          <div class="pct-bar-wrap">
-            <div class="pct-bar-fill" style="width:{{ bull_pct }}%;background:var(--live)"></div>
-            <div class="pct-bar-fill" style="width:{{ neut_pct }}%;background:var(--button)"></div>
-            <div class="pct-bar-fill" style="width:{{ bear_pct }}%;background:var(--negative)"></div>
-          </div>
-          <div class="pct-labels">
-            <span style="color:var(--live-text)">{{ "%.0f"|format(bull_pct) }}% Bull</span>
-            <span style="color:var(--accent)">{{ "%.0f"|format(neut_pct) }}% Neut</span>
-            <span style="color:var(--negative)">{{ "%.0f"|format(bear_pct) }}% Bear</span>
-          </div>
-        </div>
-        {% endif %}
-      </div>
-    </div>
-    <div class="col-lg-5">
-      <div class="g-card accent-gold">
-        <span class="g-eyebrow">Narrative Intelligence</span>
-        {% if latest_report and latest_report[9] %}
-        <div style="margin-bottom:16px">
-          <div style="font-family:var(--font);font-size:11px;font-weight:700;letter-spacing:0.10em;text-transform:uppercase;color:var(--accent);margin-bottom:8px">
-            Dominant Narrative
-          </div>
-          <div style="font-size:1.3rem;font-weight:700;color:var(--text);line-height:1.3;margin-bottom:12px">
-            {{ latest_report[9] }}
-          </div>
-        </div>
-        {% endif %}
-        {% if latest_report and latest_report[6] %}
-        <div class="narr-card-text">{{ latest_report[6] }}</div>
-        {% else %}
-        <div style="color:var(--text-2);font-size:14px;padding:20px 0;text-align:center">
-          No narrative report generated yet. Daily reports run at 23:55 UTC.
-        </div>
-        {% endif %}
-        {% if latest_report %}
-        <div style="margin-top:16px;font-family:var(--font);font-size:11px;color:var(--text-3)">
-          Report Date: {{ latest_report[0] }} &bull; Generated: {{ latest_report[11] }}
-        </div>
-        {% endif %}
-      </div>
-    </div>
-    <div class="col-lg-4">
-      <div class="g-card">
-        <div class="d-flex align-items-center justify-content-between mb-3">
-          <span class="g-eyebrow" style="margin-bottom:0">7-Day Score Trend</span>
-          <span style="font-family:var(--font);font-size:11px;color:var(--text-2)">
-            <span class="sse-dot" id="sse-dot"></span>
-            <span id="sse-status">OFFLINE</span>
-          </span>
-        </div>
-        <canvas id="sparkline" class="sparkline-canvas"></canvas>
-        {% if score_history %}
-        <div style="display:flex;justify-content:space-between;margin-top:8px;font-family:var(--font);font-size:11px;color:var(--text-3)">
-          {% for day in score_history %}
-          <span title="{{ day.date }}: {{ day.score|int }}">{{ day.date[-5:] }}</span>
-          {% endfor %}
-        </div>
-        {% endif %}
-      </div>
-    </div>
-  </div>
-  <div class="row g-4 mb-4">
-    <div class="col-lg-6">
-      <div class="g-card accent-green">
-        <span class="g-eyebrow" style="color:var(--live-text)">Bullish Signals</span>
-        {% if top_bullish %}
-        <ul class="signal-list">
-          {% for sig in top_bullish %}
-          <li><span class="signal-arrow-up">&#9650;</span> {{ sig }}</li>
-          {% endfor %}
-        </ul>
-        {% else %}
-        <div style="color:var(--text-2);font-size:13px;padding:12px 0">No bullish signals in latest report.</div>
-        {% endif %}
-      </div>
-    </div>
-    <div class="col-lg-6">
-      <div class="g-card accent-red">
-        <span class="g-eyebrow" style="color:var(--negative)">Bearish Signals</span>
-        {% if top_bearish %}
-        <ul class="signal-list">
-          {% for sig in top_bearish %}
-          <li><span class="signal-arrow-down">&#9660;</span> {{ sig }}</li>
-          {% endfor %}
-        </ul>
-        {% else %}
-        <div style="color:var(--text-2);font-size:13px;padding:12px 0">No bearish signals in latest report.</div>
-        {% endif %}
-      </div>
-    </div>
-  </div>
-  <div class="row g-4">
-    <div class="col-12">
-      <div class="g-card">
-        <div class="d-flex align-items-center justify-content-between mb-4">
-          <span class="g-eyebrow" style="margin-bottom:0">Recent Articles &mdash; AI Classified</span>
-          <a href="/articles" style="font-family:var(--font);font-size:11px;color:var(--accent);text-decoration:none;font-weight:700;letter-spacing:0.10em">ALL ARTICLES &rarr;</a>
-        </div>
-        <div id="articles-stream">
-        {% if recent_articles %}
-        {% for art in recent_articles %}
-        <div class="art-item">
-          <div>
-            <a href="/articles/{{ art.slug or art.id }}" class="art-title-link">{{ art.title|truncate(120) }}</a>
-            <div class="art-meta">
-              <span class="s-badge {{ art.sentiment }}">
-                {% if art.sentiment == 'bullish' %}&#9650;{% elif art.sentiment == 'bearish' %}&#9660;{% else %}&#9679;{% endif %}
-                {{ art.sentiment }}
-              </span>
-              {% if art.narrative_label %}
-              <span class="narr-chip">{{ art.narrative_label }}</span>
-              {% endif %}
-              {% if art.confidence %}
-              <span class="art-conf">{{ "%.0f"|format(art.confidence * 100) }}% conf</span>
-              {% endif %}
-              <span style="font-family:var(--font);font-size:11px;color:var(--text-3)">{{ art.created_at[:10] }}</span>
-            </div>
-            {% if art.summary %}
-            <div style="font-size:12px;color:var(--text-2);margin-top:4px;line-height:1.4">{{ art.summary|truncate(160) }}</div>
-            {% endif %}
-          </div>
-          <div style="text-align:right;flex-shrink:0">
-            <div style="font-family:var(--font);font-size:1rem;font-weight:700;color:{% if art.importance_score >= 70 %}var(--accent){% elif art.importance_score >= 50 %}var(--text-2){% else %}var(--text-3){% endif %}">
-              {{ art.importance_score }}
-            </div>
-            <div style="font-family:var(--font);font-size:11px;letter-spacing:.1em;color:var(--text-3)">IMP</div>
-          </div>
-        </div>
-        {% endfor %}
-        {% else %}
-        <div class="text-center py-5">
-          <div style="font-size:2rem;margin-bottom:12px">&#128225;</div>
-          <div style="color:var(--text-2);font-size:14px">No classified articles yet.</div>
-          <div style="color:var(--text-3);font-size:12px;margin-top:4px">Articles will appear here as they are classified by AI.</div>
-        </div>
-        {% endif %}
-        </div>
-      </div>
-    </div>
-  </div>
+  {% else %}<p class="empty">The index is not available right now. It appears here by itself as soon as the source answers.</p>{% endif %}
 </div>
+<div class="cols2 sec">
+  <section aria-labelledby="us-h">{{ m.head('What it can tell you', 'us-h') }}
+    <div class="prose prose--page"><p>It describes the past more than the future. After a fall it shows fear, after a rise it shows greed.{% if now and now.follows and now.leads %} We compared it with the price over the last year. Its match (the correlation) with the price change of the 60 days before was {{ '%.2f'|format(now.follows) }}, where 1 is a perfect match and 0 is none. Its match with the 30 days after was {{ '%.2f'|format(now.leads)|replace('-', '−') }}.{% endif %}</p>{% if now %}<p>It can also stand still for a long time. In the last year it said “{{ now.run[1]|lower }}” on {{ now.run[0] }} days in a row.</p>{% endif %}<p>For readings that come from money at stake, such as option prices and the cost of holding futures, see the <a href="/terminal">Terminal</a>.</p></div></section>
+  <section class="aside" aria-labelledby="sm-h"><h2 id="sm-h">See also</h2><ul class="links"><li><a href="/terminal">Terminal <span>options, futures, macro</span></a></li><li><a href="/charts">Charts <span>price and network</span></a></li><li><a href="/hud">Network outlook <span>blocks, fees, halving</span></a></li></ul></section>
 </div>
 {% endblock %}
-{% block extra_js %}
-<script>
-(function() {
-  'use strict';
-  // ── Sentiment gauge animation ─────────────────────────────────────────────
-  var score = {{ score_history[-1].score|default(50)|int if score_history else (latest_report[2]|default(50)|int if latest_report else 50) }};
-  var arcEl = document.getElementById('sent-arc');
-  if (arcEl) {
-    var circumference = 502;
-    var targetOffset = circumference * (1 - score / 100);
-    var t0 = performance.now();
-    var dur = 1400;
-    function stepGauge(t) {
-      var progress = Math.min((t - t0) / dur, 1);
-      var ease = 1 - Math.pow(1 - progress, 3);
-      arcEl.setAttribute('stroke-dashoffset', circumference - (circumference - targetOffset) * ease);
-      if (progress < 1) requestAnimationFrame(stepGauge);
-    }
-    requestAnimationFrame(stepGauge);
-  }
-  // ── 7-day sparkline ───────────────────────────────────────────────────────
-  var canvas = document.getElementById('sparkline');
-  if (canvas) {
-    var ctx = canvas.getContext('2d');
-    var history = {{ score_history_json|default('[]') }};
-    function drawSparkline() {
-      var dpr = window.devicePixelRatio || 1;
-      var rect = canvas.getBoundingClientRect();
-      canvas.width = rect.width * dpr;
-      canvas.height = rect.height * dpr;
-      ctx.scale(dpr, dpr);
-      var w = rect.width;
-      var h = rect.height;
-      var pad = 10;
-      if (!history.length) {
-        ctx.fillStyle = '#8A9A91';
-        ctx.font = '12px JetBrains Mono, monospace';
-        ctx.textAlign = 'center';
-        ctx.fillText('No data yet', w / 2, h / 2);
-        return;
-      }
-      var scores = history.map(function(d) { return d.score; });
-      var minS = Math.max(0, Math.min.apply(null, scores) - 10);
-      var maxS = Math.min(100, Math.max.apply(null, scores) + 10);
-      var range = maxS - minS || 1;
-      // Grid lines
-      ctx.strokeStyle = 'rgba(246,243,235,.04)';
-      ctx.lineWidth = 1;
-      for (var g = 0; g <= 4; g++) {
-        var gy = pad + (h - 2 * pad) * (1 - g / 4);
-        ctx.beginPath();
-        ctx.moveTo(pad, gy);
-        ctx.lineTo(w - pad, gy);
-        ctx.stroke();
-      }
-      // Line
-      ctx.beginPath();
-      ctx.strokeStyle = '#F7931A';
-      ctx.lineWidth = 2.5;
-      ctx.lineJoin = 'round';
-      for (var i = 0; i < scores.length; i++) {
-        var x = pad + (w - 2 * pad) * (i / Math.max(scores.length - 1, 1));
-        var y = pad + (h - 2 * pad) * (1 - (scores[i] - minS) / range);
-        if (i === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      }
-      ctx.stroke();
-      // Today dot
-      if (scores.length > 0) {
-        var lastX = pad + (w - 2 * pad);
-        var lastY = pad + (h - 2 * pad) * (1 - (scores[scores.length - 1] - minS) / range);
-        ctx.beginPath();
-        ctx.arc(lastX, lastY, 5, 0, Math.PI * 2);
-        ctx.fillStyle = '#F7931A';
-        ctx.fill();
-        ctx.strokeStyle = '#282F2B';
-        ctx.lineWidth = 2;
-        ctx.stroke();
-      }
-    }
-    drawSparkline();
-    window.addEventListener('resize', drawSparkline);
-  }
-  // ── SSE real-time connection ──────────────────────────────────────────────
-  var sseDot = document.getElementById('sse-dot');
-  var sseStatus = document.getElementById('sse-status');
-  var stream = document.getElementById('articles-stream');
-  function connectSSE() {
-    var es;
-    try {
-      es = new EventSource('/api/stream/sentiment');
-    } catch (e) {
-      return;
-    }
-    es.onopen = function() {
-      if (sseDot) sseDot.classList.add('connected');
-      if (sseStatus) sseStatus.textContent = 'LIVE';
-    };
-    es.onmessage = function(ev) {
-      var data;
-      try { data = JSON.parse(ev.data); } catch (e) { return; }
-      if (data.type === 'connected') return;
-      if (!data.article_id) return;
-      // Build new article element
-      var el = document.createElement('div');
-      el.className = 'art-item sse-new';
-      var sentClass = data.sentiment || 'unclassified';
-      var arrow = sentClass === 'bullish' ? '\u25B2' : sentClass === 'bearish' ? '\u25BC' : '\u25CF';
-      var confPct = data.confidence ? Math.round(data.confidence * 100) + '% conf' : '';
-      var narrTag = data.narrative_label ? '<span class="narr-chip">' + data.narrative_label + '</span>' : '';
-      el.innerHTML =
-        '<div>' +
-          '<a href="/articles/' + data.article_id + '" class="art-title-link">' + (data.title || 'New Article') + '</a>' +
-          '<div class="art-meta">' +
-            '<span class="s-badge ' + sentClass + '">' + arrow + ' ' + sentClass + '</span>' +
-            narrTag +
-            (confPct ? '<span class="art-conf">' + confPct + '</span>' : '') +
-          '</div>' +
-        '</div>' +
-        '<div style="text-align:right;flex-shrink:0;">' +
-          '<div style="font-family:var(--mono);font-size:1rem;font-weight:900;color:#F7931A;">' + (data.importance_score || 50) + '</div>' +
-          '<div style="font-family:var(--mono);font-size:8px;letter-spacing:0.12em;color:#8A9A91;">IMP</div>' +
-        '</div>';
-      if (stream && stream.firstChild) {
-        stream.insertBefore(el, stream.firstChild);
-      }
-    };
-    es.onerror = function() {
-      if (sseDot) sseDot.classList.remove('connected');
-      if (sseStatus) sseStatus.textContent = 'RECONNECTING';
-    };
-  }
-  connectSSE();
-})();
-</script>
+{% block scripts %}
+<script type="application/json" id="pp-net">{{ pp_net|tojson }}</script>
+<script src="{{ asset_url('js/pp-net.js') }}" defer></script>
+<script src="{{ asset_url('js/pp-chart.js') }}" defer></script>
+<script src="{{ asset_url('js/pp-markets.js') }}" defer></script>
 {% endblock %}

@@ -1,147 +1,42 @@
+{# One chart without the site around it, for other people's pages: /charts/embed/<id>?days=1..365&theme=light #}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="{{ 'light' if request.args.get('theme') == 'light' else 'dark' }}" data-now="{{ pp_now_ms }}">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bitcoin {{ chart_id|title }} Chart — Protocol Pulse</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ c.title if c else 'Chart' }} | Protocol Pulse</title><meta name="robots" content="noindex"><link rel="canonical" href="https://protocolpulse.io/charts">
+<link rel="stylesheet" href="{{ asset_url('css/pp-system.css') }}"><link rel="stylesheet" href="{{ asset_url('css/pp-pages.css') }}">
 <style>
-:where(.legacy) *{margin:0;padding:0;box-sizing:border-box}
-:where(.legacy) canvas{display:block;width:100% !important}
-:where(.legacy) .embed-wrap{position:relative;width:100vw;height:100vh;padding:16px}
-:where(.legacy) .embed-title{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text-2);margin-bottom:8px}
-:where(.legacy) .embed-footer{position:absolute;bottom:8px;right:12px;font-size:11px;color:var(--accent);letter-spacing:.1em}
-:where(.legacy) .embed-footer a{color:inherit;text-decoration:none}
-:where(.legacy) .loading{display:flex;align-items:center;justify-content:center;height:80%;color:var(--text-2);font-size:12px}
-:where(.legacy) .spinner{width:16px;height:16px;border:2px solid var(--line);border-top-color:var(--mark);border-radius:50%;animation:spin .8s linear infinite;margin-right:8px}
-@keyframes spin{to {transform:rotate(360deg)}}
+html,body{height:100%}
+body{display:flex;flex-direction:column;padding:14px 16px 10px;min-height:240px;background:var(--surface)}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px}
+h1{font:600 18px/1.3 var(--display)}
+.read{font:500 12.5px/1.3 var(--font);color:var(--text-3)}.r{display:flex;align-items:center;gap:10px}
+.v{font:600 20px/1.2 var(--mono)}
+.box{flex:1;min-height:0;display:flex;flex-direction:column;overflow:auto}
+.ch{flex:1;min-height:0;margin-top:8px}.ch .ch__plot{height:100%}
+.gap{margin:auto;font:500 15px/1.5 var(--font);color:var(--text-3)}
+.rb{display:grid;gap:9px;margin:12px 0}
+.rb li{display:grid;grid-template-columns:120px minmax(0,1fr) 78px;gap:12px;align-items:center;font:500 13.5px/1.3 var(--font);color:var(--text-2)}
+.rb i{display:block;height:11px;min-width:2px;border-radius:0 4px 4px 0;background:var(--data-line)}
+.rb b{font:600 13.5px/1.3 var(--mono);color:var(--text);text-align:right}.rb b small{font:500 12px/1 var(--font);color:var(--text-3);margin-left:5px}
+.sum{font:500 14px/1.4 var(--font);color:var(--text-2);margin-top:4px}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px;font:500 12.5px/1.3 var(--font);color:var(--text-3);border-top:1px solid var(--line);margin-top:8px}
+footer a{display:inline-flex;align-items:center;min-height:44px;color:var(--text-2);text-decoration:underline;text-underline-offset:3px}
+@media(pointer:fine){footer a{min-height:32px}}
 </style>
+<script src="{{ asset_url('js/pp-system.js') }}" defer></script>
 </head>
 <body>
-<div class="embed-wrap">
-  <div class="embed-title">
-    {% if chart_id == 'price' %}BTC / USD — {{ days }}D Price Chart
-    {% elif chart_id == 'hashrate' %}Bitcoin Network Hashrate
-    {% elif chart_id == 'mempool' %}Mempool Size (MB)
-    {% elif chart_id == 'pools' %}Mining Pool Distribution
-    {% elif chart_id == 'fear-greed' %}Fear &amp; Greed Index
-    {% endif %}
-  </div>
-  <div id="loading" class="loading"><div class="spinner"></div>Loading…</div>
-  <canvas id="embed-canvas" style="display:none"></canvas>
-  <div class="embed-footer"><a href="https://protocolpulse.io/charts" target="_blank" rel="noopener">PROTOCOLPULSE.IO</a></div>
-</div>
-<script>
-const CHART = '{{ chart_id }}';
-const DAYS  = {{ days }};
-const C     = { gold:'#F7931A', cyan:'#A4B8AD', red:'#F7931A', muted:'#A4B8AD', bg:'#A4B8AD', panel:'#A4B8AD' };
-const canvas = document.getElementById('embed-canvas');
-const ctx    = canvas.getContext('2d');
-const dpr    = window.devicePixelRatio || 1;
-function resize() {
-  const w = window.innerWidth - 32, h = window.innerHeight - 60;
-  canvas.width  = w * dpr; canvas.height = h * dpr;
-  canvas.style.width = w + 'px'; canvas.style.height = h + 'px';
-  ctx.setTransform(dpr,0,0,dpr,0,0);
-  return { W: w, H: h };
-}
-function drawLine(pts, { W, H }, color, filled) {
-  if (!pts || pts.length < 2) return;
-  const vals = pts.map(p=>p[1]);
-  const minV = Math.min(...vals), maxV = Math.max(...vals);
-  const range = maxV - minV || 1;
-  const padL=50, padR=10, padT=15, padB=30;
-  const iW = W-padL-padR, iH = H-padT-padB;
-  const toX = i => padL + (i/(pts.length-1))*iW;
-  const toY = v => padT + iH - ((v-minV)/range)*iH;
-  // Grid
-  ctx.strokeStyle='rgba(246,243,235,.04)'; ctx.lineWidth=0.5;
-  for(let i=0;i<=4;i++){const y=padT+(i/4)*iH;ctx.beginPath();ctx.moveTo(padL,y);ctx.lineTo(padL+iW,y);ctx.stroke();}
-  // Y labels
-  ctx.fillStyle=C.muted; ctx.font='9px JetBrains Mono,monospace'; ctx.textAlign='right';
-  for(let i=0;i<=4;i++){const v=minV+(i/4)*range;const y=padT+iH-(i/4)*iH;ctx.fillText(fmt(v),padL-4,y+3);}
-  // X labels
-  ctx.textAlign='center';
-  const xSteps=Math.min(5,pts.length-1);
-  for(let i=0;i<=xSteps;i++){const idx=Math.floor(i/xSteps*(pts.length-1));const d=new Date(pts[idx][0]);ctx.fillText((d.getMonth()+1)+'/'+d.getDate(),toX(idx),H-padB+14);}
-  // Line
-  if(filled){
-    ctx.beginPath(); ctx.moveTo(toX(0),toY(pts[0][1]));
-    pts.forEach((_,i)=>{ if(i>0) ctx.lineTo(toX(i),toY(pts[i][1])); });
-    ctx.lineTo(toX(pts.length-1),padT+iH); ctx.lineTo(padL,padT+iH); ctx.closePath();
-    const g=ctx.createLinearGradient(0,padT,0,padT+iH);
-    g.addColorStop(0,color+'44'); g.addColorStop(1,color+'00');
-    ctx.fillStyle=g; ctx.fill();
-  }
-  ctx.beginPath(); ctx.moveTo(toX(0),toY(pts[0][1]));
-  pts.forEach((_,i)=>{ if(i>0) ctx.lineTo(toX(i),toY(pts[i][1])); });
-  ctx.strokeStyle=color; ctx.lineWidth=2; ctx.lineJoin='round'; ctx.stroke();
-  // Pulse dot
-  const lx=toX(pts.length-1), ly=toY(pts[pts.length-1][1]);
-  ctx.beginPath(); ctx.arc(lx,ly,4,0,Math.PI*2); ctx.fillStyle=color; ctx.fill();
-}
-function fmt(v) {
-  if(v>=1e9)return(v/1e9).toFixed(1)+'B';
-  if(v>=1e6)return(v/1e6).toFixed(1)+'M';
-  if(v>=1e3)return(v/1e3).toFixed(0)+'K';
-  return v.toFixed(v<10?1:0);
-}
-function show() {
-  document.getElementById('loading').style.display='none';
-  canvas.style.display='block';
-}
-const dims = resize();
-ctx.fillStyle=C.bg; ctx.fillRect(0,0,dims.W,dims.H);
-if (CHART === 'price') {
-  fetch('/api/charts/price-history?days='+DAYS)
-    .then(r=>r.json()).then(data=>{
-      if(!data.prices) return;
-      show();
-      ctx.clearRect(0,0,dims.W,dims.H);
-      drawLine(data.prices, dims, C.gold, true);
-    }).catch(()=>{});
-} else if (CHART === 'hashrate') {
-  fetch('/api/charts/hashrate-history')
-    .then(r=>r.json()).then(data=>{
-      if(!data.hashrates) return;
-      show();
-      ctx.clearRect(0,0,dims.W,dims.H);
-      const pts = data.hashrates.map(h=>[h.timestamp*1000, h.avgHashrate/1e18]);
-      drawLine(pts, dims, C.cyan, true);
-    }).catch(()=>{});
-} else if (CHART === 'mempool') {
-  fetch('/api/charts/mempool-data')
-    .then(r=>r.json()).then(data=>{
-      show();
-      ctx.fillStyle=C.panel;
-      ctx.fillRect(0,50,dims.W-30,dims.H-60);
-      ctx.fillStyle=C.muted; ctx.font='12px JetBrains Mono,monospace'; ctx.textAlign='center';
-      const mb = data.mempool ? (data.mempool.vsize/1e6).toFixed(2) : '—';
-      ctx.fillStyle=C.red; ctx.font='bold 32px JetBrains Mono,monospace';
-      ctx.fillText(mb+' MB', dims.W/2, dims.H/2);
-      ctx.fillStyle=C.muted; ctx.font='10px JetBrains Mono,monospace';
-      ctx.fillText('CURRENT MEMPOOL SIZE', dims.W/2, dims.H/2+20);
-    }).catch(()=>{});
-} else if (CHART === 'fear-greed') {
-  fetch('/api/charts/fear-greed')
-    .then(r=>r.json()).then(data=>{
-      if(!data.data || !data.data[0]) return;
-      show();
-      const score = parseInt(data.data[0].value);
-      const label = data.data[0].value_classification;
-      // Gauge
-      const cx=dims.W/2, cy=dims.H*0.75, r=Math.min(dims.W/2,dims.H)*0.65;
-      ctx.beginPath(); ctx.arc(cx,cy,r,Math.PI,2*Math.PI);
-      ctx.strokeStyle='rgba(246,243,235,.08)'; ctx.lineWidth=16; ctx.lineCap='round'; ctx.stroke();
-      const sweepAngle = (score/100)*Math.PI;
-      const gColor = score<=25?C.red:score<=50?'#F8665E':score<=75?C.gold:'#67D8A0';
-      ctx.beginPath(); ctx.arc(cx,cy,r,Math.PI,Math.PI+sweepAngle);
-      ctx.strokeStyle=gColor; ctx.lineWidth=16; ctx.stroke();
-      ctx.fillStyle=gColor; ctx.font='bold 40px JetBrains Mono,monospace'; ctx.textAlign='center'; ctx.textBaseline='middle';
-      ctx.fillText(score, cx, cy-10);
-      ctx.fillStyle=C.muted; ctx.font='12px JetBrains Mono,monospace';
-      ctx.fillText(label.toUpperCase(), cx, cy+20);
-    }).catch(()=>{});
-}
-</script>
+{% if chart_id == 'mempool' %}<div class="box" data-waiting><div class="top"><h1>{{ c.title }}</h1><div class="r"><span class="state" data-chip></span><span class="read" data-read>loading…</span></div></div><p class="sum val" data-waiting-sum>&nbsp;</p><ol class="rb val" data-waiting-rows></ol><p class="unav">Not available right now.</p></div>
+{% elif not c %}<div class="box" id="box" data-fresh="3600" data-wait><h1>{{ {'price': 'Price', 'hashrate': 'Hashrate', 'pools': 'Who finds the blocks'}.get(chart_id, 'Fear and greed') }}</h1><p class="gap">This chart is not available right now.</p></div>
+{% elif chart_id == 'pools' %}<div class="box" id="box" data-fresh="3600" data-panel data-at="{{ c.at }}" data-max="{{ c.max }}"><div class="top"><h1>{{ c.title }}</h1><div class="r"><span class="state" data-chip></span><span class="read" data-read></span></div></div><p class="sum">Share of the {{ '{:,}'.format(c.blocks) }} Bitcoin blocks of the last seven days, by mining pool.</p>
+<ol class="rb val">{% for name, n, share in c.rows %}<li><span>{{ name }}</span><span><i style="width:{{ '%.1f'|format(100 * share / c.rows[0][2]) }}%"></i></span><b>{{ '%.1f'|format(share) }}%</b></li>{% endfor %}<li><span>All others</span><span><i style="width:{{ '%.1f'|format(100 * c.rest[1] / c.rows[0][2]) }}%"></i></span><b>{{ '%.1f'|format(c.rest[1]) }}%</b></li></ol><p class="unav">Not available right now.</p></div>
+{% else %}<div class="box" id="box" data-fresh="3600"{% if c.at %} data-panel data-at="{{ c.at }}" data-max="{{ c.max }}"{% endif %}><div class="top"><h1>{{ 'Bitcoin price' if chart_id == 'price' else c.title }}</h1>{% if chart_id == 'price' %}<div class="r" data-state="price"><span class="v val sk" data-v-price>$00,000</span><span data-age="price">loading…</span></div>{% else %}<div class="r"><span class="state" data-chip></span><span class="read"{% if not c.when %} data-read{% endif %}>{{ c.when }}</span></div>{% endif %}</div>
+<figure class="ch" data-chart="c"><div class="ch__plot" tabindex="0" role="img" aria-label="{{ c.label }}"></div></figure><script type="application/json" id="c">{{ dict(c.data, days=days)|tojson }}</script></div>{% endif %}
+<footer><span>{% if c %}Source: <a href="{{ c.url }}" target="_blank" rel="noopener">{{ c.source }}</a>{% endif %}</span><a href="https://protocolpulse.io/charts" target="_blank" rel="noopener">Protocol Pulse charts</a></footer>
+<script type="application/json" id="pp-net">{{ pp_net|tojson }}</script>
+<script src="{{ asset_url('js/pp-net.js') }}" defer></script>
+<script src="{{ asset_url('js/pp-chart.js') }}" defer></script>
+<script src="{{ asset_url('js/pp-markets.js') }}" defer></script>
 </body>
 </html>

@@ -1,400 +1,79 @@
-{% extends "_legacy.html" %}
-{% block icons %}{{ icon_css('calendar check-circle clipboard-list clock cube dice external-link-alt folder-open graduation-cap hammer infinity lightbulb microchip play-circle plug search server shield-alt shopping-cart star tachometer-alt ticket-alt trophy') }}{% endblock %}
-{% block title %}Solo Slayers - Protocol Pulse{% endblock %}
-{% block head %}
-<style>
-:where(.legacy) .solo-hero{background:var(--bg);min-height:40vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:4rem 2rem;position:relative;overflow:hidden}
-:where(.legacy) .solo-hero::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:none;pointer-events:none}
-:where(.legacy) .solo-hero h1{font-size:3.5rem;font-weight:700;margin-bottom:1rem;color:var(--text)}
-:where(.legacy) .solo-hero p{font-size:1.3rem;color:var(--text-2);max-width:600px}
-:where(.legacy) .stats-grid{display:grid;grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));gap:1.5rem;padding:2rem;max-width:1200px;margin:-3rem auto 2rem;position:relative;z-index:10}
-:where(.legacy) .stat-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:1.5rem;text-align:center;transition:all 0.3s ease}
-:where(.legacy) .stat-card:hover{border-color:var(--mark);transform:translateY(-4px);box-shadow:none}
-:where(.legacy) .stat-value{font-size:2.5rem;font-weight:700;color:var(--accent);font-family:var(--mono)}
-:where(.legacy) .stat-label{color:var(--text-3);font-size:0.9rem;text-transform:uppercase;letter-spacing:1px;margin-top:0.5rem}
-:where(.legacy) .content-section{max-width:1200px;margin:0 auto;padding:2rem}
-:where(.legacy) .section-title{font-size:1.8rem;font-weight:700;color:var(--text);margin-bottom:1.5rem;display:flex;align-items:center;gap:0.75rem}
-:where(.legacy) .section-title i{color:var(--accent)}
-:where(.legacy) .leaderboard{background:var(--bg);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-:where(.legacy) .leaderboard-header{display:grid;grid-template-columns:60px 1fr 100px 120px;padding:1rem 1.5rem;background:var(--surface);font-weight:600;color:var(--text-2);font-size:0.85rem;text-transform:uppercase;letter-spacing:1px}
-:where(.legacy) .leaderboard-row{display:grid;grid-template-columns:60px 1fr 100px 120px;padding:1rem 1.5rem;border-top:1px solid var(--line);transition:background 0.2s ease;align-items:center}
-:where(.legacy) .leaderboard-row:hover{background:var(--surface)}
-:where(.legacy) .rank{font-size:1.5rem;font-weight:700;color:var(--text-3)}
-:where(.legacy) .rank.gold{color:var(--accent)}
-:where(.legacy) .rank.silver{color:var(--text-2)}
-:where(.legacy) .rank.bronze{color:var(--accent)}
-:where(.legacy) .miner-name{font-weight:600;color:var(--text)}
-:where(.legacy) .blocks-count{font-family:var(--mono);color:var(--accent);font-weight:700}
-:where(.legacy) .total-btc{font-family:var(--mono);color:var(--live-text)}
-:where(.legacy) .blocks-timeline{display:grid;gap:1rem;margin-top:2rem}
-:where(.legacy) .block-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1.25rem;display:grid;grid-template-columns:1fr auto;gap:1rem;transition:all 0.3s ease}
-:where(.legacy) .block-card:hover{border-color:var(--mark);transform:translateX(4px)}
-:where(.legacy) .block-height{font-size:1.5rem;font-weight:700;color:var(--accent);font-family:var(--mono)}
-:where(.legacy) .block-pool{color:var(--text-2);font-size:0.9rem}
-:where(.legacy) .block-reward{text-align:right}
-:where(.legacy) .reward-btc{font-size:1.3rem;font-weight:700;color:var(--live-text);font-family:var(--mono)}
-:where(.legacy) .reward-label{color:var(--text-3);font-size:0.8rem}
-:where(.legacy) .sovereign-toggle-container{position:fixed;bottom:2rem;right:2rem;background:var(--surface);border:1px solid var(--line);border-radius:50px;padding:0.75rem 1.25rem;display:flex;align-items:center;gap:0.75rem;z-index:100}
-:where(.legacy) .sovereign-toggle-container label{color:var(--text-2);font-size:0.85rem}
-:where(.legacy) .sovereign-toggle{width:48px;height:24px;appearance:none;background:var(--surface-2);border-radius:12px;position:relative;cursor:pointer;transition:background 0.3s ease}
-:where(.legacy) .sovereign-toggle:checked{background:var(--data-line);color:var(--on-accent)}
-:where(.legacy) .sovereign-toggle::before{content:'';position:absolute;width:20px;height:20px;background:var(--text);border-radius:50%;top:2px;left:2px;transition:transform 0.3s ease}
-:where(.legacy) .sovereign-toggle:checked::before{transform:translateX(24px)}
-:where(.legacy) .empty-state{text-align:center;padding:4rem 2rem;color:var(--text-3)}
-:where(.legacy) .empty-state i{font-size:4rem;color:var(--text-3);margin-bottom:1rem}
-:where(.legacy) .lottery-explainer{max-width:1200px;margin:2rem auto;padding:0 2rem}
-:where(.legacy) .lottery-content{background:var(--surface);border:2px solid var(--mark);border-radius:20px;padding:2.5rem;display:grid;grid-template-columns:auto 1fr;gap:2rem;position:relative;overflow:hidden}
-:where(.legacy) .lottery-content::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:none;pointer-events:none}
-:where(.legacy) .lottery-icon{font-size:5rem;color:var(--accent);animation:ticketPulse 2s ease-in-out infinite}
-@keyframes ticketPulse{0%, 100% {transform:scale(1) rotate(-5deg)} 50% {transform:scale(1.1) rotate(5deg)}}
-:where(.legacy) .lottery-text h2{font-size:1.8rem;font-weight:700;color:var(--accent);margin-bottom:0.5rem}
-:where(.legacy) .lottery-tagline{font-size:1.2rem;color:var(--text-2);margin-bottom:1.5rem}
-:where(.legacy) .lottery-details{display:grid;grid-template-columns:repeat(auto-fit, minmax(180px, 1fr));gap:1rem;margin-bottom:1.5rem}
-:where(.legacy) .lottery-fact{display:flex;align-items:center;gap:1rem;padding:1rem;background:rgb(var(--c-mark) / .05);border:1px solid var(--line);border-radius:12px}
-:where(.legacy) .fact-icon{font-size:1.5rem;color:var(--accent)}
-:where(.legacy) .fact-content strong{display:block;color:var(--text);font-size:0.85rem}
-:where(.legacy) .fact-content span{color:var(--text-2);font-size:0.8rem}
-:where(.legacy) .lottery-philosophy{color:var(--text-3);font-size:0.95rem;line-height:1.7;border-left:3px solid var(--mark);padding-left:1rem;margin-top:1rem}
-:where(.legacy) .bitaxe-cta{max-width:1200px;margin:2rem auto;padding:0 2rem}
-:where(.legacy) .bitaxe-card{background:var(--surface);border:2px solid var(--live);border-radius:20px;padding:2.5rem;display:grid;grid-template-columns:1fr auto;gap:2rem;position:relative;overflow:hidden}
-:where(.legacy) .bitaxe-glow{position:absolute;top:-50%;right:-20%;width:400px;height:400px;background:none;pointer-events:none}
-:where(.legacy) .bitaxe-badge{display:inline-block;background:var(--live);color:var(--on-accent);font-size:0.7rem;font-weight:700;padding:4px 12px;border-radius:20px;letter-spacing:1px;margin-bottom:0.75rem}
-:where(.legacy) .bitaxe-content h3{font-size:1.6rem;font-weight:700;color:var(--live-text);margin-bottom:1rem}
-:where(.legacy) .bitaxe-content > p{color:var(--text-2);line-height:1.7;margin-bottom:1.5rem}
-:where(.legacy) .bitaxe-stats{display:flex;gap:2rem;margin-bottom:1.5rem}
-:where(.legacy) .bitaxe-stat{text-align:center}
-:where(.legacy) .stat-num{display:block;font-size:1.8rem;font-weight:700;color:var(--live-text);font-family:var(--mono)}
-:where(.legacy) .stat-desc{font-size:0.75rem;color:var(--text-3);text-transform:uppercase;letter-spacing:1px}
-:where(.legacy) .bitaxe-btn{display:inline-flex;align-items:center;gap:0.5rem;background:var(--live);color:var(--on-accent);font-weight:700;padding:1rem 2rem;border-radius:12px;text-decoration:none;transition:all 0.3s ease;font-size:1rem}
-:where(.legacy) .bitaxe-btn:hover{transform:translateY(-2px);box-shadow:none;color:var(--text-2)}
-:where(.legacy) .bitaxe-note{margin-top:1rem;font-size:0.8rem;color:var(--text-3);font-style:italic}
-:where(.legacy) .bitaxe-visual{display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
-:where(.legacy) .bitaxe-chip-icon{font-size:6rem;color:var(--live-text)}
-:where(.legacy) .hash-animation{position:absolute;width:100%;height:100%}
-:where(.legacy) .hash-particle{position:absolute;width:8px;height:8px;background:var(--live);border-radius:50%;color:var(--on-accent)}
-:where(.legacy) .hash-particle:nth-child(1){top:20%;left:30%;animation-delay:0s}
-:where(.legacy) .hash-particle:nth-child(2){top:50%;left:70%;animation-delay:1s}
-:where(.legacy) .hash-particle:nth-child(3){top:70%;left:20%;animation-delay:2s}
-:where(.legacy) .tutorial-section{max-width:1200px;margin:3rem auto;padding:0 2rem}
-:where(.legacy) .tutorial-header{text-align:center;margin-bottom:2.5rem}
-:where(.legacy) .tutorial-header h2{font-size:2rem;font-weight:700;color:var(--text);margin-bottom:0.5rem}
-:where(.legacy) .tutorial-header h2 i{color:var(--accent);margin-right:0.5rem}
-:where(.legacy) .tutorial-subtitle{color:var(--text-2);font-size:1.1rem}
-:where(.legacy) .tutorial-steps{display:grid;gap:1.5rem}
-:where(.legacy) .tutorial-step{display:grid;grid-template-columns:60px 1fr;gap:1.5rem;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:1.5rem;transition:all 0.3s ease}
-:where(.legacy) .tutorial-step:hover{border-color:var(--mark);transform:translateX(8px)}
-:where(.legacy) .step-number{width:50px;height:50px;background:linear-gradient(135deg, var(--button), var(--caution));color:var(--on-accent);font-size:1.5rem;font-weight:700;border-radius:50%;display:flex;align-items:center;justify-content:center}
-:where(.legacy) .step-content h3{font-size:1.2rem;font-weight:700;color:var(--text);margin-bottom:0.5rem}
-:where(.legacy) .step-content h3 i{color:var(--accent);margin-right:0.5rem}
-:where(.legacy) .step-content p{color:var(--text-2);line-height:1.7;margin-bottom:0.75rem}
-:where(.legacy) .step-content a{color:var(--accent);text-decoration:underline}
-:where(.legacy) .step-tip{background:rgb(var(--c-mark) / .1);border-left:3px solid var(--mark);padding:0.75rem 1rem;font-size:0.85rem;color:var(--text-2);border-radius:0 8px 8px 0}
-:where(.legacy) .step-tip i{color:var(--accent);margin-right:0.5rem}
-:where(.legacy) .code-block{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:1rem;margin:1rem 0;font-family:var(--mono)}
-:where(.legacy) .code-line{margin-bottom:0.5rem}
-:where(.legacy) .code-label{color:var(--text-3);margin-right:0.5rem}
-:where(.legacy) .code-block code{background:var(--surface-2);color:var(--live-text);padding:2px 8px;border-radius:4px}
-:where(.legacy) .tutorial-cta{display:flex;gap:1rem;justify-content:center;margin-top:2rem;flex-wrap:wrap}
-:where(.legacy) .cta-btn{display:inline-flex;align-items:center;gap:0.5rem;padding:1rem 2rem;border-radius:12px;font-weight:700;text-decoration:none;transition:all 0.3s ease}
-:where(.legacy) .cta-btn.primary{background:linear-gradient(135deg, var(--button), var(--caution));color:var(--on-accent)}
-:where(.legacy) .cta-btn.secondary{background:transparent;border:2px solid var(--mark);color:var(--accent)}
-:where(.legacy) .cta-btn:hover{transform:translateY(-3px);box-shadow:none}
-:where(.legacy) .verified-badge{font-size:0.7rem;background:var(--live);color:var(--on-accent);padding:4px 10px;border-radius:20px;margin-left:1rem;font-weight:600}
-:where(.legacy) .legendary-blocks .block-card{display:grid;grid-template-columns:1fr auto;position:relative;text-decoration:none;color:inherit;cursor:pointer}
-:where(.legacy) .block-card.legendary{background:var(--surface);border:1px solid var(--line);padding:1.5rem}
-:where(.legacy) .block-card.legendary.verified{border-color:var(--mark)}
-:where(.legacy) .block-card.legendary:hover{border-color:var(--mark);transform:translateX(8px);box-shadow:none}
-:where(.legacy) .block-info{display:flex;flex-direction:column;gap:0.5rem}
-:where(.legacy) .device-tag{display:inline-block;background:var(--button);color:var(--on-accent);font-size:11px;padding:2px 8px;border-radius:4px;margin-right:0.5rem;font-weight:700;text-transform:uppercase}
-:where(.legacy) .block-meta{display:flex;flex-wrap:wrap;gap:1rem;margin-top:0.5rem}
-:where(.legacy) .meta-item{font-size:0.75rem;color:var(--text-3)}
-:where(.legacy) .meta-item i{color:var(--accent);margin-right:4px}
-:where(.legacy) .reward-usd{font-size:0.9rem;color:var(--live-text);font-weight:600}
-:where(.legacy) .verified-icon{position:absolute;top:1rem;right:1rem;color:var(--live-text);font-size:1.2rem}
-:where(.legacy) .block-story-tooltip{position:absolute;bottom:100%;left:0;right:0;background:var(--surface-2);border:2px solid var(--mark);border-radius:12px;padding:1.25rem;opacity:0;visibility:hidden;transform:translateY(10px);transition:all 0.3s ease;z-index:100;pointer-events:none;box-shadow:var(--shadow)}
-:where(.legacy) .block-card.legendary:hover .block-story-tooltip{opacity:1;visibility:visible;transform:translateY(-10px)}
-:where(.legacy) .story-content{font-size:0.9rem;line-height:1.6;color:var(--text);margin-bottom:0.75rem}
-:where(.legacy) .story-cta{font-size:0.8rem;color:var(--accent);font-weight:600}
-:where(.legacy) .story-cta i{margin-right:4px}
-@media (max-width: 768px){:where(.legacy) .solo-hero h1{font-size:2.5rem}:where(.legacy) .leaderboard-header,:where(.legacy) .leaderboard-row{grid-template-columns:40px 1fr 80px}:where(.legacy) .leaderboard-header > *:last-child,:where(.legacy) .leaderboard-row > *:last-child{display:none}:where(.legacy) .lottery-content{grid-template-columns:1fr;text-align:center}:where(.legacy) .lottery-icon{font-size:3rem}:where(.legacy) .lottery-philosophy{border-left:none;border-top:3px solid var(--mark);padding-left:0;padding-top:1rem}:where(.legacy) .bitaxe-card{grid-template-columns:1fr}:where(.legacy) .bitaxe-visual{display:none}:where(.legacy) .bitaxe-stats{flex-wrap:wrap;justify-content:center}:where(.legacy) .block-card.legendary{grid-template-columns:1fr;gap:1rem}:where(.legacy) .block-meta{flex-direction:column;gap:0.5rem}:where(.legacy) .block-story-tooltip{position:fixed;bottom:auto;top:50%;left:5%;right:5%;transform:translateY(-50%)}:where(.legacy) .block-card.legendary:hover .block-story-tooltip{transform:translateY(-50%)}:where(.legacy) .verified-badge{display:none}:where(.legacy) .tutorial-step{grid-template-columns:1fr;text-align:center}:where(.legacy) .step-number{margin:0 auto 1rem}:where(.legacy) .code-block{font-size:0.75rem;overflow-x:auto}}
-</style>
-{% endblock %}
+{% extends '_shell.html' %}
+{% import '_macros.html' as m with context %}
+{% block title %}Solo bitcoin miners: the blocks they found and the odds | Protocol Pulse{% endblock %}
+{% block meta_description %}Bitcoin blocks found through solo mining services, read from the chain, and a calculator for the odds of your own machine. No legends, only blocks you can look up.{% endblock %}
+{% block strip %}{% include '_strip.html' %}{% endblock %}
+{% block head %}<style>
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0 26px}
+.pn{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:22px 24px;min-width:0}
+.read{font:500 13px/1.3 var(--font);color:var(--text-3)}
+.lt{width:100%;border-collapse:collapse;font:500 14px/1.45 var(--font);color:var(--text-2)}
+.lt th{font:600 12px/1.3 var(--font);color:var(--text-3);text-align:left;padding:0 16px 10px 0}
+.lt td{border-top:1px solid var(--line);padding:11px 16px 11px 0;font-variant-numeric:tabular-nums}
+.lt a{display:inline-flex;align-items:center;min-height:24px;font:600 15px/1.3 var(--mono);color:var(--text);text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:3px}
+.lt small{color:var(--text-3);font-size:12.5px}
+.svc{margin:8px 0 0;font:500 13px/1.5 var(--font);color:var(--text-2)}.svc div{display:flex;justify-content:space-between;gap:12px}.svc dd{margin:0;font:600 13px/1.5 var(--mono);color:var(--text)}
+.is-unavailable .tl,.is-unavailable .lt{display:none}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:28px 40px;margin-top:20px}
+.calc form{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-content:start}
+.calc .field+.field{margin-top:0}
+.res{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:0}
+.res div{background:var(--bg);padding:16px 18px;min-width:0}
+.res dt{font:500 13px/1.3 var(--font);color:var(--text-2)}
+.res dd{margin:8px 0 0;font:600 21px/1.2 var(--mono);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;counter-reset:s}
+.steps li{counter-increment:s}
+.steps h3{font:600 17px/1.3 var(--display)}
+.steps h3::before{content:counter(s);display:flex;align-items:center;justify-content:center;width:30px;height:30px;margin-bottom:12px;border:1px solid var(--line-strong);border-radius:50%;font:600 14px/1 var(--mono);color:var(--text-2)}
+.steps p{font:400 15px/1.6 var(--font);color:var(--text-2);margin-top:8px}
+.steps code{font:500 13px/1.5 var(--mono);color:var(--text);overflow-wrap:anywhere}
+@media(max-width:1000px){.tl,.steps{grid-template-columns:1fr 1fr}.calc{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:960px){.res dd{font-size:17px}}
+@media(max-width:700px){.pn{padding:18px 16px}.steps{grid-template-columns:minmax(0,1fr);gap:22px}.steps p{font-size:16px}.res{grid-template-columns:1fr}.res div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:13px 16px}.res dd{margin:0;font-size:18px;text-align:right}
+.lt thead{display:none}.lt tr{display:grid;grid-template-columns:1fr auto;gap:0 14px;border-top:1px solid var(--line);padding:10px 0}.lt td{border:0;padding:0}.lt td:nth-child(even),.lt td:last-child{text-align:right}.lt td:last-child{grid-column:1/-1}.lt a{min-height:44px}.lt td{align-self:center}}
+</style>{% endblock %}
 {% block content %}
-<div class="solo-hero">
-    <h1><i class="ic ic-hammer" aria-hidden="true"></i> Solo Slayers</h1>
-    <p>Celebrating the independent miners who beat the odds and find blocks on their own. No pool, no split, pure glory.</p>
-</div>
-<div class="lottery-explainer">
-    <div class="lottery-content">
-        <div class="lottery-icon">
-            <i class="ic ic-ticket-alt" aria-hidden="true"></i>
-        </div>
-        <div class="lottery-text">
-            <h2><i class="ic ic-dice" aria-hidden="true"></i> Lottery Mining: Your Ticket to 3.125 BTC</h2>
-            <p class="lottery-tagline">Every 10 minutes, you get a new ticket. Every hash is a chance at the jackpot.</p>
-            <div class="lottery-details">
-                <div class="lottery-fact">
-                    <div class="fact-icon"><i class="ic ic-cube" aria-hidden="true"></i></div>
-                    <div class="fact-content">
-                        <strong>Block Reward</strong>
-                        <span>3.125 BTC + Fees (~$300,000+)</span>
-                    </div>
-                </div>
-                <div class="lottery-fact">
-                    <div class="fact-icon"><i class="ic ic-clock" aria-hidden="true"></i></div>
-                    <div class="fact-content">
-                        <strong>New Block Every</strong>
-                        <span>~10 Minutes (New Lottery)</span>
-                    </div>
-                </div>
-                <div class="lottery-fact">
-                    <div class="fact-icon"><i class="ic ic-infinity" aria-hidden="true"></i></div>
-                    <div class="fact-content">
-                        <strong>Your Odds</strong>
-                        <span>Every hash = a ticket to win</span>
-                    </div>
-                </div>
-            </div>
-            <p class="lottery-philosophy">
-                Unlike the state lottery where your money is gone forever, Bitcoin mining rewards you with sound money. 
-                Solo miners prove that even a single Bitaxe can beat a billion-dollar pool. It's not about the odds—it's about sovereignty.
-            </p>
-        </div>
+<header class="phead"><h1 class="ph1">Solo miners</h1><p class="lede">Bitcoin blocks found by miners who do not share the reward, and the odds that your own machine finds one. Every block here can be looked up.</p></header>
+<section id="solo" data-panel data-fresh="3600" data-at="{{ d.at if d else 0 }}" data-max="{{ d.max if d else 1 }}"{% if not d %} data-wait{% endif %} aria-labelledby="so-l">
+  <div class="sh"><h2 id="so-l">Blocks found alone</h2><div class="r"><span class="state" data-chip></span><span class="read" data-read></span></div></div>
+  {% if d %}
+  <div class="tl">
+    <div class="np"><h3 class="np__h">So far</h3><div class="np__v">{{ d.total }}</div><div class="np__s">blocks with the mark of one of four solo services</div></div>
+    <div class="np"><h3 class="np__h">Last 365 days</h3><div class="np__v">{{ d.year }}</div><div class="np__s">of about 52,560 blocks</div></div>
+    <div class="np"><h3 class="np__h">The latest</h3><div class="np__v">{{ '{:,}'.format(d.rows[0][0]) }}</div><div class="np__s">{{ d.rows[0][5] }}, {{ d.rows[0][2] }}</div></div>
+    <div class="np"><h3 class="np__h">By service</h3><dl class="svc">{% for name, n in d.services %}<div><dt>{{ name }}</dt><dd>{{ n }}</dd></div>{% endfor %}</dl></div>
+  </div>
+  <table class="lt"><thead><tr><th scope="col">Block</th><th scope="col">Found</th><th scope="col">Service</th><th scope="col">Reward with fees</th><th scope="col">At today's price</th></tr></thead><tbody>
+  {% for r in d.rows[:15] %}<tr><td><a href="https://mempool.space/block/{{ r[0] }}" rel="noopener nofollow" target="_blank">{{ '{:,}'.format(r[0]) }}<span class="sr-only"> (opens mempool.space in a new tab)</span></a></td><td>{{ r[5] }}</td><td>{{ r[2] }}</td><td>{{ '%.3f'|format(r[3]) }} BTC</td><td data-btc="{{ r[3] }}"></td></tr>
+  {% endfor %}</tbody></table>
+  <p class="note">Read from the chain by <a href="https://mempool.space/graphs/mining/pools" rel="noopener">mempool.space</a>, which knows a service by the mark it leaves in a block. The mark says which service was used, not how big the machine was. Blocks found through another solo service, or through none, are not counted.</p>
+  {% else %}<p class="empty">The list of blocks is not available right now. It appears here by itself as soon as the source answers.</p>{% endif %}
+</section>
+
+<section class="sec" aria-labelledby="od-h" data-odds-of>{{ m.head('Your own odds', 'od-h') }}
+  <div class="pn">
+    <p class="lede2">Every block is a draw, and your share of the network's hashrate is your share of the tickets. Past draws change nothing.</p>
+    <div class="calc">
+      <form><div class="field"><label for="so-h">Your hashrate</label><input id="so-h" type="number" inputmode="decimal" min="0" step="any" value="1"></div><div class="field"><label for="so-u">Unit</label><select id="so-u"><option value="1e9">GH/s</option><option value="1e12" selected>TH/s</option><option value="1e15">PH/s</option></select></div></form>
+      <dl class="res" aria-live="polite"><div><dt>For each block</dt><dd data-out="block">n/a</dd></div><div><dt>Within a year</dt><dd data-out="year">n/a</dd></div><div><dt>Average wait</dt><dd data-out="wait">n/a</dd></div></dl>
     </div>
-</div>
-<div class="bitaxe-cta">
-    <div class="bitaxe-card">
-        <div class="bitaxe-glow"></div>
-        <div class="bitaxe-content">
-            <div class="bitaxe-badge">START YOUR LOTTERY</div>
-            <h3><i class="ic ic-microchip" aria-hidden="true"></i> Get Your Own Bitaxe</h3>
-            <p>The Bitaxe is an open-source ASIC miner that fits in your hand. Plug it in, point it at a solo pool, and start generating lottery tickets. Every 10 minutes, when a new block begins, you have a fresh chance at 3.125 BTC.</p>
-            <div class="bitaxe-stats">
-                <div class="bitaxe-stat">
-                    <span class="stat-num">~500</span>
-                    <span class="stat-desc">GH/s Hashrate</span>
-                </div>
-                <div class="bitaxe-stat">
-                    <span class="stat-num">15W</span>
-                    <span class="stat-desc">Power Draw</span>
-                </div>
-                <div class="bitaxe-stat">
-                    <span class="stat-num">24/7</span>
-                    <span class="stat-desc">Lottery Tickets</span>
-                </div>
-            </div>
-            <a href="https://bitaxe.org/" target="_blank" rel="noopener" class="bitaxe-btn">
-                <i class="ic ic-external-link-alt" aria-hidden="true"></i> Visit Bitaxe.org
-            </a>
-            <p class="bitaxe-note">Open-source. Sovereign. Your miner, your rules.</p>
-        </div>
-        <div class="bitaxe-visual">
-            <div class="hash-animation">
-                <div class="hash-particle"></div>
-                <div class="hash-particle"></div>
-                <div class="hash-particle"></div>
-            </div>
-            <i class="ic ic-microchip bitaxe-chip-icon" aria-hidden="true"></i>
-        </div>
-    </div>
-</div>
-<div class="tutorial-section">
-    <div class="tutorial-header">
-        <h2><i class="ic ic-graduation-cap" aria-hidden="true"></i> How to Start Solo Mining (5-Minute Setup)</h2>
-        <p class="tutorial-subtitle">Point your Bitaxe at Solo CKPool and start generating lottery tickets. No registration required.</p>
-    </div>
-    <div class="tutorial-steps">
-        <div class="tutorial-step">
-            <div class="step-number">1</div>
-            <div class="step-content">
-                <h3><i class="ic ic-shopping-cart" aria-hidden="true"></i> Get Your Hardware</h3>
-                <p>Purchase a Bitaxe from <a href="https://bitaxe.org" target="_blank" rel="noopener">bitaxe.org</a> or authorized resellers. The Bitaxe Ultra (~500 GH/s) or Gamma (~1.2 TH/s) are popular choices. Cost: ~$150-300.</p>
-                <div class="step-tip"><i class="ic ic-lightbulb" aria-hidden="true"></i> Pro tip: Multiple Bitaxes in a farm increase your tickets per 10-minute round.</div>
-            </div>
-        </div>
-        <div class="tutorial-step">
-            <div class="step-number">2</div>
-            <div class="step-content">
-                <h3><i class="ic ic-plug" aria-hidden="true"></i> Power Up & Connect</h3>
-                <p>Connect your Bitaxe to power (USB-C, 5V 3A) and your WiFi network. Access the web interface at <code>http://bitaxe.local</code> or find its IP in your router.</p>
-                <div class="step-tip"><i class="ic ic-lightbulb" aria-hidden="true"></i> Use a stable power supply—hashrate drops with unstable voltage.</div>
-            </div>
-        </div>
-        <div class="tutorial-step">
-            <div class="step-number">3</div>
-            <div class="step-content">
-                <h3><i class="ic ic-server" aria-hidden="true"></i> Configure Solo Pool</h3>
-                <p>In the Bitaxe settings, enter the Solo CKPool details:</p>
-                <div class="code-block">
-                    <div class="code-line"><span class="code-label">Pool URL:</span> <code>solo.ckpool.org:3333</code></div>
-                    <div class="code-line"><span class="code-label">Username:</span> <code>YOUR_BITCOIN_ADDRESS</code></div>
-                    <div class="code-line"><span class="code-label">Password:</span> <code>x</code> (or anything)</div>
-                </div>
-                <div class="step-tip"><i class="ic ic-shield-alt" aria-hidden="true"></i> Use a fresh, cold-storage Bitcoin address. Your reward goes directly there—100% to you.</div>
-            </div>
-        </div>
-        <div class="tutorial-step">
-            <div class="step-number">4</div>
-            <div class="step-content">
-                <h3><i class="ic ic-play-circle" aria-hidden="true"></i> Start Mining</h3>
-                <p>Click "Save" and your Bitaxe will connect to Solo CKPool. You'll see hashrate, accepted shares, and best difficulty hit on the dashboard.</p>
-                <div class="step-tip"><i class="ic ic-lightbulb" aria-hidden="true"></i> Every ~10 minutes, a new block starts = a fresh lottery. Your shares are tickets.</div>
-            </div>
-        </div>
-        <div class="tutorial-step">
-            <div class="step-number">5</div>
-            <div class="step-content">
-                <h3><i class="ic ic-trophy" aria-hidden="true"></i> Monitor Your Luck</h3>
-                <p>Track your miner at <a href="https://solo.ckpool.org" target="_blank" rel="noopener">solo.ckpool.org</a> by entering your Bitcoin address. Watch your "Best Share" climb—when it exceeds network difficulty, you win!</p>
-                <div class="step-tip"><i class="ic ic-dice" aria-hidden="true"></i> Average wait at 500 GH/s: ~3,500 years. But someone wins every block—why not you?</div>
-            </div>
-        </div>
-    </div>
-    <div class="tutorial-cta">
-        <a href="https://solo.ckpool.org" target="_blank" rel="noopener" class="cta-btn primary">
-            <i class="ic ic-external-link-alt" aria-hidden="true"></i> Go to Solo CKPool
-        </a>
-        <a href="https://bitaxe.org" target="_blank" rel="noopener" class="cta-btn secondary">
-            <i class="ic ic-microchip" aria-hidden="true"></i> Get a Bitaxe
-        </a>
-    </div>
-</div>
-<div class="hardware-manifest">
-    <div class="manifest-content">
-        <div class="manifest-header">
-            <div class="manifest-badge">HARDWARE MANIFEST</div>
-            <h3><i class="ic ic-clipboard-list" aria-hidden="true"></i> Solo Mining Equipment</h3>
-        </div>
-        <p class="manifest-description">
-            Documented hardware paths for lottery mining operations. These are the tools used by verified solo slayers.
-        </p>
-        <div class="manifest-items">
-            <a href="/go/bitaxe" class="manifest-item">
-                <i class="ic ic-microchip" aria-hidden="true"></i>
-                <span>Bitaxe Ultra</span>
-                <span class="manifest-spec">~500 GH/s</span>
-            </a>
-            <a href="/go/bitaxe" class="manifest-item">
-                <i class="ic ic-microchip" aria-hidden="true"></i>
-                <span>Bitaxe Gamma</span>
-                <span class="manifest-spec">~1.2 TH/s</span>
-            </a>
-        </div>
-        <a href="/logistics" class="manifest-link">
-            <i class="ic ic-folder-open" aria-hidden="true"></i>
-            View Full Infrastructure Index
-        </a>
-    </div>
-</div>
-<style>
-:where(.legacy) .hardware-manifest{max-width:800px;margin:2rem auto;padding:0 2rem}
-:where(.legacy) .manifest-content{background:var(--surface);backdrop-filter:blur(40px);-webkit-backdrop-filter:blur(40px);border:1px solid var(--line);border-radius:16px;padding:30px}
-:where(.legacy) .manifest-header{margin-bottom:15px}
-:where(.legacy) .manifest-badge{font-family:var(--font);font-size:11px;color:var(--accent);letter-spacing:.1em;margin-bottom:10px}
-:where(.legacy) .manifest-header h3{font-family:var(--font);font-size:1rem;color:var(--text);margin:0}
-:where(.legacy) .manifest-description{font-family:var(--font);font-size:0.75rem;color:var(--text-3);margin-bottom:20px;line-height:1.6}
-:where(.legacy) .manifest-items{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px}
-:where(.legacy) .manifest-item{background:rgb(var(--c-mark) / .08);border:1px solid var(--line);border-radius:10px;padding:14px 20px;display:flex;align-items:center;gap:12px;color:var(--text-2);font-family:var(--font);font-size:0.8rem;text-decoration:none;transition:all 0.3s ease}
-:where(.legacy) .manifest-item:hover{border-color:var(--mark);background:rgb(var(--c-mark) / .12);color:var(--text)}
-:where(.legacy) .manifest-item i{color:var(--accent)}
-:where(.legacy) .manifest-spec{font-size:11px;color:var(--text-3);background:rgb(var(--c-bg) / .3);padding:4px 8px;border-radius:4px}
-:where(.legacy) .manifest-link{display:inline-flex;align-items:center;gap:8px;font-family:var(--font);font-size:0.7rem;color:var(--text-3);text-decoration:none;transition:color 0.3s ease}
-:where(.legacy) .manifest-link:hover{color:var(--text-2)}
-</style>
-<div class="stats-grid">
-    <div class="stat-card">
-        <div class="stat-value">{{ stats.total_solo_blocks }}</div>
-        <div class="stat-label">Solo Blocks Found</div>
-    </div>
-    <div class="stat-card">
-        <div class="stat-value">{{ "%.2f"|format(stats.total_rewards) }}</div>
-        <div class="stat-label">Total BTC Earned</div>
-    </div>
-    <div class="stat-card">
-        <div class="stat-value">{{ "%.4f"|format(stats.avg_reward) if stats.avg_reward else '0' }}</div>
-        <div class="stat-label">Avg Block Reward</div>
-    </div>
-    <div class="stat-card">
-        <div class="stat-value">{{ stats.latest_solo_block.height|default('--') }}</div>
-        <div class="stat-label">Latest Solo Block</div>
-    </div>
-</div>
-<div class="content-section">
-    <h2 class="section-title"><i class="ic ic-trophy" aria-hidden="true"></i> Solo Miner Leaderboard</h2>
-    {% if leaderboard %}
-    <div class="leaderboard">
-        <div class="leaderboard-header">
-            <div>Rank</div>
-            <div>Miner / Pool</div>
-            <div>Blocks</div>
-            <div>Total BTC</div>
-        </div>
-        {% for miner in leaderboard %}
-        <div class="leaderboard-row">
-            <div class="rank {% if loop.index == 1 %}gold{% elif loop.index == 2 %}silver{% elif loop.index == 3 %}bronze{% endif %}">
-                #{{ loop.index }}
-            </div>
-            <div class="miner-name">{{ miner.name }}</div>
-            <div class="blocks-count">{{ miner.blocks }}</div>
-            <div class="total-btc">{{ "%.4f"|format(miner.total_reward) }} ₿</div>
-        </div>
-        {% endfor %}
-    </div>
-    {% else %}
-    <div class="empty-state">
-        <i class="ic ic-search" aria-hidden="true"></i>
-        <h3>Scanning the blockchain...</h3>
-        <p>Looking for solo-mined blocks. This may take a moment.</p>
-    </div>
-    {% endif %}
-</div>
-<div class="content-section">
-    <h2 class="section-title"><i class="ic ic-star" aria-hidden="true"></i> Legendary Solo Blocks <span class="verified-badge"><i class="ic ic-check-circle" aria-hidden="true"></i> Verified On-Chain</span></h2>
-    <div class="blocks-timeline legendary-blocks">
-        {% for block in solo_blocks[:20] %}
-        <a href="{{ block.mempool_url|default('https://mempool.space/block/' ~ block.height) }}" target="_blank" rel="noopener" class="block-card legendary {% if block.verified %}verified{% endif %}" data-story="{{ block.story|default('Solo mined block') }}">
-            <div class="block-info">
-                <div class="block-height">#{{ block.height }}</div>
-                <div class="block-pool">
-                    <span class="device-tag">{{ block.device|default('Solo Miner') }}</span>
-                    {{ block.pool_name or 'Unknown Solo Miner' }}
-                </div>
-                <div class="block-meta">
-                    <span class="meta-item"><i class="ic ic-calendar" aria-hidden="true"></i> {{ block.date|default('') }}</span>
-                    <span class="meta-item"><i class="ic ic-tachometer-alt" aria-hidden="true"></i> {{ block.hashrate|default('Unknown') }}</span>
-                    <span class="meta-item"><i class="ic ic-dice" aria-hidden="true"></i> {{ block.odds|default('Unknown') }}</span>
-                </div>
-            </div>
-            <div class="block-reward">
-                <div class="reward-btc">{{ "%.4f"|format(block.reward) }} ₿</div>
-                <div class="reward-usd">{{ block.usd_value|default('') }}</div>
-                <div class="reward-label">{{ block.tx_count }} txs</div>
-            </div>
-            <div class="block-story-tooltip">
-                <div class="story-content">{{ block.story|default('Solo mined block') }}</div>
-                <div class="story-cta"><i class="ic ic-external-link-alt" aria-hidden="true"></i> View on Mempool.space</div>
-            </div>
-            {% if block.verified %}
-            <div class="verified-icon" title="Verified on-chain"><i class="ic ic-check-circle" aria-hidden="true"></i></div>
-            {% endif %}
-        </a>
-        {% else %}
-        <div class="empty-state">
-            <i class="ic ic-cube" aria-hidden="true"></i>
-            <h3>Loading legendary blocks...</h3>
-            <p>Fetching verified solo-mined blocks from the blockchain.</p>
-        </div>
-        {% endfor %}
-    </div>
-</div>
-<div class="sovereign-toggle-container">
-    <label for="sovereign-mode">Sovereign Mode</label>
-    <input type="checkbox" class="sovereign-toggle" id="sovereign-mode">
-</div>
-<script>
-document.getElementById('sovereign-mode').addEventListener('change', function(e) {
-    document.documentElement.style.setProperty('--solo-gold', e.target.checked ? 'var(--text-2)' : 'var(--accent)');
-    document.documentElement.style.setProperty('--solo-red', e.target.checked ? 'var(--text-2)' : 'var(--accent)');
-});
-</script>
+    <p class="note">The prize now: <span data-out="prize">not available</span>. Your hashrate ÷ (network hashrate, now <span data-out="net">not available</span>, + yours) = the chance for each block; a year has about 52,560 blocks. An average wait of 1,000 years does not mean that it comes after 1,000 years: after that time the chance is about 63%.</p>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="ho-h">{{ m.head('How it is done', 'ho-h') }}
+  <ol class="steps">
+    <li><h3>A machine</h3><p>Small open-source miners such as the <a class="link" href="/go/bitaxe" rel="nofollow">Bitaxe</a> run on a desk. Solo CKPool does not recommend anything below 100 GH/s.</p></li>
+    <li><h3>An address you control</h3><p>If you win, the reward goes straight to it. Use a wallet whose keys only you hold. Our <a class="link" href="/sovereign-custody">cold storage guide</a> shows how.</p></li>
+    <li><h3>A solo service</h3><p>For Solo CKPool enter <code>stratum.ckpool.org:3333</code>, your bitcoin address as the user name and any password. There is no account. It keeps 2% of a block you find.</p></li>
+    <li><h3>Patience, and a budget</h3><p>The electricity is spent every day; the prize most likely never comes. What a machine earns in a normal pool is on our <a class="link" href="/mining">mining page</a>.</p></li>
+  </ol>
+  <p class="note">Service terms as printed on <a href="https://solo.ckpool.org/" rel="noopener">solo.ckpool.org</a> on December 27, 2026. Check them before you start.</p>
+</section>
+{% endblock %}
+{% block scripts %}
+<script type="application/json" id="pp-net">{{ pp_net|tojson }}</script>
+<script src="{{ asset_url('js/pp-net.js') }}" defer></script>
+<script src="{{ asset_url('js/pp-markets.js') }}" defer></script>
+<script src="{{ asset_url('js/pp-mining.js') }}" defer></script>
 {% endblock %}

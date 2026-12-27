@@ -1,229 +1,54 @@
-{% extends "_legacy.html" %}
-{% block icons %}{{ icon_css('arrow-left circle-notch crown rss water') }}{% endblock %}
-{% block title %}Whale Watcher | Protocol Pulse{% endblock %}
-{% block head %}
-<style>
-:where(.legacy) .whale-page{min-height:100vh;background:var(--bg);padding:100px 20px 40px}
-:where(.legacy) .whale-header{text-align:center;margin-bottom:40px}
-:where(.legacy) .back-nav{position:fixed;top:80px;left:20px;z-index:1000}
-:where(.legacy) .back-btn{display:inline-flex;align-items:center;gap:10px;background:var(--bg);border:1px solid rgb(var(--c-mark) / .5);border-radius:12px;padding:12px 20px;color:var(--text);text-decoration:none;font-family:var(--font);font-size:0.85rem;backdrop-filter:blur(20px);transition:all 0.3s ease}
-:where(.legacy) .back-btn:hover{background:rgb(var(--c-mark) / .2);border-color:var(--mark);color:var(--text);transform:translateX(-3px)}
-:where(.legacy) .back-btn i{color:var(--accent)}
-:where(.legacy) .whale-title{font-family:var(--font);font-size:2.5rem;font-weight:700;color:var(--text);margin-bottom:10px}
-:where(.legacy) .whale-title i{color:var(--accent);margin-right:15px}
-:where(.legacy) .whale-subtitle{color:var(--text-3);font-family:var(--font);font-size:0.9rem;letter-spacing:.1em;text-transform:uppercase}
-:where(.legacy) .whale-stats{display:grid;grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));gap:20px;max-width:800px;margin:0 auto 40px}
-:where(.legacy) .whale-stat{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:25px;text-align:center;backdrop-filter:blur(20px)}
-:where(.legacy) .stat-label{font-family:var(--font);color:var(--text-3);font-size:0.7rem;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px}
-:where(.legacy) .stat-value{font-family:var(--mono);color:var(--text);font-size:1.8rem;font-weight:700}
-:where(.legacy) .stat-value.red{color:var(--accent)}
-:where(.legacy) .stat-value.green{color:var(--live-text)}
-:where(.legacy) .whale-feed{max-width:1200px;margin:0 auto}
-:where(.legacy) .feed-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;padding:0 10px}
-:where(.legacy) .feed-title{font-family:var(--font);color:var(--accent);font-size:0.8rem;text-transform:uppercase;letter-spacing:.1em}
-:where(.legacy) .feed-status{display:flex;align-items:center;gap:8px;font-family:var(--font);font-size:0.75rem;color:var(--live-text)}
-:where(.legacy) .status-dot{width:8px;height:8px;background:var(--live);border-radius:50%;color:var(--on-accent)}
-:where(.legacy) .whale-list{display:flex;flex-direction:column;gap:12px}
-:where(.legacy) .whale-tx{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:20px 25px;display:grid;grid-template-columns:auto 1fr auto auto;gap:20px;align-items:center;backdrop-filter:blur(20px);transition:all 0.3s ease;animation:slideIn 0.5s ease;border-left:3px solid var(--mark)}
-@keyframes slideIn{from {opacity:0;transform:translateY(-20px)} to {opacity:1;transform:translateY(0)}}
-:where(.legacy) .whale-tx:hover{border-color:var(--mark);transform:translateX(5px)}
-:where(.legacy) .whale-tx.mega{border-color:var(--caution);border-left-color:var(--caution);background:rgb(var(--c-caution) / .05)}
-:where(.legacy) .tx-icon{width:50px;height:50px;background:rgb(var(--c-mark) / .14);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem}
-:where(.legacy) .tx-icon.mega{background:rgb(var(--c-caution) / .14)}
-:where(.legacy) .tx-icon i{color:var(--accent)}
-:where(.legacy) .tx-icon.mega i{color:var(--caution)}
-:where(.legacy) .tx-info{overflow:hidden}
-:where(.legacy) .tx-amount{font-family:var(--mono);font-size:1.3rem;font-weight:700;color:var(--text);margin-bottom:5px}
-:where(.legacy) .tx-hash{font-family:var(--mono);font-size:0.75rem;color:var(--text-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-:where(.legacy) .tx-hash a{color:var(--text-3);text-decoration:none}
-:where(.legacy) .tx-hash a:hover{color:var(--accent)}
-:where(.legacy) .tx-usd{font-family:var(--mono);font-size:1.1rem;color:var(--live-text);text-align:right}
-:where(.legacy) .tx-time{font-family:var(--mono);font-size:0.75rem;color:var(--text-3);text-align:right;min-width:80px}
-:where(.legacy) .loading-indicator{text-align:center;padding:60px;color:var(--text-3);font-family:var(--font)}
-:where(.legacy) .empty-state{text-align:center;padding:80px 20px;color:var(--text-3);font-family:var(--mono)}
-:where(.legacy) .empty-state i{font-size:4rem;margin-bottom:20px;opacity:0.3}
-:where(.legacy) .last-updated{text-align:center;margin-top:20px;font-family:var(--font);font-size:0.7rem;color:var(--text-3)}
-@media (max-width: 768px){:where(.legacy) .whale-tx{grid-template-columns:auto 1fr;gap:15px}:where(.legacy) .tx-usd,:where(.legacy) .tx-time{display:none}:where(.legacy) .whale-title{font-size:1.8rem}}
-</style>
-{% endblock %}
+{% extends '_shell.html' %}
+{% import '_macros.html' as m with context %}
+{% block title %}Large Bitcoin transactions, block by block | Protocol Pulse{% endblock %}
+{% block meta_description %}Bitcoin transactions of 100 BTC or more in the last twelve blocks, read from the blocks themselves, with the time, the fee and a link to each one.{% endblock %}
+{% block strip %}{% include '_strip.html' %}{% endblock %}
+{% block head %}<style>
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0 28px}
+.lt{width:100%;border-collapse:collapse;font:500 14px/1.45 var(--font);color:var(--text-2)}
+.lt th{font:600 12px/1.3 var(--font);color:var(--text-3);text-align:left;padding:0 16px 10px 0}
+.lt th:first-child{width:32%}
+.lt td{border-top:1px solid var(--line);padding:12px 16px 12px 0;vertical-align:top;font-variant-numeric:tabular-nums}
+.lt td b{font:600 16px/1.3 var(--mono);color:var(--text);white-space:nowrap}
+.lt small{display:block;font:500 12.5px/1.45 var(--font);color:var(--text-3);margin-top:3px;max-width:44ch}
+.lt a{display:inline-flex;align-items:center;min-height:24px;font-family:var(--mono);font-size:13px;text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:3px}
+.lt a:hover{color:var(--text)}
+.is-unavailable .tl,.is-unavailable .lt{display:none}
+.read{font:500 13px/1.3 var(--font);color:var(--text-3)}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.how h3{font:600 17px/1.3 var(--display)}
+.how p{font:400 15px/1.6 var(--font);color:var(--text-2);margin-top:8px}
+@media(max-width:900px){.tl{grid-template-columns:1fr 1fr}.how{grid-template-columns:1fr;gap:20px}.how p{font-size:16px}}
+@media(max-width:700px){.lt thead{display:none}.lt tr{display:grid;grid-template-columns:1fr auto;gap:2px 14px;border-top:1px solid var(--line);padding:12px 0}.lt td{border:0;padding:0}.lt td:nth-child(even){text-align:right}.lt td[data-l]::before{content:attr(data-l);color:var(--text-3)}.lt a{min-height:44px}}
+</style>{% endblock %}
 {% block content %}
-<nav class="back-nav">
-    <a href="/" class="back-btn">
-        <i class="ic ic-arrow-left" aria-hidden="true"></i>
-        <span>Back to Home</span>
-    </a>
-</nav>
-<div class="whale-page">
-    <div class="whale-header">
-        <h1 class="whale-title"><i class="ic ic-water" aria-hidden="true"></i>Whale Watcher</h1>
-        <p class="whale-subtitle">Top 3 largest recent Bitcoin transactions</p>
-    </div>
-    <div class="whale-stats">
-        <div class="whale-stat">
-            <div class="stat-label">Combined Volume</div>
-            <div class="stat-value" id="total-volume">--</div>
-        </div>
-        <div class="whale-stat">
-            <div class="stat-label">Largest TX</div>
-            <div class="stat-value red" id="largest-tx">--</div>
-        </div>
-        <div class="whale-stat">
-            <div class="stat-label">BTC Price</div>
-            <div class="stat-value" id="btc-price">--</div>
-        </div>
-    </div>
-    <div class="whale-feed">
-        <div class="feed-header">
-            <div class="feed-title"><i class="ic ic-rss me-2" aria-hidden="true"></i>Live Feed - Largest Transactions</div>
-            <div class="feed-status">
-                <span class="status-dot"></span>
-                <span>Monitoring Blockchain</span>
-            </div>
-        </div>
-        <div class="whale-list" id="whale-list">
-            {% if initial_whales %}
-            {% for tx in initial_whales %}
-            <div class="whale-tx {% if tx.btc_amount >= 500 %}mega{% endif %}" style="border-left-color:{% if tx.btc_amount >= 500 %}var(--caution){% else %}var(--mark){% endif %}">
-                <div class="tx-icon {% if tx.btc_amount >= 500 %}mega{% endif %}">
-                    <i class="fas {% if tx.btc_amount >= 500 %}ic-crown{% else %}ic-water{% endif %}" style="color:{% if tx.btc_amount >= 500 %}var(--caution){% else %}var(--accent){% endif %}"></i>
-                </div>
-                <div class="tx-info">
-                    <div class="tx-amount">{{ "%.2f"|format(tx.btc_amount) }} BTC</div>
-                    <div style="display:flex;align-items:center;gap:8px">
-                        <span style="background:{% if tx.btc_amount >= 500 %}rgb(var(--c-caution) / .14){% else %}rgb(var(--c-mark) / .14){% endif %};color:{% if tx.btc_amount >= 500 %}var(--caution){% else %}var(--accent){% endif %};padding:2px 8px;border-radius:4px;font-size:11px;font-weight:600;text-transform:uppercase">{% if tx.btc_amount >= 500 %}MEGA WHALE{% else %}WHALE{% endif %}</span>
-                        <div class="tx-hash">
-                            <a href="https://mempool.space/tx/{{ tx.txid }}" target="_blank">{{ tx.txid[:16] }}...</a>
-                        </div>
-                    </div>
-                </div>
-                <div class="tx-usd">${{ "%.2f"|format(tx.btc_amount * 67000 / 1000000) }}M</div>
-                <div class="tx-time" title="Block #{{ tx.block or '?' }}">recent</div>
-            </div>
-            {% endfor %}
-            {% else %}
-            <div class="loading-indicator">
-                <i class="ic ic-circle-notch ic-spin me-2" aria-hidden="true"></i>
-                Scanning for large transactions...
-            </div>
-            {% endif %}
-        </div>
-        <div class="last-updated" id="last-updated"></div>
-    </div>
-</div>
+<header class="phead"><h1 class="ph1">Large transactions</h1><p class="lede">Bitcoin transactions of {{ large }} BTC or more, read from the last {{ d.blocks if d else 12 }} blocks. Amounts are what a transaction pays out in total, change included.</p></header>
+<section id="large" data-panel data-fresh="240" data-at="{{ d.at if d else 0 }}" data-max="900000"{% if not d %} data-wait{% endif %} aria-labelledby="lt-h">
+  <div class="sh"><h2 id="lt-h">The last {{ d.blocks if d else 12 }} blocks</h2><div class="r"><span class="state" data-chip></span><span class="read" data-read></span></div></div>
+  {% if d %}
+  <div class="tl">
+    <div class="np"><h3 class="np__h">Largest</h3><div class="np__v">{% if d.rows %}{{ '{:,.0f}'.format(d.rows[0].btc) }}<small>BTC</small>{% else %}none{% endif %}</div>{% if d.rows %}<div class="np__s" data-btc="{{ d.rows[0].btc }}"></div>{% endif %}</div>
+    <div class="np"><h3 class="np__h">{{ large }} BTC or more</h3><div class="np__v">{{ d.found }}</div><div class="np__s">transactions</div></div>
+    <div class="np"><h3 class="np__h">Checked</h3><div class="np__v">{{ '{:,}'.format(d.checked) }}</div><div class="np__s">transactions, every one in these blocks</div></div>
+    <div class="np"><h3 class="np__h">Since</h3><div class="np__v">{{ d.since|stamp|replace(' ET', '') }}<small>ET</small></div><div class="np__s">blocks {{ '{:,}'.format(d.first) }} to {{ '{:,}'.format(d.last) }}</div></div>
+  </div>
+  {% if d.rows %}<table class="lt"><thead><tr><th scope="col">Paid out</th><th scope="col">At today's price</th><th scope="col">Block</th><th scope="col">Mined</th><th scope="col">Fee</th><th scope="col">Transaction</th></tr></thead><tbody>
+  {% for r in d.rows %}<tr><td><b>{{ '{:,.2f}'.format(r.btc) }} BTC</b>{% if r.again %}<small>{{ r.again + 1 }} transactions with almost this amount, most likely the same coins moving on</small>{% endif %}</td><td data-btc="{{ r.btc }}"></td><td data-l="Block ">{{ '{:,}'.format(r.height) }}</td><td>{{ r.time|stamp }}</td><td data-l="Fee ">{{ '{:,}'.format(r.fee) }} sats</td><td><a href="https://mempool.space/tx/{{ r.id }}" rel="noopener nofollow" target="_blank">{{ r.id[:8] }}…{{ r.id[-6:] }}<span class="sr-only"> (opens mempool.space in a new tab)</span></a></td></tr>
+  {% endfor %}</tbody></table>
+  <p class="note">{% if d.rows|length == 25 %}The 25 largest are listed. {% endif %}Source: <a href="https://mempool.space" rel="noopener">mempool.space</a>, block contents. The list is read again as new blocks arrive.</p>
+  {% else %}<p class="empty">No transaction of {{ large }} BTC or more in these blocks.</p>{% endif %}
+  {% else %}<p class="empty">The blocks are being read. This takes a few seconds, and the list appears here by itself.</p>{% endif %}
+</section>
+<section class="sec" aria-labelledby="how-h">{{ m.head('How to read this list', 'how-h') }}
+  <div class="how">
+    <div><h3>Change counts too</h3><p>Someone who pays 5 BTC out of a 500 BTC coin sends 495 BTC back to their own wallet. The chain shows 500 BTC paid out. The sum that changed hands can be far smaller than the figure here.</p></div>
+    <div><h3>Nobody is named</h3><p>It can be a sale, a purchase, or an exchange moving its own coins from one wallet to the next. The chain does not say who sent a transaction or why, and we do not guess.</p></div>
+    <div><h3>Only mined transactions</h3><p>A transaction appears once a miner has put it in a block. For the ones still waiting, see the <a class="link" href="/live">live network page</a>.</p></div>
+  </div>
+</section>
 {% endblock %}
 {% block scripts %}
-<script>
-let btcPrice = 0;
-let whales = {{ initial_whales | tojson | safe }};
-if (whales.length > 0) {
-    updateStats();
-}
-function updateStats() {
-    const totalVol = whales.reduce((s, w) => s + w.btc, 0);
-    const largest = Math.max(...whales.map(w => w.btc));
-    document.getElementById('total-volume').textContent =
-        totalVol.toLocaleString(undefined, {maximumFractionDigits: 0}) + ' BTC';
-    document.getElementById('largest-tx').textContent =
-        largest.toLocaleString(undefined, {maximumFractionDigits: 0}) + ' BTC';
-}
-async function fetchBtcPrice() {
-    try {
-        const resp = await fetch('https://mempool.space/api/v1/prices');
-        const data = await resp.json();
-        btcPrice = data.USD || 0;
-        document.getElementById('btc-price').textContent = '$' + btcPrice.toLocaleString();
-    } catch (e) {
-        try {
-            const resp2 = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=usd');
-            const data2 = await resp2.json();
-            btcPrice = data2.bitcoin.usd;
-            document.getElementById('btc-price').textContent = '$' + btcPrice.toLocaleString();
-        } catch (e2) {
-            console.error('Price fetch error:', e2);
-        }
-    }
-}
-async function fetchWhales() {
-    try {
-        const resp = await fetch('/api/whales/live');
-        const data = await resp.json();
-        if (data.whales && data.whales.length > 0) {
-            whales = data.whales.slice(0, 3);
-            renderWhales();
-        } else {
-            showEmpty();
-        }
-        document.getElementById('last-updated').textContent =
-            'Last updated: ' + new Date().toLocaleTimeString();
-    } catch (e) {
-        console.error('Whale fetch error:', e);
-        showEmpty();
-    }
-}
-function renderWhales() {
-    const listEl = document.getElementById('whale-list');
-    const totalVol = whales.reduce((s, w) => s + w.btc, 0);
-    const largest = Math.max(...whales.map(w => w.btc));
-    document.getElementById('total-volume').textContent =
-        totalVol.toLocaleString(undefined, {maximumFractionDigits: 0}) + ' BTC';
-    document.getElementById('largest-tx').textContent =
-        largest.toLocaleString(undefined, {maximumFractionDigits: 0}) + ' BTC';
-    listEl.innerHTML = whales.map(tx => {
-        const usdValue = tx.btc_amount * (btcPrice || 67000);
-        const isMega = tx.btc_amount >= 500;
-        const timeAgo = getTimeAgo(tx.time);
-        const iconClass = isMega ? 'ic-crown' : 'ic-water';
-        const iconColor = isMega ? 'var(--caution)' : 'var(--accent)';
-        const label = isMega ? 'MEGA WHALE' : 'WHALE';
-        const labelColor = isMega ? 'var(--caution)' : 'var(--accent)';
-        let usdStr;
-        if (usdValue >= 1e9) {
-            usdStr = '$' + (usdValue / 1e9).toFixed(2) + 'B';
-        } else {
-            usdStr = '$' + (usdValue / 1e6).toFixed(2) + 'M';
-        }
-        return `
-            <div class="whale-tx ${isMega ? 'mega' : ''}" style="border-left-color: ${iconColor};">
-                <div class="tx-icon ${isMega ? 'mega' : ''}">
-                    <i class="fas ${iconClass}" style="color: ${iconColor};"></i>
-                </div>
-                <div class="tx-info">
-                    <div class="tx-amount">${tx.btc_amount.toLocaleString(undefined, {maximumFractionDigits: 2})} BTC</div>
-                    <div style="display: flex; align-items: center; gap: 8px;">
-                        <span style="background: ${labelColor}30; color: ${labelColor}; padding: 2px 8px; border-radius: 4px; font-size: 0.65rem; font-weight: 600; text-transform: uppercase;">${label}</span>
-                        <div class="tx-hash">
-                            <a href="https://mempool.space/tx/${tx.txid}" target="_blank">${tx.txid.substring(0, 16)}...</a>
-                        </div>
-                    </div>
-                </div>
-                <div class="tx-usd">${usdStr}</div>
-                <div class="tx-time" title="Block #${tx.block || '?'}">${timeAgo}</div>
-            </div>
-        `;
-    }).join('');
-}
-function showEmpty() {
-    document.getElementById('whale-list').innerHTML = `
-        <div class="empty-state">
-            <i class="ic ic-water" aria-hidden="true"></i>
-            <p>Scanning recent blocks for 100+ BTC transactions...<br>Data refreshes every 30 seconds.</p>
-        </div>
-    `;
-}
-function getTimeAgo(timestamp) {
-    let ts = timestamp;
-    if (ts && ts < 1e12) ts = ts * 1000;
-    if (!ts) return 'recent';
-    const seconds = Math.floor((Date.now() - ts) / 1000);
-    if (seconds < 0) return 'just now';
-    if (seconds < 60) return seconds + 's ago';
-    if (seconds < 3600) return Math.floor(seconds / 60) + 'm ago';
-    if (seconds < 86400) return Math.floor(seconds / 3600) + 'h ago';
-    return Math.floor(seconds / 86400) + 'd ago';
-}
-fetchBtcPrice();
-fetchWhales();
-setInterval(fetchBtcPrice, 60000);
-setInterval(fetchWhales, 30000);
-</script>
+<script type="application/json" id="pp-net">{{ pp_net|tojson }}</script>
+<script src="{{ asset_url('js/pp-net.js') }}" defer></script>
+<script src="{{ asset_url('js/pp-markets.js') }}" defer></script>
 {% endblock %}

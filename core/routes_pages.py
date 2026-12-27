@@ -257,6 +257,7 @@ def live_terminal():
 
 
 @pages_bp.route('/sovereign-money')
+@features.design('markets.sovereign_money')
 def sovereign_money():
     """The Case for Sovereign Money — purchasing power decay thesis"""
     return render_template('sovereign_money.html')
@@ -270,6 +271,7 @@ def kinetic_terminal():
     return redirect('/live')
 
 @pages_bp.route('/hud')
+@features.design('markets.outlook')
 def predictive_hud():
     """Predictive HUD - AI-powered network predictions for miners and traders"""
     return render_template('predictive_hud.html')
@@ -285,6 +287,7 @@ def offline():
     return render_template('offline.html')
 
 @pages_bp.route('/whale-watcher')
+@features.design('markets.large_transactions')
 def whale_watcher():
     """Whale Watcher - Live ticker for large BTC transactions"""
     import requests
@@ -751,6 +754,7 @@ def operator_costs():
     return render_template('operator_costs.html')
 
 @pages_bp.route('/solo-slayers')
+@features.design('markets.solo')
 def solo_slayers():
     """Solo Miner Tracker - Celebrates independent miners who find blocks"""
     import importlib.util
@@ -867,6 +871,7 @@ def dossier_classic():
     return render_template('dossier_classic.html', manifest=manifest)
 
 @pages_bp.route('/mining-risk')
+@features.design('markets.mining_risk')
 def mining_risk():
     """Mining Risk by Geography — risk factor by deployment location with real-time metrics"""
     return render_template('mining_risk.html')
@@ -1908,6 +1913,7 @@ def test_generate_article():
         return jsonify({'success': False, 'error': str(e)})
 
 @pages_bp.route('/sentiment')
+@features.design('markets.sentiment')
 def sentiment_dashboard():
     """Public sentiment dashboard — real-time article classification + narrative intelligence."""
     import json as _json
@@ -2949,6 +2955,7 @@ def operative_profile(slug):
     return render_template('operative_profile.html', operative=user)
 
 @pages_bp.route('/wall')
+@features.design('markets.wall')
 def bitcoin_wall():
     """Bitcoin Intelligence Wall — ambient display."""
     return render_template('bitcoin_wall.html')
@@ -2959,6 +2966,7 @@ def btc_charts_redirect():
     return redirect(url_for('pages.charts'), code=301)
 
 @pages_bp.route("/charts")
+@features.design('markets.charts')
 def charts():
     """Bitcoin Charts Intelligence Hub."""
     from routes_api import (_fetch_btc_price, _fetch_block_height,
@@ -3021,6 +3029,7 @@ def events_page():
     return render_template('events.html')
 
 @pages_bp.route("/charts/embed/<chart_id>")
+@features.design('markets.charts_embed')
 def charts_embed(chart_id):
     """Minimal embeddable chart page."""
     allowed = {"price", "hashrate", "mempool", "pools", "fear-greed"}
@@ -3086,6 +3095,7 @@ def _send_price_alert_email(alert, current_price):
         logging.warning("Price alert email send error: %s", e)
 
 @pages_bp.route('/mining')
+@features.design('markets.mining')
 def mining_hub():
     """Bitcoin Mining Intelligence Hub — live hashrate, ASIC calculator, pool distribution."""
     return render_template('mining_hub.html')
@@ -3304,6 +3314,7 @@ def schiff_bot():
     return render_template('schiff_bot.html', score=score, history=history, statements=statements)
 
 @pages_bp.route('/nodes')
+@features.design('markets.nodes')
 def nodes_page():
     """Bitcoin network node count monitor page."""
     try:

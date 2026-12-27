@@ -1,225 +1,41 @@
-{% extends "_legacy.html" %}
-{% block theme_scope %} data-theme="dark"{% endblock %}
-{% block icons %}{{ icon_css('microchip') }}{% endblock %}
-{% block title %}Mining Intel | Protocol Pulse{% endblock %}
-{% block extra_css %}
-<style>
-:where(.legacy) .mining-risk-page{min-height:100vh;background:var(--pp-bg-primary);padding:100px 24px 60px;font-family:var(--font)}
-:where(.legacy) .mining-risk-page.pp-page{color:var(--pp-text-primary)}
-:where(.legacy) .mr-container{max-width:1100px;margin:0 auto}
-:where(.legacy) .mr-hero{text-align:center;margin-bottom:2.5rem}
-:where(.legacy) .mr-hero-badge{display:inline-block;font-family:var(--font);font-size:0.7rem;font-weight:600;color:var(--accent);letter-spacing:.1em;text-transform:uppercase;margin-bottom:0.75rem}
-:where(.legacy) .mr-hero h1{font-family:var(--font);font-size:clamp(1.75rem, 4vw, 2.5rem);font-weight:700;color:var(--pp-text-primary);margin-bottom:0.5rem}
-:where(.legacy) .mr-hero p{font-size:1rem;color:var(--text-3);max-width:560px;margin:0 auto;line-height:1.6}
-:where(.legacy) .mr-live-strip{display:flex;flex-wrap:wrap;gap:1.5rem;align-items:center;justify-content:center;padding:1.25rem 1.5rem;background:var(--pp-bg-card);border:1px solid var(--pp-border-subtle);border-radius:16px;margin-bottom:2rem}
-:where(.legacy) .mr-live-dot{width:8px;height:8px;background:var(--pp-success);border-radius:50%}
-:where(.legacy) .mr-metric{text-align:center}
-:where(.legacy) .mr-metric-label{font-size:0.7rem;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-3);margin-bottom:0.25rem}
-:where(.legacy) .mr-metric-value{font-family:var(--mono);font-size:1.25rem;font-weight:700;color:var(--pp-text-primary)}
-:where(.legacy) .mr-metric-value.orange{color:var(--accent)}
-:where(.legacy) .mr-metric-value.blue{color:var(--text-2)}
-:where(.legacy) .mr-metric-value.purple{color:var(--pp-nostr)}
-:where(.legacy) .mr-metric-updated{font-size:0.7rem;color:var(--text-3);margin-top:0.5rem}
-:where(.legacy) .mr-section-title{font-family:var(--font);font-size:1.15rem;font-weight:700;color:var(--pp-text-primary);margin-bottom:1rem;display:flex;align-items:center;gap:0.5rem}
-:where(.legacy) .mr-section-title::before{content:'';width:4px;height:22px;background:var(--button);border-radius:2px;color:var(--on-accent)}
-:where(.legacy) .mr-chart-wrap{background:var(--pp-bg-card);border:1px solid var(--pp-border-subtle);border-radius:16px;padding:1.5rem;margin-bottom:2rem;min-height:380px}
-:where(.legacy) .mr-legend{display:flex;flex-wrap:wrap;gap:1rem;margin-bottom:1rem;font-size:0.75rem;color:var(--text-3)}
-:where(.legacy) .mr-legend span{display:flex;align-items:center;gap:0.4rem}
-:where(.legacy) .mr-legend i{width:12px;height:4px;border-radius:2px;display:inline-block}
-:where(.legacy) .mr-table-wrap{overflow-x:auto;background:var(--pp-bg-card);border:1px solid var(--pp-border-subtle);border-radius:16px}
-:where(.legacy) .mr-table{width:100%;border-collapse:collapse;font-size:0.9rem}
-:where(.legacy) .mr-table th{text-align:left;padding:12px 16px;font-family:var(--font);font-weight:600;color:var(--text-3);font-size:0.7rem;text-transform:uppercase;letter-spacing:0.06em;border-bottom:1px solid var(--pp-border-subtle)}
-:where(.legacy) .mr-table td{padding:14px 16px;border-bottom:1px solid var(--pp-border-subtle);color:var(--text-2)}
-:where(.legacy) .mr-table tr:last-child td{border-bottom:none}
-:where(.legacy) .mr-table tr:hover td{background:var(--pp-bg-elevated)}
-:where(.legacy) .mr-table .name{font-weight:600;color:var(--pp-text-primary)}
-:where(.legacy) .mr-table .code{font-family:var(--mono);font-size:0.8rem;color:var(--text-3)}
-:where(.legacy) .mr-table .num{font-family:var(--mono);text-align:right}
-:where(.legacy) .mr-badge{display:inline-block;padding:4px 10px;border-radius:9999px;font-size:0.7rem;font-weight:600}
-:where(.legacy) .mr-badge.vhigh{background:rgb(var(--c-negative) / .14);color:var(--negative)}
-:where(.legacy) .mr-badge.high{background:rgb(var(--c-mark) / .14);color:var(--accent)}
-:where(.legacy) .mr-badge.med{background:rgb(var(--c-caution) / .14);color:var(--caution)}
-:where(.legacy) .mr-badge.low{background:rgb(var(--c-live) / .14);color:var(--live-text)}
-:where(.legacy) .mr-badge.vlow{background:rgb(var(--c-live) / .14);color:var(--live-text)}
-:where(.legacy) .mr-note{font-size:0.8rem;color:var(--text-3);max-width:280px;line-height:1.4}
-:where(.legacy) .mr-footer{margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid var(--pp-border-subtle);font-size:0.8rem;color:var(--text-3);text-align:center}
-</style>
-{% endblock %}
+{% extends '_shell.html' %}
+{% import '_macros.html' as m with context %}
+{% block title %}Where to mine bitcoin: risks by place | Protocol Pulse{% endblock %}
+{% block meta_description %}Eighteen places compared for bitcoin mining on politics and law, cost and money, and power and operations. Our own scores, with their date and the method.{% endblock %}
+{% macro cell(n, label='') %}<td{% if label %} data-l="{{ label }}"{% endif %}><span class="n">{{ n }}</span><div class="bar" aria-hidden="true"><i style="width:{{ n }}%"></i></div></td>{% endmacro %}
+{% block head %}<style>
+.dated{border-left:3px solid var(--caution)}
+.dated b{color:var(--text);font-weight:600}
+.dated p{font:400 15.5px/1.6 var(--font);color:var(--text-2);max-width:84ch}
+.rk{width:100%;border-collapse:collapse;font:500 14px/1.45 var(--font);color:var(--text-2)}
+.rk th{font:600 12px/1.3 var(--font);color:var(--text-3);text-align:left;padding:0 18px 10px 0;vertical-align:bottom}
+.rk td,.rk tbody th{border-top:1px solid var(--line);padding:14px 18px 14px 0;vertical-align:top}
+.rk tbody th{font:600 16px/1.35 var(--font);color:var(--text);min-width:150px}
+.rk tbody th span{display:block;font:500 12.5px/1.4 var(--font);color:var(--text-3);margin-top:2px}
+.rk .n{font:600 16px/1.3 var(--mono);color:var(--text);font-variant-numeric:tabular-nums}
+.rk .all .n{font-size:20px}.rk .all em{font:500 13.5px/1.3 var(--font);color:var(--text-2);margin-left:10px}
+.rk .bar{margin:9px 0 0}.rk .bar i{background:var(--data-line)}.rk .all .bar i{background:var(--mark)}
+.rk td{width:19%}.rk .all{width:25%}
+.way{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.way h3{font:600 17px/1.3 var(--display)}.way p{font:400 15px/1.6 var(--font);color:var(--text-2);margin-top:8px}
+@media(max-width:900px){.way{grid-template-columns:1fr;gap:20px}.way p{font-size:16px}
+.rk thead{display:none}.rk tr{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 12px;border-top:1px solid var(--line);padding:16px 0}.rk td,.rk tbody th{border:0;padding:0;min-width:0;width:auto}.rk tbody th,.rk .all{grid-column:1/-1;width:auto}
+.rk td[data-l]::before{content:attr(data-l);display:block;font:500 12px/1.35 var(--font);color:var(--text-3);margin-bottom:3px}}
+</style>{% endblock %}
 {% block content %}
-<div class="mining-risk-page pp-page">
-    <div class="mr-container">
-        <header class="mr-hero">
-            <span class="mr-hero-badge"><i class="ic ic-microchip" aria-hidden="true"></i> Mining Intel</span>
-            <h1>Mining Intel</h1>
-            <p>Live hashrate and difficulty plus risk by geography for deploying Bitcoin mining. Composite risk scores (regulatory, energy cost, stability) to compare jurisdictions.</p>
-        </header>
-        <div class="mr-live-strip" id="mrLiveStrip">
-            <div class="mr-metric">
-                <span class="mr-live-dot"></span>
-                <span style="font-size:0.7rem;color:var(--text-3);margin-left:6px">LIVE</span>
-            </div>
-            <div class="mr-metric">
-                <div class="mr-metric-label">Hashrate</div>
-                <div class="mr-metric-value orange" id="mrHashrate">— EH/s</div>
-            </div>
-            <div class="mr-metric">
-                <div class="mr-metric-label">Difficulty</div>
-                <div class="mr-metric-value blue" id="mrDifficulty">— T</div>
-            </div>
-            <div class="mr-metric">
-                <div class="mr-metric-label">Retarget progress</div>
-                <div class="mr-metric-value purple" id="mrProgress">—%</div>
-            </div>
-            <div class="mr-metric-updated" id="mrUpdated">Updating…</div>
-        </div>
-        <h2 class="mr-section-title">Composite risk by jurisdiction</h2>
-        <div class="mr-legend">
-            <span><i style="background:var(--live)"></i> Very low</span>
-            <span><i style="background:var(--live)"></i> Low</span>
-            <span><i style="background:var(--caution)"></i> Medium</span>
-            <span><i style="background:var(--button)"></i> High</span>
-            <span><i style="background:var(--negative)"></i> Very high</span>
-        </div>
-        <div class="mr-chart-wrap">
-            <canvas id="mrChart" width="800" height="340"></canvas>
-        </div>
-        <h2 class="mr-section-title">Risk breakdown by region</h2>
-        <div class="mr-table-wrap">
-            <table class="mr-table" id="mrTable">
-                <thead>
-                    <tr>
-                        <th>Location</th>
-                        <th class="num">Regulatory</th>
-                        <th class="num">Energy cost</th>
-                        <th class="num">Stability</th>
-                        <th class="num">Composite</th>
-                        <th>Label</th>
-                        <th>Note</th>
-                    </tr>
-                </thead>
-                <tbody id="mrTableBody">
-                    <tr><td colspan="7" style="text-align:center;color:var(--text-3)">Loading…</td></tr>
-                </tbody>
-            </table>
-        </div>
-        <p class="mr-footer">
-            Risk scores are indicative (0–100). Composite = 40% regulatory + 30% energy cost + 30% stability. Network metrics from mempool.space. Not financial or legal advice.
-        </p>
-    </div>
-</div>
-<script src="{{ asset_url('vendor/chart.umd.min.js') }}"></script>
-<script>
-(function() {
-    let mrChart = null;
-    function riskColor(score) {
-        if (score >= 70) return '#F8665E';
-        if (score >= 55) return '#F7931A';
-        if (score >= 40) return '#F8C15C';
-        if (score >= 25) return '#67D8A0';
-        return '#67D8A0';
-    }
-    function badgeClass(score) {
-        if (score >= 70) return 'vhigh';
-        if (score >= 55) return 'high';
-        if (score >= 40) return 'med';
-        if (score >= 25) return 'low';
-        return 'vlow';
-    }
-    function updateMetrics(network) {
-        if (!network) return;
-        var el = document.getElementById('mrHashrate');
-        if (el) el.textContent = (network.hashrate_eh || 0) + ' EH/s';
-        el = document.getElementById('mrDifficulty');
-        if (el) el.textContent = (network.difficulty ? (network.difficulty / 1e12).toFixed(2) : '—') + ' T';
-        el = document.getElementById('mrProgress');
-        if (el) el.textContent = (network.difficulty_progress_percent != null ? network.difficulty_progress_percent : '—') + '%';
-        el = document.getElementById('mrUpdated');
-        if (el && network.updated_at) {
-            var d = new Date(network.updated_at);
-            el.textContent = 'Updated ' + d.toLocaleTimeString();
-        }
-    }
-    function drawChart(regions) {
-        var ctx = document.getElementById('mrChart');
-        if (!ctx || !regions || regions.length === 0) return;
-        var labels = regions.map(function(r) { return r.name; });
-        var data = regions.map(function(r) { return r.composite_risk; });
-        var colors = data.map(riskColor);
-        if (mrChart) mrChart.destroy();
-        mrChart = new Chart(ctx, {
-            type: 'bar',
-            data: {
-                labels: labels,
-                datasets: [{
-                    label: 'Composite risk (0–100)',
-                    data: data,
-                    backgroundColor: colors,
-                    borderColor: colors.map(function(c) { return c; }),
-                    borderWidth: 1,
-                }]
-            },
-            options: {
-                indexAxis: 'y',
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: {
-                    legend: { display: false },
-                    tooltip: {
-                        callbacks: {
-                            label: function(ctx) { return 'Risk: ' + ctx.raw + ' (higher = riskier)'; }
-                        }
-                    }
-                },
-                scales: {
-                    x: {
-                        min: 0,
-                        max: 100,
-                        grid: { color: '#8A9A91' },
-                        ticks: { color: '#8A9A91', font: { size: 11 } }
-                    },
-                    y: {
-                        grid: { display: false },
-                        ticks: { color: '#A4B8AD', font: { size: 11 } }
-                    }
-                }
-            }
-        });
-    }
-    function fillTable(regions) {
-        var tbody = document.getElementById('mrTableBody');
-        if (!tbody) return;
-        if (!regions || regions.length === 0) {
-            tbody.innerHTML = '<tr><td colspan="7" style="text-align: center; color: #8A9A91;">No data</td></tr>';
-            return;
-        }
-        tbody.innerHTML = regions.map(function(r) {
-            return '<tr>' +
-                '<td><span class="name">' + (r.name || '').replace(/</g,'&lt;') + '</span><br><span class="code">' + (r.code || '') + '</span></td>' +
-                '<td class="num">' + (r.regulatory_risk != null ? r.regulatory_risk : '—') + '</td>' +
-                '<td class="num">' + (r.energy_cost_risk != null ? r.energy_cost_risk : '—') + '</td>' +
-                '<td class="num">' + (r.stability_risk != null ? r.stability_risk : '—') + '</td>' +
-                '<td class="num"><strong>' + (r.composite_risk != null ? r.composite_risk : '—') + '</strong></td>' +
-                '<td><span class="mr-badge ' + badgeClass(r.composite_risk || 0) + '">' + (r.risk_label || '—') + '</span></td>' +
-                '<td><span class="mr-note">' + (r.note || '—').replace(/</g,'&lt;') + '</span></td>' +
-                '</tr>';
-        }).join('');
-    }
-    function fetchData() {
-        fetch('/api/mining-risk')
-            .then(function(r) { return r.json(); })
-            .then(function(res) {
-                var regions = res.regions || [];
-                var network = res.network || {};
-                updateMetrics(network);
-                drawChart(regions);
-                fillTable(regions);
-            })
-            .catch(function() {
-                document.getElementById('mrTableBody').innerHTML = '<tr><td colspan="7" style="text-align: center; color: var(--pp-accent);">Failed to load. Retry in a moment.</td></tr>';
-            });
-    }
-    fetchData();
-    setInterval(fetchData, 30000);
-})();
-</script>
+<header class="phead"><h1 class="ph1">Where to mine: risks by place</h1><p class="lede">{{ places|length }} places compared on politics and law, cost and money, and power and operations. A higher score means more risk.</p></header>
+<div class="card dated"><p><b>These are our own judgements, written down on {{ dated }}.</b> They are not live data and have not been updated since. Laws, power prices and grids have changed in the meantime, so check the current rules of a place before you act on its score.</p></div>
+<section class="sec" aria-labelledby="rk-h">{{ m.head('Highest risk first', 'rk-h') }}
+<table class="rk"><thead><tr><th scope="col">Place</th><th scope="col">Overall risk, 0 to 100</th><th scope="col">Politics and law</th><th scope="col">Cost and money</th><th scope="col">Power and operations</th></tr></thead><tbody>
+{% for p in places %}<tr><th scope="row">{{ p.name }}<span>{{ p.region }}</span></th><td class="all"><span class="n">{{ p.composite_risk }}</span><em>{{ p.risk_label|lower }}</em><div class="bar" aria-hidden="true"><i style="width:{{ p.composite_risk }}%"></i></div></td>{{ cell(p.regulatory_risk, 'Politics, law') }}{{ cell(p.energy_cost_risk, 'Cost, money') }}{{ cell(p.stability_risk, 'Power, work') }}</tr>
+{% endfor %}</tbody></table></section>
+<section class="sec" aria-labelledby="way-h">{{ m.head('How the score is made', 'way-h') }}
+  <div class="way">
+    <div><h3>Politics and law, {{ weights[0] }}%</h3><p>The stance of the regulator, the risk of seizure, how stable policy is and how clear the law is.</p></div>
+    <div><h3>Cost and money, {{ weights[1] }}%</h3><p>The price of electricity, the stability of the currency, taxes, and whether a miner can get a bank account.</p></div>
+    <div><h3>Power and operations, {{ weights[2] }}%</h3><p>The reliability of the grid, the climate, infrastructure, staff, and energy that would otherwise go to waste.</p></div>
+  </div>
+  <p class="note">Each point gets 0 to 100, where 100 is best. The average of a group is turned round, so that a high number means risk, and the three groups are added with the weights above. Under 25 is very low, 25 to 39 low, 40 to 54 medium, 55 to 69 high, 70 and more very high.</p>
+  <p><a class="more" href="/mining">What a machine earns today {{ m.icon('arrow', 'svg-i--s') }}</a></p>
+</section>
 {% endblock %}

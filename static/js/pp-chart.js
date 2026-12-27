@@ -1,19 +1,27 @@
 /* Line charts (design_f). SVG drawn from JSON in the page; colours come from the theme's variables, so a theme change needs no redraw.
    <figure class="ch" data-chart="ID"><div class="ch__plot" tabindex="0" role="img" aria-label="what the chart shows"></div></figure>
-   <script type="application/json" id="ID">{"x":"date|day","y":"usd|times","log":false,"area":true,"right":0,
+   <script type="application/json" id="ID">{"x":"date|day","y":"usd|times|num","unit":"","dec":0,"log":false,"area":true,"right":0,
      "series":[{"name":"Price","hue":"mark|data","end":"","p":[[x,y],...]}],"refs":[{"y":1,"label":"..."}]}</script>
-   Optional buttons for the time range: <div data-ranges="ID"><button data-days="90" aria-pressed="true">, data-log for a log scale.
-   x is days since 1970 (date) or a plain count (day). A readout follows the pointer, a finger or the arrow keys; every chart
-   also has a table beside it, so nothing is only in the readout. */
+   x is days since 1970 (date; a fraction is an hour) or a plain count (day). Also: "lo" and "hi" fix the scale; "gap" is the number of
+   days without a value after which the line breaks; "live":"price" adds a last point that follows the live price.
+   Optional: <div data-ranges="ID"><button data-days="90" aria-pressed="true">, data-log for a log scale, and [data-stats="ID"] with
+   [data-s="chg|high|low|since|highat|lowat"], the figures of the chosen range. A readout follows the pointer, a finger or the arrow
+   keys; every chart also has a table beside it, so nothing is only in the readout. PP.charts() draws charts added later. */
 (function () {
   'use strict';
-  var P = window.PP, NS = 'http://www.w3.org/2000/svg', H = {top: 14, bottom: 24};
-  var fD = new Intl.DateTimeFormat('en-US', {timeZone: 'UTC', month: 'short', day: 'numeric', year: 'numeric'});
-  var fM = new Intl.DateTimeFormat('en-US', {timeZone: 'UTC', month: 'short'});
+  var P = window.PP, q = P.q, qa = P.qa, NS = 'http://www.w3.org/2000/svg', TOP = 14, BOTTOM = 24, DAY = 864e5;
+  function dtf(o) { o.timeZone = 'UTC'; return new Intl.DateTimeFormat('en-US', o); }
+  var fFull = dtf({month: 'short', day: 'numeric', year: 'numeric'}), fMonth = dtf({month: 'short'}), fDay = dtf({month: 'short', day: 'numeric'});
   function el(n, a, t) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (t != null) e.textContent = t; return e; }
+  function num(v, dec) { return v.toLocaleString('en-US', {minimumFractionDigits: dec || 0, maximumFractionDigits: dec || 0}); }
   function money(v) { return v < 100 ? '$' + v.toFixed(2) : P.fmt.usd(v); }
-  function short(v) { return v >= 1e6 ? '$' + +(v / 1e6).toFixed(1) + 'M' : v >= 1e4 ? '$' + +(v / 1e3).toFixed(1) + 'K' : v >= 1 ? '$' + P.fmt.int(v) : '$' + v; }
-  function times(v) { return (v >= 100 ? v.toFixed(0) : v >= 10 ? v.toFixed(1) : v.toFixed(2)) + '\u00d7'; }
+  function brief(v) { return v >= 1e6 ? +(v / 1e6).toFixed(1) + 'M' : v >= 1e4 ? +(v / 1e3).toFixed(1) + 'K' : v >= 1e3 ? num(v) : String(+v.toPrecision(3)); }
+  function units(d) {
+    var u = d.unit ? ' ' + d.unit : '';
+    if (d.y === 'usd') return [money, function (v) { return '$' + brief(v); }];
+    if (d.y === 'num') return [function (v) { return num(v, d.dec) + u; }, function (v) { return (v < 1e5 ? num(v, v % 1 ? 1 : 0) : brief(v)) + u; }];
+    return [function (v) { return (v >= 100 ? v.toFixed(0) : v >= 10 ? v.toFixed(1) : v.toFixed(2)) + '\u00d7'; }, function (v) { return +v.toPrecision(3) + '\u00d7'; }];
+  }
   function ticks(lo, hi, log, n) {
     var out = [], s, v, m, k;
     if (log) {
@@ -25,75 +33,99 @@
     for (v = Math.ceil(lo / s) * s; v <= hi + s * 1e-6; v += s) out.push(+v.toPrecision(6));
     return out;
   }
-  /* month starts between two days, every `step` months; a January carries its year */
+  function step(list, span, room) { return list.filter(function (s) { return span / s <= room; })[0] || list[list.length - 1]; }
   function dateTicks(a, b, room) {
-    var steps = [1, 2, 3, 6, 12, 24, 48], months = (b - a) / 30.44, i = 0, out = [], d = new Date(a * 864e5), y, m, t, step;
-    while (i < steps.length - 1 && months / steps[i] > room) i++;
-    step = steps[i]; y = d.getUTCFullYear(); m = Math.ceil((d.getUTCMonth() + (d.getUTCDate() > 1 ? 1 : 0)) / Math.min(step, 12)) * Math.min(step, 12);
-    for (; ; m += step) { t = Date.UTC(y, m, 1) / 864e5; if (t > b) return out; var x = new Date(t * 864e5); if (step < 24 || !(x.getUTCFullYear() % (step / 12))) out.push([t, step >= 12 || !x.getUTCMonth() ? String(x.getUTCFullYear()) : fM.format(x)]); if (step >= 24 && x.getUTCFullYear() % (step / 12)) m += 12 - step; }
+    var out = [], span = b - a, s, t, y, m, last;
+    if (span <= 3) { /* hours, on the ET clock; midnight carries the date */
+      s = step([1, 3, 6, 12], span * 24, room);
+      for (t = Math.ceil(a * 24); t <= b * 24; t++) { var ms = t * 36e5, h = parseInt(P.etTime(ms), 10); if (h % s === 0) out.push([t / 24, h ? P.etTime(ms).slice(0, 5) : P.etDate(ms)]); }
+      return out;
+    }
+    if (span <= 100) { s = step([1, 2, 3, 5, 7, 14, 21], span, room); for (t = Math.floor(b); t >= a; t -= s) out.push([t, fDay.format(new Date(t * DAY))]); return out; }
+    s = step([1, 2, 3, 6, 12, 24, 48, 120, 240], span / 30.44, room); last = new Date(b * DAY); y = last.getUTCFullYear(); m = last.getUTCMonth();
+    m = (y * 12 + m) - (y * 12 + m) % s;
+    for (t = Date.UTC(0, m, 1) / DAY; ; m -= s) { var d = new Date(Date.UTC(2000, 0, 1)); d.setUTCFullYear(Math.floor(m / 12), m % 12, 1); t = d / DAY; if (t < a) return out; out.push([t, s >= 12 || m % 12 === 0 ? String(Math.floor(m / 12)) : fMonth.format(d)]); }
   }
-  function setup(fig) {
-    var src = document.getElementById(fig.getAttribute('data-chart')), plot = P.q('.ch__plot', fig), d; if (!src || !plot) return;
-    try { d = JSON.parse(src.textContent); } catch (e) { return; }
-    var yText = d.y === 'usd' ? money : times, yTick = d.y === 'usd' ? short : function (v) { return +v.toPrecision(3) + '\u00d7'; }, xText = d.x === 'date' ? function (x) { return fD.format(new Date(x * 864e5)); } : function (x) { return 'Day ' + P.fmt.int(x); };
-    var view = {days: 0, log: !!d.log}, s, X, Y, at = -1, tip, live, dots, hair;
-    tip = document.createElement('div'); tip.className = 'ch__tip'; tip.hidden = true; fig.appendChild(tip);
-    live = document.createElement('p'); live.className = 'sr-only'; live.setAttribute('aria-live', 'polite'); fig.appendChild(live);
 
+  function chart(fig) {
+    var id = fig.getAttribute('data-chart'), src = document.getElementById(id), plot = q('.ch__plot', fig), d; if (!src || !plot || plot.firstChild) return;
+    try { d = JSON.parse(src.textContent); } catch (e) { return; }
+    var fmt = units(d), view = {days: d.days || 0, log: !!d.log}, box = q('[data-stats="' + id + '"]'), s, X, Y, at = -1, tip, said, dots, hair;
+    tip = document.createElement('div'); tip.className = 'ch__tip'; tip.hidden = true; fig.appendChild(tip);
+    said = document.createElement('p'); said.className = 'sr-only'; said.setAttribute('aria-live', 'polite'); fig.appendChild(said);
+    function when(x, close) { return d.x !== 'date' ? 'Day ' + num(x) : close ? P.etDate(x * DAY) + ', ' + P.etTime(x * DAY) : fFull.format(new Date(x * DAY)); }
+    function end() { return Math.max.apply(null, d.series.map(function (r) { return r.p[r.p.length - 1][0]; })); }
+    function cut(p) { var from = view.days ? end() - view.days : -Infinity; return p.filter(function (v) { return v[0] >= from; }); }
+    function thin(p, w) { /* at most one point for each pixel and a half; the live price, over more than a month, one a day */
+      var a = p[0][0], day = d.live && !(view.days && view.days <= 31), out = [], b = -1, wide = Math.max(p.length < w / 1.5 ? 0 : (p[p.length - 1][0] - a) / (w / 1.5), day ? 1 : 0);
+      if (!wide) return p;
+      p.forEach(function (v) { var c = Math.floor((v[0] - a) / wide); if (c === b) out[out.length - 1] = v; else out.push(v); b = c; }); return out;
+    }
+    function stats() {
+      if (!box) return; var p = cut(d.series[0].p), a = p[0], z = p[p.length - 1], hi = a, lo = a, out;
+      p.forEach(function (v) { if (v[1] > hi[1]) hi = v; if (v[1] < lo[1]) lo = v; }); var times = z[1] / a[1], close = view.days && view.days <= 31;
+      out = {chg: times > 20 ? num(times) + '\u00d7' : P.fmt.arrow((times - 1) * 100), high: fmt[0](hi[1]), low: fmt[0](lo[1]), since: when(a[0], close), highat: when(hi[0], close), lowat: when(lo[0], close)};
+      Object.keys(out).forEach(function (k) { qa('[data-s="' + k + '"]', box).forEach(function (e) { e.textContent = out[k]; }); });
+    }
     function draw() {
-      var w = plot.clientWidth, h = plot.clientHeight, right = (d.right || 6), svg = el('svg', {viewBox: '0 0 ' + w + ' ' + h, 'aria-hidden': 'true'}), lo = Infinity, hi = -Infinity, x0 = Infinity, x1 = -Infinity;
-      if (!w || !h) return; hide();
-      d.series.forEach(function (r) { x1 = Math.max(x1, r.p[r.p.length - 1][0]); });
-      s = d.series.map(function (r) { return {name: r.name, hue: r.hue, end: r.end, p: view.days ? r.p.filter(function (q) { return q[0] >= x1 - view.days; }) : r.p}; });
-      s.forEach(function (r) { r.p.forEach(function (q) { x0 = Math.min(x0, q[0]); lo = Math.min(lo, q[1]); hi = Math.max(hi, q[1]); }); });
-      (d.refs || []).forEach(function (r) { lo = Math.min(lo, r.y); hi = Math.max(hi, r.y); });
-      var pad = view.log ? Math.pow(hi / lo, .06) : (hi - lo) * .08; if (view.log) { lo /= pad; hi *= pad; } else { lo = Math.max(0, lo - pad); hi += pad; }
-      var top = H.top, bot = h - H.bottom, lg = Math.log;
-      X = function (x) { return (x - x0) / (x1 - x0 || 1) * (w - right); };
-      Y = function (v) { return bot - (view.log ? lg(v / lo) / lg(hi / lo) : (v - lo) / (hi - lo)) * (bot - top); };
-      ticks(lo, hi, view.log, 4).forEach(function (v) { var y = Y(v); if (y < top + 8 || (d.refs || []).some(function (r) { return r.y === v; })) return; svg.appendChild(el('line', {'class': 'grid', x1: 0, x2: w - right, y1: y, y2: y})); svg.appendChild(el('text', {'class': 'tick', x: 0, y: y - 5}, yTick(v))); });
-      var room = Math.max(3, Math.floor((w - right) / 74)), xt;
-      if (d.x === 'date') xt = dateTicks(x0, x1, room); else xt = ticks(x0, x1, false, Math.min(room, 6)).map(function (v) { return [v, v ? P.fmt.int(v) : 'Day 0']; });
-      xt.forEach(function (t) { var x = X(t[0]), a = x < 16 ? 'start' : x > w - right - 16 ? 'end' : 'middle'; svg.appendChild(el('text', {'class': 'tick', x: x, y: h - 6, 'text-anchor': a}, t[1])); });
-      (d.refs || []).forEach(function (r) { var y = Y(r.y); svg.appendChild(el('line', {'class': 'ref', x1: 0, x2: w - right, y1: y, y2: y})); svg.appendChild(el('text', {'class': 'tick', x: w - right, y: y + 14, 'text-anchor': 'end'}, r.label)); });
+      var w = plot.clientWidth, h = plot.clientHeight, right = d.right || 6, svg = el('svg', {viewBox: '0 0 ' + w + ' ' + h, 'aria-hidden': 'true'}), lo = Infinity, hi = -Infinity, x0 = Infinity, x1 = end(), lg = Math.log;
+      if (!w || !h) return; hide(); stats();
+      s = d.series.map(function (r) { return {name: r.name, hue: r.hue, end: r.end, p: thin(cut(r.p), w)}; });
+      s.forEach(function (r) { r.p.forEach(function (v) { x0 = Math.min(x0, v[0]); lo = Math.min(lo, v[1]); hi = Math.max(hi, v[1]); }); });
+      if (d.hi != null) { lo = d.lo; hi = d.hi; } else {
+        (d.refs || []).forEach(function (r) { lo = Math.min(lo, r.y); hi = Math.max(hi, r.y); });
+        var pad = view.log ? Math.pow(hi / lo, .06) : (hi - lo) * .08 || 1; if (view.log) { lo /= pad; hi *= pad; } else { lo = Math.max(0, lo - pad); hi += pad; }
+      }
+      var bot = h - BOTTOM, wide = w - right, room = Math.max(3, Math.floor(wide / 74)), xt;
+      X = function (x) { return (x - x0) / (x1 - x0 || 1) * wide; };
+      Y = function (v) { return bot - (view.log ? lg(v / lo) / lg(hi / lo) : (v - lo) / (hi - lo)) * (bot - TOP); };
+      var names = []; /* drawn after the lines, so that a line never crosses a figure */
+      ticks(lo, hi, view.log, 4).forEach(function (v) { var y = Y(v); if (y < TOP + 8 && d.hi == null || (d.refs || []).some(function (r) { return r.y === v; })) return; svg.appendChild(el('line', {'class': 'grid', x1: 0, x2: wide, y1: y, y2: y})); if (v || d.y !== 'num') names.push(el('text', {'class': 'tick', x: 0, y: y - 5}, fmt[1](v))); });
+      xt = d.x === 'date' ? dateTicks(x0, x1, room) : ticks(x0, x1, false, Math.min(room, 6)).map(function (v) { return [v, v ? num(v) : 'Day 0']; });
+      xt.forEach(function (t) { var x = X(t[0]); svg.appendChild(el('text', {'class': 'tick', x: x, y: h - 6, 'text-anchor': x < 18 ? 'start' : x > wide - 18 ? 'end' : 'middle'}, t[1])); });
+      (d.refs || []).forEach(function (r) { var y = Y(r.y); svg.appendChild(el('line', {'class': 'ref', x1: 0, x2: wide, y1: y, y2: y})); names.push(el('text', {'class': 'tick', x: wide, y: y - 6, 'text-anchor': 'end'}, r.label)); });
       s.forEach(function (r) {
-        if (r.p.length < 2) return; var path = 'M' + r.p.map(function (q) { return X(q[0]).toFixed(1) + ' ' + Y(q[1]).toFixed(1); }).join('L'), z = r.p[r.p.length - 1];
+        if (r.p.length < 2) return; var path = r.p.map(function (v, i) { return (i && !(d.gap && v[0] - r.p[i - 1][0] > d.gap) ? 'L' : 'M') + X(v[0]).toFixed(1) + ' ' + Y(v[1]).toFixed(1); }).join(''), z = r.p[r.p.length - 1];
         if (d.area) svg.appendChild(el('path', {'class': 'area', d: path + 'V' + bot + 'H' + X(r.p[0][0]).toFixed(1) + 'Z'}));
-        svg.appendChild(el('path', {'class': 'l l--' + r.hue, d: path}));
-        svg.appendChild(el('circle', {'class': 'dot l--' + r.hue, cx: X(z[0]), cy: Y(z[1]), r: 4}));
+        svg.appendChild(el('path', {'class': 'l l--' + r.hue, d: path})); svg.appendChild(el('circle', {'class': 'dot l--' + r.hue, cx: X(z[0]), cy: Y(z[1]), r: 4}));
         if (r.end) svg.appendChild(el('text', {'class': 'endl', x: X(z[0]) + 9, y: Y(z[1]) + 4}, r.end));
       });
-      hair = el('line', {'class': 'hair', y1: top, y2: bot, x1: 0, x2: 0, visibility: 'hidden'}); svg.appendChild(hair);
+      names.forEach(function (t) { svg.appendChild(t); });
+      hair = el('line', {'class': 'hair', y1: TOP, y2: bot, x1: 0, x2: 0, visibility: 'hidden'}); svg.appendChild(hair);
       dots = s.map(function (r) { var c = el('circle', {'class': 'dot l--' + r.hue, r: 4.5, visibility: 'hidden'}); svg.appendChild(c); return c; });
       plot.replaceChildren(svg);
     }
     function long() { return s.reduce(function (a, r) { return r.p.length > a.p.length ? r : a; }, s[0]).p; }
     function nearest(p, x) { var a = 0, b = p.length - 1, m; while (b - a > 1) { m = a + b >> 1; if (p[m][0] < x) a = m; else b = m; } return x - p[a][0] < p[b][0] - x ? a : b; }
     function show(i, speak) {
-      var p = long(); at = Math.max(0, Math.min(p.length - 1, i)); var x = p[at][0], px = X(x), rows = [], said = [xText(x)];
+      var p = long(); at = Math.max(0, Math.min(p.length - 1, i)); var x = p[at][0], near = p[at ? at - 1 : 1], close = d.x === 'date' && near && Math.abs(near[0] - x) < .9 && view.days && view.days <= 31, px = X(x), words = [when(x, close)], W = plot.clientWidth;
       hair.setAttribute('x1', px); hair.setAttribute('x2', px); hair.setAttribute('visibility', 'visible');
+      tip.textContent = ''; var t = document.createElement('div'); t.className = 'ch__tt'; t.textContent = words[0]; tip.appendChild(t);
       s.forEach(function (r, k) {
-        var j = nearest(r.p, x), q = r.p[j], on = Math.abs(q[0] - x) <= 4; dots[k].setAttribute('visibility', on ? 'visible' : 'hidden'); if (!on) return;
-        dots[k].setAttribute('cx', X(q[0])); dots[k].setAttribute('cy', Y(q[1])); rows.push([r.hue, yText(q[1]), r.name]); said.push(r.name + ' ' + yText(q[1]));
+        var v = r.p === p ? p[at] : r.p[nearest(r.p, x)], on = Math.abs(v[0] - x) <= 8; dots[k].setAttribute('visibility', on ? 'visible' : 'hidden'); if (!on) return;
+        dots[k].setAttribute('cx', X(v[0])); dots[k].setAttribute('cy', Y(v[1])); words.push(r.name + ' ' + fmt[0](v[1]));
+        var l = document.createElement('div'), key = document.createElement('i'), b = document.createElement('b'), n = document.createElement('span'); key.className = 'ch__k ch__k--' + r.hue; b.textContent = fmt[0](v[1]); n.textContent = r.name; l.append(key, b, n); tip.appendChild(l);
       });
-      tip.textContent = ''; var t = document.createElement('div'); t.className = 'ch__tt'; t.textContent = xText(x); tip.appendChild(t);
-      rows.forEach(function (r) { var l = document.createElement('div'), k = document.createElement('i'), b = document.createElement('b'), n = document.createElement('span'); k.className = 'ch__k ch__k--' + r[0]; b.textContent = r[1]; n.textContent = r[2]; l.append(k, b, n); tip.appendChild(l); });
-      tip.hidden = false; var W = plot.clientWidth, tw = tip.offsetWidth; tip.style.left = Math.max(0, Math.min(W - tw, px + (px > W / 2 ? -tw - 12 : 12))) + 'px'; tip.style.top = plot.offsetTop + 8 + 'px';
-      if (speak) live.textContent = said.join(', ');
+      tip.hidden = false; var tw = tip.offsetWidth; tip.style.left = Math.max(0, Math.min(W - tw, px + (px > W / 2 ? -tw - 12 : 12))) + 'px'; tip.style.top = plot.offsetTop + 8 + 'px';
+      if (speak) said.textContent = words.join(', ');
     }
     function hide() { at = -1; tip.hidden = true; if (hair) { hair.setAttribute('visibility', 'hidden'); dots.forEach(function (c) { c.setAttribute('visibility', 'hidden'); }); } }
-    function move(e) { var b = plot.getBoundingClientRect(), p = long(), x0 = p[0][0], w = X(p[p.length - 1][0]) || 1; show(nearest(p, x0 + (e.clientX - b.left) / w * (p[p.length - 1][0] - x0))); }
-    plot.addEventListener('pointermove', move); plot.addEventListener('pointerdown', move);
-    plot.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') hide(); }); plot.addEventListener('blur', hide);
+    function move(e) { var p = long(), b = plot.getBoundingClientRect(), a = p[0][0], z = p[p.length - 1][0]; show(nearest(p, a + (e.clientX - b.left - X(a)) / (X(z) - X(a) || 1) * (z - a))); }
+    plot.addEventListener('pointermove', move); plot.addEventListener('pointerdown', move); plot.addEventListener('blur', hide);
+    plot.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') hide(); });
     plot.addEventListener('keydown', function (e) {
-      var k = e.key, n = long().length; if (k === 'Escape') return hide(); if (k !== 'ArrowLeft' && k !== 'ArrowRight' && k !== 'Home' && k !== 'End') return;
-      e.preventDefault(); show(k === 'Home' ? 0 : k === 'End' ? n - 1 : (at < 0 ? n - 1 : at + (k === 'ArrowLeft' ? -1 : 1) * (e.shiftKey ? 10 : 1)), true);
+      var k = e.key, n = long().length; if (k === 'Escape') return hide(); if (['ArrowLeft', 'ArrowRight', 'Home', 'End'].indexOf(k) < 0) return;
+      e.preventDefault(); show(k === 'Home' ? 0 : k === 'End' ? n - 1 : at < 0 ? n - 1 : at + (k === 'ArrowLeft' ? -1 : 1) * (e.shiftKey ? 10 : 1), true);
     });
-    P.qa('[data-ranges="' + fig.getAttribute('data-chart') + '"] button').forEach(function (b, i, all) {
+    qa('[data-ranges="' + id + '"] button').forEach(function (b, i, all) {
       function set() { all.forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); }); view = {days: +b.getAttribute('data-days'), log: b.hasAttribute('data-log')}; }
       if (b.getAttribute('aria-pressed') === 'true') set(); b.addEventListener('click', function () { set(); draw(); });
     });
-    draw(); if (window.ResizeObserver) { var w0 = plot.clientWidth; new ResizeObserver(function () { if (plot.clientWidth !== w0) { w0 = plot.clientWidth; draw(); } }).observe(plot); }
+    function follow(st, r) { if (!r) return; var p = d.series[0].p, x = r.time / 86400; if (d.tail) p.pop(); d.tail = x > p[p.length - 1][0]; if (d.tail) p.push([x, r.USD]); if (at < 0) draw(); }
+    if (d.live === 'price') { P.on('price', follow); if (P.rec('price')) follow('', P.rec('price').data); }
+    draw(); if (window.ResizeObserver) { var was = ''; new ResizeObserver(function () { var is = plot.clientWidth + 'x' + plot.clientHeight; if (is !== was) { was = is; draw(); } }).observe(plot); }
   }
-  P.qa('[data-chart]').forEach(setup);
+
+  P.charts = function () { qa('[data-chart]').forEach(chart); };
+  P.charts();
 })();
