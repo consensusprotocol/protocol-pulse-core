@@ -8,18 +8,16 @@ The design is switched on with `PP_FEATURE_DESIGN_F=1`. With it on, Flask looks 
 
 | File | What it holds |
 |---|---|
-| `templates/f/_shell.html` | Header, menu, phone tab bar, footer, head tags. Hand-built pages extend it. |
-| `templates/f/_legacy.html` | The same shell for pages converted by `scripts/design/migrate.py`: their own markup and scripts, new colours and fonts. |
+| `templates/f/_shell.html` | Header, menu, phone tab bar, footer, head tags. Every public page extends it. |
 | `templates/f/_bare.html` | For pages that must work without the database or a session (429, 500, offline). |
 | `templates/f/_macros.html` | `icon, head, ev, save, img, row, row_text, card, pages, newsletter, records` |
 | `static/css/pp-system.css` | Tokens, header, buttons, fields, data states. Loaded everywhere. |
 | `static/css/pp-pages.css` | Styles for pages built on `_shell.html`. |
-| `static/css/pp-legacy.css` | The few old shared rules converted pages still use. Generated: do not edit. |
 | `static/js/pp-system.js` | Theme, menu, data states, saved items, newsletter form, click-to-load video. Global `PP`. |
 | `static/js/pp-chart.js` | The one chart script (see Charts). Load it before the page's own script. |
 | `core/design_f/` | Python side. `@features.design('module.function')` on a route sends it to `design_f/module.py` when the design is on. |
 
-Page-only CSS goes in a `<style>` inside `{% block head %}`. On a converted page keep the prefix `:where(.legacy)`.
+Page-only CSS goes in a `<style>` inside `{% block head %}`.
 
 ## Colour, type, layout
 
@@ -35,8 +33,7 @@ Page-only CSS goes in a `<style>` inside `{% block head %}`. On a converted page
 - One `h1`. Do not skip heading levels. Tap targets are at least 44px on phones. Body text at least 16px on phones, nothing under 11px.
 - Useful classes: `.phead .ph1 .lede`, `.sec` + `head()`, `.btn --primary --ghost --wide`, `.field .input`, `.fcard`, `.cols2 .aside .links`,
   `.agrid .acard`, `.note`, `.empty`, `.narrow`, `.prose`, `.flash`.
-- Icons: `{{ m.icon('search') }}` from `_icons.html`, or `{{ icon_css('bolt check') }}` in `{% block icons %}` plus
-  `<i class="ic ic-bolt" aria-hidden="true"></i>`. Names are in `core/design_f/icons.json`; an unknown name raises an error.
+- Icons: `{{ m.icon('search') }}`; the drawings are in `_icons.html`.
 
 ## Numbers must be honest
 
@@ -59,6 +56,11 @@ Page-only CSS goes in a `<style>` inside `{% block head %}`. On a converted page
 9. Data that is slow or rarely changes: `net.cached(key, read, every, keep)` in Python. It never waits, reads in the background, keeps the
    last value on disk and returns its time. Give `keep` a value after which showing nothing is better.
 10. Messages that older server code puts on a page (`flash`) go through `{{ message|said }}`; reword them in `_SAY` in `filters.py`.
+11. A source that answers 200 without a usable value has not answered. A reader in Python says what it needs with `net.need(condition)`,
+    so the last good reading stays; the readings of the first paint are checked in `net._USABLE`, those of the browser by `ok` in `DEFS`
+    (`pp-system.js`).
+12. One name in `net.cached` belongs to one reader. Two readers under one name give each other's data to the pages.
+13. A callback given to `PP.on` or `PP.tick` returns `PP.GONE` when its element has left the page, and is then forgotten.
 
 ## Charts
 
@@ -72,13 +74,17 @@ text with the same facts, a tooltip by mouse, finger and arrow keys, and at most
 - Under 600 KB for the first load of any page (homepage 400 KB). Pictures: right size, `loading="lazy"`, `width` and `height`.
 - Libraries come from `static/vendor/`, not from a CDN. No Three.js. Video is click-to-load: `[data-video="ID"]` with a `[data-play]` button.
 - The only third parties a page may contact by itself: mempool.space data, map tiles on the map, Cloudflare Turnstile beside a form, cover
-  pictures from images.pexels.com, video stills from i.ytimg.com (`loading="lazy"`, `referrerpolicy="no-referrer"`).
+  pictures from images.pexels.com, three book covers from their publishers' hosts, video stills from i.ytimg.com (`loading="lazy"`,
+  `referrerpolicy="no-referrer"`). A town search on the maps goes to OpenStreetMap when the visitor sends it.
 - No page view may call a paid or AI service.
 
 ## Do not touch
 
 Form actions, field names, the Turnstile widget (`cf-turnstile`, its `data-action` and `data-sitekey`), prices, the payment flow, sign-in,
 request limits, anything under `templates/admin/`.
+
+A form with a named email or password field has `method="post"`: without its script it would otherwise put what was typed into the
+address, where browsers and logs keep it. A page that shows a key is sent as `private, no-store` (`design_cache_headers`).
 
 ## Checking a page
 
@@ -89,4 +95,7 @@ python3 tests/release/qa/shoot.py $S/out --base http://127.0.0.1:PORT --paths /a
 ```
 
 `--storage` takes a signed-in state made by `tests/release/qa/session.py`; `--expect 404` is for pages that should answer with an error.
+The other checkers beside it: `aging_qa.py` (a page left open), `offline_qa.py` (every source down), `state_qa.py` (the state engine),
+`charts_qa.py`, `seo_qa.py`, `links_qa.py`, `home_qa.py` (the 46 homepage criteria). `--plant` on `aging_qa.py` and `state_qa.py` puts a
+fault in and must fail.
 A page is done when there are no hard findings in both themes at 390, 768 and 1440 px **and** you have looked at the pictures.

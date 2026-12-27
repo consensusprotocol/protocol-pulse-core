@@ -37,7 +37,7 @@ J = 'static/js/'
 
 PACKAGES = {
     'switch': ['core/features.py', 'diff:core/app.py core/routes.py core/routes_pages.py core/routes_api.py core/routes_auth.py core/routes_faye.py core/routes_admin.py core/blueprints',
-               *(D + n for n in ('__init__.py', 'pages.py', 'net.py', 'covers.py', 'filters.py', 'icons.py', 'home.py', 'editorial.py', 'reading.py')),
+               *(D + n for n in ('__init__.py', 'pages.py', 'net.py', 'covers.py', 'filters.py', 'home.py', 'editorial.py', 'reading.py')),
                *(F + n for n in ('_shell.html', '_macros.html', '_strip.html', '_bare.html', 'index.html', 'article_detail.html', 'articles.html', 'search.html'))],
     'data': [*(D + n for n in ('net.py', 'terminal.py', 'readings.py', 'markets.py')),
              *(J + n for n in ('pp-system.js', 'pp-net.js', 'pp-chart.js', 'pp-home.js', 'pp-terminal.js', 'pp-markets.js', 'pp-hud.js', 'pp-mining.js', 'pp-money.js', 'pp-wall.js')),

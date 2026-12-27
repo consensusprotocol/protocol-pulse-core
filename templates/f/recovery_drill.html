@@ -1,401 +1,51 @@
-{% extends "_legacy.html" %}
-{% block icons %}{{ icon_css('arrow-left check check-circle lock redo shield-alt times-circle user-plus x-twitter') }}{% endblock %}
+{% extends '_shell.html' %}
+{% import '_macros.html' as m with context %}
 {% block title %}Recovery Drill | Protocol Pulse{% endblock %}
-{% block extra_css %}
+{% block meta_description %}Practice restoring a wallet from a paper backup with 12 made-up words. No real seed words, nothing to install, nothing sent or stored.{% endblock %}
+{% block head %}
 <style>
-:where(.legacy) .drill-page{min-height:100vh;background:var(--bg);padding:40px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center}
-:where(.legacy) .drill-container{max-width:640px;width:100%}
-:where(.legacy) .drill-header{text-align:center;margin-bottom:40px}
-:where(.legacy) .drill-title{font-family:var(--font);font-size:1rem;font-weight:500;color:var(--text-3);letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
-:where(.legacy) .drill-subtitle{font-family:var(--font);font-size:0.75rem;color:var(--text-3)}
-:where(.legacy) .drill-stage{display:none;animation:fadeIn 0.5s ease}
-:where(.legacy) .drill-stage.active{display:block}
-@keyframes fadeIn{from {opacity:0;transform:translateY(10px)} to {opacity:1;transform:translateY(0)}}
-:where(.legacy) .glass-panel{background:var(--surface);backdrop-filter:blur(40px);-webkit-backdrop-filter:blur(40px);border:1px solid var(--line);border-radius:20px;padding:50px 40px;text-align:center}
-:where(.legacy) .stage-indicator{display:flex;justify-content:center;gap:8px;margin-bottom:40px}
-:where(.legacy) .stage-dot{width:8px;height:8px;border-radius:50%;background:rgb(var(--c-text) / .15);transition:all 0.3s ease}
-:where(.legacy) .stage-dot.active{background:var(--negative);color:var(--on-accent)}
-:where(.legacy) .stage-dot.completed{background:var(--live);color:var(--on-accent)}
-:where(.legacy) .stage-label{font-family:var(--font);font-size:0.7rem;color:var(--text-3);letter-spacing:.1em;text-transform:uppercase;margin-bottom:25px}
-:where(.legacy) .stage-instruction{font-family:var(--font);font-size:1.1rem;color:var(--text);margin-bottom:35px;line-height:1.6}
-:where(.legacy) .word-grid{display:grid;grid-template-columns:repeat(3, 1fr);gap:12px;margin:30px 0}
-:where(.legacy) .word-card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 12px;font-family:var(--font);font-size:0.85rem;color:var(--text);text-align:center;transition:all 0.3s ease}
-:where(.legacy) .word-card .word-number{display:block;font-size:11px;color:var(--text-3);margin-bottom:6px}
-:where(.legacy) .word-card.hidden-word{background:rgb(var(--c-mark) / .1);border-color:rgb(var(--c-mark) / .5);color:transparent;position:relative}
-:where(.legacy) .word-card.hidden-word::after{content:'?';position:absolute;top:50%;left:50%;transform:translate(-50%, -50%);color:var(--accent);font-size:1.2rem}
-:where(.legacy) .word-card.selectable{cursor:pointer}
-:where(.legacy) .word-card.selectable:hover{border-color:var(--negative);background:rgb(var(--c-mark) / .1);transform:translateY(-2px)}
-:where(.legacy) .word-card.selected{border-color:var(--live);background:rgb(var(--c-live) / .1)}
-:where(.legacy) .word-card.incorrect{border-color:var(--negative);background:rgb(var(--c-negative) / .14);animation:shake 0.4s ease}
-@keyframes shake{0%, 100% {transform:translateX(0)} 25% {transform:translateX(-5px)} 75% {transform:translateX(5px)}}
-:where(.legacy) .countdown-ring{width:120px;height:120px;margin:30px auto;position:relative}
-:where(.legacy) .countdown-ring svg{transform:rotate(-90deg)}
-:where(.legacy) .countdown-ring circle{fill:none;stroke-width:4}
-:where(.legacy) .countdown-ring .bg{stroke:rgb(var(--c-text) / .1)}
-:where(.legacy) .countdown-ring .progress{stroke:var(--negative);stroke-linecap:round;stroke-dasharray:339.292;stroke-dashoffset:0;transition:stroke-dashoffset 1s linear}
-:where(.legacy) .countdown-number{position:absolute;top:50%;left:50%;transform:translate(-50%, -50%);font-family:var(--mono);font-size:2rem;font-weight:600;color:var(--text)}
-:where(.legacy) .drill-btn{background:var(--surface);border:1px solid rgb(var(--c-mark) / .5);border-radius:12px;padding:16px 40px;color:var(--text);font-family:var(--font);font-size:0.85rem;cursor:pointer;transition:all 0.3s ease;display:inline-flex;align-items:center;gap:10px}
-:where(.legacy) .drill-btn:hover{background:none;border-color:var(--negative);transform:translateY(-2px)}
-:where(.legacy) .drill-btn:disabled{opacity:0.5;cursor:not-allowed}
-:where(.legacy) .drill-btn.success{border-color:var(--live);background:none}
-:where(.legacy) .options-grid{display:grid;grid-template-columns:repeat(4, 1fr);gap:10px;margin:30px 0}
-:where(.legacy) .option-btn{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 10px;color:var(--text);font-family:var(--font);font-size:0.75rem;cursor:pointer;transition:all 0.3s ease}
-:where(.legacy) .option-btn:hover:not(:disabled){border-color:var(--line-strong);background:rgb(var(--c-text) / .08)}
-:where(.legacy) .option-btn:disabled{opacity:0.4;cursor:not-allowed}
-:where(.legacy) .option-btn.correct{border-color:var(--live);background:rgb(var(--c-live) / .14);color:var(--live-text)}
-:where(.legacy) .drop-zone{min-height:60px;border:2px dashed var(--line);border-radius:12px;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:15px;margin:25px 0;transition:all 0.3s ease}
-:where(.legacy) .drop-zone.active{border-color:var(--negative);background:rgb(var(--c-mark) / .05)}
-:where(.legacy) .draggable-word{background:rgb(var(--c-mark) / .14);border:1px solid rgb(var(--c-mark) / .5);border-radius:8px;padding:10px 16px;font-family:var(--font);font-size:0.8rem;color:var(--text);cursor:grab;user-select:none;transition:all 0.2s ease}
-:where(.legacy) .draggable-word:active{cursor:grabbing;transform:scale(1.05)}
-:where(.legacy) .draggable-word.placed{background:rgb(var(--c-live) / .14);border-color:var(--live)}
-:where(.legacy) .badge-preview{background:var(--surface);border:2px solid var(--live);border-radius:16px;padding:30px;margin:30px 0}
-:where(.legacy) .badge-icon{width:80px;height:80px;margin:0 auto 20px;background:var(--live);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2rem;color:var(--on-accent)}
-:where(.legacy) .badge-title{font-family:var(--font);font-size:1rem;font-weight:600;color:var(--live-text);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:8px}
-:where(.legacy) .badge-subtitle{font-family:var(--font);font-size:0.7rem;color:var(--text-3)}
-:where(.legacy) .sarah-note{background:rgb(var(--c-sage) / .1);border-left:3px solid var(--mark);padding:20px;margin:30px 0;border-radius:0 12px 12px 0;text-align:left}
-:where(.legacy) .sarah-note .note-author{font-family:var(--font);font-size:11px;color:var(--accent);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:8px}
-:where(.legacy) .sarah-note .note-text{font-family:var(--font);font-size:0.8rem;color:var(--text-2);font-style:italic;line-height:1.6}
-:where(.legacy) .share-actions{display:flex;gap:12px;justify-content:center;margin-top:25px}
-:where(.legacy) .share-btn{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 20px;color:var(--text);font-family:var(--font);font-size:0.75rem;cursor:pointer;transition:all 0.3s ease;display:inline-flex;align-items:center;gap:8px}
-:where(.legacy) .share-btn:hover{background:rgb(var(--c-text) / .1);border-color:var(--line-strong)}
-:where(.legacy) .nav-back{position:fixed;top:20px;left:20px;color:var(--text-3);text-decoration:none;font-family:var(--font);font-size:0.75rem;display:flex;align-items:center;gap:8px;transition:color 0.3s ease;z-index:100}
-:where(.legacy) .nav-back:hover{color:var(--text)}
-@media (max-width: 640px){:where(.legacy) .word-grid{grid-template-columns:repeat(2, 1fr)}:where(.legacy) .options-grid{grid-template-columns:repeat(2, 1fr)}:where(.legacy) .glass-panel{padding:30px 20px}}
+.drill{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:clamp(18px,2.4vw,32px)}
+.drill h2{font:600 24px/1.2 var(--display);font-feature-settings:'ss02','ss03';outline:0}
+.drill h2+p{color:var(--text-2);margin-top:8px;max-width:62ch}
+.prog{font:600 13px/1.2 var(--font);color:var(--text-3);margin-bottom:10px}
+.words{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:20px 0}
+.words>li,.words>li button{display:flex;min-height:48px;width:100%;border-radius:10px;font:600 16px/1.2 var(--font)}
+.words>li{border:1px solid var(--line);background:var(--bg)}
+.words>li>span,.words>li button{display:flex;align-items:center;gap:10px;padding:0 14px}
+.words i{font:500 13px/1 var(--mono);color:var(--text-3);min-width:2ch;text-align:right}
+.words .bad{border-color:var(--negative)}.words .bad b{color:var(--negative)}
+.words small{font:500 12.5px/1.3 var(--font);color:var(--text-2)}
+.words>li.bad>span{flex-wrap:wrap;gap:2px 10px;padding:10px 14px}
+.pool{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.pool .btn{font-size:15px;background:var(--bg)}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.safe{display:flex;gap:12px;border-left:3px solid var(--mark);padding:2px 0 2px 16px;margin-bottom:24px;max-width:76ch;font:500 15.5px/1.55 var(--font)}
+@media (max-width:900px){.words{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:640px){.words{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 {% endblock %}
 {% block content %}
-<a href="/" class="nav-back">
-    <i class="ic ic-arrow-left" aria-hidden="true"></i>
-    <span>Protocol Pulse</span>
-</a>
-<div class="drill-page">
-    <div class="drill-container">
-        <div class="drill-header">
-            <h1 class="drill-title">Recovery Drill</h1>
-            <p class="drill-subtitle">Sovereign Readiness Training</p>
-        </div>
-        <div class="stage-indicator">
-            <div class="stage-dot active" data-stage="1"></div>
-            <div class="stage-dot" data-stage="2"></div>
-            <div class="stage-dot" data-stage="3"></div>
-            <div class="stage-dot" data-stage="4"></div>
-            <div class="stage-dot" data-stage="5"></div>
-            <div class="stage-dot" data-stage="6"></div>
-        </div>
-        <div class="drill-stage active" id="stage-1">
-            <div class="glass-panel">
-                <div class="stage-label">Stage 1: Briefing</div>
-                <p class="stage-instruction">
-                    This drill simulates seed phrase recovery without risking real keys.<br><br>
-                    You will memorize 12 practice words, then prove recall under pressure.
-                </p>
-                <div class="sarah-note">
-                    <div class="note-author">Sarah (Macro) Note</div>
-                    <div class="note-text">"A backup you haven't tested is not a backup; it is a hope. Hope is not a strategy."</div>
-                </div>
-                <button class="drill-btn" onclick="startDrill()">
-                    <i class="ic ic-shield-alt" aria-hidden="true"></i>
-                    Begin Drill
-                </button>
-            </div>
-        </div>
-        <div class="drill-stage" id="stage-2">
-            <div class="glass-panel">
-                <div class="stage-label">Stage 2: Encode</div>
-                <p class="stage-instruction">
-                    Memorize these 12 practice words in order.
-                </p>
-                <div class="word-grid" id="word-display">
-                </div>
-                <div class="countdown-ring">
-                    <svg width="120" height="120">
-                        <circle class="bg" cx="60" cy="60" r="54"></circle>
-                        <circle class="progress" id="countdown-progress" cx="60" cy="60" r="54"></circle>
-                    </svg>
-                    <div class="countdown-number" id="countdown-number">30</div>
-                </div>
-                <p style="font-size:0.7rem;color:var(--text-3);margin-top:15px">
-                    Words will hide when timer ends
-                </p>
-            </div>
-        </div>
-        <div class="drill-stage" id="stage-3">
-            <div class="glass-panel">
-                <div class="stage-label">Stage 3: Sabotage</div>
-                <p class="stage-instruction">
-                    Two words have been removed.<br>
-                    Identify the missing words from the options below.
-                </p>
-                <div class="word-grid" id="sabotage-grid">
-                </div>
-                <div class="options-grid" id="missing-options">
-                </div>
-                <p id="sabotage-status" style="font-size:0.75rem;color:var(--text-3);margin-top:15px">
-                    Select the 2 missing words
-                </p>
-            </div>
-        </div>
-        <div class="drill-stage" id="stage-4">
-            <div class="glass-panel">
-                <div class="stage-label">Stage 4: Reconstruct</div>
-                <p class="stage-instruction">
-                    Arrange the words in the correct order.
-                </p>
-                <div class="drop-zone" id="order-zone">
-                    <span style="color:var(--text-3);font-size:0.75rem">Click words in order</span>
-                </div>
-                <div class="options-grid" id="order-options">
-                </div>
-                <button class="drill-btn" onclick="checkOrder()" id="verify-order-btn" disabled>
-                    <i class="ic ic-check" aria-hidden="true"></i>
-                    Verify Order
-                </button>
-            </div>
-        </div>
-        <div class="drill-stage" id="stage-5">
-            <div class="glass-panel">
-                <div class="stage-label">Stage 5: Proof</div>
-                <p class="stage-instruction" id="proof-message">
-                    Verifying recall accuracy...
-                </p>
-                <div id="proof-result">
-                </div>
-            </div>
-        </div>
-        <div class="drill-stage" id="stage-6">
-            <div class="glass-panel">
-                <div class="stage-label">Stage 6: Certified</div>
-                <div class="badge-preview">
-                    <div class="badge-icon">
-                        <i class="ic ic-shield-alt" aria-hidden="true"></i>
-                    </div>
-                    <div class="badge-title">Sovereign Readiness</div>
-                    <div class="badge-subtitle">Recovery Drill Completed</div>
-                </div>
-                <p class="stage-instruction">
-                    You have demonstrated seed phrase recall capability.
-                </p>
-                <div class="share-actions">
-                    <button class="share-btn" onclick="shareResult('x')">
-                        <i class="ic ic-x-twitter" aria-hidden="true"></i>
-                        Share on X
-                    </button>
-                    <button class="share-btn" onclick="challengeFriend()">
-                        <i class="ic ic-user-plus" aria-hidden="true"></i>
-                        Challenge Friend
-                    </button>
-                </div>
-                <div class="sarah-note" style="margin-top:30px">
-                    <div class="note-author">Next Step</div>
-                    <div class="note-text">Ready to secure real Bitcoin? Our Sovereign Custody Manual walks you through cold storage setup with your actual hardware.</div>
-                </div>
-                <a href="/sovereign-custody" class="drill-btn success" style="margin-top:20px;text-decoration:none">
-                    <i class="ic ic-lock" aria-hidden="true"></i>
-                    Open Custody Manual
-                </a>
-            </div>
-        </div>
-    </div>
+<header class="phead"><h1 class="ph1">Recovery drill</h1><p class="lede">A backup you have never tested may not work when you need it. Practice the whole routine here with 12 made-up words, a pen and a sheet of paper.</p></header>
+<p class="safe">Never type your real seed words here or on any other website. That is why this page has no field to type in: you only press the practice words it shows you.</p>
+<div class="cols2">
+  <div class="drill" data-drill>
+    <section data-step="0"><p class="prog">Step 1 of 3</p><h2 tabindex="-1">Write the words down</h2><p>You will see 12 words. Copy them onto paper by hand, in order, with their numbers. Take all the time you need.</p>
+      <div class="acts" style="margin-top:20px"><button class="btn btn--primary" type="button" data-go="1">Show the 12 words</button></div>
+      <noscript><p class="hint">The drill needs JavaScript.</p></noscript></section>
+    <section data-step="1" hidden><p class="prog">Step 1 of 3</p><h2 tabindex="-1">Copy these words</h2><p>Check each word and its number against the screen before you go on.</p>
+      <ol class="words" data-shown></ol><div class="acts"><button class="btn btn--primary" type="button" data-go="2">I have written them down</button></div></section>
+    <section data-step="2" hidden><p class="prog">Step 2 of 3</p><h2 tabindex="-1">Restore from your paper</h2><p>The words are hidden. Press them in the order you wrote them. Six of the words below do not belong to your list. Press a filled place to empty it.</p>
+      <ol class="words" data-slots></ol><div class="pool" data-pool aria-label="Words to choose from" role="group"></div>
+      <div class="acts"><button class="btn btn--primary" type="button" data-go="3" disabled>Check my words</button><span class="note" role="status" data-count></span></div></section>
+    <section data-step="3" hidden><p class="prog">Step 3 of 3</p><h2 tabindex="-1" data-verdict></h2><p data-why></p>
+      <ol class="words" data-result></ol><div class="acts"><button class="btn btn--ghost" type="button" data-go="2" data-again>Try again from paper</button><button class="btn btn--primary" type="button" data-go="1">Practice with new words</button></div></section>
+  </div>
+  <aside class="aside" aria-labelledby="real"><h2 id="real">Then test your real backup</h2>
+    <p>Do it on the hardware wallet itself, never on a computer or phone. Most hardware wallets can compare your written words with the key they hold. Our guide links to each maker’s instructions.</p>
+    <ul class="links"><li><a href="/sovereign-custody#devices">How to check a backup <span>By device</span></a></li><li><a href="/sovereign-custody">Cold storage guide <span>Start to finish</span></a></li><li><a href="/scorecard">Security check <span>8 questions</span></a></li></ul>
+    <h2>What this page does</h2>
+    <p>It picks 12 words at random from a list of 31 ordinary words. None of them is on the <a class="link" href="https://github.com/bitcoin/bips/blob/master/bip-0039/english.txt" rel="noopener">list of 2,048 words</a> that real seeds are made of, so no wallet accepts them. Everything happens in your browser: nothing you press is sent or stored.</p>
+  </aside>
 </div>
-<script>
-const PRACTICE_WORDS = [
-    'signal', 'protocol', 'sovereign', 'cipher', 'nexus', 'vector',
-    'pulse', 'matrix', 'omega', 'delta', 'echo', 'phantom',
-    'binary', 'quantum', 'crypto', 'neural', 'zenith', 'apex',
-    'vertex', 'prism', 'axis', 'orbit', 'flux', 'helix'
-];
-let drillWords = [];
-let missingIndices = [];
-let foundMissing = 0;
-let orderedWords = [];
-let currentStage = 1;
-function shuffleArray(array) {
-    const shuffled = [...array];
-    for (let i = shuffled.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-    }
-    return shuffled;
-}
-function generateWords() {
-    const shuffled = shuffleArray(PRACTICE_WORDS);
-    return shuffled.slice(0, 12);
-}
-function startDrill() {
-    drillWords = generateWords();
-    goToStage(2);
-    displayWords();
-    startCountdown();
-}
-function displayWords() {
-    const grid = document.getElementById('word-display');
-    grid.innerHTML = drillWords.map((word, i) => `
-        <div class="word-card">
-            <span class="word-number">${i + 1}</span>
-            ${word}
-        </div>
-    `).join('');
-}
-function startCountdown() {
-    let seconds = 30;
-    const progress = document.getElementById('countdown-progress');
-    const number = document.getElementById('countdown-number');
-    const circumference = 2 * Math.PI * 54;
-    progress.style.strokeDasharray = circumference;
-    const interval = setInterval(() => {
-        seconds--;
-        number.textContent = seconds;
-        progress.style.strokeDashoffset = circumference * (1 - seconds / 30);
-        if (seconds <= 0) {
-            clearInterval(interval);
-            goToStage(3);
-            setupSabotage();
-        }
-    }, 1000);
-}
-function setupSabotage() {
-    missingIndices = [];
-    while (missingIndices.length < 2) {
-        const idx = Math.floor(Math.random() * 12);
-        if (!missingIndices.includes(idx)) {
-            missingIndices.push(idx);
-        }
-    }
-    const grid = document.getElementById('sabotage-grid');
-    grid.innerHTML = drillWords.map((word, i) => {
-        if (missingIndices.includes(i)) {
-            return `<div class="word-card hidden-word"><span class="word-number">${i + 1}</span></div>`;
-        }
-        return `<div class="word-card"><span class="word-number">${i + 1}</span>${word}</div>`;
-    }).join('');
-    const missingWords = missingIndices.map(i => drillWords[i]);
-    const decoys = shuffleArray(PRACTICE_WORDS.filter(w => !drillWords.includes(w))).slice(0, 4);
-    const options = shuffleArray([...missingWords, ...decoys]);
-    const optionsGrid = document.getElementById('missing-options');
-    optionsGrid.innerHTML = options.map(word => `
-        <button class="option-btn" onclick="selectMissing(this, '${word}')">${word}</button>
-    `).join('');
-    foundMissing = 0;
-}
-function selectMissing(btn, word) {
-    const missingWords = missingIndices.map(i => drillWords[i]);
-    if (missingWords.includes(word)) {
-        btn.classList.add('correct');
-        btn.disabled = true;
-        foundMissing++;
-        const hiddenCards = document.querySelectorAll('.hidden-word');
-        const idx = missingWords.indexOf(word);
-        if (hiddenCards[idx]) {
-            hiddenCards[idx].classList.remove('hidden-word');
-            hiddenCards[idx].innerHTML = `<span class="word-number">${missingIndices[idx] + 1}</span>${word}`;
-        }
-        document.getElementById('sabotage-status').textContent = `Found ${foundMissing}/2 missing words`;
-        if (foundMissing >= 2) {
-            setTimeout(() => {
-                goToStage(4);
-                setupOrder();
-            }, 800);
-        }
-    } else {
-        btn.classList.add('incorrect');
-        setTimeout(() => btn.classList.remove('incorrect'), 400);
-    }
-}
-function setupOrder() {
-    orderedWords = [];
-    const shuffled = shuffleArray([...drillWords]);
-    const optionsGrid = document.getElementById('order-options');
-    optionsGrid.innerHTML = shuffled.map(word => `
-        <button class="option-btn" onclick="addToOrder(this, '${word}')">${word}</button>
-    `).join('');
-    updateOrderZone();
-}
-function addToOrder(btn, word) {
-    if (orderedWords.includes(word)) return;
-    orderedWords.push(word);
-    btn.disabled = true;
-    btn.style.opacity = '0.3';
-    updateOrderZone();
-    document.getElementById('verify-order-btn').disabled = orderedWords.length < 12;
-}
-function updateOrderZone() {
-    const zone = document.getElementById('order-zone');
-    if (orderedWords.length === 0) {
-        zone.innerHTML = '<span style="color: var(--text-3); font-size: 0.75rem;">Click words in order</span>';
-    } else {
-        zone.innerHTML = orderedWords.map((word, i) => `
-            <div class="draggable-word" onclick="removeFromOrder(${i})">${i + 1}. ${word}</div>
-        `).join('');
-    }
-}
-function removeFromOrder(index) {
-    const removed = orderedWords.splice(index, 1)[0];
-    document.querySelectorAll('#order-options .option-btn').forEach(btn => {
-        if (btn.textContent === removed) {
-            btn.disabled = false;
-            btn.style.opacity = '1';
-        }
-    });
-    updateOrderZone();
-    document.getElementById('verify-order-btn').disabled = orderedWords.length < 12;
-}
-function checkOrder() {
-    const correct = orderedWords.every((word, i) => word === drillWords[i]);
-    goToStage(5);
-    const resultDiv = document.getElementById('proof-result');
-    const messageEl = document.getElementById('proof-message');
-    if (correct) {
-        messageEl.textContent = 'Perfect recall demonstrated.';
-        resultDiv.innerHTML = `
-            <div style="color: var(--live-text); font-size: 3rem; margin: 30px 0;">
-                <i class="ic ic-check-circle" aria-hidden="true"></i>
-            </div>
-        `;
-        setTimeout(() => goToStage(6), 1500);
-    } else {
-        messageEl.textContent = 'Order incorrect. Review and retry.';
-        resultDiv.innerHTML = `
-            <div style="color: var(--negative); font-size: 3rem; margin: 30px 0;">
-                <i class="ic ic-times-circle" aria-hidden="true"></i>
-            </div>
-            <button class="drill-btn" onclick="retryOrder()" style="margin-top: 20px;">
-                <i class="ic ic-redo" aria-hidden="true"></i> Retry Order
-            </button>
-        `;
-    }
-}
-function retryOrder() {
-    goToStage(4);
-    setupOrder();
-}
-function goToStage(stage) {
-    currentStage = stage;
-    document.querySelectorAll('.drill-stage').forEach(el => el.classList.remove('active'));
-    document.getElementById(`stage-${stage}`).classList.add('active');
-    document.querySelectorAll('.stage-dot').forEach((dot, i) => {
-        dot.classList.remove('active', 'completed');
-        if (i + 1 < stage) dot.classList.add('completed');
-        if (i + 1 === stage) dot.classList.add('active');
-    });
-}
-function shareResult(platform) {
-    const text = "I just completed the Sovereign Readiness Drill on @ProtocolPulse. Can you prove your backup works?\n\nhttps://protocolpulse.replit.app/drill";
-    if (platform === 'x') {
-        window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`, '_blank');
-    }
-}
-function challengeFriend() {
-    const url = window.location.href;
-    if (navigator.share) {
-        navigator.share({
-            title: 'Recovery Drill Challenge',
-            text: 'Can you prove your seed phrase recall? Take the drill:',
-            url: url
-        });
-    } else {
-        navigator.clipboard.writeText(url);
-        alert('Link copied to clipboard!');
-    }
-}
-</script>
 {% endblock %}
+{% block scripts %}<script src="{{ asset_url('js/pp-drill.js') }}" defer></script>{% endblock %}

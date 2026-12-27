@@ -14,7 +14,7 @@ MODELS = re.compile(r'openai|anthropic|generativelanguage|googleapis|api\.x\.ai|
 # What a page may read, always in the background: free public data and the sources of its lists.
 DATA = {'mempool.space', 'api.alternative.me', 'api.coingecko.com', 'api.blockchain.info', 'blockchain.info', 'blockstream.info', 'www.youtube.com', 'api.kraken.com',
         'api.coinbase.com', 'api.exchange.coinbase.com', 'api.open.fec.gov', 'api.printful.com', 'btcnodes.io', 'i.ytimg.com',
-        'query1.finance.yahoo.com'}
+        'query1.finance.yahoo.com', 'api.btcmap.org'}
 
 
 @pytest.fixture(scope='module')

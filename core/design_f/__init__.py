@@ -34,7 +34,7 @@ _SUBNAV = {
 _BY_SEGMENT = {seg: name for name, segs in _SECTIONS.items() for seg in segs}
 
 # Files that never change under one name (fonts), or whose URL carries their content hash.
-_HASHED = re.compile(r'^/static/(css/pp-(system|pages|legacy|books)\.css|js/pp-[a-z-]+\.js|(brand|vendor)/[\w.-]+)$')
+_HASHED = re.compile(r'^/static/(css/pp-(system|pages|books)\.css|js/pp-[a-z-]+\.js|(brand|vendor)/[\w.-]+)$')
 
 
 def section(path):
@@ -42,7 +42,7 @@ def section(path):
 
 
 def install(app):
-    from flask import render_template, request, send_from_directory
+    from flask import g, render_template, request, send_from_directory
     from jinja2 import ChoiceLoader, FileSystemLoader
 
     from . import covers, filters
@@ -65,6 +65,8 @@ def install(app):
             response.headers['Cache-Control'] = 'public, max-age=31536000, immutable'
         elif request.endpoint == 'premium_api.terminal_subscribe_success':  # it shows a new API key
             response.headers['Cache-Control'] = 'private, no-store'
+        elif g.get('pp_own_page'):  # it holds a form token
+            response.headers['Cache-Control'] = 'private, no-cache, must-revalidate'
         return response
 
     app.add_url_rule('/media/cover/<kind>/<int:width>/<name>', 'design_cover', covers.serve)

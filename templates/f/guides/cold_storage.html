@@ -1,631 +1,107 @@
-{% extends "_legacy.html" %}
-{% block icons %}{{ icon_css('amazon arrow-right brain capsules check chevron-right circle download dumbbell exclamation-triangle grip-lines hammer handshake image info-circle key microchip paper-plane play-circle robot shield-alt skull-crossbones tasks times youtube') }}{% endblock %}
-{% block title %}Sovereign Custody Manual | Protocol Pulse{% endblock %}
+{% extends '_shell.html' %}
+{% import '_macros.html' as m with context %}
+{% block title %}Cold storage guide: hold your own bitcoin | Protocol Pulse{% endblock %}
+{% block meta_description %}Move bitcoin from an exchange to a hardware wallet in nine steps, with a test before any large amount moves. Backups, device differences and current security notices from the makers.{% endblock %}
+{% set steps = (
+  ('buy', 'Buy the device from its maker', 'Order from the maker’s own shop, or from a seller that the maker names on its website today. In autumn 2026 both <a class="link" href="https://support.ledger.com/article/Update-on-the-Hardware-Implant-Incident-Investigation" rel="noopener">Ledger</a> and <a class="link" href="https://trezor.io/blog/news/our-cryptobilis-investigation-what-we-found-and-what-weve-changed" rel="noopener">Trezor</a> confirmed devices sold by resellers with a hidden circuit board that copied the seed words. If a device arrives with words already filled in or a PIN already set, do not use it.'),
+  ('app', 'Get the app from the maker’s website', 'Type the address yourself. Ads and search results are where the fake apps are. If the maker explains how to check the signature of the download, do it. No honest wallet app asks you to type the seed words of a hardware wallet into it.'),
+  ('firmware', 'Update the firmware before you make a wallet', 'The firmware creates your keys, so a fault in it cannot be repaired afterwards. Let the maker’s app or website offer the update, never a link in an email. All five makers below published security fixes or notices in 2026.'),
+  ('wallet', 'Create a new wallet on the device', 'Choose &ldquo;new wallet&rdquo; and set a PIN that is not a birthday or a phone number. The device then shows 12, 20 or 24 words. Those words are the wallet: whoever has them has the coins, with or without the device.'),
+  ('words', 'Write the words down by hand', 'On paper, numbered and in order, in a room without other people or cameras. Never take a photo of them, and never type them into a phone, a computer, a password manager or a website.'),
+  ('check', 'Check your copy on the device', 'Most devices can compare what you wrote with what they hold. The instructions for each device are <a class="link" href="#devices">further down</a>. If you want to practice first, our <a class="link" href="/drill">recovery drill</a> does the same with made-up words.'),
+  ('small', 'Send a small amount, then restore', 'Ask the app for a receive address and compare it with the one on the device’s screen. Send a small amount from the exchange. When it has arrived, wipe the device, restore it from your written words and see whether the amount is there again. This is the only complete test of a backup, and now is the time for it, while there is little to lose.'),
+  ('rest', 'Move the rest', 'Compare the address with the device’s screen every time. For a large sum, send it in several parts. Leave the exchange account open until everything has arrived.'),
+  ('store', 'Keep two copies in two places', 'One fire, flood or burglary should not take both. Read the words once a year to see that they are still legible, and check the backup again when you change devices.')
+) %}
+{% set devices = (
+  ('BitBox02', 'https://bitbox.swiss/', 'USB; the Nova model also reaches iPhone and iPad by Bluetooth', 'BitBoxApp',
+   'https://support.bitbox.swiss/en_US/recovery-words-seed/how-to-view-recovery-words-seed-on-bitbox02', 'Show the recovery words again and confirm each one',
+   'https://github.com/BitBoxSwiss/bitbox02-firmware/blob/master/CHANGELOG.md', 'Bitcoin security fixes listed under 9.28.0; newest release 9.30.0 of December 10, 2026'),
+  ('Blockstream Jade Plus', 'https://blockstream.com/jade', 'USB, Bluetooth, or QR codes with its camera', 'Blockstream app',
+   'https://help.blockstream.com/blockstream-jade/set-up-transact-recover-your-wallet/verify-your-recovery-phrase', 'Enter the words as a temporary signer and compare the fingerprint',
+   'https://github.com/Blockstream/Jade/blob/master/CHANGELOG.md', 'Firmware 1.0.42 of November 25, 2026 has &ldquo;important security updates&rdquo;'),
+  ('COLDCARD Q and Mk5', 'https://coldcard.com/', 'USB, microSD card or NFC; the Q also reads QR codes', 'Works with other wallets, such as Sparrow',
+   'https://coldcard.com/docs/backups/', 'Encrypted backup on a microSD card, and how to verify it',
+   'https://coldcard.com/security/status', 'Seeds from older firmware are at risk, see the notice above. Page checked by the maker on November 28, 2026'),
+  ('Ledger', 'https://www.ledger.com/', 'USB; some models also have Bluetooth', 'Ledger Wallet, formerly Ledger Live',
+   'https://support.ledger.com/article/360007223753-zd', 'The Recovery Check app on the device',
+   'https://support.ledger.com/article/Update-on-the-Hardware-Implant-Incident-Investigation', 'Tampered devices from resellers, update of November 30, 2026'),
+  ('Trezor Safe 3', 'https://trezor.io/trezor-safe-3', 'USB', 'Trezor Suite',
+   'https://trezor.io/guides/backups-recovery/general-standards/check-backup-on-trezor-safe-3', 'Check backup, in the device settings',
+   'https://trezor.io/blog/news/our-cryptobilis-investigation-what-we-found-and-what-weve-changed', 'Tampered Safe 5 devices from one reseller, update of November 11, 2026')
+) %}
 {% block head %}
 <style>
-:where(.legacy) .custody-hero{background:var(--surface);padding:4rem 0;border-bottom:2px solid var(--line-strong);position:relative;overflow:hidden}
-:where(.legacy) .custody-hero::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23a855f7' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");opacity:0.5}
-:where(.legacy) .hero-badge{display:inline-flex;align-items:center;gap:0.5rem;background:rgb(var(--c-sage) / .16);border:1px solid var(--line-strong);padding:0.5rem 1rem;border-radius:20px;font-size:0.85rem;color:var(--text-2);margin-bottom:1.5rem}
-:where(.legacy) .hero-title{font-size:3rem;font-weight:700;margin-bottom:1rem;color:var(--text)}
-:where(.legacy) .hero-subtitle{font-size:1.25rem;color:var(--text-2);max-width:600px}
-:where(.legacy) .seed-warning{background:var(--surface);border:2px solid var(--mark);border-radius:12px;padding:1.5rem;margin:2rem 0;display:flex;align-items:flex-start;gap:1rem}
-:where(.legacy) .seed-warning-icon{font-size:2rem;color:var(--accent)}
-:where(.legacy) .seed-warning h4{color:var(--accent);margin-bottom:0.5rem;font-weight:700}
-:where(.legacy) .seed-warning p{color:var(--negative);margin:0;font-size:0.95rem}
-:where(.legacy) .device-grid{display:grid;grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));gap:1.5rem;margin:2rem 0}
-:where(.legacy) .device-card{background:var(--surface-2);border:2px solid var(--line);border-radius:16px;padding:2rem;cursor:pointer;transition:all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);position:relative;overflow:hidden}
-:where(.legacy) .device-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--data-line);opacity:0;transition:opacity 0.3s ease;color:var(--on-accent)}
-:where(.legacy) .device-card:hover{transform:translateY(-8px);border-color:var(--line-strong);box-shadow:none}
-:where(.legacy) .device-card:hover::before{opacity:1}
-:where(.legacy) .device-card.selected{border-color:var(--line-strong);background:rgb(var(--c-sage) / .1)}
-:where(.legacy) .device-card.selected::before{opacity:1}
-:where(.legacy) .device-tier{display:inline-block;font-size:0.7rem;text-transform:uppercase;letter-spacing:1px;padding:0.25rem 0.75rem;border-radius:12px;margin-bottom:1rem}
-:where(.legacy) .tier-intermediate{background:rgb(var(--c-sage) / .16);color:var(--text-2);border:1px solid var(--line)}
-:where(.legacy) .tier-fortress{background:rgb(var(--c-caution) / .14);color:var(--accent);border:1px solid rgb(var(--c-caution) / .5)}
-:where(.legacy) .tier-precision{background:rgb(var(--c-live) / .14);color:var(--live-text);border:1px solid rgb(var(--c-live) / .5)}
-:where(.legacy) .device-icon{font-size:3rem;margin-bottom:1rem}
-:where(.legacy) .device-name{font-size:1.25rem;font-weight:700;margin-bottom:0.5rem}
-:where(.legacy) .device-desc{font-size:0.9rem;color:var(--text-2);line-height:1.5}
-:where(.legacy) .amazon-link{display:inline-flex;align-items:center;gap:0.5rem;margin-top:1rem;padding:0.5rem 1rem;background:rgb(var(--c-caution) / .14);border:1px solid rgb(var(--c-caution) / .5);border-radius:8px;color:var(--caution);font-size:0.8rem;text-decoration:none;transition:all 0.3s ease}
-:where(.legacy) .amazon-link:hover{background:rgb(var(--c-caution) / .2);color:var(--caution)}
-:where(.legacy) .guide-container{display:none;margin-top:3rem}
-:where(.legacy) .guide-container.active{display:block;animation:fadeIn 0.5s ease}
-@keyframes fadeIn{from {opacity:0;transform:translateY(20px)} to {opacity:1;transform:translateY(0)}}
-:where(.legacy) .guide-layout{display:grid;grid-template-columns:1fr 400px;gap:2rem}
-@media (max-width: 1024px){:where(.legacy) .guide-layout{grid-template-columns:1fr}}
-:where(.legacy) .video-container{background:var(--bg);border-radius:16px;overflow:hidden;aspect-ratio:16/9;position:relative}
-:where(.legacy) .video-container iframe{width:100%;height:100%;border:none}
-:where(.legacy) .checklist-panel{background:var(--surface-2);border:2px solid var(--line);border-radius:16px;padding:1.5rem;position:sticky;top:100px;max-height:calc(100vh - 120px);overflow-y:auto}
-:where(.legacy) .checklist-header{display:flex;align-items:center;gap:0.75rem;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid var(--line)}
-:where(.legacy) .checklist-header i{font-size:1.5rem;color:var(--text-2)}
-:where(.legacy) .checklist-header h3{margin:0;font-size:1.1rem}
-:where(.legacy) .checklist-phase{margin-bottom:1.5rem}
-:where(.legacy) .phase-title{font-size:0.85rem;text-transform:uppercase;letter-spacing:1px;color:var(--text-2);margin-bottom:1rem;display:flex;align-items:center;gap:0.5rem}
-:where(.legacy) .phase-title::after{content:'';flex:1;height:1px;background:var(--data-line);color:var(--on-accent)}
-:where(.legacy) .checklist-item{display:flex;align-items:flex-start;gap:0.75rem;padding:0.75rem;margin-bottom:0.5rem;border-radius:8px;background:var(--surface);transition:all 0.3s ease;cursor:pointer}
-:where(.legacy) .checklist-item:hover{background:rgb(var(--c-sage) / .1)}
-:where(.legacy) .checklist-item.completed{background:rgb(var(--c-live) / .1)}
-:where(.legacy) .checklist-item.completed .check-box{background:var(--live);border-color:var(--live);color:var(--on-accent)}
-:where(.legacy) .checklist-item.completed .check-box i{opacity:1}
-:where(.legacy) .check-box{width:24px;height:24px;min-width:24px;border:2px solid var(--line-strong);border-radius:6px;display:flex;align-items:center;justify-content:center;transition:all 0.3s ease}
-:where(.legacy) .check-box i{font-size:0.75rem;color:var(--text);opacity:0;transition:opacity 0.2s ease}
-:where(.legacy) .check-text{font-size:0.9rem;line-height:1.4}
-:where(.legacy) .check-text strong{color:var(--text);display:block;margin-bottom:0.25rem}
-:where(.legacy) .check-text span{color:var(--text-2);font-size:0.8rem}
-:where(.legacy) .progress-bar{height:8px;background:var(--surface-2);border-radius:4px;margin-top:1.5rem;overflow:hidden}
-:where(.legacy) .progress-fill{height:100%;background:var(--data-line);border-radius:4px;transition:width 0.5s ease;width:0%;color:var(--on-accent)}
-:where(.legacy) .progress-text{font-size:0.85rem;color:var(--text-2);margin-top:0.5rem;text-align:center}
-:where(.legacy) .phase-cards{display:grid;grid-template-columns:repeat(3, 1fr);gap:1.5rem;margin:3rem 0}
-@media (max-width: 768px){:where(.legacy) .phase-cards{grid-template-columns:1fr}:where(.legacy) .hero-title{font-size:2rem}}
-:where(.legacy) .phase-card{background:var(--surface-2);border:1px solid var(--line);border-radius:16px;padding:2rem;text-align:center;position:relative}
-:where(.legacy) .phase-number{position:absolute;top:-15px;left:50%;transform:translateX(-50%);width:30px;height:30px;background:var(--data-line);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.9rem;color:var(--on-accent)}
-:where(.legacy) .phase-icon{font-size:2.5rem;margin-bottom:1rem;color:var(--text)}
-:where(.legacy) .phase-card h3{font-size:1.1rem;margin-bottom:0.75rem}
-:where(.legacy) .phase-card p{font-size:0.9rem;color:var(--text-2);margin:0}
-:where(.legacy) .sovereign-active .custody-hero{background:var(--surface)}
-:where(.legacy) .sovereign-active .device-card{border-color:var(--line)}
-:where(.legacy) .sovereign-active .checklist-panel{border-color:var(--line-strong)}
-:where(.legacy) .btc-sessions-credit{display:flex;align-items:center;gap:1rem;background:rgb(var(--c-mark) / .1);border:1px solid rgb(var(--c-mark) / .5);border-radius:12px;padding:1rem 1.5rem;margin-top:1.5rem}
-:where(.legacy) .btc-sessions-credit img{width:48px;height:48px;border-radius:50%}
-:where(.legacy) .btc-sessions-credit .credit-text{font-size:0.9rem}
-:where(.legacy) .btc-sessions-credit .credit-text strong{color:var(--text);display:block}
-:where(.legacy) .btc-sessions-credit .credit-text span{color:var(--text-2)}
-:where(.legacy) .steel-backup-section{background:rgb(var(--c-caution) / .1);border:2px solid rgb(var(--c-caution) / .5);border-radius:16px;padding:2rem;margin:3rem 0}
-:where(.legacy) .steel-backup-section h3{color:var(--caution);margin-bottom:1rem}
-:where(.legacy) .vendor-grid{display:grid;grid-template-columns:repeat(3, 1fr);gap:1rem;margin-top:1.5rem}
-@media (max-width: 768px){:where(.legacy) .vendor-grid{grid-template-columns:1fr}}
-:where(.legacy) .vendor-card{background:rgb(var(--c-bg) / .3);border:1px solid var(--line);border-radius:12px;padding:1.5rem;text-align:center}
-:where(.legacy) .vendor-card .vendor-number{background:var(--caution);color:var(--on-accent);width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;margin:0 auto 1rem}
-:where(.legacy) .vendor-card h4{font-size:1rem;margin-bottom:0.5rem}
-:where(.legacy) .vendor-card p{font-size:0.8rem;color:var(--text-2);margin-bottom:1rem}
-:where(.legacy) .ai-chat-fab{position:fixed;bottom:30px;right:30px;width:60px;height:60px;background:var(--data-line);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:1000;transition:all 0.3s ease;border:none;color:var(--on-accent)}
-:where(.legacy) .ai-chat-fab:hover{transform:scale(1.1);box-shadow:none}
-:where(.legacy) .ai-chat-fab i{font-size:1.5rem;color:var(--text)}
-:where(.legacy) .ai-chat-panel{position:fixed;bottom:100px;right:30px;width:380px;max-height:500px;background:var(--surface);border:2px solid var(--line-strong);border-radius:16px;display:none;flex-direction:column;z-index:1001;box-shadow:var(--shadow)}
-:where(.legacy) .ai-chat-panel.active{display:flex}
-:where(.legacy) .chat-header{padding:1rem;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:0.75rem}
-:where(.legacy) .chat-header img{width:40px;height:40px;border-radius:50%;border:2px solid var(--line-strong)}
-:where(.legacy) .chat-header-info h4{margin:0;font-size:1rem}
-:where(.legacy) .chat-header-info span{font-size:0.75rem;color:var(--live-text)}
-:where(.legacy) .chat-close{margin-left:auto;background:none;border:none;color:var(--text-2);cursor:pointer;font-size:1.25rem}
-:where(.legacy) .chat-messages{flex:1;overflow-y:auto;padding:1rem;max-height:300px}
-:where(.legacy) .chat-message{margin-bottom:1rem;display:flex;gap:0.75rem}
-:where(.legacy) .chat-message.ai .msg-avatar{width:32px;height:32px;background:var(--data-line);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.8rem;color:var(--on-accent)}
-:where(.legacy) .chat-message .msg-content{background:var(--surface);padding:0.75rem 1rem;border-radius:12px;max-width:80%;font-size:0.9rem;line-height:1.5}
-:where(.legacy) .chat-message.user{flex-direction:row-reverse}
-:where(.legacy) .chat-message.user .msg-content{background:rgb(var(--c-sage) / .16)}
-:where(.legacy) .chat-input-area{padding:1rem;border-top:1px solid var(--line);display:flex;gap:0.5rem}
-:where(.legacy) .chat-input-area input{flex:1;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:0.75rem;color:var(--text);font-size:0.9rem}
-:where(.legacy) .chat-input-area input::placeholder{color:var(--text-3)}
-:where(.legacy) .chat-input-area button{background:var(--data-line);border:none;border-radius:8px;padding:0.75rem 1rem;color:var(--on-accent);cursor:pointer;transition:background 0.3s ease}
-:where(.legacy) .chat-input-area button:hover{background:var(--data-line);color:var(--on-accent)}
-:where(.legacy) .upload-btn{background:var(--surface-2) !important}
-@media (max-width: 480px){:where(.legacy) .ai-chat-panel{width:calc(100% - 40px);right:20px;bottom:90px}}
+.warn{border:1px solid var(--negative);border-radius:14px;background:var(--surface);padding:clamp(18px,2.2vw,28px);margin-bottom:var(--gap-section,56px)}
+.warn h2{font:600 22px/1.25 var(--display);font-feature-settings:'ss02','ss03'}
+.warn p{color:var(--text-2);margin-top:10px;max-width:86ch}
+.warn p b{color:var(--text)}
+.src{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:8px}
+.src a{display:inline-flex;align-items:center;min-height:44px;font:600 15px/1.3 var(--font)}
+.steps{border-top:1px solid var(--line-strong)}
+.steps>li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:4px 14px;padding:22px 0;border-bottom:1px solid var(--line)}
+.steps>li>span{font:600 16px/1.6 var(--mono);color:var(--accent)}
+.steps h3{font:600 19px/1.35 var(--display);font-feature-settings:'ss02','ss03'}
+.steps p{grid-column:2;color:var(--text-2);margin-top:4px;max-width:66ch}
+.steps label{grid-column:3;grid-row:1;display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:-9px 0;padding-left:10px;font:600 14px/1 var(--font);color:var(--text-2);cursor:pointer}
+.steps input{width:20px;height:20px;margin:0;accent-color:var(--mark)}
+.steps>li:has(:checked) h3{color:var(--text-3)}
+.dev{display:grid;grid-template-columns:minmax(150px,.8fr) 1fr 1.15fr 1.25fr;gap:18px 26px;padding:20px 0;border-bottom:1px solid var(--line)}
+.dev:first-child{border-top:1px solid var(--line-strong)}
+.dev h3{font:600 18px/1.35 var(--font)}
+.dev h3 a{display:inline-flex;align-items:center;min-height:28px}
+.dev p{font:400 15px/1.5 var(--font);color:var(--text-2)}
+.dev p b{display:block;font:600 13px/1.4 var(--font);color:var(--text-3)}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 40px}
+.rules h3{font:600 18px/1.35 var(--display);font-feature-settings:'ss02','ss03'}
+.rules p{color:var(--text-2);margin-top:6px}
+@media (max-width:1100px){.dev{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.dev,.rules{grid-template-columns:1fr}.dev{gap:12px}.dev h3 a,.dev p a{min-height:44px;display:inline-flex;align-items:center}.steps>li{grid-template-columns:26px minmax(0,1fr) auto}.steps p{grid-column:1/-1}}
 </style>
 {% endblock %}
 {% block content %}
-<div class="content-wrapper">
-    <section class="custody-hero">
-        <div class="container">
-            <div class="hero-badge">
-                <i class="ic ic-shield-alt" aria-hidden="true"></i>
-                SOVEREIGN CUSTODY PROTOCOL
-            </div>
-            <h1 class="hero-title">The Sovereign Custody Manual</h1>
-            <p class="hero-subtitle">
-                Your technical roadmap from exchange-dependence to true financial sovereignty. 
-                Verify, don't trust. Air-gap when possible. Never share your seed.
-            </p>
-        </div>
-    </section>
-    <div class="container py-5">
-        <div class="seed-warning">
-            <div class="seed-warning-icon">
-                <i class="ic ic-exclamation-triangle" aria-hidden="true"></i>
-            </div>
-            <div>
-                <h4 aria-level="2"><i class="ic ic-skull-crossbones me-2" aria-hidden="true"></i>PROTOCOL PULSE SECURITY WARNING</h4>
-                <p>
-                    <strong>We will NEVER ask for your seed phrase.</strong> If you see any field asking for your 12 or 24 words, 
-                    you are being phished. Abort mission immediately. Your seed is your wealth—guard it with your life.
-                </p>
-            </div>
-        </div>
-        <div class="phase-cards">
-            <div class="phase-card">
-                <div class="phase-number">1</div>
-                <div class="phase-icon"><i class="ic ic-microchip" aria-hidden="true"></i></div>
-                <h3>Initialized Defense</h3>
-                <p>Select your hardware wallet based on your security needs and technical comfort level.</p>
-            </div>
-            <div class="phase-card">
-                <div class="phase-number">2</div>
-                <div class="phase-icon"><i class="ic ic-key" aria-hidden="true"></i></div>
-                <h3>Onboarding Sequence</h3>
-                <p>Verify seals, generate entropy, backup your seed on steel, and test your recovery.</p>
-            </div>
-            <div class="phase-card">
-                <div class="phase-number">3</div>
-                <div class="phase-icon"><i class="ic ic-handshake" aria-hidden="true"></i></div>
-                <h3>Sovereign Handshake</h3>
-                <p>Connect to Sparrow Wallet for watch-only access without exposing private keys.</p>
-            </div>
-        </div>
-        <h2 class="text-center mb-4">
-            <i class="ic ic-shield-alt me-2" style="color:var(--text-2)"></i>
-            Phase 1: Select Your Hardware
-        </h2>
-        <div class="device-grid">
-            <div class="device-card" data-device="jade" data-video="d4S8B7qG_1Y">
-                <span class="device-tier tier-intermediate">Intermediate Shield</span>
-                <div class="device-icon">🟢</div>
-                <div class="device-name">Blockstream Jade</div>
-                <div class="device-desc">
-                    Perfect for transitioning from mobile wallets. Features "Stateless" mode ensuring no data persists on device. 
-                    Air-gapped via camera for maximum security.
-                </div>
-                <a href="https://www.amazon.com/s?k=Blockstream+Jade" target="_blank" class="amazon-link">
-                    <i class="ic ic-amazon" aria-hidden="true"></i> Buy on Amazon
-                </a>
-            </div>
-            <div class="device-card" data-device="trezor" data-video="Zhla0oXchPc">
-                <span class="device-tier tier-intermediate">Intermediate Shield</span>
-                <div class="device-icon">⚫</div>
-                <div class="device-name">Trezor Safe 3</div>
-                <div class="device-desc">
-                    Open-source firmware with secure element. Easy setup with Trezor Suite. 
-                    Great balance of security and usability for intermediate users.
-                </div>
-                <a href="https://www.amazon.com/s?k=Trezor+Safe+3" target="_blank" class="amazon-link">
-                    <i class="ic ic-amazon" aria-hidden="true"></i> Buy on Amazon
-                </a>
-            </div>
-            <div class="device-card" data-device="coldcard" data-video="FAYmE5-40PQ">
-                <span class="device-tier tier-fortress">Technical Fortress</span>
-                <div class="device-icon">🔶</div>
-                <div class="device-name">Coldcard Mk4 / Q</div>
-                <div class="device-desc">
-                    The gold standard for air-gapped security. No USB, no Bluetooth—only SD card "handshakes" 
-                    for transaction signing. Dice roll entropy for paranoid-level randomness.
-                </div>
-                <a href="https://www.amazon.com/s?k=Coldcard+wallet" target="_blank" class="amazon-link">
-                    <i class="ic ic-amazon" aria-hidden="true"></i> Buy on Amazon
-                </a>
-            </div>
-            <div class="device-card" data-device="bitbox" data-video="4NyBysjDMvw">
-                <span class="device-tier tier-precision">European Precision</span>
-                <div class="device-icon">⬜</div>
-                <div class="device-name">BitBox02 Bitcoin-only</div>
-                <div class="device-desc">
-                    Minimalist Swiss design with secure chip. "Plug and Play" simplicity without 
-                    compromising on open-source auditability. Bitcoin-only firmware available.
-                </div>
-                <a href="https://www.amazon.com/s?k=BitBox02" target="_blank" class="amazon-link">
-                    <i class="ic ic-amazon" aria-hidden="true"></i> Buy on Amazon
-                </a>
-            </div>
-            <div class="device-card" data-device="ledger" data-video="6W9to-GSjvs">
-                <span class="device-tier tier-intermediate">Intermediate Shield</span>
-                <div class="device-icon">🔵</div>
-                <div class="device-name">Ledger Nano X/S+</div>
-                <div class="device-desc">
-                    Most popular hardware wallet worldwide. Secure element chip with Ledger Live integration. 
-                    Bluetooth connectivity for mobile use.
-                </div>
-                <a href="https://www.amazon.com/s?k=Ledger+Nano+X" target="_blank" class="amazon-link">
-                    <i class="ic ic-amazon" aria-hidden="true"></i> Buy on Amazon
-                </a>
-            </div>
-            <div class="device-card" data-device="sparrow" data-video="_EVDtos8ZgI">
-                <span class="device-tier tier-fortress">Software Fortress</span>
-                <div class="device-icon">🐦</div>
-                <div class="device-name">Sparrow Wallet</div>
-                <div class="device-desc">
-                    The "Pro" coordinator wallet. Connect any hardware wallet, create multisig, 
-                    and manage UTXOs with full coin control. Essential for sovereignty.
-                </div>
-                <a href="https://sparrowwallet.com" target="_blank" class="amazon-link" style="background:rgb(var(--c-sage) / .15);border-color:var(--line);color:var(--text-2)">
-                    <i class="ic ic-download" aria-hidden="true"></i> Download Free
-                </a>
-            </div>
-        </div>
-        <div class="steel-backup-section">
-            <h3><i class="ic ic-shield-alt me-2" aria-hidden="true"></i>Steel Seed Backup Options</h3>
-            <p style="color:var(--text)">
-                <strong>Fire & Flood-Proof Your Wealth:</strong> Paper backups can be destroyed by fire, water, or time. 
-                These DIY steel backup kits let you stamp or assemble your seed phrase onto indestructible metal plates 
-                in the privacy of your own home. Your words never leave your hands.
-            </p>
-            <div class="vendor-grid">
-                <div class="vendor-card">
-                    <div class="vendor-number"><i class="ic ic-capsules" aria-hidden="true"></i></div>
-                    <h4>Cryptosteel Capsule</h4>
-                    <p>Premium titanium capsule - assembles like a puzzle</p>
-                    <a href="https://www.amazon.com/s?k=Cryptosteel+Capsule" target="_blank" class="amazon-link">
-                        <i class="ic ic-amazon" aria-hidden="true"></i> View on Amazon
-                    </a>
-                </div>
-                <div class="vendor-card">
-                    <div class="vendor-number"><i class="ic ic-grip-lines" aria-hidden="true"></i></div>
-                    <h4>Billfodl</h4>
-                    <p>Stainless steel plates with sliding letter tiles</p>
-                    <a href="https://www.amazon.com/s?k=Billfodl+steel+backup" target="_blank" class="amazon-link">
-                        <i class="ic ic-amazon" aria-hidden="true"></i> View on Amazon
-                    </a>
-                </div>
-                <div class="vendor-card">
-                    <div class="vendor-number"><i class="ic ic-hammer" aria-hidden="true"></i></div>
-                    <h4>Blockplate</h4>
-                    <p>Thick steel plate - stamp your own letters</p>
-                    <a href="https://www.amazon.com/s?k=Blockplate+bitcoin" target="_blank" class="amazon-link">
-                        <i class="ic ic-amazon" aria-hidden="true"></i> View on Amazon
-                    </a>
-                </div>
-            </div>
-            <p style="color:var(--text-2);margin-top:1.5rem;font-size:0.85rem">
-                <i class="ic ic-info-circle me-1" aria-hidden="true"></i>
-                Store your steel backup in a secure location: home safe, bank safety deposit box, or fireproof lockbox.
-            </p>
-        </div>
-        <div style="background:var(--surface);border:2px solid rgb(var(--c-live) / .5);border-radius:16px;padding:2rem;margin:2.5rem 0;position:relative;overflow:hidden">
-            <div style="position:absolute;top:0;right:0;width:150px;height:150px;background:none;pointer-events:none"></div>
-            <div style="display:flex;align-items:flex-start;gap:1.5rem;flex-wrap:wrap">
-                <div style="width:70px;height:70px;background:var(--surface);border:2px solid rgb(var(--c-live) / .5);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0">
-                    <i class="ic ic-brain" style="font-size:1.8rem;color:var(--live-text)"></i>
-                </div>
-                <div style="flex:1;min-width:250px">
-                    <h3 style="color:var(--live-text);font-size:1.4rem;font-weight:700;margin:0 0 0.75rem 0;text-transform:uppercase;letter-spacing:1px">
-                        <i class="ic ic-dumbbell me-2" aria-hidden="true"></i>Recovery Drill
-                    </h3>
-                    <p style="color:var(--text);font-size:1rem;line-height:1.7;margin-bottom:1.25rem">
-                        <strong style="color:var(--live-text)">Practice your seed phrase backup</strong> using safe, non-BIP39 words before trusting your real fortune to memory. 
-                        This 6-step wizard tests your memory palace, sabotage resistance, and word order reconstruction.
-                    </p>
-                    <a href="{{ url_for('pages.recovery_drill') }}" style="display:inline-flex;align-items:center;gap:0.75rem;background:var(--live);color:var(--on-accent);padding:0.875rem 1.5rem;border-radius:8px;font-weight:700;text-decoration:none;transition:all 0.3s;font-size:0.95rem">
-                        <i class="ic ic-play-circle" aria-hidden="true"></i>
-                        Start Recovery Drill
-                        <i class="ic ic-arrow-right" style="font-size:0.85rem"></i>
-                    </a>
-                    <p style="color:var(--text-3);font-size:0.75rem;margin-top:1rem">
-                        <i class="ic ic-shield-alt me-1" aria-hidden="true"></i> Uses fake words only - your real seed phrase is never at risk
-                    </p>
-                </div>
-            </div>
-        </div>
-        <div class="guide-container" id="guideContainer">
-            <div class="guide-layout">
-                <div class="video-section">
-                    <h3 class="mb-3">
-                        <i class="ic ic-youtube me-2" style="color:var(--accent)"></i>
-                        <span id="videoTitle">Setup Walkthrough</span>
-                    </h3>
-                    <div class="video-container">
-                        <iframe id="videoPlayer" 
-                                src="" 
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                                allowfullscreen>
-                        </iframe>
-                    </div>
-                    <div class="btc-sessions-credit">
-                        <img src="https://yt3.googleusercontent.com/ytc/AIdro_nz_KZqN27ZFnJ14L8q8JUuEFoHLMYC_yEBK-LX8bPH5Q=s176-c-k-c0x00ffffff-no-rj" alt="BTC Sessions">
-                        <div class="credit-text">
-                            <strong>Powered by BTC Sessions</strong>
-                            <span>The most trusted voice in Bitcoin education. Subscribe for more sovereign tutorials.</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="checklist-panel" id="checklistPanel">
-                </div>
-            </div>
-        </div>
-    </div>
+<header class="phead"><h1 class="ph1">Cold storage guide</h1><p class="lede">Move your bitcoin from an exchange to keys that only you hold, in nine steps, and prove that you can recover it before any large amount moves.</p></header>
+<section class="warn" aria-labelledby="cc">
+  <h2 id="cc">If you own a COLDCARD, check when its seed was made</h2>
+  <p>A fault in the random number generator made weak seeds, and thieves have used it to take coins. Affected are seeds made on a <b>Mk2 or Mk3 with firmware 4.0.1 to 4.1.9</b>, on a <b>Mk4 or Mk5 before 5.6.0</b> and on a <b>Q before 1.5.0Q</b>. The Edge versions have their own numbers on the status page.</p>
+  <p>New firmware does not repair an old seed, and a weak seed stays weak when you move it to another device. If you added at least 50 private dice rolls of your own when you made it, it is not affected. If you did not, or if you are not sure, follow the maker’s guide: update, make a new seed, test it with a small payment, then move the coins. Keep the old backup until everything has arrived, and never type the old words into a website.</p>
+  <p class="src"><a class="link" href="https://coldcard.com/security/migrate" rel="noopener">Guide to moving the coins</a><a class="link" href="https://coldcard.com/security/status" rel="noopener">Security status, November 28, 2026</a><a class="link" href="https://blog.coinkite.com/coldcard-mk3-seed-generation-warning/" rel="noopener">First warning, July 30, 2026</a></p>
+</section>
+<div class="cols2">
+  <section aria-labelledby="how">{{ m.head('Nine steps', 'how') }}
+    <ol class="steps" data-steps>{% for key, title, text in steps %}
+      <li><span>{{ loop.index }}</span><h3>{{ title }}</h3><label><input type="checkbox" data-step="{{ key }}" aria-label="Done: {{ title }}">Done</label><p>{{ text|safe }}</p></li>{% endfor %}
+    </ol>
+  </section>
+  <aside class="aside">
+    <h2>We never ask for your words</h2>
+    <p>Nobody from Protocol Pulse, from a wallet maker or from an exchange needs your seed words, for any reason. Whoever asks is trying to steal from you, however helpful they sound.</p>
+    <h2>Your progress</h2>
+    <p aria-live="polite" data-progress>0 of {{ steps|length }} steps done</p>
+    <p class="hint">The ticks are kept in this browser only. They are not sent to us.</p>
+    <button class="btn btn--ghost btn--sm" type="button" data-clear hidden style="margin-top:12px">Clear the ticks</button>
+    <h2>Go on from here</h2>
+    <ul class="links"><li><a href="/drill">Recovery drill <span>Practice a restore</span></a></li><li><a href="/scorecard">Security check <span>8 questions</span></a></li>
+      <li><a href="https://www.youtube.com/watch?v=_EVDtos8ZgI" rel="noopener">Sparrow Wallet in 15 minutes <span>Video by BTC Sessions</span></a></li><li><a href="https://sparrowwallet.com/docs/best-practices.html" rel="noopener">Best practices <span>Sparrow Wallet</span></a></li></ul>
+  </aside>
 </div>
-<button class="ai-chat-fab" id="chatFab" title="Need help? Ask your Sovereign Guide!">
-    <i class="ic ic-robot" aria-hidden="true"></i>
-</button>
-<div class="ai-chat-panel" id="chatPanel">
-    <div class="chat-header">
-        <img src="https://api.dicebear.com/7.x/bottts/svg?seed=sovereign" alt="AI Guide">
-        <div class="chat-header-info">
-            <h4>Sovereign Guide</h4>
-            <span><i class="ic ic-circle me-1" style="font-size:11px"></i>Online - Ready to Help</span>
-        </div>
-        <button class="chat-close" id="chatClose"><i class="ic ic-times" aria-hidden="true"></i></button>
-    </div>
-    <div class="chat-messages" id="chatMessages">
-        <div class="chat-message ai">
-            <div class="msg-avatar"><i class="ic ic-robot" aria-hidden="true"></i></div>
-            <div class="msg-content">
-                Hey! I'm your Sovereign Guide. I'm here to help you set up your hardware wallet step by step. 
-                <strong>There are NO bad questions.</strong> I guarantee we'll complete this together. 
-                Stuck on a step? Send me a screenshot and I'll walk you through it!
-            </div>
-        </div>
-    </div>
-    <div class="chat-input-area">
-        <button class="upload-btn" id="uploadBtn" title="Upload screenshot"><i class="ic ic-image" aria-hidden="true"></i></button>
-        <input type="text" id="chatInput" placeholder="Ask anything about setup...">
-        <button id="chatSend"><i class="ic ic-paper-plane" aria-hidden="true"></i></button>
-    </div>
-    <input type="file" id="fileInput" accept="image/*" style="display:none">
-</div>
+<section class="sec" id="backup" aria-labelledby="bk">{{ m.head('Keeping the words safe', 'bk') }}
+  <div class="rules">
+    <div><h3>Do not cut the words into parts</h3><p>If every part is needed, losing one loses the coins. If two of three parts are enough, each part holds eight of twelve words, and that is too many to give away: in 2020 a programmer who knew eight words of a prize wallet <a class="link" href="https://decrypt.co/32853/hacker-reveals-how-he-cracked-a-bitcoin-address" rel="noopener">found the other four</a> by trying them all.</p></div>
+    <div><h3>Use a method made for sharing</h3><p>With several keys (multisig) or Shamir shares, one part alone reveals nothing and one lost part does no harm. Both need more care and more practice than one key, so begin with one, and test every part before you rely on it.</p></div>
+    <div><h3>Know what a passphrase does</h3><p>It is an extra secret on top of the words and opens a separate wallet. If you forget it, nobody can reset it, and your words alone will not bring the coins back. Write it down as carefully as the words and keep it in another place.</p></div>
+    <div><h3>Choose what it is written on</h3><p>Paper is fine to begin with and does not survive fire or water. Letters stamped into steel last much longer. A screenshot, a cloud note or an email to yourself is not a backup: it is a copy for anyone who gets into that account.</p></div>
+  </div>
+</section>
+<section class="sec" id="devices" aria-labelledby="dv">{{ m.head('Five hardware wallets', 'dv') }}
+  <p class="lede2">In alphabetical order, not ranked. We earn nothing from these links. Read the maker’s latest notice before you create a wallet.</p>
+  <div>{% for name, site, link, app, check_url, check, note_url, note in devices %}
+    <article class="dev"><h3><a class="link" href="{{ site }}" rel="noopener">{{ name }}</a></h3>
+      <p><b>Connects by</b>{{ link }}<br>{{ app }}</p>
+      <p><b>Check your backup</b><a class="link" href="{{ check_url }}" rel="noopener">{{ check }}</a></p>
+      <p><b>Security notice</b><a class="link" href="{{ note_url }}" rel="noopener">{{ note|safe }}</a></p></article>{% endfor %}
+  </div>
+  <p class="hint" style="margin-top:16px">Taken from the makers’ own pages on December 27, 2026.</p>
+</section>
 {% endblock %}
-{% block scripts %}
-<script>
-const DEVICE_CHECKLISTS = {
-    jade: {
-        title: 'Blockstream Jade Checklist',
-        steps: [
-            { phase: 'Unboxing', title: 'Verify Package Seal', desc: 'Check holographic seal is intact' },
-            { phase: 'Unboxing', title: 'Download Green Wallet', desc: 'Get Blockstream Green app on mobile' },
-            { phase: 'Unboxing', title: 'Connect via Bluetooth/USB', desc: 'Pair Jade with Green wallet' },
-            { phase: 'Setup', title: 'Set Up as New Wallet', desc: 'Choose to create new wallet' },
-            { phase: 'Setup', title: 'Generate 12-Word Seed', desc: 'Device generates your recovery words' },
-            { phase: 'Setup', title: 'Enable Stateless Mode', desc: 'No seed stored on device for max security' },
-            { phase: 'Backup', title: 'Write Words on Paper', desc: 'NEVER photograph or type digitally' },
-            { phase: 'Backup', title: 'Stamp on Steel Plates', desc: 'Use 3-vendor backup strategy' },
-            { phase: 'Backup', title: 'Store in Secure Locations', desc: 'Different locations for each third' },
-            { phase: 'Verify', title: 'Verify Seed on Device', desc: 'Jade will quiz you on your words' },
-            { phase: 'Verify', title: 'Receive Test Transaction', desc: 'Send small amount to verify setup' },
-            { phase: 'Sparrow', title: 'Install Sparrow Wallet', desc: 'Download from sparrowwallet.com' },
-            { phase: 'Sparrow', title: 'Export XPUB via QR', desc: 'Scan with Sparrow for watch-only' }
-        ]
-    },
-    trezor: {
-        title: 'Trezor Safe 3 Checklist',
-        steps: [
-            { phase: 'Unboxing', title: 'Verify Holographic Seal', desc: 'Check package seal matches Trezor.io' },
-            { phase: 'Unboxing', title: 'Download Trezor Suite', desc: 'Only from trezor.io/start' },
-            { phase: 'Unboxing', title: 'Connect via USB-C', desc: 'Use included cable' },
-            { phase: 'Setup', title: 'Update Firmware', desc: 'Install latest firmware via Suite' },
-            { phase: 'Setup', title: 'Create New Wallet', desc: 'Generate fresh seed on device' },
-            { phase: 'Setup', title: 'Set Strong PIN', desc: 'Use 6+ digits, avoid patterns' },
-            { phase: 'Setup', title: 'Enable Passphrase (Optional)', desc: 'Extra security layer - hidden wallet' },
-            { phase: 'Backup', title: 'Write 12/24 Words', desc: 'Use included recovery card' },
-            { phase: 'Backup', title: 'Create Steel Backup', desc: 'Stamp/assemble full seed on fireproof steel' },
-            { phase: 'Backup', title: 'Test Recovery Words', desc: 'Verify all words are readable on steel' },
-            { phase: 'Verify', title: 'Verify Backup in Suite', desc: 'Confirm seed was written correctly' },
-            { phase: 'Verify', title: 'Send Test Transaction', desc: 'Receive & send small amount' },
-            { phase: 'Sparrow', title: 'Connect to Sparrow', desc: 'File > New Wallet > Trezor' }
-        ]
-    },
-    coldcard: {
-        title: 'Coldcard Mk4/Q Checklist',
-        steps: [
-            { phase: 'Unboxing', title: 'Verify Bag Number', desc: 'Match bag# on coldcard.com/verify' },
-            { phase: 'Unboxing', title: 'Check Anti-Tampering', desc: 'Inspect for physical modifications' },
-            { phase: 'Setup', title: 'Power via Battery/USB', desc: 'Use power-only cable for air-gap' },
-            { phase: 'Setup', title: 'Upgrade Firmware', desc: 'Download from coldcard.com via SD' },
-            { phase: 'Setup', title: 'Set Dual-PIN', desc: 'Main PIN + Duress PIN for plausible deniability' },
-            { phase: 'Setup', title: 'Generate Seed with Dice', desc: 'Roll 99 dice for true randomness' },
-            { phase: 'Backup', title: 'Write 24 Words', desc: 'Use included seed cards' },
-            { phase: 'Backup', title: '3-Vendor Steel Split', desc: 'Each third to different manufacturer' },
-            { phase: 'Backup', title: 'Create Encrypted Backup', desc: 'Save to SD card with password' },
-            { phase: 'Verify', title: 'Restore from SD Backup', desc: 'Verify encrypted backup works' },
-            { phase: 'Verify', title: 'Test Address Verification', desc: 'Export address and verify on device' },
-            { phase: 'Sparrow', title: 'Export XPUB via SD Card', desc: 'Settings > Export > Sparrow' },
-            { phase: 'Sparrow', title: 'Import to Sparrow', desc: 'Create watch-only wallet' },
-            { phase: 'Sparrow', title: 'Sign PSBT Air-Gapped', desc: 'Transfer via SD card only' }
-        ]
-    },
-    bitbox: {
-        title: 'BitBox02 Checklist',
-        steps: [
-            { phase: 'Unboxing', title: 'Verify Vacuum Seal', desc: 'Package should be vacuum sealed' },
-            { phase: 'Unboxing', title: 'Download BitBoxApp', desc: 'Only from shiftcrypto.ch' },
-            { phase: 'Unboxing', title: 'Connect via USB-C', desc: 'Use included cable' },
-            { phase: 'Setup', title: 'Set Device Password', desc: 'Touch gestures on device' },
-            { phase: 'Setup', title: 'Create New Wallet', desc: 'Device generates 24-word seed' },
-            { phase: 'Setup', title: 'Create microSD Backup', desc: 'Encrypted backup on included SD' },
-            { phase: 'Backup', title: 'Write Seed on Paper', desc: 'Never rely solely on SD backup' },
-            { phase: 'Backup', title: '3-Vendor Steel Split', desc: 'Distribute across manufacturers' },
-            { phase: 'Verify', title: 'Verify via BitBoxApp', desc: 'Confirm recovery words' },
-            { phase: 'Verify', title: 'Send Test Transaction', desc: 'Verify signing works' },
-            { phase: 'Sparrow', title: 'Install Sparrow Wallet', desc: 'Download from official site' },
-            { phase: 'Sparrow', title: 'Connect BitBox02', desc: 'File > New Wallet > BitBox02' }
-        ]
-    },
-    ledger: {
-        title: 'Ledger Nano Checklist',
-        steps: [
-            { phase: 'Unboxing', title: 'Verify Shrink Wrap', desc: 'Check factory seal intact' },
-            { phase: 'Unboxing', title: 'Download Ledger Live', desc: 'Only from ledger.com' },
-            { phase: 'Unboxing', title: 'Connect Device', desc: 'USB-C or Bluetooth for Nano X' },
-            { phase: 'Setup', title: 'Set Up as New Device', desc: 'Never use pre-configured device' },
-            { phase: 'Setup', title: 'Create PIN Code', desc: '4-8 digit PIN, avoid patterns' },
-            { phase: 'Setup', title: 'Generate 24-Word Seed', desc: 'Device displays words one at a time' },
-            { phase: 'Backup', title: 'Write on Recovery Sheet', desc: 'Use included paper or steel' },
-            { phase: 'Backup', title: 'Steel Backup Strategy', desc: 'Split across 3 vendors' },
-            { phase: 'Verify', title: 'Confirm Recovery Phrase', desc: 'Ledger will quiz you' },
-            { phase: 'Verify', title: 'Install Bitcoin App', desc: 'Via Ledger Live Manager' },
-            { phase: 'Verify', title: 'Create Bitcoin Account', desc: 'Generate receive address' },
-            { phase: 'Sparrow', title: 'Connect to Sparrow', desc: 'File > New Wallet > Ledger' },
-            { phase: 'Sparrow', title: 'Verify Address on Device', desc: 'Always confirm on hardware' }
-        ]
-    },
-    sparrow: {
-        title: 'Sparrow Wallet Setup',
-        steps: [
-            { phase: 'Download', title: 'Download Sparrow', desc: 'From sparrowwallet.com only' },
-            { phase: 'Download', title: 'Verify GPG Signature', desc: 'Check download authenticity' },
-            { phase: 'Download', title: 'Install Application', desc: 'Run installer for your OS' },
-            { phase: 'Connect', title: 'Choose Server Type', desc: 'Public, Private, or Bitcoin Core' },
-            { phase: 'Connect', title: 'Connect to Server', desc: 'Wait for sync to complete' },
-            { phase: 'Wallet', title: 'Create New Wallet', desc: 'File > New Wallet' },
-            { phase: 'Wallet', title: 'Choose Script Type', desc: 'Native SegWit (bc1q) recommended' },
-            { phase: 'Wallet', title: 'Connect Hardware Wallet', desc: 'Scan or USB connect your device' },
-            { phase: 'Wallet', title: 'Import XPUB', desc: 'Creates watch-only wallet' },
-            { phase: 'Verify', title: 'Verify First Address', desc: 'Confirm matches hardware display' },
-            { phase: 'Verify', title: 'Label Your UTXOs', desc: 'Privacy through coin control' },
-            { phase: 'Advanced', title: 'Enable Tor (Optional)', desc: 'Privacy for network requests' },
-            { phase: 'Advanced', title: 'Set Up Multisig', desc: 'Multiple devices for max security' }
-        ]
-    }
-};
-const videoTitles = {
-    'jade': 'Blockstream Jade Complete Setup',
-    'trezor': 'Trezor Safe 3 Setup Guide',
-    'coldcard': 'Coldcard Mk4 Air-Gapped Setup',
-    'bitbox': 'BitBox02 Bitcoin-Only Tutorial',
-    'ledger': 'Ledger Nano Setup Guide',
-    'sparrow': 'Sparrow Wallet Masterclass'
-};
-document.addEventListener('DOMContentLoaded', function() {
-    const deviceCards = document.querySelectorAll('.device-card');
-    const guideContainer = document.getElementById('guideContainer');
-    const videoPlayer = document.getElementById('videoPlayer');
-    const videoTitle = document.getElementById('videoTitle');
-    const checklistPanel = document.getElementById('checklistPanel');
-    let currentDevice = null;
-    let completedSteps = JSON.parse(localStorage.getItem('custodyProgress') || '{}');
-    function renderChecklist(device) {
-        const config = DEVICE_CHECKLISTS[device];
-        if (!config) return;
-        const phases = {};
-        config.steps.forEach((step, idx) => {
-            if (!phases[step.phase]) phases[step.phase] = [];
-            phases[step.phase].push({ ...step, idx });
-        });
-        let html = `
-            <div class="checklist-header">
-                <i class="ic ic-tasks" aria-hidden="true"></i>
-                <h3>${config.title}</h3>
-            </div>
-        `;
-        const deviceCompleted = completedSteps[device] || [];
-        Object.entries(phases).forEach(([phase, steps]) => {
-            html += `
-                <div class="checklist-phase">
-                    <div class="phase-title">
-                        <i class="ic ic-chevron-right" aria-hidden="true"></i> ${phase}
-                    </div>
-            `;
-            steps.forEach(step => {
-                const isCompleted = deviceCompleted.includes(step.idx);
-                html += `
-                    <div class="checklist-item ${isCompleted ? 'completed' : ''}" data-step="${step.idx}">
-                        <div class="check-box"><i class="ic ic-check" aria-hidden="true"></i></div>
-                        <div class="check-text">
-                            <strong>${step.title}</strong>
-                            <span>${step.desc}</span>
-                        </div>
-                    </div>
-                `;
-            });
-            html += '</div>';
-        });
-        const totalSteps = config.steps.length;
-        const completedCount = deviceCompleted.length;
-        const percent = (completedCount / totalSteps) * 100;
-        html += `
-            <div class="progress-bar">
-                <div class="progress-fill" style="width: ${percent}%"></div>
-            </div>
-            <div class="progress-text">${completedCount} of ${totalSteps} steps completed</div>
-        `;
-        checklistPanel.innerHTML = html;
-        checklistPanel.querySelectorAll('.checklist-item').forEach(item => {
-            item.addEventListener('click', function() {
-                const stepIdx = parseInt(this.dataset.step);
-                let deviceProgress = completedSteps[device] || [];
-                if (deviceProgress.includes(stepIdx)) {
-                    deviceProgress = deviceProgress.filter(s => s !== stepIdx);
-                } else {
-                    deviceProgress.push(stepIdx);
-                }
-                completedSteps[device] = deviceProgress;
-                localStorage.setItem('custodyProgress', JSON.stringify(completedSteps));
-                renderChecklist(device);
-            });
-        });
-    }
-    deviceCards.forEach(card => {
-        card.addEventListener('click', function() {
-            deviceCards.forEach(c => c.classList.remove('selected'));
-            this.classList.add('selected');
-            const videoId = this.dataset.video;
-            const device = this.dataset.device;
-            currentDevice = device;
-            videoPlayer.src = `https://www.youtube-nocookie.com/embed/${videoId}?rel=0&modestbranding=1`;
-            videoTitle.textContent = videoTitles[device] || 'Setup Walkthrough';
-            renderChecklist(device);
-            guideContainer.classList.add('active');
-            setTimeout(() => {
-                guideContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }, 100);
-        });
-    });
-    const chatFab = document.getElementById('chatFab');
-    const chatPanel = document.getElementById('chatPanel');
-    const chatClose = document.getElementById('chatClose');
-    const chatInput = document.getElementById('chatInput');
-    const chatSend = document.getElementById('chatSend');
-    const chatMessages = document.getElementById('chatMessages');
-    const uploadBtn = document.getElementById('uploadBtn');
-    const fileInput = document.getElementById('fileInput');
-    chatFab.addEventListener('click', () => {
-        chatPanel.classList.toggle('active');
-    });
-    chatClose.addEventListener('click', () => {
-        chatPanel.classList.remove('active');
-    });
-    function addMessage(content, isUser = false) {
-        const msg = document.createElement('div');
-        msg.className = `chat-message ${isUser ? 'user' : 'ai'}`;
-        msg.innerHTML = isUser ? 
-            `<div class="msg-content">${content}</div>` :
-            `<div class="msg-avatar"><i class="ic ic-robot" aria-hidden="true"></i></div><div class="msg-content">${content}</div>`;
-        chatMessages.appendChild(msg);
-        chatMessages.scrollTop = chatMessages.scrollHeight;
-    }
-    async function sendToAI(message) {
-        addMessage(message, true);
-        const device = currentDevice || 'hardware wallet';
-        const systemPrompt = `You are a friendly Bitcoin hardware wallet setup expert. The user is setting up a ${device}. 
-        Be encouraging, patient, and thorough. There are NO bad questions. 
-        If they seem stuck, offer step-by-step guidance. Keep responses concise but helpful.`;
-        try {
-            const response = await fetch('/api/chat/ask', {
-                method: 'POST',
-                headers: {'Content-Type': 'application/json'},
-                body: JSON.stringify({
-                    question: message,
-                    context: `User is setting up ${device}. Help them complete their hardware wallet setup.`
-                })
-            });
-            const data = await response.json();
-            addMessage(data.response || "I'm here to help! Can you tell me more about where you're stuck?");
-        } catch (error) {
-            addMessage("I'm having trouble connecting right now, but don't worry - just describe your issue and I'll do my best to help!");
-        }
-    }
-    chatSend.addEventListener('click', () => {
-        const msg = chatInput.value.trim();
-        if (msg) {
-            sendToAI(msg);
-            chatInput.value = '';
-        }
-    });
-    chatInput.addEventListener('keypress', (e) => {
-        if (e.key === 'Enter') {
-            const msg = chatInput.value.trim();
-            if (msg) {
-                sendToAI(msg);
-                chatInput.value = '';
-            }
-        }
-    });
-    uploadBtn.addEventListener('click', () => fileInput.click());
-    fileInput.addEventListener('change', function() {
-        if (this.files && this.files[0]) {
-            const file = this.files[0];
-            addMessage(`📷 Uploaded: ${file.name}`, true);
-            addMessage("Thanks for the screenshot! Let me take a look... Can you describe what step you're on and what's confusing you? I'll walk you through it step by step.");
-        }
-    });
-    if (localStorage.getItem('sovereignMode') === 'enabled') {
-        document.body.classList.add('sovereign-active');
-    }
-});
-</script>
-{% endblock %}
+{% block scripts %}<script src="{{ asset_url('js/pp-custody.js') }}" defer></script>{% endblock %}

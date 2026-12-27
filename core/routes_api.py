@@ -17,6 +17,7 @@ from routes_helpers import (
     get_space_transcript, summarize_for_tweet,
     _jwt_required, api_customer_required, newsletter_subscribe_request, _apply_rate_limit, _JWT_SECRET, _JWT_ALGORITHM, _JWT_EXPIRY_HOURS, _jwt,
 )
+import features
 import hashlib
 import json
 import logging
@@ -85,6 +86,7 @@ api_bp = Blueprint('api', __name__)
 _btcmap_cache = {'data': None, 'ts': 0}
 
 @api_bp.route('/api/map/btcmap')
+@features.design('tools.btcmap')
 def api_btcmap():
     """Proxy/cache BTCMap elements — refreshes every 24h"""
     import time as _time
@@ -5242,6 +5244,7 @@ def schiff_refresh():
         return jsonify({"error": str(e)}), 500
 
 @api_bp.route('/api/schiff/statements')
+@features.design('pages.never_built')
 def schiff_statements_api():
     """Return public statements list as JSON."""
     try:

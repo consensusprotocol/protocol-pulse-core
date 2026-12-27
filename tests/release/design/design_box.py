@@ -68,11 +68,11 @@ def get(m, path, user=None, **headers):
         _page[0] = None
 
 
-def user(m, tier):
+def user(m, tier, admin=False):
     import models
     with m.app.app_context():
         name = f'design_{tier}_{uuid.uuid4().hex[:6]}'
-        u = models.User(username=name, email=f'{name}@example.test', subscription_tier=tier)
+        u = models.User(username=name, email=f'{name}@example.test', subscription_tier=tier, is_admin=admin)
         u.set_password('correct horse battery staple')
         m.db.session.add(u)
         m.db.session.commit()

@@ -18,7 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 KEEP = ('core/', 'templates/', 'services/', 'config/', 'data/books/', 'static/pp26/', 'static/css/', 'static/js/', 'static/fonts/',
         'static/vendor/', 'static/brand/', 'static/images/books/', 'static/images/default-covers/')
-FILES = {'scripts/refresh_book_metrics.py', 'data/convergence_config.yaml', 'data/media_preview.json',
+FILES = {'scripts/refresh_book_metrics.py', 'data/convergence_config.yaml', 'data/media_preview.json', 'data/referrals.json',
          'data/media_topics.json', 'data/sentiment_config.yaml', 'data/tpa_calibration.json',
          'data/tpa_scenario_correlations.json', 'data/tpa_scenarios.json', 'static/sw.js', 'static/manifest.json',
          'static/favicon.ico', 'static/robots.txt'}
@@ -36,7 +36,7 @@ def wanted(path):
 
 # Everything the design adds to web-rc9's 65 files. A release lists each of them in core/RELEASE.json, and the site
 # checks that list when it starts, so a partly copied release reports "mismatch" on /health.
-DESIGN = ('core/design_f/*.py', 'core/design_f/*.json', 'core/blueprints/intelligence.py', 'core/blueprints/panopticon.py', 'templates/f/**/*.html', 'static/css/pp-system.css', 'static/css/pp-pages.css', 'static/css/pp-legacy.css',
+DESIGN = ('core/design_f/*.py', 'core/design_f/*.json', 'core/blueprints/intelligence.py', 'core/blueprints/panopticon.py', 'templates/f/**/*.html', 'static/css/pp-system.css', 'static/css/pp-pages.css', 
           'static/css/pp-books.css', 'static/images/books/*-*.jpg', 'static/js/pp-*.js', 'static/vendor/*', 'static/fonts/*', 'static/brand/*')
 
 

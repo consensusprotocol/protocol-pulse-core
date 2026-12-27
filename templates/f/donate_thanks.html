@@ -1,27 +1,20 @@
-{% extends "_legacy.html" %}
-{% block icons %}{{ icon_css('check') }}{% endblock %}
-{% block title %}Thank You | Protocol Pulse{% endblock %}
-{% block head %}
-<style>
-:where(.legacy) .thanks-page{min-height:100vh;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:40px 20px}
-:where(.legacy) .thanks-card{background:var(--bg);border:1px solid rgb(var(--c-live) / .5);border-radius:20px;padding:50px;text-align:center;max-width:500px}
-:where(.legacy) .thanks-icon{width:80px;height:80px;background:rgb(var(--c-live) / .14);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 25px}
-:where(.legacy) .thanks-icon i{font-size:2.5rem;color:var(--live-text)}
-:where(.legacy) .thanks-title{font-family:var(--font);font-size:1.8rem;color:var(--text);margin-bottom:15px}
-:where(.legacy) .thanks-message{font-family:var(--font);font-size:0.95rem;color:var(--text-2);line-height:1.6;margin-bottom:30px}
-:where(.legacy) .thanks-btn{display:inline-block;padding:14px 30px;background:var(--live);border-radius:10px;color:var(--on-accent);font-family:var(--font);font-size:0.9rem;font-weight:600;text-decoration:none;transition:all 0.3s ease}
-:where(.legacy) .thanks-btn:hover{background:var(--live);color:var(--on-accent)}
-</style>
-{% endblock %}
+{% extends '_shell.html' %}
+{% import '_macros.html' as m with context %}
+{# Without a card processor the donation service sends the visitor here with ?donation=sim_...: nothing was paid. #}
+{% set unpaid = request.args.get('donation', '').startswith('sim_') %}
+{% block title %}{{ 'No payment was made' if request.args.get('donation', '').startswith('sim_') else 'Thank you' }} | Protocol Pulse{% endblock %}
+{% block robots %}noindex, follow{% endblock %}
+{% block head %}<style>.acts{display:flex;flex-wrap:wrap;gap:10px}</style>{% endblock %}
 {% block content %}
-<div class="thanks-page">
-    <div class="thanks-card">
-        <div class="thanks-icon">
-            <i class="ic ic-check" aria-hidden="true"></i>
-        </div>
-        <h1 class="thanks-title">Thank You, Sovereign!</h1>
-        <p class="thanks-message">Your support helps us maintain our independence and continue delivering truth-focused Bitcoin journalism. You're now part of the Protocol Pulse mission.</p>
-        <a href="/" class="thanks-btn">Return to Intel Hub</a>
-    </div>
-</div>
+<div class="fpage"><div class="fpage__in">
+{% if unpaid %}
+  <h1 class="ph1">No payment was made</h1>
+  <p class="lede">Card payments are switched off at the moment, so nothing was charged. You can still send bitcoin over Lightning.</p>
+  <div class="acts"><a class="btn btn--primary" href="/donate/bitcoin">Donate bitcoin</a><a class="btn btn--ghost" href="/articles">Read the news</a></div>
+{% else %}
+  <h1 class="ph1">Thank you</h1>
+  <p class="lede">Your support pays for our work. If something went wrong with your payment, please write to us.</p>
+  <div class="acts"><a class="btn btn--primary" href="/articles">Read the news</a><a class="btn btn--ghost" href="/contact">Contact us</a></div>
+{% endif %}
+</div></div>
 {% endblock %}

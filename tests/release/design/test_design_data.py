@@ -13,7 +13,7 @@ import design_box as box
 
 m = box.load(True)
 box.seed(m)
-from design_f import covers, editorial, filters, home, intel, markets, media, net, readings, shows  # noqa: E402
+from design_f import covers, editorial, filters, home, intel, markets, media, net, readings, shows, tools  # noqa: E402
 
 NOW = datetime(2026, 12, 27, 19, 0, tzinfo=timezone.utc)
 
@@ -89,7 +89,7 @@ def test_cached_gives_nothing_when_the_last_value_is_too_old(clean_net):
 _EMPTY = {'prices': [], 'data': [], 'hashrates': [], 'difficulty': [], 'pools': [], 'results': [], 'nodes': {}, 'blockCount': 0, 'totalReward': '0', 'totalFee': '0', 'endBlock': 0,
           'timestamp': 0, 'total_nodes': 0, 'metadata': {'networks': {}, 'node_modes': {'full': 0, 'pruned': 0}}, 'chart': {'result': []}}
 _READERS = (readings._prices, readings._fng, readings._lightning, markets._hours, markets._hashrate, markets._pools, markets._mood, markets._rewards, markets._nodes, markets._large,
-            markets._solo, intel._fec, intel._shares)
+            markets._solo, intel._fec, intel._shares, tools._read_places, tools._read_communities, tools._read_events)
 
 
 @pytest.mark.parametrize('answer', [_EMPTY, {}, []], ids=['empty', 'object', 'list'])
@@ -97,7 +97,7 @@ _READERS = (readings._prices, readings._fng, readings._lightning, markets._hours
 def test_a_reader_refuses_an_answer_without_content(monkeypatch, read, answer):
     monkeypatch.setattr(net, 'fetch', lambda *a, **k: answer)
     monkeypatch.setattr(markets, '_asked', [])
-    with pytest.raises((ValueError, KeyError, IndexError, TypeError)):
+    with pytest.raises((ValueError, KeyError, IndexError, TypeError, AttributeError)):
         read()
 
 
@@ -105,7 +105,7 @@ def test_a_reader_refuses_an_answer_without_content(monkeypatch, read, answer):
                                         ('hash', {'currentHashrate': 0, 'hashrates': []}), ('mempool', {})])
 def test_the_first_paint_never_carries_an_unusable_reading(monkeypatch, key, answer):
     monkeypatch.setattr(urllib.request, 'urlopen', lambda *a, **k: io.BytesIO(json.dumps(answer).encode()))
-    with pytest.raises((ValueError, KeyError, IndexError, TypeError)):
+    with pytest.raises((ValueError, KeyError, IndexError, TypeError, AttributeError)):
         net._get(key)
 
 

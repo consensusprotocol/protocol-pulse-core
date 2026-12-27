@@ -22,9 +22,9 @@
       <ul class="fy__why" data-why hidden></ul></div>
     {% if check %}
     <div class="fy__ways" data-ways>
-      <button class="btn btn--ghost" type="button" data-way="photo"><i class="ic ic-image" aria-hidden="true"></i>Photo</button>
-      <button class="btn btn--ghost" type="button" data-way="voice"><i class="ic ic-microphone" aria-hidden="true"></i><span data-voice>Read it aloud</span></button>
-      <button class="btn btn--ghost" type="button" data-way="type" aria-expanded="false" aria-controls="fy-form"><i class="ic ic-edit" aria-hidden="true"></i>Type it in</button>
+      <button class="btn btn--ghost" type="button" data-way="photo">{{ m.icon('image') }}Photo</button>
+      <button class="btn btn--ghost" type="button" data-way="voice">{{ m.icon('mic') }}<span data-voice>Read it aloud</span></button>
+      <button class="btn btn--ghost" type="button" data-way="type" aria-expanded="false" aria-controls="fy-form">{{ m.icon('pencil') }}Type it in</button>
     </div>
     <form class="fy__form" id="fy-form" data-form hidden><div class="field"><label for="fy-text">What does it say?</label><textarea id="fy-text" rows="5" maxlength="4000" required></textarea></div><button class="btn btn--primary btn--wide" type="submit">Check it</button></form>
     <button class="btn btn--ghost" type="button" data-again hidden>Check something else</button>
@@ -60,7 +60,7 @@
 
 <p class="note fy__src">Where the rules come from: <a href="https://www.ledger.com/phishing-campaigns-status" target="_blank" rel="noopener">Ledger on fake letters, calls and emails</a>. Karen’s story is told in her own words in the episode above.</p>
 {% endblock %}
-{% block head %}{{ icon_css('image microphone edit') }}<style>
+{% block head %}<style>
 .fy{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start}
 .fy__h{font:600 clamp(24px,2.2vw,30px)/1.2 var(--display);letter-spacing:-.012em;font-feature-settings:'ss02','ss03'}
 .fy__s{font:400 18px/1.55 var(--font);color:var(--text-2);margin-top:8px}

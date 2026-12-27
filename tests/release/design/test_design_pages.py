@@ -10,9 +10,8 @@ import design_box as box
 
 m = box.load(True)
 SLUGS = box.seed(m)
-OLD_LOOK = {'/sentry'}          # an operator's page, listed in docs/integration/REPORT.md
 BARE = {'/offline'}             # must work without style sheets or a database
-ANSWERS = {'/yield': 404, '/books/market': 404, '/unsubscribe': 400, '/extension/download': 404}
+ANSWERS = {'/sentry': 404, '/yield': 404, '/books/market': 404, '/unsubscribe': 400}
 PAGES = [p for p in box.pages(m)] + ['/articles/' + SLUGS['design-0'], '/category/regulation', '/search?q=bitcoin', '/articles?page=2', '/media?show=test-show',
                                      '/media?kind=listen', '/books?q=lepard&view=list', '/no-such-page']
 TURNSTILE = 'https://challenges.cloudflare.com/turnstile/'
@@ -57,7 +56,7 @@ def page(path):
 
 
 def html_pages():
-    return [p for p in PAGES if p not in OLD_LOOK]
+    return PAGES
 
 
 @pytest.mark.parametrize('path', html_pages())
@@ -68,7 +67,7 @@ def test_page(path):
         assert r.headers['Location'].startswith(('/', 'https://')) and want == 200
         return
     assert r.status_code == want
-    if r.mimetype != 'text/html' or path in ('/unsubscribe', '/extension/download'):
+    if r.mimetype != 'text/html' or path == '/unsubscribe':
         return
     text = r.get_data(as_text=True)
     d = Doc(text)
@@ -159,6 +158,19 @@ def test_member_pages_need_a_member():
         assert box.get(m, path, user=free).status_code == 302, path
 
 
+def test_the_drafts_tool_is_for_administrators():
+    assert [box.get(m, '/sentry', user=u).status_code for u in (None, box.user(m, 'commander'), box.user(m, 'free', admin=True))] == [404, 404, 200]
+
+
+def test_partner_links_work_without_their_file(monkeypatch, tmp_path):
+    from design_f import tools
+    assert box.get(m, '/go/meanwhile').headers['Location'].startswith('https://application.meanwhile.bm/')
+    assert box.get(m, '/go/rns').headers['Location'].startswith('https://rns.id/')
+    assert box.get(m, '/go/nobody').headers['Location'] == '/logistics'
+    monkeypatch.setattr(tools, 'ROOT', tmp_path)
+    assert box.get(m, '/go/meanwhile').headers['Location'] == '/logistics'
+
+
 def test_contact_keeps_what_was_typed():
     c = box.client(m)
     with c.session_transaction(base_url=box.HTTPS) as s:
@@ -172,6 +184,9 @@ def test_contact_keeps_what_was_typed():
 def test_a_page_with_a_key_is_not_kept_by_anyone():
     r = box.get(m, '/subscribe/terminal/success?session_id=none')
     assert r.status_code == 200 and r.headers['Cache-Control'] == 'private, no-store'
+    for path in ('/donate', '/contact', '/login'):  # a form token is one visitor's own
+        r = box.get(m, path)
+        assert 'name="csrf_token" value="' in r.get_data(as_text=True) and r.headers['Cache-Control'].startswith('private'), path
 
 
 def test_error_pages():

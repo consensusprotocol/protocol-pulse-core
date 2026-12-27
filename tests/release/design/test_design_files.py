@@ -7,8 +7,7 @@ import pytest
 import design_box as box
 
 ROOT = box.ROOT
-CSS = sorted((ROOT / 'static' / 'css').glob('pp-[blps]*.css'))
-CSS = [p for p in CSS if p.name in ('pp-system.css', 'pp-pages.css', 'pp-legacy.css', 'pp-books.css')]
+CSS = [ROOT / 'static' / 'css' / f'pp-{name}.css' for name in ('system', 'pages', 'books')]
 JS = [p for p in sorted((ROOT / 'static' / 'js').glob('pp-*.js')) if p.name != 'pp-article.js']
 HTML = sorted((ROOT / 'templates' / 'f').rglob('*.html'))
 HEX = re.compile(r'(?<![\w&/#-])#([0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})(?![\w-])')

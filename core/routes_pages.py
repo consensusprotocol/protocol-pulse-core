@@ -279,6 +279,7 @@ def predictive_hud():
     return render_template('predictive_hud.html')
 
 @pages_bp.route('/map')
+@features.design('tools.merchants')
 def merchant_map():
     """Sovereign Merchant Map - Interactive BTC vendor locator"""
     return render_template('merchant_map.html')
@@ -711,6 +712,7 @@ def extension_page():
     return render_template('extension.html')
 
 @pages_bp.route('/extension/download')
+@features.design('pages.show', 'extension.html')
 def download_extension():
     """Download the browser extension as a ZIP file"""
     import zipfile
@@ -2597,6 +2599,7 @@ def nostr_page():
 import json
 
 @pages_bp.route('/meetup-map')
+@features.design('tools.meetups')
 def meetup_map():
     """Bitcoin meetup and merchant map"""
     from services.meetup_map_service import meetup_map_service
@@ -2878,6 +2881,7 @@ def dynamic_og_image(og_type):
     return response
 
 @pages_bp.route('/sentry')
+@features.design('pages.operators', 'pages.sentry')
 def sentry():
     """Sentry Megaphone: list social drafts (SentryJob) and legacy queue. No login required."""
     try:
@@ -2901,6 +2905,7 @@ def sentry():
     )
 
 @pages_bp.route('/logistics')
+@features.design('pages.show', 'logistics.html')
 def logistics():
     """Infrastructure Index - Transparency disclosure for commercial relationships"""
     try:
@@ -2913,6 +2918,7 @@ def logistics():
     return render_template('logistics.html', manifest=manifest, now=datetime.utcnow())
 
 @pages_bp.route('/go/<string:partner_key>')
+@features.design('tools.go')
 def affiliate_redirect(partner_key):
     """Clean redirect for affiliate partners with click tracking"""
     try:
@@ -3159,6 +3165,7 @@ def _p3_init_tables():
 
 @pages_bp.route('/go/meanwhile')
 @limiter.limit("30 per minute")
+@features.design('tools.go', 'meanwhile')
 def affiliate_go_meanwhile():
     """Track click → redirect to Meanwhile with referral code."""
     _p3_init_tables()
@@ -3184,6 +3191,7 @@ def affiliate_go_meanwhile():
 
 @pages_bp.route('/go/rns')
 @limiter.limit("30 per minute")
+@features.design('tools.go', 'rns')
 def affiliate_go_rns():
     """Track click → redirect to RNS.ID with referral code."""
     _p3_init_tables()
@@ -3320,6 +3328,7 @@ except Exception as _schiff_import_err:
 
 @pages_bp.route('/schiff')
 @pages_bp.route('/brian')
+@features.design('pages.show', 'schiff_bot.html')
 def schiff_bot():
     """Brian the Hypocrisy Analyst — Schiff-Bot page."""
     try:
