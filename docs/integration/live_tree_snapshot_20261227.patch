@@ -1,0 +1,101 @@
+diff --git a/core/routes.py b/core/routes.py
+index d2b5deb95..c8735ea58 100644
+--- a/core/routes.py
++++ b/core/routes.py
+@@ -29,6 +29,8 @@ app.register_blueprint(admin_bp)
+ app.register_blueprint(api_bp)
+ app.register_blueprint(auth_bp)
+ app.register_blueprint(pages_bp)
++from routes_books import books_bp
++app.register_blueprint(books_bp)
+ 
+ logging.info("All route blueprints registered: admin, api, auth, pages")
+ 
+@@ -72,6 +74,8 @@ def _first_visit_onboarding():
+ @app.after_request
+ def _set_visited_cookie(response):
+     """Set pp_visited cookie on onboarding and homepage responses."""
++    if request.path in ('/', '/books', '/admin/editorial'):
++        response.headers['Cache-Control']='private, no-store'
+     if request.path in ('/', '/onboarding/commander', '/signal-terminal'):
+         if not request.cookies.get('pp_visited'):
+             response.set_cookie('pp_visited', '1', max_age=365*24*60*60, httponly=True, samesite='Lax')
+diff --git a/core/routes_admin.py b/core/routes_admin.py
+index 8a02429ea..8c2bfd1a6 100644
+--- a/core/routes_admin.py
++++ b/core/routes_admin.py
+@@ -232,6 +232,27 @@ def api_admin_newsletter_preview():
+     except Exception as e:
+         return f'<html><body style="background:#000;color:#f55;padding:40px;font-family:monospace;">Preview error: {e}</body></html>', 500, {'Content-Type': 'text/html'}
+ 
++@admin_bp.route('/admin/editorial')
++@login_required
++@admin_required
++def editorial_desk():
++    import json, datetime as clock
++    from pathlib import Path
++    try:
++        file = Path('/home/ultron/pp_preserve/editorial_v1/site_stage/desk.json')
++        if file.is_symlink() or file.stat().st_size > 2000000:
++            abort(503)
++        payload = json.loads(file.read_text())
++        expires = clock.datetime.fromisoformat(payload['s']['expires'])
++        if not all(row[2].startswith(('https://www.youtube.com/', 'https://github.com/')) for row in payload['drafts']):
++            abort(503)
++        stale = clock.datetime.now(clock.timezone.utc) >= expires
++        response = make_response(render_template('admin/editorial.html', stale=stale, **payload))
++    except (OSError, ValueError, KeyError, TypeError, IndexError):
++        response = make_response('Editorial snapshot unavailable', 503)
++    response.headers.update({'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex, nofollow', 'Referrer-Policy': 'no-referrer'})
++    return response
++
+ @admin_bp.route('/admin')
+ @login_required
+ @admin_required
+diff --git a/core/routes_pages.py b/core/routes_pages.py
+index 02ebf78d2..470bb9a2c 100644
+--- a/core/routes_pages.py
++++ b/core/routes_pages.py
+@@ -115,6 +115,15 @@ def sitemap_xml():
+ @cache.cached(timeout=60, key_prefix=_index_cache_key)
+ def index():
+     """Homepage with featured articles, segment-based Bento-box ranking"""
++    from pathlib import Path as PPPath
++    if (PPPath(__file__).parent / "pp26.enabled").is_file():
++        try:
++            from pp26_news import home
++            items = models.Article.query.filter_by(published=True, premium_tier=None).order_by(models.Article.created_at.desc()).limit(7).all()
++            return home(items)
++        except Exception:
++            import logging
++            logging.exception("News homepage unavailable, serving legacy page")
+     featured_articles = models.Article.query.filter_by(published=True, featured=True).order_by(models.Article.created_at.desc()).limit(3).all()
+     # Fallback: if no featured articles, promote highest importance_score recent articles
+     if not featured_articles:
+diff --git a/scripts/tmux_cleanup.sh b/scripts/tmux_cleanup.sh
+index cc26081f9..a4e1e41a5 100755
+--- a/scripts/tmux_cleanup.sh
++++ b/scripts/tmux_cleanup.sh
+@@ -2,7 +2,7 @@
+ # Auto-cleanup dead/idle tmux sessions older than 2 hours
+ # Preserves: watchdog_llm, yespbx_* (yespbx.com site + tunnel, see ~/yespbx/GUIDE.md), pipeline, render_forensic, media_audit, intel_audit, oracle_forensic, sovereign_context, panopticon
+ 
+-KEEP_SESSIONS="watchdog_llm|yespbx_|hanson|hh_|ep18_|boomers_|codex|pipeline|render_forensic|media_audit|intel_audit|oracle_forensic|sovereign_context|panopticon|zombie_fix|join_redesign"
++KEEP_SESSIONS="watchdog_llm|yespbx_|hanson|hh_|ep18_|boomers_|codex|pipeline|render_forensic|media_audit|intel_audit|oracle_forensic|sovereign_context|panopticon|zombie_fix|join_redesign|^homepage_reforge$|^homepage_preview$|^book_terminal"
+ 
+ CLEANED=0
+ while IFS= read -r line; do
+diff --git a/templates/admin/base_admin.html b/templates/admin/base_admin.html
+index 26f5434c4..04ca8778f 100644
+--- a/templates/admin/base_admin.html
++++ b/templates/admin/base_admin.html
+@@ -297,6 +297,9 @@
+     <a class="ad-nav-link {% if current_path == '/admin' %}active{% endif %}" href="/admin">
+       <i class="fas fa-chart-line"></i><span>Dashboard</span>
+     </a>
++    <a class="ad-nav-link {% if current_path == '/admin/editorial' %}active{% endif %}" href="/admin/editorial">
++      <i class="fas fa-newspaper"></i><span>Editorial desk</span>
++    </a>
+     <a class="ad-nav-link {% if current_path == '/admin/board' %}active{% endif %}" href="/admin/board">
+       <i class="fas fa-columns"></i><span>Ops Board</span>
+     </a>
