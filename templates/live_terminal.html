@@ -6559,11 +6559,7 @@ function initNodeGlobe() {
         document.body.appendChild(toast);
         setTimeout(() => { toast.style.opacity='0'; toast.style.transition='opacity 0.5s'; setTimeout(()=>toast.remove(),500); }, 5000);
 
-        fetch('/api/tweet-new-node', {
-            method: 'POST',
-            headers: {'Content-Type':'application/json'},
-            body: JSON.stringify({new_nodes: newCount, total: totalCount})
-        }).catch(()=>{});
+        // Phase 0: visitors' browsers no longer post to X automatically.
     }
 
     // Red pulse ripple on the visualizer container (NOT the canvas)

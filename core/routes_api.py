@@ -9,12 +9,13 @@ from werkzeug.utils import secure_filename
 from app import app, db, limiter, cache
 from routes_helpers import (
     models, verify_turnstile, admin_required, premium_required,
+    api_admin_required, service_token_valid, paid_call_guard,
     premium_hub_required, _require_csrf, _trigger_sentiment_classification,
     ai_service, reddit_service, content_generator, content_engine,
     substack_service, rss_service, media_feed_service, printful_service,
     price_service, newsletter_service, ghl_service, ADMIN_SECRET,
     get_space_transcript, summarize_for_tweet,
-    _jwt_required, _apply_rate_limit, _JWT_SECRET, _JWT_ALGORITHM, _JWT_EXPIRY_HOURS, _jwt,
+    _jwt_required, api_customer_required, newsletter_subscribe_request, _apply_rate_limit, _JWT_SECRET, _JWT_ALGORITHM, _JWT_EXPIRY_HOURS, _jwt,
 )
 import hashlib
 import json
@@ -30,6 +31,7 @@ import threading
 import time
 from services.node_service import NodeService
 from services.lsat_service import lsat_required
+from services.twilio_auth import twilio_signed
 from services.dune_service import get_hub_widget_data as dune_hub_data
 from services.lunarcrush_service import get_hub_widget_data as lunar_hub_data
 
@@ -518,6 +520,7 @@ def api_github_btc_activity():
     return jsonify(result)
 
 @api_bp.route('/api/chat/ask', methods=['POST'])
+@paid_call_guard("chat")
 def chat_ask_alex():
     """API endpoint for Ask Alex chat interactions"""
     try:
@@ -936,11 +939,7 @@ def get_more_podcasts_api(rss_source):
 
 @api_bp.route('/api/books/metrics')
 def api_book_metrics():
-    """Book Terminal: every registry book with its Amazon US Best Sellers Rank and data_status.
-
-    Payload built by core/book_metrics.py from data/books/registry.json + data/book_metrics.json.
-    Any failure answers 503 {"error": ..., "books": []}, never a silent 200.
-    """
+    """Registry rows with explicit unavailable ranks while source qualification is pending."""
     try:
         import book_metrics
         payload, status = book_metrics.metrics_response()
@@ -1049,6 +1048,7 @@ def search_episodes():
         return jsonify({'episodes': [], 'error': str(e)}), 500
 
 @api_bp.route('/api/rss/refresh')
+@api_admin_required  # Phase 0: admin/internal action, was anonymous
 def refresh_rss_feeds():
     """API endpoint to manually refresh RSS feeds (admin use)"""
     if not rss_service:
@@ -1158,71 +1158,28 @@ def merch_checkout():
         return jsonify({'error': str(e)}), 500
 
 @api_bp.route('/api/newsletter/subscribe', methods=['POST'])
-@limiter.limit("5 per minute")
+@limiter.shared_limit("5 per minute", scope="newsletter-subscribe")
 def api_newsletter_subscribe():
-    """Subscribe to newsletter — JSON API."""
-    data = request.get_json(silent=True) or {}
-    # Cloudflare Turnstile bot check
-    cf_token = data.get('cf-turnstile-response', '')
-    if not verify_turnstile(cf_token):
-        return jsonify({'success': False, 'message': 'CAPTCHA verification failed'}), 403
-    email = (data.get('email') or request.form.get('email', '')).strip().lower()
-    if not email or '@' not in email:
-        return jsonify({'success': False, 'message': 'Valid email required'}), 400
-    source = request.referrer or 'api'
-    # Check existing
-    existing = models.NewsletterSubscriber.query.filter_by(email=email).first()
-    if existing and existing.subscribed:
-        return jsonify({'success': False, 'message': 'Already subscribed'}), 409
-    if existing and not existing.subscribed:
-        existing.subscribed = True
-        existing.unsubscribed_at = None
-        db.session.commit()
-        return jsonify({'success': True, 'message': 'Re-subscribed successfully'})
-    unsub_token = str(uuid.uuid4())
-    sub = models.NewsletterSubscriber(
-        email=email,
-        unsubscribe_token=unsub_token,
-        subscribed=True,
-        source=source[:50] if isinstance(source, str) else 'api',
-    )
-    db.session.add(sub)
-    # Also set User flag
-    user = models.User.query.filter_by(email=email).first()
-    if user:
-        user.newsletter_subscribed = True
-    db.session.commit()
+    """Subscribe to newsletter — JSON API (rc3: same path as the form route)."""
+    payload, status = newsletter_subscribe_request()
+    return jsonify(payload), status
 
-    # Send welcome email — write to retry queue first, then attempt immediately
-    import threading, json as _json, pathlib as _pl
-    _queue_dir = _pl.Path('/home/ultron/protocol_pulse/data/email_queue')
-    _queue_dir.mkdir(parents=True, exist_ok=True)
-    _queue_file = _queue_dir / f'welcome_{unsub_token[:8]}.json'
-    _queue_file.write_text(_json.dumps({'email': email, 'token': unsub_token, 'type': 'welcome'}))
-    def _send_welcome():
-        try:
-            from services.newsletter_service import _send_welcome_email
-            ok = _send_welcome_email(email, unsub_token)
-            if ok and _queue_file.exists():
-                _queue_file.unlink()  # Remove from queue on success
-                logging.info('Welcome email sent and dequeued for %s', email)
-        except Exception as _e:
-            logging.warning('Welcome email failed for %s (queued for retry): %s', email, _e)
-    threading.Thread(target=_send_welcome, daemon=True).start()
+def newsletter_operator_authorized():
+    """rc3: newsletter send/dispatch authorization. Loopback is NOT trusted
+    (behind the tunnel every visitor is loopback). Accepted:
+      - a logged-in administrator (cookie session; CSRF enforced globally), or
+      - X-PP-Service-Token matching PP_NEWSLETTER_TOKEN (>= 32 chars, constant time).
+    ADMIN_SECRET / localhost shortcuts are removed."""
+    if current_user.is_authenticated and getattr(current_user, 'is_admin', False):
+        return True
+    return service_token_valid('PP_NEWSLETTER_TOKEN', header_name='X-PP-Service-Token')
 
-    return jsonify({'success': True, 'message': 'Subscribed to Protocol Pulse'})
 
 @api_bp.route('/api/newsletter/send', methods=['POST'])
+@limiter.limit("6 per hour")
 def api_newsletter_send():
-    """Admin-only: trigger newsletter send."""
-    # Check admin session or ADMIN_SECRET header
-    admin_ok = False
-    if hasattr(current_user, 'is_admin') and current_user.is_authenticated and current_user.is_admin:
-        admin_ok = True
-    secret = request.headers.get('X-Admin-Secret', '')
-    if secret and ADMIN_SECRET and secret == ADMIN_SECRET:
-        admin_ok = True
-    if not admin_ok:
+    """Admin or service token only: trigger newsletter send."""
+    if not newsletter_operator_authorized():
         return jsonify({'success': False, 'error': 'Unauthorized'}), 403
     from services.newsletter import NewsletterEngine
     engine = NewsletterEngine()
@@ -1230,14 +1187,11 @@ def api_newsletter_send():
     return jsonify(result)
 
 @api_bp.route('/api/newsletter/dispatch', methods=['POST'])
+@limiter.limit("6 per hour")
 def api_newsletter_dispatch():
-    """Dispatch latest newsletter queue item. Localhost = no auth, external = X-Admin-Secret."""
-    remote = request.remote_addr
-    is_local = remote in ('127.0.0.1', '::1', 'localhost')
-    if not is_local:
-        secret = request.headers.get('X-Admin-Secret', '')
-        if not secret or not ADMIN_SECRET or secret != ADMIN_SECRET:
-            return jsonify({'success': False, 'error': 'Unauthorized'}), 403
+    """Dispatch latest newsletter queue item. rc3: admin or service token only."""
+    if not newsletter_operator_authorized():
+        return jsonify({'success': False, 'error': 'Unauthorized'}), 403
 
     import glob, shutil
     project_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -1444,6 +1398,7 @@ def api_publish_article(article_id):
         return jsonify({'error': f'Failed to publish article: {str(e)}'}), 500
 
 @api_bp.route('/api/sentiment/generate', methods=['POST'])
+@api_admin_required  # Phase 0: admin/internal action, was anonymous
 def api_generate_sentiment():
     """API endpoint to trigger sentiment report generation"""
     try:
@@ -1506,6 +1461,7 @@ def stream_sentiment():
     return response
 
 @api_bp.route('/api/sentiment/classify', methods=['POST'])
+@api_admin_required  # Phase 0: admin/internal action, was anonymous
 def api_classify_article():
     """Trigger classification of a specific article. Admin or internal use."""
     try:
@@ -1526,6 +1482,7 @@ def api_classify_article():
         return jsonify({'success': False, 'error': str(e)}), 500
 
 @api_bp.route('/api/sentiment/batch', methods=['POST'])
+@api_admin_required  # Phase 0: admin/internal action, was anonymous
 def api_batch_classify():
     """Trigger batch classification. Rate-limited."""
     try:
@@ -1775,6 +1732,7 @@ def api_v2_sentiment_heatmap():
         return jsonify({"success": True, "data": []})
 
 @api_bp.route('/api/sarah-briefing/generate', methods=['POST'])
+@api_admin_required  # Phase 0: admin/internal action, was anonymous
 def api_generate_sarah_briefing():
     """API endpoint to trigger Sarah's daily briefing generation"""
     import traceback
@@ -1792,6 +1750,7 @@ def api_generate_sarah_briefing():
         return jsonify({'success': False, 'error': error_msg})
 
 @api_bp.route('/api/sarah-briefing/check-flash', methods=['POST'])
+@api_admin_required  # Phase 0: admin/internal action, was anonymous
 def api_check_emergency_flash():
     """API endpoint to check for emergency sentiment shifts"""
     try:
@@ -1841,7 +1800,8 @@ def api_v2_articles():
     category = request.args.get('category', None)
     sort = request.args.get('sort', 'newest')
 
-    q = models.Article.query
+    from routes_helpers import public_articles
+    q = public_articles()  # PP-WEB-ELIGIBILITY: published only
     if category:
         q = q.filter(models.Article.category.ilike(f'%{category}%'))
     if sort == 'popular':
@@ -1883,12 +1843,10 @@ def api_v2_article_detail(slug):
     """Single article by slug or id for Next.js frontend."""
     from flask import jsonify
     # Try slug first, then id
-    a = models.Article.query.filter_by(slug=slug).first()
-    if not a:
-        try:
-            a = models.Article.query.get(int(slug))
-        except (ValueError, TypeError):
-            pass
+    from routes_helpers import public_article_by_slug, public_article_by_id
+    a = public_article_by_slug(slug)  # PP-WEB-ELIGIBILITY: published only
+    if not a and slug.isdigit():
+        a = public_article_by_id(int(slug))
     if not a:
         return jsonify({'error': 'not found'}), 404
     return jsonify({'article': {
@@ -2190,9 +2148,14 @@ def api_live_tweets():
         }), 500
 
 @api_bp.route('/api/subscribe', methods=['POST'])
+@limiter.shared_limit("5 per minute", scope="newsletter-subscribe")
 def subscribe():
-    email = request.json.get('email')
-    first_name = request.json.get('first_name', '')
+    data = request.get_json(silent=True) or {}
+    # rc3: same bot check as every other newsletter path (no missing-token exception).
+    if not verify_turnstile(str(data.get('cf-turnstile-response') or ''), action='newsletter'):
+        return jsonify({'success': False, 'message': 'CAPTCHA verification failed'}), 403
+    email = data.get('email')
+    first_name = data.get('first_name', '')
     if not email:
         return jsonify({'error': 'Email required'}), 400
     
@@ -2235,6 +2198,7 @@ def _generate_episode_teaser(episode_title: str, series_title: str) -> str:
         return f"Next: {episode_title} - Continue your sovereign education journey."
 
 @api_bp.route('/api/series/teaser', methods=['POST'])
+@api_admin_required  # Phase 0: admin/internal action, was anonymous
 def get_series_teaser():
     """API endpoint to get AI-generated teaser for next episode"""
     data = request.get_json() or {}
@@ -2247,19 +2211,33 @@ def get_series_teaser():
     teaser = _generate_episode_teaser(episode_title, series_title)
     return jsonify({'teaser': teaser})
 
-@api_bp.route('/api/trigger-automation', methods=['POST', 'GET'])
+@api_bp.route('/api/trigger-automation', methods=['POST'])
+@limiter.limit("12 per hour")
 def trigger_automation():
-    """Webhook endpoint to trigger article generation (cron or admin). Use ?force=1 with POST when logged in as admin to skip cooldown."""
+    """Internal trigger for article generation (Phase 0 hardened).
+
+    Allowed callers:
+      * service: header X-PP-Service-Token == env PP_AUTOMATION_TOKEN (>= 32 chars)
+      * a logged-in administrator (may add ?force=1 to skip the cooldown)
+    Loopback origin is NOT trusted (the Cloudflare tunnel is loopback too).
+    Generated articles are saved UNPUBLISHED (see services/automation.py).
+    """
+    is_service = service_token_valid('PP_AUTOMATION_TOKEN')
+    is_admin = bool(current_user.is_authenticated and getattr(current_user, "is_admin", False))
+    if not (is_service or is_admin):
+        logging.warning("trigger-automation rejected: no valid service token or admin session")
+        return jsonify({"status": "error", "message": "unauthorized"}), 401
+    if is_admin and not is_service:
+        # Browser-originated admin call: require the session CSRF token.
+        _require_csrf()
+
     import sys as _asys
     for _ap in ["/home/ultron/protocol_pulse","/home/ultron/protocol_pulse/core"]:
         if _ap not in _asys.path: _asys.path.insert(0,_ap)
     import os as _aos; _aos.chdir("/home/ultron/protocol_pulse/core")
     from services.automation import generate_article_with_tracking
 
-    force = request.args.get("force") in ("1", "true", "yes")
-    if force and request.method == "POST":
-        if not current_user.is_authenticated or not getattr(current_user, "is_admin", False):
-            return jsonify({"status": "error", "message": "Admin required to use force=1"}), 403
+    force = request.args.get("force") in ("1", "true", "yes") and is_admin
     result = generate_article_with_tracking(force=force)
     
     if result.get('success'):
@@ -2294,6 +2272,7 @@ def trigger_automation():
             'status': 'success',
             'message': msg,
             'article_id': result.get('article_id'),
+            'published': result.get('published', False),
             'stub': result.get('stub'),
             'error': result.get('error'),
         }), 200
@@ -2499,7 +2478,7 @@ def api_pro_metrics():
     except Exception as e:
         return jsonify({"error": str(e)})
 
-@api_bp.route('/api/debug/media')
+# Phase 0: /api/debug/media route removed (anonymous service introspection).
 def debug_media():
     return jsonify({
         "media_service_exists": media_feed_service is not None,
@@ -3903,7 +3882,11 @@ def crm_webhook_callback():
     
     Allows HighLevel to send events back to Protocol Pulse
     (e.g., when a user books a Sovereign Alignment Call, upgrade to Alpha-Elite)
+    rc3: the sender must present X-PP-CRM-Secret matching PP_CRM_WEBHOOK_SECRET
+    (>= 32 chars). Unconfigured -> every callback is rejected (fail closed).
     """
+    if not service_token_valid('PP_CRM_WEBHOOK_SECRET', header_name='X-PP-CRM-Secret'):
+        return jsonify({'success': False, 'error': 'unauthorized'}), 403
     try:
         data = request.get_json() or {}
         event_type = data.get('type', data.get('event', 'unknown'))
@@ -4052,19 +4035,23 @@ def api_rtsa_foundational():
     })
 
 @api_bp.route("/v1/signals/live", methods=["GET"])
-@lsat_required
-@_jwt_required
+@api_customer_required
 def v1_signals_live(**kwargs):
     """
     Commander: Last 10 BTC-relevant live signals with btc_lens_sentiment.
     Query params: ?limit=10 (max 50)
+    rc3: one gate (API JWT, active pp_live_ key, or paid LSAT); see api_customer_required.
     """
     user_id = kwargs.get("_jwt_user_id")
     tier = kwargs.get("_jwt_tier")
+    access = kwargs.get("_pp_access") or {"source": "jwt"}
 
-    allowed, meta = _apply_rate_limit(user_id, tier)
-    if not allowed:
-        return jsonify({"error": "Rate limit exceeded", "meta": meta}), 429
+    if access["source"] == "jwt":
+        allowed, meta = _apply_rate_limit(user_id, tier)
+        if not allowed:
+            return jsonify({"error": "Rate limit exceeded", "meta": meta}), 429
+    else:
+        meta = dict(access.get("meta") or {}, source=access["source"])
 
     limit = min(int(request.args.get("limit", 10)), 50)
 
@@ -4596,6 +4583,7 @@ def api_charts_price_alert():
         return jsonify({"error": "internal error"}), 500
 
 @api_bp.route("/api/charts/ai-explain", methods=["POST"])
+@paid_call_guard("charts-ai")
 def api_charts_ai_explain():
     """AI chart interpretation via Anthropic Claude."""
     try:
@@ -5460,6 +5448,20 @@ def _commander_required():
 
 _term_cache: dict = {}
 
+def _obs_iso(v):
+    """Provider observation time -> ISO-8601 UTC string, or None when unknown."""
+    try:
+        if v is None or v == "":
+            return None
+        if isinstance(v, (int, float)) or (isinstance(v, str) and v.isdigit()):
+            return datetime.utcfromtimestamp(int(v)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        if isinstance(v, str):
+            return datetime.strptime(v[:19], "%Y-%m-%dT%H:%M:%S").strftime("%Y-%m-%dT%H:%M:%SZ")
+    except Exception:
+        return None
+    return None
+
+
 def _term_cached(key: str, ttl: int, fn):
     """Simple TTL cache for terminal free endpoints."""
     now = _t.time()
@@ -5503,6 +5505,8 @@ def _fetch_btc_price_detail() -> dict:
             "market_cap": mktcap,
             "dominance":  round(dom, 1),
             "ts": datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "observed_at": _obs_iso(md.get("last_updated") or d.get("last_updated")) if price else None,
+            "time_basis": "provider",
         }
     except Exception as e:
         logging.warning("btc_price detailed fetch error: %s — trying simple endpoint", e)
@@ -5511,7 +5515,8 @@ def _fetch_btc_price_detail() -> dict:
         r = requests.get(
             "https://api.coingecko.com/api/v3/simple/price",
             params={"ids": "bitcoin", "vs_currencies": "usd",
-                    "include_24hr_change": "true", "include_market_cap": "true"},
+                    "include_24hr_change": "true", "include_market_cap": "true",
+                    "include_last_updated_at": "true"},
             timeout=6,
         )
         d = r.json().get("bitcoin", {})
@@ -5526,6 +5531,8 @@ def _fetch_btc_price_detail() -> dict:
             "market_cap": d.get("usd_market_cap", 0),
             "dominance": 0,
             "ts": datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "observed_at": _obs_iso(d.get("last_updated_at")) if price else None,
+            "time_basis": "provider",
         }
     except Exception as e2:
         logging.warning("btc_price simple fetch also failed: %s", e2)
@@ -5547,13 +5554,15 @@ def _fetch_btc_price_detail() -> dict:
                         "change_24h_usd": 0, "change_7d_pct": 0, "change_30d_pct": 0,
                         "high_24h": 0, "low_24h": 0, "market_cap": 0, "dominance": 0,
                         "ts": datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"), "source": "local_cache",
+                        "observed_at": None, "time_basis": "unknown",
                     }
     except Exception:
         pass
     return {"price": 0, "change_24h_pct": 0, "change_24h_usd": 0,
             "change_7d_pct": 0, "change_30d_pct": 0, "high_24h": 0,
             "low_24h": 0, "market_cap": 0, "dominance": 0,
-            "ts": datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ")}
+            "ts": datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "observed_at": None, "time_basis": "unknown", "error": "price unavailable"}
 
 def _fetch_mempool() -> dict:
     try:
@@ -5569,6 +5578,8 @@ def _fetch_mempool() -> dict:
             "fee_medium":       f.get("hourFee", 10),
             "fee_high":         f.get("fastestFee", 25),
             "ts": datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "observed_at": datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ") if ("count" in m and "hourFee" in f) else None,
+            "time_basis": "fetch",
         }
     except Exception as e:
         logging.warning("mempool fetch error: %s", e)
@@ -5590,6 +5601,8 @@ def _fetch_fear_greed() -> dict:
             "last_week": val(6) if len(data) > 6 else val(min(len(data)-1, 2)),
             "last_month": val(min(len(data)-1, 3)),
             "ts": datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "observed_at": _obs_iso(data[0].get("timestamp")) if data else None,
+            "time_basis": "provider",
         }
     except Exception as e:
         logging.warning("fear_greed fetch error: %s", e)
@@ -5615,9 +5628,10 @@ def _fetch_macro() -> dict:
                 price = meta.get("regularMarketPrice", 0)
                 prev  = meta.get("previousClose") or meta.get("chartPreviousClose") or price
                 chg   = ((price - prev) / prev * 100) if prev else 0
-                out[name] = {"price": round(price, 2), "change_pct": round(chg, 2)}
+                out[name] = {"price": round(price, 2), "change_pct": round(chg, 2),
+                             "observed_at": _obs_iso(meta.get("regularMarketTime")) if price else None}
             except Exception:
-                out[name] = {"price": 0, "change_pct": 0}
+                out[name] = {"price": 0, "change_pct": 0, "observed_at": None}
         # BTC/gold and BTC/sp500 ratios need BTC price
         btc = _term_cache.get("btc_price", ({"price": 0},))[0].get("price", 0)
         gold = out.get("GOLD", {}).get("price", 1) or 1
@@ -5915,6 +5929,8 @@ def api_v2_terminal_latest():
                 } for a in arts],
                 "total": total,
                 "ts": datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"),
+                "observed_at": arts[0].created_at.strftime("%Y-%m-%dT%H:%M:%SZ") if arts and arts[0].created_at else None,
+                "time_basis": "article",
             }
         except Exception as e:
             return {"articles": [], "total": 0, "ts": datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"), "error": str(e)}
@@ -6075,7 +6091,7 @@ def api_search():
                    rank
             FROM articles
             JOIN articles_fts ON articles.id = articles_fts.rowid
-            WHERE articles_fts MATCH ?
+            WHERE articles_fts MATCH ? AND articles.published = 1
         """
         params = [fts_query]
         if category:
@@ -6269,6 +6285,7 @@ def api_stage_broadcast_status():
 
 @api_bp.route('/api/oracle/chat', methods=['POST'])
 @limiter.limit("6 per minute")
+@paid_call_guard("oracle-chat")
 def api_oracle_chat_ratelimited():
     """Rate-limited proxy for oracle chat — prevents denial-of-wallet attacks."""
     import requests as _req
@@ -6292,6 +6309,7 @@ def api_oracle_chat_ratelimited():
 
 @api_bp.route('/api/oracle/speak', methods=['POST'])
 @limiter.limit("3 per minute")
+@paid_call_guard("oracle-speak")
 def api_oracle_speak_ratelimited():
     """Rate-limited proxy for oracle speak — prevents denial-of-wallet attacks."""
     import requests as _req
@@ -6314,6 +6332,7 @@ def api_oracle_speak_ratelimited():
 
 @api_bp.route('/api/oracle/query', methods=['POST'])
 @limiter.limit("10 per minute")
+@paid_call_guard("oracle-query")
 def api_oracle_query():
     """Lightweight stage interrupt — Claude Haiku answers with live BTC context."""
     data = request.get_json(silent=True) or {}
@@ -6366,6 +6385,7 @@ def api_oracle_query():
 
 @api_bp.route('/api/sms/subscribe', methods=['POST'])
 @limiter.limit("5 per minute")
+@paid_call_guard("sms")
 def api_sms_subscribe():
     """Subscribe a phone number to Protocol Pulse daily brief (free) or Oracle calls (premium)."""
     import re, threading
@@ -6374,6 +6394,9 @@ def api_sms_subscribe():
     tier = (data.get('tier') or 'free').strip().lower()
     if tier not in ('free', 'premium'):
         tier = 'free'
+    # rc3: the premium (Oracle call) tier is a paid entitlement, not self-service.
+    if tier == 'premium' and not (current_user.is_authenticated and current_user.has_commander_tier()):
+        return jsonify({'success': False, 'message': 'Oracle tier requires an active Commander subscription'}), 403
     name = (data.get('name') or '').strip()[:100]
     call_time = (data.get('call_time') or '08:00').strip()
     import re as _ret; call_time = call_time if _ret.match(r'^([01]?[0-9]|2[0-3]):[0-5][0-9]$', call_time) else '08:00'
@@ -6458,6 +6481,7 @@ def serve_brief_audio(filename):
     return send_from_directory(briefs_dir, filename, mimetype='audio/mpeg')
 
 @api_bp.route('/api/satomi/voice', methods=['POST', 'GET'])
+@twilio_signed
 def satomi_voice_incoming():
     """Twilio webhook: handles incoming calls to our number. Set this URL in Twilio console."""
     try:
@@ -6488,6 +6512,7 @@ def satomi_voice_incoming():
         return Response(str(resp), mimetype='text/xml')
 
 @api_bp.route('/api/satomi/voice/choice', methods=['POST'])
+@twilio_signed
 def satomi_voice_choice():
     """Handles menu digit press from incoming call."""
     try:
@@ -6573,6 +6598,7 @@ def satomi_tts_audio():
                         as_attachment=False, download_name='satomi.wav')
 
 @api_bp.route('/api/satomi/voice/outbound-twiml', methods=['POST', 'GET'])
+@twilio_signed
 def satomi_voice_outbound_twiml():
     """TwiML served when outbound call is answered by subscriber."""
     try:
@@ -6595,6 +6621,7 @@ def satomi_voice_outbound_twiml():
         return Response(str(resp), mimetype='text/xml')
 
 @api_bp.route('/api/satomi/sms', methods=['POST'])
+@twilio_signed
 def satomi_sms_incoming():
     """Twilio webhook: handles incoming SMS."""
     try:
@@ -6612,8 +6639,8 @@ def satomi_sms_incoming():
 @api_bp.route('/api/satomi/call-subscribers', methods=['POST'])
 def satomi_call_subscribers():
     """Internal endpoint: trigger outbound calls to all opted-in subscribers."""
-    token = request.headers.get('X-Internal-Token', '')
-    if token != os.environ.get('INTERNAL_API_TOKEN', 'pp-internal-2026'):
+    # Phase 0: no hard-coded fallback token; fails closed unless INTERNAL_API_TOKEN is set.
+    if not service_token_valid('INTERNAL_API_TOKEN', header_name='X-Internal-Token'):
         return jsonify({'error': 'unauthorized'}), 403
     try:
         from services.satomi_voice import call_all_opted_in_subscribers
@@ -6865,6 +6892,7 @@ def api_media_network():
     return jsonify({'nodes': nodes, 'links': links})
 
 @api_bp.route('/api/tweet-new-node', methods=['POST'])
+@api_admin_required  # Phase 0: admin/internal action, was anonymous
 def api_tweet_new_node():
     data = request.get_json(silent=True) or {}
     new_count = data.get('new_nodes', 1)
@@ -6948,6 +6976,7 @@ def api_run_sponsor_outreach():
     return jsonify(results)
 
 @api_bp.route('/api/panopticon/sovereign-analysis', methods=['POST'])
+@api_admin_required  # Phase 0: admin/internal action, was anonymous
 def api_panopticon_sovereign_analysis():
     try:
         import json as _j, os as _o, anthropic as _ant
@@ -7077,6 +7106,7 @@ def api_media_feed_sse():
 _system_health_cache = {"data": None, "ts": 0}
 
 @api_bp.route('/api/system-health')
+@api_admin_required  # Phase 0: admin/internal action, was anonymous
 def api_system_health():
     """System health check for media dashboard."""
     import time as _t

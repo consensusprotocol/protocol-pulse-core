@@ -1,5 +1,6 @@
 from flask import Blueprint, render_template, request, jsonify
 from flask_login import login_required
+from routes_helpers import admin_required  # Phase 0
 from services.reddit_service import RedditService
 from services.x_service import XService
 from services.youtube_service import YouTubeService
@@ -22,6 +23,7 @@ social = Blueprint('social', __name__)
 
 @social.route('/admin/social-monitor', methods=['GET', 'POST'])
 @login_required
+@admin_required  # Phase 0
 def social_monitor():
     if request.method == 'POST':
         handles = request.form.get('x_handles', 'CaitlinLong_,lopp,adam3us,woonomic,bitschmidty,LawrenceLepard,maxkeiser,jackmallers,TheBTCTherapist').split(',')
@@ -33,15 +35,16 @@ def social_monitor():
 
 @social.route('/api/monitor-content')
 @login_required
+@admin_required  # Phase 0
 def monitor_content():
     return monitor_content_impl()
 
-@social.route('/api/test-monitor-content')
+# Phase 0: /api/test-monitor-content route removed (unauthenticated test endpoint).
 def test_monitor_content():
     """Test endpoint without authentication"""
     return simple_spaces_test()
 
-@social.route('/api/test-spaces-only')
+# Phase 0: /api/test-spaces-only route removed (unauthenticated test endpoint).
 def test_spaces_only():
     """Test only X Spaces functionality"""
     return simple_spaces_test()

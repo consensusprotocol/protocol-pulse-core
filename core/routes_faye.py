@@ -487,7 +487,19 @@ def synthesize_verdict(llm: dict, pattern_signals: list[dict], x_signals: list[d
 # ---------------------------------------------------------------
 # Route
 # ---------------------------------------------------------------
+def _faye_paid_guard(f):
+    """rc3: shared public cost guard (imported lazily to avoid an import cycle)."""
+    from functools import wraps
+
+    @wraps(f)
+    def wrapper(*args, **kwargs):
+        from routes_helpers import paid_call_guard
+        return paid_call_guard("faye")(f)(*args, **kwargs)
+    return wrapper
+
+
 @faye_bp.route("/api/faye/analyze", methods=["POST"])
+@_faye_paid_guard
 def analyze():
     t0 = time.time()
     kind = request.form.get("kind", "image")

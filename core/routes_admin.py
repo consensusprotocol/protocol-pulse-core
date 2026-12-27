@@ -9,6 +9,7 @@ from werkzeug.utils import secure_filename
 from app import app, db, limiter, cache
 from routes_helpers import (
     models, verify_turnstile, admin_required, premium_required,
+    api_admin_required,
     premium_hub_required, _require_csrf, _trigger_sentiment_classification,
     ai_service, reddit_service, content_generator, content_engine,
     substack_service, rss_service, media_feed_service, printful_service,
@@ -523,8 +524,9 @@ def api_admin_system_health():
     })
 
 @admin_bp.route('/api/admin/data-health')
+@api_admin_required  # Phase 0: was anonymous
 def api_admin_data_health():
-    """Data staleness check for all intelligence sources. No auth required for monitoring."""
+    """Data staleness check for all intelligence sources. Admin only (Phase 0)."""
     try:
         import sys as _sys_wd, importlib.util
         _wd_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
@@ -3317,6 +3319,7 @@ def twilio_morning_brief():
         return jsonify({'success': False, 'error': str(e)}), 500
 
 @admin_bp.route('/api/admin/gpu-status')
+@api_admin_required  # Phase 0: was anonymous
 def api_gpu_status():
     try:
         from services.gpu_scheduler import get_scheduler

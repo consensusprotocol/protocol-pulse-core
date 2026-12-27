@@ -1,0 +1,47 @@
+{% extends "pp26.html" %}
+{% from "_v2_library.html" import library %}
+{% block title %}Watch and read | Protocol Pulse{% endblock %}
+{% block meta_description %}Pulse Check videos from Protocol Pulse, the reporting behind them, and the Sovereign Library.{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ asset_url('pp26/v2.css') }}"><script defer src="{{ asset_url('pp26/v2.js') }}"></script>{% endblock %}
+{% block content %}
+<div class="wrap v2">
+  <header class="v2-head"><p class="kicker">Originals</p><h1>Watch and read</h1>
+    <p class="v2-lede">Short, sourced video from Protocol Pulse, with the reporting and the books behind each story.</p></header>
+  {% if item %}
+  <section class="v2-feature" aria-labelledby="v2vt">
+    <div class="v2-player" data-video="{{ item.video_id }}" data-title="{{ item.title }}">
+      <span class="v2-pmark"><img src="/static/pp26/mark.svg" width="30" height="22" alt="">{{ item.series }}</span>
+      <button type="button" class="v2-play" aria-label="Play {{ item.title }} (loads YouTube)">▶</button>
+      <span class="v2-ptitle">{{ item.title }}</span>
+    </div>
+    <div class="v2-meta"><p class="kicker">{{ item.series }} · {{ item.format }}</p>
+      <h2 id="v2vt">{{ item.title }}</h2>
+      <time datetime="{{ item.published }}">{{ published }}</time>
+      <p class="v2-note">The video plays from YouTube when you press play. Nothing is loaded from YouTube before that.</p>
+      <div class="v2-actions"><a class="v2-btn solid" href="{{ item.url }}" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
+        <a class="v2-btn" href="#v2rel">Read the reporting ↓</a></div></div>
+  </section>
+  {% else %}
+  <p class="v2-note">No verified videos are available right now.</p>
+  {% endif %}
+
+  <section class="ruled section" id="v2rel" aria-labelledby="v2relh">
+    <div class="sectionhead"><h2 id="v2relh">{{ related_label }}</h2><a href="/articles">All news →</a></div>
+    {% if related %}<div class="v2-cards">{% for a in related %}
+      <a class="v2-card" href="{{ a.link }}"><span class="kicker">{{ a.category }}</span><h3>{{ a.title }}</h3>{% if a.summary %}<p>{{ a.summary }}</p>{% endif %}<span class="meta"><time datetime="{{ a.iso }}">{{ a.stamp }}</time></span></a>
+    {% endfor %}</div>{% else %}<p class="v2-note">Reporting is unavailable right now.</p>{% endif %}
+  </section>
+
+  <section class="ruled section" aria-labelledby="v2pc">
+    <div class="sectionhead"><h2 id="v2pc">Pulse Check</h2></div>
+    <p class="v2-note">Pulse Check takes one story and checks it against the primary sources. Each video is reviewed before release, and only videos with a verified release record appear here.</p>
+    <ul class="v2-status">
+      <li><b><span class="v2-dot{{ '' if item else ' off' }}"></span>Shorts</b><span>{{ '1 verified release' if item else 'None verified yet' }}</span></li>
+      <li><b><span class="v2-dot off"></span>Full episodes</b><span>Will appear once their release records are verified</span></li>
+      <li><b><span class="v2-dot off"></span>Deep Dives</b><span>Will appear once their release records are verified</span></li>
+    </ul>
+  </section>
+
+  {{ library(lib) }}
+</div>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "pp26.html" %}
+{% block title %}{{ article.seo_title or article.title }} | Protocol Pulse{% endblock %}
+{% block meta_description %}{{ (article.seo_description or key_takeaways_text or '')[:300] }}{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ asset_url('pp26/v2.css') }}">{% if canonical_url %}<link rel="canonical" href="{{ canonical_url }}">{% endif %}{% endblock %}
+{% block content %}
+<article class="wrap v2 v2-article">
+  <header class="v2-ahead">
+    <p class="kicker"><a href="/articles">News</a> · {{ article.category or 'News' }}</p>
+    <h1>{{ article.title }}</h1>
+    <p class="meta"><time datetime="{{ story.iso }}">{{ story.stamp }}</time> · {{ article.author or 'Protocol Pulse' }}{% if story.source %} · <a rel="noopener noreferrer" href="{{ story.source }}">Primary source ↗</a>{% endif %}</p>
+  </header>
+  {% if key_takeaways_bullets %}
+  <aside class="v2-take" aria-label="Key points"><p class="kicker">Key points</p><ul>{% for b in key_takeaways_bullets[:4] %}<li>{{ b }}</li>{% endfor %}</ul></aside>
+  {% endif %}
+  {% if story.image %}<img class="v2-hero" src="{{ story.image }}" alt="" width="860" height="484" referrerpolicy="no-referrer">{% endif %}
+  <div class="v2-prose">{{ body_html|safe if body_html else article.content|safe }}</div>
+  <p class="v2-note v2-verify">Protocol Pulse · Independent verification pending. Report an error: <a href="/contact">contact the newsroom</a>.</p>
+  {% if related %}
+  <section class="ruled section" aria-labelledby="relh"><div class="sectionhead"><h2 id="relh">More in {{ article.category or 'News' }}</h2><a href="/articles">All news →</a></div>
+    <div class="v2-cards">{% for a in related %}<a class="v2-card" href="{{ a.link }}"><span class="kicker">{{ a.category }}</span><h3>{{ a.title }}</h3>{% if a.summary %}<p>{{ a.summary }}</p>{% endif %}<span class="meta"><time datetime="{{ a.iso }}">{{ a.stamp }}</time></span></a>{% endfor %}</div>
+  </section>
+  {% endif %}
+</article>
+{% endblock %}

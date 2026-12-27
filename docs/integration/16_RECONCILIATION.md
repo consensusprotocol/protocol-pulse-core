@@ -86,7 +86,7 @@ One more Book Terminal change is held: a rewrite of `scripts/refresh_book_metric
 
 The combined release is **web-rc10: exact web-rc9 plus the design**.
 
-1. **Base.** Commit rc9's 65 files unchanged, with its tests and an isolated runner. Every file is checked against rc9's manifest.
+1. **Base.** Commit rc9's files unchanged, with its tests and an isolated runner. Every file is checked against rc9's manifest. One of the 65 is not committed: `data/books/pulse_archive_private.json`, the private Library Pulse sample. Its data rights are unresolved and this repository is public, so the tests and the release build take it from rc9's bundle by digest.
 2. **Design behind `PP_FEATURE_DESIGN_F`.** New templates live in `templates/f/`. The old templates stay as they are, so "off" gives rc9's pages. Admin keeps the old base in both states.
 3. **One switch, not four.** With the design on, the Articles, Media and Home Library switches have no effect. The new pages reuse their reviewed rules: published articles only, the approved video, and books from the registry. Commander, referral tags and Library Pulse stay off.
 4. **Security files are not edited for the design.** Where a shared file has to change (`app.py`, `features.py`, `routes_pages.py`), the change is small and listed in the release record.

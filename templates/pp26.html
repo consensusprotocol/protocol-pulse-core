@@ -10,7 +10,8 @@
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('pulse-theme')||''}catch(e){}</script>
 <link rel="preload" as="font" type="font/woff2" crossorigin href="/static/pp26/space-grotesk-600-latin.woff2">
 {% block head %}{% endblock %}
-<link rel="stylesheet" href="/static/pp26/site.css?v=1217b"><script defer src="/static/pp26/site.js?v=1217"></script>
+{# rc2: tolerant of a process still running pre-rc2 code during a file swap #}
+<link rel="stylesheet" href="{{ asset_url('pp26/site.css') if asset_url is defined else '/static/pp26/site.css?v=1217b' }}"><script defer src="{{ asset_url('pp26/site.js') if asset_url is defined else '/static/pp26/site.js?v=1217' }}"></script>
 </head><body><a class="skip" href="#main">Skip to content</a>
 <header class="mast"><div class="wrap bar"><a href="/" class="word"><img alt="" width="42" height="32" src="/static/pp26/mark.svg">Protocol<span>Pulse</span></a>
 <nav aria-label="Sections"><a href="/articles">News</a><a href="/briefing">Briefings</a><a href="/terminal">Intelligence</a><a href="/panopticon">Panopticon</a><a href="/media">Media</a><a href="/books">Books</a></nav>

@@ -88,16 +88,12 @@ class AIService:
         self.default_openai_model = "gpt-4o"
         self.default_anthropic_model = "claude-sonnet-4-6"
 
-        # AI service integrations - check availability
-        try:
-            self.grok_available = grok_service.test_connection()
-        except:
-            self.grok_available = False
-
-        try:
-            self.gemini_available = gemini_service.test_connection()
-        except:
-            self.gemini_available = False
+        # AI service integrations - check availability.
+        # rc2: configuration check only. The old grok test_connection() made a
+        # billable chat completion every time AIService() was constructed
+        # (several times per cold start). No network call happens here now.
+        self.grok_available = bool(getattr(grok_service, "client", None))
+        self.gemini_available = bool(getattr(gemini_service, "client", None))
     
     def generate_content_heimdall(self, prompt, system_prompt=None, model=None,
                                    max_tokens=3000, temperature=0.7, timeout=120):

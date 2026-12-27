@@ -1,4 +1,4 @@
-{% extends "base.html" %}
+{% extends "pp26.html" %}
 {# /books: The Sovereign Library. Registry data only (core/books_registry.library()): no rank
    numbers, no sales wording. Prototype: noindex through the X-Robots-Tag header that
    core/routes_books.py sends (templates/base.html hard-codes an index,follow meta that a page
@@ -10,8 +10,7 @@
 {% block title %}The Sovereign Library: Bitcoin books worth owning | Protocol Pulse{% endblock %}
 {% block meta_description %}A curated library of essential books on Bitcoin, money, history and strategy, with Protocol Pulse original series and guided reading pathways.{% endblock %}
 {% block head %}
-<link rel="preload" href="{{ url_for('static', filename='fonts/fraunces/fraunces-roman.woff2') }}" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{{ url_for('static', filename='css/books.css') }}?v={{ asset_version }}">
+<link rel="stylesheet" href="{{ asset_url('pp26/books.css') if asset_url is defined else url_for('static', filename='pp26/books.css') ~ '?v=' ~ asset_version }}">
 {% endblock %}
 
 {% macro play_icon() -%}
@@ -39,9 +38,9 @@
       <div class="bt-actions">
         {%- if b.series_url %}
         <a class="bt-btn bt-btn-main" href="{{ b.series_url }}" target="_blank" rel="noopener">{{ play_icon() }}Watch the series<span class="bt-sr">: {{ b.series_label }} (opens in a new tab)</span></a>
-        <a class="bt-link bt-link-buy" href="{{ b.amazon_url }}" target="_blank" rel="sponsored noopener"><span class="bt-u">Find a copy</span><span class="bt-sr"> of {{ b.title }} on Amazon (opens in a new tab)</span><span class="bt-arrow" aria-hidden="true">→</span></a>
+        <a class="bt-link bt-link-buy" href="{{ b.amazon_url }}" target="_blank" rel="noopener noreferrer"><span class="bt-u">Find a copy</span><span class="bt-sr"> of {{ b.title }} on Amazon (opens in a new tab)</span><span class="bt-arrow" aria-hidden="true">→</span></a>
         {%- else %}
-        <a class="bt-btn bt-btn-main" href="{{ b.amazon_url }}" target="_blank" rel="sponsored noopener">{{ b.purchase_label }}<span class="bt-sr">: {{ b.title }} (opens in a new tab)</span></a>
+        <a class="bt-btn bt-btn-main" href="{{ b.amazon_url }}" target="_blank" rel="noopener noreferrer">{{ b.purchase_label }}<span class="bt-sr">: {{ b.title }} (opens in a new tab)</span></a>
         {%- endif %}
         {%- for r in b.free_resources %}
         <a class="bt-link bt-link-free" href="{{ r.url }}" target="_blank" rel="noopener">{{ r.label }}<span class="bt-sr"> (opens in a new tab)</span></a>
@@ -55,7 +54,7 @@
 {% block content %}
 <div class="bt bt-library{% if view == 'list' %} is-list{% endif %}" id="btLibrary">
   <div class="bt-wrap">
-    {% if market_enabled %}{% with active='library' %}{% include 'books/_tabs.html' %}{% endwith %}{% endif %}
+    {% if pulse_preview %}{% with active='library' %}{% include 'books/_tabs.html' %}{% endwith %}{% endif %}
 
     <div class="bt-top">
       <header class="bt-hero">
@@ -85,9 +84,9 @@
         <div class="bt-feature-actions">
           {% if f.series_url %}
           <a class="bt-btn bt-btn-primary" href="{{ f.series_url }}" target="_blank" rel="noopener">{{ play_icon() }}Watch the series<span class="bt-sr">: {{ f.series_label }} (opens in a new tab)</span></a>
-          <a class="bt-link bt-link-buy" href="{{ f.amazon_url }}" target="_blank" rel="sponsored noopener"><span class="bt-u">Find a copy</span><span class="bt-sr"> of {{ f.title }} on Amazon (opens in a new tab)</span><span class="bt-arrow" aria-hidden="true">→</span></a>
+          <a class="bt-link bt-link-buy" href="{{ f.amazon_url }}" target="_blank" rel="noopener noreferrer"><span class="bt-u">Find a copy</span><span class="bt-sr"> of {{ f.title }} on Amazon (opens in a new tab)</span><span class="bt-arrow" aria-hidden="true">→</span></a>
           {% else %}
-          <a class="bt-btn bt-btn-primary" href="{{ f.amazon_url }}" target="_blank" rel="sponsored noopener">{{ f.purchase_label }}<span class="bt-sr">: {{ f.title }} (opens in a new tab)</span></a>
+          <a class="bt-btn bt-btn-primary" href="{{ f.amazon_url }}" target="_blank" rel="noopener noreferrer">{{ f.purchase_label }}<span class="bt-sr">: {{ f.title }} (opens in a new tab)</span></a>
           {% endif %}
         </div>
       </section>
@@ -118,7 +117,7 @@
       </div>
     </form>
 
-    <p class="bt-disclosure">As an Amazon Associate, Protocol Pulse earns from qualifying purchases.</p>
+    <p class="bt-disclosure">Book links open Amazon in a new tab.{% if amazon_disclosure %} {{ amazon_disclosure }}{% endif %}</p>
 
     <p class="bt-empty" id="btEmpty"{% if shown %} hidden{% endif %}>No books match. <a href="/books" class="bt-reset" data-reset>Show all books</a></p>
 
@@ -189,5 +188,5 @@
 {% endblock %}
 
 {% block scripts %}
-<script src="{{ url_for('static', filename='js/books.js') }}?v={{ asset_version }}" defer></script>
+<script src="{{ asset_url('pp26/books.js') if asset_url is defined else url_for('static', filename='pp26/books.js') ~ '?v=' ~ asset_version }}" defer></script>
 {% endblock %}

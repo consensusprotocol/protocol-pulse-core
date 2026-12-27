@@ -5,6 +5,7 @@ theme(root.dataset.theme|| (matchMedia('(prefers-color-scheme:light)').matches?'
 el('theme').onclick=()=>{theme(root.dataset.theme==='light'?'dark':'light');try{localStorage.setItem('pulse-theme',root.dataset.theme)}catch{}};
 document.addEventListener('keydown',e=>{if(e.key==='Escape') document.querySelector('.menu').open=false});
 document.addEventListener('click',e=>{if(!e.target.closest('.menu'))document.querySelector('.menu').open=false});
+document.querySelectorAll('.shelf img').forEach(i=>{i.onerror=()=>i.hidden=true;if(i.complete&&!i.naturalWidth)i.hidden=true});
 document.querySelectorAll('nav a').forEach(a=>{if(a.pathname===location.pathname)a.setAttribute('aria-current','page')});
 if(!el('network'))return;
 document.querySelectorAll('.report img').forEach(i=>{i.onerror=()=>i.hidden=true;if(i.complete&&!i.naturalWidth)i.hidden=true});

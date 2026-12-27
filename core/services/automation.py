@@ -51,7 +51,10 @@ def generate_article_with_tracking(force: bool = False) -> dict:
     """
     Generate one article and record the run. Used by /api/trigger-automation.
     Skips if a run completed within the last SKIP_IF_RAN_WITHIN_MINUTES minutes (unless force=True).
-    Articles are saved as published=True so they appear on the site immediately.
+    Phase 0 (founder decision, 17 Dec 2026): articles are saved UNPUBLISHED
+    (published=False). Unattended public AI publishing is stopped; a human
+    editor publishes via the existing admin publish action until an explicit
+    editorial approval contract exists.
     Returns: {success, title, article_id}, {skipped}, or {error}.
     """
     with app_context():
@@ -165,11 +168,12 @@ def generate_article_with_tracking(force: bool = False) -> dict:
                         logger.warning("Attempt %d/%d: %s", attempt_idx + 1, MAX_SOURCE_ATTEMPTS, last_err)
                         continue
 
-                    publish_allowed = True
-                    try:
-                        publish_allowed = auto_publish_enabled()
-                    except Exception:
-                        pass
+                    # Phase 0: never auto-publish from unattended automation.
+                    # auto_publish_enabled() is intentionally not consulted: in
+                    # this process it resolved to a fallback that always
+                    # returned True, so the DISABLE_AUTO_PUBLISH switch never
+                    # worked.
+                    publish_allowed = False
 
                     article = models.Article(
                         title=final_title,
@@ -203,7 +207,7 @@ def generate_article_with_tracking(force: bool = False) -> dict:
                     run.error = None
                     db.session.commit()
                     logger.info("[RSS] Published id=%d: %s", article.id, final_title[:70])
-                    return {"success": True, "title": final_title, "article_id": article.id}
+                    return {"success": True, "title": final_title, "article_id": article.id, "published": bool(article.published)}
 
                 except Exception as inner_e:
                     last_err = str(inner_e)

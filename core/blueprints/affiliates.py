@@ -25,6 +25,19 @@ from flask import (
     url_for,
 )
 from flask_login import login_required
+from flask_login import current_user as _p0_current_user
+from functools import wraps as _p0_wraps
+
+
+def _phase0_admin_required(f):
+    """Phase 0: admin dashboard must not be visible to ordinary members."""
+    @_p0_wraps(f)
+    def _wrapped(*args, **kwargs):
+        if not getattr(_p0_current_user, "is_admin", False):
+            from flask import abort
+            abort(403)
+        return f(*args, **kwargs)
+    return _wrapped
 
 logger = logging.getLogger(__name__)
 
@@ -156,6 +169,7 @@ def go_rns_s13():
 # ────────────────────────────────────────────────────────────
 @affiliates_bp.route("/admin/affiliates-s13")
 @login_required
+@_phase0_admin_required
 def admin_affiliates_s13():
     """
     Admin affiliate analytics dashboard (SESSION 13).

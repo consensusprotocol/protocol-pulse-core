@@ -19,6 +19,9 @@ except ImportError:
 class MonetizationService:
     """Service for handling payments, subscriptions, and revenue tracking"""
 
+    # Phase 0 (17 Dec 2026): benefits with no backing in code or operations were
+    # removed (Discord/Telegram, strategy calls, 1-on-1 sessions, private groups,
+    # custom research, early investment opportunities, lifetime access, credits).
     SUBSCRIPTION_TIERS = {
         'free': {
             'name': 'Free Intel',
@@ -39,9 +42,7 @@ class MonetizationService:
                 'Priority intel alerts',
                 'Exclusive deep-dive reports',
                 'Early access to content',
-                'Ad-free experience',
-                'Discord/Telegram access',
-                'Weekly strategy calls'
+                'Ad-free experience'
             ]
         },
         'commander': {
@@ -54,9 +55,7 @@ class MonetizationService:
                 'Pro Brief (early + extra signals)',
                 'Weekly exclusive reports',
                 'Whale watcher alerts',
-                'Signal Terminal Pro view',
-                'Private Commander community',
-                'One monthly "ask" (Q&A)'
+                'Signal Terminal Pro view'
             ]
         },
         'sovereign': {
@@ -64,13 +63,7 @@ class MonetizationService:
             'price_monthly': 210,
             'price_id': None,
             'features': [
-                'All Commander features',
-                '1-on-1 monthly strategy session',
-                'Custom research requests',
-                'Private Signal group',
-                'Early investment opportunities',
-                'Lifetime protocol access',
-                'Name in credits'
+                'All Commander features'
             ]
         }
     }
@@ -329,10 +322,12 @@ class MonetizationService:
         if not base:
             return ''
 
-        affiliate_tag = os.environ.get('AMAZON_AFFILIATE_TAG', 'protocolpulse-20')
-
         if product_type in ('amazon_book', 'amazon'):
-            return f"{base}{product_id}?tag={affiliate_tag}"
+            import affiliate  # central policy: validated ASIN, current tag or a plain link
+            try:
+                return affiliate.product_url(product_id)
+            except ValueError:
+                return ''
         return f"{base}{product_id}" if base else ''
 
     def track_affiliate_click(self, link_type: str, product_id: str,

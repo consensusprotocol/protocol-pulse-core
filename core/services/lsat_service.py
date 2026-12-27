@@ -225,13 +225,20 @@ def _bearer_is_valid(bearer_token: str) -> bool:
     if not bearer_token:
         return False
     if bearer_token.startswith("pp_live_"):
-        return True
+        # Phase 0: a pp_live_ prefix alone is not proof; the key must exist
+        # and be valid in ApiSubscriber (same check as _commander_required).
+        try:
+            import models
+            sub = models.ApiSubscriber.query.filter_by(api_key=bearer_token.strip()).first()
+            return bool(sub is not None and sub.is_key_valid())
+        except Exception:
+            return False
+    # rc2: one verifier for every API JWT (signature, exp/iat, iss/aud,
+    # token version, revocation floor, live account tier).
     try:
-        import jwt as _jwt
-        secret = os.environ.get("JWT_SECRET_KEY", "pulse-terminal-dev-secret-change-in-prod")
-        payload = _jwt.decode(bearer_token, secret, algorithms=["HS256"])
-        tier = payload.get("tier", "free")
-        return tier in ("commander", "sovereign")
+        from routes_helpers import verify_api_jwt
+        status, _ = verify_api_jwt(bearer_token)
+        return status == 200
     except Exception:
         return False
 
@@ -265,40 +272,45 @@ def lsat_required(fn):
                 return fn(*args, **kwargs)
             return jsonify({"error": "Invalid or expired LSAT token"}), 401
 
-        endpoint = request.path
-        pricing = ENDPOINT_PRICING.get(endpoint, {"msats": 1000, "ttl": 3600, "description": "API access"})
-        try:
-            inv = create_invoice(endpoint, pricing["msats"], pricing["ttl"])
-        except Exception as exc:
-            logger.warning("LSAT invoice generation failed (pass-through): %s", exc)
-            # Graceful degradation: Lightning unavailable -> allow access, no outage
-            return jsonify({"error":"payment_required","hint":"Lightning temporarily unavailable"}), 402
-
-        amount_sats = int(pricing["msats"]) // 1000
-        body = {
-            "error": "Payment required",
-            "lsat": {
-                "token_id": inv["token_id"],
-                "invoice": inv["invoice"],
-                "amount_sats": amount_sats,
-                "amount_msats": pricing["msats"],
-                "description": pricing.get("description", ""),
-                "expires_at": inv["expires_at"],
-                "instructions": (
-                    "Pay the BOLT11 invoice with any Lightning wallet, then retry with header "
-                    "`Authorization: LSAT <token_id>:<preimage>` where <preimage> is the hex "
-                    "payment preimage returned by your wallet."
-                ),
-            },
-        }
-        resp = jsonify(body)
-        resp.status_code = 402
-        resp.headers["WWW-Authenticate"] = (
-            f'LSAT macaroon="{inv["token_id"]}", invoice="{inv["invoice"]}"'
-        )
-        return resp
+        return lsat_challenge()
 
     return wrapper
+
+
+def lsat_challenge():
+    """402 Payment Required with a fresh LSAT invoice for request.path."""
+    endpoint = request.path
+    pricing = ENDPOINT_PRICING.get(endpoint, {"msats": 1000, "ttl": 3600, "description": "API access"})
+    try:
+        inv = create_invoice(endpoint, pricing["msats"], pricing["ttl"])
+    except Exception as exc:
+        logger.warning("LSAT invoice generation failed (pass-through): %s", exc)
+        # Graceful degradation: Lightning unavailable -> allow access, no outage
+        return jsonify({"error":"payment_required","hint":"Lightning temporarily unavailable"}), 402
+
+    amount_sats = int(pricing["msats"]) // 1000
+    body = {
+        "error": "Payment required",
+        "lsat": {
+            "token_id": inv["token_id"],
+            "invoice": inv["invoice"],
+            "amount_sats": amount_sats,
+            "amount_msats": pricing["msats"],
+            "description": pricing.get("description", ""),
+            "expires_at": inv["expires_at"],
+            "instructions": (
+                "Pay the BOLT11 invoice with any Lightning wallet, then retry with header "
+                "`Authorization: LSAT <token_id>:<preimage>` where <preimage> is the hex "
+                "payment preimage returned by your wallet."
+            ),
+        },
+    }
+    resp = jsonify(body)
+    resp.status_code = 402
+    resp.headers["WWW-Authenticate"] = (
+        f'LSAT macaroon="{inv["token_id"]}", invoice="{inv["invoice"]}"'
+    )
+    return resp
 
 
 __all__ = [

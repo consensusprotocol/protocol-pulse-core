@@ -1,0 +1,47 @@
+{% extends "pp26.html" %}
+{% block title %}Library Pulse | Protocol Pulse{% endblock %}
+{% block meta_description %}Private preview of historical bestseller rank observations.{% endblock %}
+{% block head %}
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="{{ asset_url('pp26/books.css') }}">
+<link rel="stylesheet" href="{{ asset_url('pp26/pulse.css') }}">
+<link rel="stylesheet" href="{{ asset_url('pp26/v2.css') }}">
+{% endblock %}
+{% block content %}
+<section class="bt bt-library lp" aria-labelledby="lp-title">
+  <div class="bt-wrap">
+    {% with active='market' %}{% include 'books/_tabs.html' %}{% endwith %}
+    <header class="lp-head">
+      <div><p class="lp-label">Private archive · December 2026</p>
+        <h1 id="lp-title">Library Pulse</h1></div>
+      {% if snapshot %}
+      <div class="lp-controls">
+        <button id="play" type="button">Replay</button>
+        <input aria-label="Observation date" id="range" type="range" min="0" max="{{ snapshot.dates|length - 1 }}" value="{{ snapshot.dates|length - 1 }}">
+        <output id="when" for="range">Dec 17</output>
+      </div>
+      {% endif %}
+    </header>
+    {% if snapshot %}
+    <p class="lp-note">Recorded bestseller ranks from December 1–17. Lower numbers indicate a higher rank. Categories and editions have not been verified for comparison.</p>
+    <figure>
+      <canvas id="race" role="img" aria-labelledby="lp-title" aria-describedby="summary"></canvas>
+      <figcaption id="summary"></figcaption>
+    </figure>
+    <p class="lp-share"><button type="button" class="v2-btn" id="lp-preview" hidden>Preview share image</button></p>
+    <dialog class="lp-dialog" id="lp-dialog" aria-labelledby="lp-dh"><h2 id="lp-dh">Share image preview</h2>
+      <img alt="" width="1500" height="900"><p>Preview only. Sharing and downloads stay off until the rank data's usage rights are cleared. Ranks are recorded bestseller ranks, not unit sales.</p>
+      <button type="button" class="v2-btn solid" data-close>Close</button></dialog>
+    <p class="lp-note">Four of six editions have dated archive entries. The other two had failed fetches. Verified unit sales are unavailable.</p>
+    <script id="archive-data" type="application/json">{{ snapshot | tojson }}</script>
+    <noscript>Enable JavaScript to replay the chart.</noscript>
+    {% else %}
+    <p role="status">Archive unavailable. No ranks can be displayed.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}{% if snapshot %}
+<script src="{{ asset_url('pp26/pulse.js') }}" defer></script>
+<script src="{{ asset_url('pp26/lp-share.js') }}" defer></script>
+{% endif %}{% endblock %}

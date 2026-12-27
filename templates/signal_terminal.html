@@ -1849,7 +1849,106 @@ body { background: var(--bg) !important; overflow-y: auto !important; overflow-x
       setInterval(pollLargeTxs, 6000);
     })();
 
-    // ── API Polling ───────────────────────────────────────────────
+{% if term_v2 %}    // ── API Polling (commander_v2: shared budget + payload adapters) ──
+    // One fetch per endpoint per period across all open tabs. The check-and-reserve step runs
+    // under a Web Lock (atomic across same-origin tabs); reservations live in localStorage so a
+    // reload resumes the schedule instead of refetching. A 429 pauses every tab (Retry-After).
+    // Polling stops while hidden. Failed, defaulted or unobserved payloads are never shown as live.
+    const PP_TERM_PERIOD = {price: 300000, mempool: 300000, 'fear-greed': 900000,
+        latest: 360000, macro: 3600000, signal: 120000, onchain: 300000,
+        lightning: 600000, topics: 300000, alerts: 60000};
+    const PP_TERM_DEFAULT_PAUSE = 900000;
+    const ppObs = d => !!(d && d.observed_at);
+    const PP_TERM_ADAPT = {
+        price: d => (d && !d.error && d.price && ppObs(d)) ? d : null,
+        mempool: d => (d && !d.error && ppObs(d)) ? d : null,
+        latest: d => (d && !d.error) ? d : null,
+        'fear-greed': d => {
+            if (!d || d.error || !ppObs(d)) return null;
+            const v = (d.today !== undefined) ? d.today : d.value;
+            if (typeof v !== 'number') return null;
+            return Object.assign({}, d, {value: v, classification: d.today_class || d.classification || ''});
+        },
+        macro: d => {
+            if (!d || d.error) return null;
+            const p = k => (d[k] && d[k].price && d[k].observed_at) ? d[k].price : null;
+            const gold = p('GOLD');
+            return Object.assign({}, d, {dxy: p('DXY'), gold: gold, sp500: p('SP500'),
+                btc_gold_ratio: (gold && d.BTC_GOLD_RATIO) ? d.BTC_GOLD_RATIO : null});
+        },
+        lightning: d => {
+            if (!d || d.error) return null;
+            const btc = s => s ? (s / 1e8).toLocaleString(undefined, {maximumFractionDigits: 0}) + ' BTC' : null;
+            const n = x => x ? Number(x).toLocaleString() : null;
+            return Object.assign({}, d, {nodes: n(d.node_count), channels: n(d.channel_count),
+                capacity: btc(d.total_capacity), avg_capacity: btc(d.avg_capacity)});
+        },
+        topics: d => {
+            if (!d || d.error) return null;
+            const t = Array.isArray(d) ? d : d.topics;
+            if (!Array.isArray(t)) return null;
+            return t.map(x => (typeof x === 'object') ? {name: x.term || x.name || x.topic || '', velocity: x.count != null ? x.count : (x.velocity || '')} : x);
+        },
+    };
+    const PP_TERM_NS = 'pp_term_v2:';
+    function ppGet(k) { try { return JSON.parse(localStorage.getItem(PP_TERM_NS + k) || 'null'); } catch (e) { return null; } }
+    function ppSet(k, v) { try { localStorage.setItem(PP_TERM_NS + k, JSON.stringify(v)); } catch (e) {} }
+    // Decide under the lock: 'pause' (shared 429), 'cached' (another tab or an earlier load
+    // reserved this period), or 'fetch' (this tab now holds the reservation).
+    function ppDecide(endpoint, period, now) {
+        const pause = ppGet('pause');
+        if (pause && now < pause.until) return {act: 'pause', wait: pause.until - now};
+        const s = ppGet(endpoint);
+        if (s && now - s.t < period) return {act: 'cached', d: s.d, wait: s.t + period - now};
+        ppSet(endpoint, {t: now, d: s ? s.d : null});
+        return {act: 'fetch', wait: period};
+    }
+    function ppReserve(endpoint, period) {
+        const run = () => ppDecide(endpoint, period, Date.now());
+        if (navigator.locks && navigator.locks.request) return navigator.locks.request('pp_term_v2', run);
+        return Promise.resolve(run());
+    }
+    async function poll(endpoint, interval, callback) {
+        const period = Math.max(interval, PP_TERM_PERIOD[endpoint] || interval);
+        const adapt = PP_TERM_ADAPT[endpoint] || (d => d);
+        function deliver(raw) {
+            const d = adapt(raw);
+            if (d !== null && d !== undefined) callback(d);
+        }
+        async function tick() {
+            let wait = period;
+            if (!document.hidden) {
+                const r0 = await ppReserve(endpoint, period);
+                wait = Math.max(1000, r0.wait);
+                if (r0.act === 'cached') deliver(r0.d);
+                if (r0.act === 'fetch') {
+                    try {
+                        const r = await fetch('/api/v2/terminal/' + endpoint);
+                        if (r.status === 429) {
+                            const ra = parseInt(r.headers.get('Retry-After') || '', 10);
+                            const until = Date.now() + (ra > 0 ? ra * 1000 : PP_TERM_DEFAULT_PAUSE);
+                            const cur = ppGet('pause');
+                            if (!cur || cur.until < until) ppSet('pause', {until: until});
+                            wait = Math.max(wait, until - Date.now());
+                        } else if (r.ok) {
+                            const raw = await r.json();
+                            const s = ppGet(endpoint);
+                            ppSet(endpoint, {t: s ? s.t : Date.now(), d: raw});
+                            deliver(raw);
+                        }
+                    } catch (e) {}
+                }
+            }
+            setTimeout(tick, wait);
+        }
+        // Reload recovery: resume the shared schedule (render any shared reading now, fetch only
+        // when this endpoint's period has elapsed), instead of a fresh full-period wait.
+        const s = ppGet(endpoint);
+        if (s && s.d && Date.now() - s.t < period) deliver(s.d);
+        const due = s ? Math.max(1000, s.t + period - Date.now()) : period;
+        setTimeout(tick, due);
+    }
+{% else %}    // ── API Polling ───────────────────────────────────────────────
     async function poll(endpoint, interval, callback) {
         async function tick() {
             try {
@@ -1861,7 +1960,7 @@ body { background: var(--bg) !important; overflow-y: auto !important; overflow-x
         setTimeout(tick, interval); // first tick after interval (SSR already loaded)
     }
 
-    // Price details (market cap, volume, dominance) every 30s
+{% endif %}    // Price details (market cap, volume, dominance) every 30s
     poll('price', 30000, d => {
         renderPrice(d);
     });

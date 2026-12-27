@@ -389,7 +389,7 @@
       <div class="mu-path">
         <div class="mu-path-name">UNDERSTAND FREEDOM</div>
         <a class="mu-path-book" href="https://www.amazon.com/dp/0684832720" target="_blank" rel="noopener">The Sovereign Individual <span class="mu-path-author">&middot; Davidson &amp; Rees-Mogg</span></a>
-        <a class="mu-path-book" href="https://www.amazon.com/dp/B0BW358F37?tag=protocolpulse-20" target="_blank" rel="noopener">Softwar <span class="mu-path-author">&middot; Jason Lowery</span></a>
+        <a class="mu-path-book" href="https://www.amazon.com/dp/B0BW358F37" target="_blank" rel="noopener">Softwar <span class="mu-path-author">&middot; Jason Lowery</span></a>
         <a class="mu-path-book" href="https://www.amazon.com/dp/B09C4GLPYX" target="_blank" rel="noopener">Thank God for Bitcoin <span class="mu-path-author">&middot; Jimmy Song et al.</span></a>
         <a class="mu-path-book" href="https://www.amazon.com/dp/B09KLPNBPC" target="_blank" rel="noopener">Bitcoin is Venice <span class="mu-path-author">&middot; Allen Farrington</span></a>
       </div>
@@ -425,7 +425,9 @@
     <input type="email" placeholder="Your sovereign signal inbox" id="newsletter-email" autocomplete="email">
     <button id="newsletter-submit">Subscribe</button>
   </div>
+  <div class="cf-turnstile" data-action="newsletter" data-sitekey="{{ config.get('TURNSTILE_SITE_KEY', '') }}" data-theme="dark" data-size="compact"></div>
 </section>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 
 <!-- ════════════════════════════════════════════════════
      COMMAND PALETTE (Cmd+K)
@@ -471,8 +473,9 @@ function subscribeNewsletter() {
   fetch('/api/newsletter/subscribe', {
     method: 'POST',
     headers: {'Content-Type': 'application/json'},
-    body: JSON.stringify({email: email})
+    body: JSON.stringify({email: email, 'cf-turnstile-response': (document.querySelector('#mu-newsletter [name="cf-turnstile-response"]') || {}).value || ''})
   }).then(r => r.json()).then(d => {
+    var w = document.querySelector('#mu-newsletter .cf-turnstile'); if (w && window.turnstile) turnstile.reset(w);
     if (d.success) alert('Subscribed! Check your inbox.');
     else alert(d.message || 'Subscription failed');
   }).catch(() => alert('Network error — try again'));

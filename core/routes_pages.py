@@ -7,6 +7,7 @@ from flask_login import login_required, login_user, logout_user, current_user
 from werkzeug.security import generate_password_hash, check_password_hash
 from werkzeug.utils import secure_filename
 from app import app, db, limiter, cache
+from routes_helpers import public_articles, public_article_filter, public_article_by_id, public_article_by_slug
 from routes_helpers import (
     models, verify_turnstile, admin_required, premium_required,
     premium_hub_required, _require_csrf, _trigger_sentiment_classification,
@@ -32,7 +33,7 @@ from services.node_service import NodeService
 
 pages_bp = Blueprint('pages', __name__)
 
-@pages_bp.route('/debug-routes')
+# Phase 0: /debug-routes route removed (exposed the full route map anonymously).
 def debug_routes():
     """List all registered URL rules (for 404 debugging: confirm / is in the app that is actually running)."""
     rules = [{"rule": r.rule, "endpoint": r.endpoint, "methods": list(r.methods - {"HEAD", "OPTIONS"})}
@@ -42,7 +43,10 @@ def debug_routes():
 @pages_bp.route('/health')
 def health():
     """Liveness: app is up. Used by load balancers and Render."""
-    return jsonify({"status": "ok", "service": "protocol-pulse"}), 200
+    return jsonify({"status": "ok", "service": "protocol-pulse",
+                    "release": app.config.get("PP_RELEASE", "unknown"),
+                    "release_digest": app.config.get("PP_RELEASE_DIGEST"),
+                    "release_integrity": app.config.get("PP_RELEASE_INTEGRITY")}), 200
 
 @pages_bp.route('/ready')
 def ready():
@@ -446,6 +450,24 @@ def value_stream_legacy():
                               sats_per_hour=0,
                               market_pulse=default_pulse)
 
+_TERM_DIM_TEXT = re.compile(r'(?<![-\w])color:\s*rgba\(255,\s*255,\s*255,\s*0?\.(?:2|25|3|35|4)\)')
+_TERM_RED_TEXT = re.compile(r'(?<![-\w])color:\s*#dc2626', re.I)
+
+
+def _term_v2_contrast(html):
+    """commander_v2 only: lift legacy terminal text that fails WCAG AA on the dark panels.
+    Text colours only (borders/backgrounds untouched); the gold bar gets a solid fallback colour
+    behind its gradient. The page is dark-only by design."""
+    html = _TERM_DIM_TEXT.sub('color:rgba(255,255,255,0.66)', html)
+    html = _TERM_RED_TEXT.sub('color:#f87171', html)
+    return html.replace('</head>', '<meta name="color-scheme" content="dark"><style>.gold-bar{background-color:#f9cb6a}</style></head>', 1)
+
+
+def _term_v2_on():
+    import features
+    return features.on('commander_v2')  # terminal shared refresh budget + payload adapters
+
+
 @pages_bp.route('/terminal')
 @pages_bp.route('/signal-terminal')
 def signal_terminal():
@@ -681,12 +703,13 @@ def signal_terminal():
         _sopt = {}
         _sfut = {}
 
-    return render_template('signal_terminal.html',
+    _html = render_template('signal_terminal.html',
         price=price, mempool=mempool, onchain=onchain,
         lightning=lightning, fg=fg_dict, fg_class=fg_class,
         signal=signal, latest=latest, is_commander=is_commander,
         alerts=alerts, macro=macro, sovereign_ctx=sovereign_ctx,
-        options=_sopt, futures=_sfut)
+        options=_sopt, futures=_sfut, term_v2=_term_v2_on())
+    return _term_v2_contrast(_html) if _term_v2_on() else _html
 
 @pages_bp.route('/extension')
 def extension_page():
@@ -939,31 +962,27 @@ def articles():
     if page < 1:
         page = 1
 
-    base_q = models.Article.query.filter(models.Article.published.is_(True)).order_by(
-        models.Article.created_at.desc()
-    )
+    # PP-WEB-ELIGIBILITY: published only. No fallback to unpublished articles when none are published.
+    base_q = public_articles().order_by(models.Article.created_at.desc())
     total_count = base_q.count()
-    if total_count == 0:
-        logging.info("No published articles; falling back to all articles.")
-        base_q = models.Article.query.order_by(models.Article.created_at.desc())
-        total_count = base_q.count()
 
     total_pages = max(1, (total_count + per_page - 1) // per_page)
     if page > total_pages:
         page = total_pages
     offset = (page - 1) * per_page
     recent = base_q.offset(offset).limit(per_page).all()
+    import features
+    if features.on('articles_v2'):
+        import pp26_news
+        return render_template('articles_v2.html', stories=[pp26_news.entry(a) for a in recent],
+                               page=page, pages=total_pages, total=total_count)
 
-    ticker_q = models.Article.query.filter(models.Article.published.is_(True)).order_by(
-        models.Article.created_at.desc()
-    ).limit(5)
-    if total_count == 0:
-        ticker_q = models.Article.query.order_by(models.Article.created_at.desc()).limit(5)
+    ticker_q = public_articles().order_by(models.Article.created_at.desc()).limit(5)
     ticker_titles = [a.title for a in ticker_q.all()]
 
     latest_article = recent[0] if (page == 1 and recent) else None
     grid_articles = recent[1:] if (page == 1 and len(recent) > 1) else recent
-    categories = [cat[0] for cat in db.session.query(models.Article.category).distinct().all() if cat[0]]
+    categories = [cat[0] for cat in db.session.query(models.Article.category).filter(public_article_filter()).distinct().all() if cat[0]]
     categories = [c for c in categories if c != 'DeFi']
     spotlight_articles = recent[1:4] if (page == 1 and len(recent) > 1) else []
     rest_for_sections = recent[4:24] if (page == 1 and len(recent) > 4) else []
@@ -984,13 +1003,9 @@ def articles():
         time_diff = (now - article.created_at).total_seconds() / 3600
         article.is_pressing = time_diff < 1
 
-    use_published = total_count > 0
     category_counts = {}
     for c in categories:
-        q = models.Article.query.filter(models.Article.category == c)
-        if use_published:
-            q = q.filter(models.Article.published.is_(True))
-        category_counts[c] = q.count()
+        category_counts[c] = public_articles().filter(models.Article.category == c).count()
     active_ads = models.Advertisement.query.filter_by(is_active=True).all()
     prices = price_service.get_prices()
     network_stats = None
@@ -1096,20 +1111,9 @@ def _render_article(article):
     if not key_takeaways_bullets and key_takeaways_text:
         key_takeaways_bullets = [key_takeaways_text]
     body_html = _article_body_without_tldr(article.content or "")
-    # Resolve and SAVE image to DB if missing (fixes blank images on detail page)
+    # PP-WEB-ELIGIBILITY: a read-only detail request never fetches or saves an image. Missing
+    # covers fall back to the default header; images are assigned by the editorial pipeline.
     header_image_url = article.resolve_cover_image() if hasattr(article, 'resolve_cover_image') else (article.cover_image_url or article.header_image_url or "/static/images/default-header.png")
-    if not header_image_url or header_image_url == "/static/images/default-header.png":
-        try:
-            from services.pexels_image import get_pexels_image
-            fetched, phash = get_pexels_image(article.title or "", article.category or "bitcoin", article_id=article.id)
-            if fetched and fetched != "/static/images/default-header.png":
-                header_image_url = fetched
-                article.cover_image_url = fetched
-                if phash and hasattr(article, 'image_phash'):
-                    article.image_phash = phash
-                db.session.commit()
-        except Exception:
-            pass
 
     # Canonical URL — always points to slug when available
     canonical_url = None
@@ -1117,22 +1121,21 @@ def _render_article(article):
         canonical_url = url_for('pages.article_detail_by_slug', slug=article.slug, _external=True)
 
     # P3 Affiliate CTA injection — contextual, AI-classified, privacy-first
+    # PP-WEB-ELIGIBILITY: no AI classification or DB write on a read-only detail request. (The
+    # previous call imported a function that does not exist, so it always produced None.)
     affiliate_cta = None
-    try:
-        from services.affiliate_injector import inject_affiliate_cta
-        raw_ip = request.headers.get('X-Forwarded-For', request.remote_addr or '')
-        client_ip = raw_ip.split(',')[0].strip()
-        tags_str = getattr(article, 'tags', '') or ''
-        affiliate_cta = inject_affiliate_cta(
-            article_id=article.id,
-            article_content=article.content or '',
-            article_category=article.category or '',
-            article_tags=tags_str,
-            client_ip=client_ip,
-        )
-    except Exception as _aff_exc:
-        logging.debug("affiliate_inject skipped: %s", _aff_exc)
 
+    import features
+    if features.on('articles_v2'):
+        import pp26_news
+        story = pp26_news.entry(article)
+        if not story['image'] and header_image_url and header_image_url.startswith('/static/'):
+            story['image'] = header_image_url
+        return render_template('article_v2.html', article=article, story=story,
+                               related=[pp26_news.entry(a) for a in related_articles],
+                               key_takeaways_text=key_takeaways_text,
+                               key_takeaways_bullets=key_takeaways_bullets,
+                               body_html=body_html, canonical_url=canonical_url)
     return render_template(
         "article_detail.html",
         article=article,
@@ -1147,8 +1150,10 @@ def _render_article(article):
 
 @pages_bp.route('/articles/<int:article_id>')
 def article_detail(article_id):
-    """Integer ID route — 301 redirects to slug URL when article has a slug."""
-    article = models.Article.query.get_or_404(article_id)
+    """Integer ID route — 301 redirects to slug URL when article has a slug. Published only."""
+    article = public_article_by_id(article_id)
+    if article is None:
+        abort(404)
     if article.slug:
         return redirect(url_for('pages.article_detail_by_slug', slug=article.slug), code=301)
     return _render_article(article)
@@ -1158,8 +1163,12 @@ def article_detail_by_slug(slug):
     """Slug-based article route — primary URL for all articles with slugs."""
     # Guard: if slug looks like an integer, defer to the int route
     if slug.isdigit():
+        if public_article_by_id(int(slug)) is None:
+            abort(404)
         return redirect(url_for('pages.article_detail', article_id=int(slug)), code=301)
-    article = models.Article.query.filter_by(slug=slug, published=True).first_or_404()
+    article = public_article_by_slug(slug)
+    if article is None:
+        abort(404)
     return _render_article(article)
 
 @pages_bp.route('/category/<category>')
@@ -1370,7 +1379,8 @@ def _get_media_hub_books():
     The registry (core/books_registry.py) is the single source of titles, authors and Amazon IDs.
     If it cannot be read, the page still renders without the book lists and the error is logged.
     """
-    affiliate_tag = os.environ.get('AMAZON_AFFILIATE_TAG', 'protocolpulse-20')
+    import affiliate
+    affiliate_tag = affiliate.associate_tag()  # central policy (0022)
     try:
         import books_registry
         return books_registry.media_hub_lists(affiliate_tag)
@@ -1382,6 +1392,25 @@ def _get_media_hub_books():
 @pages_bp.route('/media-hub')
 def media_hub():
     """Bitcoin Media Command Center — RSS feeds, YouTube, D3 network, signal scores"""
+    import features
+    if features.on('media_v2'):
+        import web_v2
+        item = web_v2.verified_media()
+        label, related = web_v2.related_reporting(item)
+        published = ''
+        if item:
+            try:
+                published = datetime.fromisoformat(item['published'].replace('Z', '+00:00')).strftime('%B %-d, %Y')
+            except (KeyError, ValueError):
+                published = ''
+        response = make_response(render_template('media_v2.html', item=item, published=published,
+                                                 related_label=label, related=related,
+                                                 lib=web_v2.library_block()))
+        if os.environ.get('PP_STAGING') == '1':
+            response.headers['Cache-Control'] = 'private, no-store'
+            response.headers['X-Robots-Tag'] = 'noindex'
+        return response
+
     our_books, recommended_books = _get_media_hub_books()
 
     # Build all_books with category tags for the template book sections
@@ -1412,14 +1441,12 @@ def media_hub():
             if fn:
                 feed_names.add(fn)
         feed_stats = {
-            'feed_count': len(feed_names) or 18,
+            'feed_count': len(feed_names),
             'episode_count': len(pods) + len(vids),
             'podcast_count': len(pods),
             'video_count': len(vids),
         }
-        # Kick background sync (non-blocking)
-        import threading
-        threading.Thread(target=lambda: sync_all_feeds(app), daemon=True).start()
+
     except Exception as e:
         logging.error('media data fetch error: %s', e)
 
@@ -1707,23 +1734,21 @@ def contact():
     return render_template('contact.html')
 
 @pages_bp.route('/newsletter/subscribe', methods=['POST'])
+@limiter.shared_limit("5 per minute", scope="newsletter-subscribe")
 def newsletter_subscribe():
-    """Handle newsletter subscription requests"""
+    """Handle newsletter subscription requests.
+    rc3: same validation and storage as /api/newsletter/subscribe (Turnstile
+    bound to the "newsletter" action is required for JSON and form posts)."""
+    from routes_helpers import newsletter_subscribe_request
     try:
-        email = request.form.get('email')
-        if not email:
-            flash('Email address is required.', 'error')
-            return redirect(url_for('pages.index'))
-        
-        success = newsletter_service.subscribe_user(email)
-        if success:
-            flash('Successfully subscribed to Protocol Pulse newsletter!', 'success')
-        else:
-            flash('Newsletter subscription failed. Please try again.', 'error')
+        payload, status = newsletter_subscribe_request()
     except Exception as e:
         logging.error(f"Newsletter subscription error: {e}")
-        flash('An error occurred. Please try again.', 'error')
-    
+        payload, status = {'success': False, 'message': 'An error occurred. Please try again.'}, 500
+    if request.is_json:
+        return jsonify(payload), status
+    flash(payload.get('message') or ('Subscribed.' if payload.get('success') else 'Subscription failed.'),
+          'success' if payload.get('success') else 'error')
     return redirect(url_for('pages.index'))
 
 @pages_bp.route('/unsubscribe')
@@ -1862,7 +1887,7 @@ def boomers_social_card(slug):
     return render_template('boomers/social_card.html', episode=episode)
 
 
-@pages_bp.route('/test/generate-article', methods=['POST'])
+# Phase 0: /test/generate-article route removed (anonymous paid generation + auto-publish).
 def test_generate_article():
     """Test endpoint for article generation without auth"""
     try:
@@ -2563,6 +2588,9 @@ def premium_page():
     from services.monetization_service import monetization_service
 
     tiers = monetization_service.get_subscription_tiers()
+    import features
+    if features.on('commander_v2'):  # same tiers, prices and checkout links; pp26 presentation only
+        return render_template('premium_v2.html', tiers=tiers)
     return render_template('premium.html', tiers=tiers)
 
 @pages_bp.route('/hub')
@@ -2803,7 +2831,7 @@ def dynamic_og_image(og_type):
         article_title = "Breaking Bitcoin Intel"
         if article_id:
             try:
-                article = models.Article.query.get(int(article_id))
+                article = public_article_by_id(article_id)
                 if article:
                     article_title = article.title[:60] + "..." if len(article.title) > 60 else article.title
             except:
@@ -3182,6 +3210,9 @@ def _next_briefing_utc_epoch():
 @pages_bp.route('/briefing')
 def market_briefing():
     """Market Briefing Room — LAW 3: always show latest + 3 previous."""
+    if os.environ.get('PP_STAGING') == '1' and os.environ.get('PP_BRIEF_PREVIEW') == '1':
+        from brief_preview import view
+        return view(models, archive=False)
     try:
         latest = (
             models.MarketBriefing.query
@@ -3212,6 +3243,9 @@ def market_briefing():
 @pages_bp.route('/briefing/archive')
 def briefing_archive():
     """All published briefings — paginated."""
+    if os.environ.get('PP_STAGING') == '1' and os.environ.get('PP_BRIEF_PREVIEW') == '1':
+        from brief_preview import view
+        return view(models, archive=True)
     try:
         page = max(1, int(request.args.get('page', 1)))
         per_page = 12
@@ -3374,7 +3408,7 @@ def search_page():
             count_sql = """
                 SELECT count(*) FROM articles
                 JOIN articles_fts ON articles.id = articles_fts.rowid
-                WHERE articles_fts MATCH ?
+                WHERE articles_fts MATCH ? AND articles.published = 1
             """
             count_params = [fts_query]
             if category:
@@ -3391,7 +3425,7 @@ def search_page():
                        rank
                 FROM articles
                 JOIN articles_fts ON articles.id = articles_fts.rowid
-                WHERE articles_fts MATCH ?
+                WHERE articles_fts MATCH ? AND articles.published = 1
             """
             search_params = [fts_query]
             if category:

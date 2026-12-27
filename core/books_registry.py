@@ -20,7 +20,9 @@ from functools import lru_cache
 from pathlib import Path
 
 REGISTRY_PATH = Path(__file__).resolve().parent.parent / 'data' / 'books' / 'registry.json'
-DEFAULT_TAG = 'protocolpulse-20'
+import affiliate
+
+DEFAULT_TAG = None  # None = the central affiliate policy (core/affiliate.py)
 _REQUIRED = ('slug', 'title', 'author', 'isbn13', 'amazon_id', 'description', 'categories')
 
 
@@ -144,9 +146,11 @@ def pub_date_label(book):
 
 
 def amazon_url(book, tag=DEFAULT_TAG):
-    """Amazon US product link for a registry book, with the affiliate tag."""
-    url = f"https://www.amazon.com/dp/{book['amazon_id']}"
-    return f'{url}?tag={tag}' if tag else url
+    """Amazon US product link for the registry edition (its verified ASIN/ISBN-10).
+
+    tag=None applies the central policy (affiliate.associate_tag()); '' forces a plain link.
+    """
+    return affiliate.product_url(book['amazon_id'], tag)
 
 
 def purchase_label(book):

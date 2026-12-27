@@ -1,0 +1,19 @@
+{% macro library(block, heading='The Sovereign Library', all_link=True) %}
+<section class="ruled section" aria-labelledby="v2lib">
+  <div class="sectionhead"><h2 id="v2lib">{{ heading }}</h2>{% if all_link %}<a href="/books">All books →</a>{% endif %}</div>
+  <div class="v2-lib">
+    <div class="v2-paths">
+      {% for p in block.paths %}
+      <a class="v2-path" href="/books#path-{{ p.id }}"><b>{{ p.title }}</b><span>{{ p.summary }}</span>
+        {% if p.first %}<small>{{ p.count }} book{{ '' if p.count == 1 else 's' }} · starts with {{ p.first[0] }}</small>{% endif %}</a>
+      {% endfor %}
+    </div>
+    <div class="v2-covers">
+      {% for b in block.books %}
+      <a href="/books#book-{{ b.slug }}"><span class="cv"><i>{{ b.title }}</i>{% if b.cover_url %}<img src="{{ b.cover_url }}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">{% endif %}</span>
+        <b>{{ b.title }}</b><small>{{ b.author }}</small></a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endmacro %}

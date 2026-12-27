@@ -1,4 +1,6 @@
 {% extends "pp26.html" %}
+{% from "_v2_library.html" import library %}
+{% block head %}{% if lib_v2 or short_v2 %}<link rel="stylesheet" href="{{ asset_url('pp26/v2.css') }}"><script defer src="{{ asset_url('pp26/v2.js') }}"></script>{% endif %}{% endblock %}
 {% macro report(a,lead=false) %}
 <div class="report {{'lead' if lead else ''}}">
 <div class="words">{% if lead %}<div class="kicker">Latest reporting</div>{% endif %}
@@ -24,10 +26,10 @@
 <aside class="ruled" id="network"><div class="sectionhead"><h2>Network Pulse</h2><a href="/terminal">Terminal →</a></div>
 <div class="tile"><div class="kicker">Bitcoin / USD</div><strong id="value">—</strong><div id="change"></div><small id="priced">Awaiting price data</small></div>
 <div class="tile"><div class="kicker">Bitcoin mempool</div><strong id="waiting">—</strong><p>Transactions awaiting confirmation</p><div id="fees"></div><small id="checked">Awaiting network data</small></div>
-<div class="tile"><h2>The briefing</h2><p>Catch up on Bitcoin news and follow the sources behind each story.</p><a href="/briefing" class="join">Browse briefings →</a></div>
+<div class="tile"><h2>The briefing</h2>{% if morning_preview %}<p>{{ morning_preview.headline }}</p><small>{{ morning_preview.label }}</small>{% else %}<p>Catch up on Bitcoin news and follow the sources behind each story.</p>{% endif %}<a href="/briefing" class="join">Browse briefings →</a></div>
 </aside></div>
 <section class="ruled section"><div class="sectionhead"><h2>Original &amp; amplified</h2><a href="/media">Media hub →</a></div>
-<div class="tile"><h3>Pulse Check</h3>{% if episode %}<a href="{{episode.url}}">{{episode.title}} ↗</a>{% else %}<p>Our next edition will appear here once published.</p>{% endif %}</div></section>
-<section class="ruled section"><div class="sectionhead"><h2>The Sovereign Library</h2><a href="/books">All books →</a></div>
-<div class="shelf">{% for b in books %}<a href="/books#book-{{b.slug}}"><span>{{'%02d'|format(loop.index)}}</span><b>{{b.title}}</b><small>{{b.author}}</small></a>{% endfor %}</div></section></div>
+<div class="tile">{% if short_v2 and not episode %}<div class="v2-home-pc"><div><p class="kicker">Pulse Check · {{ short_v2.format }}</p><h3>{{ short_v2.title }}</h3></div><a class="join" href="/media">Watch on Media →</a></div>{% else %}<h3>Pulse Check</h3>{% if episode %}<a href="{{episode.url}}">{{episode.title}} ↗</a>{% else %}<p>Our next edition will appear here once published.</p>{% endif %}{% endif %}</div></section>
+{% if lib_v2 %}{{ library(lib_v2) }}{% else %}<section class="ruled section"><div class="sectionhead"><h2>The Sovereign Library</h2><a href="/books">All books →</a></div>
+<div class="shelf">{% for b in books %}<a href="/books#book-{{b.slug}}"><div class="cov">{% if b.cover_url %}<img src="{{b.cover_url}}" alt="" width="100" height="150" loading="lazy" decoding="async" referrerpolicy="no-referrer">{% endif %}</div><span>{{'%02d'|format(loop.index)}}</span><b>{{b.title}}</b><small>{{b.author}}</small></a>{% endfor %}</div></section>{% endif %}</div>
 {% endblock %}

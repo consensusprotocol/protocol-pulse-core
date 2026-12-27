@@ -1,0 +1,15 @@
+{% extends "pp26.html" %}
+{% block title %}News | Protocol Pulse{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ asset_url('pp26/v2.css') }}">{% endblock %}
+{% block content %}
+<div class="wrap v2">
+  <header class="v2-head"><p class="kicker">News</p><h1>Latest reporting</h1>
+    <p class="v2-lede">{{ total }} published stories, newest first. Each story links its primary source.</p></header>
+  {% if stories %}
+  <div class="v2-cards">{% for a in stories %}
+    <a class="v2-card" href="{{ a.link }}">{% if a.image %}<img class="v2-thumb" src="{{ a.image }}" alt="" width="430" height="242" loading="lazy" referrerpolicy="no-referrer">{% endif %}<span class="kicker">{{ a.category }}</span><h3>{{ a.title }}</h3>{% if a.summary %}<p>{{ a.summary }}</p>{% endif %}<span class="meta"><time datetime="{{ a.iso }}">{{ a.stamp }}</time></span></a>
+  {% endfor %}</div>
+  {% else %}<p class="v2-note">No published stories yet.</p>{% endif %}
+  {% if pages > 1 %}<nav class="v2-pager" aria-label="Pages">{% if page > 1 %}<a class="v2-btn" href="?page={{ page - 1 }}">← Newer</a>{% endif %}<span>Page {{ page }} of {{ pages }}</span>{% if page < pages %}<a class="v2-btn" href="?page={{ page + 1 }}">Older →</a>{% endif %}</nav>{% endif %}
+</div>
+{% endblock %}

@@ -7,6 +7,7 @@ from flask import render_template
 from markupsafe import Markup
 import hashlib,json,re
 import books_registry
+import features
 root=Path(__file__).resolve().parents[1]
 et=ZoneInfo('America/New_York')
 def safe(s,image=False):
@@ -46,4 +47,9 @@ def home(rows):
  p=root/'data/publications/pulse_check/latest.json'
  try:ep=publication(p,p.stat().st_mtime_ns)
  except OSError:ep=None
- return render_template('news26.html',stories=[entry(a) for a in rows],today=datetime.now(et).strftime('%A, %B %d'),books=books_registry.load_registry()[:6],episode=ep)
+ import os
+ preview = None
+ if os.environ.get('PP_STAGING') == '1' and os.environ.get('PP_BRIEF_PREVIEW') == '1':
+  from brief_preview import snapshot
+  preview = snapshot()['current']
+ return render_template('news26.html',morning_preview=preview,stories=[entry(a) for a in rows],today=datetime.now(et).strftime('%A, %B %d'),books=[dict(b,cover_url=books_registry.cover_url(b)) for b in books_registry.load_registry()[:6]],episode=ep,short_v2=(__import__('web_v2').verified_media() if features.on('media_v2') else None),lib_v2=(__import__('web_v2').library_block() if features.on('home_library') else None))

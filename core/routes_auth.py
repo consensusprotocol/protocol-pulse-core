@@ -15,10 +15,13 @@ from routes_helpers import (
     price_service, newsletter_service, ghl_service, ADMIN_SECRET,
     get_space_transcript, summarize_for_tweet,
     _jwt_required, _apply_rate_limit, _JWT_SECRET, _JWT_ALGORITHM, _JWT_EXPIRY_HOURS, _jwt,
+    csrf_token_valid, JWT_ISSUER, JWT_AUDIENCE, JWT_TOKEN_VERSION,
+    API_JWT_TIERS, jwt_api_enabled, JWT_KEY_STATUS,
 )
 import hashlib
 import json
 import logging
+import time as _time
 import requests
 import os
 import re
@@ -47,8 +50,14 @@ def printful_webhook():
         logging.error(f"Printful webhook error: {e}")
         return jsonify({'error': str(e)}), 500
 
+# Phase 0: credential checks share one per-client-IP budget (client IP comes
+# from app.client_ip: CF-Connecting-IP only behind the trusted local tunnel).
+_CREDENTIAL_LIMIT = limiter.shared_limit("10 per minute;50 per hour", scope="credential-check",
+                                         methods=["POST"])
+
+
 @auth_bp.route('/login', methods=['GET', 'POST'])
-@limiter.limit("10 per minute")
+@_CREDENTIAL_LIMIT
 def login():
     # Always generate a fresh CSRF token for the login page
     import secrets as _secrets
@@ -58,19 +67,15 @@ def login():
 
     if request.method == 'POST':
         # Cloudflare Turnstile bot check
+        # rc2: login CSRF is strict. A missing or mismatched token is refused
+        # (also enforced globally by app._phase0_csrf_guard before this view).
+        if not csrf_token_valid():
+            abort(400, 'Invalid or missing CSRF token')
+
         cf_token = request.form.get('cf-turnstile-response', '')
-        if not verify_turnstile(cf_token):
+        if not verify_turnstile(cf_token, action='login'):
             flash('CAPTCHA verification failed. Please try again.', 'error')
             return render_template('login.html')
-
-        # CSRF check for login — lenient: if token missing from session, allow but warn
-        form_token = request.form.get('csrf_token') or request.headers.get('X-CSRF-Token', '')
-        session_token = session.get('csrf_token', '')
-        if form_token and session_token and form_token != session_token:
-            # Tokens present but don't match — genuine CSRF attempt, block it
-            abort(400, 'Invalid CSRF token')
-        # If either token is missing entirely (Cloudflare session issue), allow through
-        # since login itself doesn't carry sensitive session state to steal
 
         login_input = request.form.get('username', '').strip()
         password = request.form.get('password', '')
@@ -83,10 +88,69 @@ def login():
             if getattr(user, 'is_admin', False):
                 return redirect('/admin')
             return redirect('/')
+        elif user and getattr(user, 'is_admin', False) and consume_admin_recovery_code(user.id, password):
+            # rc3: one-time recovery code from scripts/admin_recovery.py. Consumed
+            # atomically; the session must set a new password before anything else.
+            login_user(user)
+            session.pop('csrf_token', None)
+            session['pp_must_set_password'] = True
+            return redirect(url_for('auth.set_password'))
         else:
             flash('Invalid username or password')
             return render_template('login.html')
     return render_template('login.html')
+
+def consume_admin_recovery_code(user_id, code):
+    """rc3: True exactly once for an unused, unexpired code issued to this user."""
+    if not code or len(code) < 16:
+        return False
+    import hashlib as _hl
+    from sqlalchemy import text as _text
+    now = int(_time.time())
+    try:
+        res = db.session.execute(_text(
+            "UPDATE pp_admin_recovery SET used_at = :now, used_note = 'login' "
+            "WHERE user_id = :uid AND code_hash = :h AND used_at IS NULL AND expires_at > :now"),
+            {"now": now, "uid": int(user_id), "h": _hl.sha256(code.encode()).hexdigest()})
+        db.session.commit()
+        return res.rowcount == 1
+    except Exception:
+        db.session.rollback()   # table absent (no recovery ever issued) or DB error: fail closed
+        return False
+
+
+_SET_PASSWORD_HTML = """<!doctype html><html><head><meta charset="utf-8"><title>Set a new password</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"></head>
+<body style="background:#0a0a0a;color:#f4f5f8;font-family:Arial;max-width:420px;margin:60px auto">
+<h1 style="font-size:20px">Set a new password</h1>
+{% for m in get_flashed_messages() %}<p style="color:#f66">{{ m }}</p>{% endfor %}
+<form method="post">
+<input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+<p><input type="password" name="password" placeholder="New password (12+ characters)" required minlength="12" style="width:100%;padding:10px"></p>
+<p><input type="password" name="confirm" placeholder="Repeat new password" required minlength="12" style="width:100%;padding:10px"></p>
+<p><button type="submit" style="padding:10px 20px">Save password</button></p>
+</form></body></html>"""
+
+
+@auth_bp.route('/account/set-password', methods=['GET', 'POST'])
+@login_required
+def set_password():
+    """rc3: password change (mandatory after a one-time recovery login).
+    CSRF is enforced globally for this POST."""
+    from flask import render_template_string
+    if request.method == 'POST':
+        pw = request.form.get('password', '')
+        if len(pw) < 12:
+            flash('Use at least 12 characters.')
+        elif pw != request.form.get('confirm', ''):
+            flash('The two passwords do not match.')
+        else:
+            current_user.set_password(pw)
+            db.session.commit()
+            session.pop('pp_must_set_password', None)
+            return redirect('/admin' if getattr(current_user, 'is_admin', False) else '/')
+    return render_template_string(_SET_PASSWORD_HTML)
+
 
 @auth_bp.route('/signup', methods=['GET', 'POST'])
 def signup():
@@ -459,6 +523,7 @@ def stripe_webhook():
     return jsonify({'success': True}), 200
 
 @auth_bp.route("/v1/auth/token", methods=["POST"])
+@_CREDENTIAL_LIMIT
 def v1_auth_token():
     """
     Issue a JWT for Commander API access.
@@ -477,8 +542,12 @@ def v1_auth_token():
         return jsonify({"error": "Invalid credentials"}), 401
 
     tier = getattr(user, "subscription_tier", "free")
-    if tier not in ("operator", "commander", "sovereign"):
+    # rc3: issuance uses the SAME tier set as verification (no 200-then-403).
+    if tier not in API_JWT_TIERS:
         return jsonify({"error": "Commander or higher tier required for API access"}), 403
+    if not jwt_api_enabled():
+        logging.error("API token requested but JWT key policy is %s", JWT_KEY_STATUS)
+        return jsonify({"error": "API token service unavailable"}), 503
 
     expiry = datetime.utcnow() + timedelta(hours=_JWT_EXPIRY_HOURS)
     payload = {
@@ -486,7 +555,11 @@ def v1_auth_token():
         "email": user.email,
         "tier": tier,
         "exp": expiry,
-        "iat": datetime.utcnow(),
+        "iat": int(_time.time()),
+        # rc2 claims: issuer/audience binding and token version for revocation.
+        "iss": JWT_ISSUER,
+        "aud": JWT_AUDIENCE,
+        "ver": JWT_TOKEN_VERSION,
     }
     token = _jwt.encode(payload, _JWT_SECRET, algorithm=_JWT_ALGORITHM)
 
@@ -513,16 +586,13 @@ def v1_stripe_webhook():
     sig_header = request.headers.get("Stripe-Signature", "")
     webhook_secret = os.environ.get("STRIPE_TERMINAL_WEBHOOK_SECRET", "")
 
-    if webhook_secret:
-        event = validate_webhook_signature(payload, sig_header, webhook_secret)
-        if event is None:
-            return jsonify({"error": "Invalid signature"}), 400
-    else:
-        # Dev mode: parse without verification
-        try:
-            event = json.loads(payload)
-        except Exception:
-            return jsonify({"error": "Invalid JSON"}), 400
+    if not webhook_secret:
+        # rc3: never parse unsigned events (they could grant or remove paid tiers).
+        logging.critical("STRIPE_TERMINAL_WEBHOOK_SECRET not configured; rejecting /v1/stripe/webhook")
+        return jsonify({"error": "Webhook not configured"}), 503
+    event = validate_webhook_signature(payload, sig_header, webhook_secret)
+    if event is None:
+        return jsonify({"error": "Invalid signature"}), 400
 
     event_type = event.get("type", "")
     event_data = (event.get("data") or {}).get("object") or {}

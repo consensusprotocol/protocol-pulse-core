@@ -1,0 +1,29 @@
+{% extends "pp26.html" %}
+{% block title %}Morning Brief{% if archive %} archive{% endif %} — Protocol Pulse{% endblock %}
+{% block meta_description %}Read Bitcoin reporting and check the sources behind each edition.{% endblock %}
+{% block head %}
+<style>
+.mb{max-width:930px;padding:clamp(36px,7vw,84px) 0;overflow-wrap:anywhere}.mb h1{font:600 clamp(38px,7vw,76px)/1.06 Space,system-ui;letter-spacing:-.045em;margin:.25em 0 .5em}.mb .mb-note,.mb small{color:var(--soft)}.mb h2{font:600 clamp(23px,4vw,34px)/1.17 Space,system-ui;letter-spacing:-.025em;margin:.6em 0}.mb .mb-top,.mb .mb-nav{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}.mb .mb-top{border-bottom:1px solid var(--line);padding:0 0 14px}.mb a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:4px;color:var(--accent)}.mb article{padding:22px 0;border-top:1px solid var(--line)}.mb .mb-state{background:var(--paper);border-left:4px solid var(--accent);padding:20px 26px;margin:2em 0}.mb .mb-state h2{margin-top:0}.mb p{max-width:66ch;line-height:1.65}.mb .mb-label{font:600 .77rem Space,system-ui;text-transform:uppercase;letter-spacing:.12em;color:var(--accent)}
+</style>
+{% endblock %}
+{% macro edition(e) %}
+<article id="edition-{{ e.key }}"><small>{{ e.label }}</small><h2>{{ e.headline }}</h2>
+{% for claim,source in e.claims %}<p>{{ claim }}</p><small>Source · {{ source }}</small>{% endfor %}
+{% if e.correction %}<p><strong>Correction</strong> · {{ e.correction }}</p>{% endif %}</article>
+{% endmacro %}
+{% block content %}
+<section class="wrap mb">
+<div class="mb-top"><span class="mb-label">Bitcoin desk · Private preview</span>
+{% if archive %}<a href="/briefing">Latest edition</a>{% else %}<a href="/briefing/archive">Edition archive</a>{% endif %}</div>
+<h1>Morning Brief{% if archive %} archive{% endif %}</h1>
+{% if brief.state=="unavailable" %}<p role="status">We couldn’t verify the current editions. Please check back later.</p>
+{% elif not archive and brief.current %}{{ edition(brief.current) }}
+{% elif not archive %}<div class="mb-state"><h2>No brief published yet today.</h2><p class="mb-note">{% if items %}The latest available editions are below.{% else %}Earlier briefings are listed in the archive when available.{% endif %}</p></div>{% endif %}
+{% if items and not archive %}<h2>Previous editions</h2>{% endif %}
+{% for item in items %}{{ edition(item) }}{% endfor %}
+{% if archive %}
+{% for title,stamp,summary in legacy %}<article><small>Legacy briefing · {{ stamp }}</small><h2>{{ title }}</h2><p>{{ summary }}</p></article>{% endfor %}
+{% if failed %}<p role="status">The legacy archive is unavailable.</p>{% elif not items and not legacy %}<p>No editions on this page.</p>{% endif %}
+<div class="mb-nav">{% if page>1 %}<a href="/briefing/archive?page={{ page-1 }}">← Newer editions</a>{% endif %}{% if more %}<a href="/briefing/archive?page={{ page+1 }}">Older editions →</a>{% endif %}</div>
+{% endif %}</section>
+{% endblock %}

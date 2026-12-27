@@ -676,7 +676,7 @@
             <form class="pp-newsletter__form" id="nlForm" onsubmit="nlSub(event)">
                 <input type="email" name="email" class="pp-input" placeholder="Your sovereign signal inbox" required aria-label="Email address">
                 <!-- Cloudflare Turnstile CAPTCHA -->
-                <div class="cf-turnstile" data-sitekey="{{ config.get('TURNSTILE_SITE_KEY', '') }}" data-theme="dark" data-callback="onTurnstileSuccess" id="nlTurnstile"></div>
+                <div class="cf-turnstile" data-action="newsletter" data-sitekey="{{ config.get('TURNSTILE_SITE_KEY', '') }}" data-theme="dark" data-callback="onTurnstileSuccess" id="nlTurnstile"></div>
                 <button type="submit" class="pp-btn pp-btn--primary pp-cta-track" data-cta-id="newsletter-subscribe" data-cta-page="home">Subscribe</button>
             </form>
             <p class="pp-tiny pp-text-muted pp-mt-2" id="nlMicrocopy">No spam. One daily brief. Unsubscribe anytime.</p>

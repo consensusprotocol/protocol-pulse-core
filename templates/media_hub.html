@@ -254,6 +254,17 @@
    with a visible focus ring. --mut (rgba 255,255,255,.25) is about 2:1 on black, so the
    section uses its own text tokens instead. */
 .bk{padding:48px 0 0;--bk-text2:#b8b8b8;--bk-text3:#a3a3a3;--bk-author:#d6d6d6}
+/* web-rc9: legacy static/css/pp-fixes.css forces p/span/li to #222 and links to #CC2222 under data-theme=light,
+   but this section keeps its dark panels, so it became unreadable in light mode. Keep its own dark-panel colours. */
+[data-theme="light"] .bk{--bright:#f5f5f5}
+[data-theme="light"] .bk h2,[data-theme="light"] .bk h3{color:#f5f5f5}
+[data-theme="light"] .bk p,[data-theme="light"] .bk li{color:var(--bk-text2)}
+[data-theme="light"] .bk span{color:inherit}
+[data-theme="light"] .bk .bk-status,[data-theme="light"] .bk .bk-label,[data-theme="light"] .bk .bk-note{color:var(--bk-text3)}
+[data-theme="light"] .bk .bk-count{color:#fbbf6a}
+[data-theme="light"] .bk .bk-pill{color:#ff6b6b}
+[data-theme="light"] .bk a.bk-btn{color:#fff}
+[data-theme="light"] .bk a.bk-btn-buy{color:#f2f2f2}
 .bk-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 /* static/css/pp-style.css:1486 styles .fab as a 56 px floating action button; Font Awesome uses
    .fab for brand icons (fa-amazon). Keep brand icons icon-sized inside this section. */
@@ -518,10 +529,10 @@
     <!-- Header -->
     <div class="bk-head">
       <div class="bk-pill"><i class="fas fa-chart-line" aria-hidden="true"></i> SOVEREIGN LIBRARY</div>
-      <h2 class="bk-h2">Live Book Metrics</h2>
-      <p class="bk-dek">Amazon US Best Sellers Rank, relative and per format. Not sales counts.</p>
-      <div class="bk-status"><span id="bookMetricsDot" class="bk-dot"></span> <span id="bookMetricsUpdated">Loading rank data…</span></div>
-      <p class="bk-disclosure">As an Amazon Associate, Protocol Pulse earns from qualifying purchases.</p>
+      <h2 class="bk-h2">The Sovereign Library</h2>
+      <p class="bk-dek">Browse the collection. Verified rankings are unavailable.</p>
+      <div class="bk-status"><span id="bookMetricsDot" class="bk-dot"></span> <span id="bookMetricsUpdated">Checking the collection…</span></div>
+      <p class="bk-disclosure">Book links open Amazon in a new tab.{% if amazon_disclosure %} {{ amazon_disclosure }}{% endif %}</p>
     </div>
 
     <!-- Featured book: the series button renders only when the payload has a series_url -->
@@ -682,7 +693,7 @@ document.querySelectorAll('.fi-wave').forEach(function(el){
 (function(){
   var podF=document.getElementById('podFeed');
   if(podF&&podF.querySelector('.kol-loader')){
-    fetch('/api/media/sync',{method:'POST'}).catch(function(){});
+    // Browsing a shelf never triggers a feed sync.
     setTimeout(function poll(){
       fetch('/api/media/matrix').then(function(r){return r.json()}).then(function(d){
         if(d.podcasts&&d.podcasts.length>0)location.reload();
@@ -775,7 +786,7 @@ function mhNlSub(e){
   if(!em||!em.value)return;
   var btn=e.target.querySelector("button");
   if(btn)btn.textContent="...";
-  fetch("/api/newsletter/subscribe",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:em.value})})
+  fetch("/api/newsletter/subscribe",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:em.value,"cf-turnstile-response":((e.target.querySelector('[name="cf-turnstile-response"]')||{}).value||"")})})
   .then(function(r){return r.json()}).then(function(d){
     if(d.success||String(d.message||"").toLowerCase().includes("subscrib")){
       if(btn){btn.textContent="Done!";btn.style.background="#22c55e";}em.value="";
@@ -815,9 +826,9 @@ function mhNlSub(e){
     }
     function notice(text){return '<div class="bk-empty">'+_esc(text)+'</div>';}
     function step(name,fn){try{fn();}catch(e){console.error('Book library: '+name+' failed',e);}}
-    // Tagged Amazon links: rel="sponsored noopener", a new tab, and a name that says which book.
+    // Direct Amazon links: rel="noopener noreferrer", a new tab, and a name that says which book.
     function buyLink(url,label,cls,title){
-        return '<a class="bk-btn '+cls+'" href="'+_esc(url)+'" target="_blank" rel="sponsored noopener">'+
+        return '<a class="bk-btn '+cls+'" href="'+_esc(url)+'" target="_blank" rel="noopener noreferrer">'+
             '<i class="fab fa-amazon" aria-hidden="true"></i> '+_esc(label||'Buy on Amazon')+
             '<span class="bk-sr">'+(title?': '+_esc(title):'')+' (opens in a new tab)</span></a>';
     }

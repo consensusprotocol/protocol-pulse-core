@@ -1,0 +1,33 @@
+{% extends "pp26.html" %}
+{% block title %}Watch and read | Protocol Pulse{% endblock %}
+{% block meta_description %}Watch Protocol Pulse originals and explore the Sovereign Library.{% endblock %}
+{% block head %}
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="{{ asset_url('pp26/media-preview.css') }}">
+{% endblock %}
+{% block content %}
+<div class="wrap mp">
+  <p class="mp-kicker">Originals · Private preview</p>
+  <h1>Watch and read</h1>
+  {% if item %}
+  <article data-video="{{ item.video_id }}">
+    <div><span class="mp-kicker">{{ item.series }} · {{ item.format }}</span>
+      <h2>{{ item.title }}</h2>
+      <time datetime="{{ item.published }}">December 17, 2026</time></div>
+    <a href="{{ item.url }}" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
+  </article>
+  {% else %}
+  <p class="mp-empty">No verified videos are available for this preview.</p>
+  {% endif %}
+  <p class="mp-empty">Full episodes and Deep Dives will appear here once their release records are verified.</p>
+  <section aria-labelledby="shelf-title">
+    <h2 id="shelf-title">The Sovereign Library</h2>
+    <p><a href="/books">Browse the collection →</a> &nbsp; <a href="/books/market">Library Pulse →</a></p>
+    {% if books %}
+    <ul>{% for b in books %}
+      <li><a href="{{ url_for('books.library',q=b.title) }}"><b>{{ b.title }}</b><br><span>{{ b.author }}</span></a></li>
+    {% endfor %}</ul>
+    {% else %}<p class="mp-empty">Book records are unavailable.</p>{% endif %}
+  </section>
+</div>
+{% endblock %}

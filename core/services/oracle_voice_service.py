@@ -24,15 +24,11 @@ LANGUAGES = {
 # ── Twilio signature validation ───────────────────────────────────────────────
 
 def _validate_twilio(req_obj):
-    try:
-        from twilio.request_validator import RequestValidator
-        validator = RequestValidator(os.getenv("TWILIO_AUTH_TOKEN", ""))
-        sig = req_obj.headers.get("X-Twilio-Signature", "")
-        if not validator.validate(req_obj.url, req_obj.form.to_dict(), sig):
-            logger.warning("Invalid Twilio signature from %s", req_obj.remote_addr)
-            abort(403)
-    except Exception:
-        pass
+    """rc3: enforced. The old version swallowed its own abort(403) and checked the
+    loopback URL, so no signature was ever required. Fails closed."""
+    from services.twilio_auth import twilio_request_valid
+    if not twilio_request_valid(req_obj):
+        abort(403)
 
 # ── Subscriber helpers ────────────────────────────────────────────────────────
 

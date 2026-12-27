@@ -528,3 +528,73 @@
 @media (prefers-reduced-motion: reduce) {
   .bt *, .bt *::before, .bt *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
+
+/* ── vis1 (staged 2026-12-17): light theme ─────────────────────────────────
+   site.js sets :root[data-theme=light]; site.css maps the --bt-* tokens to the
+   site palette. The rules above hard-code white text, white focus rings and
+   near-black panels for the dark design; these overrides make them semantic in
+   light mode. Text on filled accent buttons stays white (contrast >= 6:1). */
+:root[data-theme=light] .bt :focus-visible,
+:root[data-theme=light] .bt-search input:focus-visible,
+:root[data-theme=light] .bt-detail:focus-visible { outline-color: var(--bt-text); }
+:root[data-theme=light] .bt-search input:focus { border-color: var(--bt-text-2); box-shadow: 0 0 0 3px rgba(20, 28, 24, .12); }
+:root[data-theme=light] .bt-toggle-btn[aria-pressed="true"] { background: var(--bt-text); color: var(--bt-bg); box-shadow: none; }
+:root[data-theme=light] .bt-toggle-btn[aria-pressed="false"]:hover { color: var(--bt-text); }
+:root[data-theme=light] .bt-btn-main { color: var(--bt-text); border-color: var(--bt-line-2); }
+:root[data-theme=light] .bt-btn-main:hover { color: var(--bt-text); border-color: var(--bt-red-text); background: rgba(142, 76, 0, .08); }
+:root[data-theme=light] .bt-btn-ghost { background: rgba(20, 28, 24, .03); }
+:root[data-theme=light] .bt-btn-ghost:hover { background: rgba(20, 28, 24, .07); border-color: var(--bt-text-2); color: var(--bt-text); }
+:root[data-theme=light] .bt-link:hover,
+:root[data-theme=light] .bt-viewall:hover,
+:root[data-theme=light] .bt-reset:hover,
+:root[data-theme=light] .bt-more-btn:hover,
+:root[data-theme=light] .bt-step-title:hover,
+:root[data-theme=light] .bt-path-why:hover,
+:root[data-theme=light] .bt-detail-close:hover { color: var(--bt-text); }
+:root[data-theme=light] .bt-link,
+:root[data-theme=light] .bt-link-buy .bt-u,
+:root[data-theme=light] .bt-viewall,
+:root[data-theme=light] .bt-more-btn,
+:root[data-theme=light] .bt-path-why { text-decoration-color: rgba(142, 76, 0, .6); }
+:root[data-theme=light] .bt-detail-close:hover { background: rgba(20, 28, 24, .06); }
+:root[data-theme=light] .bt-tab.is-active { color: var(--bt-text); background: var(--bt-surface); box-shadow: inset 0 0 0 1px var(--bt-red-text); }
+:root[data-theme=light] .bt-chip:hover { border-color: var(--bt-text-2); }
+:root[data-theme=light] .bt-card:hover,
+:root[data-theme=light] .bt-card:focus-within { border-color: var(--bt-text-2); }
+:root[data-theme=light] .bt-feature { background: linear-gradient(140deg, #f7e7d3 0%, var(--bt-surface) 58%); border-color: #e0c6a4; }
+:root[data-theme=light] .bt-series { background: linear-gradient(180deg, rgba(142, 76, 0, .06), rgba(142, 76, 0, 0) 70%); border-top-color: #e0c6a4; }
+:root[data-theme=light] .bt-cover { background: radial-gradient(120% 90% at 50% 100%, #ebe5d8 0%, #f3efe5 60%); }
+:root[data-theme=light] .bt-cover img,
+:root[data-theme=light] .bt-feature-cover img,
+:root[data-theme=light] .bt.is-list .bt-cover img,
+:root[data-theme=light] .bt-step-cover,
+:root[data-theme=light] .bt-rise-cover,
+:root[data-theme=light] .bt-cell-book img { box-shadow: 0 6px 16px rgba(20, 28, 24, .22); }
+:root[data-theme=light] .bt-cover.is-missing .bt-cover-fallback,
+:root[data-theme=light] .bt-node.is-missing .bt-node-fallback { background: #f4e5d3; border-color: #d8b38a; color: var(--bt-text); }
+:root[data-theme=light] .bt-tools { background: rgba(246, 243, 235, .95); }
+:root[data-theme=light] .bt-proto { background: #f7e7d3; border-bottom-color: #d8b38a; color: var(--bt-text); }
+:root[data-theme=light] .bt-proto strong { color: var(--bt-text); }
+:root[data-theme=light] .bt-stat-live .bt-stat-n,
+:root[data-theme=light] .bt-mom-up,
+:root[data-theme=light] .bt-state-live { color: #176545; }
+:root[data-theme=light] .bt-map { background: radial-gradient(90% 80% at 60% 40%, #fbf8f1 0%, #efeadf 100%); }
+:root[data-theme=light] .bt-node { background: #e6dfd2; box-shadow: 0 6px 14px rgba(20, 28, 24, .2), 0 0 0 1px rgba(20, 28, 24, .12); }
+:root[data-theme=light] .bt-node:hover,
+:root[data-theme=light] .bt-node:focus-visible,
+:root[data-theme=light] .bt-node[aria-expanded="true"] { box-shadow: 0 0 0 2px var(--bt-text), 0 8px 20px rgba(20, 28, 24, .25); }
+:root[data-theme=light] .bt-grid { stroke: rgba(20, 28, 24, .08); }
+:root[data-theme=light] .bt-grid-zero { stroke: rgba(20, 28, 24, .35); }
+:root[data-theme=light] .bt-axis { stroke: rgba(20, 28, 24, .3); }
+:root[data-theme=light] .bt-tick,
+:root[data-theme=light] .bt-axis-label-dim { fill: var(--bt-text-2); }
+:root[data-theme=light] .bt-lead { stroke: rgba(20, 28, 24, .55); }
+:root[data-theme=light] .bt-dot { stroke: var(--bt-bg); }
+:root[data-theme=light] .bt-dot.is-active { stroke: var(--bt-text); }
+:root[data-theme=light] .bt-guide { stroke: rgba(20, 28, 24, .5); }
+:root[data-theme=light] .bt-guide-label { fill: var(--bt-text); stroke: var(--bt-bg); }
+:root[data-theme=light] .bt-detail { background: var(--bt-surface); box-shadow: 0 16px 40px rgba(20, 28, 24, .25); }
+:root[data-theme=light] .bt-key { background: var(--bt-surface); }
+:root[data-theme=light] .bt-table thead th,
+:root[data-theme=light] .bt-table thead .bt-col-book { background: #efeadf; }
+:root[data-theme=light] .bt-table tbody tr:hover > * { background-color: #f3eee4; }

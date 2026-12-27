@@ -1,4 +1,4 @@
-PHASE 2 | RECONCILED, rc9 base next (reconciliation done, build not started) | 2026-12-27 12:57 ET
+PHASE 2 | rc9 BASE COMMITTED, design next | 2026-12-27 13:06 ET
 
 # Website integration status (F500, owner authorization 2026-12-27 12:30 ET)
 

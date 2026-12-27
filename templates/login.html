@@ -263,7 +263,7 @@
                 </div>
 
                 <!-- Cloudflare Turnstile CAPTCHA -->
-                <div class="cf-turnstile" data-sitekey="{{ config.get('TURNSTILE_SITE_KEY', '') }}" data-theme="dark"></div>
+                <div class="cf-turnstile" data-action="login" data-sitekey="{{ config.get('TURNSTILE_SITE_KEY', '') }}" data-theme="dark"></div>
 
                 <button type="submit" class="submit-btn">Sign In</button>
 

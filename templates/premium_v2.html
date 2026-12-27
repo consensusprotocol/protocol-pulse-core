@@ -1,0 +1,28 @@
+{% extends "pp26.html" %}
+{% block title %}Commander | Protocol Pulse{% endblock %}
+{% block meta_description %}Protocol Pulse membership plans: what each plan includes, billed monthly by card through Stripe.{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ asset_url('pp26/v2.css') }}">{% endblock %}
+{% block content %}
+<div class="wrap v2">
+  <header class="v2-head"><p class="kicker">Membership</p><h1>Join Commander</h1>
+    <p class="v2-lede">Support independent Bitcoin reporting and unlock the subscriber tools. Plans are billed monthly by card through Stripe, and you can cancel at any time.</p></header>
+  <div class="v2-tiers">
+    {% for key, label, href, cta in [('free','Free','/register','Create a free account'),('operator','Recommended','/subscribe/premium/operator','Upgrade now'),('sovereign','Elite','/subscribe/premium/sovereign','Go Sovereign')] %}
+    {% set t = tiers[key] %}
+    <article class="v2-tier{{ ' featured' if key == 'operator' else '' }}" aria-labelledby="t-{{ key }}">
+      <p class="kicker">{{ label }}</p><h2 id="t-{{ key }}">{{ t.name }}</h2>
+      <p class="v2-price">${{ t.price_monthly }}<small> /month</small></p>
+      <ul>{% for f in t.features %}<li>{{ f }}</li>{% endfor %}</ul>
+      <a class="v2-btn{{ ' solid' if key == 'operator' else '' }}" href="{{ href }}">{{ cta }}</a>
+    </article>
+    {% endfor %}
+  </div>
+  <section class="ruled section v2-faq" aria-labelledby="faqh">
+    <div class="sectionhead"><h2 id="faqh">Questions</h2></div>
+    <details><summary>Can I pay with Bitcoin?</summary><p>Not for subscriptions yet. Subscriptions are billed by card through Stripe. You can still support Protocol Pulse with Bitcoin on the donate page.</p></details>
+    <details><summary>What's the refund policy?</summary><p>We offer a 7-day money-back guarantee. If you're not satisfied within the first week, contact us for a full refund. After 7 days, you can cancel anytime but no refunds are provided for the current billing period.</p></details>
+    <details><summary>How do I access premium content?</summary><p>After subscribing, premium articles marked with a gold badge and the subscriber tools unlock automatically for your account.</p></details>
+    <details><summary>Can I upgrade or downgrade later?</summary><p>Absolutely. You can change your plan at any time from your account settings. Upgrades take effect immediately, and downgrades apply at the end of your current billing period.</p></details>
+  </section>
+</div>
+{% endblock %}

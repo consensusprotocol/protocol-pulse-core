@@ -70,8 +70,38 @@ login_manager = LoginManager()
 login_manager.init_app(app)
 login_manager.login_view = "auth.login"
 
-limiter = Limiter(key_func=get_remote_address, default_limits=[])
+# ── Phase 0: trusted client IP ──────────────────────────────────────────
+# Production traffic arrives through the Cloudflare tunnel (cloudflared on this
+# host -> localhost:5000), so request.remote_addr is always loopback. Only when
+# the immediate peer is a trusted proxy do we accept Cloudflare's
+# CF-Connecting-IP header. X-Forwarded-For and X-Real-IP are never trusted, and
+# any other peer (LAN, direct) is keyed on its own socket address.
+import ipaddress as _ipaddress
+
+_TRUSTED_PROXY_PEERS = frozenset(
+    p.strip() for p in os.environ.get("PP_TRUSTED_PROXY_PEERS", "127.0.0.1,::1").split(",") if p.strip()
+)
+
+
+def client_ip():
+    """Best-effort real client IP for rate limiting and Turnstile."""
+    from flask import request as _rq
+    peer = _rq.remote_addr or ""
+    if peer in _TRUSTED_PROXY_PEERS:
+        cf_ip = (_rq.headers.get("CF-Connecting-IP") or "").strip()
+        if cf_ip:
+            try:
+                return str(_ipaddress.ip_address(cf_ip))
+            except ValueError:
+                pass
+    return peer or "unknown"
+
+
+limiter = Limiter(key_func=client_ip, default_limits=[])
 limiter.init_app(app)
+
+# Turnstile site key must reach templates (login.html reads config).
+app.config["TURNSTILE_SITE_KEY"] = os.environ.get("TURNSTILE_SITE_KEY", "")
 
 app.config['SEND_FILE_MAX_AGE_DEFAULT'] = 31536000  # 1 year for versioned static assets
 
@@ -90,6 +120,168 @@ else:
             def decorator(f): return f
             return decorator
     cache = _NullCache()
+
+# ── Phase 0: deterministic asset versioning ───────────────────────────────
+# asset_url('pp26/site.css') -> /static/pp26/site.css?v=<sha256[:12] of file>.
+# Same bytes => same URL on every process and every deploy; any byte change
+# produces a new URL, so long browser caching is safe.
+import hashlib as _hashlib
+_ASSET_HASH_CACHE = {}
+
+
+_ASSET_MAX_BYTES = 5 * 1024 * 1024
+
+
+def asset_version(filename):
+    from werkzeug.security import safe_join as _safe_join
+    path = _safe_join(app.static_folder, filename)
+    if path is None:
+        return "missing"
+    try:
+        st = os.stat(path)
+    except OSError:
+        return "missing"
+    if st.st_size > _ASSET_MAX_BYTES:
+        return "toolarge"
+    key = (path, st.st_mtime_ns, st.st_size)
+    v = _ASSET_HASH_CACHE.get(key)
+    if v is None:
+        h = _hashlib.sha256()
+        with open(path, "rb") as fh:
+            for chunk in iter(lambda: fh.read(65536), b""):
+                h.update(chunk)
+        v = h.hexdigest()[:12]
+        _ASSET_HASH_CACHE[key] = v
+    return v
+
+
+def asset_url(filename):
+    return url_for("static", filename=filename, v=asset_version(filename))
+
+
+app.jinja_env.globals["asset_url"] = asset_url
+app.jinja_env.globals["asset_version_of"] = asset_version
+
+
+# ── rc3: release identity + integrity (detects mixed-version processes) ────
+# core/RELEASE.json lists the release and the sha256 of every release file.
+# At start the process hashes those files as they are on disk: /health then
+# reports the release, a digest of what this process started from, and
+# whether every file matched (a partial or mixed swap shows "mismatch").
+def _release_identity():
+    import hashlib as _hl
+    import json as _js
+    root = Path(__file__).resolve().parent.parent
+    try:
+        meta = _js.loads((root / "core" / "RELEASE.json").read_text())
+        files = meta["files"]
+    except (OSError, ValueError, KeyError, TypeError):
+        return "unversioned", None, "unknown"
+    digest, ok = _hl.sha256(), True
+    for rel in sorted(files):
+        try:
+            cur = _hl.sha256((root / rel).read_bytes()).hexdigest()
+        except OSError:
+            cur = None
+        ok = ok and cur == files[rel]
+        digest.update(f"{rel}\0{cur}\n".encode())
+    return str(meta.get("release", "unknown"))[:64], digest.hexdigest()[:16], "ok" if ok else "mismatch"
+
+
+PP_RELEASE, PP_RELEASE_DIGEST, PP_RELEASE_INTEGRITY = _release_identity()
+app.config["PP_RELEASE"] = PP_RELEASE
+app.config["PP_RELEASE_DIGEST"] = PP_RELEASE_DIGEST
+app.config["PP_RELEASE_INTEGRITY"] = PP_RELEASE_INTEGRITY
+if PP_RELEASE_INTEGRITY == "mismatch":
+    logging.critical("Release files do not match core/RELEASE.json (mixed or partial release)")
+
+
+# ── rc2: CSRF for every cookie-authenticated state change ──────────────────
+# Unsafe methods from a logged-in session must carry the session CSRF token
+# (form field csrf_token, header X-CSRF-Token, or JSON csrf_token). The login
+# form is covered too (login CSRF). Requests without a logged-in session
+# (webhooks, service-token and API-key callers) are not cookie-authenticated
+# and are unaffected.
+_CSRF_SAFE_METHODS = frozenset(("GET", "HEAD", "OPTIONS", "TRACE"))
+
+
+@app.before_request
+def _phase0_csrf_guard():
+    from flask import request as _rq, abort as _abort
+    if _rq.method in _CSRF_SAFE_METHODS or _rq.routing_exception is not None:
+        return None  # unknown routes / methods fall through to their 404 / 405
+    from flask_login import current_user as _cu
+    if _rq.endpoint == "auth.login" or _cu.is_authenticated:
+        from routes_helpers import csrf_token_valid
+        if not csrf_token_valid():
+            logging.warning("CSRF rejected: %s %s", _rq.method, _rq.path)
+            _abort(400, "Invalid or missing CSRF token")
+    return None
+
+
+# rc3: after a one-time recovery login, nothing but setting a new password
+# (or logging out) is allowed for that session.
+_PW_CHANGE_ALLOWED = frozenset(("auth.set_password", "logout", "force_logout", "static"))
+
+
+@app.before_request
+def _rc3_force_password_change():
+    from flask import request as _rq
+    if not session.get("pp_must_set_password"):
+        return None
+    if _rq.endpoint in _PW_CHANGE_ALLOWED:
+        return None
+    if _rq.method in _CSRF_SAFE_METHODS:
+        return redirect(url_for("auth.set_password"))
+    from flask import abort as _abort
+    _abort(403, "Set a new password first")
+
+
+# Logged-in pages get the token as a <meta> tag plus a tiny same-origin shim
+# that adds it to fetch/XHR and POST forms, so existing admin and member
+# pages keep working without editing every template. Anonymous pages are not
+# touched (no session token is written into them).
+_CSRF_SHIM_JS = (
+    "(function(){var m=document.querySelector('meta[name=\"csrf-token\"]');if(!m)return;"
+    "var t=m.getAttribute('content'),S=/^(GET|HEAD|OPTIONS|TRACE)$/;"
+    "function same(u){try{return new URL(u||location.href,location.href).origin===location.origin}catch(e){return false}}"
+    "var F=window.fetch;if(F){window.fetch=function(i,o){o=o||{};var r=(typeof Request!=='undefined'&&i instanceof Request)?i:null;"
+    "var meth=String(o.method||(r&&r.method)||'GET').toUpperCase(),url=r?r.url:String(i);"
+    "if(!S.test(meth)&&same(url)){var h=new Headers(o.headers||(r&&r.headers)||{});if(!h.has('X-CSRF-Token'))h.set('X-CSRF-Token',t);o.headers=h;}"
+    "return F.call(this,i,o);};}"
+    "var XO=XMLHttpRequest.prototype.open,XS=XMLHttpRequest.prototype.send;"
+    "XMLHttpRequest.prototype.open=function(m,u){this._ppm=String(m||'GET').toUpperCase();this._ppu=u;return XO.apply(this,arguments);};"
+    "XMLHttpRequest.prototype.send=function(){try{if(!S.test(this._ppm)&&same(this._ppu))this.setRequestHeader('X-CSRF-Token',t);}catch(e){}return XS.apply(this,arguments);};"
+    "function arm(f){if(!f||String(f.method).toLowerCase()!=='post'||!same(f.action))return;"
+    "if(!f.querySelector('input[name=\"csrf_token\"]')){var x=document.createElement('input');x.type='hidden';x.name='csrf_token';x.value=t;f.appendChild(x);}}"
+    "document.addEventListener('submit',function(e){arm(e.target);},true);"
+    "document.addEventListener('DOMContentLoaded',function(){Array.prototype.forEach.call(document.forms,arm);});})();"
+)
+
+
+@app.after_request
+def _phase0_csrf_shim(response):
+    from flask import request as _rq
+    try:
+        from flask_login import current_user as _cu
+        if (response.status_code != 200 or response.direct_passthrough
+                or not (response.mimetype or "").startswith("text/html")
+                or not _cu.is_authenticated):
+            return response
+        token = session.get("csrf_token")
+        if not token:
+            return response
+        body = response.get_data(as_text=True)
+        idx = body.lower().find("</head>")
+        if idx < 0 or 'name="csrf-token"' in body:
+            return response
+        from markupsafe import escape as _esc
+        tag = f'<meta name="csrf-token" content="{_esc(token)}"><script>{_CSRF_SHIM_JS}</script>'
+        response.set_data(body[:idx] + tag + body[idx:])
+    except Exception as _shim_err:  # never break a page over the shim
+        logging.warning("CSRF shim skipped: %s", _shim_err)
+    return response
+
 
 @app.context_processor
 def inject_csrf():
@@ -113,6 +305,14 @@ def add_static_cache_headers(response):
         response.headers['Permissions-Policy'] = 'microphone=(self), camera=(self)'
 
     if request.path.startswith("/static/"):
+        _v = request.args.get("v", "")
+        if (_v and len(_v) == 12 and request.path.startswith("/static/pp26/")
+                and _v == asset_version(request.path[len("/static/"):])):
+            # Content-addressed URL from asset_url(): safe to cache for a year.
+            response.cache_control.max_age = 31536000
+            response.cache_control.public = True
+            response.cache_control.immutable = True
+            return response
         if any(request.path.endswith(ext) for ext in ('.png', '.jpg', '.jpeg', '.gif', '.webp', '.svg', '.ico')):
             response.cache_control.max_age = 31536000  # 1 year
         elif any(request.path.endswith(ext) for ext in ('.css', '.js')):
@@ -349,7 +549,12 @@ except Exception as _pano_err:
     logging.warning("Panopticon blueprint not loaded: %s", _pano_err)
 
 # ── Start Sentinel Daemon ────────────────────────────────────────────────
+# rc2: the Sentinel daemon opens outbound websockets at startup. It stays on
+# by default (unchanged behaviour); PP_SENTINEL_ENABLED=0 starts the web
+# process with no outbound connections at all (used for cold-start proof).
 try:
+    if os.environ.get("PP_SENTINEL_ENABLED", "1").strip() == "0":
+        raise RuntimeError("disabled by PP_SENTINEL_ENABLED=0")
     import importlib.util as _ilu_sentinel
     _sentinel_path = str(Path(__file__).resolve().parent.parent / "services" / "sentinel.py")
     _sentinel_spec = _ilu_sentinel.spec_from_file_location("_sentinel_daemon_boot", _sentinel_path)
