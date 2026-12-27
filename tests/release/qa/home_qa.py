@@ -24,6 +24,9 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from shoot import focus  # noqa: E402
+
 HERE = Path(__file__).resolve().parent
 WT = HERE.parents[2]
 REFORGE = WT / 'docs' / 'homepage_reforge'
@@ -231,39 +234,6 @@ async def visit(browser, a, real, case):
         await page.screenshot(path=str(a.out / f"{case['name'].replace(' ', '_')}_{case['view']}_{case['theme']}.jpg"), type='jpeg', quality=70, full_page=case['shot'] == 'full')
     await ctx.close()
     return {**res, **{k: sorted(v) if isinstance(v, set) else v for k, v in log.items()}}
-
-
-FOCUS = """() => { const e = document.activeElement; if (!e || e === document.body) return null; const s = getComputedStyle(e), r = e.getBoundingClientRect();
-  const ring = (s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) >= 2) || (s.boxShadow && s.boxShadow !== 'none'); if (e.tagName === 'IFRAME' || e.closest('.cf-turnstile')) return {key: 'outside', ok: true}; /* Cloudflare's own box */
-  const x = Math.min(Math.max(r.left + r.width / 2, 0), innerWidth - 1), y = Math.min(Math.max(r.top + Math.min(r.height / 2, 20), 0), innerHeight - 1), hit = document.elementFromPoint(x, y);
-  const seen = r.bottom > 0 && r.top < innerHeight && r.width > 0 && !!hit && (hit === e || e.contains(hit) || hit.contains(e));
-  e.__n = e.__n || (window.__n = (window.__n || 0) + 1); return {key: e.__n, ok: !!ring && seen, what: e.tagName.toLowerCase() + ' ' + (e.getAttribute('aria-label') || e.textContent || e.name || '').trim().slice(0, 40), ring: !!ring, seen}; }"""
-
-
-AFTER_BOX = """() => { const b = [...document.querySelectorAll('.cf-turnstile')].find(x => x.contains(document.activeElement)); if (!b) return;
-  const n = [...document.querySelectorAll('a[href],button,input,select,textarea,summary')].find(e => (b.compareDocumentPosition(e) & 4) && !b.contains(e) && e.getBoundingClientRect().height); if (n) n.focus({focusVisible: true}); }"""
-
-
-async def focus(page):
-    """Press Tab through the page: every stop must show a ring and be on screen, not covered."""
-    seen, bad, outside = set(), [], 0
-    await page.evaluate("document.activeElement && document.activeElement.blur()")
-    for _ in range(260):
-        await page.keyboard.press('Tab')
-        f = await page.evaluate(FOCUS)
-        if f is None or (f['key'] in seen and f['key'] != 'outside'):
-            break
-        if f['key'] == 'outside':  # Cloudflare's box can hold the key: step to the first control after it, as a keyboard user can
-            outside += 1
-            if outside % 4 == 0:
-                await page.evaluate(AFTER_BOX)
-            if outside > 20:
-                break
-            continue
-        seen.add(f['key'])
-        if not f['ok']:
-            bad.append(f)
-    return {'stops': len(seen), 'bad': bad}
 
 
 def rgb(h):

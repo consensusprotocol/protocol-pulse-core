@@ -20,6 +20,50 @@ HERE = Path(__file__).resolve().parent
 AUDIT = (HERE / 'audit.js').read_text()
 
 
+FOCUS = """() => { const e = document.activeElement; if (!e || e === document.body) return null; const s = getComputedStyle(e), r = e.getBoundingClientRect();
+  const ring = (s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) >= 2) || (s.boxShadow && s.boxShadow !== 'none'); if (e.tagName === 'IFRAME' || e.closest('.cf-turnstile')) return {key: 'outside', ok: true}; /* Cloudflare's own box */
+  const x = Math.min(Math.max(r.left + r.width / 2, 0), innerWidth - 1), y = Math.min(Math.max(r.top + Math.min(r.height / 2, 20), 0), innerHeight - 1), hit = document.elementFromPoint(x, y);
+  const seen = r.bottom > 0 && r.top < innerHeight && r.width > 0 && !!hit && (hit === e || e.contains(hit) || hit.contains(e));
+  e.__n = e.__n || (window.__n = (window.__n || 0) + 1); return {key: e.__n, ok: !!ring && seen, what: e.tagName.toLowerCase() + ' ' + (e.getAttribute('aria-label') || e.textContent || e.name || '').trim().slice(0, 40), ring: !!ring, seen}; }"""
+
+
+AFTER_BOX = """() => { const b = [...document.querySelectorAll('.cf-turnstile')].find(x => x.contains(document.activeElement)); if (!b) return;
+  const n = [...document.querySelectorAll('a[href],button,input,select,textarea,summary')].find(e => (b.compareDocumentPosition(e) & 4) && !b.contains(e) && e.getBoundingClientRect().height); if (n) n.focus({focusVisible: true}); }"""
+
+
+CONTROLS = """() => [...document.querySelectorAll('a[href],button,input:not([type=hidden]),select,textarea,summary,[tabindex="0"]')].filter(e => !e.disabled && e.tabIndex >= 0 && !e.closest('.cf-turnstile,[inert]')
+  && !(e.type === 'radio' && !e.checked) && e.checkVisibility({checkVisibilityCSS: true}) && e.getBoundingClientRect().width > 0).length"""
+
+
+async def focus(page):
+    """Press Tab through the page: every stop must show a ring and be on screen, not covered; and no visible control may be left out."""
+    seen, bad, outside, around, f = set(), [], 0, False, None
+    want = await page.evaluate(CONTROLS)
+    await page.evaluate("document.activeElement && document.activeElement.blur()")
+    for _ in range(400):
+        await page.keyboard.press('Tab')
+        f = await page.evaluate(FOCUS)
+        if f and f['key'] == 'outside':  # Cloudflare's box can hold the key: go on with the first control after it
+            outside += 1
+            if outside % 3 or outside > 30:
+                continue
+            await page.evaluate(AFTER_BOX)
+            f = await page.evaluate(FOCUS)
+        if f is None and not around:  # the end of the page: a page that puts the cursor in a field starts in the middle
+            around = True
+            continue
+        if f is None or f['key'] in seen:
+            break
+        if f['key'] == 'outside':
+            continue
+        seen.add(f['key'])
+        if not f['ok']:
+            bad.append(f)
+    if len(seen) < want * .97 - 1:
+        bad.append({'what': f'only {len(seen)} of {want} controls reached', 'ring': None, 'seen': None})
+    return {'stops': len(seen), 'controls': want, 'bad': bad}
+
+
 async def one(ctx_factory, a, path, view, theme, out):
     ctx = await ctx_factory(view, theme)
     page = await ctx.new_page()
@@ -50,6 +94,10 @@ async def one(ctx_factory, a, path, view, theme, out):
             rec['http'] = [x for x in rec['http'] if x != f'{r.status} {(a.base + path)[:160]}']
             rec['console'] = [x for x in rec['console'] if f'status of {r.status}' not in x]
         rec['audit'] = await page.evaluate(AUDIT, {'mobile': view < 700})
+        rec['links'] = await page.evaluate("[...new Set([...document.querySelectorAll('a[href]')].map(e=>e.href))].filter(h=>/^https?:/.test(h))")
+        if a.focus:
+            rec['focus'] = await focus(page)
+            await page.evaluate('document.activeElement.blur();scrollTo(0,0)')
         if not a.no_shots:
             name = re.sub(r'[^a-z0-9]+', '-', path.lower()).strip('-') or 'home'
             f = out / f'{name}_{view}_{theme}.jpg'
@@ -70,6 +118,7 @@ async def main():
     ap.add_argument('--views', nargs='+', type=int, default=[390, 1440]); ap.add_argument('--themes', nargs='+', default=['dark'])
     ap.add_argument('--full', action='store_true'); ap.add_argument('--jobs', type=int, default=6); ap.add_argument('--settle', type=int, default=1200)
     ap.add_argument('--no-shots', action='store_true'); ap.add_argument('--maxh', type=int, default=9000); ap.add_argument('--quiet', action='store_true')
+    ap.add_argument('--focus', action='store_true', help='press Tab through every control: each needs a visible ring, on screen')
     ap.add_argument('--storage', help='signed-in browser state from session.py')
     ap.add_argument('--expect', type=int, default=200, help='the status these pages should answer with, e.g. 404')
     a = ap.parse_args()
@@ -95,13 +144,13 @@ async def main():
     bad = 0
     for r in res:
         au = r.get('audit') or {}
-        hard = bool(r['errors'] or r['console'] or r['http'] or r.get('status') != a.expect or au.get('overflow') or au.get('contrast') or au.get('legacy') or au.get('small'))
+        hard = bool(r['errors'] or r['console'] or r['http'] or r.get('status') != a.expect or au.get('overflow') or au.get('contrast') or au.get('legacy') or au.get('small') or (r.get('focus') or {}).get('bad'))
         bad += hard
         if a.quiet and not hard:
             continue
         print(f"{'FAIL' if hard else 'ok  '} {r['path']:<30} {r['view']:>4} {r['theme']:<5} {r.get('status')} {r.get('initial_bytes', 0) / 1024:6.0f}KB {r.get('initial_requests', 0):>3}req "
               f"fcp {au.get('fcp')} lcp {au.get('lcp')} cls {au.get('cls')} ovf {au.get('overflow')} contrast {len(au.get('contrast', []))} small {len(au.get('small', []))} legacy {len(au.get('legacy', []))} "
-              f"head {len(au.get('headings', []))} tiny {len(au.get('tinyDisplay', []))} mono {len(au.get('monoText', []))} err {len(r['errors']) + len(r['console'])} http {len(r['http'])}")
+              f"head {len(au.get('headings', []))} tiny {len(au.get('tinyDisplay', []))} mono {len(au.get('monoText', []))} err {len(r['errors']) + len(r['console'])} http {len(r['http'])}" + (f" focus {r['focus']['stops'] - len(r['focus']['bad'])}/{r['focus']['controls']}" if r.get('focus') else ''))
     print(f'{len(res)} loads, {bad} with a hard finding -> {out}/results.json')
     return 1 if bad else 0
 
