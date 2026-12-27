@@ -1,0 +1,115 @@
+{%- import '_macros.html' as m with context -%}
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-now="{{ pp_now_ms }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{% block title %}Protocol Pulse{% endblock %}</title>
+<meta name="description" content="{% block meta_description %}Independent intelligence on the technologies reshaping money, power and freedom. Our reporting starts with Bitcoin.{% endblock %}">
+<meta name="theme-color" content="#141C18">
+<meta name="color-scheme" content="dark light">
+<meta name="robots" content="{% block robots %}index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1{% endblock %}">
+<link rel="canonical" href="https://protocolpulse.io{% block canonical %}{{ request.path }}{% endblock %}">
+{# Set the theme before the first paint. The one inline script: anything later would flash the wrong theme. #}
+<script>(function(){var t;try{t=localStorage.getItem('pp-theme')||localStorage.getItem('pulse-theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}catch(e){t='dark'}document.documentElement.setAttribute('data-theme',t)})();</script>
+<link rel="icon" href="{{ asset_url('brand/favicon.ico') }}" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="{{ asset_url('brand/icon-180.png') }}">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/static/fonts/space-grotesk-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/static/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ asset_url('css/pp-system.css') }}">
+<link rel="stylesheet" href="{{ asset_url('css/pp-pages.css') }}">
+{% block styles %}{% endblock %}
+{% block og_meta %}
+<meta property="og:title" content="{{ self.title() }}">
+<meta property="og:description" content="{{ self.meta_description() }}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Protocol Pulse">
+<meta property="og:image" content="https://protocolpulse.io{{ asset_url('brand/open-graph-1200x630.png') }}">
+<meta property="og:url" content="https://protocolpulse.io{{ request.path }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@ProtocolPulse">
+<meta name="twitter:image" content="https://protocolpulse.io{{ asset_url('brand/open-graph-1200x630.png') }}">
+{% endblock %}
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsMediaOrganization","@id":"https://protocolpulse.io/#org","name":"Protocol Pulse","url":"https://protocolpulse.io/","logo":"https://protocolpulse.io{{ asset_url('brand/icon-512.png') }}","sameAs":["https://twitter.com/ProtocolPulse"]},{"@type":"WebSite","@id":"https://protocolpulse.io/#site","name":"Protocol Pulse","url":"https://protocolpulse.io/","publisher":{"@id":"https://protocolpulse.io/#org"},"potentialAction":{"@type":"SearchAction","target":"https://protocolpulse.io/search?q={search_term_string}","query-input":"required name=search_term_string"}}]}</script>
+{% block schema %}{% endblock %}
+{% block head %}{% endblock %}
+{% block extra_head %}{% endblock %}
+{% block extra_css %}{% endblock %}
+<script src="{{ asset_url('js/pp-system.js') }}" defer></script>
+</head>
+<body class="{% block body_class %}{% endblock %}">
+{% include '_icons.html' %}
+{%- set links = (('news', '/articles', 'News'), ('intel', '/terminal', 'Intelligence'), ('media', '/media', 'Media'), ('books', '/books', 'Books')) %}
+{%- set menu = (
+  ('Intelligence', (('/terminal', 'Terminal'), ('/panopticon', 'Panopticon'), ('/charts', 'Charts'), ('/sentiment', 'Sentiment'), ('/dossier', 'Dossier'), ('/briefing', 'Briefings'))),
+  ('Media', (('/media', 'Media Hub'), ('/podcasts', 'Podcasts'), ('/bitcoin-music', 'Bitcoin Music'), ('/bitcoin-artists', 'Artists'), ('/bitcoin-boomers', 'Bitcoin Boomers'))),
+  ('Sovereign Library', (('/books', 'The Library'), ('/sovereign-money', 'Sovereign Money'), ('/freedom-tech', 'Freedom Tech'), ('/cypherpunks', 'Cypherpunks'))),
+  ('Network', (('/map', 'Bitcoin Maps'), ('/nostr', 'Nostr'), ('/events', 'Events'), ('/merch', 'Merch'), ('/about', 'About'))),
+  ('Partners', (('/affiliates', 'Affiliates'), ('/curated-mining', 'Curated Mining'), ('/sponsors', 'Sponsor Us')))) %}
+<a class="skip" href="#main">Skip to main content</a>
+<header class="topnav" id="top">
+  <div class="topnav__in">
+    <a class="brand" href="/" aria-label="Protocol Pulse home"><svg class="lockup" viewBox="0 0 775 109" aria-hidden="true" focusable="false"><use href="#f-lockup"/></svg></a>
+    <nav class="topnav__links" aria-label="Main navigation">
+      {% for key, href, name in links %}<a href="{{ href }}"{% if pp_section == key %} aria-current="{{ 'page' if request.path == href else 'true' }}"{% endif %}>{{ name }}</a>{% endfor %}
+      <div class="topnav__more" data-more>
+        <button type="button" aria-expanded="false" aria-controls="more-menu" data-more-btn>More {{ m.icon('chev-d', 'svg-i--s') }}</button>
+        <div class="topnav__menu" id="more-menu">
+          {% for col in ((0, 4), (1, 2), (3,)) %}<div>{% for i in col %}<p class="menu-h">{{ menu[i][0] }}</p>{% for href, name in menu[i][1] %}<a href="{{ href }}">{{ name }}</a>{% endfor %}{% endfor %}</div>{% endfor %}
+        </div>
+      </div>
+    </nav>
+    <div class="topnav__right">
+      <a class="iconbtn" href="/search" aria-label="Search">{{ m.icon('search') }}</a>
+      <button class="iconbtn" type="button" data-theme-toggle aria-label="Switch theme"><svg class="svg-i" aria-hidden="true" focusable="false"><use href="#i-sun" data-theme-icon/></svg></button>
+      {% if current_user.is_authenticated %}
+      {% if current_user.is_admin %}<a class="btn btn--ghost desk-only" href="/admin">Admin</a>{% endif %}
+      <a class="btn btn--ghost desk-only" href="/logout">Log out</a>
+      {% else %}
+      <a class="btn btn--ghost desk-only" href="/login">Log in</a>
+      <a class="btn btn--primary desk-only" href="/join">Commander</a>
+      {% endif %}
+      <button class="iconbtn mob-only" type="button" aria-label="Open menu" aria-controls="sheet" aria-expanded="false" data-sheet-open>{{ m.icon('menu') }}</button>
+    </div>
+  </div>
+</header>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="sheet__scrim" data-sheet-close></div>
+  <div class="sheet__panel">
+    <div class="sheet__grab" aria-hidden="true"></div>
+    <div class="sheet__grid">{% for href, name in (('/articles', 'News'), ('/terminal', 'Intelligence'), ('/media', 'Media'), ('/books', 'Books'), ('/panopticon', 'Panopticon'), ('/podcasts', 'Podcasts'), ('/charts', 'Charts'), ('/map', 'Bitcoin Maps')) %}<a href="{{ href }}">{{ name }}</a>{% endfor %}</div>
+    {% for name, items in menu %}<details class="sheet__more"><summary>{{ name }} {{ m.icon('chev-d', 'svg-i--s') }}</summary><div class="sheet__grid">{% for href, n in items %}<a href="{{ href }}">{{ n }}</a>{% endfor %}</div></details>{% endfor %}
+    <div class="sheet__foot">
+      {% if current_user.is_authenticated %}{% if current_user.is_admin %}<a class="btn btn--ghost" href="/admin">Admin</a>{% endif %}<a class="btn btn--ghost" href="/logout">Log out</a>
+      {% else %}<a class="btn btn--ghost" href="/login">Log in</a><a class="btn btn--primary" href="/join">Commander</a>{% endif %}
+    </div>
+    <div class="sheet__foot"><button class="btn btn--ghost btn--wide" type="button" data-sheet-close>Close</button></div>
+  </div>
+</div>
+{% block strip %}{% endblock %}
+<main id="main" class="{% block main_class %}page{% endblock %}" tabindex="-1">
+{% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}<div class="page flashes">{% for category, message in messages %}<div class="flash flash--{{ category }}" role="alert"><span>{{ message }}</span><button type="button" aria-label="Dismiss" data-dismiss=".flash">&times;</button></div>{% endfor %}</div>{% endif %}{% endwith %}
+{% block content %}{% endblock %}
+</main>
+<footer class="foot">
+  <div class="foot__in">
+    <div class="foot__top">
+      <div class="foot__brand"><a class="brand" href="/" aria-label="Protocol Pulse home"><svg class="lockup" viewBox="0 0 775 109" aria-hidden="true" focusable="false"><use href="#f-lockup"/></svg></a>
+        <p>The future is happening. Independent intelligence on money, technology and freedom.</p></div>
+      <nav aria-label="Read and watch"><h2>Read and watch</h2><ul><li><a href="/articles">News</a></li><li><a href="/briefing">Briefings</a></li><li><a href="/media">Media Hub</a></li><li><a href="/podcasts">Podcasts</a></li><li><a href="/books">The Sovereign Library</a></li></ul></nav>
+      <nav aria-label="Tools"><h2>Tools</h2><ul><li><a href="/terminal">Terminal</a></li><li><a href="/panopticon">Panopticon</a></li><li><a href="/charts">Charts</a></li><li><a href="/map">Bitcoin Maps</a></li><li><a href="/sovereign-custody">Cold storage guide</a></li></ul></nav>
+      <nav aria-label="Protocol Pulse"><h2>Protocol Pulse</h2><ul><li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li><li><a href="/donate">Support Us</a></li><li><a href="/merch">Merch</a></li><li><a href="/privacy-policy">Privacy</a></li></ul></nav>
+    </div>
+    <div class="foot__base"><span>&copy; 2026 Protocol Pulse. Nothing here is financial advice.</span><a class="link" href="https://twitter.com/ProtocolPulse" rel="noopener me">@ProtocolPulse on X</a></div>
+  </div>
+</footer>
+<nav class="tabbar" aria-label="App sections">
+  {% for key, href, ic, name in (('home', '/', 'home', 'Home'), ('news', '/articles', 'news', 'News'), ('intel', '/terminal', 'intel', 'Intel'), ('media', '/media', 'media', 'Media'), ('books', '/books', 'books', 'Books')) %}<a href="{{ href }}"{% if pp_section == key %} aria-current="page"{% endif %}>{{ m.icon(ic) }}{{ name }}</a>{% endfor %}
+</nav>
+<div class="toast" role="status" aria-live="polite" data-toast></div>
+{% block scripts %}{% endblock %}
+{% block extra_scripts %}{% endblock %}
+{% block extra_js %}{% endblock %}
+</body>
+</html>

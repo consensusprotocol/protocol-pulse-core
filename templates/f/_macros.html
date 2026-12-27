@@ -1,0 +1,49 @@
+{# Shared components of the design (design_f). Evidence order is fixed: source, filed time ET, verification state, topic. #}
+{% macro icon(name, cls='') %}<svg class="svg-i {{ cls }}" aria-hidden="true" focusable="false"><use href="#i-{{ name }}"/></svg>{% endmacro %}
+
+{% macro marker() %}<svg class="sm" aria-hidden="true" focusable="false"><use href="#i-mark"/></svg>{% endmacro %}
+
+{% macro head(title, id, href='', label='', mark=false) %}
+<div class="sh"><h2 id="{{ id }}">{% if mark %}{{ marker() }}{% endif %}{{ title }}</h2>{% if href %}<div class="r"><a class="more" href="{{ href }}">{{ label }} {{ icon('arrow', 'svg-i--s') }}</a></div>{% endif %}</div>
+{% endmacro %}
+
+{# a: design_f.filters.card(). cited=true also names the report the article cites (article page, listings). #}
+{% macro ev(a, cited=false, records='') %}
+<div class="ev"><span class="ev__s">Protocol Pulse</span><span>Filed <time datetime="{{ a.iso }}">{{ a.stamp }}</time></span>
+{%- if a.record %}<span><a class="ev__v ev__v--ok" href="{{ records }}#vr-{{ a.id }}">{{ icon('shield') }}Source-checked · {{ a.record.claims|length }} claim{{ 's' if a.record.claims|length > 1 }}</a>{% if a.record.updated %}<span class="ev__u">updated {{ a.record.updated.at|stamp }}</span>{% endif %}</span>
+{%- else %}<span class="ev__v">Not yet source-checked</span>{% endif -%}
+<span class="ev__t">{{ a.category }}</span>
+{%- if cited and a.source_url %}<a href="{{ a.source_url }}" rel="noopener noreferrer nofollow" target="_blank">Cites {{ a.source_host }}<span class="sr-only"> (opens in a new tab)</span></a>{% endif -%}
+<span class="newdot" data-new="{{ a.ms }}" hidden>New since your last visit</span></div>
+{% endmacro %}
+
+{% macro save(a) %}<button class="save" type="button" aria-pressed="false" aria-label="Save on this device: {{ a.title }}" data-save="{{ a.path }}" data-title="{{ a.title }}" hidden>{{ icon('save') }}</button>{% endmacro %}
+
+{% macro img(a, sizes, w, h, lazy=true) %}<img src="{{ a.cover.src }}"{% if a.cover.srcset %} srcset="{{ a.cover.srcset }}" sizes="{{ sizes }}"{% endif %} alt="" width="{{ w }}" height="{{ h }}"{% if lazy %} loading="lazy"{% else %} fetchpriority="high"{% endif %} decoding="async" referrerpolicy="no-referrer" data-img>{% endmacro %}
+
+{% macro row(a, h='h3', cited=false) %}
+<article class="it"><div class="im">{{ img(a, '(max-width:900px) 92px, 200px', 200, 125) }}</div><div class="tx"><{{ h }}><a href="{{ a.path }}">{{ a.title }}</a></{{ h }}>{% if a.excerpt %}<p>{{ a.excerpt }}</p>{% endif %}{{ ev(a, cited) }}</div>{{ save(a) }}</article>
+{% endmacro %}
+
+{% macro row_text(a, h='h3') %}
+<article class="it"><div class="tx"><{{ h }}><a href="{{ a.path }}">{{ a.title }}</a></{{ h }}>{{ ev(a) }}</div>{{ save(a) }}</article>
+{% endmacro %}
+
+{# The existing newsletter endpoint and its Turnstile check, unchanged (action "newsletter"). #}
+{% macro newsletter(id='nl', title='The morning read.', text='One email each morning: what changed overnight, with every source named.', cls='') %}
+<section class="nlbox {{ cls }}" aria-labelledby="{{ id }}-h">
+<h2 id="{{ id }}-h">{{ title }}</h2><p>{{ text }}</p>
+<form class="nl" method="post" action="/newsletter/subscribe" data-newsletter><label for="{{ id }}-e">Email address</label><input id="{{ id }}-e" name="email" type="email" placeholder="you@domain.com" autocomplete="email" required>
+<div class="cf-turnstile" data-action="newsletter" data-sitekey="{{ config.get('TURNSTILE_SITE_KEY', '') }}" data-theme="auto" data-size="flexible"></div>
+<button class="btn btn--primary" type="submit">Subscribe</button><p class="nl__msg" role="status" aria-live="polite" data-nl-msg></p></form>
+</section>
+{% endmacro %}
+
+{# Verification records: rendered only for articles that have a complete one. #}
+{% macro records(items) %}
+<section class="vrecs" aria-labelledby="vr-h">{{ head('Verification records', 'vr-h') }}
+{% for a in items %}<div class="vr" id="vr-{{ a.id }}"><h3>{{ a.title }}</h3><div class="scroll-x" tabindex="0"><table><thead><tr><th scope="col">Claim</th><th scope="col">Checked against</th><th scope="col">Result</th><th scope="col">Checked</th></tr></thead><tbody>
+{% for c in a.record.claims %}<tr><td>{{ c.claim }}</td><td>{{ c.source }}</td><td>{{ c.result }}</td><td>{{ c.checked_by }}, {{ c.checked_at|stamp }}</td></tr>{% endfor %}</tbody></table></div>
+{% if a.record.updated %}<p>Updated {{ a.record.updated.at|stamp }}: {{ a.record.updated.note }}</p>{% endif %}</div>{% endfor %}
+</section>
+{% endmacro %}

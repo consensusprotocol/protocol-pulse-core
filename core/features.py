@@ -7,7 +7,10 @@ With every flag off the site renders exactly the pre-web1 pages (tests/test_web1
 """
 import os
 
-_PRODUCTION = {'media_v2', 'commander_v2', 'home_library', 'articles_v2'}
+_PRODUCTION = {'media_v2', 'commander_v2', 'home_library', 'articles_v2',
+               # Prototype F on every public page (core/design_f/). Production flag only: the staging preview flags
+               # keep showing the pages web-rc9 was reviewed with.
+               'design_f'}
 _PREVIEW = {'media_v2': 'PP_READING_PREVIEW', 'commander_v2': 'PP_READING_PREVIEW',
             'home_library': 'PP_READING_PREVIEW', 'articles_v2': 'PP_READING_PREVIEW', 'library_pulse': 'PP_READING_PREVIEW'}
 

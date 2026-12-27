@@ -162,6 +162,12 @@ def asset_url(filename):
 app.jinja_env.globals["asset_url"] = asset_url
 app.jinja_env.globals["asset_version_of"] = asset_version
 
+# ── web-rc10: Prototype F on the public pages (PP_FEATURE_DESIGN_F=1; off = the pages as they were) ──
+import features as _features
+if _features.on("design_f"):
+    import design_f
+    design_f.install(app)
+
 
 # ── rc3: release identity + integrity (detects mixed-version processes) ────
 # core/RELEASE.json lists the release and the sha256 of every release file.

@@ -119,6 +119,13 @@ def sitemap_xml():
 @cache.cached(timeout=60, key_prefix=_index_cache_key)
 def index():
     """Homepage with featured articles, segment-based Bento-box ranking"""
+    import features
+    if features.on('design_f'):
+        try:
+            from design_f import home as design_home
+            return design_home.render()
+        except Exception:
+            logging.exception("Design F homepage unavailable, serving the previous one")
     from pathlib import Path as PPPath
     if (PPPath(__file__).parent / "pp26.enabled").is_file():
         try:

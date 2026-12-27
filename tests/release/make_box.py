@@ -8,6 +8,7 @@ environment file or the live database.
 Usage: make_box.py OUT_DIR
 """
 import hashlib
+import json
 import os
 import shutil
 import subprocess
@@ -15,7 +16,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-KEEP = ('core/', 'templates/', 'services/', 'config/', 'data/books/', 'static/pp26/', 'static/css/', 'static/js/',
+KEEP = ('core/', 'templates/', 'services/', 'config/', 'data/books/', 'static/pp26/', 'static/css/', 'static/js/', 'static/fonts/',
         'static/vendor/', 'static/brand/', 'static/images/books/', 'static/images/default-covers/')
 FILES = {'scripts/refresh_book_metrics.py', 'data/convergence_config.yaml', 'data/media_preview.json',
          'data/media_topics.json', 'data/sentiment_config.yaml', 'data/tpa_calibration.json',
@@ -31,6 +32,19 @@ MAX_BYTES = 5 * 1024 * 1024  # the app's own asset ceiling: nothing the pages us
 
 def wanted(path):
     return (path.startswith(KEEP) or path in FILES) and not path.startswith(SKIP)
+
+
+# Everything the design adds to web-rc9's 65 files. A release lists each of them in core/RELEASE.json, and the site
+# checks that list when it starts, so a partly copied release reports "mismatch" on /health.
+DESIGN = ('core/design_f/*.py', 'templates/f/**/*.html', 'static/css/pp-system.css', 'static/css/pp-pages.css', 'static/css/pp-legacy.css',
+          'static/css/pp-icons.css', 'static/js/pp-*.js', 'static/fonts/*', 'static/brand/*')
+
+
+def release_json(root, name):
+    """The release identity of the tree at root: web-rc9's file list plus the design's files, with their digests."""
+    files = set(json.loads((ROOT / 'core' / 'RELEASE.json').read_text())['files'])
+    files |= {str(p.relative_to(root)) for pattern in DESIGN for p in Path(root).glob(pattern) if p.is_file()}
+    return {'release': name, 'files': {f: hashlib.sha256((Path(root) / f).read_bytes()).hexdigest() for f in sorted(files)}}
 
 
 def main(out):
@@ -57,7 +71,9 @@ def main(out):
     for folder in ('rc9', 'design'):
         for test in sorted((release / folder).glob('*.py')):
             shutil.copy2(test, out / 'tests' / test.name)
+    shutil.copy2(release / 'box_conftest.py', out / 'tests' / 'conftest.py')
     shutil.copy2(release / 'rc9' / 'run.sh', out / 'run.sh')
+    (out / 'core' / 'RELEASE.json').write_text(json.dumps(release_json(out, 'web-rc10-dev'), indent=1) + '\n')
     links = [p for p in out.rglob('*') if p.is_symlink()]
     dead = [str(p.relative_to(out)) for p in links
             if not (out / os.path.relpath(os.readlink(p), '/home/ultron/protocol_pulse')).exists()]

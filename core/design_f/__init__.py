@@ -1,0 +1,64 @@
+"""Prototype F and the canonical brand as the site's look (feature flag design_f, off by default).
+
+install(app) is called once from app.py when the flag is on. It
+  * looks for every template in templates/f/ first and in templates/ second. templates/f/ holds the public pages
+    only, so admin pages (which are not there) keep their templates and their old base.html;
+  * gives templates the section, the server's clock and the small helpers they need;
+  * serves cover thumbnails and the root icon files, and caches the design's own static files for a year.
+With the flag off nothing here is imported and the site renders exactly the pages it rendered before.
+No provider is called and nothing is written outside data/cache/.
+"""
+import re
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+TEMPLATES = ROOT / 'templates' / 'f'
+
+# First path segment -> the section shown as current in the header and the tab bar.
+_SECTIONS = {
+    'news': ('articles', 'article', 'category', 'bitcoin', 'defi', 'innovation', 'privacy', 'regulation', 'briefing', 'search', 'newsletter'),
+    'intel': ('terminal', 'signal-terminal', 'intelligence', 'intelligence-terminal', 'intelligence-v2', 'panopticon', 'charts', 'sentiment',
+              'dossier', 'live', 'mining', 'mining-risk', 'nodes', 'whale-watcher', 'hud', 'value-stream', 'scorecard', 'solo-slayers',
+              'operator-costs', 'ai-tracker', 'disruption-tracker', 'kill-list'),
+    'media': ('media', 'media-hub', 'podcasts', 'podcast', 'bitcoin-music', 'bitcoin-artists', 'bitcoin-boomers', 'events', 'series'),
+    'books': ('books', 'sovereign-money'),
+}
+_BY_SEGMENT = {seg: name for name, segs in _SECTIONS.items() for seg in segs}
+
+# Files that never change under one name (fonts), or whose URL carries their content hash.
+_HASHED = re.compile(r'^/static/(css/pp-(system|pages|legacy|icons)\.css|js/pp-[a-z-]+\.js|brand/[\w.-]+)$')
+
+
+def section(path):
+    return 'home' if path == '/' else _BY_SEGMENT.get(path.strip('/').split('/', 1)[0], '')
+
+
+def install(app):
+    from flask import request, send_from_directory
+    from jinja2 import ChoiceLoader, FileSystemLoader
+
+    from . import covers, filters
+
+    app.jinja_loader = ChoiceLoader([FileSystemLoader(str(TEMPLATES)), app.jinja_loader])
+    filters.install(app)
+
+    @app.context_processor
+    def design_context():
+        return {'pp_section': section(request.path), 'pp_now_ms': int(time.time() * 1000)}
+
+    @app.after_request
+    def design_cache_headers(response):
+        # Registered before add_static_cache_headers, so it runs after it and has the last word on these files only.
+        path = request.path
+        if response.status_code in (200, 206, 304) and (
+                path.startswith('/static/fonts/')
+                or (_HASHED.match(path) and request.args.get('v') == app.jinja_env.globals['asset_version_of'](path[len('/static/'):]))):
+            response.headers['Cache-Control'] = 'public, max-age=31536000, immutable'
+        return response
+
+    app.add_url_rule('/media/cover/<kind>/<int:width>/<name>', 'design_cover', covers.serve)
+    app.add_url_rule('/favicon.ico', 'design_favicon', lambda: send_from_directory(ROOT / 'static' / 'brand', 'favicon.ico', max_age=604800))
+    app.add_url_rule('/site.webmanifest', 'design_manifest',
+                     lambda: send_from_directory(ROOT / 'static' / 'brand', 'site.webmanifest', mimetype='application/manifest+json', max_age=86400))
+    app.extensions['design_f'] = True

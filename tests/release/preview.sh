@@ -12,7 +12,7 @@ HERE=$(cd "$(dirname "$0")" && pwd); WT=$(cd "$HERE/../.." && pwd); PORT=$1; shi
 PROD=/home/ultron/protocol_pulse; target=/home/ultron/pp_phase0_20261217/stage; pkgs=/home/ultron/.local/lib/python3.10/site-packages
 BOX=$(mktemp -d "$PP_BOX_DIR/preview_$PORT.XXXXXX"); python3 -B "$HERE/make_box.py" "$BOX"
 cp --reflink=auto "$PP_DB" "$BOX/instance/protocol_pulse.db"
-mkdir -p "$BOX/static/images" "$BOX/data"
+mkdir -p "$BOX/static/images" "$BOX/data/cache"
 for f in "$PROD"/data/*; do b=$(basename "$f"); [ -e "$BOX/data/$b" ] && continue
   if [ -d "$f" ] || [ "$(stat -c %s "$f")" -gt 8000000 ]; then ln -s "/prod_data/$b" "$BOX/data/$b"; else cp "$f" "$BOX/data/$b"; fi; done
 mkdir -p "$BOX/pv"; cp "$HERE/preview/preview_site.py" "$HERE/rc9/pp_sandbox.py" "$BOX/pv/"

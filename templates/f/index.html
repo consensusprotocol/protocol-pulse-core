@@ -1,0 +1,103 @@
+{% extends '_shell.html' %}
+{% import '_macros.html' as m with context %}
+{% block title %}Protocol Pulse: the future is happening. Money, technology, freedom.{% endblock %}
+{% block meta_description %}Independent intelligence on the technologies reshaping money, power and freedom. Our reporting starts with Bitcoin, with live network data and every source named.{% endblock %}
+{% block head %}<link rel="preconnect" href="https://mempool.space" crossorigin>{% endblock %}
+{% block strip %}{% include '_strip.html' %}{% endblock %}
+{% macro unav() %}<span class="unav">unavailable</span>{% endmacro %}
+{% macro tile(key, title, val, sub='') %}<div class="np" data-state="{{ key }}"><h3 class="np__h">{{ title }} <i class="st-dot"></i></h3><div class="np__v val sk" data-n-{{ val }}>00,000</div>{{ caller() }}{{ unav() }}<span data-age="{{ key }}">loading…</span></div>{% endmacro %}
+{% block content %}
+<section class="hero" aria-labelledby="thesis-h">
+  <div class="hero__l">
+    <div class="motion-slot" aria-hidden="true"><svg viewBox="0 0 456 332"><use href="#i-logo"/></svg></div>
+    <p class="ed">{{ edition }}</p>
+    <h1 id="thesis-h">The future is happening.</h1>
+    <p class="tagline">Money. Technology. Freedom.</p>
+    <p class="stand">Independent intelligence on the technologies reshaping money, power and freedom. Our reporting starts with Bitcoin.</p>
+    <div class="cta"><a class="btn btn--primary" href="#latest-h">Read the latest</a>{% if pulse and pulse.hero %}<a class="btn btn--ghost" href="#lead">Watch Pulse Check</a>{% endif %}</div>
+    <a class="bookslink" href="/books">Explore the Sovereign Library {{ m.icon('arrow', 'svg-i--s') }}</a>
+    <div data-sywh></div>
+  </div>
+  <section class="lead" id="lead" aria-labelledby="lead-h">
+  {% if pulse and pulse.hero %}
+    <div class="pslot"><div class="poster" data-video="{{ pulse.video_id }}" data-title="{{ pulse.title }}"><div class="ps__top"><div class="poster__brand"><svg viewBox="0 0 466 342" aria-hidden="true"><use href="#i-logo-sm"/></svg>Protocol Pulse</div>{% if pulse.latest %}<span class="badge-latest">LATEST</span>{% endif %}</div>
+      <div class="ps__mid"><svg class="poster__mark" viewBox="0 0 456 332" aria-hidden="true"><use href="#i-logo"/></svg><div class="poster__word">Pulse Check</div><button class="play" type="button" data-play aria-label="Play Pulse Check: {{ pulse.title }}"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg></button></div></div>
+      <div class="ps__cap"><h2 class="kick" id="lead-h">{{ m.marker() }}Pulse Check · {{ 'latest edition' if pulse.latest else 'previous edition' }}</h2><p class="ps__title">{{ pulse.title }}</p>
+        <div class="ev"><span class="ev__s">Protocol Pulse</span><span>Published {{ pulse.stamp }}</span><span class="ev__v">Reviewed before publication</span>{% if pulse.length %}<span class="ev__t">{{ pulse.length }}</span>{% endif %}</div></div></div>
+  {% elif lead %}
+    <article class="lc"><div class="rowh"><h2 class="kick" id="lead-h">Latest reporting</h2>{{ m.save(lead) }}</div>
+      <div class="lc__g"><div><h3><a href="{{ lead.path }}">{{ lead.title }}</a></h3>{% if lead.excerpt %}<p class="x">{{ lead.excerpt }}</p>{% endif %}{{ m.ev(lead) }}</div>
+        <div class="lc__im">{{ m.img(lead, '(max-width:900px) 1px, 260px', 280, 175) }}</div></div></article>
+  {% else %}
+    <div class="alt"><h2 class="kick" id="lead-h">The network, right now</h2><p>Nothing has cleared our editorial checks in the last 36 hours, so nothing is featured here. The live network instead:</p>
+      <div class="alt__grid"><div data-state="blocks">Latest block<b class="val sk" data-v-block>000,000</b>{{ unav() }}</div><div data-state="fees">Next-block fee<b class="val sk" data-v-fee>0 sat/vB</b>{{ unav() }}</div><div data-state="mempool">Mempool<b class="val sk" data-v-mem>00,000 tx</b>{{ unav() }}</div><div data-state="hash">Hashrate<b class="val sk" data-v-hash>0,000 EH/s</b>{{ unav() }}</div></div>
+      <div data-state="blocks"><svg class="ni__chart ni__chart--lead val" viewBox="0 0 300 96" preserveAspectRatio="none" role="img" aria-label="Minutes between recent blocks, against the 10-minute target" data-ni-chart></svg><p class="ni__cap val" data-ni-cap>&nbsp;</p></div>
+      <p class="note"><a href="/articles">All reporting</a> · sources and times are in the strip above.</p></div>
+  {% endif %}
+  </section>
+</section>
+
+<section class="dev" aria-labelledby="latest-h">
+  {{ m.head('The Intelligence Brief' if briefed else 'Recent reporting', 'latest-h', mark=true) }}
+  {% if briefed %}
+  <div class="devs">{% for a in band %}<article class="dv"><span class="dv__n" aria-hidden="true">0{{ loop.index }}</span><h3><a href="{{ a.path }}">{{ a.title }}</a></h3><p>{{ a.excerpt }}</p>{{ m.ev(a) }}</article>{% endfor %}</div>
+  {% elif band %}
+  <div class="rows">{% for a in band %}{{ m.row(a) }}{% endfor %}</div>
+  {% if not records %}<p class="note">A report earns a source-checked mark only when each of its claims has been checked against a primary source. None shown here has been yet.</p>{% endif %}
+  {% else %}<p class="note">No further reporting has cleared our editorial screens. <a href="/articles">All reporting</a>.</p>{% endif %}
+</section>
+
+<div class="two">
+  <section aria-labelledby="more-h">
+    {{ m.head('More reporting', 'more-h', '/articles', 'All reporting') }}
+    <div class="rows text">
+      {% for a in river %}{{ m.row_text(a) }}{% endfor %}
+      {% if held %}<details class="hold"><summary>Show {{ held|length }} report{{ 's' if held|length > 1 }} with serious claims we have not yet checked</summary>{% for a in held %}{{ m.row_text(a) }}{% endfor %}</details>{% endif %}
+      {% if not river and not held %}<p class="note">Nothing further to show. <a href="/articles">All reporting</a>.</p>{% endif %}
+    </div>
+  </section>
+  <aside class="rail" aria-labelledby="np-h">
+    <div class="wide">{{ m.head('Network Pulse', 'np-h', '/terminal', 'Terminal', mark=true) }}</div>
+    <details class="srcs srcs--rail wide"><summary>Sources &amp; times</summary><div class="srcs__panel"><ul data-rail-src></ul></div></details>
+    <div class="np wide ni" data-state="blocks"><h3 class="np__h">{% if lead or (pulse and pulse.hero) %}Block cadence{% else %}Latest blocks{% endif %} <span class="ni__st" data-ni-state>LOADING</span><i class="st-dot"></i></h3>{% if lead or (pulse and pulse.hero) %}<svg class="ni__chart val" viewBox="0 0 300 96" preserveAspectRatio="none" role="img" aria-label="Minutes between recent blocks, against the 10-minute target" data-ni-chart></svg><p class="ni__cap val" data-ni-cap>&nbsp;</p>{% endif %}<div class="blocks val" data-n-blocks>{% for _ in range(4) %}<div class="blk sk">&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;</div>{% endfor %}</div><p class="ni__fresh val" data-ni-fresh>&nbsp;</p><span class="unav">unavailable: no block data from mempool.space</span><span data-age="blocks">loading…</span></div>
+    {% call tile('fees', 'Next-block fee', 'fee') %}<div class="ladder val" data-n-ladder><div>30 min<b>&nbsp;</b></div><div>1 h<b>&nbsp;</b></div><div>economy<b>&nbsp;</b></div></div>{% endcall %}
+    {% call tile('diff', 'Difficulty epoch', 'diff') %}<div class="bar val"><i data-n-bar></i></div><div class="np__s val" data-n-diff-sub>&nbsp;</div>{% endcall %}
+    {% call tile('hash', 'Hashrate · estimate', 'hash') %}<svg class="spk val" viewBox="0 0 200 34" preserveAspectRatio="none" aria-hidden="true" data-n-spark></svg><div class="np__s val" data-n-hash-sub>&nbsp;</div>{% endcall %}
+    {% call tile('mempool', 'Mempool backlog', 'mem') %}<div class="np__s val" data-n-mem-sub>&nbsp;</div>{% endcall %}
+    {{ m.newsletter('nl', cls='wide') }}
+  </aside>
+</div>
+
+<section class="sec" aria-labelledby="md-h">
+  {{ m.head('Original & amplified', 'md-h', '/media', 'Media hub') }}
+  {% if pulse and not pulse.hero %}
+  <div class="pcc" data-video="{{ pulse.video_id }}" data-title="{{ pulse.title }}"><svg viewBox="0 0 466 342" aria-hidden="true"><use href="#i-logo-sm"/></svg><div><h3>{{ m.marker() }}Pulse Check · previous edition</h3><p>{{ pulse.title }}</p><div class="ev"><span class="ev__s">Protocol Pulse</span><span>Published {{ pulse.stamp }}</span><span class="ev__v">Reviewed before publication</span>{% if pulse.length %}<span class="ev__t">{{ pulse.length }}</span>{% endif %}</div></div><button class="play" type="button" data-play aria-label="Play Pulse Check: {{ pulse.title }}"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg></button></div>
+  {% elif not pulse %}
+  <div class="pcc"><svg viewBox="0 0 466 342" aria-hidden="true"><use href="#i-logo-sm"/></svg><div><h3>{{ m.marker() }}Pulse Check</h3><p>Our next Pulse Check is not yet available.</p></div><a class="btn btn--ghost" href="/media">Media hub</a></div>
+  {% endif %}
+  <h3 class="subh">Amplified · picks from other channels</h3>
+  {% if clips %}<div class="clips">{% for c in clips %}<a class="clipc" href="{{ c.url }}" rel="noopener" target="_blank"><div class="im"><img src="{{ c.image }}" alt="" width="320" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-img><span class="kind">{{ c.kind }}</span></div><div class="ti">{{ c.title }}<span class="sr-only"> (opens YouTube in a new tab)</span></div><div class="ev"><span class="ev__s">Via {{ c.channel }}</span><span>Published {{ c.stamp }}</span><span class="ev__v">Not checked by Protocol Pulse</span></div></a>{% endfor %}</div>
+  <p class="note">Feeds checked {{ clips_checked }}.</p>
+  {% else %}<p class="note">The channel feeds are not available right now. <a href="/media">Media hub</a>.</p>{% endif %}
+</section>
+
+<section class="sec" aria-labelledby="bk-h">
+  {{ m.head('The Sovereign Library', 'bk-h', '/books', 'Explore the library') }}
+  <p class="lib-intro">Books on how money and technology got here, and where they are taking us.</p>
+  {% if books %}<div class="shelf">{% for b in books %}<a href="/books#book-{{ b.slug }}"><div class="cov"><img src="{{ b.cover }}" alt="" width="200" height="300" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-img></div><div class="cap">{{ b.title }}<span>{{ b.author }}</span></div></a>{% endfor %}</div>
+  {% else %}<p class="note">The shelf is not available right now. <a href="/books">The Sovereign Library</a>.</p>{% endif %}
+</section>
+
+<section class="sec" aria-labelledby="sv-h" data-saved-sec hidden>
+  <div class="sh"><h2 id="sv-h">Saved on this device</h2><div class="r"><button class="btn btn--ghost" type="button" data-clear-saved>Clear saved</button></div></div>
+  <div data-saved></div>
+  <p class="note">Stored in this browser only. Nothing is sent anywhere.</p>
+</section>
+{% if records %}{{ m.records(records) }}{% endif %}
+{% endblock %}
+{% block scripts %}
+<script type="application/json" id="pp-net">{{ net_seed|tojson }}</script>
+<script type="application/json" id="pp-fresh">{{ fresh_ms|tojson }}</script>
+<script src="{{ asset_url('js/pp-net.js') }}" defer></script>
+<script src="{{ asset_url('js/pp-home.js') }}" defer></script>
+{% endblock %}
