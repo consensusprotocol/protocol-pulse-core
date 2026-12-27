@@ -67,7 +67,7 @@ def test_page(path):
         assert r.headers['Location'].startswith(('/', 'https://')) and want == 200
         return
     assert r.status_code == want
-    if r.mimetype != 'text/html' or path == '/unsubscribe':
+    if r.mimetype != 'text/html':
         return
     text = r.get_data(as_text=True)
     d = Doc(text)
@@ -156,6 +156,52 @@ def test_member_pages_need_a_member():
     for path in ('/dashboard', '/hub', '/commander/dashboard', '/terminal/account'):
         assert box.get(m, path, user=com).status_code == 200, path
         assert box.get(m, path, user=free).status_code == 302, path
+
+
+def test_old_addresses_lead_on():
+    assert box.moved(m) == []
+    assert box.get(m, '/newsletter').status_code == 200  # a page of its own now
+    old = '/bitcoin-boomers/episode/'
+    for slug in ('cpa-wrong-about-bitcoin', 'pension-crisis-nobody-talks-about', 'passing-sats-to-grandkids'):  # invented episodes, opened until December
+        r = box.get(m, old + slug)
+        assert (r.status_code, r.headers['Location']) == (301, '/bitcoin-boomers')
+    assert box.get(m, old + 'nobody').status_code == 404
+
+
+def test_the_unsubscribe_link_works():
+    import models
+    with m.app.app_context():
+        m.db.session.add(models.NewsletterSubscriber(email='leaver@example.test', unsubscribe_token='leave-me', subscribed=True))
+        m.db.session.commit()
+    here = box.client(m).get('/newsletter/unsubscribe?token=leave-me', base_url=box.HTTPS)  # as in the emails of March
+    r = box.get(m, here.headers['Location'])
+    assert r.status_code == 200 and b'You are unsubscribed.' in r.data and b'pp-system.css' in r.data
+    with m.app.app_context():
+        assert not models.NewsletterSubscriber.query.filter_by(email='leaver@example.test').one().subscribed
+    for path, status in (('/unsubscribe?token=nobody', 404), ('/unsubscribe', 400)):
+        r = box.get(m, path)
+        assert r.status_code == status and b'This link does not work.' in r.data and b'pp-system.css' in r.data
+
+
+def test_set_password_page_keeps_the_rules_of_its_handler():
+    import models
+    one = box.user(m, 'free')
+
+    def send(token='csrf-test', **form):
+        return box.client(m, one).post('/account/set-password', base_url=box.HTTPS, headers={'Accept': 'text/html'}, data={'csrf_token': token, **form})
+
+    def holds(word):
+        with m.app.app_context():
+            return m.db.session.get(models.User, one).check_password(word)
+    r = box.get(m, '/account/set-password', user=one)
+    assert r.status_code == 200 and b'pp-system.css' in r.data and b'value="csrf-test"' in r.data and r.headers['Cache-Control'].startswith('private')
+    assert '/login' in box.get(m, '/account/set-password').headers['Location']
+    for form, says in (({'password': 'short', 'confirm': 'short'}, b'Use at least 12 characters.'), ({'password': 'a long enough one', 'confirm': 'another long one'}, b'The two passwords do not match.')):
+        r = send(**form)
+        assert r.status_code == 200 and says in r.data and b'pp-system.css' in r.data and holds('correct horse battery staple')
+    assert send('wrong', password='a long enough one', confirm='a long enough one').status_code in (400, 403) and holds('correct horse battery staple')
+    r = send(password='a long enough one', confirm='a long enough one')
+    assert (r.status_code, r.headers['Location']) == (302, '/') and holds('a long enough one')
 
 
 def test_the_drafts_tool_is_for_administrators():

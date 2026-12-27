@@ -1,0 +1,16 @@
+{% extends '_shell.html' %}
+{% block title %}{{ 'You are unsubscribed' if done else 'This link does not work' }} | Protocol Pulse{% endblock %}
+{% block meta_description %}The unsubscribe page of the Protocol Pulse newsletter.{% endblock %}
+{% block robots %}noindex, nofollow{% endblock %}
+{% block content %}
+<div class="fpage"><div class="fpage__in">
+  {% if done %}
+  <h1 class="ph1">You are unsubscribed.</h1><p class="lede">Your address is off the list and gets no more issues of our newsletter.</p>
+  <p><a class="btn btn--ghost" href="/">Go to the homepage</a></p>
+  <p class="fcard__f">Was this a mistake? <a class="link" href="/newsletter">Subscribe again</a></p>
+  {% else %}
+  <h1 class="ph1">This link does not work.</h1><p class="lede">Part of it is missing, or it belongs to an address that is not on our list. Please use the link at the end of the last email you got from us.</p>
+  <p><a class="btn btn--primary" href="/contact">Ask us to take you off the list</a></p>
+  {% endif %}
+</div></div>
+{% endblock %}

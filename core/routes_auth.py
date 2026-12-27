@@ -135,6 +135,7 @@ _SET_PASSWORD_HTML = """<!doctype html><html><head><meta charset="utf-8"><title>
 
 @auth_bp.route('/account/set-password', methods=['GET', 'POST'])
 @login_required
+@features.design('pages.set_password')
 def set_password():
     """rc3: password change (mandatory after a one-time recovery login).
     CSRF is enforced globally for this POST."""

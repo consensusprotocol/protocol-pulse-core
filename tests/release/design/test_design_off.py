@@ -25,7 +25,13 @@ def test_old_pages_answer(path):
     assert not [k for k in sys.modules if k == 'design_f' or k.startswith('design_f.')], 'a page loaded the design'
 
 
-@pytest.mark.parametrize('path', ['/newsletter', '/media/cover/books/400/big_print.jpg', '/site.webmanifest'])
+def test_old_addresses_lead_on():
+    assert box.moved(m) == []
+    r = box.get(m, '/newsletter')  # in web-rc9's sitemap, and 404 there
+    assert (r.status_code, r.headers['Location']) == (301, '/subscribe/ghl') and box.get(m, '/subscribe/ghl').status_code == 200
+
+
+@pytest.mark.parametrize('path', ['/media/cover/books/400/big_print.jpg', '/site.webmanifest'])
 def test_new_addresses_do_not_exist(path):
     assert box.get(m, path).status_code == 404
 

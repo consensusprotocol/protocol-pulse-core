@@ -113,6 +113,29 @@ def seed(m, now=None):
     return out
 
 
+# Addresses that production answered with 404: where each must lead, with the design off and on.
+MOVED = {
+    '/news': '/articles', '/feed': '/articles', '/feed/rss': '/articles', '/feed/atom': '/articles', '/feed/json': '/articles', '/feed/opml': '/articles',
+    '/rss': '/articles', '/feed/podcast': '/rss/podcasts.xml', '/feed/itunes': '/rss/podcasts.xml', '/market': '/charts', '/pulse-forecast': '/hud',
+    '/signal': '/panopticon', '/alerts': '/intelligence/alerts', '/mining-intel': '/mining', '/node-watch': '/nodes', '/developers': '/intelligence/api',
+    '/media-unified': '/media', '/pulse-check': '/podcasts', '/library': '/books', '/bitcoin-insurance': '/bitcoin-life-insurance',
+    '/nostr-signal/roster': '/nostr', '/onboarding/': '/onboarding/commander', '/onboarding-legacy': '/onboarding/commander',
+    '/intel/design-0': '/articles/design-0', '/newsletter/unsubscribe?token=t%2Bk': '/unsubscribe?token=t%2Bk',
+}
+
+
+def moved(m):
+    """What is wrong with the old addresses: a permanent redirect, in one step, to a page that answers, and no page of ours hidden by it."""
+    rules = [r.rule for r in m.app.url_map.iter_rules() if 'GET' in r.methods]
+    bad = []
+    for old, new in MOVED.items():
+        r = get(m, old)
+        end = 404 if 'token=' in new else 200  # the sample token belongs to nobody
+        if (r.status_code, r.headers.get('Location')) != (301, new) or get(m, new).status_code != end or rules.count(old) > 1:
+            bad.append((old, r.status_code, r.headers.get('Location'), get(m, new).status_code, rules.count(old)))
+    return bad
+
+
 # Addresses that are not public pages: programs, forms, sign-in steps.
 NOT_PAGES = re.compile(r'^/(api/(?!playground$|dashboard$)|admin|static|logout|force-logout|oauth|auth/|login/|webhook|v1/|health|ready|video/|\.well-known|rss|robots|sitemap|go/)|'
                        r'/logout|refresh|trigger|/cron|/run-|/generate|/sync|/publish|/send|/post-|/test|\.(ico|webmanifest|xml|txt)$')

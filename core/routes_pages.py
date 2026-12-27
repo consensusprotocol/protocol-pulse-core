@@ -1764,6 +1764,7 @@ def newsletter_subscribe():
     return redirect(url_for('pages.index'))
 
 @pages_bp.route('/unsubscribe')
+@features.design('pages.unsubscribe')
 def newsletter_unsubscribe():
     """CAN-SPAM compliant unsubscribe (LAW 4)."""
     token = request.args.get('token', '').strip()
@@ -3529,6 +3530,31 @@ def markets_redirect():
 @pages_bp.route('/podcast')
 def podcast_redirect():
     return redirect('/podcasts', code=301)
+
+# Addresses that answered 404: /news, which people type, and pages of the app that this one replaced in March 2026.
+for _old, _new in {
+        '/news': '/articles', '/feed': '/articles', '/feed/rss': '/articles', '/feed/atom': '/articles', '/feed/json': '/articles',
+        '/feed/opml': '/articles', '/rss': '/articles', '/feed/podcast': '/rss/podcasts.xml', '/feed/itunes': '/rss/podcasts.xml',
+        '/market': '/charts', '/pulse-forecast': '/hud', '/signal': '/panopticon', '/alerts': '/intelligence/alerts',
+        '/mining-intel': '/mining', '/node-watch': '/nodes', '/developers': '/intelligence/api', '/media-unified': '/media',
+        '/pulse-check': '/podcasts', '/library': '/books', '/bitcoin-insurance': '/bitcoin-life-insurance',
+        '/nostr-signal/roster': '/nostr', '/onboarding/': '/onboarding/commander', '/onboarding-legacy': '/onboarding/commander',
+}.items():
+    pages_bp.add_url_rule(_old, 'moved' + re.sub(r'\W', '_', _old), lambda to=_new: redirect(to, code=301))
+
+@pages_bp.route('/intel/<slug>')
+def intel_article_redirect(slug):
+    return redirect(url_for('pages.article_detail_by_slug', slug=slug), code=301)
+
+@pages_bp.route('/newsletter')
+@features.design('pages.show', 'newsletter.html')
+def newsletter_redirect():
+    return redirect('/subscribe/ghl', code=301)
+
+@pages_bp.route('/newsletter/unsubscribe')
+def newsletter_unsubscribe_redirect():
+    """The link in the emails of the old newsletter: the same table, the same token."""
+    return redirect(url_for('pages.newsletter_unsubscribe', token=request.args.get('token', '')), code=301)
 
 @pages_bp.route('/nostr-signal')
 def nostr_signal_redirect():

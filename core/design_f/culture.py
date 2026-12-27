@@ -11,7 +11,7 @@ import urllib.error
 import urllib.request
 from datetime import date, datetime, timezone
 
-from flask import abort, render_template, request
+from flask import abort, redirect, render_template, request
 
 from . import ROOT, net, shows
 from .filters import ET, stamp, utc
@@ -42,7 +42,10 @@ def boomers():
 
 
 def boomers_episode(slug):
-    """/bitcoin-boomers/episode/<YouTube id>. The three slugs of the old page were invented episodes: they get the 404 text."""
+    """/bitcoin-boomers/episode/<YouTube id>. The old page's three episodes were invented: their addresses lead to the show."""
+    import routes_pages
+    if any(slug == e['slug'] for e in routes_pages._BOOMERS_EPISODES):
+        return redirect('/bitcoin-boomers', code=301)
     items = shows.boomers()
     found = next((e for e in items if e['id'] == slug), None)
     return render_template('boomers/episode.html', episode=found, more=[e for e in items if e is not found][:4], places=shows.BOOMERS_LINKS), 200 if found else 404

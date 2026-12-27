@@ -73,7 +73,6 @@ def install(app):
     app.add_url_rule('/favicon.ico', 'design_favicon', lambda: send_from_directory(ROOT / 'static' / 'brand', 'favicon.ico', max_age=604800))
     app.add_url_rule('/site.webmanifest', 'design_manifest',
                      lambda: send_from_directory(ROOT / 'static' / 'brand', 'site.webmanifest', mimetype='application/manifest+json', max_age=86400))
-    app.add_url_rule('/newsletter', 'design_newsletter', lambda: render_template('newsletter.html'))  # linked from old pages, 404 until now
 
     @app.errorhandler(429)
     def too_many(error):
