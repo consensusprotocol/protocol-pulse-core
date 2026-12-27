@@ -160,7 +160,7 @@
   .hero{grid-template-columns:1fr;gap:16px;padding:16px 0 6px}
   .ed,.stand,.cta,.bookslink,.motion-slot{display:none}
   .hero h1{font-size:28px;letter-spacing:-.011em}
-  .tagline{font-size:15px;margin-top:6px}
+  .tagline{font-size:17px;margin-top:6px}
   .lc__g{grid-template-columns:1fr}
   .lc__im,.lc p.x{display:none}
   .lc h3{font-size:23px;letter-spacing:-.008em}

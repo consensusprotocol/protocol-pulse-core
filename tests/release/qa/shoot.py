@@ -70,6 +70,9 @@ async def one(ctx_factory, a, path, view, theme, out):
     rec = {'path': path, 'view': view, 'theme': theme, 'console': [], 'errors': [], 'failed': [], 'http': [], 'hosts': {}, 'bytes': 0, 'requests': 0}
     cdp = await ctx.new_cdp_session(page)
     await cdp.send('Network.enable')
+    if a.slow:  # Chrome's "fast 4G" and a mid-range phone: 60 ms, 9 Mbit/s, a quarter of this processor
+        await cdp.send('Network.emulateNetworkConditions', {'offline': False, 'latency': 60, 'downloadThroughput': 9e6 / 8, 'uploadThroughput': 1.5e6 / 8})
+        await cdp.send('Emulation.setCPUThrottlingRate', {'rate': 4})
     types = {}
     cdp.on('Network.responseReceived', lambda e: types.__setitem__(e['requestId'], (e['response']['url'], e['type'])))
 
@@ -119,6 +122,7 @@ async def main():
     ap.add_argument('--full', action='store_true'); ap.add_argument('--jobs', type=int, default=6); ap.add_argument('--settle', type=int, default=1200)
     ap.add_argument('--no-shots', action='store_true'); ap.add_argument('--maxh', type=int, default=9000); ap.add_argument('--quiet', action='store_true')
     ap.add_argument('--focus', action='store_true', help='press Tab through every control: each needs a visible ring, on screen')
+    ap.add_argument('--slow', action='store_true', help='throttled phone; use with --jobs 1')
     ap.add_argument('--storage', help='signed-in browser state from session.py')
     ap.add_argument('--expect', type=int, default=200, help='the status these pages should answer with, e.g. 404')
     a = ap.parse_args()
@@ -144,7 +148,7 @@ async def main():
     bad = 0
     for r in res:
         au = r.get('audit') or {}
-        hard = bool(r['errors'] or r['console'] or r['http'] or r.get('status') != a.expect or au.get('overflow') or au.get('contrast') or au.get('legacy') or au.get('small') or (r.get('focus') or {}).get('bad'))
+        hard = bool(r['errors'] or r['console'] or r['http'] or r.get('status') != a.expect or au.get('overflow') or au.get('contrast') or au.get('legacy') or au.get('small') or au.get('tinyDisplay') or au.get('headings') or (r.get('focus') or {}).get('bad'))
         bad += hard
         if a.quiet and not hard:
             continue

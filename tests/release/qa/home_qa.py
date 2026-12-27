@@ -440,7 +440,8 @@ def judge(cases, real, lead, box, a):
     want = {'h1': 'Space Grotesk', 'tagline': 'Space Grotesk', 'section': 'Space Grotesk', 'lead': 'Space Grotesk', 'band': 'Space Grotesk', 'river': 'Space Grotesk', 'clip': 'Inter', 'library': 'Fraunces', 'body': 'Inter', 'meta': 'Inter', 'strip': 'JetBrains Mono'}
     wrong = sorted({f'{k}: {c["families"][k]}' for c in full for k in want if c['families'].get(k) and not c['families'][k].startswith(want[k])})
     dd, dm = get('default', 'desktop', 'dark'), get('default', 'mobile', 'dark')
-    R('F-Q1', 'Type roles as approved', not wrong and all(any(f.startswith('Space Grotesk') for f in c['fonts']) for c in full) and 'ss02' in dd['type']['ffs'] and 'ss03' in dd['type']['ffs'], f"wrong roles: {wrong}; headline {dd['type']['size']} at {dd['type']['ls']} on desktop, {dm['type']['size']} at {dm['type']['ls']} on a phone; section heads {dd['type']['section']} / {dm['type']['section']}")
+    tiny = [x for c in d for x in c['audit']['tinyDisplay']]
+    R('F-Q1', 'Type roles as approved, Space Grotesk never below 17 px', not wrong and not tiny and all(any(f.startswith('Space Grotesk') for f in c['fonts']) for c in full) and 'ss02' in dd['type']['ffs'] and 'ss03' in dd['type']['ffs'], f"wrong roles: {wrong}; too small: {tiny[:3]}; headline {dd['type']['size']} at {dd['type']['ls']} on desktop, {dm['type']['size']} at {dm['type']['ls']} on a phone; section heads {dd['type']['section']} / {dm['type']['section']}")
     mk = [(c['name'], c['markers']) for c in full if c['markers']['n'] > 3 or not c['markers']['hidden'] or c['markers']['animated'] or c['markers']['chart']]
     R('F-Q2', 'Signal Marker: at most three, own output only, hidden from screen readers, never animated or in a chart', not mk, f"default: {dd['markers']['where']}; breaking the rule: {len(mk)}")
     st = [(c['name'], s) for c in full for s in c['strips'] if not re.fullmatch(r'STVP?X*', s['order'])]
