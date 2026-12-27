@@ -1,4 +1,4 @@
-PHASE 2 | rc9 BASE COMMITTED, design next | 2026-12-27 13:06 ET
+PHASE 2 | DESIGN BUILD, main pages committed, five page groups in progress | 2026-12-27 14:42 ET
 
 # Website integration status (F500, owner authorization 2026-12-27 12:30 ET)
 
@@ -21,6 +21,11 @@ Scope of this session: Phases 0-4. No cutover (Phase 5) and no close-out (Phase 
 - 2026-12-27 12:57 ET Phase 2 paused by owner directive 12:39 ET. Reconciliation written (`16_RECONCILIATION.md`). web-rc9's own suite on this branch plus rc9: 359 of 359 passed.
 - 2026-12-27 13:07 ET Reconciled base committed (`32393fd6c`): 64 of web-rc9's 65 files byte for byte, rc9's tests, the isolated runner. 359 of 359 rc9 tests and 41 book tests pass on the branch.
 - 2026-12-27 13:16 ET Isolated preview (`tests/release/preview.sh`) up on 127.0.0.1:5080 with every flag off. Route inventory done: 674 rules, 157 argument-free public pages, 74 public templates. Phase 2 design build started.
+- 2026-12-27 13:33 ET Design package, brand assets, shell and homepage committed (`5cbead731`), behind `PP_FEATURE_DESIGN_F`, off by default.
+- 2026-12-27 13:55 ET News, topic, article and search pages; every other public page converted to the new shell (`5ec702f43`).
+- 2026-12-27 14:03 ET Account, contact, about, privacy, newsletter and error pages; binding page guide `DESIGN_SYSTEM.md` (`e9ee39f00`). From about 14:05 ET five helpers rebuild the converted pages by group: markets, intelligence, plans, culture, tools.
+- 2026-12-27 14:29 ET Terminal, Media Hub, our shows (`10414d48d`). 14:34 ET Sovereign Library (`43b741682`). 14:37 ET join page (`2a7a9c62e`, `1f9bd9695`).
+- Page notes with every removed claim and its exact old text: `docs/integration/pages/`.
 
 ## Advisory chain (REPORTING_PROTOCOL_V1)
 

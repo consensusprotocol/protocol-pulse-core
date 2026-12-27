@@ -1,0 +1,21 @@
+{% extends '_shell.html' %}
+{% import '_macros.html' as m with context %}
+{# A Commander's account and API key. The handler gives sub (their API subscription or None); it never had a template. #}
+{% block title %}Your account | Protocol Pulse{% endblock %}
+{% block meta_description %}Your Protocol Pulse plan and API key.{% endblock %}
+{% block robots %}noindex, nofollow{% endblock %}
+{% block content %}
+<div class="fpage"><div class="fpage__in">
+  <h1 class="ph1">Your account</h1>
+  <p class="lede">{{ current_user.email }} has {{ 'Sovereign' if current_user.subscription_tier == 'sovereign' else 'Commander' }}.</p>
+  {% if sub and sub.is_active %}
+  <h2 class="fh2">API key</h2>
+  <div data-apikey="{{ sub.api_key }}"><code class="key" data-key>{{ sub.api_key }}</code><button class="btn btn--primary" type="button" data-copy>Copy the key</button><p class="hint" role="status" data-msg></p></div>
+  <p class="hint">Up to {{ '{:,}'.format(sub.rate_limit_per_hour or 0) }} requests an hour.</p>
+  {% endif %}
+  <h2 class="fh2">Your tools</h2>
+  <ul class="links"><li><a href="/hub">The hub <span>Panels you arrange yourself</span></a></li><li><a href="/commander/dashboard">Commander dashboard <span>The morning brief</span></a></li><li><a href="/panopticon">Panopticon <span>Two more tools</span></a></li>{% if not (sub and sub.is_active) %}<li><a href="/dashboard">API key <span>Create one on the member page</span></a></li>{% endif %}</ul>
+  <p class="hint">To change or cancel your plan, <a class="link" href="/contact">write to us</a> and give the email address above.</p>
+</div></div>
+{% endblock %}
+{% block scripts %}{% if sub and sub.is_active %}<script src="{{ asset_url('js/pp-apikey.js') }}" defer></script>{% endif %}{% endblock %}

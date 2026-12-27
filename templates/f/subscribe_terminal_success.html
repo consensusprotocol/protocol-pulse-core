@@ -1,0 +1,28 @@
+{% extends '_shell.html' %}
+{% import '_macros.html' as m with context %}
+{# After a card payment for the API plan. The handler gives api_key, email and error; it never had a template and answered 500. #}
+{% block title %}Your API key | Protocol Pulse{% endblock %}
+{% block meta_description %}Your Commander API key.{% endblock %}
+{% block robots %}noindex, nofollow{% endblock %}
+{% block content %}
+<div class="fpage"><div class="fpage__in">
+{% if api_key %}
+  <h1 class="ph1">Commander is active.</h1>
+  <p class="lede">This is your API key{% if email %} for {{ email }}{% endif %}. Copy it now and keep it somewhere safe.</p>
+  <div data-apikey="{{ api_key }}"><code class="key" data-key>{{ api_key }}</code><button class="btn btn--primary" type="button" data-copy>Copy the key</button><p class="hint" role="status" data-msg></p></div>
+  <h2 class="fh2">Try it</h2>
+  <pre class="code" tabindex="0">curl https://protocolpulse.io/api/v2/terminal/topics \
+  -H "X-API-Key: YOUR_KEY"</pre>
+  <ul class="links"><li><a href="/api/dashboard">API dashboard <span>Your key, usage and limits</span></a></li><li><a href="/api/playground">Playground <span>Try each request in the browser</span></a></li></ul>
+{% elif session_id %}
+  <h1 class="ph1">{{ 'Your payment went through. The key is not here yet.' if email else 'We could not read your order just now.' }}</h1>
+  <p class="lede">{% if email %}We found your payment for {{ email }}, but we cannot show the key yet.{% else %}Stripe did not give us the details of this order, so we cannot show a key.{% endif %} Reload this page in a minute. If it still shows no key, write to us with the email address you paid with.</p>
+  <ul class="links"><li><a href="{{ request.full_path }}">Reload this page <span>Nothing is charged again</span></a></li><li><a href="/contact">Write to us <span>We look it up by hand</span></a></li></ul>
+{% else %}
+  <h1 class="ph1">We have no key to show.</h1>
+  <p class="lede">This page opens after a payment for Commander. If you have just paid, please write to us with the email address you used.</p>
+  <ul class="links"><li><a href="/contact">Write to us <span>We look it up by hand</span></a></li><li><a href="/api/dashboard">API dashboard <span>If you already have a key</span></a></li><li><a href="/commander">Commander <span>What it opens and what it costs</span></a></li></ul>
+{% endif %}
+</div></div>
+{% endblock %}
+{% block scripts %}{% if api_key %}<script src="{{ asset_url('js/pp-apikey.js') }}" defer></script>{% endif %}{% endblock %}
