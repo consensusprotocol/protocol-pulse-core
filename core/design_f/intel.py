@@ -264,12 +264,6 @@ def _price(rows, t):
     return readings._at(rows, t)
 
 
-def _hours():
-    """Hourly prices of the last 60 days (mempool.space)."""
-    rows = sorted([p['time'], p['USD']] for p in net.fetch(net.BASE + '/api/v1/historical-price?currency=USD')['prices'] if p['USD'] > 0)
-    return [r for r in rows if r[0] > rows[-1][0] - 60 * _DAY]
-
-
 def _kinds(alerts):
     out = []
     for kind, (title, rule) in _KINDS.items():
@@ -299,8 +293,8 @@ def _tab_stats():
 
 def _tab_backtest():
     """The price 24 hours after each event, next to the price 24 hours after any hour of the same days."""
-    alerts = _part('alerts', _alerts, [])
-    entry = net.cached('price_hours', _hours, every=6 * _HOUR, keep=3 * _DAY)
+    from . import markets
+    alerts, entry = _part('alerts', _alerts, []), markets.reading('price_hours')
     if not (alerts and entry):
         return {'rows': [], 'at': 0}
     prices = entry['value']
@@ -484,7 +478,10 @@ def _coins():
 def _falls(since):
     """Every fall of more than half from a record price before the next record: (share lost, month of the record, month of the low)."""
     from . import readings
-    rows = net.cached('price_history', readings._prices, every=6 * _HOUR, keep=3 * _DAY)['value']['rows']
+    entry = net.cached('price_history', readings._prices, every=6 * _HOUR, keep=3 * _DAY)
+    if not entry:
+        return []
+    rows = entry['value']['rows']
     out, high, low = [], rows[0], rows[0]
     for r in rows[1:] + [[0, float('inf')]]:
         if r[1] > high[1]:

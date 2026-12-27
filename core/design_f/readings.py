@@ -123,6 +123,7 @@ def _fng():
     out = []
     for d in net.fetch('https://api.alternative.me/fng/?limit=91')['data']:
         out.append([int(d['timestamp']), int(d['value']), str(d['value_classification'])[:20]])
+    net.need(out)
     return sorted(out)
 
 

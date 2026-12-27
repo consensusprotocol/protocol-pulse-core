@@ -121,7 +121,7 @@
       function set() { all.forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); }); view = {days: +b.getAttribute('data-days'), log: b.hasAttribute('data-log')}; }
       if (b.getAttribute('aria-pressed') === 'true') set(); b.addEventListener('click', function () { set(); draw(); });
     });
-    function follow(st, r) { if (!r) return; var p = d.series[0].p, x = r.time / 86400; if (d.tail) p.pop(); d.tail = x > p[p.length - 1][0]; if (d.tail) p.push([x, r.USD]); if (at < 0) draw(); }
+    function follow(st, r) { if (!plot.isConnected) return P.GONE; if (!r) return; var p = d.series[0].p, x = r.time / 86400; if (d.tail) p.pop(); d.tail = x > p[p.length - 1][0]; if (d.tail) p.push([x, r.USD]); if (at < 0) draw(); }
     if (d.live === 'price') { P.on('price', follow); if (P.rec('price')) follow('', P.rec('price').data); }
     draw(); if (window.ResizeObserver) { var was = ''; new ResizeObserver(function () { var is = plot.clientWidth + 'x' + plot.clientHeight; if (is !== was) { was = is; draw(); } }).observe(plot); }
   }

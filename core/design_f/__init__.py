@@ -63,6 +63,8 @@ def install(app):
                 path.startswith('/static/fonts/')
                 or (_HASHED.match(path) and request.args.get('v') == app.jinja_env.globals['asset_version_of'](path[len('/static/'):]))):
             response.headers['Cache-Control'] = 'public, max-age=31536000, immutable'
+        elif request.endpoint == 'premium_api.terminal_subscribe_success':  # it shows a new API key
+            response.headers['Cache-Control'] = 'private, no-store'
         return response
 
     app.add_url_rule('/media/cover/<kind>/<int:width>/<name>', 'design_cover', covers.serve)

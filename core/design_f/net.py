@@ -18,11 +18,20 @@ _EVERY = {'price': 60, 'price24': 1800, 'blocks': 45, 'fees': 60, 'diff': 300, '
 _PATH = {'price': '/api/v1/prices', 'blocks': '/api/v1/blocks', 'fees': '/api/v1/fees/recommended',
          'diff': '/api/v1/difficulty-adjustment', 'hash': '/api/v1/mining/hashrate/1m', 'mempool': '/api/mempool'}
 _DROP_AFTER = 6 * 3600  # an old reading is worse than an honest "loading"
+_USABLE = {'price': lambda d: d['USD'] > 0, 'price24': lambda d: d['prices'][0]['USD'] > 0, 'fees': lambda d: d['fastestFee'] > 0,
+           'blocks': lambda d: len(d) > 1 and all(b['height'] > 0 and b['timestamp'] > 0 for b in d), 'diff': lambda d: d['remainingBlocks'] >= 0,
+           'hash': lambda d: d['currentHashrate'] > 0, 'mempool': lambda d: d['count'] >= 0}
 
 _lock = threading.Lock()
 _data = {}
 _next = {}
 _busy = False
+
+
+def need(ok):
+    """A reader refuses an answer that a page could not show: the last good reading stays, with its own time."""
+    if not ok:
+        raise ValueError('incomplete answer')
 
 
 def _trim(key, d):
@@ -47,7 +56,9 @@ def _get(key):
     path = _PATH.get(key) or f'/api/v1/historical-price?currency=USD&timestamp={int(time.time()) - 86400}'
     req = urllib.request.Request(BASE + path, headers={'User-Agent': 'website/1.0', 'Accept': 'application/json'})
     with urllib.request.urlopen(req, timeout=8) as r:
-        return _trim(key, json.loads(r.read(400_000)))
+        value = _trim(key, json.loads(r.read(400_000)))
+    need(_USABLE[key](value))
+    return value
 
 
 def _refresh(keys):

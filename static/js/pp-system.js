@@ -11,10 +11,12 @@ window.PP = (function () {
   function q(s, r) { return (r || document).querySelector(s); }
   function qa(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
 
-  /* A visitor's clock can be wrong by minutes, which would make a fresh price look stale. The page carries the server's
-     time; it is used only when the difference is larger than a cached page can explain. */
-  var skew = 0, sv = Number(document.documentElement.getAttribute('data-now')) || 0;
-  if (sv && Math.abs(sv - Date.now()) > 5 * MIN) skew = sv - Date.now();
+  /* A visitor's clock can be wrong, which would make a fresh price look stale, so the page carries the server's time. A server
+     time ahead of this clock always means that the clock is slow. One behind it can also mean an old page (the browser's own copy,
+     a restored tab): it counts only when the page has just come over the network. */
+  var skew = 0, ahead = (Number(document.documentElement.getAttribute('data-now')) || Date.now()) - Date.now();
+  var came = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {};
+  if (ahead > 5 * MIN || (ahead < -5 * MIN && came.transferSize > 0)) skew = ahead;
   function now() { return Date.now() + skew; }
 
   function etTime(ms) { return fT.format(new Date(ms)) + ' ET'; }
@@ -46,13 +48,13 @@ window.PP = (function () {
     });
   }
   var DEFS = {
-    price: {label: 'BTC / USD', src: MP + '/api/v1/prices', every: MIN, kind: 'source', asOf: function (j) { return j.time * 1000; }, staleAfter: 10 * MIN, expireAfter: 6 * HR},
-    price24: {label: 'BTC price 24 h ago', src: function () { return MP + '/api/v1/historical-price?currency=USD&timestamp=' + Math.floor(now() / 1000 - 86400); }, every: 30 * MIN, kind: 'ref', staleAfter: 3 * HR, expireAfter: 24 * HR},
-    blocks: {label: 'Latest blocks', src: MP + '/api/v1/blocks', every: 30e3, kind: 'block', norm: normBlocks, staleAfter: 5 * MIN, expireAfter: 6 * HR},
-    fees: {label: 'Next-block fees', src: MP + '/api/v1/fees/recommended', every: MIN, kind: 'none', staleAfter: 5 * MIN, expireAfter: HR},
-    diff: {label: 'Difficulty epoch', src: MP + '/api/v1/difficulty-adjustment', every: 5 * MIN, kind: 'none', staleAfter: 30 * MIN, expireAfter: 24 * HR},
-    hash: {label: 'Hashrate (estimate)', src: MP + '/api/v1/mining/hashrate/1m', every: 30 * MIN, kind: 'none', norm: function (j) { return {currentHashrate: j.currentHashrate, hashrates: (j.hashrates || []).map(function (x) { return {timestamp: x.timestamp, avgHashrate: x.avgHashrate}; })}; }, staleAfter: 3 * HR, expireAfter: 72 * HR},
-    mempool: {label: 'Mempool backlog', src: MP + '/api/mempool', every: MIN, kind: 'none', norm: function (j) { return {count: j.count, vsize: j.vsize}; }, staleAfter: 5 * MIN, expireAfter: HR}
+    price: {label: 'BTC / USD', src: MP + '/api/v1/prices', every: MIN, kind: 'source', ok: function (d) { return d.USD > 0; }, asOf: function (j) { return j.time * 1000; }, staleAfter: 10 * MIN, expireAfter: 6 * HR},
+    price24: {label: 'BTC price 24 h ago', src: function () { return MP + '/api/v1/historical-price?currency=USD&timestamp=' + Math.floor(now() / 1000 - 86400); }, every: 30 * MIN, kind: 'ref', ok: function (d) { return d.prices[0].USD > 0; }, staleAfter: 3 * HR, expireAfter: 24 * HR},
+    blocks: {label: 'Latest blocks', src: MP + '/api/v1/blocks', every: 30e3, kind: 'block', norm: normBlocks, ok: function (d) { return d.length > 1 && d.every(function (b) { return b.height > 0 && b.t > 0; }); }, staleAfter: 5 * MIN, expireAfter: 6 * HR},
+    fees: {label: 'Next-block fees', src: MP + '/api/v1/fees/recommended', every: MIN, kind: 'none', ok: function (d) { return d.fastestFee > 0; }, staleAfter: 5 * MIN, expireAfter: HR},
+    diff: {label: 'Difficulty epoch', src: MP + '/api/v1/difficulty-adjustment', every: 5 * MIN, kind: 'none', ok: function (d) { return isFinite(d.difficultyChange) && d.remainingBlocks >= 0; }, staleAfter: 30 * MIN, expireAfter: 24 * HR},
+    hash: {label: 'Hashrate (estimate)', src: MP + '/api/v1/mining/hashrate/1m', every: 30 * MIN, kind: 'none', norm: function (j) { return {currentHashrate: j.currentHashrate, hashrates: (j.hashrates || []).map(function (x) { return {timestamp: x.timestamp, avgHashrate: x.avgHashrate}; })}; }, ok: function (d) { return d.currentHashrate > 0; }, staleAfter: 3 * HR, expireAfter: 72 * HR},
+    mempool: {label: 'Mempool backlog', src: MP + '/api/mempool', every: MIN, kind: 'none', norm: function (j) { return {count: j.count, vsize: j.vsize}; }, ok: function (d) { return d.count >= 0 && d.vsize >= 0; }, staleAfter: 5 * MIN, expireAfter: HR}
   };
   var recs = {}, attempts = {}, fails = {}, subs = {}, paused = {}, ticks = [], active = [];
 
@@ -77,6 +79,7 @@ window.PP = (function () {
       : d.kind === 'block' ? 'freshness judged on the check time (blocks arrive irregularly)' : d.kind === 'ref' ? 'a reference price from 24 h ago; freshness judged on the check time' : 'the source gives no timestamp for this value';
     return d.label + ' \u2014 ' + url + ' \u2014 ' + src + ' \u2014 ' + (r ? 'checked ' + etStamp(r.polledAt) : 'not yet fetched') + (r && r.failed ? ' \u2014 last refresh failed' : '');
   }
+  var GONE = {}; /* what a listener returns when its place in the page no longer exists: it is not called again */
   function on(id, fn) { (subs[id] = subs[id] || []).push(fn); }
   function applyState(id) {
     var st = state(id), detail = detailText(id), age = ageText(id);
@@ -89,15 +92,17 @@ window.PP = (function () {
   }
   function emit(id) {
     applyState(id); var st = state(id), d = recs[id] && st !== 'unavailable' ? recs[id].data : null;
-    (subs[id] || []).forEach(function (fn) { try { fn(st, d, recs[id]); } catch (e) { console.warn('render ' + id, e); } });
+    (subs[id] || []).slice().forEach(function (fn) { try { if (fn(st, d, recs[id]) === GONE) subs[id].splice(subs[id].indexOf(fn), 1); } catch (e) { console.warn('render ' + id, e); } });
   }
+  /* An answer without the value it is asked for counts as no answer: the last good reading stays, with its own time. */
   function put(id, j, polledAt) {
-    var d = DEFS[id];
-    recs[id] = {data: d.norm ? d.norm(j) : j, sourceAsOf: d.asOf ? d.asOf(j) : NaN, polledAt: polledAt, failed: false};
+    var d = DEFS[id], data = d.norm ? d.norm(j) : j;
+    if (!d.ok(data)) throw new Error('unusable answer: ' + id);
+    recs[id] = {data: data, sourceAsOf: d.asOf ? d.asOf(j) : NaN, polledAt: polledAt, failed: false};
   }
   function getJSON(url, ms) {
     var c = new AbortController(), to = setTimeout(function () { c.abort(); }, ms || 9000);
-    return fetch(url, {signal: c.signal}).then(function (r) { clearTimeout(to); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+    return fetch(url, {signal: c.signal}).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).finally(function () { clearTimeout(to); });
   }
   function loop(id) {
     var d = DEFS[id]; attempts[id] = (attempts[id] || 0) + 1;
@@ -115,7 +120,7 @@ window.PP = (function () {
   function start(ids) {
     active = ids; var el = document.getElementById('pp-net'), seed = {};
     try { seed = el ? JSON.parse(el.textContent) : {}; } catch (e) { /* no seed: skeletons until the first read */ }
-    ids.forEach(function (id) { var s = seed[id]; if (s && s.data && s.polled_at) { put(id, s.data, s.polled_at); emit(id); } else applyState(id); });
+    ids.forEach(function (id) { var s = seed[id]; try { if (s && s.polled_at) put(id, s.data, s.polled_at); } catch (e) { /* not usable: as if there were none */ } if (recs[id]) emit(id); else applyState(id); });
     setInterval(function () { active.forEach(applyState); ticks.forEach(function (fn) { fn(); }); }, 1000);
     ids.forEach(function (id) { var r = recs[id]; if (r && now() - r.polledAt < Math.min(DEFS[id].every, 20e3)) setTimeout(loop, DEFS[id].every, id); else loop(id); });
   }
@@ -128,7 +133,7 @@ window.PP = (function () {
      read at the source, and `max`, how long they count as current. at = 0 when there is nothing real to show. Call it after
      every read; the label keeps itself up to date. In the panel: [data-chip] gets the word, [data-read] the time, and .val /
      .unav inside it follow the state (pp-system.css). */
-  var panels = [];
+  var panels = [], panelClock;
   function drawPanel(p) {
     var age = now() - p.at, st = !p.at || age > p.max * 12 ? 'unavailable' : age > p.max ? 'stale' : 'live', chip = q('[data-chip]', p.el), read = q('[data-read]', p.el);
     p.el.classList.remove('is-live', 'is-stale', 'is-unavailable', 'is-loading'); p.el.classList.add('is-' + st); p.el.setAttribute('data-st', st);
@@ -137,8 +142,9 @@ window.PP = (function () {
   }
   function panel(el, at, max) {
     el = typeof el === 'string' ? q(el) : el; if (!el) return;
+    panels = panels.filter(function (x) { return x.el.isConnected; }); /* a section that was fetched again replaces the old one */
     var p = panels.filter(function (x) { return x.el === el; })[0];
-    if (!p) { p = {el: el}; if (!panels.length) setInterval(function () { panels.forEach(drawPanel); }, 5000); panels.push(p); }
+    if (!p) { p = {el: el}; panels.push(p); panelClock = panelClock || setInterval(function () { panels.forEach(drawPanel); }, 5000); }
     p.at = typeof at === 'string' ? Date.parse(at) || 0 : at > 0 && at < 1e11 ? at * 1000 : at || 0; p.max = max || 10 * MIN; drawPanel(p);
   }
   function spark(v, w, h, pad) {
@@ -278,6 +284,6 @@ window.PP = (function () {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', chrome); else chrome();
 
   return {DEFS: DEFS, fmt: fmt, esc: esc, q: q, qa: qa, now: now, etTime: etTime, etTimeS: etTimeS, etDate: etDate, etStamp: etStamp, ago: ago, state: state, ageText: ageText,
-    rec: function (id) { return recs[id]; }, on: on, start: start, panel: panel, counts: counts, spark: spark, saved: saved, lsGet: lsGet, lsSet: lsSet, toast: toast, theme: theme,
+    rec: function (id) { return recs[id]; }, on: on, GONE: GONE, start: start, panel: panel, counts: counts, spark: spark, saved: saved, lsGet: lsGet, lsSet: lsSet, toast: toast, theme: theme,
     getJSON: getJSON, tick: function (fn) { ticks.push(fn); }};
 })();

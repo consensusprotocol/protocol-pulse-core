@@ -39,6 +39,28 @@ PACKAGES = {
     'switch': ['core/features.py', 'diff:core/app.py core/routes.py core/routes_pages.py core/routes_api.py core/routes_auth.py core/routes_faye.py core/routes_admin.py core/blueprints',
                *(D + n for n in ('__init__.py', 'pages.py', 'net.py', 'covers.py', 'filters.py', 'icons.py', 'home.py', 'editorial.py', 'reading.py')),
                *(F + n for n in ('_shell.html', '_macros.html', '_strip.html', '_bare.html', 'index.html', 'article_detail.html', 'articles.html', 'search.html'))],
+    'data': [*(D + n for n in ('net.py', 'terminal.py', 'readings.py', 'markets.py')),
+             *(J + n for n in ('pp-system.js', 'pp-net.js', 'pp-chart.js', 'pp-home.js', 'pp-terminal.js', 'pp-markets.js', 'pp-hud.js', 'pp-mining.js', 'pp-money.js', 'pp-wall.js')),
+             *(F + n for n in ('signal_terminal.html', 'charts.html', 'predictive_hud.html', 'whale_watcher.html', 'sentiment_dashboard.html', 'nodes.html'))],
+    'account': [*(F + n for n in ('login.html', 'register.html', 'join.html', 'commander.html', 'commander_welcome.html', 'commander_onboarding.html', 'premium.html', 'value_stream.html',
+                                  'subscribe_ghl.html', 'subscription_success.html', 'subscribe_terminal_success.html', 'api_access.html', 'api_key_success.html', 'api_dashboard.html', 'contact.html')),
+                *(J + n for n in ('pp-forms.js', 'pp-apikey.js', 'pp-commander.js', 'pp-onboarding.js')), D + 'plans.py'],
+    'members': [*(F + n for n in ('commander_dashboard.html', 'dashboard.html', 'premium_hub.html', 'terminal_account.html', 'api_playground.html', 'sponsor_dashboard.html', 'launch_console.html',
+                                  'operative_profile.html', 'merch.html', 'merch_success.html', 'faye.html', 'donate_bitcoin.html')),
+                *(J + n for n in ('pp-hub.js', 'pp-code.js', 'pp-playground.js', 'pp-ask.js', 'pp-merch.js', 'pp-faye.js')), *(D + n for n in ('plans.py', 'culture.py'))],
+    'groups': [*(D + n for n in ('intel.py', 'tools.py', 'media.py', 'shows.py')),
+               *(J + n for n in ('pp-live.js', 'pp-intel.js', 'pp-map.js', 'pp-player.js', 'pp-clips.js', 'pp-custody.js')),
+               *(F + n for n in ('panopticon.html', 'live_terminal.html', 'intelligence_page.html', 'intelligence_terminal.html', 'macros/intel.html', 'merchant_map.html', 'meetup_map.html',
+                                 'media_hub.html', 'podcasts.html', 'boomers/episode.html'))],
+    'style': ['static/css/pp-system.css', 'static/css/pp-pages.css', J + 'pp-system.js', J + 'pp-article.js', *(F + n for n in ('_shell.html', '_strip.html', '_macros.html', 'books/library.html', 'schiff_bot.html')),
+              *('tests/release/design/' + n for n in ('design_box.py', 'test_design_data.py', 'test_design_files.py', 'test_design_off.py', 'test_design_pages.py', 'test_design_requests.py')),
+              'tests/release/run_isolated.sh', 'tests/release/make_box.py', 'tests/release/box_conftest.py', 'tests/release/preview/preview_site.py'],
+    'pages1': [F + n for n in ('about.html', 'affiliates.html', 'bitcoin_artists.html', 'bitcoin_music.html', 'bitcoin_wall.html', 'boomers/index.html', 'clips_gallery.html', 'curated_mining.html',
+                               'cypherpunks.html', 'dossier.html', 'events.html', 'intelligence_landing.html', 'market_briefing.html', 'mining_hub.html', 'mining_risk.html', 'nostr.html',
+                               'philosophy.html', 'solo_slayers.html', 'sovereign_money.html', 'sponsors.html')],
+    'pages2': [F + n for n in ('bitcoin_life_insurance.html', 'digital_residency.html', 'disruption_tracker.html', 'donate.html', 'donate_thanks.html', 'extension.html', 'freedom_tech.html',
+                               'guides/cold_storage.html', 'logistics.html', 'operator_costs.html', 'privacy_policy.html', 'recovery_drill.html', 'sovereign_scorecard.html',
+                               'sponsor_deck_public.html', 'charts_embed.html', 'sarah_briefing.html', 'subscribe_success.html')] + [J + n for n in ('pp-costs.js', 'pp-drill.js', 'pp-scorecard.js')],
 }
 QUESTIONS = {
     'switch': """1. With the switch off, can any request reach code or files of the design? Can an error in core/design_f stop the app from starting while it is off?
@@ -47,4 +69,43 @@ QUESTIONS = {
 3. net.py: can the background threads pile up, block a request, serve one reader's data to another, or keep a value past its time?
 4. covers.py: can the address be used to read a file outside the picture folders, to fill the disk or to keep the processor busy?
 5. Where does text from the database or a feed reach a page unescaped, or a link with a scheme other than http or https?""",
+    'data': """1. Name every place where a figure can look live although its source is old, unavailable or empty: first load, a page left open for hours, a
+   computer that wakes up, one failed request, a source that answers with null, 0, an empty list or an old time stamp.
+2. Which value from another server is put into a page or a chart without escaping or without a check that it is a finite number?
+3. Which calculation is wrong: units (sat, BTC, EH/s, TH/s, W, percent), time zones (UTC in the data, ET on the page), rounding, division by zero?
+4. Can two answers that arrive in the wrong order leave an older value on the page? Do timers and listeners pile up?
+5. markets.py and readings.py run on each request with 4 server threads: which function can take more than a second or raise on odd data?""",
+    'account': """1. The addresses these forms send to (login, /api/auth/register, /api/join/register, /api/v1/checkout/create-session, /contact, /newsletter/subscribe, /api/dashboard/*) are
+   web-rc9's, with their rate limits, Turnstile and cross-site checks in the handlers; none of them is changed here. Compare what each form sends with what
+   its page promises: a missing field, a double submission, an error that the visitor never sees, a success shown without proof?
+2. API keys are shown to their owner on four of these pages. Can a key end up in an address, a log, a cached page, the page of another person or in local storage?
+3. Can an address of this site or a server answer make the browser go to another site (open redirect), or run a script?
+4. Prices: does any page state a price, a trial or a term that another of these pages contradicts?
+5. Which form or button cannot be used with the keyboard or a screen reader, or loses the text the visitor typed after an error?""",
+    'members': """1. /hub, /dashboard and /commander/dashboard keep web-rc9's decorators (login_required, plan checks); the design functions run after them. Do plans.py or the templates
+   show anything to a member whose plan does not include it, or data of another member?
+2. Which text written by a visitor, a member or an AI model reaches a page as HTML? (pp-hub.js copies panels out of the site's own answer; pp-ask.js and pp-faye.js show AI text.)
+3. The shop posts to web-rc9's /api/merch/checkout, the donation page shows fixed addresses from a file: what can go wrong for the person who pays?
+4. A panel that is read again every five minutes: can it show an old value as live, lose what the member typed or arranged, or keep asking after the session ended?
+5. Which error leaves a button disabled for good or a message that is not true?""",
+    'groups': """1. Which text from a feed, the SEC, the election commission, OpenStreetMap, our database or an AI model is shown unescaped, or used as a link without a check of its scheme?
+2. Which list, count or state is wrong when a file is missing, half written, empty or months old? (Several jobs that write these files have stopped.)
+3. The maps: what happens with thousands of places, no permission for the visitor's position, no answer from the map server, a place without a name?
+4. intel.py searches our reports with full-text queries on requests: which one can take seconds, and is its result kept?
+5. Player: can two videos play at once, does a video load from YouTube before a click, does the player work with the keyboard?""",
+    'style': """1. Name every rule that breaks at 320, 390, 768, 1024, 1440 or 1920 pixels, with text at 200 %, with reduced motion, in forced colours or in print.
+2. pp-system.js draws the shared parts (menu, theme, search, live strip): which control loses the keyboard focus, traps it, or has no name?
+3. Which test would still pass if the thing it is named after were broken? Name the test, the fault it would miss, and one line that would catch it.
+4. The tests run in a sandbox without a network (run_isolated.sh, bwrap). Can a test write outside its own copy, or pass because it never ran?
+5. What do the contrast and size rules in test_design_files.py not see?""",
+    'pages1': """1. Which sentence states a fact that is wrong, that will go out of date without the page saying when it was true, or that names no source although it should?
+2. Which sentence promises something this site does not show it can do (audience, results, safety, a service, a deadline)?
+3. Money, tax, insurance, custody and law: which advice could cost a reader money or their coins when they follow it to the letter?
+4. Markup: heading order, a control or a link without a name, a table without headers, a language or a date that a screen reader gets wrong, broken nesting.
+5. Which value goes into the page unescaped, and which link could carry a scheme other than http or https?""",
+    'pages2': """1. Which sentence states a fact that is wrong, that will go out of date without the page saying when it was true, or that names no source although it should?
+2. Which sentence promises something this site does not show it can do (audience, results, safety, a service, a deadline)?
+3. Money, tax, insurance, custody and law: which advice could cost a reader money or their coins when they follow it to the letter?
+4. Markup: heading order, a control or a link without a name, a table without headers, a language or a date that a screen reader gets wrong, broken nesting.
+5. The calculators and check-lists (costs, recovery drill, scorecard): wrong sums, lost entries, a result that says more than the answers allow?""",
 }

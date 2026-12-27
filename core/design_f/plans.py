@@ -9,10 +9,11 @@ def sponsors():
     """Reports published in all and in the last 30 days, for "What you would sponsor"."""
     import models
     import routes_helpers
+    from . import culture
     published = routes_helpers.public_articles()
     first = published.order_by(models.Article.created_at).first()
     month = published.filter(models.Article.created_at >= datetime.utcnow() - timedelta(days=30)).count()
-    return render_template('sponsors.html', reports=published.count(), since=first and first.created_at, month=month)
+    return render_template('sponsors.html', reports=published.count(), since=first and first.created_at, month=month, naples=culture.naples(culture.upcoming()))
 
 
 def commander():
@@ -58,9 +59,9 @@ def hub():
     by = {r['key']: r for r in d['items']}
     saved = {w.widget_id: w for w in models.HubWidget.query.filter_by(user_id=current_user.id)}
     panels = [{'id': k, 'title': title, 'items': [by[x] for x in keys if x in by], 'keys': keys,
-               'wide': saved[k].width > 1 if k in saved else k in _WIDE, 'hidden': k in saved and not saved[k].enabled} for k, (title, keys) in _PANELS.items()]
+               'wide': (saved[k].width or 1) > 1 if k in saved else k in _WIDE, 'hidden': k in saved and not saved[k].enabled} for k, (title, keys) in _PANELS.items()]
     if saved:
-        panels.sort(key=lambda p: (saved[p['id']].position_y, saved[p['id']].position_x) if p['id'] in saved else (99, 0))
+        panels.sort(key=lambda p: (saved[p['id']].position_y or 0, saved[p['id']].position_x or 0) if p['id'] in saved else (99, 0))
     asks = models.PremiumAsk.query.filter_by(user_id=current_user.id).order_by(models.PremiumAsk.created_at.desc()).all()
     month = datetime.utcnow().replace(day=1, hour=0, minute=0, second=0, microsecond=0)  # one question a month, as /hub/ask counts it
     return render_template('premium_hub.html', panels=panels, d=d, brief=_brief(), asks=asks, asked=bool(asks) and asks[0].created_at >= month,

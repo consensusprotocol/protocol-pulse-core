@@ -1,8 +1,10 @@
 """Design on: numbers, times and claims. What is missing or old is said to be missing or old, never filled in."""
 import hashlib
+import io
 import json
 import re
 import time
+import urllib.request
 from datetime import datetime, timedelta, timezone
 
 import pytest
@@ -11,7 +13,7 @@ import design_box as box
 
 m = box.load(True)
 box.seed(m)
-from design_f import covers, editorial, filters, home, media, net, readings, shows  # noqa: E402
+from design_f import covers, editorial, filters, home, intel, markets, media, net, readings, shows  # noqa: E402
 
 NOW = datetime(2026, 12, 27, 19, 0, tzinfo=timezone.utc)
 
@@ -81,6 +83,43 @@ def test_cached_gives_nothing_when_the_last_value_is_too_old(clean_net):
     net.cached('k', lambda: seen.append(1), 60, 600)  # a failed source is left alone for five minutes
     time.sleep(.1)
     assert not seen
+
+
+# an answer that says 200 and holds nothing: each reader refuses it, so the last good reading stays and no page has to show an empty one
+_EMPTY = {'prices': [], 'data': [], 'hashrates': [], 'difficulty': [], 'pools': [], 'results': [], 'nodes': {}, 'blockCount': 0, 'totalReward': '0', 'totalFee': '0', 'endBlock': 0,
+          'timestamp': 0, 'total_nodes': 0, 'metadata': {'networks': {}, 'node_modes': {'full': 0, 'pruned': 0}}, 'chart': {'result': []}}
+_READERS = (readings._prices, readings._fng, readings._lightning, markets._hours, markets._hashrate, markets._pools, markets._mood, markets._rewards, markets._nodes, markets._large,
+            markets._solo, intel._fec, intel._shares)
+
+
+@pytest.mark.parametrize('answer', [_EMPTY, {}, []], ids=['empty', 'object', 'list'])
+@pytest.mark.parametrize('read', _READERS, ids=lambda f: f.__name__)
+def test_a_reader_refuses_an_answer_without_content(monkeypatch, read, answer):
+    monkeypatch.setattr(net, 'fetch', lambda *a, **k: answer)
+    monkeypatch.setattr(markets, '_asked', [])
+    with pytest.raises((ValueError, KeyError, IndexError, TypeError)):
+        read()
+
+
+@pytest.mark.parametrize('key,answer', [('price', {'time': 1, 'USD': 0}), ('price', {'time': 1}), ('price24', {'prices': []}), ('blocks', []), ('fees', {'fastestFee': 0}), ('diff', {'error': 'busy'}),
+                                        ('hash', {'currentHashrate': 0, 'hashrates': []}), ('mempool', {})])
+def test_the_first_paint_never_carries_an_unusable_reading(monkeypatch, key, answer):
+    monkeypatch.setattr(urllib.request, 'urlopen', lambda *a, **k: io.BytesIO(json.dumps(answer).encode()))
+    with pytest.raises((ValueError, KeyError, IndexError, TypeError)):
+        net._get(key)
+
+
+def test_a_cache_key_has_one_reader():
+    """Two pages that store different things under one key would show each other's."""
+    readers = {}
+    for p in sorted((box.ROOT / 'core' / 'design_f').glob('*.py')):
+        for key, read in re.findall(r"net\.cached\('([\w-]+)',\s*(lambda: \w+|[\w.]+)", p.read_text()):
+            if read != 'None':
+                readers.setdefault(key, set()).add(read.replace('lambda: ', '').split('.')[-1] + (' in ' + p.stem if '.' not in read else ' in ' + read.split('.')[0]))
+    table = re.findall(r"'(\w+)': \((_\w+),", (box.ROOT / 'core' / 'design_f' / 'markets.py').read_text())
+    for key, read in table:
+        readers.setdefault(key, set()).add(f'{read} in markets')
+    assert len(readers) > 12 and not {k: v for k, v in readers.items() if len(v) > 1}
 
 
 # ---- editorial screen ----

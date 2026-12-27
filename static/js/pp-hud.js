@@ -19,7 +19,7 @@
     if (fee) qa('[data-cost]').forEach(function (el) { el.textContent = p ? 'about $' + (fee[el.getAttribute('data-cost')] * 140 * p.USD / 1e8).toFixed(2) : ''; });
     var box = q('[data-low]');
     if (box && p) {
-      var lo = +box.getAttribute('data-low'), hi = +box.getAttribute('data-high'), at = (-lo / (hi - lo) * 100).toFixed(1) + '%';
+      var lo = +box.getAttribute('data-low'), hi = +box.getAttribute('data-high'), at = Math.max(0, Math.min(100, hi > lo ? -lo / (hi - lo) * 100 : 50)).toFixed(1) + '%';
       put('[data-low-usd]', f.usd(p.USD * (1 + lo / 100))); put('[data-high-usd]', f.usd(p.USD * (1 + hi / 100)));
       q('[data-dot]').style.left = at; q('[data-dot-label]').style.left = at; put('[data-dot-label]', 'now ' + f.usd(p.USD));
     }

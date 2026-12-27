@@ -126,10 +126,18 @@ def _days(a, b):
     return f'{a:%b} {a.day}–{b.day}, {b.year}' if a.month == b.month else f'{a:%b} {a.day} – {b:%b} {b.day}, {b.year}'
 
 
-def events(today=None):
+def upcoming(today=None):
     today = today or datetime.now(ET).date()
-    items = [{'name': n, 'iso': a.isoformat(), 'days': _days(a, b), 'place': p, 'about': t, 'url': u} for n, a, b, p, t, u in _EVENTS if b >= today]
-    first = next((e for e in items if e['name'] == 'BitcoinDay Naples'), None)
+    return [{'name': n, 'iso': a.isoformat(), 'days': _days(a, b), 'place': p, 'about': t, 'url': u} for n, a, b, p, t, u in _EVENTS if b >= today]
+
+
+def naples(items):
+    return next((e for e in items if e['name'] == 'BitcoinDay Naples'), None)
+
+
+def events(today=None):
+    items = upcoming(today)
+    first = naples(items)
     return render_template('events.html', naples=first, events=[e for e in items if e is not first])
 
 

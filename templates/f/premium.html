@@ -18,10 +18,10 @@
     <article class="plan"><h3>{{ tiers.free.name }}</h3><p class="plan__p">$0<small>/forever</small></p><p class="plan__t">No account needed to read</p>
       <ul><li>Every report we publish</li><li>The Terminal, charts, maps and the Media Hub</li><li>The newsletter</li></ul>
       {% if not tier %}<a class="btn btn--ghost" href="/register">Create a free account</a>{% elif tier == 'free' %}<p class="tag">Your plan</p>{% endif %}</article>
-    <article class="plan"><h3>{{ tiers.operator.name }}</h3><p class="plan__p">${{ tiers.operator.price_monthly }}<small>/month</small></p><p class="plan__t">~21,000 sats/month</p>
+    <article class="plan"><h3>{{ tiers.operator.name }}</h3><p class="plan__p">${{ tiers.operator.price_monthly }}<small>/month</small></p><p class="plan__t">Billed monthly</p>
       <ul><li>Everything that is free</li><li>Pays for our reporting</li><li>Does not open the member tools: those come with Commander</li></ul>
       {% if tier == 'operator' %}<p class="tag">Your plan</p>{% else %}<a class="btn btn--ghost" href="/subscribe/premium/operator">Upgrade Now</a>{% endif %}</article>
-    <article class="plan"><h3>{{ tiers.sovereign.name }}</h3><p class="plan__p">${{ tiers.sovereign.price_monthly }}<small>/month</small></p><p class="plan__t">~210,000 sats/month</p>
+    <article class="plan"><h3>{{ tiers.sovereign.name }}</h3><p class="plan__p">${{ tiers.sovereign.price_monthly }}<small>/month</small></p><p class="plan__t">Billed monthly</p>
       <ul><li>Everything that is free</li><li>All the member tools of Commander</li><li>One research question a month, answered by our team</li></ul>
       {% if tier == 'sovereign' %}<p class="tag">Your plan</p>{% else %}<a class="btn btn--ghost" href="/subscribe/premium/sovereign">Go Sovereign</a>{% endif %}</article>
   </div>

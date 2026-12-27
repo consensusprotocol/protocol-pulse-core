@@ -21,6 +21,7 @@
       var sums = STEPS.slice(1).map(function (hi, i) { return {lo: STEPS[i], hi: hi, v: 0}; });
       d.fee_histogram.forEach(function (b) { sums.filter(function (s) { return b[0] < s.hi; })[0].v += b[1]; });
       while (sums.length && !sums[0].v) sums.shift(); while (sums.length && !sums[sums.length - 1].v) sums.pop();
+      if (d.count && !sums.length) throw new Error('no fee rates in the answer');
       var top = Math.max.apply(null, sums.map(function (s) { return s.v; }));
       q('[data-waiting-rows]', wait).innerHTML = sums.reverse().map(function (s) {
         var n = s.v / 1e6; return '<li><span>' + (s.hi === Infinity ? 'over ' + s.lo : s.lo ? s.lo + ' to ' + s.hi : 'under ' + s.hi) + ' sat/vB</span><span><i style="width:' + (s.v / top * 100).toFixed(1) + '%"></i></span><b>' + (n < .05 ? 'under 0.1' : n.toFixed(1)) + '<small>vMB</small></b></li>';

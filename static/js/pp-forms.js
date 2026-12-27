@@ -4,7 +4,7 @@
   document.querySelectorAll('[data-pwd]').forEach(function (b) {
     b.addEventListener('click', function () {
       var i = document.getElementById(b.getAttribute('data-pwd')), show = i.type === 'password';
-      i.type = show ? 'text' : 'password'; b.textContent = show ? 'Hide' : 'Show'; b.setAttribute('aria-pressed', String(show)); i.focus();
+      i.type = show ? 'text' : 'password'; b.textContent = show ? 'Hide' : 'Show'; b.setAttribute('aria-pressed', String(show));
     });
   });
   var f = document.querySelector('form[data-register]'); if (!f) return;

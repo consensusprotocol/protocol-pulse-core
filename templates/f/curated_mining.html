@@ -27,7 +27,7 @@
 @media(max-width:640px){.how,.know{grid-template-columns:1fr;gap:24px}.tl{grid-template-columns:1fr}.calc{padding:18px 16px}.res{grid-template-columns:1fr}.res div{display:grid;grid-template-columns:1fr auto;align-items:baseline;padding:13px 16px;gap:2px 12px}.res dd{margin:0;font-size:20px;text-align:right}.res small{grid-column:1/-1;margin:0}}
 </style>{% endblock %}
 {% set mail = 'mailto:john@curatedmining.com?subject=Mining%20Consultation%20Request&body=Name%3A%0ABudget%20range%3A%0ACurrent%20power%20situation%3A%0ABest%20time%20to%20call%3A' %}
-{% macro tile(key, title, val) %}<div class="np" data-state="{{ key }}"><h2 class="np__h">{{ title }} <i class="st-dot"></i></h2><div class="np__v val sk" data-{{ val }}>00,000</div>{{ caller() }}<span class="unav">Not available right now.</span><span data-age="{{ key }}">loading…</span></div>{% endmacro %}
+{% macro tile(key, title, val) %}<div class="np" data-state="{{ key }}"><h3 class="np__h">{{ title }} <i class="st-dot"></i></h3><div class="np__v val sk" data-{{ val }}>00,000</div>{{ caller() }}<span class="unav">Not available right now.</span><span data-age="{{ key }}">loading…</span></div>{% endmacro %}
 {% macro step(title, text) %}<li><h3>{{ title }}</h3><p>{{ text }}</p></li>{% endmacro %}
 {% block content %}
 <header class="phead"><h1 class="ph1">Curated Mining</h1>
@@ -75,7 +75,7 @@
       <p class="even" data-out="even"></p>
     </div>
   </div>
-  <p class="note">An estimate, not an offer. Income is your share of the hashrate × 450 BTC, the new bitcoin of one day (144 blocks × 3.125) × the live price, less the pool fee; transaction fees would add a little. The machine itself, hosting, cooling, repairs and tax are not in it. The start values for electricity and pool fee are examples. Machine figures as listed by asicminervalue.com and hashrateindex.com.</p>
+  <p class="note">An estimate, not an offer. Income is your share of the hashrate × 450 BTC, the new bitcoin of one day until the halving of 2028 (144 blocks × 3.125), × the live price, less the pool fee; transaction fees would add a little. The machine itself, hosting, cooling, repairs and tax are not in it. The start values for electricity and pool fee are examples. Machine figures as listed by asicminervalue.com and hashrateindex.com.</p>
 </section>
 
 <section class="sec" aria-labelledby="co">{{ m.head('Talk to us', 'co') }}

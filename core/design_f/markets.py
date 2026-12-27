@@ -9,7 +9,7 @@ import time
 from collections import Counter
 from datetime import date, datetime, timedelta, timezone
 from itertools import groupby
-from statistics import correlation
+from statistics import StatisticsError, correlation
 
 from flask import render_template, request
 
@@ -40,11 +40,10 @@ def _ms(entry):
 
 # ---- readings ----
 def _hours():
-    """Hourly prices of the last 31 days, [[time, USD], ...]."""
+    """Hourly prices of the last 60 days, [[time, USD], ...]."""
     rows = sorted([int(p['time']), round(p['USD'])] for p in net.fetch(MP + '/historical-price?currency=USD')['prices'] if p['USD'] > 0)
-    rows = [r for r in rows if r[0] > rows[-1][0] - 31 * DAY]
-    if len(rows) < 600 or rows[-1][0] < time.time() - 6 * HOUR:
-        raise ValueError('hourly prices incomplete')
+    rows = [r for r in rows if r[0] > rows[-1][0] - 60 * DAY]
+    net.need(len(rows) > 1200 and rows[-1][0] > time.time() - 6 * HOUR)
     return rows
 
 
@@ -58,13 +57,13 @@ def _hashrate():
         t, level = round(a['time'] / DAY, 2), round(a['difficulty'] / 1e12, 2)
         steps += ([[t, steps[-1][1]]] if steps else []) + [[t, level]]
     steps.append([round(time.time() / DAY, 2), steps[-1][1]])
-    if len(average) < 1000:
-        raise ValueError('hashrate history incomplete')
+    net.need(len(average) > 1000)
     return {'hash': average, 'diff': steps, 'changed': steps[-2][0]}
 
 
 def _pools():
     d = net.fetch(MP + '/mining/pools/1w')
+    net.need(d['blockCount'] > 0 and sum(p['blockCount'] > 0 for p in d['pools']) > 3)
     return {'blocks': d['blockCount'], 'pools': [[p['name'], p['blockCount']] for p in sorted(d['pools'], key=lambda p: -p['blockCount'])]}
 
 
@@ -72,13 +71,13 @@ def _mood():
     """A year of the fear and greed index, [[day, value, word], ...], oldest first."""
     rows = sorted([int(d['timestamp']) // DAY, int(d['value']), str(d['value_classification'])[:20]]
                   for d in net.fetch('https://api.alternative.me/fng/?limit=366')['data'])
-    if len(rows) < 300:
-        raise ValueError('index history incomplete')
+    net.need(len(rows) > 300)
     return rows
 
 
 def _rewards():
     d = net.fetch(MP + '/mining/reward-stats/144')
+    net.need(int(d['totalReward']) > 0)
     return {'reward': int(d['totalReward']) / 1e8, 'fees': int(d['totalFee']) / 1e8, 'last': d['endBlock']}
 
 
@@ -108,6 +107,7 @@ def _nodes():
     whole = [p for p in past if p[1] > .8 * usual]  # a count that was cut short is not a fall in the number of nodes
     d = net.fetch(base + 'latest/', 9_000_000, 60)
     meta = d['metadata']
+    net.need(d['nodes'] and d['total_nodes'] > 0 and sum(meta['networks'].values()) > 0 and meta['node_modes']['full'] + meta['node_modes']['pruned'] > 0)
     return {'time': d['timestamp'], 'total': d['total_nodes'], 'past': whole, 'cut': len(past) - len(whole), 'networks': meta['networks'],
             'full': meta['node_modes']['full'], 'pruned': meta['node_modes']['pruned'], 'software': Counter(_software(n[1]) for n in d['nodes'].values()).most_common()}
 
@@ -119,6 +119,7 @@ _blocks = {}  # block id -> its large transactions; a block never changes, so ea
 def _large():
     """Transactions of 100 BTC or more in the last twelve blocks: [id, BTC paid out, fee in sats, sats per vB]."""
     newest = net.fetch(MP + '/blocks')[:12]
+    net.need(newest)
     for b in newest:
         if b['id'] not in _blocks:
             txs = net.fetch(f"{MP}/block/{b['id']}/summary", 12_000_000, 40)[1:]  # the first one is the miner's reward
@@ -136,6 +137,7 @@ def _solo():
     counts = {p['slug']: p['blockCount'] for p in net.fetch(MP + '/mining/pools/all')['pools']}
     rows = [[b['height'], b['timestamp'], name, round(b['extras']['reward'] / 1e8, 3), b['tx_count']]
             for slug, name in _SOLO.items() for b in net.fetch(f'{MP}/mining/pool/{slug}/blocks')]
+    net.need(rows)
     year = time.time() - 365 * DAY
     return {'services': [[name, counts.get(slug, 0)] for slug, name in _SOLO.items()], 'year': sum(r[1] > year for r in rows),
             'rows': sorted(rows, reverse=True)[:25]}
@@ -165,7 +167,7 @@ def _line(name, points, **more):
 
 def _price_chart():
     p, hours = readings.prices(), reading('price_hours')
-    tail = [[round(t / DAY, 3), usd] for t, usd in hours['value']] if hours else []
+    tail = [[round(t / DAY, 3), usd] for t, usd in hours['value'] if t > hours['value'][-1][0] - 31 * DAY] if hours else []
     line = sorted(p['line'] + [[round(p['high']['at'] / DAY, 3), p['high']['usd']]]) if p else []  # the weekly points miss the record high
     points = [r for r in line if not tail or r[0] < tail[0][0]] + tail
     if len(points) < 2:
@@ -228,7 +230,10 @@ def _follows(mood, days):
     p = readings.prices()
     price = {int(d): usd for d, usd in p['line']} if p else {}
     pairs = [(v, price[max(d, d + days)] / price[min(d, d + days)]) for d, v, _ in mood if d in price and d + days in price]
-    return correlation(*zip(*pairs)) if len(pairs) > 250 else None
+    try:
+        return correlation(*zip(*pairs)) if len(pairs) > 250 else None
+    except StatisticsError:  # one of the two never changed
+        return None
 
 
 def sentiment():

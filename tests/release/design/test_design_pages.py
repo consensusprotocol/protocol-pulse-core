@@ -89,6 +89,11 @@ def test_page(path):
         assert not src or 'defer' in a or 'async' in a, f'{src} blocks the first paint'
     for a in d.all('img'):
         assert 'alt' in a, a
+    form = {}
+    for tag, a in d.tags:  # without its script a form must not put what was typed into the address, where logs keep it
+        form = a if tag == 'form' else form
+        if tag == 'input' and a.get('type') in ('email', 'password') and a.get('name'):
+            assert form.get('method', '').lower() == 'post', a
     ids = [a['id'] for _, a in d.tags if a.get('id')]
     assert len(ids) == len(set(ids)), sorted({i for i in ids if ids.count(i) > 1})
     code = [body for kind, body in d.inline if kind not in ('application/json', 'application/ld+json')]
@@ -152,6 +157,21 @@ def test_member_pages_need_a_member():
     for path in ('/dashboard', '/hub', '/commander/dashboard', '/terminal/account'):
         assert box.get(m, path, user=com).status_code == 200, path
         assert box.get(m, path, user=free).status_code == 302, path
+
+
+def test_contact_keeps_what_was_typed():
+    c = box.client(m)
+    with c.session_transaction(base_url=box.HTTPS) as s:
+        s['csrf_token'] = 'csrf-test'
+    r = c.post('/contact', base_url=box.HTTPS, headers={'Accept': 'text/html'}, data={'csrf_token': 'csrf-test', 'name': 'Ada "A"', 'email': '', 'subject': 'correction', 'message': '<b>The date is wrong.</b>'})
+    t = r.get_data(as_text=True)
+    assert r.status_code == 200 and 'Please fill in name, email, and message.' in t
+    assert 'value="Ada &#34;A&#34;"' in t and '&lt;b&gt;The date is wrong.&lt;/b&gt;</textarea>' in t and '<option value="correction" selected>' in t
+
+
+def test_a_page_with_a_key_is_not_kept_by_anyone():
+    r = box.get(m, '/subscribe/terminal/success?session_id=none')
+    assert r.status_code == 200 and r.headers['Cache-Control'] == 'private, no-store'
 
 
 def test_error_pages():

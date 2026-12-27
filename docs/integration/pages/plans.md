@@ -12,7 +12,7 @@ Prices, forms, field names, checkout addresses and page gates are as they were.
 | `/sponsors`, `/advertise`, `/media-kit` | Four packages, where a sponsor appears, and "ask us for the current figures" instead of audience numbers. The button opens the visitor's own mail program, as before, and now says so | Reports in all, since when and in the last 30 days: counted from `articles` on every visit (4,305 since 20 March 2026, 429 in 30 days, on 27 December). Package prices: the old page | See "Places we sell". The packages say "weekly newsletter"; it goes out daily |
 | `/sponsor-deck` | Rate card that prints on two pages. Personal deck links still work and are still counted | Seven prices, all from the old page | The bundle costs $2,800, its parts add up to $14,000 (4 × $800, 4 × $1,200, $400, 4 × $1,400). The old card said "~$4,000". One of these is wrong |
 | `/sponsor/dashboard/<address>` | Drawn by the server, with a table for every day and a print version. A wrong address gets our 404 page | Impressions and clicks from `ad_impression` and `ad_click`, last 30 days, days in UTC | Nothing on the site reports an impression or a click yet, so a real campaign would show 0. Build that before a sponsor gets an address |
-| `/value-stream` | Three plans, one comparison table that lists only what the code opens, and four answers | $0, $49, $199 and "$29/mo" on the buttons: unchanged. 1,000 requests: `TIER_LIMITS` in `api_key_service.py` | $49 is charged nowhere, see "Prices" |
+| `/value-stream` | Three plans, one comparison table that lists only what the code opens, and four answers | $0, $29 (what its button charges) and $199. 1,000 requests: `TIER_LIMITS` in `api_key_service.py` | The old $49 was charged nowhere, see "Prices" |
 | `/premium` | Three cards that say what each plan opens today, and the way to Commander, which this page never showed | $21 and $210: `monetization_service.py`. Sats and the 7-day guarantee: the old page | The sats fit only a price of $100,000 per bitcoin. At $50,200 they would be about 41,800 and 418,000. Operator opens no member tool |
 | `/commander` | What the plan opens, one price, one button. In the sandbox the old handler took 9.7 seconds to answer, the new one takes 0.02 | $29 and 1,000 requests as above. "Last 500 entries": the monitor's log holds exactly that many | |
 | `/commander/welcome` | Says which plan the account really has. It greeted everybody as a Commander | none | |
@@ -44,10 +44,10 @@ Prices, forms, field names, checkout addresses and page gates are as they were.
 | Button | Page says | Checkout charges |
 |---|---|---|
 | `/join`, `/commander` | $29 | $29 |
-| `/value-stream`, Commander | $49 in the card, $29 on the button at the top | $29 (`/checkout/commander`, `routes_auth.py`) |
+| `/value-stream`, Commander | $29 (the old page: $49 in the card, $29 on its button) | $29 (`/checkout/commander`, `routes_auth.py`) |
 | `/value-stream`, Sovereign | $199 | nothing: the button opens an email |
-| `/premium`, Operator | $21, "~21,000 sats" | $21 (`monetization_service.py`) |
-| `/premium`, Sovereign | $210, "~210,000 sats" | $210 (`monetization_service.py`) |
+| `/premium`, Operator | $21 | $21 (`monetization_service.py`) |
+| `/premium`, Sovereign | $210 | $210 (`monetization_service.py`) |
 
 So Commander costs $29 wherever it can be bought, and Sovereign has two prices. `services/monetization_service.py` in the
 repository root says $49; the site does not load that copy. The amount behind `STRIPE_COMMANDER_PRICE_ID` cannot be seen
@@ -70,6 +70,7 @@ Bring a line back when there is a record that proves it. Titles, labels and butt
 templates are still in `templates/`.
 
 ### `sponsors.html`
+- Contradicts our own note that the reports are written with AI: “Sponsored article, written by our editorial team” (now: “written by us”)
 - No record of the audience: “Bitcoin-First Audience” “Reach thousands of Bitcoin-first builders, investors, and operators.” “Protocol Pulse delivers daily intelligence to thousands of Bitcoiners who build, invest, and influence. Your brand. Their attention.” “Not tourists. Not speculators. Protocol Pulse serves the operators, builders, and capital allocators who run on Bitcoin-standard.”
 - No record of these figures: “85%” “Male, 25–55, High Income”; “85% Male”; “25–55”; “High ($100K+)”; “College+”; “US-first, Global”; “Builders / Devs” “35%”; “Investors / VCs” “28%”; “Operators / CEOs” “20%”; “Media / Influencers” “10%”; “Other” “7%”; “Self-custody” “72%”; “Run a node” “41%”; “Use Lightning” “58%”; “Bitcoin-only” “67%”; “Market Intelligence” “91%”; “Technology / Protocol” “84%”; “Macro / Policy” “79%”; “Mining” “61%”
 - Not true or not counted: “50+” “Daily Articles” (429 in 30 days is about 14 a day); “Growing” “Monthly Pageviews”; “Growing” “Newsletter Subscribers”
@@ -89,6 +90,7 @@ templates are still in `templates/`.
 - “Unique Reach” (it counted every session on the whole site) “Live &mdash; refreshes every 5 min” “Protocol Pulse Campaign Analytics — Real-time data, auto-refreshes every 5 minutes” “No impression data yet — ads will appear as your campaign runs.”
 
 ### `value_stream.html`
+- A price that nothing charges: “$49/mo” in the Commander card (its button charges $29)
 - “SOVEREIGN INTELLIGENCE.” “Deploy sovereign-grade Bitcoin intelligence. Real-time signals, AI analysis, and institutional-grade data — starting free.” “Institutional-grade Bitcoin analysis powered by AI. Real-time signals, on-chain data, and market intelligence delivered to your command center.” “1,300+” “Briefs Published” “Live Oracle” “X Spaces” “Grade A Video” “Most Popular” “Full-spectrum intelligence for serious Bitcoin operators.” “Institutional-grade intelligence with direct analyst access.” “White-glove onboarding”
 - Listed as Commander or Sovereign, but free for everyone: “Pulse Terminal (Bloomberg-style)” “On-chain analytics dashboard” “Lightning intelligence” “Lightning Network intel” “Mining intelligence” “Sentiment analysis” “Macro & geopolitical intel”
 - Not in the code: “Signal engine + real-time alerts” “Oracle AI (standard)” “Priority Oracle (faster, deeper)” (there is one kind of answer, not two) “Oracle AI briefings” “Daily sovereign video briefings” “Private intelligence reports” “Direct analyst channel” “Price & whale alerts” “Custom alert rules” “1,000/day” and “Unlimited” (API access; the code allows 1,000 an hour, and 20 for Sovereign) “Dedicated” “AI Signal Score” (only a number in the API)
@@ -97,6 +99,7 @@ templates are still in `templates/`.
 - “Daily intelligence briefs covering every corner of Bitcoin. Never miss a signal.” “Live Oracle 24/7” “AI analyst available around the clock. Ask anything about Bitcoin markets, on-chain, macro.” “Grade A Render Pipeline” “Automated video intelligence graded by multi-LLM consensus. Broadcast quality, daily.” “Join operators running sovereign-grade Bitcoin intelligence.”
 
 ### `premium.html` (the plan lists came from `monetization_service.py`)
+- True only while one bitcoin costs $100,000: “~21,000 sats/month” “~210,000 sats/month”
 - “Access exclusive research and priority intel alerts.” “After subscribing, premium articles marked with a gold badge and the subscriber tools unlock automatically for your account.” (no article is marked premium) “Absolutely. You can change your plan at any time from your account settings. Upgrades take effect immediately, and downgrades apply at the end of your current billing period.” (there are no such settings)
 - Not in the code: “Community access” “Priority intel alerts” “Exclusive deep-dive reports” “Early access to content” “Ad-free experience” “Live X Spaces feed & alerts” “Pro Brief (early + extra signals)” “Weekly exclusive reports” “Whale watcher alerts” “Signal Terminal Pro view”
 

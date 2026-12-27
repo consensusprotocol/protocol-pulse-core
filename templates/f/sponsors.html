@@ -25,7 +25,7 @@
   {{ m.head('Packages', 'pk') }}
   <div class="plans">
     {{ plan('Signal Sponsor', '$500', 'a month', ('Banner ad on article pages', 'Logo in the weekly newsletter', 'Link to your site', 'Monthly performance report'), 'Signal Sponsor Inquiry') }}
-    {{ plan('Node Partner', '$2,000', 'a month', ('Mid-roll podcast ad on Cypherpunk’d, 60 seconds', 'Sponsored article, written by our editorial team', 'Homepage banner', 'Feature spot in the newsletter', 'Performance report every two weeks'), 'Node Partner Inquiry') }}
+    {{ plan('Node Partner', '$2,000', 'a month', ('Mid-roll podcast ad on Cypherpunk’d, 60 seconds', 'Sponsored article, written by us', 'Homepage banner', 'Feature spot in the newsletter', 'Performance report every two weeks'), 'Node Partner Inquiry') }}
     {{ plan('Block Sponsor', '$5,000', 'a month', ('Pre-roll and mid-roll podcast ads', 'Two sponsored articles a month', 'Top placement on the homepage', 'Placement in Pulse Check videos', 'Top spot in the newsletter', 'Custom branded segment', 'Weekly analytics dashboard'), 'Block Sponsor Inquiry') }}
     {{ plan('Pulse Presenting', 'Custom', 'per quarter', ('Pre-roll on all Pulse Check videos', 'Article byline: “Brought to you by” and your name', 'Sponsored series of 4 to 8 episodes', 'Homepage takeover and newsletter header', 'Stage time and a booth at live events', 'Research report with your logo', 'Analytics and an account manager', 'Payment in bitcoin over Lightning'), 'Pulse Presenting — Founding Partner', 'Ask for a price') }}
   </div>
@@ -49,7 +49,7 @@
 <section class="sec" id="write" aria-labelledby="wr">
   {{ m.head('Write to us', 'wr') }}
   <div class="cols2">
-    <form class="fcard fcard--flat" id="sponsorForm">
+    <form class="fcard fcard--flat" id="sponsorForm" action="mailto:sponsors@protocolpulse.io" method="post" enctype="text/plain">
       <div class="pair">
         <div class="field"><label for="sp_name">Your name</label><input type="text" id="sp_name" name="name" autocomplete="name" required></div>
         <div class="field"><label for="sp_company">Company</label><input type="text" id="sp_company" name="company" autocomplete="organization" required></div>
@@ -64,7 +64,7 @@
     </form>
     <aside class="aside" aria-labelledby="ot"><h2 id="ot">Other ways</h2>
       <ul class="links"><li><a href="mailto:sponsors@protocolpulse.io">Email <span>sponsors@protocolpulse.io</span></a></li><li><a href="/contact">Contact form <span>Choose “A partnership”</span></a></li></ul>
-      <h2>Live events</h2><p>BitcoinDay Naples in Florida has no date yet. If you would like to sponsor it, tell us. See <a class="link" href="/events">Events</a>.</p>
+      <h2>Live events</h2><p>{% if naples %}{{ naples.name }} takes place on {{ naples.days }} in {{ naples.place }}. If you would like to sponsor it, tell us.{% else %}If you would like to sponsor an event, tell us which one.{% endif %} See <a class="link" href="/events">Events</a>.</p>
     </aside>
   </div>
 </section>

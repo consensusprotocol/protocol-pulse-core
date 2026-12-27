@@ -7,10 +7,10 @@
 <div class="cols2">
   <form class="fcard fcard--flat" method="post" action="/contact">
     <input type="hidden" name="csrf_token" value="{{ pp_csrf() }}">
-    <div class="field"><label for="name">Your name</label><input type="text" id="name" name="name" autocomplete="name" maxlength="200" required></div>
-    <div class="field"><label for="email">Email address</label><input type="email" id="email" name="email" autocomplete="email" maxlength="200" required></div>
-    <div class="field"><label for="subject">What is it about?</label><select id="subject" name="subject" required><option value="general">A question</option><option value="correction">A correction to a report</option><option value="feedback">Feedback on the site</option><option value="partnership">A partnership</option><option value="press">Press</option><option value="technical">Something is not working</option><option value="other">Something else</option></select></div>
-    <div class="field"><label for="message">Message</label><textarea id="message" name="message" rows="7" maxlength="10000" required aria-describedby="mh"></textarea><p class="hint" id="mh">For a correction, please include the report's address and where you found the right information.</p></div>
+    <div class="field"><label for="name">Your name</label><input type="text" id="name" name="name" autocomplete="name" maxlength="200" value="{{ request.form.get('name', '') }}" required></div>
+    <div class="field"><label for="email">Email address</label><input type="email" id="email" name="email" autocomplete="email" maxlength="200" value="{{ request.form.get('email', '') }}" required></div>
+    <div class="field"><label for="subject">What is it about?</label><select id="subject" name="subject" required>{% for value, label in (('general', 'A question'), ('correction', 'A correction to a report'), ('feedback', 'Feedback on the site'), ('partnership', 'A partnership'), ('press', 'Press'), ('technical', 'Something is not working'), ('other', 'Something else')) %}<option value="{{ value }}"{% if request.form.get('subject') == value %} selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
+    <div class="field"><label for="message">Message</label><textarea id="message" name="message" rows="7" maxlength="10000" required aria-describedby="mh">{{ request.form.get('message', '') }}</textarea><p class="hint" id="mh">For a correction, please include the report's address and where you found the right information.</p></div>
     <button type="submit" class="btn btn--primary">Send message</button>
   </form>
   <aside class="aside" aria-labelledby="els"><h2 id="els">Elsewhere</h2>
