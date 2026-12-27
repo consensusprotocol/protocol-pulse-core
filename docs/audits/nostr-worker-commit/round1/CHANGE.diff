@@ -1,0 +1,91 @@
+diff --git a/core/services/xai_gateway.py b/core/services/xai_gateway.py
+index 1903bab73..04dc8488f 100644
+--- a/core/services/xai_gateway.py
++++ b/core/services/xai_gateway.py
+@@ -48,6 +48,7 @@ DATA_DIR = BASE_DIR / "data"
+ BUDGET_PATH = DATA_DIR / "xai_budget.json"
+ CONFIG_PATH = DATA_DIR / "xai_budget_config.json"
+ ALERT_PATH = DATA_DIR / "xai_budget_alert.json"
++TG_SENT_PATH = DATA_DIR / "xai_budget_tg_sent.txt"
+ ENV_PATH = BASE_DIR / ".env"
+ 
+ XAI_CHAT_URL = "https://api.x.ai/v1/chat/completions"
+@@ -161,6 +162,16 @@ def _send_telegram(message):
+     if _tg_sent_today == today:
+         log.info("Telegram alert already sent today; skipping")
+         return
++    # 2026-12-10 (owner PBX: "patch the XAI alert"): the once-a-day rule must hold across
++    # processes too; each cron run is a new process, so the in-memory flag alone sent one
++    # alert per blocked call.
++    try:
++        if TG_SENT_PATH.exists() and TG_SENT_PATH.read_text().strip() == today:
++            _tg_sent_today = today
++            log.info("Telegram alert already sent today (marker file); skipping")
++            return
++    except Exception:
++        pass
+     token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+     chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+     if not token or not chat_id:
+@@ -173,6 +184,10 @@ def _send_telegram(message):
+                                     headers={"Content-Type": "application/json"})
+         urllib.request.urlopen(req, timeout=15)
+         _tg_sent_today = today
++        try:
++            TG_SENT_PATH.write_text(today)
++        except Exception:
++            pass
+         log.info("Telegram alert sent")
+     except Exception as e:
+         log.warning("Telegram send failed: %s", e)
+diff --git a/master_automation.py b/master_automation.py
+index 2dcc1db8d..b7fc86b1f 100644
+--- a/master_automation.py
++++ b/master_automation.py
+@@ -1,5 +1,5 @@
+-
+ #!/usr/bin/env python3
++from dotenv import load_dotenv; load_dotenv()
+ """
+ PROTOCOL PULSE - MASTER AUTOMATION
+ ===================================
+@@ -30,6 +30,8 @@ import traceback
+ from datetime import datetime, timedelta
+ from threading import Event
+ from services.radar_automation import run_radar_cycle_safe
++from services.nostr_feed_worker import start_worker as start_nostr_worker
++from services.nostr_feed_worker import get_stats as get_nostr_feed_stats
+ 
+ # Setup logging
+ logging.basicConfig(
+@@ -397,6 +399,9 @@ class MasterAutomation:
+ 
+ 
+ def main():
++    # Start Nostr relay feed for free Bitcoin intelligence
++    start_nostr_worker()
++    
+     automation = MasterAutomation()
+     
+     try:
+diff --git a/services/x_automation_service.py b/services/x_automation_service.py
+index 0c6976a77..7851d429c 100644
+--- a/services/x_automation_service.py
++++ b/services/x_automation_service.py
+@@ -19,6 +19,16 @@ logger = logging.getLogger(__name__)
+ 
+ # TWEET KILL SWITCH - remove after deploy confirmed
+ import os
++
++# Nostr OG signal for original tweet content
++try:
++    from services.nostr_radar_bridge import generate_original_tweet_content, get_daily_spotlight
++    NOSTR_TWEETS_AVAILABLE = True
++except ImportError:
++    NOSTR_TWEETS_AVAILABLE = False
++    generate_original_tweet_content = lambda: None
++    get_daily_spotlight = lambda: None
++
+ _TWEETS_ENABLED = os.environ.get("ENABLE_TWEETS", "false").lower() == "true"
+ 
+ class XAutomationService:

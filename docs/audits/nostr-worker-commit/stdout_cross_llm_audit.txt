@@ -1,0 +1,62 @@
+start 11:10:43 ET
+laws section as the tool extracts it: 8447 chars
+keys found by name: {'GEMINI_API_KEY': False, 'OPENAI_API_KEY': True, 'XAI_API_KEY': True, 'XAI_AUDIT_API_KEY': False}
+GEMINI_MODEL: gemini-2.5-pro
+
+============================================================
+PROTOCOL PULSE CROSS-LLM AUDIT — NOSTR-WORKER-COMMIT
+Started: 2026-12-14 11:10:44
+============================================================
+
+✅ All API keys present
+
+── CYCLE 1: BUILDING AUDIT PACKAGE ────────────────────────────
+  [PACKAGE] Pulling code diff for combo-letterbox-quoteonly-v2...
+  [PACKAGE] Using explicit file list: ['docs/audits/nostr-worker-commit/CHANGE.diff', 'master_automation.py', 'services/x_automation_service.py', 'core/services/xai_gateway.py', 'tests/test_master_autopost_gate.py', 'services/nostr_feed_worker.py', 'services/nostr_radar_bridge.py']
+  Package written: 116,153 chars
+
+── CYCLE 1: FIRING 3 LLMs IN PARALLEL ─────────────────────────
+  [GEMINI] NOT RUN: no GEMINI_API_KEY in the process environment, ~/protocol_pulse/.env or video_pipeline_v3/.env (looked up by name through relay.get_key on 2026-12-14).
+2026-12-14 11:10:44,633 xai_gateway WARNING XAI_AUDIT_API_KEY not set; falling back to XAI_API_KEY for audit
+2026-12-14 11:11:00,643 httpx INFO HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+  [GPT-4o] done in 14s, finish=stop
+  [GROK] done in 20s via the live gateway, 3375 chars
+
+  Cycle 1 complete: ['gpt4o', 'grok'] succeeded, ['gemini'] failed
+
+── CYCLE 1: SYNTHESIZING CONSENSUS ─────────────────────────────
+  Consensus written
+
+── CYCLE 2: BUILDING CROSS-REVIEW PROMPT ───────────────────────
+── CYCLE 2: FIRING 3 LLMs WITH CROSS-VISIBILITY ────────────────
+  [GEMINI] NOT RUN: no GEMINI_API_KEY in the process environment, ~/protocol_pulse/.env or video_pipeline_v3/.env (looked up by name through relay.get_key on 2026-12-14).
+2026-12-14 11:11:04,965 xai_gateway WARNING XAI_AUDIT_API_KEY not set; falling back to XAI_API_KEY for audit
+2026-12-14 11:11:13,350 httpx INFO HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+  [GPT-4o] done in 8s, finish=stop
+  [GROK] done in 18s via the live gateway, 2796 chars
+
+  Cycle 2 complete: ['gpt4o', 'grok'] succeeded
+
+── CYCLE 2: FINAL CONSENSUS + WINNER ───────────────────────────
+
+============================================================
+AUDIT COMPLETE — NOSTR-WORKER-COMMIT
+============================================================
+
+Outputs at: /home/ultron/worktrees/nostr-worker-commit/docs/audits/nostr-worker-commit/
+  AUDIT_PACKAGE.md    — code package sent to LLMs
+  C1_*.md             — Cycle 1 individual outputs
+  C1_CONSENSUS.md     — Cycle 1 synthesis
+  C2_*.md             — Cycle 2 individual outputs
+  FINAL_CONSENSUS.md  — final action plan + second-pass prompt
+
+NEXT: Fire the second-pass Claude Code session using the prompt
+      in FINAL_CONSENSUS.md → '## SECOND PASS PROMPT' section
+
+============================================================
+
+[registry] AUDIT_REGISTRY.json updated for nostr-worker-commit
+USAGE: {"gpt4o": [{"model": "gpt-4o-2024-08-06", "seconds": 14.3, "prompt_tokens": 31252, "output_tokens": 1005, "finish_reason": "stop"}, {"model": "gpt-4o-2024-08-06", "seconds": 8.3, "prompt_tokens": 30733, "output_tokens": 692, "finish_reason": "stop"}], "grok": [{"model": "grok-3-latest", "seconds": 20.3, "gateway_est_usd_delta_shared_file": 0.10673, "gateway_requests_delta_shared_file": 1}, {"model": "grok-3-latest", "seconds": 18.1, "gateway_est_usd_delta_shared_file": 0.10228, "gateway_requests_delta_shared_file": 1}]}
+wall: 39s
+exit=0
+end 11:11:23 ET

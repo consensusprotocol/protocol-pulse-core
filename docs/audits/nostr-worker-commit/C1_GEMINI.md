@@ -1,0 +1,1 @@
+FAILED: NOT RUN: no GEMINI_API_KEY in the process environment, ~/protocol_pulse/.env or video_pipeline_v3/.env (looked up by name through relay.get_key on 2026-12-14).

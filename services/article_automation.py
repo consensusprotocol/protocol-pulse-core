@@ -14,9 +14,25 @@ Pipeline:
 import os
 import logging
 import random
+import re
 import requests
 import feedparser
 from services.story_dedup import is_topic_oversaturated_v2
+
+# Nostr OG signal intelligence (free, no X API budget)
+try:
+    from services.nostr_radar_bridge import get_article_priority_topic as get_nostr_topic, get_feed_status as get_nostr_status
+    from services.nostr_feed_worker import NOSTR_OG_LOOKBACK_HOURS  # the worker's REQ window, so both agree
+    NOSTR_BRIDGE_AVAILABLE = True
+except ImportError:
+    NOSTR_BRIDGE_AVAILABLE = False
+    get_nostr_topic = lambda: None
+    get_nostr_status = lambda: {}
+
+# A Nostr event id is 32 bytes as lowercase hex (NIP-01). Live relay events carry one;
+# demo signals and signal-DB rows carry an integer row id instead.
+_NOSTR_EVENT_ID = re.compile(r"[0-9a-f]{64}")
+
 from datetime import datetime, timedelta
 from typing import Dict, Optional, List
 from openai import OpenAI
@@ -146,27 +162,35 @@ def _detect_topic(title):
             scores[topic] = score
     return max(scores, key=scores.get) if scores else "general"
 
-def _is_topic_oversaturated(title, max_same=1, hours=24):
-    """Check if topic was covered in the last `hours`. Returns True to skip."""
-    try:
-        import models
-        from app import db
-        from datetime import datetime, timedelta
-        import logging
+def _is_topic_oversaturated(title, max_same=1, hours=24, store=None):
+    """Check if topic was covered in the last `hours`. Returns True to skip.
 
-        cutoff = datetime.utcnow() - timedelta(hours=hours)
-        recent = (
-            models.Article.query
-            .filter(models.Article.created_at >= cutoff)
-            .order_by(models.Article.created_at.desc())
-            .all()
-        )
+    store: services.article_store, to read the titles without the website app (the daemon); None reads
+    them through the website's models, which needs the website's app context.
+    """
+    try:
+        import logging
+        if store is None:
+            import models
+            from app import db
+            from datetime import datetime, timedelta
+
+            cutoff = datetime.utcnow() - timedelta(hours=hours)
+            recent = (
+                models.Article.query
+                .filter(models.Article.created_at >= cutoff)
+                .order_by(models.Article.created_at.desc())
+                .all()
+            )
+            titles = [a.title for a in recent]
+        else:
+            titles = store.titles_since(hours)
 
         new_topic = _detect_topic(title)
         if new_topic == "general":
             return False
 
-        count = sum(1 for a in recent if _detect_topic(a.title) == new_topic)
+        count = sum(1 for t in titles if _detect_topic(t) == new_topic)
         if count >= max_same:
             logging.getLogger("article_automation").info(
                 f"TOPIC DIVERSITY: Skipping '{title[:80]}' -- topic '{new_topic}' "
@@ -184,32 +208,39 @@ def _is_topic_oversaturated(title, max_same=1, hours=24):
 # ============================================================
 # HEADLINE DIVERSITY — no more than 30% starting with "Bitcoin"
 # ============================================================
-def _check_headline_diversity(hours=72):
+def _check_headline_diversity(hours=72, store=None):
     """Check if recent headlines are too 'Bitcoin'-heavy.
     Returns dict with ratio info and whether a new 'Bitcoin'-starting headline is allowed.
+
+    store: services.article_store, to read the titles without the website app (the daemon); None reads
+    them through the website's models, which needs the website's app context.
     """
     try:
-        import models
-        from app import db
-        cutoff = datetime.utcnow() - timedelta(hours=hours)
-        recent = (
-            models.Article.query
-            .filter(models.Article.created_at >= cutoff)
-            .order_by(models.Article.created_at.desc())
-            .all()
-        )
-        if len(recent) < 3:
-            return {"allowed": True, "ratio": 0, "total": len(recent), "bitcoin_starts": 0}
+        if store is None:
+            import models
+            from app import db
+            cutoff = datetime.utcnow() - timedelta(hours=hours)
+            recent = (
+                models.Article.query
+                .filter(models.Article.created_at >= cutoff)
+                .order_by(models.Article.created_at.desc())
+                .all()
+            )
+            titles = [a.title for a in recent]
+        else:
+            titles = store.titles_since(hours)
+        if len(titles) < 3:
+            return {"allowed": True, "ratio": 0, "total": len(titles), "bitcoin_starts": 0}
 
-        bitcoin_starts = sum(1 for a in recent if a.title.strip().lower().startswith("bitcoin"))
-        ratio = bitcoin_starts / len(recent)
+        bitcoin_starts = sum(1 for t in titles if t.strip().lower().startswith("bitcoin"))
+        ratio = bitcoin_starts / len(titles)
         allowed = ratio < 0.30
         if not allowed:
             logger.info(
-                f"HEADLINE DIVERSITY: {bitcoin_starts}/{len(recent)} ({ratio:.0%}) start with 'Bitcoin' "
+                f"HEADLINE DIVERSITY: {bitcoin_starts}/{len(titles)} ({ratio:.0%}) start with 'Bitcoin' "
                 f"— blocking new 'Bitcoin'-starting headlines"
             )
-        return {"allowed": allowed, "ratio": ratio, "total": len(recent), "bitcoin_starts": bitcoin_starts}
+        return {"allowed": allowed, "ratio": ratio, "total": len(titles), "bitcoin_starts": bitcoin_starts}
     except Exception as e:
         logger.warning(f"Headline diversity check failed: {e}")
         return {"allowed": True, "ratio": 0, "total": 0, "bitcoin_starts": 0}
@@ -240,11 +271,19 @@ Original: {title}"""
 
 
 class RealNewsArticleGenerator:
-    def __init__(self):
+    def __init__(self, store=None):
+        """store: services.article_store, to read the articles table without the website app (the daemon);
+        None reads it through the website's models, which needs the website's app context."""
         _key = os.getenv("OPENAI_API_KEY")
         self.openai = OpenAI(api_key=_key) if _key and OpenAI else None
+        self.store = store
         self.used_urls = set()  # Track used sources to avoid duplicates
-        self._load_used_urls()
+        if store is None:
+            self._load_used_urls()
+        else:
+            # No except: without the used URLs, a used source would be drafted and reviewed again.
+            self.used_urls = store.used_source_urls(days=7)
+            logger.info(f"Loaded {len(self.used_urls)} used source URLs")
 
 
 
@@ -374,8 +413,59 @@ class RealNewsArticleGenerator:
 
         return articles
 
-    def select_best_source(self) -> Optional[Dict]:
-        """Select the best source for the next article"""
+    def _nostr_og_source(self) -> Optional[Dict]:
+        """The bridge's top Nostr OG signal as an article source, or None.
+
+        get_article_priority_topic() returns {"topic", "source_signal", "reasoning", "priority"};
+        source_signal holds the get_hot_nostr_signals() fields (id, content, author_id,
+        author_name, author_tier, score). Only a signal with a real Nostr event id is used:
+        the article cites its URL, and demo signals or signal-DB rows have no event to cite.
+        """
+        topic = get_nostr_topic(min_score=40.0, hours=NOSTR_OG_LOOKBACK_HOURS)
+        if not topic:
+            return None
+        sig = topic.get('source_signal') or {}
+        event_id = str(sig.get('id') or '')
+        og_name = sig.get('author_name') or 'unknown'
+        if not _NOSTR_EVENT_ID.fullmatch(event_id):
+            logger.warning(f"[NOSTR] Skipping signal from {og_name}: id '{event_id[:16]}' is not a Nostr event id (demo or DB row), nothing to cite")
+            return None
+        url = f"https://primal.net/e/{event_id}"
+        if url in self.used_urls:
+            logger.info(f"[NOSTR] Skipping already-used signal: {url}")
+            return None
+        title = topic.get('topic', '')
+        logger.info(f"[NOSTR] Found OG signal from {og_name}: {title[:50]}...")
+        return {
+            'type': 'nostr_og_signal',
+            'title': title,
+            'url': url,
+            'summary': (sig.get('content') or '')[:300],
+            'source': f"Nostr OG: {og_name}",
+            'pubkey': sig.get('author_id', ''),
+            'score': sig.get('score', 0),
+            'tier': sig.get('author_tier', 3),
+            'priority': 0,
+        }
+
+    def select_best_source(self, nostr_only: bool = False) -> Optional[Dict]:
+        """Select the best source for the next article.
+
+        nostr_only: the top Nostr OG signal or None; never an RSS or Reddit source.
+        """
+
+        # PRIORITY 0: Check Nostr OG signals first
+        if NOSTR_BRIDGE_AVAILABLE:
+            try:
+                source = self._nostr_og_source()
+                if source:
+                    logger.info(f"Selected source: {source['title'][:50]}... from {source['source']}")
+                    return source
+            except Exception as e:
+                logger.warning(f"[NOSTR] Bridge error: {e}")
+
+        if nostr_only:
+            return None
 
         # Gather all sources
         sources = []
@@ -433,7 +523,7 @@ class RealNewsArticleGenerator:
             return None
 
         # Check headline diversity and build constraint if needed
-        diversity = _check_headline_diversity(hours=72)
+        diversity = _check_headline_diversity(hours=72, store=self.store)
         headline_constraint = ""
         if not diversity["allowed"]:
             headline_constraint = f"""
@@ -692,8 +782,13 @@ Clean HTML only. No markdown. No backticks. No code fences.
 
 def run_article_generation_cycle() -> Dict:
     """
-    Main entry point for article generation.
-    Fetches real news, generates article, reviews with Grok.
+    The daemon's article cycle (master_automation.py): one article from the top Nostr OG signal not
+    used yet, or none. Generates it, reviews it with Grok, saves it.
+
+    The daemon runs from the repo root, where the website app does not load (services/article_store.py
+    says why), so this cycle reads and writes the articles table through services.article_store. RSS and
+    Reddit articles come from the website's own cycle (core/services/automation.py), which saves them
+    through the website's models; this cycle does not draft them.
     """
     result = {
         "success": False,
@@ -705,19 +800,22 @@ def run_article_generation_cycle() -> Dict:
     }
 
     try:
-        generator = RealNewsArticleGenerator()
+        # Imported here, not at the top: the website imports this module from core/, where
+        # services.article_store does not resolve, and never runs this cycle.
+        from services import article_store
+        generator = RealNewsArticleGenerator(store=article_store)
 
-        # 1. Select best source
-        source = generator.select_best_source()
+        # 1. Select the source: the top Nostr OG signal, no paid call before it
+        source = generator.select_best_source(nostr_only=True)
         if not source:
-            result["error"] = "No fresh sources available"
+            result["error"] = "No unused Nostr OG signal"
             return result
 
         # EARLY DEDUP: Check before wasting generation resources
         source_title = source.get('title', '')
         if source_title:
             # V5 dedup: GPT-4o-mini semantic + keyword count + category rotation
-            if is_topic_oversaturated_v2(source_title, max_same=1, hours=24):
+            if is_topic_oversaturated_v2(source_title, max_same=1, hours=24, store=article_store):
                 logger.info(f"EARLY SKIP: Dedup blocked: {source_title[:80]}")
                 return {
                     'success': False, 'skipped': True,
@@ -779,7 +877,7 @@ def run_article_generation_cycle() -> Dict:
             }
 
         # 4b. Headline diversity gate — rewrite if over 30% "Bitcoin" starts
-        diversity = _check_headline_diversity(hours=72)
+        diversity = _check_headline_diversity(hours=72, store=article_store)
         if not diversity["allowed"] and final_title.strip().lower().startswith("bitcoin"):
             final_title = _rewrite_headline_without_bitcoin(generator.openai, final_title)
             logger.info(f"  DIVERSITY REWRITE applied: '{article_data['title']}' -> '{final_title}'")
@@ -787,7 +885,7 @@ def run_article_generation_cycle() -> Dict:
         # 5. POST-GENERATION DEDUP: check the final title too
         try:
             from services.story_dedup import is_semantic_duplicate
-            if is_semantic_duplicate(final_title, hours=48):
+            if is_semantic_duplicate(final_title, hours=48, store=article_store):
                 logger.info(f"POST-GEN SKIP: final title is semantic duplicate: {final_title[:80]}")
                 return {
                     'success': False, 'skipped': True,
@@ -797,60 +895,58 @@ def run_article_generation_cycle() -> Dict:
         except Exception as e:
             logger.warning(f"Post-gen dedup check failed (proceeding): {e}")
 
-        # 6. Save to database
-        from app import app, db
-        from models import Article
+        # 6. HARD GATE: 48h topic cooldown, before the paid header image
+        if final_title and _is_topic_oversaturated(final_title, max_same=2, hours=48, store=article_store):
+            logger.info('Skipping article due to 48h topic cooldown: ' + repr(final_title[:120]))
+            return {'success': False, 'skipped': True, 'reason': 'topic_oversaturated', 'title': final_title}
+
+        # 7. Header image — Grok→Pexels→DALL-E→branded-fallback chain (guarded; image_service.py)
         from services.image_service import ImageGenerationService
 
-        with app.app_context():
-            # Generate header image — Pexels→Grok→OpenAI→branded-fallback chain (guarded)
-            header_image = None
-            file_phash = None
-            try:
-                img_service = ImageGenerationService()
-                header_image, file_phash = img_service.generate_article_header_image_with_phash(
-                    title=final_title,
-                    category=article_data.get('category', 'Bitcoin')
-                )
-                if header_image:
-                    logger.info(f"Header image generated: {header_image} phash={file_phash}")
-                else:
-                    logger.warning("Image service returned None — article will show branded fallback")
-            except Exception as e:
-                logger.error(f"Image generation failed entirely: {e}")
-                header_image = None
-
-            # HARD GATE: 24h topic cooldown
-            if final_title and _is_topic_oversaturated(final_title, max_same=2, hours=48):
-                logger.info('Skipping article due to 48h topic cooldown: ' + repr(final_title[:120]))
-                return {'success': False, 'skipped': True, 'reason': 'topic_oversaturated', 'title': final_title}
-
-            article = Article(
+        header_image = None
+        file_phash = None
+        try:
+            img_service = ImageGenerationService()
+            header_image, file_phash = img_service.generate_article_header_image_with_phash(
                 title=final_title,
-                content=article_data['content'],
-                summary=article_data['summary'],
-                author="Protocol Pulse",
-                category="Bitcoin",
-                source_url=article_data['source_url'],
-                source_type=article_data['source_type'],
-                published=should_publish,
-                published_at=datetime.utcnow() if should_publish else None,
-                cover_image_url=header_image,
-                header_image_url=header_image,
-                image_phash=file_phash,
+                category=article_data.get('category', 'Bitcoin')
             )
+            if header_image:
+                logger.info(f"Header image generated: {header_image} phash={file_phash}")
+            else:
+                logger.warning("Image service returned None — article will show branded fallback")
+        except Exception as e:
+            logger.error(f"Image generation failed entirely: {e}")
+            header_image = None
 
-            db.session.add(article)
-            db.session.commit()
+        # 8. Save to database
+        article_id = article_store.save_article(
+            title=final_title,
+            content=article_data['content'],
+            summary=article_data['summary'],
+            source_url=article_data['source_url'],
+            source_type=article_data['source_type'],
+            published=should_publish,
+            image_url=header_image,
+            image_phash=file_phash,
+        )
+        if article_id is None:
+            logger.info(f"Not saved: an article with source_url {article_data['source_url']} already exists")
+            return {'success': False, 'skipped': True, 'reason': 'source_url_already_saved', 'title': final_title}
 
-            result["article_id"] = article.id
-            result["published"] = should_publish
-            result["success"] = True
+        result["article_id"] = article_id
+        result["published"] = should_publish
+        result["success"] = True
 
-            logger.info(f"Article saved: id={article.id}, published={should_publish}, grok_score={grok_score}")
+        logger.info(f"Article saved: id={article_id}, published={should_publish}, grok_score={grok_score}")
 
-            if review.get('revised_title'):
-                logger.info(f"  REVISED TITLE: {review['revised_title']}")
+        # Mark URL as used so it won't be selected again this session
+        if article_data.get('source_url'):
+            generator.used_urls.add(article_data['source_url'])
+            logger.info(f"Marked URL as used: {article_data['source_url'][:60]}...")
+
+        if review.get('revised_title'):
+            logger.info(f"  REVISED TITLE: {review['revised_title']}")
 
         return result
 

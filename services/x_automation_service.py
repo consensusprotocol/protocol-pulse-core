@@ -19,6 +19,21 @@ logger = logging.getLogger(__name__)
 
 # TWEET KILL SWITCH - remove after deploy confirmed
 import os
+
+# Nostr OG signal for original tweet content
+try:
+    from services.nostr_radar_bridge import generate_original_tweet_content, get_daily_spotlight
+    NOSTR_TWEETS_AVAILABLE = True
+except ImportError:
+    NOSTR_TWEETS_AVAILABLE = False
+
+    # Same call shapes as services/nostr_radar_bridge.py: "nothing to offer", never a TypeError.
+    def generate_original_tweet_content():
+        return None
+
+    def get_daily_spotlight(hours: int = 24, min_score: float = 55.0, limit: int = 5):
+        return []
+
 _TWEETS_ENABLED = os.environ.get("ENABLE_TWEETS", "false").lower() == "true"
 
 class XAutomationService:

@@ -37,9 +37,16 @@ _STOPWORDS = frozenset({
 })
 
 
-def _get_recent_headlines(hours=48, limit=50):
-    """Fetch recent article titles from DB (48h window, 50 titles by default)."""
+def _get_recent_headlines(hours=48, limit=50, store=None):
+    """Fetch recent article titles from DB (48h window, 50 titles by default).
+
+    store: services.article_store, to read the titles without the website app (the daemon's article
+    cycle passes it); None reads them through the website's models, which needs the website's app context.
+    Every function below takes the same `store` and hands it down.
+    """
     try:
+        if store is not None:
+            return [t for t in store.titles_since(hours, limit=limit) if t]
         import models
         from app import db
         cutoff = datetime.utcnow() - timedelta(hours=hours)
@@ -70,10 +77,10 @@ def _detect_category(title):
 # ----------------------------------------------------------------
 # Layer 1: GPT-4o-mini semantic check
 # ----------------------------------------------------------------
-def is_same_story_gpt(candidate_title, recent_headlines=None, hours=48):
+def is_same_story_gpt(candidate_title, recent_headlines=None, hours=48, store=None):
     """Use GPT-4o-mini to check if candidate covers the same event as any recent headline."""
     if recent_headlines is None:
-        recent_headlines = _get_recent_headlines(hours=hours, limit=50)
+        recent_headlines = _get_recent_headlines(hours=hours, limit=50, store=store)
     if not recent_headlines:
         return False
     try:
@@ -124,15 +131,19 @@ is_semantic_duplicate = is_same_story_gpt
 # ----------------------------------------------------------------
 # Layer 2: Category rotation
 # ----------------------------------------------------------------
-def enforce_category_rotation(candidate_title, max_same=2, lookback=8):
+def enforce_category_rotation(candidate_title, max_same=2, lookback=8, store=None):
     """Block if the same category already has max_same articles in recent lookback."""
     try:
-        import models
-        recent = models.Article.query.order_by(models.Article.created_at.desc()).limit(lookback).all()
+        if store is not None:
+            recent_titles = store.latest_titles(lookback)
+        else:
+            import models
+            recent = models.Article.query.order_by(models.Article.created_at.desc()).limit(lookback).all()
+            recent_titles = [a.title for a in recent]
         candidate_cat = _detect_category(candidate_title)
         if candidate_cat == "general":
             return False
-        same_count = sum(1 for a in recent if _detect_category(a.title) == candidate_cat)
+        same_count = sum(1 for t in recent_titles if _detect_category(t) == candidate_cat)
         if same_count >= max_same:
             logger.info(
                 f"CATEGORY ROTATION: Skipping '{candidate_title[:60]}' — "
@@ -148,9 +159,9 @@ def enforce_category_rotation(candidate_title, max_same=2, lookback=8):
 # ----------------------------------------------------------------
 # Layer 3: Fast keyword overlap count
 # ----------------------------------------------------------------
-def count_similar_titles(proposed_title, hours=24):
+def count_similar_titles(proposed_title, hours=24, store=None):
     """Quick count of recent titles sharing 3+ content words with proposed title."""
-    recent = _get_recent_headlines(hours=hours, limit=100)
+    recent = _get_recent_headlines(hours=hours, limit=100, store=store)
     if not recent:
         return 0
 
@@ -166,19 +177,19 @@ def count_similar_titles(proposed_title, hours=24):
 # ----------------------------------------------------------------
 # Main entry point
 # ----------------------------------------------------------------
-def is_topic_oversaturated_v2(title, max_same=1, hours=24):
+def is_topic_oversaturated_v2(title, max_same=1, hours=24, store=None):
     """Combined dedup: keyword count + GPT semantic + category rotation."""
     # Fast pre-check: if 3+ similar titles already, very likely duplicate
-    similar = count_similar_titles(title, hours=hours)
+    similar = count_similar_titles(title, hours=hours, store=store)
     if similar >= 3:
         logger.info(
             f"KEYWORD DEDUP: Blocking '{title[:60]}' — {similar} similar titles in {hours}h"
         )
         return True
     # GPT semantic check (wider window)
-    if is_same_story_gpt(title, hours=48):
+    if is_same_story_gpt(title, hours=48, store=store):
         return True
     # Category rotation
-    if enforce_category_rotation(title, max_same=2, lookback=8):
+    if enforce_category_rotation(title, max_same=2, lookback=8, store=store):
         return True
     return False

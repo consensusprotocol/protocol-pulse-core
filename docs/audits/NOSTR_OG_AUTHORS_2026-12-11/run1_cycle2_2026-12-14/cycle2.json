@@ -1,0 +1,84 @@
+{
+ "findings": [
+  {
+   "ref": "qwen27b:F1",
+   "severity": "low",
+   "file": "services/nostr_feed_worker.py",
+   "line": 382,
+   "issue": "get_stats reads _relay_status without holding _lock, while relay threads mutate it under _lock. In CPython this is benign (no keys are removed, inner-dict field writes are atomic under the GIL), but it is a data race that could yield a torn connected_count on a non-CPython interpreter or if the dict structure changes.",
+   "evidence": "connected_count = sum(\n        1 for s in _relay_status.values() if s.get(\"connected\")\n    )",
+   "fix": "Move the _relay_status read inside the existing with _lock block, or take a shallow copy of the relevant fields under the lock."
+  },
+  {
+   "ref": "qwen27b:F2",
+   "severity": "low",
+   "file": "services/nostr_nip05_resolver.py",
+   "line": 161,
+   "issue": "resolve_nip05 can raise OSError (disk full, permission denied, etc.) from _save_cache, violating its Optional[str] return contract. The caller (key-selection tooling) would get an unhandled exception instead of None.",
+   "evidence": "cache[key] = entry\n    _save_cache(cache)\n    return pubkey",
+   "fix": "Wrap _save_cache in a try/except OSError, log a warning, and still return pubkey (the lookup succeeded; only the cache write failed)."
+  },
+  {
+   "ref": "qwen27b:F3",
+   "severity": "low",
+   "file": "services/nostr_signal_service.py",
+   "line": 572,
+   "issue": "Dead comparison: og.get(\"npub\") is a bech32 string (or absent) while pubkey is a 64-char hex string, so the second branch can never be True. It adds confusion about what the matching key is.",
+   "evidence": "if og.get(\"pubkey\") == pubkey or og.get(\"npub\") == pubkey:",
+   "fix": "Remove the og.get(\"npub\") == pubkey clause; the hex pubkey match is the only valid comparison."
+  }
+ ],
+ "votes": {
+  "qwen27b:F1": {
+   "agree": [],
+   "disagree": [
+    "qwen27b",
+    "gemma"
+   ]
+  },
+  "qwen27b:F2": {
+   "agree": [],
+   "disagree": [
+    "qwen27b",
+    "gemma"
+   ]
+  },
+  "qwen27b:F3": {
+   "agree": [],
+   "disagree": [
+    "qwen27b",
+    "gemma"
+   ]
+  }
+ },
+ "missed": [
+  {
+   "by": "qwen27b",
+   "severity": "low",
+   "file": "services/nostr_signal_service.py",
+   "line": 608,
+   "issue": "og_id is set to the raw hex pubkey instead of the roster entry's id field, so nostr_radar_bridge's is_top_og check (line 55: sig.get(\"og_id\",\"\") in TOP_OGS) is always False for live signals. TOP_OGS contains roster ids like \"lopp\",\"odell\", not 64-char hex strings.",
+   "evidence": "\"og_id\": pubkey,  # line 608 \u2014 should be og_match[\"id\"] if og_match else pubkey. In the DB schema (line 143) and ingest_from_relay (line 530), og_id is the roster id. TOP_OGS = {\"saylor\",\"lopp\",\"odell\",...} are ids, not pubkeys.",
+   "fix": "Change line 608 to: \"og_id\": og_match[\"id\"] if og_match else pubkey. Practical impact is minimal: the only TOP_OGS entry with a pubkey that could score as SIGNAL rather than ALPHA is Odell (tier 2); tier-1 keyed OGs (Lopp, Lyalden, Jeff Booth) always score \u226580 \u2192 ALPHA and are caught by the first branch of get_article_priority_topic regardless."
+  }
+ ],
+ "seats": [
+  {
+   "name": "qwen27b",
+   "model": "qwen/qwen3.8-27b",
+   "status": 200,
+   "latency_s": 166.3,
+   "cost": 0.0053736,
+   "parse_ok": true
+  },
+  {
+   "name": "gemma",
+   "model": "google/gemma-4-31b-it",
+   "status": 200,
+   "latency_s": 255.2,
+   "cost": 0.00431955,
+   "parse_ok": true
+  }
+ ],
+ "total_cost": 0.009693150000000001
+}

@@ -1,0 +1,135 @@
+{
+  "claimed": {
+    "jack": {
+      "claimed": "jack@primal.net",
+      "resolves_to": "82341f882b6eabcd2ba7f1ef90aad961cf074af15b9ef44a09f9d2a8fbfbe6a2",
+      "same_key": true
+    },
+    "odell": {
+      "claimed": "odell@primal.net",
+      "resolves_to": "04c915daefee38317fa734444acee390a8269fe5810b2241e5e6dd343dfbecc9",
+      "same_key": true
+    }
+  },
+  "per_relay": {
+    "wss://relay.damus.io": {
+      "valid": 44,
+      "invalid": 0,
+      "all_eose": true
+    },
+    "wss://nos.lol": {
+      "valid": 0,
+      "invalid": 0,
+      "all_eose": false
+    },
+    "wss://purplepag.es": {
+      "valid": 12,
+      "invalid": 0,
+      "all_eose": true
+    },
+    "wss://relay.snort.social": {
+      "valid": 19,
+      "invalid": 0,
+      "all_eose": true
+    },
+    "wss://relay.primal.net": {
+      "valid": 48,
+      "invalid": 0,
+      "all_eose": true
+    }
+  },
+  "keys": {
+    "lopp": {
+      "kind0_nip05": "lopp@lopp.net",
+      "kind0_name": "Jameson Lopp",
+      "followed_by": [
+        "jack",
+        "odell"
+      ],
+      "notes_7d": 10,
+      "top_level_7d": 6,
+      "top_level_ages_h": [
+        48.6,
+        48.8,
+        59.6,
+        80.6,
+        106.2,
+        151.0
+      ]
+    },
+    "lyalden": {
+      "kind0_nip05": "lyn@primal.net",
+      "kind0_name": "Lyn Alden",
+      "followed_by": [
+        "jack",
+        "jeffbooth",
+        "lopp",
+        "odell"
+      ],
+      "notes_7d": 0,
+      "top_level_7d": 0,
+      "top_level_ages_h": []
+    },
+    "jeffbooth": {
+      "kind0_nip05": "jeffbooth@nostrverified.com",
+      "kind0_name": "Jeff Booth",
+      "followed_by": [
+        "jack",
+        "odell"
+      ],
+      "notes_7d": 26,
+      "top_level_7d": 2,
+      "top_level_ages_h": [
+        13.5,
+        164.8
+      ]
+    },
+    "jack": {
+      "kind0_nip05": "jack@primal.net",
+      "kind0_name": "jack",
+      "followed_by": [
+        "jeffbooth",
+        "lopp",
+        "odell"
+      ],
+      "notes_7d": 0,
+      "top_level_7d": 0,
+      "top_level_ages_h": []
+    },
+    "odell": {
+      "kind0_nip05": "odell@primal.net",
+      "kind0_name": "ODELL",
+      "followed_by": [
+        "jack",
+        "jeffbooth",
+        "lopp"
+      ],
+      "notes_7d": 0,
+      "top_level_7d": 0,
+      "top_level_ages_h": []
+    },
+    "lawrencele": {
+      "kind0_nip05": "",
+      "kind0_name": "",
+      "followed_by": [],
+      "notes_7d": 0,
+      "top_level_7d": 0,
+      "top_level_ages_h": []
+    },
+    "nwoodfine": {
+      "kind0_nip05": "natalie@primal.net",
+      "kind0_name": "nat brunell",
+      "followed_by": [
+        "jack",
+        "jeffbooth",
+        "odell"
+      ],
+      "notes_7d": 2,
+      "top_level_7d": 2,
+      "top_level_ages_h": [
+        26.2,
+        100.2
+      ]
+    }
+  }
+}

@@ -1,4 +1,3 @@
-
 #!/usr/bin/env python3
 """
 PROTOCOL PULSE - MASTER AUTOMATION
@@ -18,8 +17,10 @@ Environment variables:
     ENABLE_ARTICLE_AUTOMATION_15M=true  (required)
     ENABLE_AUTO_PUBLISH=true            (required)
     AUTOPOST_X=true                     (optional)
+    ENABLE_TWEETS=true                  (tweet kill switch: no X auto-post unless it is "true" too)
     ENABLE_X_ENGAGE=true                (optional)
 """
+from dotenv import load_dotenv; load_dotenv()  # below the docstring: above it, __doc__ would be None
 
 import os
 import json
@@ -30,6 +31,8 @@ import traceback
 from datetime import datetime, timedelta
 from threading import Event
 from services.radar_automation import run_radar_cycle_safe
+from services.nostr_feed_worker import start_worker as start_nostr_worker
+from services.nostr_feed_worker import get_stats as get_nostr_feed_stats
 
 # Setup logging
 logging.basicConfig(
@@ -44,6 +47,20 @@ logger = logging.getLogger("MasterAutomation")
 
 # Ensure directories
 os.makedirs("logs", exist_ok=True)
+
+
+def _x_autopost_allowed() -> bool:
+    """True only when AUTOPOST_X and ENABLE_TWEETS are both "true".
+
+    AUTOPOST_X arms the daemon's two X posts: post_to_x after a published article, and the Pulse hook post.
+    ENABLE_TWEETS is the tweet kill switch (services/x_automation_service.py, _TWEETS_ENABLED, off unless "true"),
+    but x_automation_service.post_tweet and XService.post_tweet do not check it, so the daemon checks it here.
+    load_dotenv() above gives the daemon AUTOPOST_X=true from .env; the owner ordered no auto-posting to X on
+    2026-11-16, and ENABLE_TWEETS is how that order is lifted.
+    """
+    return (os.environ.get("AUTOPOST_X", "").lower() == "true"
+            and os.environ.get("ENABLE_TWEETS", "false").lower() == "true")
+
 
 class MasterAutomation:
     """
@@ -96,8 +113,8 @@ class MasterAutomation:
             if result.get("published"):
                 self.stats["articles_published"] += 1
                 
-                # Post to X if enabled
-                if os.environ.get("AUTOPOST_X", "").lower() == "true":
+                # Post to X if enabled (AUTOPOST_X and the ENABLE_TWEETS kill switch)
+                if _x_autopost_allowed():
                     self.post_to_x(result.get("article_id"))
             
             return result
@@ -158,7 +175,7 @@ class MasterAutomation:
                 
                 # Post top X hook if we have one
                 x_posts = result.get("x_posts", [])
-                if x_posts and os.environ.get("AUTOPOST_X", "").lower() == "true":
+                if x_posts and _x_autopost_allowed():
                     try:
                         from services.x_service import XService
                         
@@ -261,7 +278,7 @@ class MasterAutomation:
 
     def post_to_x(self, article_id: int = None):
         """Post article to X."""
-        if os.environ.get("AUTOPOST_X", "").lower() != "true":
+        if not _x_autopost_allowed():
             return None
         
         try:
@@ -338,7 +355,12 @@ class MasterAutomation:
         logger.info(f"Article interval: {self.article_interval // 60} min")
         logger.info(f"Sentiment interval: {self.sentiment_interval // 60} min")
         logger.info(f"X engage enabled: {os.environ.get('ENABLE_X_ENGAGE', 'false')}")
-        logger.info(f"X autopost enabled: {os.environ.get('AUTOPOST_X', 'false')}")
+        logger.info(
+            "X autopost enabled: %s (AUTOPOST_X is true: %s; ENABLE_TWEETS kill switch lifted: %s)",
+            _x_autopost_allowed(),
+            os.environ.get("AUTOPOST_X", "").lower() == "true",
+            os.environ.get("ENABLE_TWEETS", "false").lower() == "true",
+        )
         logger.info("=" * 60)
         
         cycle = 0
@@ -397,6 +419,9 @@ class MasterAutomation:
 
 
 def main():
+    # Start Nostr relay feed for free Bitcoin intelligence
+    start_nostr_worker()
+    
     automation = MasterAutomation()
     
     try:

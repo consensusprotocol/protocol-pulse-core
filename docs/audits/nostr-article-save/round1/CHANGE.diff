@@ -1,0 +1,1032 @@
+diff --git a/services/article_automation.py b/services/article_automation.py
+index df1cd824f..fe2ecc532 100644
+--- a/services/article_automation.py
++++ b/services/article_automation.py
+@@ -162,27 +162,35 @@ def _detect_topic(title):
+             scores[topic] = score
+     return max(scores, key=scores.get) if scores else "general"
+ 
+-def _is_topic_oversaturated(title, max_same=1, hours=24):
+-    """Check if topic was covered in the last `hours`. Returns True to skip."""
++def _is_topic_oversaturated(title, max_same=1, hours=24, store=None):
++    """Check if topic was covered in the last `hours`. Returns True to skip.
++
++    store: services.article_store, to read the titles without the website app (the daemon); None reads
++    them through the website's models, which needs the website's app context.
++    """
+     try:
+-        import models
+-        from app import db
+-        from datetime import datetime, timedelta
+         import logging
+-
+-        cutoff = datetime.utcnow() - timedelta(hours=hours)
+-        recent = (
+-            models.Article.query
+-            .filter(models.Article.created_at >= cutoff)
+-            .order_by(models.Article.created_at.desc())
+-            .all()
+-        )
++        if store is None:
++            import models
++            from app import db
++            from datetime import datetime, timedelta
++
++            cutoff = datetime.utcnow() - timedelta(hours=hours)
++            recent = (
++                models.Article.query
++                .filter(models.Article.created_at >= cutoff)
++                .order_by(models.Article.created_at.desc())
++                .all()
++            )
++            titles = [a.title for a in recent]
++        else:
++            titles = store.titles_since(hours)
+ 
+         new_topic = _detect_topic(title)
+         if new_topic == "general":
+             return False
+ 
+-        count = sum(1 for a in recent if _detect_topic(a.title) == new_topic)
++        count = sum(1 for t in titles if _detect_topic(t) == new_topic)
+         if count >= max_same:
+             logging.getLogger("article_automation").info(
+                 f"TOPIC DIVERSITY: Skipping '{title[:80]}' -- topic '{new_topic}' "
+@@ -200,32 +208,39 @@ def _is_topic_oversaturated(title, max_same=1, hours=24):
+ # ============================================================
+ # HEADLINE DIVERSITY — no more than 30% starting with "Bitcoin"
+ # ============================================================
+-def _check_headline_diversity(hours=72):
++def _check_headline_diversity(hours=72, store=None):
+     """Check if recent headlines are too 'Bitcoin'-heavy.
+     Returns dict with ratio info and whether a new 'Bitcoin'-starting headline is allowed.
++
++    store: services.article_store, to read the titles without the website app (the daemon); None reads
++    them through the website's models, which needs the website's app context.
+     """
+     try:
+-        import models
+-        from app import db
+-        cutoff = datetime.utcnow() - timedelta(hours=hours)
+-        recent = (
+-            models.Article.query
+-            .filter(models.Article.created_at >= cutoff)
+-            .order_by(models.Article.created_at.desc())
+-            .all()
+-        )
+-        if len(recent) < 3:
+-            return {"allowed": True, "ratio": 0, "total": len(recent), "bitcoin_starts": 0}
++        if store is None:
++            import models
++            from app import db
++            cutoff = datetime.utcnow() - timedelta(hours=hours)
++            recent = (
++                models.Article.query
++                .filter(models.Article.created_at >= cutoff)
++                .order_by(models.Article.created_at.desc())
++                .all()
++            )
++            titles = [a.title for a in recent]
++        else:
++            titles = store.titles_since(hours)
++        if len(titles) < 3:
++            return {"allowed": True, "ratio": 0, "total": len(titles), "bitcoin_starts": 0}
+ 
+-        bitcoin_starts = sum(1 for a in recent if a.title.strip().lower().startswith("bitcoin"))
+-        ratio = bitcoin_starts / len(recent)
++        bitcoin_starts = sum(1 for t in titles if t.strip().lower().startswith("bitcoin"))
++        ratio = bitcoin_starts / len(titles)
+         allowed = ratio < 0.30
+         if not allowed:
+             logger.info(
+-                f"HEADLINE DIVERSITY: {bitcoin_starts}/{len(recent)} ({ratio:.0%}) start with 'Bitcoin' "
++                f"HEADLINE DIVERSITY: {bitcoin_starts}/{len(titles)} ({ratio:.0%}) start with 'Bitcoin' "
+                 f"— blocking new 'Bitcoin'-starting headlines"
+             )
+-        return {"allowed": allowed, "ratio": ratio, "total": len(recent), "bitcoin_starts": bitcoin_starts}
++        return {"allowed": allowed, "ratio": ratio, "total": len(titles), "bitcoin_starts": bitcoin_starts}
+     except Exception as e:
+         logger.warning(f"Headline diversity check failed: {e}")
+         return {"allowed": True, "ratio": 0, "total": 0, "bitcoin_starts": 0}
+@@ -256,11 +271,19 @@ Original: {title}"""
+ 
+ 
+ class RealNewsArticleGenerator:
+-    def __init__(self):
++    def __init__(self, store=None):
++        """store: services.article_store, to read the articles table without the website app (the daemon);
++        None reads it through the website's models, which needs the website's app context."""
+         _key = os.getenv("OPENAI_API_KEY")
+         self.openai = OpenAI(api_key=_key) if _key and OpenAI else None
++        self.store = store
+         self.used_urls = set()  # Track used sources to avoid duplicates
+-        self._load_used_urls()
++        if store is None:
++            self._load_used_urls()
++        else:
++            # No except: without the used URLs, a used source would be drafted and reviewed again.
++            self.used_urls = store.used_source_urls(days=7)
++            logger.info(f"Loaded {len(self.used_urls)} used source URLs")
+ 
+ 
+ 
+@@ -425,9 +448,12 @@ class RealNewsArticleGenerator:
+             'priority': 0,
+         }
+ 
+-    def select_best_source(self) -> Optional[Dict]:
+-        """Select the best source for the next article"""
+-        
++    def select_best_source(self, nostr_only: bool = False) -> Optional[Dict]:
++        """Select the best source for the next article.
++
++        nostr_only: the top Nostr OG signal or None; never an RSS or Reddit source.
++        """
++
+         # PRIORITY 0: Check Nostr OG signals first
+         if NOSTR_BRIDGE_AVAILABLE:
+             try:
+@@ -438,6 +464,9 @@ class RealNewsArticleGenerator:
+             except Exception as e:
+                 logger.warning(f"[NOSTR] Bridge error: {e}")
+ 
++        if nostr_only:
++            return None
++
+         # Gather all sources
+         sources = []
+ 
+@@ -494,7 +523,7 @@ class RealNewsArticleGenerator:
+             return None
+ 
+         # Check headline diversity and build constraint if needed
+-        diversity = _check_headline_diversity(hours=72)
++        diversity = _check_headline_diversity(hours=72, store=self.store)
+         headline_constraint = ""
+         if not diversity["allowed"]:
+             headline_constraint = f"""
+@@ -753,8 +782,13 @@ Clean HTML only. No markdown. No backticks. No code fences.
+ 
+ def run_article_generation_cycle() -> Dict:
+     """
+-    Main entry point for article generation.
+-    Fetches real news, generates article, reviews with Grok.
++    The daemon's article cycle (master_automation.py): one article from the top Nostr OG signal not
++    used yet, or none. Generates it, reviews it with Grok, saves it.
++
++    The daemon runs from the repo root, where the website app does not load (services/article_store.py
++    says why), so this cycle reads and writes the articles table through services.article_store. RSS and
++    Reddit articles come from the website's own cycle (core/services/automation.py), which saves them
++    through the website's models; this cycle does not draft them.
+     """
+     result = {
+         "success": False,
+@@ -766,12 +800,15 @@ def run_article_generation_cycle() -> Dict:
+     }
+ 
+     try:
+-        generator = RealNewsArticleGenerator()
++        # Imported here, not at the top: the website imports this module from core/, where
++        # services.article_store does not resolve, and never runs this cycle.
++        from services import article_store
++        generator = RealNewsArticleGenerator(store=article_store)
+ 
+-        # 1. Select best source
+-        source = generator.select_best_source()
++        # 1. Select the source: the top Nostr OG signal, no paid call before it
++        source = generator.select_best_source(nostr_only=True)
+         if not source:
+-            result["error"] = "No fresh sources available"
++            result["error"] = "No unused Nostr OG signal"
+             return result
+ 
+         # EARLY DEDUP: Check before wasting generation resources
+@@ -840,7 +877,7 @@ def run_article_generation_cycle() -> Dict:
+             }
+ 
+         # 4b. Headline diversity gate — rewrite if over 30% "Bitcoin" starts
+-        diversity = _check_headline_diversity(hours=72)
++        diversity = _check_headline_diversity(hours=72, store=article_store)
+         if not diversity["allowed"] and final_title.strip().lower().startswith("bitcoin"):
+             final_title = _rewrite_headline_without_bitcoin(generator.openai, final_title)
+             logger.info(f"  DIVERSITY REWRITE applied: '{article_data['title']}' -> '{final_title}'")
+@@ -858,60 +895,53 @@ def run_article_generation_cycle() -> Dict:
+         except Exception as e:
+             logger.warning(f"Post-gen dedup check failed (proceeding): {e}")
+ 
+-        # 6. Save to database
+-        from app import app, db
+-        from models import Article
+-        from services.image_service import ImageGenerationService
+-
+-        with app.app_context():
+-            # Generate header image — Pexels→Grok→OpenAI→branded-fallback chain (guarded)
+-            header_image = None
+-            file_phash = None
+-            try:
+-                img_service = ImageGenerationService()
+-                header_image, file_phash = img_service.generate_article_header_image_with_phash(
+-                    title=final_title,
+-                    category=article_data.get('category', 'Bitcoin')
+-                )
+-                if header_image:
+-                    logger.info(f"Header image generated: {header_image} phash={file_phash}")
+-                else:
+-                    logger.warning("Image service returned None — article will show branded fallback")
+-            except Exception as e:
+-                logger.error(f"Image generation failed entirely: {e}")
+-                header_image = None
++        # 6. HARD GATE: 48h topic cooldown, before the paid header image
++        if final_title and _is_topic_oversaturated(final_title, max_same=2, hours=48, store=article_store):
++            logger.info('Skipping article due to 48h topic cooldown: ' + repr(final_title[:120]))
++            return {'success': False, 'skipped': True, 'reason': 'topic_oversaturated', 'title': final_title}
+ 
+-            # HARD GATE: 24h topic cooldown
+-            if final_title and _is_topic_oversaturated(final_title, max_same=2, hours=48):
+-                logger.info('Skipping article due to 48h topic cooldown: ' + repr(final_title[:120]))
+-                return {'success': False, 'skipped': True, 'reason': 'topic_oversaturated', 'title': final_title}
++        # 7. Header image — Grok→Pexels→DALL-E→branded-fallback chain (guarded; image_service.py)
++        from services.image_service import ImageGenerationService
+ 
+-            article = Article(
++        header_image = None
++        file_phash = None
++        try:
++            img_service = ImageGenerationService()
++            header_image, file_phash = img_service.generate_article_header_image_with_phash(
+                 title=final_title,
+-                content=article_data['content'],
+-                summary=article_data['summary'],
+-                author="Protocol Pulse",
+-                category="Bitcoin",
+-                source_url=article_data['source_url'],
+-                source_type=article_data['source_type'],
+-                published=should_publish,
+-                published_at=datetime.utcnow() if should_publish else None,
+-                cover_image_url=header_image,
+-                header_image_url=header_image,
+-                image_phash=file_phash,
++                category=article_data.get('category', 'Bitcoin')
+             )
++            if header_image:
++                logger.info(f"Header image generated: {header_image} phash={file_phash}")
++            else:
++                logger.warning("Image service returned None — article will show branded fallback")
++        except Exception as e:
++            logger.error(f"Image generation failed entirely: {e}")
++            header_image = None
+ 
+-            db.session.add(article)
+-            db.session.commit()
++        # 8. Save to database
++        article_id = article_store.save_article(
++            title=final_title,
++            content=article_data['content'],
++            summary=article_data['summary'],
++            source_url=article_data['source_url'],
++            source_type=article_data['source_type'],
++            published=should_publish,
++            image_url=header_image,
++            image_phash=file_phash,
++        )
++        if article_id is None:
++            logger.info(f"Not saved: an article with source_url {article_data['source_url']} already exists")
++            return {'success': False, 'skipped': True, 'reason': 'source_url_already_saved', 'title': final_title}
+ 
+-            result["article_id"] = article.id
+-            result["published"] = should_publish
+-            result["success"] = True
++        result["article_id"] = article_id
++        result["published"] = should_publish
++        result["success"] = True
+ 
+-            logger.info(f"Article saved: id={article.id}, published={should_publish}, grok_score={grok_score}")
++        logger.info(f"Article saved: id={article_id}, published={should_publish}, grok_score={grok_score}")
+ 
+-            if review.get('revised_title'):
+-                logger.info(f"  REVISED TITLE: {review['revised_title']}")
++        if review.get('revised_title'):
++            logger.info(f"  REVISED TITLE: {review['revised_title']}")
+ 
+         return result
+ 
+diff --git a/services/article_store.py b/services/article_store.py
+new file mode 100644
+index 000000000..49cd365c1
+--- /dev/null
++++ b/services/article_store.py
+@@ -0,0 +1,138 @@
++"""Read and write the website's articles table with sqlite3, never through the website app.
++
++master_automation.py runs from the repo root, where `services` is the repo-root package. There,
++`from app import app, db` loads the website (core/app.py), whose route import fails at core/routes.py:29
++("View function mapping is overwriting an existing endpoint function: api.decorator"). If that import ever
++passed, the daemon would also start the website's Sentinel and a second APScheduler, which sends the
++newsletter and the onboarding emails. So the article path reads and writes the table through this module.
++
++The database is the website's: DATABASE_URL, else the default in core/app.py (line 54). Values are written
++the way SQLAlchemy 2.0 writes them to SQLite (DateTime as 'YYYY-MM-DD HH:MM:SS.ffffff' text, Boolean as
++1/0), so the website's Article model reads these rows like its own.
++
++Every function raises on error. The callers decide whether a failed read fails open or closed.
++"""
++from __future__ import annotations
++
++import os
++import re
++import sqlite3
++from contextlib import closing
++from datetime import datetime, timedelta
++from typing import List, Optional, Set
++from urllib.parse import quote
++
++# core/app.py line 54: DATABASE_URL, else this.
++DEFAULT_DATABASE_URL = "sqlite:////home/ultron/protocol_pulse/instance/protocol_pulse.db"
++DATETIME_FORMAT = "%Y-%m-%d %H:%M:%S.%f"  # how SQLAlchemy 2.0 stores a DateTime in SQLite
++BUSY_TIMEOUT_S = 30
++
++
++def db_path() -> str:
++    """The SQLite file the website uses. Raises if the website's database is not SQLite."""
++    from sqlalchemy.engine import make_url
++
++    url = make_url(os.environ.get("DATABASE_URL", DEFAULT_DATABASE_URL))
++    if url.get_backend_name() != "sqlite" or not url.database:
++        # The URL stays out of the message: a server URL can carry a password.
++        raise RuntimeError("article_store works only with the website's SQLite database")
++    return url.database
++
++
++def _connect() -> sqlite3.Connection:
++    # mode=rw: a wrong path raises instead of creating an empty database file.
++    # isolation_level=None: no implicit transactions; save_article opens its own.
++    uri = "file:" + quote(os.path.abspath(db_path())) + "?mode=rw"
++    return sqlite3.connect(uri, uri=True, timeout=BUSY_TIMEOUT_S, isolation_level=None)
++
++
++def _stored(dt: datetime) -> str:
++    return dt.strftime(DATETIME_FORMAT)
++
++
++def titles_since(hours: float, limit: Optional[int] = None) -> List[str]:
++    """Titles of the articles created in the last `hours` (published or not), newest first."""
++    sql = "SELECT title FROM articles WHERE created_at >= ? ORDER BY created_at DESC"
++    params: list = [_stored(datetime.utcnow() - timedelta(hours=hours))]
++    if limit is not None:
++        sql += " LIMIT ?"
++        params.append(int(limit))
++    with closing(_connect()) as conn:
++        return [row[0] for row in conn.execute(sql, params)]
++
++
++def latest_titles(count: int) -> List[str]:
++    """Titles of the newest `count` articles by created_at (published or not)."""
++    with closing(_connect()) as conn:
++        rows = conn.execute("SELECT title FROM articles ORDER BY created_at DESC LIMIT ?", (int(count),))
++        return [row[0] for row in rows]
++
++
++def used_source_urls(days: int = 7) -> Set[str]:
++    """The source URLs of the articles created in the last `days`."""
++    cutoff = _stored(datetime.utcnow() - timedelta(days=days))
++    with closing(_connect()) as conn:
++        rows = conn.execute(
++            "SELECT source_url FROM articles WHERE created_at >= ? AND source_url IS NOT NULL", (cutoff,))
++        return {row[0] for row in rows if row[0]}
++
++
++def slug_base(title: str, article_id: int) -> str:
++    """The slug the website's _ensure_slug derives from a title (core/services/content_engine.py lines 16-20)."""
++    s = re.sub(r'[^\w\s-]', '', (title or '').lower())
++    s = re.sub(r'[-\s]+', '-', s).strip('-')[:80]
++    if not s or s.isdigit():
++        s = f"article-{article_id or 0}"
++    return s
++
++
++def _unique_slug(conn: sqlite3.Connection, base: str, article_id: int) -> str:
++    """base, else base-2, base-3, ...: the first one no other article holds (_ensure_slug, lines 21-32)."""
++    slug, counter = base, 2
++    while conn.execute("SELECT 1 FROM articles WHERE slug = ? AND id != ? LIMIT 1", (slug, article_id)).fetchone():
++        slug = f"{base}-{counter}"
++        counter += 1
++    return slug
++
++
++def save_article(*, title: str, content: str, summary: Optional[str], source_url: Optional[str],
++                 source_type: Optional[str], published: bool, image_url: Optional[str],
++                 image_phash: Optional[str], author: str = "Protocol Pulse",
++                 category: str = "Bitcoin") -> Optional[int]:
++    """Insert one article. Return its id, or None if an article with this source_url already exists.
++
++    The row is the one run_article_generation_cycle's ORM save stored: the given fields, and the Article
++    model's Python-side defaults for the rest (core/models.py lines 107-148: featured False, premium_tier
++    None, created_at and updated_at now, image_status "ok", read_count 0, importance_score 50). published_at
++    is now when published, else NULL. image_url fills both header_image_url and cover_image_url. The slug is
++    the website's, unique among all articles.
++
++    The duplicate check, the insert and the slug run in one BEGIN IMMEDIATE transaction: no other writer
++    can slip in between them, and a failure leaves nothing written.
++    """
++    now = _stored(datetime.utcnow())
++    conn = _connect()
++    try:
++        conn.execute("BEGIN IMMEDIATE")
++        if source_url and conn.execute(
++                "SELECT 1 FROM articles WHERE source_url = ? LIMIT 1", (source_url,)).fetchone():
++            conn.execute("ROLLBACK")
++            return None
++        cur = conn.execute(
++            "INSERT INTO articles (title, content, summary, author, category, source_url, source_type,"
++            " featured, published, premium_tier, created_at, updated_at, published_at, header_image_url,"
++            " cover_image_url, image_status, image_phash, read_count, importance_score)"
++            " VALUES (?, ?, ?, ?, ?, ?, ?, 0, ?, NULL, ?, ?, ?, ?, ?, 'ok', ?, 0, 50)",
++            (title, content, summary, author, category, source_url, source_type, 1 if published else 0,
++             now, now, now if published else None, image_url, image_url, image_phash))
++        article_id = cur.lastrowid
++        conn.execute("UPDATE articles SET slug = ? WHERE id = ?",
++                     (_unique_slug(conn, slug_base(title, article_id), article_id), article_id))
++        conn.execute("COMMIT")
++        return article_id
++    except BaseException:
++        if conn.in_transaction:
++            conn.execute("ROLLBACK")
++        raise
++    finally:
++        conn.close()
+diff --git a/services/story_dedup.py b/services/story_dedup.py
+index 9a53fdf73..de7e7edb0 100644
+--- a/services/story_dedup.py
++++ b/services/story_dedup.py
+@@ -11,7 +11,6 @@ Main entry point: is_topic_oversaturated_v2(title)
+ """
+ import os
+ import logging
+-from datetime import datetime, timedelta
+ from typing import List, Optional
+ 
+ logger = logging.getLogger("article_automation")
+@@ -38,19 +37,15 @@ _STOPWORDS = frozenset({
+ 
+ 
+ def _get_recent_headlines(hours=48, limit=50):
+-    """Fetch recent article titles from DB (48h window, 50 titles by default)."""
++    """Fetch recent article titles from DB (48h window, 50 titles by default).
++
++    Read through services.article_store: this module's one caller is the daemon's article cycle
++    (article_automation.run_article_generation_cycle), where the website app does not load. Imported
++    here, not at the top: the website imports this module from core/, where it does not resolve.
++    """
+     try:
+-        import models
+-        from app import db
+-        cutoff = datetime.utcnow() - timedelta(hours=hours)
+-        recent = (
+-            models.Article.query
+-            .filter(models.Article.created_at >= cutoff)
+-            .order_by(models.Article.created_at.desc())
+-            .limit(limit)
+-            .all()
+-        )
+-        return [a.title for a in recent if a.title]
++        from services import article_store
++        return [t for t in article_store.titles_since(hours, limit=limit) if t]
+     except Exception as e:
+         logger.warning(f"Failed to fetch recent headlines: {e}")
+         return []
+@@ -125,14 +120,17 @@ is_semantic_duplicate = is_same_story_gpt
+ # Layer 2: Category rotation
+ # ----------------------------------------------------------------
+ def enforce_category_rotation(candidate_title, max_same=2, lookback=8):
+-    """Block if the same category already has max_same articles in recent lookback."""
++    """Block if the same category already has max_same articles in recent lookback.
++
++    Read through services.article_store, as _get_recent_headlines says.
++    """
+     try:
+-        import models
+-        recent = models.Article.query.order_by(models.Article.created_at.desc()).limit(lookback).all()
++        from services import article_store
++        recent_titles = article_store.latest_titles(lookback)
+         candidate_cat = _detect_category(candidate_title)
+         if candidate_cat == "general":
+             return False
+-        same_count = sum(1 for a in recent if _detect_category(a.title) == candidate_cat)
++        same_count = sum(1 for t in recent_titles if _detect_category(t) == candidate_cat)
+         if same_count >= max_same:
+             logger.info(
+                 f"CATEGORY ROTATION: Skipping '{candidate_title[:60]}' — "
+diff --git a/tests/test_article_store.py b/tests/test_article_store.py
+new file mode 100644
+index 000000000..724a7ac5d
+--- /dev/null
++++ b/tests/test_article_store.py
+@@ -0,0 +1,508 @@
++#!/usr/bin/env python3
++"""Behavioural tests: services/article_store.py, and the daemon's article cycle
++(services/article_automation.run_article_generation_cycle) that saves through it.
++
++Each test runs on a temporary database made from the live articles schema. The live database is
++opened once, read-only and immutable, for that schema and for its newest slugs; nothing is written
++to it. The website's own Article model (core/models.py) reads and writes the temporary database
++where a test compares with it.
++
++Offline: every socket connect and name lookup raises NetBlocked, a BaseException, so no
++`except Exception` in the code under test can hide a network call. The cycle tests also make the
++website app unloadable (sys.modules 'app' and 'models' set to None).
++Run: python3 -B -m pytest tests/test_article_store.py -q
++"""
++import importlib.util
++import os
++import re
++import socket
++import sqlite3
++import sys
++import tempfile
++import threading
++import time
++import types
++import unittest
++from contextlib import closing
++from datetime import datetime, timedelta
++from pathlib import Path
++from unittest import mock
++
++ROOT = Path(__file__).resolve().parent.parent
++sys.path.insert(0, str(ROOT))
++
++from sqlalchemy.engine import make_url  # noqa: E402
++
++from services import article_store  # noqa: E402
++import services.article_automation as aa  # noqa: E402
++
++LIVE_DB = make_url(article_store.DEFAULT_DATABASE_URL).database
++STORED_DATETIME = re.compile(r"\d{4}-\d\d-\d\d \d\d:\d\d:\d\d\.\d{6}")  # SQLAlchemy's SQLite DateTime text
++IMG = "/static/images/headers/header_test.jpg"
++PHASH = "c3c3c3c3c3c3c3c3"
++EVENT_ID = "ab" * 32
++PRIMAL_URL = f"https://primal.net/e/{EVENT_ID}"
++
++
++# ── network guard ────────────────────────────────────────────────────
++class NetBlocked(BaseException):
++    pass
++
++
++_saved_socket = {}
++
++
++def setUpModule():
++    def refuse(name):
++        def _f(*a, **k):
++            raise NetBlocked(f"network blocked in tests: {name}")
++        return _f
++    for owner, name in ((socket.socket, "connect"), (socket.socket, "connect_ex"), (socket, "getaddrinfo")):
++        _saved_socket[(owner, name)] = getattr(owner, name)
++        setattr(owner, name, refuse(name))
++
++
++def tearDownModule():
++    for (owner, name), real in _saved_socket.items():
++        setattr(owner, name, real)
++
++
++# ── the live schema, a temporary database, the website's model ──────
++def _live_articles_schema():
++    if not os.path.exists(LIVE_DB):
++        raise unittest.SkipTest(f"no live database at {LIVE_DB} for the articles schema")
++    with closing(sqlite3.connect(f"file:{LIVE_DB}?mode=ro&immutable=1", uri=True)) as conn:
++        rows = conn.execute("SELECT sql FROM sqlite_master WHERE tbl_name = 'articles' AND sql IS NOT NULL"
++                            " ORDER BY type DESC").fetchall()  # the table before its indexes
++    return [sql for (sql,) in rows]
++
++
++class TempArticlesDB:
++    """A database holding only the live articles table (with its indexes), in WAL mode like the live one."""
++
++    def __init__(self):
++        self._dir = tempfile.TemporaryDirectory()
++        self.path = os.path.join(self._dir.name, "protocol_pulse.db")
++        with closing(sqlite3.connect(self.path)) as conn:
++            conn.execute("PRAGMA journal_mode=WAL")
++            for sql in _live_articles_schema():
++                conn.execute(sql)
++            conn.commit()
++        self.url = f"sqlite:///{self.path}"
++        self._env = mock.patch.dict(os.environ, {"DATABASE_URL": self.url})
++        self._env.start()
++
++    def close(self):
++        self._env.stop()
++        self._dir.cleanup()
++
++    def seed(self, title, hours_ago, source_url=None, slug=None):
++        stamp = (datetime.utcnow() - timedelta(hours=hours_ago)).strftime("%Y-%m-%d %H:%M:%S.%f")
++        with closing(sqlite3.connect(self.path)) as conn:
++            cur = conn.execute("INSERT INTO articles (title, content, source_url, slug, created_at, updated_at)"
++                               " VALUES (?, 'body', ?, ?, ?, ?)", (title, source_url, slug, stamp, stamp))
++            conn.commit()
++            return cur.lastrowid
++
++    def row(self, article_id):
++        with closing(sqlite3.connect(self.path)) as conn:
++            conn.row_factory = sqlite3.Row
++            found = conn.execute("SELECT * FROM articles WHERE id = ?", (article_id,)).fetchone()
++            return dict(found) if found else None
++
++    def storage_types(self, article_id, columns):
++        with closing(sqlite3.connect(self.path)) as conn:
++            sql = "SELECT " + ", ".join(f"typeof({c})" for c in columns) + " FROM articles WHERE id = ?"
++            return dict(zip(columns, conn.execute(sql, (article_id,)).fetchone()))
++
++    def count(self):
++        with closing(sqlite3.connect(self.path)) as conn:
++            return conn.execute("SELECT count(*) FROM articles").fetchone()[0]
++
++
++_WEBSITE = {}
++
++
++def website_models():
++    """core/models.py as the website loads it, with a stand-in for the website's `app` module:
++    models.py takes only `db` from it (core/app.py lines 34-38 make that db)."""
++    if not _WEBSITE:
++        from flask_sqlalchemy import SQLAlchemy
++        from sqlalchemy.orm import DeclarativeBase
++
++        class Base(DeclarativeBase):
++            pass
++
++        db = SQLAlchemy(model_class=Base)
++        stand_in = types.ModuleType("app")
++        stand_in.db = db
++        spec = importlib.util.spec_from_file_location("pp_website_models", ROOT / "core" / "models.py")
++        module = importlib.util.module_from_spec(spec)
++        with mock.patch.dict(sys.modules, {"app": stand_in}):
++            spec.loader.exec_module(module)
++        _WEBSITE.update(db=db, models=module)
++    return _WEBSITE["db"], _WEBSITE["models"]
++
++
++def website_app(db, url):
++    from flask import Flask
++    app = Flask(f"pp_test_{id(url)}")
++    app.config["SQLALCHEMY_DATABASE_URI"] = url
++    db.init_app(app)
++    return app
++
++
++def save(**over):
++    fields = dict(title="Deflation Is the Quiet Default", content="<p>body</p>", summary="A summary.",
++                  source_url=PRIMAL_URL, source_type="nostr_og_signal", published=True,
++                  image_url=IMG, image_phash=PHASH)
++    fields.update(over)
++    return article_store.save_article(**fields)
++
++
++# ── article_store ───────────────────────────────────────────────────
++class ArticleStoreTest(unittest.TestCase):
++    def setUp(self):
++        self.db = TempArticlesDB()
++
++    def tearDown(self):
++        self.db.close()
++
++    def test_row_is_the_one_the_cycles_orm_save_wrote(self):
++        # The cycle's save before this change, through the website's model; then the same article
++        # through the store. Every column holds the same value, except the id, the clock columns
++        # (same storage format) and the slug.
++        db, models = website_models()
++        app = website_app(db, self.db.url)
++        for published in (True, False):
++            with self.subTest(published=published):
++                with app.app_context():
++                    orm_article = models.Article(
++                        title="Deflation Is the Quiet Default", content="<p>body</p>", summary="A summary.",
++                        author="Protocol Pulse", category="Bitcoin", source_url=f"{PRIMAL_URL}?orm={published}",
++                        source_type="nostr_og_signal", published=published,
++                        published_at=datetime.utcnow() if published else None,
++                        cover_image_url=IMG, header_image_url=IMG, image_phash=PHASH)
++                    db.session.add(orm_article)
++                    db.session.commit()
++                    orm_id = orm_article.id
++                store_id = save(published=published, source_url=f"{PRIMAL_URL}?store={published}")
++
++                orm_row, store_row = self.db.row(orm_id), self.db.row(store_id)
++                clock = ("created_at", "updated_at") + (("published_at",) if published else ())
++                for column, value in orm_row.items():
++                    if column in ("id", "slug", "source_url") + clock:
++                        continue
++                    self.assertEqual(store_row[column], value, column)
++                self.assertEqual(self.db.storage_types(store_id, clock), self.db.storage_types(orm_id, clock))
++                for column in clock:
++                    self.assertRegex(store_row[column], STORED_DATETIME)
++                    self.assertRegex(orm_row[column], STORED_DATETIME)
++                self.assertIsNone(orm_row["slug"])  # core/models.py sets none; the website's cycle calls _ensure_slug
++                self.assertEqual(store_row["slug"], "deflation-is-the-quiet-default" + ("" if published else "-2"))
++        with app.app_context():
++            db.session.remove()
++            db.engine.dispose()
++
++    def test_website_model_reads_the_row_like_its_own(self):
++        db, models = website_models()
++        app = website_app(db, self.db.url)
++        older = self.db.seed("An older article", hours_ago=1)
++        with app.app_context():
++            db.session.get(models.Article, older).published = True
++            db.session.commit()
++        store_id = save()
++        with app.app_context():
++            art = db.session.get(models.Article, store_id)
++            self.assertIsInstance(art.created_at, datetime)
++            self.assertLess(abs(datetime.utcnow() - art.created_at), timedelta(minutes=1))
++            self.assertEqual(art.published_at, art.created_at)
++            self.assertIs(art.published, True)
++            self.assertIs(art.featured, False)
++            self.assertEqual((art.author, art.category, art.image_status), ("Protocol Pulse", "Bitcoin", "ok"))
++            self.assertEqual((art.read_count, art.importance_score), (0, 50))
++            self.assertEqual(art.resolve_cover_image(), IMG)
++            # The website's newest-first listing and its created_at windows place the row by its time.
++            newest = models.Article.query.filter_by(published=True).order_by(models.Article.created_at.desc()).first()
++            self.assertEqual(newest.id, store_id)
++            cutoff = datetime.utcnow() - timedelta(minutes=30)
++            recent = models.Article.query.filter(models.Article.created_at >= cutoff).all()
++            self.assertEqual([a.id for a in recent], [store_id])
++            db.session.remove()
++            db.engine.dispose()
++
++    def test_slug_rule_gives_the_newest_live_rows_their_slugs(self):
++        with closing(sqlite3.connect(f"file:{LIVE_DB}?mode=ro&immutable=1", uri=True)) as conn:
++            rows = conn.execute("SELECT id, title, slug FROM articles WHERE slug IS NOT NULL"
++                                " ORDER BY id DESC LIMIT 200").fetchall()
++        self.assertGreater(len(rows), 0)
++        for article_id, title, slug in rows:
++            base = article_store.slug_base(title, article_id)
++            self.assertTrue(slug == base or re.fullmatch(re.escape(base) + r"-\d+", slug), (article_id, slug, base))
++
++    def test_slug_is_unique_and_falls_back_to_the_id(self):
++        ids = [save(title="Jeff Booth: Bitcoin Fixes This!", source_url=f"u{n}") for n in range(3)]
++        self.assertEqual([self.db.row(i)["slug"] for i in ids],
++                         ["jeff-booth-bitcoin-fixes-this", "jeff-booth-bitcoin-fixes-this-2",
++                          "jeff-booth-bitcoin-fixes-this-3"])
++        for title in ("!!!", "2026"):
++            article_id = save(title=title, source_url=title)
++            self.assertEqual(self.db.row(article_id)["slug"], f"article-{article_id}")
++
++    def test_reads_cover_their_window_newest_first(self):
++        self.db.seed("Newest", hours_ago=1, source_url="https://a")
++        self.db.seed("No URL", hours_ago=2)
++        self.db.seed("Middle", hours_ago=30, source_url="https://b")
++        self.db.seed("Old", hours_ago=24 * 8, source_url="https://c")
++        self.assertEqual(article_store.titles_since(48), ["Newest", "No URL", "Middle"])
++        self.assertEqual(article_store.titles_since(48, limit=1), ["Newest"])
++        self.assertEqual(article_store.latest_titles(4), ["Newest", "No URL", "Middle", "Old"])
++        self.assertEqual(article_store.used_source_urls(days=7), {"https://a", "https://b"})
++
++    def test_an_existing_source_url_is_not_saved_again(self):
++        first = save()
++        self.assertIsNotNone(first)
++        self.assertIsNone(save(title="Another title"))
++        self.assertEqual(self.db.count(), 1)
++
++    def test_a_failed_save_writes_nothing_and_leaves_no_lock(self):
++        with self.assertRaises(sqlite3.IntegrityError):
++            save(title=None)  # title is NOT NULL
++        self.assertEqual(self.db.count(), 0)
++        with closing(sqlite3.connect(self.db.path, timeout=0)) as other:  # no wait: a held lock fails at once
++            other.execute("BEGIN IMMEDIATE")
++            other.execute("ROLLBACK")
++        self.assertIsNotNone(save())
++
++    def test_a_save_waits_for_a_write_in_progress_then_goes_through(self):
++        other = sqlite3.connect(self.db.path, isolation_level=None, check_same_thread=False)
++        other.execute("BEGIN IMMEDIATE")  # another writer, the website, mid-write
++        other.execute("INSERT INTO articles (title, content, slug) VALUES ('The website wrote this', 'body',"
++                      " 'the-website-wrote-this')")
++        release = threading.Timer(0.5, lambda: other.execute("COMMIT"))
++        release.start()
++        started = time.monotonic()
++        article_id = save(title="The Website Wrote This")
++        waited = time.monotonic() - started
++        release.join()
++        other.close()
++        self.assertGreaterEqual(waited, 0.4)
++        self.assertEqual(self.db.count(), 2)
++        self.assertEqual(self.db.row(article_id)["slug"], "the-website-wrote-this-2")  # it saw the other write
++
++    def test_a_missing_database_raises_and_is_not_created(self):
++        missing = os.path.join(os.path.dirname(self.db.path), "missing.db")
++        with mock.patch.dict(os.environ, {"DATABASE_URL": f"sqlite:///{missing}"}):
++            with self.assertRaises(sqlite3.OperationalError):
++                article_store.used_source_urls()
++        self.assertFalse(os.path.exists(missing))
++
++    def test_a_server_database_is_refused_without_echoing_its_url(self):
++        with mock.patch.dict(os.environ, {"DATABASE_URL": "postgresql://pp:pw-not-for-logs@db.internal/pp"}):
++            with self.assertRaises(RuntimeError) as caught:
++                article_store.titles_since(24)
++        self.assertNotIn("pw-not-for-logs", str(caught.exception))
++
++
++# ── the daemon's article cycle ──────────────────────────────────────
++def never(name):
++    def _f(*a, **k):
++        raise AssertionError(f"the daemon's cycle called {name}")
++    return _f
++
++
++ARTICLE_HTML = ("<h1>{title}</h1><p>TL;DR: Deflation is the default state of a free market.</p>"
++                "<p>Jeff Booth wrote on Nostr that technology keeps pushing costs down.</p>")
++
++
++class FakeAI:
++    """services.ai_service.AIService: drafts and headline rewrites, recorded."""
++    calls = []
++    draft_title = "Deflation Is the Quiet Default"
++    rewrite = "Holders Brace for a Long Winter"
++
++    def generate_content_heimdall(self, prompt):
++        FakeAI.calls.append(prompt)
++        if prompt.startswith("Rewrite this headline"):
++            return FakeAI.rewrite
++        return ARTICLE_HTML.format(title=FakeAI.draft_title)
++
++    # The provider chains name these too; HeimdaLLM answers first, so none is called.
++    generate_content_ollama = generate_content_gemini_prompt = never("a second provider")
++    generate_content_anthropic = generate_content_openai = never("a second provider")
++
++
++class FakeReview:
++    calls = []
++    answer = {"score": 85, "decision": "APPROVE", "critical_errors": []}
++
++    def review_article(self, title, content, topic=None):
++        FakeReview.calls.append(title)
++        return dict(FakeReview.answer)
++
++
++class FakeImages:
++    calls = []
++
++    def generate_article_header_image_with_phash(self, title, category=None):
++        FakeImages.calls.append(title)
++        return IMG, PHASH
++
++
++class FakeOpenAI:
++    """openai.OpenAI as story_dedup's GPT same-story check uses it."""
++    prompts = []
++    answer = "DIFFERENT"
++
++    def __init__(self, *a, **k):
++        self.chat = types.SimpleNamespace(completions=types.SimpleNamespace(create=self._create))
++
++    def _create(self, **kwargs):
++        FakeOpenAI.prompts.append(kwargs["messages"][0]["content"])
++        message = types.SimpleNamespace(content=FakeOpenAI.answer)
++        return types.SimpleNamespace(choices=[types.SimpleNamespace(message=message)])
++
++
++def nostr_topic(**_):
++    return {"topic": "Jeff Booth on deflation", "priority": 1, "reasoning": "test",
++            "source_signal": {"id": EVENT_ID, "content": "Deflation is the default state of a free market.",
++                              "author_id": "11" * 32, "author_name": "Jeff Booth", "author_tier": 1, "score": 88}}
++
++
++class DaemonCycleTest(unittest.TestCase):
++    def setUp(self):
++        self.db = TempArticlesDB()
++        FakeAI.calls, FakeReview.calls, FakeImages.calls, FakeOpenAI.prompts = [], [], [], []
++        FakeAI.draft_title, FakeOpenAI.answer = "Deflation Is the Quiet Default", "DIFFERENT"
++        FakeReview.answer = {"score": 85, "decision": "APPROVE", "critical_errors": []}
++        modules = {
++            "app": None, "models": None,  # the website app must not load
++            "services.ai_service": types.SimpleNamespace(AIService=FakeAI),
++            "services.grok_review_service": types.SimpleNamespace(grok_review_service=FakeReview()),
++            "services.image_service": types.SimpleNamespace(ImageGenerationService=FakeImages),
++        }
++        self.patches = [
++            mock.patch.dict(sys.modules, modules),
++            mock.patch("openai.OpenAI", FakeOpenAI),
++            mock.patch.object(aa, "OpenAI", FakeOpenAI),
++            mock.patch.object(aa, "NOSTR_BRIDGE_AVAILABLE", True),
++            mock.patch.object(aa, "NOSTR_OG_LOOKBACK_HOURS", 72, create=True),
++            mock.patch.object(aa, "get_nostr_topic", nostr_topic),
++            mock.patch.object(aa.RealNewsArticleGenerator, "fetch_rss_news", never("fetch_rss_news")),
++            mock.patch.object(aa.RealNewsArticleGenerator, "fetch_reddit_posts", never("fetch_reddit_posts")),
++        ]
++        for p in self.patches:
++            p.start()
++
++    def tearDown(self):
++        for p in reversed(self.patches):
++            p.stop()
++        self.db.close()
++
++    def paid_calls(self):
++        return len(FakeAI.calls) + len(FakeReview.calls) + len(FakeImages.calls) + len(FakeOpenAI.prompts)
++
++    def test_fresh_signal_is_saved_and_published_without_the_website_app(self):
++        result = aa.run_article_generation_cycle()
++        self.assertTrue(result["success"], result)
++        row = self.db.row(result["article_id"])
++        self.assertEqual((row["title"], row["source_url"], row["source_type"]),
++                         ("Deflation Is the Quiet Default", PRIMAL_URL, "nostr_og_signal"))
++        self.assertEqual((row["published"], row["slug"]), (1, "deflation-is-the-quiet-default"))
++        self.assertEqual((row["cover_image_url"], row["header_image_url"], row["image_phash"]), (IMG, IMG, PHASH))
++        self.assertEqual(row["published_at"], row["created_at"])
++        self.assertEqual((len(FakeReview.calls), len(FakeImages.calls)), (1, 1))
++
++    def test_a_rejected_draft_is_saved_unpublished(self):
++        FakeReview.answer = {"score": 45, "decision": "REJECT", "critical_errors": []}
++        result = aa.run_article_generation_cycle()
++        self.assertTrue(result["success"], result)
++        self.assertFalse(result["published"])
++        row = self.db.row(result["article_id"])
++        self.assertEqual((row["published"], row["published_at"]), (0, None))
++
++    def test_a_used_signal_ends_the_cycle_before_any_paid_call(self):
++        self.db.seed("Saved earlier", hours_ago=1, source_url=PRIMAL_URL)
++        result = aa.run_article_generation_cycle()
++        self.assertFalse(result["success"])
++        self.assertEqual(result["error"], "No unused Nostr OG signal")
++        self.assertEqual(self.paid_calls(), 0)
++        self.assertEqual(self.db.count(), 1)
++
++    def test_no_signal_drafts_nothing_and_never_falls_back_to_rss(self):
++        with mock.patch.object(aa, "get_nostr_topic", lambda **_: None):
++            result = aa.run_article_generation_cycle()
++        self.assertEqual(result["error"], "No unused Nostr OG signal")
++        self.assertEqual(self.paid_calls(), 0)
++        self.assertEqual(self.db.count(), 0)
++
++    def test_an_unreadable_table_ends_the_cycle_before_any_paid_call(self):
++        missing = os.path.join(os.path.dirname(self.db.path), "missing.db")
++        with mock.patch.dict(os.environ, {"DATABASE_URL": f"sqlite:///{missing}"}):
++            result = aa.run_article_generation_cycle()
++        self.assertFalse(result["success"])
++        self.assertIn("unable to open database file", result["error"])
++        self.assertEqual(self.paid_calls(), 0)
++
++    def test_the_same_story_check_sees_the_saved_titles(self):
++        self.db.seed("Saylor Keeps Stacking Sats", hours_ago=3)
++        result = aa.run_article_generation_cycle()
++        self.assertTrue(result["success"], result)
++        self.assertEqual(len(FakeOpenAI.prompts), 2)  # before the draft, then on the final title
++        for prompt in FakeOpenAI.prompts:
++            self.assertIn("Saylor Keeps Stacking Sats", prompt)
++
++        FakeOpenAI.answer, FakeOpenAI.prompts, FakeAI.calls = "SAME", [], []
++        with mock.patch.object(aa, "get_nostr_topic", lambda **_: dict(
++                nostr_topic(), source_signal={**nostr_topic()["source_signal"], "id": "cd" * 32})):
++            again = aa.run_article_generation_cycle()
++        self.assertEqual(again.get("reason"), "topic_oversaturated_early")
++        self.assertEqual(FakeAI.calls, [])  # nothing drafted
++
++    def test_headline_diversity_sees_the_saved_titles(self):
++        for n, title in enumerate(("Bitcoin Holders Stay Calm", "Bitcoin Users Keep Building",
++                                   "Bitcoin Rises Over Breakfast")):
++            self.db.seed(title, hours_ago=n + 1)
++        FakeAI.draft_title = "Bitcoin Holders Brace for Winter"
++        result = aa.run_article_generation_cycle()
++        self.assertTrue(result["success"], result)
++        self.assertIn("HEADLINE CONSTRAINT (MANDATORY): 3/3 recent headlines", FakeAI.calls[0])
++        self.assertEqual(self.db.row(result["article_id"])["title"], FakeAI.rewrite)
++
++    def test_category_rotation_sees_the_saved_titles(self):
++        self.db.seed("Hashrate Hits a New High", hours_ago=5)
++        self.db.seed("Miner Margins Thin Out", hours_ago=20)
++        with mock.patch.object(aa, "get_nostr_topic", lambda **_: dict(nostr_topic(), topic="Jeff Booth on mining")):
++            result = aa.run_article_generation_cycle()
++        self.assertEqual(result.get("reason"), "topic_oversaturated_early")
++        self.assertEqual(FakeAI.calls, [])  # nothing drafted
++
++    def test_a_source_saved_before_the_window_is_not_saved_twice(self):
++        # Older than the 7 days of used URLs, so the source is picked; the save refuses the second row.
++        self.db.seed("Saved long ago", hours_ago=24 * 8, source_url=PRIMAL_URL)
++        result = aa.run_article_generation_cycle()
++        self.assertEqual(result.get("reason"), "source_url_already_saved")
++        self.assertEqual(self.db.count(), 1)
++
++    def test_topic_cooldown_skips_before_the_paid_image(self):
++        self.db.seed("Hashrate Hits a New High", hours_ago=5)
++        self.db.seed("Miner Margins Thin Out", hours_ago=20)
++        FakeAI.draft_title = "Miners Weigh the Next Difficulty Adjustment"
++        result = aa.run_article_generation_cycle()
++        self.assertEqual(result.get("reason"), "topic_oversaturated")
++        self.assertEqual(FakeImages.calls, [])
++        self.assertEqual(self.db.count(), 2)
++
++    def test_the_websites_source_choice_still_falls_back_to_rss(self):
++        rss_item = {"type": "rss", "title": "An RSS story", "url": "https://example.test/a", "source": "Feed",
++                    "summary": "s"}
++        gen = object.__new__(aa.RealNewsArticleGenerator)  # skip __init__: no OpenAI client, no DB
++        gen.used_urls = {PRIMAL_URL}
++        with mock.patch.object(aa.RealNewsArticleGenerator, "fetch_rss_news", lambda self, limit=20: [dict(rss_item)]), \
++                mock.patch.object(aa.RealNewsArticleGenerator, "fetch_reddit_posts", lambda self, limit=10: []):
++            self.assertEqual(gen.select_best_source()["url"], rss_item["url"])
++            self.assertIsNone(gen.select_best_source(nostr_only=True))
++
++
++if __name__ == "__main__":
++    unittest.main()
