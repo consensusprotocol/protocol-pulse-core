@@ -1,0 +1,83 @@
+"""The design's own files: colours, fonts, templates. Needs no app."""
+import colorsys
+import re
+
+import pytest
+
+import design_box as box
+
+ROOT = box.ROOT
+CSS = sorted((ROOT / 'static' / 'css').glob('pp-[blps]*.css'))
+CSS = [p for p in CSS if p.name in ('pp-system.css', 'pp-pages.css', 'pp-legacy.css', 'pp-books.css')]
+JS = [p for p in sorted((ROOT / 'static' / 'js').glob('pp-*.js')) if p.name != 'pp-article.js']
+HTML = sorted((ROOT / 'templates' / 'f').rglob('*.html'))
+HEX = re.compile(r'(?<![\w&/#-])#([0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})(?![\w-])')
+RGB = re.compile(r'rgba?\(\s*(\d{1,3})[\s,]+(\d{1,3})[\s,]+(\d{1,3})')
+BRAND_RED = {'c03130', 'f8665e'}
+
+
+def _colours(text):
+    for h in HEX.findall(text):
+        h = h.lower()
+        h = ''.join(c * 2 for c in h) if len(h) in (3, 4) else h
+        yield h[:6]
+    for r, g, b in RGB.findall(text):
+        yield '%02x%02x%02x' % (min(int(r), 255), min(int(g), 255), min(int(b), 255))
+
+
+def _banned(h):
+    """Blue, cyan, purple, or the old red. Greys, the greens, sage and the oranges pass."""
+    r, g, b = (int(h[i:i + 2], 16) / 255 for i in (0, 2, 4))
+    hue, light, sat = colorsys.rgb_to_hls(r, g, b)
+    hue *= 360
+    if sat < .22 or light < .07 or light > .96:
+        return False
+    if 172 <= hue <= 335:
+        return True
+    return (hue <= 12 or hue > 335) and sat > .5 and h not in BRAND_RED
+
+
+@pytest.mark.parametrize('path', CSS + JS + HTML, ids=lambda p: str(p.relative_to(ROOT)))
+def test_colours(path):
+    bad = sorted({h for h in _colours(path.read_text()) if _banned(h)})
+    assert not bad, bad
+
+
+@pytest.mark.parametrize('path', HTML, ids=lambda p: str(p.relative_to(ROOT)))
+def test_template(path):
+    s = path.read_text()
+    assert not re.search(r'\{%-?\s*extends\s+[\'"](base|pp26)\.html', s), 'extends the old base'
+    assert not re.search(r'\son(click|load|submit|change|input|error|mouse\w+|key\w+)\s*=', s), 'inline handler'
+    assert not re.search(r'fa[srb]? fa-|class="[^"]*\b(col-(md|lg|sm)-|btn-danger|text-danger)', s), 'old library class'
+
+
+def test_fonts_cover_what_we_write():
+    from fontTools.ttLib import TTFont
+    need = set('ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 .,:;!?\'"()-&%$/+\u2019\u201c\u201d\u2013\u2014\u2026\u00e9')
+    for name in ('inter-latin-var.woff2', 'space-grotesk-600-latin.woff2', 'fraunces-600-latin.woff2'):
+        have = set(map(chr, TTFont(ROOT / 'static' / 'fonts' / name).getBestCmap()))
+        assert need <= have, (name, sorted(need - have))
+    digits = set(map(chr, TTFont(ROOT / 'static' / 'fonts' / 'jetbrains-mono-data.woff2').getBestCmap()))
+    assert set('0123456789.,%$+-') <= digits
+
+
+def test_fonts_are_ours_and_licensed():
+    css = (ROOT / 'static' / 'css' / 'pp-system.css').read_text()
+    urls = re.findall(r'url\(([^)]+)\)', css)
+    assert urls and all(u.strip('\'"').startswith(('/static/', 'data:')) for u in urls)
+    assert len(list((ROOT / 'static' / 'fonts').glob('OFL-*.txt'))) == 4
+    assert sum(p.stat().st_size for p in (ROOT / 'static' / 'fonts').glob('*.woff2')) < 260_000
+
+
+def test_both_themes_define_the_same_tokens():
+    css = (ROOT / 'static' / 'css' / 'pp-system.css').read_text()
+    dark = css[css.index(':root,[data-theme="dark"]{'):]
+    light = css[css.index('[data-theme="light"]{'):]
+    names = lambda s: set(re.findall(r'(--[\w-]+):', s[:s.index('}')]))  # noqa: E731
+    assert names(dark) == names(light)
+
+
+def test_no_key_or_private_path_in_the_design():
+    for p in CSS + JS + HTML + sorted((ROOT / 'core' / 'design_f').glob('*.py')):
+        s = p.read_text()
+        assert not re.search(r'sk-[A-Za-z0-9]{16}|xai-[A-Za-z0-9]{16}|AIza[\w-]{20}|sk_live_|whsec_|/home/ultron', s), p.name

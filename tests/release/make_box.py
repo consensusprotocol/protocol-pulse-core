@@ -37,7 +37,7 @@ def wanted(path):
 # Everything the design adds to web-rc9's 65 files. A release lists each of them in core/RELEASE.json, and the site
 # checks that list when it starts, so a partly copied release reports "mismatch" on /health.
 DESIGN = ('core/design_f/*.py', 'core/design_f/*.json', 'templates/f/**/*.html', 'static/css/pp-system.css', 'static/css/pp-pages.css', 'static/css/pp-legacy.css',
-          'static/js/pp-*.js', 'static/vendor/*', 'static/fonts/*', 'static/brand/*')
+          'static/css/pp-books.css', 'static/images/books/*-*.jpg', 'static/js/pp-*.js', 'static/vendor/*', 'static/fonts/*', 'static/brand/*')
 
 
 def release_json(root, name):
@@ -72,6 +72,7 @@ def main(out):
         for test in sorted((release / folder).glob('*.py')):
             shutil.copy2(test, out / 'tests' / test.name)
     shutil.copy2(release / 'box_conftest.py', out / 'tests' / 'conftest.py')
+    shutil.copy2(release / 'qa' / 'paths.txt', out / 'tests' / 'paths.txt')
     shutil.copy2(release / 'rc9' / 'run.sh', out / 'run.sh')
     (out / 'core' / 'RELEASE.json').write_text(json.dumps(release_json(out, 'web-rc10-dev'), indent=1) + '\n')
     links = [p for p in out.rglob('*') if p.is_symlink()]

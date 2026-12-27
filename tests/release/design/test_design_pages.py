@@ -1,0 +1,164 @@
+"""Design on: every public page has the new look, sound structure and working links, and hides what must stay hidden."""
+import json
+import re
+from html.parser import HTMLParser
+from pathlib import Path
+
+import pytest
+
+import design_box as box
+
+m = box.load(True)
+SLUGS = box.seed(m)
+OLD_LOOK = {'/sentry'}          # an operator's page, listed in docs/integration/REPORT.md
+BARE = {'/offline'}             # must work without style sheets or a database
+ANSWERS = {'/yield': 404, '/books/market': 404, '/unsubscribe': 400, '/extension/download': 404}
+PAGES = [p for p in box.pages(m)] + ['/articles/' + SLUGS['design-0'], '/category/regulation', '/search?q=bitcoin', '/articles?page=2', '/media?show=test-show',
+                                     '/media?kind=listen', '/books?q=lepard&view=list', '/no-such-page']
+TURNSTILE = 'https://challenges.cloudflare.com/turnstile/'
+IDENTITY = re.compile(r'#dc2626|#ef4444|#b91c1c|bootstrap(\.bundle)?(\.min)?\.(css|js)|font-?awesome|cdnjs\.cloudflare|cdn\.jsdelivr|unpkg\.com|fonts\.(googleapis|gstatic)|three(\.module)?(\.min)?\.js', re.I)
+
+
+class Doc(HTMLParser):
+    def __init__(self, text):
+        super().__init__(convert_charrefs=True)
+        self.tags, self.title, self.inline, self._in, self._buf = [], '', [], None, ''
+        self.feed(text)
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        self.tags.append((tag, a))
+        if tag in ('title', 'script'):
+            self._in, self._buf = (tag, a), ''
+
+    def handle_data(self, data):
+        if self._in:
+            self._buf += data
+
+    def handle_endtag(self, tag):
+        if self._in and tag == self._in[0]:
+            if tag == 'title' and not self.title:
+                self.title = self._buf.strip()
+            if tag == 'script' and not self._in[1].get('src'):
+                self.inline.append((self._in[1].get('type', ''), self._buf))
+            self._in = None
+
+    def all(self, tag):
+        return [a for t, a in self.tags if t == tag]
+
+
+_seen = {}
+
+
+def page(path):
+    if path not in _seen:
+        _seen[path] = box.get(m, path)
+    return _seen[path]
+
+
+def html_pages():
+    return [p for p in PAGES if p not in OLD_LOOK]
+
+
+@pytest.mark.parametrize('path', html_pages())
+def test_page(path):
+    r = page(path)
+    want = ANSWERS.get(path, 404 if path == '/no-such-page' else 200)
+    if 300 <= r.status_code < 400:
+        assert r.headers['Location'].startswith(('/', 'https://')) and want == 200
+        return
+    assert r.status_code == want
+    if r.mimetype != 'text/html' or path in ('/unsubscribe', '/extension/download'):
+        return
+    text = r.get_data(as_text=True)
+    d = Doc(text)
+    assert not IDENTITY.search(text), IDENTITY.search(text)
+    assert path in BARE or 'css/pp-system.css' in text
+    assert len(d.all('h1')) == 1 and len(d.all('main')) == 1
+    assert 5 <= len(d.title) <= 90, d.title
+    assert d.all('html')[0].get('lang') == 'en'
+    if path in BARE:
+        return
+    metas = {a.get('name') or a.get('property'): a.get('content') for a in d.all('meta')}
+    assert metas.get('description') and metas.get('og:title') and metas.get('og:image', '').startswith('https://')
+    canon = [a['href'] for a in d.all('link') if a.get('rel') == 'canonical']
+    assert len(canon) == 1 and canon[0].startswith('https://protocolpulse.io/')
+    for a in d.all('script'):
+        src = a.get('src')
+        assert not src or src.startswith('/static/') or src.startswith(TURNSTILE), src
+        assert not src or 'defer' in a or 'async' in a, f'{src} blocks the first paint'
+    for a in d.all('img'):
+        assert 'alt' in a, a
+    ids = [a['id'] for _, a in d.tags if a.get('id')]
+    assert len(ids) == len(set(ids)), sorted({i for i in ids if ids.count(i) > 1})
+    code = [body for kind, body in d.inline if kind not in ('application/json', 'application/ld+json')]
+    assert len(code) == 1 and 'pp-theme' in code[0], f'{len(code)} inline scripts'
+    for kind, body in d.inline:
+        if kind.endswith('json'):
+            json.loads(body)
+
+
+def test_every_internal_link_answers():
+    seen, bad = {}, []
+    for path in html_pages():
+        r = page(path)
+        if r.status_code != 200 or r.mimetype != 'text/html':
+            continue
+        for a in Doc(r.get_data(as_text=True)).all('a'):
+            href = (a.get('href') or '').split('#')[0]
+            if href.startswith('https://protocolpulse.io/'):
+                href = href[len('https://protocolpulse.io'):]
+            if href.startswith('/') and not href.startswith('//'):
+                seen.setdefault(href, path)
+    assert len(seen) > 60
+    for href, where in sorted(seen.items()):
+        if href.startswith(('/static/', '/logout')):
+            ok = href.startswith('/logout') or (box.ROOT / href.split('?')[0].lstrip('/')).is_file()
+            if not ok:
+                bad.append((href, where, 'missing file'))
+            continue
+        s = box.get(m, href).status_code
+        if s >= 400 and s != 429:
+            bad.append((href, where, s))
+    assert not bad, bad
+
+
+def test_admin_and_old_look_untouched():
+    env = m.app.jinja_env
+    assert not (box.ROOT / 'templates' / 'f' / 'admin').exists()
+    for name in ('base.html', 'admin/base_admin.html', 'admin/dashboard.html'):
+        if (box.ROOT / 'templates' / name).exists():
+            assert Path(env.get_template(name).filename) == box.ROOT / 'templates' / name
+
+
+def test_withdrawn_articles_appear_nowhere():
+    assert box.get(m, '/articles/design-hidden').status_code == 404
+    for path in ('/', '/articles', '/search?q=withdrawn', '/category/Bitcoin', '/sitemap.xml', '/articles/design-0'):
+        body = box.get(m, path).data
+        assert b'SECRET-HIDDEN' not in body and b'design-hidden' not in body and b'Withdrawn bitcoin' not in body, path
+
+
+def test_articles_marked_for_a_plan_stay_off_the_homepage():
+    """Nothing on the site enforces articles.premium_tier (no article uses it); the homepage at least never leads with one."""
+    assert b'design-gated' not in box.get(m, '/').data
+
+
+def test_member_pages_need_a_member():
+    free, com = box.user(m, 'free'), box.user(m, 'commander')
+    for path in ('/dashboard', '/hub', '/commander/dashboard', '/terminal/account', '/subscription/success'):
+        r = box.get(m, path)
+        assert r.status_code == 302 and '/login' in r.headers['Location'], path
+        assert box.get(m, path, user=com).status_code in (200, 302), path
+    for path in ('/dashboard', '/hub', '/commander/dashboard', '/terminal/account'):
+        assert box.get(m, path, user=com).status_code == 200, path
+        assert box.get(m, path, user=free).status_code == 302, path
+
+
+def test_error_pages():
+    r = box.get(m, '/no-such-page')
+    assert r.status_code == 404 and b'<h1' in r.data and b'pp-system.css' in r.data
+    c = box.client(m)
+    codes = [c.get('/contact', base_url=box.HTTPS, headers={'Accept': 'text/html'}).status_code for _ in range(5)]
+    assert 429 in codes, codes
+    r = c.get('/contact', base_url=box.HTTPS, headers={'Accept': 'text/html'})
+    assert r.status_code == 429 and b'<h1' in r.data

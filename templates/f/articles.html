@@ -11,7 +11,7 @@
 <div class="agrid">{% for a in items %}{{ m.card(a, big=(loop.index <= 2 and pager.page == 1), lazy=loop.index > 2) }}{% endfor %}</div>
 {{ m.pages(pager) }}
 {% else %}
-<div class="empty"><h2>No reports on {{ topic }} yet</h2><p>We have not filed anything under this topic. The latest reporting is in <a class="link" href="/articles">News</a>.</p></div>
+<div class="empty">{% if topic %}<h2>No reports on {{ topic }} yet</h2><p>We have not filed anything under this topic. The latest reporting is in <a class="link" href="/articles">News</a>.</p>{% else %}<h2>No reports yet</h2><p>The first one will appear here.</p>{% endif %}</div>
 {% endif %}
 <div class="narrow nlwrap">{{ m.newsletter('nl') }}</div>
 {% endblock %}

@@ -1,0 +1,255 @@
+"""Design on: numbers, times and claims. What is missing or old is said to be missing or old, never filled in."""
+import hashlib
+import json
+import re
+import time
+from datetime import datetime, timedelta, timezone
+
+import pytest
+
+import design_box as box
+
+m = box.load(True)
+box.seed(m)
+from design_f import covers, editorial, filters, home, media, net, readings, shows  # noqa: E402
+
+NOW = datetime(2026, 12, 27, 19, 0, tzinfo=timezone.utc)
+
+
+# ---- network readings and slow data: never wait, keep the last good value, drop it when it is too old ----
+@pytest.fixture
+def clean_net(monkeypatch, tmp_path):
+    monkeypatch.setattr(net, '_data', {})
+    monkeypatch.setattr(net, '_next', {})
+    monkeypatch.setattr(net, '_slow', {})
+    monkeypatch.setattr(net, '_retry', {})
+    monkeypatch.setattr(net, '_reading', set())
+    monkeypatch.setattr(net, '_busy', False)
+    monkeypatch.setattr(net, '_CACHE', tmp_path / 'cache')
+
+
+def _until(check, seconds=5):
+    end = time.time() + seconds
+    while time.time() < end:
+        if check():
+            return True
+        time.sleep(.02)
+    return False
+
+
+def test_seed_never_waits(clean_net, monkeypatch):
+    monkeypatch.setattr(net, '_get', lambda key: time.sleep(.3) or {'k': key})
+    t = time.time()
+    assert net.seed() == {}
+    assert time.time() - t < .2
+    assert _until(lambda: len(net._data) == len(net._EVERY), 8)
+    d = net.seed()
+    assert set(d) == set(net._EVERY) and all(v['polled_at'] > (t - 1) * 1000 for v in d.values())
+
+
+def test_seed_keeps_the_last_value_when_the_source_fails_and_drops_an_old_one(clean_net, monkeypatch):
+    now = int(time.time() * 1000)
+    net._data.update(fees={'data': {'fastestFee': 3}, 'polled_at': now - 3600_000}, price={'data': {'USD': 1}, 'polled_at': now - 7 * 3600_000})
+
+    def fail(key):
+        raise OSError('down')
+    monkeypatch.setattr(net, '_get', fail)
+    d = net.seed()
+    assert d['fees']['polled_at'] == now - 3600_000 and 'price' not in d
+
+
+def test_cached_reads_in_the_background_and_survives_a_restart(clean_net, monkeypatch):
+    calls = []
+    t = time.time()
+    assert net.cached('k', lambda: time.sleep(.2) or calls.append(1) or [1, 2], 60, 600) is None
+    assert time.time() - t < .15
+    assert _until(lambda: net._slow.get('k'))
+    assert net.cached('k', lambda: calls.append(1), 60, 600)['value'] == [1, 2] and len(calls) == 1
+    net._slow.clear()  # a restart: the copy on disk is used at once
+    assert net.cached('k', lambda: calls.append(1), 60, 600)['value'] == [1, 2] and len(calls) == 1
+
+
+def test_cached_gives_nothing_when_the_last_value_is_too_old(clean_net):
+    net._slow['k'] = {'at': time.time() - 700, 'value': 5}
+
+    def fail():
+        raise OSError('down')
+    assert net.cached('k', fail, 60, 600) is None
+    assert _until(lambda: 'k' in net._retry)
+    assert net._slow['k']['value'] == 5
+    seen = []
+    net.cached('k', lambda: seen.append(1), 60, 600)  # a failed source is left alone for five minutes
+    time.sleep(.1)
+    assert not seen
+
+
+# ---- editorial screen ----
+def _a(**k):
+    return {'id': 1, 'title': 'Bitcoin miners report output', 'excerpt': 'Two miners said output rose.', 'source_url': 'https://example.com/a', 'record': None, **k}
+
+
+@pytest.mark.parametrize('change,rule', [({'source_url': ''}, 'e1'), ({'source_url': 'http://example.com'}, 'e1'), ({'title': 'Ethereum gas falls', 'excerpt': 'Fees fell.'}, 'e2'),
+                                         ({'title': 'Bitcoin exchange hacked', 'excerpt': 'Everything is gone.'}, 'e4')])
+def test_not_eligible(change, rule):
+    r = editorial.screen(_a(**change))
+    assert not r[rule] and not r['eligible'] and not r['prominent']
+
+
+def test_consequential_claims_need_a_record_for_a_prominent_place():
+    a = _a(title='Bitcoin exchange hacked', excerpt='Police said coins were stolen.')
+    assert editorial.screen(a)['eligible'] and not editorial.screen(a)['prominent']
+    assert editorial.screen({**a, 'record': {'claims': [1]}})['prominent']
+
+
+def test_blocked_article(monkeypatch):
+    monkeypatch.setattr(editorial, '_file', lambda name: {'ids': [1]} if name == 'blocklist.json' else {})
+    assert not editorial.screen(_a())['eligible']
+
+
+CLAIM = {'claim': 'x', 'source': 'https://example.com', 'checked_by': 'A. Person', 'checked_at': '2026-12-27', 'result': 'confirmed'}
+
+
+@pytest.mark.parametrize('claims,ok', [([CLAIM], True), ([], False), (None, False), ('yes', False), ([{**CLAIM, 'checked_by': ' '}], False), ([CLAIM, {'claim': 'y'}], False)])
+def test_source_checked_needs_a_complete_record(monkeypatch, claims, ok):
+    monkeypatch.setattr(editorial, '_file', lambda name: {'7': {'claims': claims}})
+    assert bool(editorial.record(7)) is ok
+
+
+def test_no_page_claims_a_check_without_a_record():
+    for path in ('/', '/articles', '/articles/design-0'):
+        t = box.get(m, path).get_data(as_text=True)
+        assert 'Source-checked<' not in t and '>Verified' not in t, path
+
+
+# ---- Pulse Check: three gates ----
+def _publication(**change):
+    gate = {'granted': True, 'actor': 'owner', 'at': '2026-12-27T10:00:00Z', 'ref': 'test'}
+    d = {'schema_version': '1.0', 'episode_id': 'pc-2026-12-27', 'title': 'Pulse Check', 'summary': 'x', 'published_at': '2026-12-27T11:00:00Z', 'duration_seconds': 600,
+         'youtube_video_id': 'abcdefghijk', 'youtube_url': 'https://www.youtube.com/watch?v=abcdefghijk', 'embed_url': 'https://www.youtube-nocookie.com/embed/abcdefghijk',
+         'thumbnail': {'url': 'https://i.ytimg.com/vi/abcdefghijk/hqdefault.jpg', 'width': 480, 'height': 360}, 'approval_status': 'approved', 'approved_by': 'owner',
+         'approved_at': '2026-12-27T10:00:00Z', 'written_at': '2026-12-27T10:00:00Z', 'producer': 'test', 'editorial_approval': gate, 'telegram_review_approval': gate,
+         'public_publication_authorization': gate, **change}
+    d['checksum'] = 'sha256:' + hashlib.sha256(json.dumps(d, ensure_ascii=False, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+    return d
+
+
+def _with(monkeypatch, tmp_path, record):
+    p = tmp_path / 'data' / 'publications' / 'pulse_check'
+    p.mkdir(parents=True)
+    if record is not None:
+        (p / 'latest.json').write_text(json.dumps(record))
+    monkeypatch.setattr(home, 'ROOT', tmp_path)
+    return home.pulse_check(NOW)
+
+
+def test_pulse_check_absent(monkeypatch, tmp_path):
+    assert _with(monkeypatch, tmp_path, None) is None
+
+
+def test_pulse_check_with_every_gate(monkeypatch, tmp_path):
+    r = _with(monkeypatch, tmp_path, _publication())
+    assert r and r['title'] == 'Pulse Check' and r['latest'] and r['hero']
+
+
+def test_pulse_check_ages(monkeypatch, tmp_path):
+    r = _with(monkeypatch, tmp_path, _publication(published_at='2026-12-24T11:00:00Z'))
+    assert r['hero'] and not r['latest']
+
+
+@pytest.mark.parametrize('gate', ['editorial_approval', 'telegram_review_approval', 'public_publication_authorization'])
+def test_pulse_check_with_a_gate_closed(monkeypatch, tmp_path, gate):
+    assert _with(monkeypatch, tmp_path, _publication(**{gate: {'granted': False, 'actor': 'owner', 'at': '2026-12-27T10:00:00Z', 'ref': 'test'}})) is None
+
+
+def test_pulse_check_changed_after_approval(monkeypatch, tmp_path):
+    d = _publication()
+    d['title'] = 'Something else'
+    assert _with(monkeypatch, tmp_path, d) is None
+
+
+# ---- market readings ----
+@pytest.mark.parametrize('value,want', [(5, 5.0), (0, None), (None, None), ('7', None), (float('nan'), None), (True, None), (float('inf'), None)])
+def test_a_reading_is_a_real_number_or_missing(value, want):
+    assert readings._num({'a': {'b': value}}, ('a', 'b')) == want
+
+
+def _record(tmp_path, monkeypatch, age):
+    d = tmp_path / 'sc'
+    d.mkdir()
+    (d / 'latest.json').write_text(json.dumps({'timestamp': (NOW - age).isoformat(), 'options': {'dvol': 44.2}, 'macro': {'gold_price': 4000.0}, 'btc': {'price': 80000.0}}))
+    (d / 'history.jsonl').write_text('')
+    monkeypatch.setattr(readings, '_DIR', d)
+    monkeypatch.setattr(readings, '_days', {'day': None, 'rows': {}})
+    monkeypatch.setattr(net, 'cached', lambda *a, **k: None)
+    return readings.desk(NOW)
+
+
+def test_desk_shows_only_what_was_recorded(tmp_path, monkeypatch):
+    d = _record(tmp_path, monkeypatch, timedelta(minutes=5))
+    assert [r['label'] for r in d['items']] == ['Expected volatility', 'Gold'] and d['items'][0]['text'] == '44.2'
+    assert '20.0 ounces' in d['items'][1]['note']
+
+
+def test_desk_is_empty_when_the_record_is_old(tmp_path, monkeypatch):
+    d = _record(tmp_path, monkeypatch, timedelta(hours=4))
+    assert d['items'] == [] and d['at'] == 0
+
+
+def test_terminal_without_any_data_still_answers():
+    t = box.get(m, '/terminal').get_data(as_text=True)
+    assert re.search(r'no reading|not available|unavailable|could not', t, re.I)
+
+
+# ---- times, texts, addresses ----
+def test_times_are_eastern():
+    assert filters.stamp(datetime(2026, 12, 27, 18, 5), NOW) == '13:05 ET'
+    assert filters.stamp(datetime(2026, 12, 17, 4, 6), NOW) == 'Dec 16, 23:06 ET'
+    assert filters.stamp(datetime(2025, 3, 4, 12), NOW) == 'Mar 4, 2025'
+    assert filters.stamp(datetime(2026, 7, 1, 16, 0), NOW) == 'Jul 1, 12:00 ET'  # daylight time
+    assert filters.stamp(None) == ''
+
+
+def test_plain_text_has_no_markup():
+    assert filters.plain('<p>A <b>bold</b> &amp; plain</p><script>x</script>').startswith('A bold & plain')
+    assert filters.plain('one two three four', 12) == 'one two\u2026'
+
+
+@pytest.mark.parametrize('text,want', [('Bitcoin\u00e2\u20ac\u2122s rise', 'Bitcoin\u2019s rise'), ('Plain title', 'Plain title'), ('Caf\u00e9 bitcoin', 'Caf\u00e9 bitcoin'), (None, '')])
+def test_broken_titles_are_repaired(text, want):
+    assert media.title(text) == want
+
+
+@pytest.mark.parametrize('value,want', [('4748', '1 h 19 min'), ('01:19:08', '1 h 19 min'), ('45:10', '45 min'), ('', ''), ('abc', ''), ('0', ''), ('9999999', '')])
+def test_episode_length(value, want):
+    assert media.length(value) == want
+
+
+def test_one_episode_as_audio_and_video_is_listed_once():
+    with m.app.app_context():
+        items = media.episodes()
+    assert items and len({(e['slug'], e['title']) for e in items}) == len(items)
+    assert all(e['audio'] or e['video'] for e in items) and not any('/shorts/' in e['source'] for e in items)
+
+
+def test_series():
+    assert len(shows.SERIES) == 4 and all(len(s['episodes']) >= 5 for s in shows.SERIES if 'episodes' in s)
+    assert shows.of_book('the-genesis-book') == '/podcasts#genesis_book' and shows.of_book('nothing') == ''
+    assert box.get(m, '/series/the-genesis-book').headers['Location'].endswith('/podcasts#genesis_book')
+
+
+# ---- covers ----
+@pytest.mark.parametrize('path', ['/media/cover/books/401/big_print.jpg', '/media/cover/books/400/nothing.jpg', '/media/cover/books/400/..%2f..%2fcore%2fapp.py',
+                                  '/media/cover/core/400/app.py', '/media/cover/books/400/%2e%2e', '/media/cover/books/400/big_print.jpg.py'])
+def test_covers_serve_only_covers(path):
+    assert box.get(m, path).status_code == 404
+
+
+def test_cover_is_small_and_cached():
+    r = box.get(m, '/media/cover/books/400/big_print.jpg')
+    assert r.status_code == 200 and r.mimetype == 'image/webp' and len(r.data) < 60_000 and 'max-age=31536000' in r.headers['Cache-Control']
+
+
+def test_cover_addresses():
+    assert covers.local('/static/images/headers/a.jpg', 400) == '/media/cover/headers/400/a.jpg'
+    assert covers.local('https://evil.example/static/images/../a.jpg', 400) is None
+    assert covers.share('https://images.pexels.com/photos/1/a.jpg').endswith('w=1200&h=630') and covers.share('https://evil.example/a.jpg') is None

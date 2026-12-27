@@ -3,6 +3,8 @@
 # design tests (design/). Each part runs in parallel on its own copy, so parts cannot affect each other.
 #
 # Usage: tests/release/run_isolated.sh [part-name]      env: PP_BOX_DIR=<scratch dir>
+#        PP_BOX_ENV="PP_FEATURE_DESIGN_F=1" runs web-rc9's tests against the new pages: read its failures one by one,
+#        some of those tests look for the old pages' markup (docs/integration/15_SITE_QA.md lists them).
 # Exit code 0 only when every part passed.
 set -uo pipefail; umask 077
 HERE=$(cd "$(dirname "$0")" && pwd); BASE=$(mktemp -d "${PP_BOX_DIR:-${TMPDIR:-/tmp}}/ppsuite.XXXXXX")
@@ -19,7 +21,7 @@ run() { # run <copy> <share or ""> <test files...>
     --ro-bind /usr /usr --symlink usr/bin /bin --symlink usr/lib /lib --symlink usr/lib64 /lib64 --ro-bind "$pkgs" "$pkgs" \
     --ro-bind /etc/localtime /etc/localtime --ro-bind /etc/ssl/certs /etc/ssl/certs --ro-bind /etc/fonts /etc/fonts \
     --tmpfs /tmp --dev /dev --proc /proc --bind "$R" "$target" --bind "$R" /home/ultron/protocol_pulse \
-    --chdir "$target/core" -- /bin/bash "$target/run.sh" env PP_SHARE="$share" PP_READING_PREVIEW=1 PP_BRIEF_PREVIEW=1 \
+    --chdir "$target/core" -- /bin/bash "$target/run.sh" env PP_SHARE="$share" PP_READING_PREVIEW=1 PP_BRIEF_PREVIEW=1 ${PP_BOX_ENV:-} \
     timeout 600 python3 -m pytest -p no:cacheprovider -W ignore -rfE --tb=short "${files[@]}"
 }
 pids=(); names=()
