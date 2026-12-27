@@ -22,7 +22,7 @@ exec env -i HOME="$target/home" LANG=C.UTF-8 PATH=/usr/bin:/bin /usr/bin/bwrap -
   --ro-bind /etc/localtime /etc/localtime --ro-bind /etc/ssl/certs /etc/ssl/certs --ro-bind /etc/resolv.conf /etc/resolv.conf \
   --ro-bind /etc/hosts /etc/hosts --ro-bind /etc/nsswitch.conf /etc/nsswitch.conf --tmpfs /tmp --dev /dev --proc /proc \
   --bind "$BOX" "$target" --bind "$BOX" "$PROD" --ro-bind "$BOX/pv" /opt/pv --ro-bind "$PROD/data" /prod_data \
-  --ro-bind "$WT/templates" "$PROD/templates" --ro-bind "$WT/static" "$PROD/static" --ro-bind "$PROD/static/images" "$PROD/static/images" \
+  --ro-bind "$WT/templates" "$PROD/templates" --ro-bind "$WT/static" "$PROD/static" --ro-bind "$PROD/static/images" "$PROD/static/images" --ro-bind "$WT/static/images/books" "$PROD/static/images/books" \
   --chdir "$PROD/core" -- /usr/bin/env -i PATH=/usr/bin:/bin HOME="$target/home" LANG=C.UTF-8 PYTHONUSERBASE=/home/ultron/.local \
   PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$PROD/core" DATABASE_URL="sqlite:///$PROD/instance/protocol_pulse.db" \
   SESSION_SECRET=preview-only-secret-not-production-000000000000000000000000 PP_SENTINEL_ENABLED=0 PP_STARTUP_BATCH_CLASSIFY=0 \

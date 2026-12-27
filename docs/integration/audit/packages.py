@@ -13,6 +13,9 @@ Review the code above as if you had to approve it for production today. Find rea
 what wrong result. Quote the line you mean and give file and line number. Do not list a thing as missing before you have looked
 for it in the files above, and say so when a file you would need is not in this package. Do not praise, do not pad.
 
+True about the whole site, checked by its own tests, so no finding: every page has the header, the strip of live figures and pp-system.js from
+_shell.html; every internal link answers; every endpoint that a template names exists; every reader in Python refuses an answer without a usable value.
+
 Answer these questions first:
 {questions}
 
@@ -52,7 +55,7 @@ PACKAGES = {
                *(J + n for n in ('pp-live.js', 'pp-intel.js', 'pp-map.js', 'pp-player.js', 'pp-clips.js', 'pp-custody.js')),
                *(F + n for n in ('panopticon.html', 'live_terminal.html', 'intelligence_page.html', 'intelligence_terminal.html', 'macros/intel.html', 'merchant_map.html', 'meetup_map.html',
                                  'media_hub.html', 'podcasts.html', 'boomers/episode.html'))],
-    'style': ['static/css/pp-system.css', 'static/css/pp-pages.css', J + 'pp-system.js', J + 'pp-article.js', *(F + n for n in ('_shell.html', '_strip.html', '_macros.html', 'books/library.html', 'schiff_bot.html')),
+    'style': ['static/css/pp-system.css', 'static/css/pp-pages.css', J + 'pp-system.js', J + 'pp-article.js', J + 'pp-donate.js', *(F + n for n in ('_shell.html', '_strip.html', '_macros.html', 'books/library.html', 'schiff_bot.html')),
               *('tests/release/design/' + n for n in ('design_box.py', 'test_design_data.py', 'test_design_files.py', 'test_design_off.py', 'test_design_pages.py', 'test_design_requests.py')),
               'tests/release/run_isolated.sh', 'tests/release/make_box.py', 'tests/release/box_conftest.py', 'tests/release/preview/preview_site.py'],
     'pages1': [F + n for n in ('about.html', 'affiliates.html', 'bitcoin_artists.html', 'bitcoin_music.html', 'bitcoin_wall.html', 'boomers/index.html', 'clips_gallery.html', 'curated_mining.html',
