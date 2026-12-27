@@ -118,6 +118,7 @@ Found while checking, named by no reviewer: `/charts` and `/intelligence/backtes
 | Sources missing on phones | False: the homepage has them under the readings | Rejected |
 | Text at 200 %, wider text spacing | 93 pages at two widths with the spacing of WCAG 1.4.12 | **Fixed**: block tiles wrap. Long video titles end in "…" and are complete at the link |
 | Copying without the browser's permission | True | **Fixed** |
+| Menu and page start at different left edges | True, 76 px at every size | Kept: the approved prototype F has the same wider menu |
 
 Found while checking: controls were measured only on phones. At 820 px with touch, 13 source links on `/cypherpunks` and three in the
 Terminal were too small. **Fixed**; the checker now measures tablets too.
@@ -136,3 +137,17 @@ Terminal were too small. **Fixed**; the checker now measures tablets too.
 | Tracker table without headings (GPT-4o) | False: it has three | Rejected |
 | "Tax is your own question" (GPT-4o) | The next sentence says to ask someone who knows the rules | Kept |
 | Date of the privacy policy | The policy is the owner's text and was not changed | Kept, listed in the report |
+
+## Found by our own checks after cycle 1
+
+No reviewer named these. They came from a new check that presses every button by key (`tests/release/qa/keys_qa.py`), from the page
+matrix (92 pages, five sizes, two themes) and from the link crawl.
+
+| Finding | Result |
+|---|---|
+| Both maps: choosing an entry lost the keyboard's place; Enter on a group did nothing; Escape did not close the popup; 696 list buttons in the way | **Fixed** |
+| Buttons that wait for an answer were switched off with `disabled`, which takes the focus away (ten scripts, also the words of the drill) | **Fixed**: `PP.off()` |
+| `/hub` replaced a panel every five minutes even while the keyboard was in it | **Fixed** |
+| Links to single transactions 19 px high on tablets | **Fixed**: 44 px for touch, 24 px for a mouse |
+| One guide under two addresses, each calling itself the main one | **Fixed**: `/sovereign-custody` |
+| Our LinkedIn page does not exist (404 in a browser) | Link removed, also from the data for search engines |

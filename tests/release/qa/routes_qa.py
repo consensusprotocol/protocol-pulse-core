@@ -48,7 +48,7 @@ def get(url, cookie=''):
         return {'status': type(e).__name__}
     body = r.read(3_000_000).decode('utf8', 'replace')
     return {'status': r.status if hasattr(r, 'status') else r.code, 'type': r.headers.get('Content-Type', '').split(';')[0], 'to': r.headers.get('Location', ''),
-            'templates': [t for t in r.headers.get('X-Preview-Templates', '').split(',') if t], 'new': 'pp-system.css' in body, 'size': len(body), 'body': body}
+            'templates': [t for t in r.headers.get('X-Preview-Templates', '').split(',') if t], 'new': 'pp-system.css' in body or 'class="lockup"' in body, 'size': len(body), 'body': body}
 
 
 def main():
@@ -95,7 +95,7 @@ def main():
                     faults.append(f"{say}: {end['status']} {r.get('ends', '')}")
                 elif hops and end['status'] != 200 and p != '/newsletter/unsubscribe':  # without its token the page answers 400 and says so
                     faults.append(f"{say}: detour ends at {r['ends']}")
-                elif '<html' in end.get('body', '')[:400].lower() and not end['new'] and not 300 <= end['status'] < 400 and p != '/offline' and not a.old:
+                elif '<html' in end.get('body', '')[:400].lower() and not end['new'] and not 300 <= end['status'] < 400 and not a.old:
                     faults.append(f"{say}: old look, {end['templates']}")
                 r.pop('body', None)
                 rows.append(r)

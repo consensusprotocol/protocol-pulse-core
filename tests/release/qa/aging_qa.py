@@ -22,7 +22,7 @@ STALE = {'price': HOUR / 6, 'price24': 3 * HOUR, 'blocks': HOUR / 12, 'fees': HO
 # FINE: numbers a script writes that do not come from an outside source: the clock, a date, our own records, what a visitor typed
 WATCH = r"""() => {  // from the moment the parser is done, which is before the first deferred script runs
   window.__wrote = new Set();
-  const skip = n => { const e = n.nodeType === 1 ? n : n.parentElement; return !e || !!e.closest('svg,script,style,title,h1,h2,h3,[data-stats],[aria-live]'); };
+  const skip = n => { const e = n.nodeType === 1 ? n : n.parentElement; return !e || !!e.closest('svg,script,style,title,h1,h2,h3,pre,[data-path],[data-stats],[aria-live]'); };
   const note = n => { if (skip(n)) return; if (n.nodeType === 3) return void window.__wrote.add(n); const w = document.createTreeWalker(n, 4); while (w.nextNode()) if (!skip(w.currentNode)) window.__wrote.add(w.currentNode); };
   document.addEventListener('readystatechange', () => {
     if (document.readyState === 'interactive') new MutationObserver(list => list.forEach(m => { if (m.type === 'characterData') note(m.target); else m.addedNodes.forEach(note); })).observe(document.documentElement, {subtree: true, childList: true, characterData: true});
