@@ -32,6 +32,7 @@ from datetime import datetime, timedelta
 import threading
 import time
 
+import features
 auth_bp = Blueprint('auth', __name__)
 
 @auth_bp.route('/webhook/printful', methods=['POST'])
@@ -158,6 +159,7 @@ def signup():
     return redirect('/join', code=302)
 
 @auth_bp.route('/join')
+@features.design('pages.show', 'join.html')
 def join_page():
     """Premium onboarding / join page."""
     from services.price_service import PriceService
