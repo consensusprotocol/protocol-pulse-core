@@ -24,11 +24,14 @@ FOCUS = """() => { const e = document.activeElement; if (!e || e === document.bo
   const ring = (s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) >= 2) || (s.boxShadow && s.boxShadow !== 'none'); if (e.tagName === 'IFRAME' || e.closest('.cf-turnstile')) return {key: 'outside', ok: true}; /* Cloudflare's own box */
   const x = Math.min(Math.max(r.left + r.width / 2, 0), innerWidth - 1), y = Math.min(Math.max(r.top + Math.min(r.height / 2, 20), 0), innerHeight - 1), hit = document.elementFromPoint(x, y);
   const seen = r.bottom > 0 && r.top < innerHeight && r.width > 0 && !!hit && (hit === e || e.contains(hit) || hit.contains(e));
-  e.__n = e.__n || (window.__n = (window.__n || 0) + 1); return {key: e.__n, ok: !!ring && seen, what: e.tagName.toLowerCase() + ' ' + (e.getAttribute('aria-label') || e.textContent || e.name || '').trim().slice(0, 40), ring: !!ring, seen}; }"""
+  window.__last = e; e.__n = e.__n || (window.__n = (window.__n || 0) + 1); return {key: e.__n, ok: !!ring && seen, what: e.tagName.toLowerCase() + ' ' + (e.getAttribute('aria-label') || e.textContent || e.name || '').trim().slice(0, 40), ring: !!ring, seen}; }"""
 
 
-AFTER_BOX = """() => { const b = [...document.querySelectorAll('.cf-turnstile')].find(x => x.contains(document.activeElement)); if (!b) return;
-  const n = [...document.querySelectorAll('a[href],button,input,select,textarea,summary')].find(e => (b.compareDocumentPosition(e) & 4) && !b.contains(e) && e.getBoundingClientRect().height); if (n) n.focus({focusVisible: true}); }"""
+AFTER_BOX = """() => { const after = (x, y) => !!(x.compareDocumentPosition(y) & 4), l = window.__last,
+    all = [...document.querySelectorAll('a[href],button,input,select,textarea,summary')].filter(e => !e.closest('.cf-turnstile') && e.getBoundingClientRect().height),
+    boxes = [...document.querySelectorAll('.cf-turnstile')],
+    b = boxes.find(x => x.contains(document.activeElement)) || (l && boxes.find(x => after(l, x) && !all.some(c => after(l, c) && after(c, x)))); /* it may reload and drop the cursor */
+  const n = b && all.find(e => after(b, e)); if (n) n.focus({focusVisible: true}); return !!n; }"""
 
 
 CONTROLS = """() => [...document.querySelectorAll('a[href],button,input:not([type=hidden]),select,textarea,summary,[tabindex="0"]')].filter(e => !e.disabled && e.tabIndex >= 0 && !e.closest('.cf-turnstile,[inert]')
@@ -49,6 +52,8 @@ async def focus(page):
                 continue
             await page.evaluate(AFTER_BOX)
             f = await page.evaluate(FOCUS)
+        if f is None and await page.evaluate(AFTER_BOX):
+            f = await page.evaluate(FOCUS)
         if f is None and not around:  # the end of the page: a page that puts the cursor in a field starts in the middle
             around = True
             continue
@@ -57,6 +62,9 @@ async def focus(page):
         if f['key'] == 'outside':
             continue
         seen.add(f['key'])
+        if not f['ok']:  # the page may still be scrolling to it
+            await page.wait_for_timeout(250)
+            f = await page.evaluate(FOCUS) or f
         if not f['ok']:
             bad.append(f)
     if len(seen) < want * .97 - 1:

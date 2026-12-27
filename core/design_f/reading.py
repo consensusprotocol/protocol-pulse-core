@@ -3,12 +3,12 @@ twenty per page, working topic filters, 720px body, no sidebar). No provider is 
 import re
 from urllib.parse import quote_plus
 
-from flask import abort, redirect, render_template, request, url_for
+from flask import Response, abort, redirect, render_template, request, url_for
 from markupsafe import Markup, escape
 from sqlalchemy import func, text
 
 from . import covers
-from .filters import card, plain
+from .filters import article_path, card, plain
 
 PER_PAGE = 20
 
@@ -76,7 +76,8 @@ def article(article):
             .order_by(models.Article.created_at.desc()).limit(8).all())
     words = len(plain(article.content).split())
     return render_template('article_detail.html', article=article, a=a, points=points[:4],
-                           body_html=pages._article_body_without_tldr(article.content or ''),
+                           body_html=re.sub(r'<(/?)h1\b', r'<\1h2', pages._article_body_without_tldr(article.content or '')),  # the page's own title is the h1
+                          
                            more=[c for c in map(card, more) if c['eligible']][:3], minutes=max(1, round(words / 230)), words=words,
                            share_image=covers.share(article.cover_image_url), canonical=url_for('pages.article_detail_by_slug', slug=article.slug) if article.slug else request.path)
 
@@ -105,3 +106,26 @@ def search():
                 items.append(c)
     return render_template('search.html', q=q, topic=topic, items=items, topics=by_topic, pager=pager)
 
+
+# The pages a search engine should know, each under the one address it calls itself by. /books is closed to search engines by
+# routes_books.py for now, so it is not listed. tests/release/qa/seo_qa.py opens every address here.
+_MAP = ('/ /articles /terminal /media /join /briefing /dossier /live /charts /mining /mining-risk /sentiment /nodes /whale-watcher /panopticon '
+        '/intelligence-v2 /intelligence/alerts /intelligence/scenarios /intelligence/backtest /intelligence/stats /intelligence/api /ai-tracker '
+        '/solo-slayers /sovereign-money /wall /hud /podcasts /bitcoin-music /bitcoin-artists /bitcoin-boomers /clips /events /cypherpunks /philosophy '
+        '/nostr /faye /freedom-tech /map /meetup-map /guides/cold-storage /drill /scorecard /operator-costs /commander /premium /api-access '
+        '/sponsors /affiliates /newsletter /about /contact /donate /donate/bitcoin /privacy-policy').split()
+
+
+def sitemap():
+    """The old sitemap named reports by number, and each of those 500 addresses forwards. Here every address is the final one."""
+    import models
+    import routes_helpers
+    A = models.Article
+    rows = (models.db.session.query(A.id, A.slug, A.updated_at, A.created_at).filter(routes_helpers.public_article_filter())
+            .order_by(A.created_at.desc()).limit(1000).all())
+    out = [f'<url><loc>https://protocolpulse.io{p}</loc></url>' for p in _MAP]
+    for a in rows:
+        when = a.updated_at or a.created_at
+        out.append(f'<url><loc>https://protocolpulse.io{article_path(a)}</loc>' + (f'<lastmod>{when:%Y-%m-%d}</lastmod>' if when else '') + '</url>')
+    return Response('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + '\n'.join(out) + '\n</urlset>\n',
+                    mimetype='application/xml')

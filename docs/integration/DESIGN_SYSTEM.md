@@ -16,6 +16,7 @@ The design is switched on with `PP_FEATURE_DESIGN_F=1`. With it on, Flask looks 
 | `static/css/pp-pages.css` | Styles for pages built on `_shell.html`. |
 | `static/css/pp-legacy.css` | The few old shared rules converted pages still use. Generated: do not edit. |
 | `static/js/pp-system.js` | Theme, menu, data states, saved items, newsletter form, click-to-load video. Global `PP`. |
+| `static/js/pp-chart.js` | The one chart script (see Charts). Load it before the page's own script. |
 | `core/design_f/` | Python side. `@features.design('module.function')` on a route sends it to `design_f/module.py` when the design is on. |
 
 Page-only CSS goes in a `<style>` inside `{% block head %}`. On a converted page keep the prefix `:where(.legacy)`.
@@ -51,6 +52,20 @@ Page-only CSS goes in a `<style>` inside `{% block head %}`. On a converted page
 5. Claims about us (audience, uptime, counts, quotes from customers) stay only if our own records show them. Otherwise take them off the
    page and list them in the page report.
 6. Times are Eastern Time and say `ET`.
+
+7. A figure worked out from a live reading (a share, a countdown, a price in sats) clears itself when the state of that reading is
+   `unavailable`. `PP.on` only calls back after a reading; ask `PP.state(...)` on `PP.tick` as well. `aging_qa.py` finds what you missed.
+8. `data-state` and `data-panel` belong to the engine. Use another name for a page's own states.
+9. Data that is slow or rarely changes: `net.cached(key, read, every, keep)` in Python. It never waits, reads in the background, keeps the
+   last value on disk and returns its time. Give `keep` a value after which showing nothing is better.
+10. Messages that older server code puts on a page (`flash`) go through `{{ message|said }}`; reword them in `_SAY` in `filters.py`.
+
+## Charts
+
+`<figure data-chart="ID">` with a `.ch__plot`, and `<script type="application/json" id="ID">` with its points and options; the comment
+at the top of `pp-chart.js` lists both. `PP.charts()` draws all of them again after new data. `[data-ranges="ID"]` holds the range
+buttons, `[data-stats="ID"]` the figures for the chosen range. Each chart has a name, a table or
+text with the same facts, a tooltip by mouse, finger and arrow keys, and at most three series, each labelled at its end.
 
 ## Speed and privacy
 

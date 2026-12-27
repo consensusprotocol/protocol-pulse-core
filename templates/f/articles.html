@@ -2,7 +2,7 @@
 {% import '_macros.html' as m with context %}
 {% set name = topic or 'News' %}
 {% block title %}{{ name }}{% if pager.page > 1 %}, page {{ pager.page }}{% endif %} | Protocol Pulse{% endblock %}
-{% block meta_description %}{% if topic %}Protocol Pulse reporting on {{ topic }}, newest first.{% else %}Every Protocol Pulse report, newest first: Bitcoin, markets, mining, regulation and freedom technology.{% endif %} Each report says whether its claims have been checked.{% endblock %}
+{% block meta_description %}{% if topic %}Protocol Pulse reporting on {{ topic }}, newest first.{% else %}Every Protocol Pulse report, newest first: Bitcoin, markets, mining, regulation and freedom technology.{% endif %} Each report says whether its claims have been checked.{% if pager.page > 1 %} Page {{ pager.page }} of {{ pager.pages }}.{% endif %}{% endblock %}
 {% block canonical %}{{ request.path }}{% if pager.page > 1 %}?page={{ pager.page }}{% endif %}{% endblock %}
 {% block content %}
 <header class="phead"><h1 class="ph1">{{ name }}</h1><p class="lede">{% if topic %}Our reports on {{ topic }}, newest first.{% else %}Every report we have filed, newest first.{% endif %} Each one says whether its claims have been checked.</p></header>

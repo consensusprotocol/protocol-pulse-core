@@ -76,6 +76,7 @@ def robots_txt():
     return Response("\n".join(lines), mimetype="text/plain")
 
 @pages_bp.route('/sitemap.xml')
+@features.design('reading.sitemap')
 def sitemap_xml():
     """Simple sitemap for SEO: home, articles, key public pages."""
     base = "https://protocolpulse.io"  # V31 SEO FIX: hardcode production URL (was localhost via tunnel)
@@ -251,6 +252,7 @@ def generate_todays_signal():
             + (f", with {left:,} blocks until the next difficulty adjustment." if left else "."))
 
 @pages_bp.route('/live')
+@features.design('intel.live')
 def live_terminal():
     """Live Settlement Terminal - Real-time Bitcoin network visualization"""
     return render_template('live_terminal.html')
@@ -374,6 +376,7 @@ def whale_watcher():
 
 @pages_bp.route('/bitfeed-live')
 @pages_bp.route('/bitfeed-ultimate')
+@features.design('intel.to_live')
 def bitfeed_ultimate():
     """Ultimate Bitfeed Visualizer - Blocks assemble into B, explode on new block"""
     return render_template('bitfeed_ultimate.html')
@@ -854,6 +857,7 @@ def _get_sovereign7_chapters():
     return SOVEREIGN7_CHAPTERS_FALLBACK
 
 @pages_bp.route('/dossier')
+@features.design('intel.dossier')
 def dossier():
     """The Protocol Pulse Dossier — Sovereign 7 (7 chapters). Main dossier template is dossier.html."""
     chapters = _get_sovereign7_chapters()
@@ -864,6 +868,7 @@ def dossier():
     return resp
 
 @pages_bp.route('/dossier/classic')
+@features.design('intel.to_dossier')
 def dossier_classic():
     """The Protocol Pulse Dossier — full 32-slide version."""
     manifest_path = _dossier_manifest_path()
@@ -2017,6 +2022,7 @@ def intelligence_main():
     return redirect('/terminal', code=302)
 
 @pages_bp.route('/intelligence/legacy')
+@features.design('intel.overview')
 def intelligence_legacy_page():
     """Legacy Intelligence Dashboard — world-class redesign (kept for reference)."""
     import json as _json
@@ -2117,6 +2123,7 @@ def intelligence_legacy_page():
     )
 
 @pages_bp.route('/intelligence/scenarios')
+@features.design('intel.tab', 'scenarios')
 def intelligence_scenarios():
     """Intelligence Terminal - Scenarios tab."""
     try:
@@ -2125,26 +2132,31 @@ def intelligence_scenarios():
         return render_template('intelligence_terminal.html'), 200
 
 @pages_bp.route('/intelligence/alerts')
+@features.design('intel.tab', 'alerts')
 def intelligence_alerts():
     """Intelligence Terminal - Alerts tab."""
     return render_template('intelligence_terminal.html', active_tab='alerts')
 
 @pages_bp.route('/intelligence/stats')
+@features.design('intel.tab', 'stats')
 def intelligence_stats():
     """Intelligence Terminal - Stats tab."""
     return render_template('intelligence_terminal.html', active_tab='stats')
 
 @pages_bp.route('/intelligence/backtest')
+@features.design('intel.tab', 'backtest')
 def intelligence_backtest():
     """Intelligence Terminal - Backtest tab."""
     return render_template('intelligence_terminal.html', active_tab='backtest')
 
 @pages_bp.route('/intelligence/api')
+@features.design('intel.tab', 'api')
 def intelligence_api():
     """Intelligence Terminal - API tab."""
     return render_template('intelligence_terminal.html', active_tab='api')
 
 @pages_bp.route('/intelligence/legacy-v1')
+@features.design('intel.overview')
 def intelligence_page():
     """
     SESSION 12 UPGRADE — Signal Intelligence command center (legacy).
@@ -2298,6 +2310,7 @@ def intelligence_page():
     )
 
 @pages_bp.route('/sarah-briefing')
+@features.design('intel.sarah')
 def sarah_briefing():
     """Sarah's Daily Intelligence Briefing page"""
     
@@ -3027,6 +3040,7 @@ def sponsors_page():
 @pages_bp.route('/disruption-tracker')
 @pages_bp.route('/ai-tracker')
 @pages_bp.route('/kill-list')
+@features.design('intel.ai_tracker')
 def disruption_tracker():
     """AI Disruption Tracker — the Claude Kill List."""
     return render_template('disruption_tracker.html')
@@ -3226,6 +3240,7 @@ def _next_briefing_utc_epoch():
 
 
 @pages_bp.route('/briefing')
+@features.design('intel.briefing')
 def market_briefing():
     """Market Briefing Room — LAW 3: always show latest + 3 previous."""
     if os.environ.get('PP_STAGING') == '1' and os.environ.get('PP_BRIEF_PREVIEW') == '1':
@@ -3259,6 +3274,7 @@ def market_briefing():
     )
 
 @pages_bp.route('/briefing/archive')
+@features.design('intel.briefing_archive')
 def briefing_archive():
     """All published briefings — paginated."""
     if os.environ.get('PP_STAGING') == '1' and os.environ.get('PP_BRIEF_PREVIEW') == '1':

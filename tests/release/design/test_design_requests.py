@@ -13,7 +13,8 @@ MODELS = re.compile(r'openai|anthropic|generativelanguage|googleapis|api\.x\.ai|
                     r'consensusprotocol|:(11434|8001|8002|8010|8080|18010)$|^192\.168\.', re.I)
 # What a page may read, always in the background: free public data and the sources of its lists.
 DATA = {'mempool.space', 'api.alternative.me', 'api.coingecko.com', 'api.blockchain.info', 'blockchain.info', 'blockstream.info', 'www.youtube.com', 'api.kraken.com',
-        'api.coinbase.com', 'api.exchange.coinbase.com', 'api.open.fec.gov', 'api.printful.com', 'btcnodes.io', 'i.ytimg.com'}
+        'api.coinbase.com', 'api.exchange.coinbase.com', 'api.open.fec.gov', 'api.printful.com', 'btcnodes.io', 'i.ytimg.com',
+        'query1.finance.yahoo.com'}
 
 
 @pytest.fixture(scope='module')

@@ -1,7 +1,7 @@
 """Small display helpers for the design's templates: times in ET, plain text, article cards."""
 import re
 from datetime import datetime, timezone
-from urllib.parse import urlsplit
+from urllib.parse import quote, urlsplit
 from zoneinfo import ZoneInfo
 
 from markupsafe import Markup
@@ -52,8 +52,7 @@ def host(url):
 
 
 def article_path(a):
-    slug = a.slug if re.fullmatch(r'[A-Za-z0-9_-]+', a.slug or '') else str(a.id)
-    return '/articles/' + slug
+    return '/articles/' + (quote(a.slug) if re.fullmatch(r'[\w-]+', a.slug or '') else str(a.id))
 
 
 def card(a, limit=220):

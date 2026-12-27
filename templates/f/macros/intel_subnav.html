@@ -1,0 +1,2 @@
+{# The pages of the intelligence section. `tab` names the current one. #}
+<nav class="topics" aria-label="Intelligence pages">{% for id, path, label in (('overview', '/intelligence-v2', 'Overview'), ('alerts', '/intelligence/alerts', 'Alerts'), ('stats', '/intelligence/stats', 'Statistics'), ('scenarios', '/intelligence/scenarios', 'Scenarios'), ('backtest', '/intelligence/backtest', 'Backtest'), ('api', '/intelligence/api', 'API')) %}<a href="{{ path }}"{% if tab == id %} aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}</nav>

@@ -3,7 +3,7 @@
 {% set heading = (show.name if show else 'New videos' if kind == 'watch' else 'New podcast episodes' if kind == 'listen' else 'Media Hub') %}
 {% block title %}{% if show or kind %}{{ heading }} | Media Hub{% else %}Media Hub: Bitcoin podcasts and videos{% endif %} | Protocol Pulse{% endblock %}
 {% block meta_description %}{% if show %}The newest episodes of {{ show.name }}, to watch or hear on one page.{% else %}New episodes from the Bitcoin shows we follow, and our own series: The Big Print, The Genesis Book, Daylight Robbery and Everything Divided by 21 Million.{% endif %}{% endblock %}
-{% if show or kind %}{% block robots %}noindex, follow{% endblock %}{% endif %}
+{% block robots %}{{ 'noindex, follow' if show or kind else super() }}{% endblock %}
 {% macro meta(e, name=true) %}<p class="mm">{% if name %}<a href="/media?show={{ e.slug }}">{{ e.show }}</a>{% endif %}<time datetime="{{ e.iso }}">{{ e.stamp }}</time>{% if e.length %}<span>{{ e.length }}</span>{% endif %}</p>{% endmacro %}
 {% macro listen(e) %}<button class="pb" type="button" data-listen="{{ e.audio }}" data-key="{{ e.id }}" data-title="{{ e.title }}" data-show="{{ e.show }}"{% if e.source %} data-page="{{ e.source }}"{% endif %} aria-label="Play audio: {{ e.title }}">{{ m.icon('play', 'svg-i--f') }}{{ m.icon('pause', 'svg-i--f') }}</button>{% endmacro %}
 {% macro video(id, title, poster, eager=false) %}<button class="vc__p" type="button" data-watch="{{ id }}" data-title="{{ title }}" aria-label="Play video: {{ title }}"><img src="{{ poster }}" alt="" width="320" height="180"{% if not eager %} loading="lazy"{% endif %} decoding="async" referrerpolicy="no-referrer" data-img><span class="vc__i">{{ m.icon('play', 'svg-i--f') }}</span></button>{% endmacro %}

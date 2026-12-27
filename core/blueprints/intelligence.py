@@ -24,6 +24,8 @@ from pathlib import Path
 from flask import Blueprint, Response, jsonify, render_template, request, session, stream_with_context
 from flask_login import current_user, login_user
 
+import features
+
 logger = logging.getLogger(__name__)
 
 # ── Load sentinel by absolute file path (avoids core/services shadowing) ─────
@@ -135,6 +137,7 @@ def join_register():
 
 
 @intelligence_bp.route("/intelligence-v2")
+@features.design('intel.overview')
 def intelligence_terminal():
     """Intelligence Dashboard — world-class redesign with PCAF orb, signal matrix, divergence engine."""
     import json as _json
@@ -230,6 +233,7 @@ def intelligence_terminal():
 
 
 @intelligence_bp.route("/intelligence/demo")
+@features.design('intel.tab', 'alerts')
 def intelligence_demo():
     """Demo view — always watermarked."""
     return render_template("intelligence_terminal.html", demo_mode=True, show_welcome=False)
@@ -418,6 +422,7 @@ def api_tpa_snapshot():
 
 
 @intelligence_bp.route("/intelligence/scenarios/snapshot/<snapshot_id>")
+@features.design('intel.tab', 'scenarios')
 def scenario_snapshot_page(snapshot_id):
     """Public snapshot page — no auth required."""
     snapshot = _tpa_engine_instance.get_snapshot_by_id(snapshot_id)
@@ -570,6 +575,7 @@ def alert_history_page():
 
 
 @intelligence_bp.route("/intelligence/alerts/stats")
+@features.design('intel.tab', 'stats')
 def alert_stats_page():
     """Alert analytics page — Commander+ auth required."""
     if not _has_access():
@@ -1335,6 +1341,7 @@ def api_early_warnings():
 # ═══════════════════════════════════════════════════════════════════════════
 
 @intelligence_bp.route("/intelligence-terminal")
+@features.design('intel.landing')
 def intelligence_landing():
     """Public landing page for Intelligence Terminal product."""
     return render_template("intelligence_landing.html")

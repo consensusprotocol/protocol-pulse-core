@@ -1,628 +1,73 @@
-{% extends "_legacy.html" %}
-{% block icons %}{{ icon_css('arrow-left broadcast-tower chevron-down external-link-alt folder-open play shield-alt terminal unlock-alt') }}{% endblock %}
-{% block title %}The Dossier — Protocol Pulse{% endblock %}
-{% block meta_description %}Seven intelligence briefs on the history of money and why Bitcoin wins. A guided briefing for the sovereign mind.{% endblock %}
-{% block og_meta %}
-<meta property="og:title" content="The Dossier — Protocol Pulse">
-<meta property="og:description" content="Seven intelligence briefs on the history of money and why Bitcoin wins. A guided briefing for the sovereign mind.">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Protocol Pulse">
-<meta property="og:image" content="https://protocolpulse.io{{ asset_url('brand/open-graph-1200x630.png') }}">
-<meta property="og:url" content="https://protocolpulse.io/dossier">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:site" content="@ProtocolPulse">
-{% endblock %}
-{% block head %}
-<style>
-:where(.legacy) *,:where(.legacy) *::before,:where(.legacy) *::after{box-sizing:border-box;margin:0;padding:0}
-.legacy{scroll-behavior:smooth}
-:where(.legacy) .hud{position:fixed;top:0;left:0;right:0;z-index:100;height:52px;background:var(--bg);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 20px;gap:12px}
-:where(.legacy) .hud-back{display:flex;align-items:center;gap:8px;color:var(--text-3);text-decoration:none;font-size:0.78rem;font-family:var(--font);transition:color .2s;white-space:nowrap}
-:where(.legacy) .hud-back:hover{color:var(--text)}
-:where(.legacy) .hud-logo{font-size:0.85rem;font-weight:700;letter-spacing:.08em;color:var(--accent);text-decoration:none;white-space:nowrap}
-:where(.legacy) .hud-progress{flex:1;max-width:260px;display:flex;flex-direction:column;gap:4px}
-:where(.legacy) .hud-progress-label{font-family:var(--font);font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--text-3);display:flex;justify-content:space-between}
-:where(.legacy) .hud-bar{height:3px;background:var(--surface-2);border-radius:2px;overflow:hidden}
-:where(.legacy) .hud-bar-fill{height:100%;background:var(--button);border-radius:2px;width:0%;transition:width .5s cubic-bezier(.22,1,.36,1);color:var(--on-accent)}
-:where(.legacy) .hud-chapter{font-family:var(--font);font-size:0.72rem;color:var(--text-3);white-space:nowrap}
-:where(.legacy) .intro{position:fixed;inset:0;z-index:200;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;transition:opacity .8s ease, visibility .8s ease}
-:where(.legacy) .intro.hidden{opacity:0;visibility:hidden;pointer-events:none}
-:where(.legacy) .intro-eyebrow{font-family:var(--font);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:24px;opacity:0;animation:fadeUp .6s .3s forwards}
-:where(.legacy) .intro-title{font-size:clamp(2.5rem,8vw,5.5rem);font-weight:700;line-height:1;letter-spacing:-.03em;margin-bottom:16px;opacity:0;animation:fadeUp .6s .5s forwards}
-:where(.legacy) .intro-title span{color:var(--accent)}
-:where(.legacy) .intro-subtitle{font-size:1rem;color:var(--text-3);max-width:520px;line-height:1.7;margin-bottom:40px;opacity:0;animation:fadeUp .6s .7s forwards}
-:where(.legacy) .intro-meta{display:flex;gap:32px;justify-content:center;margin-bottom:48px;opacity:0;animation:fadeUp .6s .85s forwards}
-:where(.legacy) .intro-meta-item{text-align:center}
-:where(.legacy) .intro-meta-num{font-family:var(--mono);font-size:1.8rem;font-weight:700;color:var(--accent);display:block}
-:where(.legacy) .intro-meta-label{font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--text-3)}
-:where(.legacy) .intro-cta{display:inline-flex;align-items:center;gap:10px;background:var(--button);color:var(--on-accent);padding:14px 36px;border-radius:8px;font-weight:700;font-size:.95rem;cursor:pointer;border:none;font-family:inherit;transition:all .2s;opacity:0;animation:fadeUp .6s 1s forwards}
-:where(.legacy) .intro-cta:hover{background:var(--button);transform:translateY(-1px);color:var(--on-accent)}
-:where(.legacy) .intro-warning{font-family:var(--font);font-size:11px;color:var(--text-3);margin-top:20px;opacity:0;animation:fadeUp .4s 1.2s forwards}
-@keyframes fadeUp{from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)}}
-:where(.legacy) .chapters-nav{position:fixed;right:16px;top:50%;transform:translateY(-50%);z-index:50;display:flex;flex-direction:column;gap:8px}
-:where(.legacy) .chapter-dot{width:8px;height:8px;border-radius:50%;background:rgb(var(--c-text) / .15);cursor:pointer;transition:all .25s;border:none;padding:0}
-:where(.legacy) .chapter-dot.active{background:var(--button);transform:scale(1.4);color:var(--on-accent)}
-:where(.legacy) .chapter-dot:hover{background:rgb(var(--c-text) / .4)}
-@media(max-width:640px){:where(.legacy) .chapters-nav{display:none}}
-:where(.legacy) .chapter{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:80px 24px 60px;position:relative;overflow:hidden}
-:where(.legacy) .chapter::before{content:'';position:absolute;inset:0;background:none;pointer-events:none}
-:where(.legacy) .chapter-inner{max-width:760px;margin:0 auto;width:100%;position:relative;z-index:1}
-:where(.legacy) .chapter-meta{display:flex;align-items:center;gap:16px;margin-bottom:28px;opacity:0;transform:translateY(20px);transition:opacity .7s ease, transform .7s ease}
-:where(.legacy) .chapter.visible .chapter-meta{opacity:1;transform:none}
-:where(.legacy) .chapter-num{font-family:var(--font);font-size:.7rem;color:var(--accent);letter-spacing:.1em;text-transform:uppercase}
-:where(.legacy) .chapter-era{font-family:var(--font);font-size:11px;color:var(--text-3);border-left:1px solid var(--line);padding-left:16px}
-:where(.legacy) .chapter-title{font-size:clamp(2rem,5vw,3.5rem);font-weight:700;line-height:1.05;letter-spacing:-.02em;margin-bottom:20px;opacity:0;transform:translateY(24px);transition:opacity .7s .1s ease, transform .7s .1s ease}
-:where(.legacy) .chapter.visible .chapter-title{opacity:1;transform:none}
-:where(.legacy) .chapter-narrative{font-size:1.05rem;line-height:1.8;color:var(--text-2);margin-bottom:28px;opacity:0;transform:translateY(20px);transition:opacity .7s .2s ease, transform .7s .2s ease}
-:where(.legacy) .chapter.visible .chapter-narrative{opacity:1;transform:none}
-:where(.legacy) .chapter-stat{display:flex;align-items:center;gap:16px;padding:16px 20px;background:rgb(var(--c-mark) / .14);border:1px solid var(--line);border-left:3px solid var(--mark);border-radius:0 8px 8px 0;margin-bottom:24px;opacity:0;transform:translateY(16px);transition:opacity .7s .3s ease, transform .7s .3s ease}
-:where(.legacy) .chapter.visible .chapter-stat{opacity:1;transform:none}
-:where(.legacy) .chapter-stat-icon{font-size:1.2rem;flex-shrink:0}
-:where(.legacy) .chapter-stat-label{font-family:var(--font);font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin-bottom:3px}
-:where(.legacy) .chapter-stat-value{font-size:.95rem;font-weight:600;color:var(--text)}
-:where(.legacy) .deep-dive{border:1px solid var(--line);border-radius:10px;overflow:hidden;opacity:0;transform:translateY(16px);transition:opacity .7s .4s ease, transform .7s .4s ease}
-:where(.legacy) .chapter.visible .deep-dive{opacity:1;transform:none}
-:where(.legacy) .deep-dive-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;padding:14px 18px;background:var(--surface);border:none;color:var(--text-3);cursor:pointer;font-family:var(--font);font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;transition:background .2s, color .2s;text-align:left}
-:where(.legacy) .deep-dive-toggle:hover{background:rgb(var(--c-text) / .06);color:var(--text)}
-:where(.legacy) .deep-dive-toggle i{transition:transform .3s}
-:where(.legacy) .deep-dive.open .deep-dive-toggle i{transform:rotate(180deg)}
-:where(.legacy) .deep-dive-body{display:none;padding:18px;border-top:1px solid var(--line);background:rgb(var(--c-bg) / .4)}
-:where(.legacy) .deep-dive.open .deep-dive-body{display:block}
-:where(.legacy) .dd-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media(max-width:500px){:where(.legacy) .dd-grid{grid-template-columns:1fr}}
-:where(.legacy) .dd-item-label{font-family:var(--font);font-size:11px;color:var(--text-3);text-transform:uppercase;letter-spacing:.1em;margin-bottom:5px}
-:where(.legacy) .dd-item-value{font-size:.88rem;color:var(--text-2);line-height:1.5}
-:where(.legacy) .dd-item-value strong{color:var(--accent)}
-:where(.legacy) .chapter-divider{display:flex;align-items:center;gap:16px;padding:0 24px;max-width:760px;margin:0 auto;opacity:.3}
-:where(.legacy) .chapter-divider::before,:where(.legacy) .chapter-divider::after{content:'';flex:1;height:1px;background:var(--surface-2)}
-:where(.legacy) .chapter-divider span{font-family:var(--font);font-size:11px;color:var(--text-3);letter-spacing:.1em;white-space:nowrap}
-:where(.legacy) .chapter-bitcoin .chapter-title{color:var(--accent)}
-:where(.legacy) .exit-section{min-height:60vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 24px;position:relative;z-index:60}
-:where(.legacy) .exit-section::before{content:'';position:absolute;inset:0;background:none}
-:where(.legacy) .exit-title{font-size:clamp(1.8rem,5vw,3rem);font-weight:700;letter-spacing:-.02em;margin-bottom:16px}
-:where(.legacy) .exit-title em{font-style:normal;color:var(--accent)}
-:where(.legacy) .exit-sub{color:var(--text-3);font-size:1rem;line-height:1.7;max-width:500px;margin-bottom:40px}
-:where(.legacy) .exit-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;position:relative;z-index:61}
-:where(.legacy) .btn-primary{display:inline-flex;align-items:center;gap:8px;background:var(--button);color:var(--on-accent);padding:14px 28px;border-radius:8px;font-weight:700;font-size:.9rem;text-decoration:none;transition:all .2s}
-:where(.legacy) .btn-primary:hover{background:var(--button);transform:translateY(-1px);color:var(--on-accent)}
-:where(.legacy) .btn-ghost{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);color:var(--text-2);padding:14px 28px;border-radius:8px;font-weight:600;font-size:.9rem;text-decoration:none;transition:all .2s}
-:where(.legacy) .btn-ghost:hover{border-color:var(--line-strong);color:var(--text)}
-:where(.legacy) .reading-bar{position:fixed;top:52px;left:0;right:0;z-index:99;height:2px;background:transparent}
-:where(.legacy) .reading-bar-fill{height:100%;background:var(--button);width:0%;transition:width .1s linear;color:var(--on-accent)}
-@media(max-width:640px){:where(.legacy) .chapter{padding:72px 16px 48px}:where(.legacy) .dd-grid{grid-template-columns:1fr}}
-:where(.legacy) .dd-sources{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
-:where(.legacy) .dd-sources-label{font-family:var(--font);font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--text-3);margin-bottom:8px;display:flex;align-items:center;gap:6px}
-:where(.legacy) .dd-sources-list{display:flex;flex-direction:column;gap:5px}
-:where(.legacy) .dd-source-item{display:flex;align-items:center;justify-content:space-between;font-size:.8rem;color:var(--accent);text-decoration:none;padding:6px 10px;border-radius:5px;border:1px solid var(--line);background:rgb(var(--c-mark) / .04);transition:all .18s ease;font-family:var(--font);gap:8px}
-:where(.legacy) .dd-source-item:hover{color:var(--accent);background:rgb(var(--c-mark) / .1);border-color:rgb(var(--c-mark) / .5)}
-:where(.legacy) .dd-source-item i{font-size:11px;opacity:.6;flex-shrink:0}
-:where(.legacy) .entity-tab{padding:6px 16px;border:1px solid var(--line);border-radius:20px;background:transparent;color:var(--text-3);font-family:var(--font);font-size:.7rem;letter-spacing:.08em;cursor:pointer;transition:all .2s}
-:where(.legacy) .entity-tab:hover{border-color:var(--mark);color:var(--text)}
-:where(.legacy) .entity-tab.active{background:var(--button);border-color:var(--mark);color:var(--on-accent)}
-:where(.legacy) .entity-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-@media(max-width:900px){:where(.legacy) .entity-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:600px){:where(.legacy) .entity-grid{grid-template-columns:1fr}}
-:where(.legacy) .entity-card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px;transition:border-color .2s,box-shadow .2s}
-:where(.legacy) .entity-card:hover{border-color:var(--mark);box-shadow:none}
-:where(.legacy) .entity-card.hidden{display:none}
-:where(.legacy) .etag{display:inline-block;font-family:var(--font);font-size:11px;text-transform:uppercase;letter-spacing:.1em;padding:3px 8px;border-radius:4px;margin-bottom:10px}
-:where(.legacy) .etag-person{background:rgb(var(--c-sage) / .15);color:var(--text-2)}
-:where(.legacy) .etag-company{background:rgb(var(--c-live) / .14);color:var(--live-text)}
-:where(.legacy) .etag-project{background:rgb(var(--c-sage) / .15);color:var(--text-2)}
-:where(.legacy) .ename{font-family:var(--font);font-size:1rem;font-weight:600;color:var(--text);margin:0 0 8px}
-:where(.legacy) .entity-card-desc{font-family:var(--font);font-size:.78rem;color:var(--text-3);line-height:1.55;margin:0 0 14px}
-:where(.legacy) .elink{font-family:var(--font);font-size:.75rem;color:var(--accent);text-decoration:none;transition:opacity .2s}
-:where(.legacy) .elink:hover{opacity:.8;text-decoration:underline}
-:where(.legacy) #entitySearch:focus{border-color:var(--mark);box-shadow:none}
-</style>
-{% endblock %}
+{% extends '_shell.html' %}
+{% import '_macros.html' as m with context %}
+{% import 'macros/intel.html' as i %}
+{% block title %}The Dossier: a short history of money | Protocol Pulse{% endblock %}
+{% block meta_description %}Money from notched sticks to Bitcoin in eight short chapters: tallies, the gold standard, 1933, Bretton Woods, 1971 and the first block. Every figure names its source.{% endblock %}
+{% macro chapter(id, when, title, figure, says, sources) %}<li id="{{ id }}">
+  <p class="ds__w">{{ when }}</p><h2>{{ title }}</h2>
+  <p class="ds__f"><b>{{ figure }}</b>{{ says }}</p>
+  <div class="ds__t">{{ caller() }}<p class="ds__q">Sources: {% for label, url in sources %}{{ i.out(url, label) }}{{ '; ' if not loop.last }}{% endfor %}.</p></div>
+</li>
+{% endmacro %}
+{% set gold34 = ('Federal Reserve History, Gold Reserve Act', 'https://www.federalreservehistory.org/essays/gold-reserve-act') %}
+{% block head %}<style>
+.ds{list-style:none;margin:0;padding:0}
+.ds li{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);grid-template-rows:auto 1fr;gap:16px clamp(28px,6vw,88px);padding:clamp(32px,4vw,56px) 0;border-top:1px solid var(--line);scroll-margin-top:90px}
+.ds li:first-child{border-top:0;padding-top:12px}
+.ds__w{font:600 15px/1.4 var(--font);color:var(--accent);align-self:end;padding-bottom:3px}
+.ds h2{font:600 clamp(26px,3vw,38px)/1.12 var(--display);letter-spacing:-.018em;font-feature-settings:'ss02','ss03'}
+.ds__f{font:500 15px/1.5 var(--font);color:var(--text-2)}
+.ds__f b{display:block;font:600 clamp(40px,4.6vw,60px)/1.02 var(--font);letter-spacing:-.035em;color:var(--text);margin-bottom:12px}
+.ds__t p{font:400 18px/1.65 var(--font);max-width:62ch}
+.ds__t p+p{margin-top:14px}
+.ds__t .ds__q{font:500 14px/1.7 var(--font);color:var(--text-2);margin-top:18px}
+.ds__q a{text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:4px}
+.ds__q a:hover{text-decoration-color:var(--mark)}
+.fol.fol--3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:900px){.ds li{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:8px}.ds__f{margin:10px 0 8px}.ds__f b{margin-bottom:6px}.ds__t p{font-size:17px}.ds__t .ds__q{line-height:2}.fol.fol--3{grid-template-columns:minmax(0,1fr)}}
+</style>{% endblock %}
 {% block content %}
-<div class="hud">
-  <a href="/" class="hud-back"><i class="ic ic-arrow-left" aria-hidden="true"></i> Protocol Pulse</a>
-  <a href="/" class="hud-logo">PROTOCOL PULSE</a>
-  <div class="hud-progress">
-    <div class="hud-progress-label">
-      <span>Sovereignty Tracker</span>
-      <span class="hud-chapter" id="hudChapter">Intro</span>
-    </div>
-    <div class="hud-bar"><div class="hud-bar-fill" id="hudFill"></div></div>
-  </div>
-  <a href="/articles" style="font-size:.78rem;color:var(--text-3);text-decoration:none;font-family:var(--font);white-space:nowrap">Intel →</a>
-</div>
-<div class="reading-bar"><div class="reading-bar-fill" id="readingFill"></div></div>
-<nav class="chapters-nav" id="chaptersNav">
-  <button class="chapter-dot" data-idx="0" title="Tally Sticks"></button>
-  <button class="chapter-dot" data-idx="1" title="Gold Standard"></button>
-  <button class="chapter-dot" data-idx="2" title="Bretton Woods"></button>
-  <button class="chapter-dot" data-idx="3" title="Nixon Shock"></button>
-  <button class="chapter-dot" data-idx="4" title="Fiat Experiment"></button>
-  <button class="chapter-dot" data-idx="5" title="Bitcoin Genesis"></button>
-  <button class="chapter-dot" data-idx="6" title="Sovereign Future"></button>
-</nav>
-<div class="intro" id="intro">
-  <div class="intro-eyebrow">Classified Intelligence</div>
-  <h1 class="intro-title">The<br><span>Dossier</span></h1>
-  <p class="intro-subtitle">Seven intelligence briefs on the history of money — and why every prior system failed. You already know the conclusion. This is the evidence.</p>
-  <div class="intro-meta">
-    <div class="intro-meta-item">
-      <span class="intro-meta-num">7</span>
-      <span class="intro-meta-label">Chapters</span>
-    </div>
-    <div class="intro-meta-item">
-      <span class="intro-meta-num">~8</span>
-      <span class="intro-meta-label">Minutes</span>
-    </div>
-    <div class="intro-meta-item">
-      <span class="intro-meta-num">1</span>
-      <span class="intro-meta-label">Conclusion</span>
-    </div>
-  </div>
-  <button class="intro-cta" id="introCta">
-    <i class="ic ic-unlock-alt" aria-hidden="true"></i> Begin Briefing
-  </button>
-  <div class="intro-warning">Classification Level: SOVEREIGN&nbsp;&nbsp;|&nbsp;&nbsp;Eyes Only</div>
-</div>
-<section class="chapter" data-idx="0" id="ch0">
-  <div class="chapter-inner">
-    <div class="chapter-meta">
-      <span class="chapter-num">Brief 01 / 07</span>
-      <span class="chapter-era">1100 – 1826 AD</span>
-    </div>
-    <h2 class="chapter-title">Tally Sticks</h2>
-    <p class="chapter-narrative">England used split wooden sticks as money for over 700 years. Notches represented amounts. The stick split lengthwise: the creditor kept the <em>stock</em> (origin of stockholder), the debtor kept the <em>foil</em> (origin of counterfoil). No two wood grains match — counterfeiting was mathematically impossible. This was interest-free state money. From 1290–1485, laborers worked 14 weeks a year yet lived better than most do today. Then the Bank of England arrived in 1694 — a private cartel that hijacked the monetary system. Debt soared. Wars multiplied.</p>
-    <div class="chapter-stat">
-      <span class="chapter-stat-icon">🪵</span>
-      <div class="chapter-stat-content">
-        <div class="chapter-stat-label">Key Metric</div>
-        <div class="chapter-stat-value">700 years of stable, interest-free money — ended by one private bank</div>
-      </div>
-    </div>
-    <div class="deep-dive">
-      <button class="deep-dive-toggle" onclick="toggleDD(this)">
-        <span><i class="ic ic-terminal" style="color:var(--accent);margin-right:8px"></i>Deep Dive</span>
-        <i class="ic ic-chevron-down" aria-hidden="true"></i>
-      </button>
-      <div class="deep-dive-body">
-        <div class="dd-grid">
-          <div class="dd-item"><div class="dd-item-label">The Math</div><div class="dd-item-value"><strong>0% interest</strong> vs 5–20% modern bank debt. Laborers in 1300 worked ~14 weeks/year for subsistence. Their modern equivalents work 40+.</div></div>
-          <div class="dd-item"><div class="dd-item-label">Key Fact</div><div class="dd-item-value">The Bank of England (est. 1694) created the national debt the same year. Tally sticks were burned in 1834 — the fire destroyed the Houses of Parliament.</div></div>
-        </div>
-        <div class="dd-sources">
-          <div class="dd-sources-label"><i class="ic ic-folder-open" aria-hidden="true"></i> Primary Sources</div>
-          <div class="dd-sources-list">
-            <a href="https://www.bankofengland.co.uk/about/history" target="_blank" class="dd-source-item">Bank of England — Official History <i class="ic ic-external-link-alt" aria-hidden="true"></i></a>
-            <a href="https://en.wikipedia.org/wiki/Tally_stick" target="_blank" class="dd-source-item">Wikipedia — Tally Stick (Primary Reference) <i class="ic ic-external-link-alt" aria-hidden="true"></i></a>
-            <a href="https://www.imf.org/en/Publications/fandd/issues/2022/09/back-to-basics-what-is-debt" target="_blank" class="dd-source-item">IMF F&D — What Is Debt? <i class="ic ic-external-link-alt" aria-hidden="true"></i></a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+<header class="phead"><h1 class="ph1">The Dossier</h1><p class="lede">A short history of money in eight chapters, from notched sticks to Bitcoin. Every figure names its source.</p></header>
+<ol class="ds">
+{% call chapter('tallies', '12th century to 1826', 'Notched sticks', '1826', 'The year the English Exchequer gave up its tally sticks.', [('UK government history blog', 'https://history.blog.gov.uk/2013/08/14/the-exchequer-a-chequered-history/'), ('Wikipedia, Tally stick', 'https://en.wikipedia.org/wiki/Tally_stick'), ('Wikipedia, Burning of Parliament', 'https://en.wikipedia.org/wiki/Burning_of_Parliament')]) %}
+<p>For centuries the English Exchequer recorded payments on notched pieces of wood. The width of a notch stood for the amount. Then the stick was split lengthwise and each side kept one part. Nobody could change one half without the other half giving it away.</p>
+<p>Because a tally counted as proof of taxes paid, people also passed them on to each other as payment. On October 16, 1834, old tallies were burned in the furnaces under the House of Lords. The chimney caught fire, and most of the Palace of Westminster burned down.</p>
+{% endcall %}
+{% call chapter('gold', '1880 to 1914', 'The gold standard', '0.1%', 'Average inflation a year in the United States, 1880 to 1914. From 1946 to 2003 it was 4.1%.', [('Michael D. Bordo, Gold Standard, Econlib', 'https://www.econlib.org/library/Enc/GoldStandard.html'), gold34]) %}
+<p>Governments promised to exchange their money for a fixed weight of gold. In the United States an ounce cost $20.67. New gold adds only a little to the gold that already exists, so the amount of money could not grow quickly, and over the long run prices hardly moved.</p>
+<p>It was not a quiet time, though. From one year to the next prices swung widely. Unemployment averaged 6.8% between 1879 and 1913, against 5.9% between 1946 and 2003.</p>
+{% endcall %}
+{% call chapter('1933', '1933 and 1934', 'Gold is called in', '$35', 'The new official price of an ounce of gold in January 1934. Before, it was $20.67.', [('Executive Order 6102, American Presidency Project', 'https://www.presidency.ucsb.edu/documents/executive-order-6102-forbidding-the-hoarding-gold-coin-gold-bullion-and-gold-certificates'), gold34]) %}
+<p>On April 5, 1933, President Roosevelt ordered people in the United States to hand in their gold coins, bars and certificates by May 1. They received other money for them. Up to $100 a person was exempt, and so were rare coins and gold needed for a trade. Breaking the order could cost $10,000 or ten years in prison.</p>
+<p>The Gold Reserve Act of January 1934 gave the gold to the Treasury and raised its price. Measured in gold, a dollar was now worth 59% of what it had been.</p>
+{% endcall %}
+{% call chapter('bretton-woods', 'July 1944', 'Bretton Woods', '44', 'Nations at the conference in Bretton Woods, New Hampshire.', [('Federal Reserve History, Bretton Woods', 'https://www.federalreservehistory.org/essays/bretton-woods-created'), ('Federal Reserve History, 1971', 'https://www.federalreservehistory.org/essays/gold-convertibility-ends'), ('Ben Bernanke, Brookings', 'https://www.brookings.edu/articles/the-dollars-international-role-an-exorbitant-privilege-2/')]) %}
+<p>While the war went on, 44 nations agreed on the money system that was to follow it. Their currencies were fixed to the dollar, and the dollar was fixed to gold at $35 an ounce. Other governments could exchange their dollars for American gold.</p>
+<p>The United States held about three quarters of the world's official gold, so the promise looked safe. It also let America spend more abroad than it earned there. Valéry Giscard d'Estaing, then finance minister of France, called that an “exorbitant privilege”.</p>
+{% endcall %}
+{% call chapter('1971', 'August 15, 1971', 'The gold window closes', shut ~ ' years', 'How long the “temporary” suspension has lasted so far.', [('Richard Nixon, address of August 15, 1971', 'https://www.presidency.ucsb.edu/documents/address-the-nation-outlining-new-economic-policy-the-challenge-peace'), ('Federal Reserve History', 'https://www.federalreservehistory.org/essays/gold-convertibility-ends'), ('US Department of State, Office of the Historian', 'https://history.state.gov/milestones/1969-1976/nixon-shock')]) %}
+<p>In time, foreigners held more dollars than the United States had gold to give for them. On a Sunday evening President Nixon told the country that he had ordered his Treasury secretary “to suspend temporarily the convertibility of the dollar into gold”. He also froze wages and prices for 90 days.</p>
+<p>New fixed exchange rates were agreed in December and given up in March 1973. The suspension was never lifted. In effect, as the Federal Reserve's own history puts it, “the international monetary system turned into a fiat one”: money that rests on trust in those who issue it.</p>
+{% endcall %}
+{% call chapter('paper', 'Since 1971', 'Money by decision', '%.0f'|format(cents) ~ ' cents', 'What a dollar kept in cash since August 1971 still buys, by consumer prices in ' ~ month ~ '.', [('Bureau of Labor Statistics, series CUUR0000SA0', 'https://data.bls.gov/timeseries/CUUR0000SA0'), ('Federal Reserve, M2', 'https://fred.stlouisfed.org/series/M2SL'), ('Government Accountability Office, GAO-11-696', 'https://www.gao.gov/products/gao-11-696')]) %}
+<p>The supply of dollars is now a decision. US consumer prices are {{ '%.1f'|format(times) }} times as high as in August 1971. The amount of money, measured as M2, went from $686 billion to $23.6 trillion in the same time. Wages and interest rose as well, so the loss falls on whoever keeps cash.</p>
+<p>The same freedom lets a central bank act in a crisis. In late 2008 the emergency loans of the Federal Reserve passed $1 trillion. Whether that saved the economy or rewarded the banks behind the crisis is still argued about.</p>
+{% endcall %}
+{% call chapter('first-block', 'January 3, 2009', 'The first block', '50 BTC', 'The reward for the first block. By a quirk of the software it can never be spent.', [('Block 0 on mempool.space', 'https://mempool.space/block/000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f'), ('Satoshi Nakamoto, February 11, 2009', 'https://satoshi.nakamotoinstitute.org/posts/p2pfoundation/1/'), ('Bitcoin Wiki, Genesis block', 'https://en.bitcoin.it/wiki/Genesis_block')]) %}
+<p>Bitcoin's first block carries a headline of its day: “The Times 03/Jan/2009 Chancellor on brink of second bailout for banks”. Everybody can still read it there.</p>
+<p>Some weeks later its inventor, who wrote as Satoshi Nakamoto, explained the point: “The root problem with conventional currency is all the trust that's required to make it work. The central bank must be trusted not to debase the currency, but the history of fiat currencies is full of breaches of that trust.” Bitcoin's answer is a rule that every participant checks: no more than 21 million coins.</p>
+{% endcall %}
+{% call chapter('today', 'Since 2009', 'What has held, and what has not', '%.2f million'|format(coins.issued) if coins else '21 million', ('Bitcoin issued up to block {:,}, by the rule. That is {:.1f}% of all there will be.'.format(coins.height, coins.share)) if coins else 'The most bitcoin there will ever be, by the rule.', [('mempool.space, blocks and prices', 'https://mempool.space/'), ('Blockchain.com, prices to 2022', 'https://www.blockchain.com/explorer/charts/market-price'), ('Bitcoin Wiki, 2010', 'https://en.bitcoin.it/wiki/Value_overflow_incident'), ('BIP 50, 2013', 'https://github.com/bitcoin/bips/blob/master/bip-0050.mediawiki'), ('Law Library of Congress, November 2021', 'https://tile.loc.gov/storage-services/service/ll/llglrd/2021687419/2021687419.pdf')]) %}
+<p><strong>The schedule has held.</strong> {% if coins %}The reward for a block has been cut in half {{ ['', 'once', 'twice', 'three times', 'four times', 'five times', 'six times'][coins.halvings] }}, as planned, from 50 to {{ coins.reward }} bitcoin. New coins now add about {{ '%.1f'|format(coins.growth) }}% a year.{% else %}The reward for a block is cut in half every 210,000 blocks, as planned.{% endif %}</p>
+<p><strong>The software has not been perfect.</strong> In August 2010 a fault created 184 billion bitcoin in one block; a new version and a rewritten chain removed them. In March 2013 old and new versions disagreed about a block and the chain split, until large miners went back to the old version.</p>
+<p><strong>The price has not been stable.</strong> {% if falls %}Since 2011 it has fallen by more than half from a record high {{ ['', 'once', 'twice', 'three times', 'four times', 'five times', 'six times', 'seven times', 'eight times', 'nine times'][falls|length] or falls|length ~ ' times' }}. The latest fall was {{ '%.0f'|format(falls[-1][0]) }}%, between {{ falls[-1][1] }} and {{ falls[-1][2] }}.{% else %}It has lost more than half of its value several times.{% endif %}</p>
+<p><strong>Not every state allows it.</strong> In November 2021 the US Law Library of Congress counted nine jurisdictions with an absolute ban on cryptocurrencies and 42 with an implicit one.</p>
+{% endcall %}
+</ol>
+<p class="note">We read these sources on December 27, 2026. If you find a mistake, <a href="/contact">tell us</a>.</p>
+<section class="sec" aria-labelledby="on">
+  {{ m.head('Go on from here', 'on') }}
+  <ul class="fol fol--3"><li><a href="/sovereign-money"><b>A dollar since 1913</b><span>The whole curve, and a calculator for any year.</span></a></li><li><a href="/cypherpunks"><b>The cypherpunks</b><span>The people who worked on digital money before Bitcoin.</span></a></li><li><a href="/books"><b>The Sovereign Library</b><span>Books on money worth owning.</span></a></li></ul>
 </section>
-<div class="chapter-divider"><span>▸</span></div>
-<section class="chapter" data-idx="1" id="ch1">
-  <div class="chapter-inner">
-    <div class="chapter-meta">
-      <span class="chapter-num">Brief 02 / 07</span>
-      <span class="chapter-era">Ancient World – 1944</span>
-    </div>
-    <h2 class="chapter-title">The Gold Standard</h2>
-    <p class="chapter-narrative">For millennia, gold served as honest money. Scarce. Durable. Divisible. Portable. Fungible. Nations pegged to gold were forced into fiscal discipline — you could not spend what you did not have. The classical gold standard (1870–1914) delivered unprecedented global trade, minimal inflation, and rising living standards for ordinary people. Gold's fatal flaw was political, not economic. Governments wanted to wage unlimited wars and build unlimited bureaucracies. Gold stood in their way.</p>
-    <div class="chapter-stat">
-      <span class="chapter-stat-icon">🥇</span>
-      <div class="chapter-stat-content">
-        <div class="chapter-stat-label">Key Metric</div>
-        <div class="chapter-stat-value">1870–1914: ~0% inflation per year. 1971–2024: ~4% per year. Same math, different rulers.</div>
-      </div>
-    </div>
-    <div class="deep-dive">
-      <button class="deep-dive-toggle" onclick="toggleDD(this)">
-        <span><i class="ic ic-terminal" style="color:var(--accent);margin-right:8px"></i>Deep Dive</span>
-        <i class="ic ic-chevron-down" aria-hidden="true"></i>
-      </button>
-      <div class="deep-dive-body">
-        <div class="dd-grid">
-          <div class="dd-item"><div class="dd-item-label">The Math</div><div class="dd-item-value">1880–1914 classical gold standard: avg inflation <strong>0.1%/year</strong>. 1971–2024 fiat: avg 4%/year. Same 44-year window, 40× worse outcome.</div></div>
-          <div class="dd-item"><div class="dd-item-label">Key Fact</div><div class="dd-item-value">Executive Order 6102 (1933): FDR confiscated all privately held gold in the US. Any asset a government can confiscate is not sound money.</div></div>
-        </div>
-        <div class="dd-sources">
-          <div class="dd-sources-label"><i class="ic ic-folder-open" aria-hidden="true"></i> Primary Sources</div>
-          <div class="dd-sources-list">
-            <a href="https://www.federalreservehistory.org/essays/gold-standard" target="_blank" class="dd-source-item">Federal Reserve History — The Gold Standard <i class="ic ic-external-link-alt" aria-hidden="true"></i></a>
-            <a href="https://www.wtfhappenedin1971.com" target="_blank" class="dd-source-item">WTF Happened In 1971? — Data Charts <i class="ic ic-external-link-alt" aria-hidden="true"></i></a>
-            <a href="https://www.goldmoney.com/research/goldmoney-insights/the-real-bills-doctrine" target="_blank" class="dd-source-item">GoldMoney — Classical Gold Standard Analysis <i class="ic ic-external-link-alt" aria-hidden="true"></i></a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-<div class="chapter-divider"><span>▸</span></div>
-<section class="chapter" data-idx="2" id="ch2">
-  <div class="chapter-inner">
-    <div class="chapter-meta">
-      <span class="chapter-num">Brief 03 / 07</span>
-      <span class="chapter-era">1944 – 1971</span>
-    </div>
-    <h2 class="chapter-title">Bretton Woods</h2>
-    <p class="chapter-narrative">After WWII, 44 nations agreed: all currencies peg to the US dollar. Dollar converts to gold at $35/oz. America became the world's banker. It worked while discipline held. But Vietnam and the Great Society required printing far more dollars than gold could back. By the late 1960s, France was sending naval vessels across the Atlantic to redeem paper dollars for physical gold. The promise was cracking.</p>
-    <div class="chapter-stat">
-      <span class="chapter-stat-icon">🏦</span>
-      <div class="chapter-stat-content">
-        <div class="chapter-stat-label">Key Metric</div>
-        <div class="chapter-stat-value">US gold reserves: 20,000 tons (1944) → 8,133 tons (1971). Paper dollars printed faster than gold could back them.</div>
-      </div>
-    </div>
-    <div class="deep-dive">
-      <button class="deep-dive-toggle" onclick="toggleDD(this)">
-        <span><i class="ic ic-terminal" style="color:var(--accent);margin-right:8px"></i>Deep Dive</span>
-        <i class="ic ic-chevron-down" aria-hidden="true"></i>
-      </button>
-      <div class="deep-dive-body">
-        <div class="dd-grid">
-          <div class="dd-item"><div class="dd-item-label">The Math</div><div class="dd-item-value">US gold: 20,205 tons (1945) → 8,133 tons (1971). <strong>France redeemed $191M in gold</strong> in 1965 alone. De Gaulle called the dollar's privilege "an exorbitant privilege."</div></div>
-          <div class="dd-item"><div class="dd-item-label">Key Fact</div><div class="dd-item-value">The IMF was created at Bretton Woods to police the system. It still exists. The system it was created to police ended in 1971. The bureaucracy outlived its purpose.</div></div>
-        </div>
-        <div class="dd-sources">
-          <div class="dd-sources-label"><i class="ic ic-folder-open" aria-hidden="true"></i> Primary Sources</div>
-          <div class="dd-sources-list">
-            <a href="https://www.imf.org/external/about/histend.htm" target="_blank" class="dd-source-item">IMF — End of Bretton Woods System <i class="ic ic-external-link-alt" aria-hidden="true"></i></a>
-            <a href="https://history.state.gov/milestones/1969-1976/nixon-shock" target="_blank" class="dd-source-item">US State Dept — The Nixon Shock <i class="ic ic-external-link-alt" aria-hidden="true"></i></a>
-            <a href="https://www.bis.org/publ/work399.pdf" target="_blank" class="dd-source-item">BIS Working Paper — Bretton Woods System <i class="ic ic-external-link-alt" aria-hidden="true"></i></a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-<div class="chapter-divider"><span>▸</span></div>
-<section class="chapter" data-idx="3" id="ch3">
-  <div class="chapter-inner">
-    <div class="chapter-meta">
-      <span class="chapter-num">Brief 04 / 07</span>
-      <span class="chapter-era">August 15, 1971</span>
-    </div>
-    <h2 class="chapter-title">The Nixon Shock</h2>
-    <p class="chapter-narrative">On a Sunday night, Nixon appeared on television. He announced the US would "temporarily" suspend dollar-gold convertibility. That temporary measure became permanent. For the first time in history, the entire global monetary system was backed by nothing but political promises. What $100 bought in 1971 costs over $700 today. Median home: $24,000 to $434,000. Gas: $0.36 to $3.50. This was not inflation. It was theft conducted in slow motion.</p>
-    <div class="chapter-stat">
-      <span class="chapter-stat-icon">📉</span>
-      <div class="chapter-stat-content">
-        <div class="chapter-stat-label">Key Metric</div>
-        <div class="chapter-stat-value">$100 in 1971 = $14 in purchasing power today. 86% confiscated — no court order required.</div>
-      </div>
-    </div>
-    <div class="deep-dive">
-      <button class="deep-dive-toggle" onclick="toggleDD(this)">
-        <span><i class="ic ic-terminal" style="color:var(--accent);margin-right:8px"></i>Deep Dive</span>
-        <i class="ic ic-chevron-down" aria-hidden="true"></i>
-      </button>
-      <div class="deep-dive-body">
-        <div class="dd-grid">
-          <div class="dd-item"><div class="dd-item-label">The Math</div><div class="dd-item-value">$100 in 1971 → $14 purchasing power today. Median home: $24K → $434K (+1,708%). <strong>Real wages peaked in 1973</strong> and have never fully recovered.</div></div>
-          <div class="dd-item"><div class="dd-item-label">Key Fact</div><div class="dd-item-value">Nixon's advisor John Connally told foreign finance ministers: "The dollar is our currency, but it's your problem." The quote has defined global monetary policy ever since.</div></div>
-        </div>
-        <div class="dd-sources">
-          <div class="dd-sources-label"><i class="ic ic-folder-open" aria-hidden="true"></i> Primary Sources</div>
-          <div class="dd-sources-list">
-            <a href="https://fred.stlouisfed.org/series/LES1252881600Q" target="_blank" class="dd-source-item">FRED — Real Median Earnings 1979–Present <i class="ic ic-external-link-alt" aria-hidden="true"></i></a>
-            <a href="https://wtfhappenedin1971.com" target="_blank" class="dd-source-item">WTF Happened In 1971? — 50+ Charts <i class="ic ic-external-link-alt" aria-hidden="true"></i></a>
-            <a href="https://history.state.gov/milestones/1969-1976/nixon-shock" target="_blank" class="dd-source-item">US State Dept — The Nixon Shock (Primary History) <i class="ic ic-external-link-alt" aria-hidden="true"></i></a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-<div class="chapter-divider"><span>▸</span></div>
-<section class="chapter" data-idx="4" id="ch4">
-  <div class="chapter-inner">
-    <div class="chapter-meta">
-      <span class="chapter-num">Brief 05 / 07</span>
-      <span class="chapter-era">1971 – 2008</span>
-    </div>
-    <h2 class="chapter-title">The Fiat Experiment</h2>
-    <p class="chapter-narrative">Freed from gold, governments printed without limit. The Federal Reserve destroyed 97% of the dollar's value since 1913. The 2008 financial crisis was not a failure of markets — it was the inevitable result of unlimited leverage on a foundation of manufactured money. Banks too big to fail received trillions in bailouts while 10 million Americans lost their homes. The system was working exactly as designed: privatize gains, socialize losses.</p>
-    <div class="chapter-stat">
-      <span class="chapter-stat-icon">🖨️</span>
-      <div class="chapter-stat-content">
-        <div class="chapter-stat-label">Key Metric</div>
-        <div class="chapter-stat-value">M2 money supply: $600B (1971) → $21T (2024). A 35× expansion. Every dollar printed dilutes every dollar you saved.</div>
-      </div>
-    </div>
-    <div class="deep-dive">
-      <button class="deep-dive-toggle" onclick="toggleDD(this)">
-        <span><i class="ic ic-terminal" style="color:var(--accent);margin-right:8px"></i>Deep Dive</span>
-        <i class="ic ic-chevron-down" aria-hidden="true"></i>
-      </button>
-      <div class="deep-dive-body">
-        <div class="dd-grid">
-          <div class="dd-item"><div class="dd-item-label">The Math</div><div class="dd-item-value">M2 money supply: $600B (1971) → $21T (2024). <strong>35× expansion.</strong> 2008: Fed created $700B in 8 months. 2020: $4T in 8 weeks. Each crisis requires more.</div></div>
-          <div class="dd-item"><div class="dd-item-label">Key Fact</div><div class="dd-item-value">10 million Americans lost homes in 2008–2010. The banks that caused it received $29T in emergency facilities (Levy Institute, 2011). Not $700B — $29 trillion.</div></div>
-        </div>
-        <div class="dd-sources">
-          <div class="dd-sources-label"><i class="ic ic-folder-open" aria-hidden="true"></i> Primary Sources</div>
-          <div class="dd-sources-list">
-            <a href="https://fred.stlouisfed.org/series/M2SL" target="_blank" class="dd-source-item">FRED — M2 Money Supply (Fed data) <i class="ic ic-external-link-alt" aria-hidden="true"></i></a>
-            <a href="https://www.levyinstitute.org/pubs/wp_698.pdf" target="_blank" class="dd-source-item">Levy Institute — $29T Fed Bailout (2011) <i class="ic ic-external-link-alt" aria-hidden="true"></i></a>
-            <a href="https://usinflationcalculator.com" target="_blank" class="dd-source-item">CPI Inflation Calculator — 1913–Present <i class="ic ic-external-link-alt" aria-hidden="true"></i></a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-<div class="chapter-divider"><span>▸</span></div>
-<section class="chapter chapter-bitcoin" data-idx="5" id="ch5">
-  <div class="chapter-inner">
-    <div class="chapter-meta">
-      <span class="chapter-num">Brief 06 / 07</span>
-      <span class="chapter-era">January 3, 2009</span>
-    </div>
-    <h2 class="chapter-title">Bitcoin Genesis</h2>
-    <p class="chapter-narrative">Satoshi Nakamoto mined the first block and embedded a message: <em>"The Times 03/Jan/2009 Chancellor on brink of second bailout for banks."</em> The timestamp was not accidental. Bitcoin introduced digital scarcity for the first time in human history: 21 million coins, fixed forever by mathematics, enforced by the most powerful computational network ever assembled. No trusted third party. No single point of failure. Pseudonymous by design.</p>
-    <div class="chapter-stat">
-      <span class="chapter-stat-icon">₿</span>
-      <div class="chapter-stat-content">
-        <div class="chapter-stat-label">Key Metric</div>
-        <div class="chapter-stat-value">21,000,000 BTC. Fixed. Forever. Not even Satoshi can change it. The first monetary rule that requires no trust to enforce.</div>
-      </div>
-    </div>
-    <div class="deep-dive">
-      <button class="deep-dive-toggle" onclick="toggleDD(this)">
-        <span><i class="ic ic-terminal" style="color:var(--accent);margin-right:8px"></i>Deep Dive</span>
-        <i class="ic ic-chevron-down" aria-hidden="true"></i>
-      </button>
-      <div class="deep-dive-body">
-        <div class="dd-grid">
-          <div class="dd-item"><div class="dd-item-label">The Math</div><div class="dd-item-value">Block reward: 50 → 25 → 12.5 → 6.25 → 3.125 BTC (every ~210,000 blocks). <strong>Final bitcoin mined ~2140.</strong> 19.8M of 21M already in circulation.</div></div>
-          <div class="dd-item"><div class="dd-item-label">Satoshi Quote</div><div class="dd-item-value">"The root problem with conventional currency is all the trust required... Banks must be trusted to hold our money and transfer it electronically, but they lend it out in waves of credit bubbles."</div></div>
-        </div>
-        <div class="dd-sources">
-          <div class="dd-sources-label"><i class="ic ic-folder-open" aria-hidden="true"></i> Primary Sources</div>
-          <div class="dd-sources-list">
-            <a href="https://bitcoin.org/bitcoin.pdf" target="_blank" class="dd-source-item">Bitcoin Whitepaper — Satoshi Nakamoto, 2008 <i class="ic ic-external-link-alt" aria-hidden="true"></i></a>
-            <a href="https://satoshi.nakamotoinstitute.org/emails/cryptography/1/" target="_blank" class="dd-source-item">Satoshi Institute — First Email (Jan 3, 2009) <i class="ic ic-external-link-alt" aria-hidden="true"></i></a>
-            <a href="https://www.blockchain.com/explorer/blocks/btc/0" target="_blank" class="dd-source-item">Genesis Block — Embedded Times Headline <i class="ic ic-external-link-alt" aria-hidden="true"></i></a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-<div class="chapter-divider"><span>▸</span></div>
-<section class="chapter" data-idx="6" id="ch6">
-  <div class="chapter-inner">
-    <div class="chapter-meta">
-      <span class="chapter-num">Brief 07 / 07</span>
-      <span class="chapter-era">The Path Forward</span>
-    </div>
-    <h2 class="chapter-title">The Sovereign Future</h2>
-    <p class="chapter-narrative">Bitcoin is the separation of money and state — the most important separation since church and state. Self-custody means no bank can freeze your account. Lightning Network enables instant, near-free payments to anyone on Earth. Every 10 minutes, a new block is mined — enforced by mathematics, not politicians. The protocol has operated without downtime for 15 years. No army could stop it. No government has successfully banned it. The exit exists.</p>
-    <div class="chapter-stat">
-      <span class="chapter-stat-icon">⚡</span>
-      <div class="chapter-stat-content">
-        <div class="chapter-stat-label">Key Metric</div>
-        <div class="chapter-stat-value">Lightning: ~$0.001/tx vs Visa: ~$0.30/tx vs Wire: ~$25/tx. Sound money is also efficient money.</div>
-      </div>
-    </div>
-    <div class="deep-dive">
-      <button class="deep-dive-toggle" onclick="toggleDD(this)">
-        <span><i class="ic ic-terminal" style="color:var(--accent);margin-right:8px"></i>Deep Dive</span>
-        <i class="ic ic-chevron-down" aria-hidden="true"></i>
-      </button>
-      <div class="deep-dive-body">
-        <div class="dd-grid">
-          <div class="dd-item"><div class="dd-item-label">The Math</div><div class="dd-item-value"><strong>99.98% uptime since Jan 3, 2009.</strong> Lightning: ~$0.001/tx vs Visa $0.30/tx vs Wire $25/tx. 15,000+ network nodes in 100+ countries. No single point of failure.</div></div>
-          <div class="dd-item"><div class="dd-item-label">Key Fact</div><div class="dd-item-value">117 countries have attempted to ban or restrict Bitcoin. Zero have succeeded in stopping it. Every ban has reversed or been ignored. The protocol routes around censorship by design.</div></div>
-        </div>
-        <div class="dd-sources">
-          <div class="dd-sources-label"><i class="ic ic-folder-open" aria-hidden="true"></i> Primary Sources</div>
-          <div class="dd-sources-list">
-            <a href="https://bitcoinuptime.com" target="_blank" class="dd-source-item">Bitcoin Uptime Tracker <i class="ic ic-external-link-alt" aria-hidden="true"></i></a>
-            <a href="https://www.lopp.net/bitcoin-information/technical-resources.html" target="_blank" class="dd-source-item">Jameson Lopp — Bitcoin Technical Resources <i class="ic ic-external-link-alt" aria-hidden="true"></i></a>
-            <a href="https://bitcoinmagazine.com" target="_blank" class="dd-source-item">Bitcoin Magazine — Live Protocol Coverage <i class="ic ic-external-link-alt" aria-hidden="true"></i></a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-<div class="exit-section">
-  <h2 class="exit-title">The briefing is<br><em>complete.</em></h2>
-  <p class="exit-sub">You now understand the full arc — from tally sticks to fiat failure to mathematical sovereignty. The only question remaining is what you do with this knowledge.</p>
-  <div class="exit-btns">
-    <a href="/articles" class="btn-primary"><i class="ic ic-broadcast-tower" aria-hidden="true"></i> Read Live Intel</a>
-    <a href="/freedom-tech" class="btn-ghost"><i class="ic ic-shield-alt" aria-hidden="true"></i> Freedom Tech Stack</a>
-    <a href="/stage" class="btn-ghost"><i class="ic ic-play" aria-hidden="true"></i> Watch the Stage</a>
-  </div>
-</div>
-<div id="entityDirectory" style="background:var(--bg);border-top:1px solid var(--line);padding:64px 20px 80px">
-  <div style="max-width:900px;margin:0 auto 40px;text-align:center">
-    <div style="font-family:var(--font);font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin-bottom:12px">ENTITY INTELLIGENCE DIRECTORY</div>
-    <h2 style="font-family:var(--font);font-size:1.8rem;font-weight:700;color:var(--text);margin:0 0 8px">Research the Ecosystem</h2>
-    <p style="font-family:var(--font);font-size:0.85rem;color:var(--text-3);margin:0 0 24px">Key players, companies, and protocols shaping Bitcoin's sovereign future.</p>
-    <div style="max-width:360px;margin:0 auto 20px">
-      <input type="text" id="entitySearch" placeholder="Filter entities..." autocomplete="off" style="width:100%;padding:10px 16px;background:var(--surface);border:1px solid var(--line);border-radius:8px;color:var(--text);font-family:var(--font);font-size:0.85rem;outline:none;box-sizing:border-box">
-    </div>
-    <div id="entityTabs" style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap">
-      <button class="entity-tab active" data-filter="all">ALL</button>
-      <button class="entity-tab" data-filter="person">PEOPLE</button>
-      <button class="entity-tab" data-filter="company">COMPANIES</button>
-      <button class="entity-tab" data-filter="project">PROJECTS</button>
-    </div>
-  </div>
-  <div id="entityGrid" class="entity-grid">
-    <div class="entity-card" data-category="person" data-name="Michael Saylor">
-      <span class="etag etag-person">PERSON</span>
-      <h3 class="ename">Michael Saylor</h3>
-      <p class="entity-card-desc">Executive Chairman of MicroStrategy. Architect of the corporate Bitcoin treasury strategy. 506,137 BTC under management.</p>
-      <a href="/search?q=Michael+Saylor" class="elink">Search articles &rarr;</a>
-    </div>
-    <div class="entity-card" data-category="person" data-name="Larry Fink">
-      <span class="etag etag-person">PERSON</span>
-      <h3 class="ename">Larry Fink</h3>
-      <p class="entity-card-desc">CEO of BlackRock, world's largest asset manager. Pivoted from Bitcoin skeptic to launching IBIT, the largest spot Bitcoin ETF.</p>
-      <a href="/search?q=Larry+Fink" class="elink">Search articles &rarr;</a>
-    </div>
-    <div class="entity-card" data-category="person" data-name="Gary Gensler">
-      <span class="etag etag-person">PERSON</span>
-      <h3 class="ename">Gary Gensler</h3>
-      <p class="entity-card-desc">Former SEC Chair. Oversaw the approval of spot Bitcoin ETFs after years of resistance. Regulatory wildcard.</p>
-      <a href="/search?q=Gary+Gensler" class="elink">Search articles &rarr;</a>
-    </div>
-    <div class="entity-card" data-category="person" data-name="Cathie Wood">
-      <span class="etag etag-person">PERSON</span>
-      <h3 class="ename">Cathie Wood</h3>
-      <p class="entity-card-desc">CEO of ARK Invest. $1.5M Bitcoin price target by 2030. ARKB spot ETF operator and consistent on-chain accumulator.</p>
-      <a href="/search?q=Cathie+Wood" class="elink">Search articles &rarr;</a>
-    </div>
-    <div class="entity-card" data-category="person" data-name="Jack Dorsey">
-      <span class="etag etag-person">PERSON</span>
-      <h3 class="ename">Jack Dorsey</h3>
-      <p class="entity-card-desc">Co-founder of Block (Square). Funds Bitcoin open-source development. Building decentralized identity and mining hardware.</p>
-      <a href="/search?q=Jack+Dorsey" class="elink">Search articles &rarr;</a>
-    </div>
-    <div class="entity-card" data-category="person" data-name="Nayib Bukele">
-      <span class="etag etag-person">PERSON</span>
-      <h3 class="ename">Nayib Bukele</h3>
-      <p class="entity-card-desc">President of El Salvador. First nation-state to adopt Bitcoin as legal tender. Volcano-powered mining and Bitcoin bonds.</p>
-      <a href="/search?q=Nayib+Bukele" class="elink">Search articles &rarr;</a>
-    </div>
-    <div class="entity-card" data-category="company" data-name="MicroStrategy">
-      <span class="etag etag-company">COMPANY</span>
-      <h3 class="ename">MicroStrategy</h3>
-      <p class="entity-card-desc">Largest corporate Bitcoin holder. Treasury strategy converted a software firm into a Bitcoin proxy. MSTR stock tracks BTC with leverage.</p>
-      <a href="/search?q=MicroStrategy" class="elink">Search articles &rarr;</a>
-    </div>
-    <div class="entity-card" data-category="company" data-name="BlackRock">
-      <span class="etag etag-company">COMPANY</span>
-      <h3 class="ename">BlackRock</h3>
-      <p class="entity-card-desc">$10T+ AUM. IBIT became the fastest-growing ETF in history. Their entry legitimized Bitcoin for institutional capital.</p>
-      <a href="/search?q=BlackRock" class="elink">Search articles &rarr;</a>
-    </div>
-    <div class="entity-card" data-category="company" data-name="Coinbase">
-      <span class="etag etag-company">COMPANY</span>
-      <h3 class="ename">Coinbase</h3>
-      <p class="entity-card-desc">Largest US crypto exchange. Custodian for most spot Bitcoin ETFs. Public company (COIN) and regulatory lightning rod.</p>
-      <a href="/search?q=Coinbase" class="elink">Search articles &rarr;</a>
-    </div>
-    <div class="entity-card" data-category="company" data-name="Marathon Digital">
-      <span class="etag etag-company">COMPANY</span>
-      <h3 class="ename">Marathon Digital</h3>
-      <p class="entity-card-desc">Largest publicly traded Bitcoin miner by hash rate. HODL strategy — mines and holds BTC on balance sheet.</p>
-      <a href="/search?q=Marathon+Digital" class="elink">Search articles &rarr;</a>
-    </div>
-    <div class="entity-card" data-category="company" data-name="Riot Platforms">
-      <span class="etag etag-company">COMPANY</span>
-      <h3 class="ename">Riot Platforms</h3>
-      <p class="entity-card-desc">Major US Bitcoin miner. Rockdale, TX facility is one of the largest mining operations in North America. Power curtailment strategy.</p>
-      <a href="/search?q=Riot+Platforms" class="elink">Search articles &rarr;</a>
-    </div>
-    <div class="entity-card" data-category="project" data-name="Lightning Network">
-      <span class="etag etag-project">PROJECT</span>
-      <h3 class="ename">Lightning Network</h3>
-      <p class="entity-card-desc">Bitcoin's Layer 2 payment protocol. Near-instant, near-free transactions. 5,000+ BTC capacity. The scaling solution that works.</p>
-      <a href="/search?q=Lightning+Network" class="elink">Search articles &rarr;</a>
-    </div>
-    <div class="entity-card" data-category="project" data-name="Nostr">
-      <span class="etag etag-project">PROJECT</span>
-      <h3 class="ename">Nostr</h3>
-      <p class="entity-card-desc">Censorship-resistant relay protocol. Decentralized social layer with native Bitcoin/Lightning integration via zaps.</p>
-      <a href="/search?q=Nostr" class="elink">Search articles &rarr;</a>
-    </div>
-    <div class="entity-card" data-category="project" data-name="Fedimint">
-      <span class="etag etag-project">PROJECT</span>
-      <h3 class="ename">Fedimint</h3>
-      <p class="entity-card-desc">Federated Chaumian e-cash protocol for Bitcoin. Community custody model. Privacy-preserving transactions without custodial risk.</p>
-      <a href="/search?q=Fedimint" class="elink">Search articles &rarr;</a>
-    </div>
-    <div class="entity-card" data-category="project" data-name="Casa">
-      <span class="etag etag-project">PROJECT</span>
-      <h3 class="ename">Casa</h3>
-      <p class="entity-card-desc">Multi-sig Bitcoin custody for individuals. Inheritance planning. Making sovereign self-custody accessible to non-technical users.</p>
-      <a href="/search?q=Casa" class="elink">Search articles &rarr;</a>
-    </div>
-    <div class="entity-card" data-category="project" data-name="Start9">
-      <span class="etag etag-project">PROJECT</span>
-      <h3 class="ename">Start9</h3>
-      <p class="entity-card-desc">Personal server OS for running Bitcoin node, Lightning, and sovereign services. The self-hosting stack for digital independence.</p>
-      <a href="/search?q=Start9" class="elink">Search articles &rarr;</a>
-    </div>
-  </div>
-</div>
-<script>
-// ── INTRO ──────────────────────────────────
-var intro = document.getElementById('intro');
-var shown = sessionStorage.getItem('dossier_shown');
-if (shown) { intro.classList.add('hidden'); } 
-document.getElementById('introCta').addEventListener('click', function() {
-  intro.classList.add('hidden');
-  sessionStorage.setItem('dossier_shown', '1');
-  document.getElementById('ch0').scrollIntoView({ behavior: 'smooth' });
-});
-// ── INTERSECTION OBSERVER ──────────────────
-var chapters = document.querySelectorAll('.chapter');
-var observer = new IntersectionObserver(function(entries) {
-  entries.forEach(function(e) {
-    if (e.isIntersecting) {
-      e.target.classList.add('visible');
-      updateHUD(parseInt(e.target.dataset.idx));
-    }
-  });
-}, { threshold: 0.2 });
-chapters.forEach(function(c) { observer.observe(c); });
-// ── HUD UPDATE ─────────────────────────────
-var chapterNames = ['Tally Sticks','Gold Standard','Bretton Woods','Nixon Shock','Fiat Experiment','Bitcoin Genesis','Sovereign Future'];
-function updateHUD(idx) {
-  document.getElementById('hudFill').style.width = ((idx + 1) / 7 * 100) + '%';
-  document.getElementById('hudChapter').textContent = (idx + 1) + ' / 7 — ' + chapterNames[idx];
-  document.querySelectorAll('.chapter-dot').forEach(function(d, i) {
-    d.classList.toggle('active', i === idx);
-  });
-}
-// ── CHAPTER NAV DOTS ───────────────────────
-document.querySelectorAll('.chapter-dot').forEach(function(btn) {
-  btn.addEventListener('click', function() {
-    var idx = parseInt(this.dataset.idx);
-    document.getElementById('ch' + idx).scrollIntoView({ behavior: 'smooth' });
-  });
-});
-// ── READING PROGRESS ───────────────────────
-window.addEventListener('scroll', function() {
-  var h = document.documentElement;
-  var pct = (h.scrollTop || document.body.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
-  document.getElementById('readingFill').style.width = pct + '%';
-});
-// ── DEEP DIVE TOGGLE ───────────────────────
-function toggleDD(btn) {
-  btn.closest('.deep-dive').classList.toggle('open');
-}
-// ── ENTITY DIRECTORY FILTER ────────────────
-(function() {
-  var search = document.getElementById('entitySearch');
-  var tabs = document.querySelectorAll('.entity-tab');
-  var cards = document.querySelectorAll('.entity-card');
-  var activeFilter = 'all';
-  function applyFilter() {
-    var q = (search ? search.value : '').toLowerCase();
-    cards.forEach(function(card) {
-      var cat = card.getAttribute('data-category') || '';
-      var name = (card.getAttribute('data-name') || '').toLowerCase();
-      var desc = (card.querySelector('.entity-card-desc') || {}).textContent || '';
-      var catMatch = activeFilter === 'all' || cat === activeFilter;
-      var textMatch = !q || name.indexOf(q) !== -1 || desc.toLowerCase().indexOf(q) !== -1;
-      card.classList.toggle('hidden', !(catMatch && textMatch));
-    });
-  }
-  tabs.forEach(function(tab) {
-    tab.addEventListener('click', function() {
-      tabs.forEach(function(t) { t.classList.remove('active'); });
-      tab.classList.add('active');
-      activeFilter = tab.getAttribute('data-filter');
-      applyFilter();
-    });
-  });
-  if (search) search.addEventListener('input', applyFilter);
-})();
-</script>
+<div class="sec">{{ m.newsletter('nl', cls='wide') }}</div>
 {% endblock %}

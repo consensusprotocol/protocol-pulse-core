@@ -1,4 +1,4 @@
-PHASE 2 | DESIGN BUILD, main pages committed, five page groups in progress | 2026-12-27 14:42 ET
+PHASE 2 | DESIGN BUILD, three of five page groups reviewed and committed, two in work; audit wrapper tested | 2026-12-27 15:53 ET
 
 # Website integration status (F500, owner authorization 2026-12-27 12:30 ET)
 
@@ -25,6 +25,10 @@ Scope of this session: Phases 0-4. No cutover (Phase 5) and no close-out (Phase 
 - 2026-12-27 13:55 ET News, topic, article and search pages; every other public page converted to the new shell (`5ec702f43`).
 - 2026-12-27 14:03 ET Account, contact, about, privacy, newsletter and error pages; binding page guide `DESIGN_SYSTEM.md` (`e9ee39f00`). From about 14:05 ET five helpers rebuild the converted pages by group: markets, intelligence, plans, culture, tools.
 - 2026-12-27 14:29 ET Terminal, Media Hub, our shows (`10414d48d`). 14:34 ET Sovereign Library (`43b741682`). 14:37 ET join page (`2a7a9c62e`, `1f9bd9695`).
+- 2026-12-27 14:48 ET Design test suites (`tests/release/design/`): off by default, data honesty, no model call, no page that waits for another server, files (`e9adfe993`).
+- 2026-12-27 15:05 ET Homepage: the 44 criteria on the real page, 46 of 46 checks, 60 loads; the checker finds 25 of 25 planted faults (`8d6837350`). Checkers for sources that are down, charts, links, keyboard and slow phones (`c4ae520e0` to `08977f718`).
+- 2026-12-27 15:22 ET Market group, 11 pages (`022eb824d`). 15:28 ET a page left open drops each number once its reading has expired (`d85575ad9`). 15:34 ET plans, sponsors, partners, API and member pages, 21 pages (`1320bc636`). 15:49 ET culture group, 14 pages (`d2f800b36`).
+- 2026-12-27 15:53 ET Audit wrapper (`docs/integration/audit/`) runs the repository tool against a mirror folder, so nothing is written into production. Gemini, GPT-4o and Claude answered a one-word test; the Grok key is active. Grok reviews wait for 19:00 ET, when the gateway's day limit of $1.00 starts again: production has used today's.
 - Page notes with every removed claim and its exact old text: `docs/integration/pages/`.
 
 ## Advisory chain (REPORTING_PROTOCOL_V1)

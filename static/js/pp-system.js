@@ -42,7 +42,7 @@ window.PP = (function () {
   function normBlocks(a) {
     return (a || []).slice(0, 15).map(function (b) {
       var x = b.extras || {};
-      return {height: b.height, t: b.timestamp * 1000, tx: b.tx_count, fee: x.medianFee != null ? x.medianFee : null, pool: x.pool ? x.pool.name : null};
+      return {height: b.height, t: b.timestamp * 1000, tx: b.tx_count, fee: x.medianFee > 0 ? x.medianFee : null /* 0 for a full block is a missing value */, pool: x.pool ? x.pool.name : null};
     });
   }
   var DEFS = {

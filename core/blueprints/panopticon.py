@@ -20,6 +20,8 @@ import re
 from flask import Blueprint, render_template, jsonify, request
 from flask_login import current_user
 
+import features
+
 logger = logging.getLogger(__name__)
 
 panopticon_bp = Blueprint("panopticon", __name__)
@@ -179,6 +181,7 @@ def _validate_llm_output(text: str) -> str:
 # ═══════════════════════════════════════════════════════════════════════════
 
 @panopticon_bp.route("/panopticon")
+@features.design('intel.panopticon')
 def panopticon_page():
     """PANOPTICON dashboard — Commander tier sees full data, free tier sees redacted CLASSIFIED data.
     SECURITY: Free-tier users receive only redacted placeholder data. Real Commander data is NEVER
