@@ -19,6 +19,8 @@ Scope of this session: Phases 0-4. No cutover (Phase 5) and no close-out (Phase 
 - 2026-12-27 12:38 ET Phase 0 done. PROD_HEAD=087f0c5a6f7b924560e9fab3772d846875415bc0. Patch `live_tree_snapshot_20261227.patch` (5 files, sha256 3be05413f607e09f). Disk free 147G; Playwright 1.58.0 with Chromium 1208; brand fonts present; `git ls-remote origin HEAD` answers.
 - 2026-12-27 12:57 ET Phase 1 merges done: `7ddda3c2b`, `238c84ab3`, `d1db6b54b`, `4f86d457d`. Book tests 113 passed.
 - 2026-12-27 12:57 ET Phase 2 paused by owner directive 12:39 ET. Reconciliation written (`16_RECONCILIATION.md`). web-rc9's own suite on this branch plus rc9: 359 of 359 passed.
+- 2026-12-27 13:07 ET Reconciled base committed (`32393fd6c`): 64 of web-rc9's 65 files byte for byte, rc9's tests, the isolated runner. 359 of 359 rc9 tests and 41 book tests pass on the branch.
+- 2026-12-27 13:16 ET Isolated preview (`tests/release/preview.sh`) up on 127.0.0.1:5080 with every flag off. Route inventory done: 674 rules, 157 argument-free public pages, 74 public templates. Phase 2 design build started.
 
 ## Advisory chain (REPORTING_PROTOCOL_V1)
 
