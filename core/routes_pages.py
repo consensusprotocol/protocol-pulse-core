@@ -115,6 +115,15 @@ def sitemap_xml():
 @cache.cached(timeout=60, key_prefix=_index_cache_key)
 def index():
     """Homepage with featured articles, segment-based Bento-box ranking"""
+    from pathlib import Path as PPPath
+    if (PPPath(__file__).parent / "pp26.enabled").is_file():
+        try:
+            from pp26_news import home
+            items = models.Article.query.filter_by(published=True, premium_tier=None).order_by(models.Article.created_at.desc()).limit(7).all()
+            return home(items)
+        except Exception:
+            import logging
+            logging.exception("News homepage unavailable, serving legacy page")
     featured_articles = models.Article.query.filter_by(published=True, featured=True).order_by(models.Article.created_at.desc()).limit(3).all()
     # Fallback: if no featured articles, promote highest importance_score recent articles
     if not featured_articles:

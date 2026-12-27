@@ -232,6 +232,27 @@ def api_admin_newsletter_preview():
     except Exception as e:
         return f'<html><body style="background:#000;color:#f55;padding:40px;font-family:monospace;">Preview error: {e}</body></html>', 500, {'Content-Type': 'text/html'}
 
+@admin_bp.route('/admin/editorial')
+@login_required
+@admin_required
+def editorial_desk():
+    import json, datetime as clock
+    from pathlib import Path
+    try:
+        file = Path('/home/ultron/pp_preserve/editorial_v1/site_stage/desk.json')
+        if file.is_symlink() or file.stat().st_size > 2000000:
+            abort(503)
+        payload = json.loads(file.read_text())
+        expires = clock.datetime.fromisoformat(payload['s']['expires'])
+        if not all(row[2].startswith(('https://www.youtube.com/', 'https://github.com/')) for row in payload['drafts']):
+            abort(503)
+        stale = clock.datetime.now(clock.timezone.utc) >= expires
+        response = make_response(render_template('admin/editorial.html', stale=stale, **payload))
+    except (OSError, ValueError, KeyError, TypeError, IndexError):
+        response = make_response('Editorial snapshot unavailable', 503)
+    response.headers.update({'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex, nofollow', 'Referrer-Policy': 'no-referrer'})
+    return response
+
 @admin_bp.route('/admin')
 @login_required
 @admin_required

@@ -29,6 +29,8 @@ app.register_blueprint(admin_bp)
 app.register_blueprint(api_bp)
 app.register_blueprint(auth_bp)
 app.register_blueprint(pages_bp)
+from routes_books import books_bp
+app.register_blueprint(books_bp)
 
 logging.info("All route blueprints registered: admin, api, auth, pages")
 
@@ -72,6 +74,8 @@ def _first_visit_onboarding():
 @app.after_request
 def _set_visited_cookie(response):
     """Set pp_visited cookie on onboarding and homepage responses."""
+    if request.path in ('/', '/books', '/admin/editorial'):
+        response.headers['Cache-Control']='private, no-store'
     if request.path in ('/', '/onboarding/commander', '/signal-terminal'):
         if not request.cookies.get('pp_visited'):
             response.set_cookie('pp_visited', '1', max_age=365*24*60*60, httponly=True, samesite='Lax')

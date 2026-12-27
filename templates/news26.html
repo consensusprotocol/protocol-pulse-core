@@ -1,0 +1,33 @@
+{% extends "pp26.html" %}
+{% macro report(a,lead=false) %}
+<div class="report {{'lead' if lead else ''}}">
+<div class="words">{% if lead %}<div class="kicker">Latest reporting</div>{% endif %}
+<h{{2 if lead else 3}}><a href="{{a.link}}">{{a.title}}</a></h{{2 if lead else 3}}>
+{% if lead and a.summary %}<p>{{a.summary}}</p>{% endif %}
+<div class="meta"><time datetime="{{a.iso}}">{{a.stamp}}</time> · <span>{{a.category}}</span>{% if a.source %} · <a rel="noopener noreferrer" href="{{a.source}}">Source ↗</a>{% endif %}</div>
+{% if lead %}<small>Protocol Pulse · Independent verification pending</small>{% endif %}</div>
+{% if a.image %}<a tabindex="-1" aria-hidden="true" href="{{a.link}}"><img referrerpolicy="no-referrer" alt="" src="{{a.image}}" width="384" height="246" {{'fetchpriority=high' if lead else 'loading=lazy'}}></a>{% endif %}
+<button hidden type="button" class="save" aria-pressed="false" data-save="{{a.link}}" aria-label="Save {{a.title}}">☆</button>
+</div>{% endmacro %}
+{% block content %}
+<div class="ticker"><div class="wrap"><span id="btc">BTC &nbsp; —</span><span id="fee">Fee &nbsp; —</span><span id="pool">Mempool &nbsp; —</span><a href="#network" id="status">Network Pulse ↓</a></div></div>
+<div class="wrap">
+<div class="grid hero"><section><img src="/static/pp26/mark.svg" width="80" height="58" alt=""><div class="kicker">{{today}}</div>
+<h1>The future is happening.</h1><h2 class="motto">Money. Technology. Freedom.</h2>
+<p>Independent reporting on the technologies reshaping money and power. We start with Bitcoin.</p>
+<a class="join" href="/articles">Read the latest →</a> <a class="more" href="/books">Explore the Sovereign Library</a></section>
+<section class="ruled">{% if stories %}{{report(stories[0],true)}}{% else %}<h2>Latest reporting</h2><a href="/articles">Browse the archive →</a>{% endif %}</section></div>
+<div class="grid bodygrid"><section class="ruled"><div class="sectionhead"><h2>Recent reporting</h2><a href="/articles">All news →</a></div>
+{% for a in stories[1:7] %}{{report(a)}}{% endfor %}
+<details class="saved"><summary>Saved on this device</summary><div id="saved">Use the stars to save articles here.</div></details>
+</section>
+<aside class="ruled" id="network"><div class="sectionhead"><h2>Network Pulse</h2><a href="/terminal">Terminal →</a></div>
+<div class="tile"><div class="kicker">Bitcoin / USD</div><strong id="value">—</strong><div id="change"></div><small id="priced">Awaiting price data</small></div>
+<div class="tile"><div class="kicker">Bitcoin mempool</div><strong id="waiting">—</strong><p>Transactions awaiting confirmation</p><div id="fees"></div><small id="checked">Awaiting network data</small></div>
+<div class="tile"><h2>The briefing</h2><p>Catch up on Bitcoin news and follow the sources behind each story.</p><a href="/briefing" class="join">Browse briefings →</a></div>
+</aside></div>
+<section class="ruled section"><div class="sectionhead"><h2>Original &amp; amplified</h2><a href="/media">Media hub →</a></div>
+<div class="tile"><h3>Pulse Check</h3>{% if episode %}<a href="{{episode.url}}">{{episode.title}} ↗</a>{% else %}<p>Our next edition will appear here once published.</p>{% endif %}</div></section>
+<section class="ruled section"><div class="sectionhead"><h2>The Sovereign Library</h2><a href="/books">All books →</a></div>
+<div class="shelf">{% for b in books %}<a href="/books#book-{{b.slug}}"><span>{{'%02d'|format(loop.index)}}</span><b>{{b.title}}</b><small>{{b.author}}</small></a>{% endfor %}</div></section></div>
+{% endblock %}

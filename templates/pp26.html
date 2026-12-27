@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}Protocol Pulse — Bitcoin, money and freedom{% endblock %}</title>
+<meta name="description" content="{% block meta_description %}Bitcoin reporting, primary sources and live network conditions. Explore the people and technologies changing money and power.{% endblock %}">
+<link rel="canonical" href="https://protocolpulse.io{{ request.path }}">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:title" content="{{ self.title() }}"><meta property="og:type" content="website"><meta property="og:description" content="{{ self.meta_description() }}">
+<meta property="og:image" content="https://protocolpulse.io/static/pp26/share.png">
+<link rel="icon" href="/static/pp26/icon-192.png"><link rel="apple-touch-icon" href="/static/pp26/icon-180.png">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('pulse-theme')||''}catch(e){}</script>
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/static/pp26/space-grotesk-600-latin.woff2">
+{% block head %}{% endblock %}
+<link rel="stylesheet" href="/static/pp26/site.css?v=1217b"><script defer src="/static/pp26/site.js?v=1217"></script>
+</head><body><a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap bar"><a href="/" class="word"><img alt="" width="42" height="32" src="/static/pp26/mark.svg">Protocol<span>Pulse</span></a>
+<nav aria-label="Sections"><a href="/articles">News</a><a href="/briefing">Briefings</a><a href="/terminal">Intelligence</a><a href="/panopticon">Panopticon</a><a href="/media">Media</a><a href="/books">Books</a></nav>
+<div class="tools"><button type="button" id="theme" aria-label="Switch color theme">◐</button><a class="join" href="/premium">Join Commander</a>
+<details class="menu"><summary aria-label="Site menu">☰</summary><div><a href="/articles">News</a><a href="/briefing">Briefings</a><a href="/terminal">Intelligence</a><a href="/panopticon">Panopticon</a><a href="/media">Media</a><a href="/books">Books</a><a href="/premium">Commander</a><a href="/about">About</a>
+{% if current_user.is_authenticated %}{% if current_user.is_admin %}<a href="/admin">Admin</a><a href="/admin/editorial">Editorial desk</a>{% endif %}<a href="/logout">Log out</a>{% else %}<a href="/login">Log in</a>{% endif %}</div></details></div></div></header>
+<main id="main">{% block content %}{% endblock %}</main>
+<footer class="wrap"><a class="word" href="/">Protocol<span>Pulse</span></a><a href="/about">About</a><a href="/privacy-policy">Privacy</a><a href="/media">Media</a><a href="/premium">Commander</a><a href="#main">↑ Top</a></footer>
+<nav class="dock" aria-label="Mobile sections"><a href="/">Home</a><a href="/articles">News</a><a href="/terminal">Intel</a><a href="/media">Media</a><a href="/books">Books</a></nav>
+{% block scripts %}{% endblock %}</body></html>
