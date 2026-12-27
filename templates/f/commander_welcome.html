@@ -1,27 +1,17 @@
-{% extends "_legacy.html" %}
-{% block icons %}{{ icon_css('shield-alt terminal') }}{% endblock %}
-{% block title %}Welcome, Commander — Protocol Pulse{% endblock %}
-{% block meta_description %}Commander access active. Welcome to the network.{% endblock %}
+{% extends '_shell.html' %}
+{% import '_macros.html' as m with context %}
+{% block title %}Thank you | Protocol Pulse{% endblock %}
+{% block meta_description %}What happens after you pay for Commander.{% endblock %}
+{% block robots %}noindex, follow{% endblock %}
+{% set member = current_user.is_authenticated and (current_user.subscription_tier or 'free') in ('commander', 'sovereign') %}
 {% block content %}
-<section style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--bg);padding:40px 20px">
-    <div style="text-align:center;max-width:520px">
-        <div style="font-size:3rem;margin-bottom:24px;color:var(--accent)">
-            <i class="ic ic-shield-alt" aria-hidden="true"></i>
-        </div>
-        <h1 style="font-family:var(--font);font-size:1.5rem;font-weight:700;letter-spacing:0.06em;color:var(--text);margin:0 0 16px">
-            Commander Access Active
-        </h1>
-        <p style="font-family:var(--font);font-size:0.875rem;color:var(--text-3);line-height:1.7;margin:0 0 40px">
-            Welcome to the network. You now have full tactical Bitcoin intelligence — Signal Engine, Priority Oracle, and Pulse Terminal are unlocked.
-        </p>
-        <a href="/intelligence-terminal" style="display:inline-block;background:var(--button);color:var(--on-accent);font-family:var(--font);font-size:0.8125rem;font-weight:700;padding:14px 32px;border-radius:4px;text-decoration:none;letter-spacing:0.04em;transition:box-shadow 0.2s,transform 0.15s" onmouseover="this.style.boxShadow='0 0 32px rgba(220,38,38,0.4)';this.style.transform='translateY(-1px)'" onmouseout="this.style.boxShadow='0 0 20px rgba(220,38,38,0.25)';this.style.transform=''">
-            <i class="ic ic-terminal" aria-hidden="true"></i> Enter Pulse Terminal
-        </a>
-        <p style="margin-top:24px">
-            <a href="/" style="font-family:var(--font);font-size:0.6875rem;color:var(--text-3);text-decoration:none">
-                Return to base
-            </a>
-        </p>
-    </div>
-</section>
+<div class="fpage"><div class="fpage__in">
+  {% if member %}<h1 class="ph1">Commander is open.</h1><p class="lede">The member tools are open for {{ current_user.email }}.</p>
+  <ul class="links"><li><a href="/hub">The hub <span>Panels you arrange yourself</span></a></li><li><a href="/commander/dashboard">Commander dashboard <span>The morning brief</span></a></li><li><a href="/panopticon">Panopticon <span>Prediction markets and the case writer</span></a></li><li><a href="/dashboard">API key <span>On the member page</span></a></li></ul>
+  {% elif current_user.is_authenticated %}<h1 class="ph1">Thank you.</h1><p class="lede">If you have just paid, Stripe is telling us about it now. {{ current_user.email }} does not have Commander yet.</p>
+  <ul class="links"><li><a href="/commander/dashboard">Open the member dashboard <span>Works once Commander is on</span></a></li><li><a href="/contact">Write to us <span>If it is still closed after a few minutes</span></a></li></ul>
+  <p class="note">Please name the email address you paid with. We match a payment to an account by that address.</p>
+  {% else %}<h1 class="ph1">Thank you.</h1><p class="lede">If you have just paid, log in with the email address you used at the checkout. We match a payment to an account by that address.</p>
+  <ul class="links"><li><a href="/login">Log in <span>Then open the member dashboard</span></a></li><li><a href="/register">Create an account <span>With the address you paid with</span></a></li><li><a href="/contact">Write to us <span>If the member tools stay closed</span></a></li></ul>{% endif %}
+</div></div>
 {% endblock %}

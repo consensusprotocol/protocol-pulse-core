@@ -183,6 +183,7 @@ dl>.is-unavailable>dt+dd.val::before{font-size:14px}
 ::placeholder{color:var(--text-3);opacity:1}
 .flash{display:flex;align-items:flex-start;gap:12px;justify-content:space-between;margin:16px 0 0;padding:12px 16px;border:1px solid var(--line-strong);border-left:3px solid var(--mark);border-radius:10px;background:var(--surface);font:500 14px/1.5 var(--font)}
 .flash--success{border-left-color:var(--live)}.flash--error,.flash--danger{border-left-color:var(--negative)}.flash--warning{border-left-color:var(--caution)}
+.page .flashes{padding:0}
 .flash button{min-width:44px;min-height:44px;margin:-10px -12px -10px 0;font-size:20px;color:var(--text-2)}
 .milestone{background:var(--surface);border-bottom:1px solid var(--line)}
 .milestone .page{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;min-height:44px;font:500 13.5px/1.4 var(--font);color:var(--text-2)}

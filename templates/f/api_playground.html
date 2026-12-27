@@ -1,206 +1,41 @@
-{% extends "_legacy.html" %}
-{% block title %}API Playground | Protocol Pulse{% endblock %}
-{% block extra_css %}
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
-<style>
-:where(.legacy) .playground-page{min-height:100vh;background:var(--surface);padding:100px 20px 60px}
-:where(.legacy) .playground-container{max-width:1100px;margin:0 auto}
-:where(.legacy) .pg-header{text-align:center;margin-bottom:48px}
-:where(.legacy) .pg-eyebrow{font-family:var(--font);font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--accent);text-transform:uppercase;margin-bottom:12px}
-:where(.legacy) .pg-title{font-family:var(--font);font-size:2.2rem;font-weight:700;color:var(--text);margin-bottom:12px}
-:where(.legacy) .pg-sub{color:var(--text-2);font-size:16px;max-width:560px;margin:0 auto}
-:where(.legacy) .playground-grid{display:grid;grid-template-columns:380px 1fr;gap:24px;align-items:start}
-@media (max-width: 768px){:where(.legacy) .playground-grid{grid-template-columns:1fr}:where(.legacy) .pg-title{font-size:1.6rem}}
-:where(.legacy) .panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
-:where(.legacy) .panel-header{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
-:where(.legacy) .panel-title{font-family:var(--font);font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--text-2);text-transform:uppercase}
-:where(.legacy) .panel-body{padding:20px}
-:where(.legacy) .form-group{margin-bottom:18px}
-:where(.legacy) .form-label{font-family:var(--font);font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--text-2);text-transform:uppercase;display:block;margin-bottom:8px}
-:where(.legacy) .form-select,:where(.legacy) .form-input{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-family:var(--font);font-size:13px;color:var(--text);outline:none;transition:border-color 0.2s}
-:where(.legacy) .form-select:focus,:where(.legacy) .form-input:focus{border-color:var(--mark)}
-:where(.legacy) .form-select option{background:var(--surface)}
-:where(.legacy) .key-display{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-family:var(--font);font-size:12px;color:var(--accent);word-break:break-all;margin-bottom:4px}
-:where(.legacy) .key-note{font-family:var(--font);font-size:11px;color:var(--text-2)}
-:where(.legacy) .run-btn{width:100%;padding:14px;background:var(--button);border:none;border-radius:10px;color:var(--on-accent);font-family:var(--font);font-size:14px;font-weight:700;cursor:pointer;letter-spacing:0.08em;transition:all 0.2s;position:relative;overflow:hidden}
-:where(.legacy) .run-btn:hover{background:var(--button);transform:translateY(-1px);color:var(--on-accent)}
-:where(.legacy) .run-btn:active{transform:translateY(0)}
-:where(.legacy) .run-btn.loading{opacity:0.7;cursor:not-allowed}
-:where(.legacy) .lang-tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
-:where(.legacy) .lang-tab{padding:6px 14px;border-radius:6px;font-family:var(--font);font-size:11px;font-weight:700;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--text-2);transition:all 0.15s}
-:where(.legacy) .lang-tab.active{background:rgb(var(--c-mark) / .12);border-color:rgb(var(--c-mark) / .5);color:var(--accent)}
-:where(.legacy) .code-snippet{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:16px;font-family:var(--mono);font-size:12px;overflow-x:auto;white-space:pre;margin-bottom:18px;color:var(--text-2)}
-:where(.legacy) .response-area{min-height:300px;position:relative}
-:where(.legacy) .response-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
-:where(.legacy) .response-meta{display:flex;gap:16px;align-items:center}
-:where(.legacy) .status-badge{font-family:var(--font);font-size:12px;font-weight:700;padding:4px 10px;border-radius:6px;display:none}
-:where(.legacy) .status-badge.ok{background:rgb(var(--c-live) / .1);color:var(--live-text);display:inline}
-:where(.legacy) .status-badge.err{background:rgb(var(--c-mark) / .1);color:var(--negative);display:inline}
-:where(.legacy) .response-time{font-family:var(--mono);font-size:11px;color:var(--text-2);display:none}
-:where(.legacy) #responseOutput{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:16px;font-family:var(--font);font-size:12px;line-height:1.7;min-height:240px;overflow-x:auto;color:var(--text-2)}
-:where(.legacy) .skeleton-line{height:14px;background:var(--data-line);background-size:200% 100%;border-radius:4px;margin-bottom:10px}
-:where(.legacy) .cta-section{margin-top:40px;text-align:center;padding:40px;background:var(--surface);border:1px solid var(--line);border-radius:16px}
-:where(.legacy) .cta-title{font-family:var(--font);font-size:22px;color:var(--text);margin-bottom:10px}
-:where(.legacy) .cta-sub{color:var(--text-2);margin-bottom:24px}
-:where(.legacy) .cta-btn{display:inline-block;padding:16px 36px;background:var(--button);border-radius:10px;color:var(--on-accent);font-family:var(--font);font-size:15px;font-weight:700;text-decoration:none;transition:all 0.2s}
-:where(.legacy) .cta-btn:hover{background:var(--button);color:var(--on-accent);text-decoration:none;transform:translateY(-2px)}
-</style>
-{% endblock %}
+{% extends '_shell.html' %}
+{% import '_macros.html' as m with context %}
+{% block title %}API playground | Protocol Pulse{% endblock %}
+{% block meta_description %}Send a real request to the Protocol Pulse Terminal API with a demo key and read the answer.{% endblock %}
+{% block canonical %}/api/playground{% endblock %}
+{% block head %}<style>
+.pg{display:grid;grid-template-columns:380px minmax(0,1fr);gap:32px;align-items:start}
+.pg__k{font:500 14px/1.5 var(--mono);overflow-wrap:anywhere}
+.pg .hint{margin-top:10px}
+.pg .btn--primary{margin-top:18px}
+.pg h2{font:600 17px/1.3 var(--font)}
+.pg__h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;min-height:44px}
+.pg__h .note{margin:0}
+.pg__t{display:flex;gap:8px;margin-top:28px}
+.pg__t button[aria-pressed=true]{border-color:var(--mark);color:var(--accent)}
+.code{margin-top:12px;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface);overflow:auto;font:400 13.5px/1.65 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.code--out{min-height:420px;max-height:640px;margin-top:8px}
+@media(max-width:900px){.pg{grid-template-columns:minmax(0,1fr)}.code--out{min-height:240px}}
+</style>{% endblock %}
 {% block content %}
-<div class="playground-page">
-  <div class="playground-container">
-    <div class="pg-header">
-      <p class="pg-eyebrow">Terminal API • Live Demo</p>
-      <h1 class="pg-title">API Playground</h1>
-      <p class="pg-sub">Try every endpoint with a live demo key. Instant results. No signup required.</p>
-    </div>
-    <div class="playground-grid">
-      <div>
-        <div class="panel" style="margin-bottom:20px">
-          <div class="panel-header">
-            <span class="panel-title">Request Builder</span>
-            <span style="font-family:var(--font);font-size:11px;color:var(--text-2)">GET</span>
-          </div>
-          <div class="panel-body">
-            <div class="form-group">
-              <label class="form-label" for="endpointSelect">Endpoint</label>
-              <select class="form-select" id="endpointSelect" onchange="updateSnippet()">
-                <option value="topics">/api/v2/terminal/topics</option>
-                <option value="sentiment">/api/v2/terminal/sentiment</option>
-                <option value="breaking">/api/v2/terminal/breaking</option>
-                <option value="signal">/api/v2/terminal/signal</option>
-                <option value="status">/api/v2/terminal/status</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label class="form-label">API Key</label>
-              <div class="key-display" id="keyDisplay">{{ demo_key }}</div>
-              <p class="key-note">Demo key · 20 req/hr · read-only</p>
-            </div>
-            <button class="run-btn" id="runBtn" onclick="runRequest()">
-              ▶ RUN REQUEST
-            </button>
-          </div>
-        </div>
-        <div class="panel">
-          <div class="panel-header"><span class="panel-title">Code Snippet</span></div>
-          <div class="panel-body">
-            <div class="lang-tabs">
-              <button class="lang-tab active" onclick="setLang('curl', this)">curl</button>
-              <button class="lang-tab" onclick="setLang('python', this)">Python</button>
-              <button class="lang-tab" onclick="setLang('node', this)">Node.js</button>
-            </div>
-            <div id="codeSnippet" class="code-snippet"></div>
-          </div>
-        </div>
-      </div>
-      <div class="panel">
-        <div class="panel-header">
-          <span class="panel-title">Response</span>
-          <div class="response-meta">
-            <span class="response-time" id="responseTime"></span>
-            <span class="status-badge" id="statusBadge"></span>
-          </div>
-        </div>
-        <div class="panel-body response-area">
-          <div id="skeletonLoader" style="display:none">
-            <div class="skeleton-line" style="width:40%"></div>
-            <div class="skeleton-line" style="width:70%"></div>
-            <div class="skeleton-line" style="width:55%"></div>
-            <div class="skeleton-line" style="width:80%"></div>
-            <div class="skeleton-line" style="width:45%"></div>
-          </div>
-          <pre id="responseOutput">// Click RUN REQUEST to see live data
-// Using demo key — 20 requests/hour
-// Upgrade for 1,000 req/hr + full access</pre>
-        </div>
-      </div>
-    </div>
-    <div class="cta-section">
-      <h2 class="cta-title">Ready for Full Access?</h2>
-      <p class="cta-sub">Commander tier — 1,000 requests/hour, SSE stream, webhook delivery, entity tracking</p>
-      <a href="/premium" class="cta-btn">JOIN THE INTEL FEED →</a>
-    </div>
+<header class="phead"><h1 class="ph1">API playground</h1><p class="lede">Send a real request to the Terminal API and read the answer. All visitors share the demo key, which allows 5 requests a minute and 20 an hour.</p></header>
+<div class="pg" data-key="{{ demo_key }}">
+  <div>
+    <form class="fcard fcard--flat" id="pg-form">
+      <div class="field"><label for="ep">What do you want to read?</label><select id="ep"><option value="topics">Topics in the news, last 24 hours</option><option value="sentiment">Sentiment score</option><option value="breaking">Reports of the last 2 hours</option><option value="signal">Signal score</option><option value="status">Use of this key</option></select></div>
+      <p class="hint">Address: <span class="pg__k" data-path>/api/v2/terminal/topics</span></p>
+      <button class="btn btn--primary" type="submit">Send request</button>
+    </form>
+    <div class="pg__t" role="group" aria-label="Language of the example"><button class="btn btn--ghost" type="button" data-lang="curl" aria-pressed="true">curl</button><button class="btn btn--ghost" type="button" data-lang="python" aria-pressed="false">Python</button><button class="btn btn--ghost" type="button" data-lang="node" aria-pressed="false">Node.js</button></div>
+    <pre class="code" tabindex="0" aria-label="Example code" data-code></pre>
   </div>
+  <section aria-labelledby="an"><div class="pg__h"><h2 id="an">Answer</h2><p class="note" role="status" data-status></p></div>
+    <pre class="code code--out" tabindex="0" aria-labelledby="an" data-out>Nothing sent yet.</pre></section>
 </div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
-<script>
-const DEMO_KEY = "{{ demo_key }}";
-const BASE_URL = window.location.origin;
-const ENDPOINTS = {
-  topics:    "/api/v2/terminal/topics",
-  sentiment: "/api/v2/terminal/sentiment",
-  breaking:  "/api/v2/terminal/breaking",
-  signal:    "/api/v2/terminal/signal",
-  status:    "/api/v2/terminal/status",
-};
-let currentLang = "curl";
-const SNIPPETS = {
-  curl: (ep) => `curl ${BASE_URL}${ENDPOINTS[ep]} \\\n  -H "X-API-Key: ${DEMO_KEY}"`,
-  python: (ep) => `import requests\n\nresponse = requests.get(\n    "${BASE_URL}${ENDPOINTS[ep]}",\n    headers={"X-API-Key": "${DEMO_KEY}"}\n)\nprint(response.json())`,
-  node: (ep) => `const resp = await fetch("${BASE_URL}${ENDPOINTS[ep]}", {\n  headers: { "X-API-Key": "${DEMO_KEY}" }\n});\nconst data = await resp.json();\nconsole.log(data);`,
-};
-function getEndpoint() {
-  return document.getElementById("endpointSelect").value;
-}
-function updateSnippet() {
-  const ep = getEndpoint();
-  const el = document.getElementById("codeSnippet");
-  el.textContent = SNIPPETS[currentLang](ep);
-  if (window.Prism) Prism.highlightElement(el);
-}
-function setLang(lang, btn) {
-  currentLang = lang;
-  document.querySelectorAll(".lang-tab").forEach(t => t.classList.remove("active"));
-  btn.classList.add("active");
-  updateSnippet();
-}
-function showSkeleton(show) {
-  document.getElementById("skeletonLoader").style.display = show ? "block" : "none";
-  document.getElementById("responseOutput").style.display = show ? "none" : "block";
-}
-async function runRequest() {
-  const ep = getEndpoint();
-  const url = BASE_URL + ENDPOINTS[ep];
-  const btn = document.getElementById("runBtn");
-  const statusBadge = document.getElementById("statusBadge");
-  const timeBadge = document.getElementById("responseTime");
-  const output = document.getElementById("responseOutput");
-  btn.classList.add("loading");
-  btn.textContent = "Running...";
-  showSkeleton(true);
-  statusBadge.style.display = "none";
-  timeBadge.style.display = "none";
-  const start = performance.now();
-  try {
-    const resp = await fetch(url, {
-      headers: { "X-API-Key": DEMO_KEY }
-    });
-    const elapsed = Math.round(performance.now() - start);
-    const data = await resp.json();
-    showSkeleton(false);
-    output.textContent = JSON.stringify(data, null, 2);
-    if (window.Prism) {
-      output.className = "language-json";
-      Prism.highlightElement(output);
-    }
-    statusBadge.textContent = resp.status + " " + (resp.ok ? "OK" : "ERROR");
-    statusBadge.className = "status-badge " + (resp.ok ? "ok" : "err");
-    statusBadge.style.display = "inline";
-    timeBadge.textContent = elapsed + "ms";
-    timeBadge.style.display = "inline";
-  } catch (err) {
-    showSkeleton(false);
-    output.textContent = "// Error: " + err.message;
-    statusBadge.textContent = "ERROR";
-    statusBadge.className = "status-badge err";
-    statusBadge.style.display = "inline";
-  } finally {
-    btn.classList.remove("loading");
-    btn.textContent = "▶ RUN REQUEST";
-  }
-}
-// Init
-updateSnippet();
-</script>
+<section class="sec" aria-labelledby="ow">
+  {{ m.head('A key of your own', 'ow') }}
+  <p class="lede2">Commander members get their own key: 1,000 requests an hour, 50 a minute, and a live stream of new reports.</p>
+  <ul class="links"><li><a href="/commander">Commander <span>What it opens and what it costs</span></a></li><li><a href="/api/dashboard">API dashboard <span>For people who have a key</span></a></li><li><a href="/api/v2/terminal/docs">API description <span>JSON</span></a></li></ul>
+</section>
 {% endblock %}
+{% block scripts %}<script src="{{ asset_url('js/pp-playground.js') }}" defer></script>{% endblock %}

@@ -1,348 +1,69 @@
-{% extends "_legacy.html" %}
-{% block title %}Protocol Pulse × Bitcoin Boomers — Sponsor Intelligence Brief{% if prospect_company %} for {{ prospect_company }}{% endif %}{% endblock %}
-{% block meta_description %}Premium Bitcoin media bundle — Protocol Pulse daily intelligence + The Bitcoin Boomers podcast. Dual-property sponsor brief.{% endblock %}
-{% block og_meta %}
-<meta property="og:title" content="Protocol Pulse × Bitcoin Boomers — Sponsor Brief">
-<meta property="og:description" content="Dual-property Bitcoin media package: 970k+ monthly reach + Boomer/Gen X HNW podcast audience.">
-<meta property="og:type" content="website">
-{% endblock %}
-{% block head %}
-<style>
-:where(.legacy) *{box-sizing:border-box;margin:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.legacy,.legacy{background:var(--bg);color:var(--text);font-family:var(--font);font-size:14px;line-height:1.55}
-:where(.legacy) a{color:var(--accent);text-decoration:none}
-:where(.legacy) a:hover{text-decoration:underline}
-:where(.legacy) .deck{max-width:1100px;margin:0 auto;padding:32px 40px 60px;background:var(--bg);border-left:1px solid var(--line);border-right:1px solid var(--line)}
-:where(.legacy) .mono{font-family:var(--font)}
-:where(.legacy) .muted{color:var(--text-2)}
-:where(.legacy) .deck-header{display:flex;align-items:center;justify-content:space-between;padding:0 0 18px 0;border-bottom:2px solid var(--mark);margin-bottom:28px}
-:where(.legacy) .deck-brand{display:flex;align-items:center;gap:14px}
-:where(.legacy) .brand-mark{width:44px;height:44px;background:var(--button);display:flex;align-items:center;justify-content:center;font-family:var(--font);font-weight:700;font-size:22px;color:var(--on-accent);border:2px solid var(--mark);letter-spacing:-0.05em}
-:where(.legacy) .brand-wordmark{line-height:1.05}
-:where(.legacy) .brand-wordmark .row1{font-family:var(--font);font-weight:700;font-size:13px;letter-spacing:.1em;color:var(--accent);text-transform:uppercase}
-:where(.legacy) .brand-wordmark .row2{font-family:var(--font);font-weight:500;font-size:11px;letter-spacing:.1em;color:var(--text-2);text-transform:uppercase;margin-top:3px}
-:where(.legacy) .deck-id{text-align:right;font-family:var(--font);font-size:11px;letter-spacing:.1em;color:var(--text-2)}
-:where(.legacy) .deck-id .label{color:var(--accent)}
-:where(.legacy) .deck-id .code{color:var(--text)}
-:where(.legacy) .deck-title-row{display:flex;align-items:flex-end;justify-content:space-between;margin:10px 0 30px;gap:24px;flex-wrap:wrap}
-:where(.legacy) .deck-title h1{font-family:var(--font);font-weight:700;font-size:clamp(26px,3.6vw,42px);letter-spacing:-0.01em;line-height:1.05;color:var(--text);text-transform:uppercase}
-:where(.legacy) .deck-title h1 .accent{color:var(--accent)}
-:where(.legacy) .deck-title .sub{font-family:var(--font);color:var(--text-2);font-size:15px;margin-top:10px;max-width:640px}
-:where(.legacy) .deck-meta{font-family:var(--font);font-size:11px;letter-spacing:.1em;color:var(--text-2);text-align:right;line-height:1.7}
-:where(.legacy) .deck-meta .val{color:var(--accent)}
-:where(.legacy) .properties{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:34px}
-:where(.legacy) .property{background:var(--surface);border:1px solid var(--line);border-top:2px solid var(--mark);padding:22px 22px 20px;position:relative}
-:where(.legacy) .property.alt{border-top-color:var(--mark)}
-:where(.legacy) .property::before{content:'';position:absolute;top:0;left:0;width:60px;height:2px;background:var(--button);color:var(--on-accent)}
-:where(.legacy) .property.alt::before{background:var(--button);color:var(--on-accent)}
-:where(.legacy) .property .eyebrow{font-family:var(--font);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:10px}
-:where(.legacy) .property.alt .eyebrow{color:var(--accent)}
-:where(.legacy) .property h2{font-family:var(--font);font-weight:700;font-size:20px;color:var(--text);line-height:1.2;letter-spacing:-0.01em}
-:where(.legacy) .property .tagline{color:var(--text-2);font-size:12.5px;margin-top:6px;font-family:var(--font);line-height:1.5}
-:where(.legacy) .property .stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--surface-2);margin:18px 0 14px;border:1px solid var(--line)}
-:where(.legacy) .property .stat{background:var(--bg);padding:12px 14px}
-:where(.legacy) .property .stat .n{font-family:var(--font);font-weight:700;font-size:18px;color:var(--accent);line-height:1}
-:where(.legacy) .property.alt .stat .n{color:var(--accent)}
-:where(.legacy) .property .stat .l{font-family:var(--font);font-size:11px;letter-spacing:.1em;color:var(--text-2);text-transform:uppercase;margin-top:5px}
-:where(.legacy) .property .bullets{list-style:none;padding:0;margin:14px 0 0}
-:where(.legacy) .property .bullets li{font-family:var(--font);font-size:12.5px;color:var(--text);padding:6px 0;border-bottom:1px dashed var(--line);line-height:1.55;display:flex;gap:8px}
-:where(.legacy) .property .bullets li:last-child{border-bottom:none}
-:where(.legacy) .property .bullets li::before{content:'▸';color:var(--accent);font-family:var(--font);font-weight:700;line-height:1.45;font-size:11px;flex-shrink:0}
-:where(.legacy) .property.alt .bullets li::before{color:var(--accent)}
-:where(.legacy) .section{margin:36px 0 22px}
-:where(.legacy) .section-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
-:where(.legacy) .section-head .tick{width:12px;height:12px;background:var(--button);flex-shrink:0;color:var(--on-accent)}
-:where(.legacy) .section-head .label{font-family:var(--font);font-size:11px;letter-spacing:.1em;color:var(--accent);text-transform:uppercase;font-weight:700}
-:where(.legacy) .section-head .bar{flex:1;height:1px;background:var(--surface-2)}
-:where(.legacy) .section-head .idx{font-family:var(--font);font-size:11px;color:var(--text-2);letter-spacing:.1em}
-:where(.legacy) .section h3{font-family:var(--font);font-weight:700;font-size:22px;color:var(--text);letter-spacing:-0.01em;line-height:1.2;margin-bottom:4px;text-transform:uppercase}
-:where(.legacy) .section .lede{color:var(--text-2);font-size:13.5px;margin-bottom:18px;max-width:760px}
-:where(.legacy) .audience-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--surface-2);border:1px solid var(--line)}
-:where(.legacy) .audience-cell{background:var(--bg);padding:18px 16px}
-:where(.legacy) .audience-cell .big{font-family:var(--font);font-weight:700;font-size:26px;color:var(--accent);line-height:1;letter-spacing:-0.02em}
-:where(.legacy) .audience-cell .lbl{font-family:var(--font);font-size:11px;letter-spacing:.1em;color:var(--text-2);text-transform:uppercase;margin-top:8px}
-:where(.legacy) .audience-cell .desc{font-family:var(--font);font-size:11px;color:var(--text-2);margin-top:6px;line-height:1.5}
-:where(.legacy) .pricing{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:8px}
-:where(.legacy) .price-card{background:var(--surface);border:1px solid var(--line);padding:20px}
-:where(.legacy) .price-card.bundle{grid-column:1 / span 2;background:var(--surface);border:1px solid var(--mark)}
-:where(.legacy) .price-card h4{font-family:var(--font);font-weight:700;font-size:11px;letter-spacing:.1em;color:var(--accent);text-transform:uppercase;margin-bottom:14px}
-:where(.legacy) .price-card.alt h4{color:var(--accent)}
-:where(.legacy) .price-card.bundle h4{color:var(--accent);font-size:13px}
-:where(.legacy) .price-table{width:100%;border-collapse:collapse;font-family:var(--font);font-size:12px}
-:where(.legacy) .price-table td{padding:10px 0;border-bottom:1px dashed var(--line);vertical-align:top}
-:where(.legacy) .price-table tr:last-child td{border-bottom:none}
-:where(.legacy) .price-table .format{color:var(--text);font-weight:500}
-:where(.legacy) .price-table .format small{display:block;color:var(--text-2);font-size:11px;font-family:var(--font);margin-top:3px;font-weight:400}
-:where(.legacy) .price-table .rate{color:var(--accent);text-align:right;white-space:nowrap;font-weight:700}
-:where(.legacy) .price-card.bundle .price-table .rate{color:var(--accent);font-size:15px}
-:where(.legacy) .bundle-hero{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:4px 0 12px;border-bottom:1px solid var(--line);margin-bottom:12px;flex-wrap:wrap}
-:where(.legacy) .bundle-hero .headline{font-family:var(--font);font-weight:700;font-size:16px;color:var(--text)}
-:where(.legacy) .bundle-hero .headline span{color:var(--accent)}
-:where(.legacy) .bundle-hero .savings{font-family:var(--font);font-size:11px;letter-spacing:.1em;color:var(--live-text);text-transform:uppercase;font-weight:700}
-:where(.legacy) .proof{display:grid;grid-template-columns:1.1fr 1fr;gap:18px}
-:where(.legacy) .proof-quote{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--mark);padding:22px;display:flex;flex-direction:column;justify-content:space-between}
-:where(.legacy) .proof-quote .q{font-family:var(--font);font-size:15px;color:var(--text);line-height:1.55;font-style:italic}
-:where(.legacy) .proof-quote .q::before{content:'"';color:var(--accent);font-family:var(--font);font-weight:700;font-size:34px;line-height:0;margin-right:4px;vertical-align:-8px}
-:where(.legacy) .proof-quote .who{font-family:var(--font);font-size:11px;letter-spacing:.1em;color:var(--accent);text-transform:uppercase;margin-top:18px}
-:where(.legacy) .proof-quote .who span{color:var(--text-2)}
-:where(.legacy) .proof-recent{background:var(--surface);border:1px solid var(--line);padding:20px}
-:where(.legacy) .proof-recent h5{font-family:var(--font);font-size:11px;letter-spacing:.1em;color:var(--text-2);text-transform:uppercase;margin-bottom:12px;font-weight:700}
-:where(.legacy) .proof-recent ul{list-style:none;padding:0;margin:0}
-:where(.legacy) .proof-recent li{font-family:var(--font);font-size:12.5px;color:var(--text);padding:9px 0;border-bottom:1px dashed var(--line);line-height:1.45}
-:where(.legacy) .proof-recent li:last-child{border-bottom:none}
-:where(.legacy) .proof-recent li .tag{display:inline-block;font-family:var(--font);font-size:11px;letter-spacing:.1em;color:var(--accent);background:rgb(var(--c-mark) / .14);padding:1px 6px;margin-right:8px;text-transform:uppercase;font-weight:700}
-:where(.legacy) .cta{margin-top:40px;padding:28px 26px;background:var(--button);display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;position:relative;overflow:hidden;color:var(--on-accent)}
-:where(.legacy) .cta::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:none;pointer-events:none}
-:where(.legacy) .cta-text{position:relative;z-index:1;flex:1;min-width:280px}
-:where(.legacy) .cta-text h3{font-family:var(--font);font-weight:700;font-size:20px;color:var(--text);text-transform:uppercase;letter-spacing:-0.01em;line-height:1.2;margin-bottom:6px}
-:where(.legacy) .cta-text p{color:var(--text);font-size:13px;line-height:1.55}
-:where(.legacy) .cta-btns{display:flex;gap:10px;position:relative;z-index:1;flex-wrap:wrap}
-:where(.legacy) .cta-btn{display:inline-block;padding:12px 22px;font-family:var(--font);font-weight:700;font-size:11px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;border:2px solid var(--line-strong);color:var(--text);background:transparent;transition:all 0.2s}
-:where(.legacy) .cta-btn.primary{background:var(--text);color:var(--bg)}
-:where(.legacy) .cta-btn:hover{background:var(--button);border-color:var(--mark);color:var(--on-accent)}
-:where(.legacy) .deck-footer{margin-top:32px;padding-top:18px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:var(--font);font-size:11px;letter-spacing:.1em;color:var(--text-2);text-transform:uppercase}
-:where(.legacy) .deck-footer .btc{color:var(--accent);font-size:12px}
-:where(.legacy) .deck-footer a{color:var(--text-2)}
-:where(.legacy) .deck-footer a:hover{color:var(--accent)}
-@media print{.legacy,.legacy{background:var(--bg)}:where(.legacy) .deck{padding:28px 34px 40px;max-width:100%;border:none}:where(.legacy) .cta-btns{display:none}:where(.legacy) .cta{page-break-inside:avoid}:where(.legacy) .property,:where(.legacy) .price-card,:where(.legacy) .proof-quote,:where(.legacy) .proof-recent,:where(.legacy) .section{page-break-inside:avoid}:where(.legacy) .cta::after{content:'Book: calendly.com/protocolpulse · partnerships@protocolpulse.io';display:block;margin-top:10px;color:var(--text);font-family:var(--font);font-size:11px;letter-spacing:.1em;position:relative;z-index:1}}
-@media (max-width: 780px){:where(.legacy) .deck{padding:22px 18px 40px}:where(.legacy) .properties{grid-template-columns:1fr}:where(.legacy) .audience-grid{grid-template-columns:repeat(2,1fr)}:where(.legacy) .pricing{grid-template-columns:1fr}:where(.legacy) .price-card.bundle{grid-column:1}:where(.legacy) .proof{grid-template-columns:1fr}:where(.legacy) .deck-title h1{font-size:26px}}
-</style>
-{% endblock %}
+{% extends '_shell.html' %}
+{% import '_macros.html' as m with context %}
+{% block title %}Sponsor deck{% if prospect_company %} for {{ prospect_company }}{% endif %} | Protocol Pulse{% endblock %}
+{% block meta_description %}Single sponsor placements on Protocol Pulse and The Bitcoin Boomers, with the price of each.{% endblock %}
+{% block robots %}noindex, nofollow{% endblock %}
+{% block head %}<style>
+.dkf{display:flex;flex-wrap:wrap;gap:12px 40px;margin:20px 0 0}
+.dkf dt{font:500 13px/1.3 var(--font);color:var(--text-3)}.dkf dd{margin:3px 0 0;font:600 16px/1.3 var(--font)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:28px 40px}
+.duo h3{font:600 20px/1.3 var(--display)}
+.duo p{font:400 16px/1.6 var(--font);color:var(--text-2);margin-top:6px}
+.rate{width:100%;border-collapse:collapse;margin-top:12px}
+.rate th,.rate td{border-top:1px solid var(--line);padding:14px 0;text-align:left;vertical-align:top}
+.rate tr:last-child>*{border-bottom:1px solid var(--line)}
+.rate th{font:600 16px/1.35 var(--font);padding-right:16px}
+.rate th span{display:block;font:400 14.5px/1.5 var(--font);color:var(--text-2);margin-top:3px}
+.rate td{font:600 20px/1.3 var(--font);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rate td span{display:block;font:500 13px/1.3 var(--font);color:var(--text-2)}
+.bundle{display:grid;grid-template-columns:1fr auto;gap:12px 32px;align-items:center;margin-top:32px}
+.bundle h3{font:600 20px/1.3 var(--display)}.bundle p{font:400 16px/1.6 var(--font);color:var(--text-2);margin-top:4px}
+.bundle b{font:600 30px/1.1 var(--font);letter-spacing:-.02em;white-space:nowrap}.bundle b small{font:500 14px/1.3 var(--font);letter-spacing:0;color:var(--text-2)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+@media(max-width:760px){.duo,.bundle{grid-template-columns:1fr}}
+@media print{html{background:none}.acts,.skip{display:none}.ph1{font:600 34px/1.1 var(--display)}.sh,.sh h2{display:block}.bundle{break-inside:avoid}[data-theme="dark"] main{--text:rgb(var(--c-bg));--text-2:rgb(var(--c-bg) / .85);--text-3:rgb(var(--c-bg) / .7);--line:rgb(var(--c-bg) / .25);--surface:transparent}.sec{padding-top:28px}.phead{padding-top:0}}
+</style>{% endblock %}
+{% macro rate(name, what, price, per) %}<tr><th scope="row">{{ name }}<span>{{ what }}</span></th><td>{{ price }}<span>{{ per }}</span></td></tr>{% endmacro %}
 {% block content %}
-<div class="deck">
-  <header class="deck-header">
-    <div class="deck-brand">
-      <div class="brand-mark">P</div>
-      <div class="brand-wordmark">
-        <div class="row1">Protocol&nbsp;Pulse</div>
-        <div class="row2">× The Bitcoin Boomers</div>
-      </div>
-    </div>
-    <div class="deck-id">
-      <div><span class="label">BRIEF&nbsp;ID</span>&nbsp;<span class="code">{{ deck_id or 'PP-SB-2026' }}</span></div>
-      <div><span class="label">ISSUED</span>&nbsp;<span class="code">{{ issued_date }}</span></div>
-      <div><span class="label">FOR</span>&nbsp;<span class="code">{{ prospect_company or 'QUALIFIED PARTNERS' }}</span></div>
-    </div>
-  </header>
-  <div class="deck-title-row">
-    <div class="deck-title">
-      <h1>Sponsor <span class="accent">Intelligence</span> Brief</h1>
-      <div class="sub">
-        A dual-property premium Bitcoin media package — reaching the builders
-        who ship the rails and the Boomer/Gen&nbsp;X capital allocators who move the markets.
-      </div>
-    </div>
-    <div class="deck-meta">
-      <div><span class="val">970K+</span> MONTHLY REACH</div>
-      <div><span class="val">2</span> PROPERTIES</div>
-      <div><span class="val">7</span> AD SURFACES</div>
-      <div><span class="val">Q2-2026</span> AVAILABILITY</div>
-    </div>
+<header class="phead"><h1 class="ph1">Sponsor deck</h1>
+<p class="lede">Single placements on Protocol Pulse and The Bitcoin Boomers, with the price of each.</p>
+<dl class="dkf"><div><dt>Prepared for</dt><dd>{{ prospect_company or 'Interested sponsors' }}</dd></div><div><dt>Issued</dt><dd>{{ issued_date|dayname }}</dd></div><div><dt>Reference</dt><dd>{{ deck_id or 'PP-SB-2026' }}</dd></div></dl></header>
+
+<section aria-labelledby="pr">
+  {{ m.head('Two places to appear', 'pr') }}
+  <div class="duo">
+    <div><h3>Protocol Pulse</h3><p>Reports on Bitcoin, live network data, video and a newsletter. Our reports are written with AI. Most are based on published reporting and name the original. Start with <a class="link" href="/articles">the news</a> and <a class="link" href="/terminal">the Terminal</a>.</p></div>
+    <div><h3>The Bitcoin Boomers</h3><p>A video show that explains Bitcoin to the generation near or in retirement. Lawrence Lepard and Bob Burnett have appeared on it. Watch it on <a class="link" href="/bitcoin-boomers">its own page</a>.</p></div>
   </div>
-  <div class="properties">
-    <div class="property">
-      <div class="eyebrow">Property 01 · Flagship</div>
-      <h2>Protocol Pulse</h2>
-      <div class="tagline">Bitcoin-first intelligence for transactors — the daily terminal for builders, operators, and sovereign savers.</div>
-      <div class="stats">
-        <div class="stat"><div class="n">970K+</div><div class="l">Monthly reach</div></div>
-        <div class="stat"><div class="n">1,300+</div><div class="l">Daily briefs</div></div>
-        <div class="stat"><div class="n">638+</div><div class="l">Articles live</div></div>
-        <div class="stat"><div class="n">Commander</div><div class="l">Premium tier</div></div>
-      </div>
-      <ul class="bullets">
-        <li><strong style="color:var(--text)">Pulse Check video briefings</strong> &mdash; daily Bitcoin intelligence broadcast (YouTube + web).</li>
-        <li><strong style="color:var(--text)">Intelligence Terminal</strong> &mdash; Bloomberg-style live dashboard (mempool, price, signal).</li>
-        <li><strong style="color:var(--text)">Daily newsletter</strong> &mdash; 45% open rate (industry avg 22%), Resend delivery.</li>
-        <li><strong style="color:var(--text)">Social distribution</strong> &mdash; X, Nostr, YouTube shorts, TikTok clips.</li>
-      </ul>
-    </div>
-    <div class="property alt">
-      <div class="eyebrow">Property 02 · Podcast</div>
-      <h2>The Bitcoin Boomers</h2>
-      <div class="tagline">Premium podcast for Boomer &amp; Gen&nbsp;X Bitcoin holders — the capital class hosting the conversation.</div>
-      <div class="stats">
-        <div class="stat"><div class="n">HNW</div><div class="l">Audience profile</div></div>
-        <div class="stat"><div class="n">55+</div><div class="l">Median age</div></div>
-        <div class="stat"><div class="n">B2B</div><div class="l">Decision makers</div></div>
-        <div class="stat"><div class="n">Weekly</div><div class="l">Release cadence</div></div>
-      </div>
-      <ul class="bullets">
-        <li><strong style="color:var(--text)">Gary Leland, Lawrence Lepard, Bob Burnett</strong> &mdash; operators, not influencers.</li>
-        <li><strong style="color:var(--text)">Host-read pre/mid/post roll</strong> &mdash; authentic integrations, never skipped.</li>
-        <li><strong style="color:var(--text)">Dedicated episodes</strong> &mdash; full-length sponsor case studies.</li>
-        <li><strong style="color:var(--text)">Apple · Spotify · YouTube · Fountain · RSS</strong> &mdash; every major surface.</li>
-      </ul>
-    </div>
+</section>
+
+<section class="sec" aria-labelledby="rc">
+  {{ m.head('Rate card', 'rc') }}
+  <div class="duo">
+    <div><h3>Protocol Pulse</h3><table class="rate"><tbody>
+      {{ rate('Newsletter sponsor', 'Top slot in a single issue', '$800', 'an issue') }}
+      {{ rate('Pulse Check segment', '30 seconds in the middle of the video, read by the host, on YouTube and our site', '$1,200', 'an episode') }}
+      {{ rate('Terminal banner', 'On the Commander dashboard, in rotation', '$400', 'a month') }}
+    </tbody></table></div>
+    <div><h3>The Bitcoin Boomers</h3><table class="rate"><tbody>
+      {{ rate('Pre-roll read', '15 seconds at the top of the show, read by the host', '$600', 'an episode') }}
+      {{ rate('Mid-roll', '60 seconds in the middle of the show, read by the host', '$1,400', 'an episode') }}
+      {{ rate('Series sponsor', 'Every episode, with your name in the title, for at least four weeks', '$4,000', 'a month') }}
+    </tbody></table></div>
   </div>
-  <section class="section">
-    <div class="section-head">
-      <span class="tick"></span>
-      <span class="label">01 · Audience</span>
-      <span class="bar"></span>
-      <span class="idx">IDEAL&nbsp;ADVERTISER&nbsp;FIT</span>
-    </div>
-    <h3>Who you reach</h3>
-    <div class="lede">
-      Not a generic crypto audience. A concentrated population of Bitcoin-native capital, infrastructure builders, and
-      high-intent operators who convert at 3&ndash;5× the industry average.
-    </div>
-    <div class="audience-grid">
-      <div class="audience-cell">
-        <div class="big">89%</div>
-        <div class="lbl">Hold Bitcoin</div>
-        <div class="desc">Self-custody rate far above CEX-heavy general crypto audiences.</div>
-      </div>
-      <div class="audience-cell">
-        <div class="big">$500K+</div>
-        <div class="lbl">Avg net worth</div>
-        <div class="desc">Premium reader base. High disposable income, serious capital decisions.</div>
-      </div>
-      <div class="audience-cell">
-        <div class="big">25&ndash;65</div>
-        <div class="lbl">Age range</div>
-        <div class="desc">Split between builders (25&ndash;45 via PP) and allocators (45&ndash;65 via Boomers).</div>
-      </div>
-      <div class="audience-cell">
-        <div class="big">45%</div>
-        <div class="lbl">Newsletter open</div>
-        <div class="desc">Industry avg 22%. Every send reaches an engaged, opted-in inbox.</div>
-      </div>
-      <div class="audience-cell">
-        <div class="big">3.2&nbsp;min</div>
-        <div class="lbl">Article read time</div>
-        <div class="desc">Deep engagement, not scroll-past. Ad placements land in-context.</div>
-      </div>
-      <div class="audience-cell">
-        <div class="big">US&nbsp;/&nbsp;EU</div>
-        <div class="lbl">Primary geo</div>
-        <div class="desc">~62% US, 22% EU/UK, 16% rest-of-world. English-first intent.</div>
-      </div>
-      <div class="audience-cell">
-        <div class="big">B2B</div>
-        <div class="lbl">Decision role</div>
-        <div class="desc">Founders, CTOs, treasury officers, family-office principals.</div>
-      </div>
-      <div class="audience-cell">
-        <div class="big">Bitcoin-only</div>
-        <div class="lbl">No altcoin noise</div>
-        <div class="desc">Zero "crypto-adjacent" dilution. You are reaching Bitcoiners.</div>
-      </div>
-    </div>
-  </section>
-  <section class="section">
-    <div class="section-head">
-      <span class="tick"></span>
-      <span class="label">02 · Formats &amp; Rates</span>
-      <span class="bar"></span>
-      <span class="idx">EFFECTIVE&nbsp;Q2&nbsp;2026</span>
-    </div>
-    <h3>Ad formats &amp; rate card</h3>
-    <div class="lede">
-      Straightforward rate card. All placements approved case-by-case &mdash; we only run partners who fit the audience.
-    </div>
-    <div class="pricing">
-      <div class="price-card">
-        <h4>Protocol Pulse</h4>
-        <table class="price-table">
-          <tr>
-            <td class="format">Newsletter sponsor<small>Top slot · single issue · native format</small></td>
-            <td class="rate">$800 <span style="color:var(--text-2);font-size:11px">/issue</span></td>
-          </tr>
-          <tr>
-            <td class="format">Video segment (Pulse Check)<small>30-sec mid-roll · host read · YouTube + web</small></td>
-            <td class="rate">$1,200 <span style="color:var(--text-2);font-size:11px">/episode</span></td>
-          </tr>
-          <tr>
-            <td class="format">Terminal banner<small>Commander-tier dashboard · persistent · rotation</small></td>
-            <td class="rate">$400 <span style="color:var(--text-2);font-size:11px">/month</span></td>
-          </tr>
-        </table>
-      </div>
-      <div class="price-card alt">
-        <h4>The Bitcoin Boomers</h4>
-        <table class="price-table">
-          <tr>
-            <td class="format">Pre-roll read<small>15-second host-read · top of show</small></td>
-            <td class="rate">$600 <span style="color:var(--text-2);font-size:11px">/episode</span></td>
-          </tr>
-          <tr>
-            <td class="format">Mid-roll dedicated<small>60-second host read · deep integration</small></td>
-            <td class="rate">$1,400 <span style="color:var(--text-2);font-size:11px">/episode</span></td>
-          </tr>
-          <tr>
-            <td class="format">Series sponsor<small>Every episode · 4-week minimum · name in title</small></td>
-            <td class="rate">$4,000 <span style="color:var(--text-2);font-size:11px">/month</span></td>
-          </tr>
-        </table>
-      </div>
-      <div class="price-card bundle">
-        <div class="bundle-hero">
-          <div class="headline">Dual-Property Bundle <span>&mdash; both houses, one package</span></div>
-          <div class="savings">Save 30% vs à la carte</div>
-        </div>
-        <table class="price-table">
-          <tr>
-            <td class="format">
-              <strong style="color:var(--text)">Full-Spectrum Sponsor</strong>
-              <small>Newsletter (4×/mo) + Pulse Check mid-roll (4×) + Terminal banner + Boomers mid-roll (4×). Replaces à-la-carte ~$4,000/mo.</small>
-            </td>
-            <td class="rate">$2,800 <span style="color:var(--text-2);font-size:11px">/month</span></td>
-          </tr>
-        </table>
-      </div>
-    </div>
-  </section>
-  <section class="section">
-    <div class="section-head">
-      <span class="tick"></span>
-      <span class="label">03 · Proof</span>
-      <span class="bar"></span>
-      <span class="idx">SIGNAL&nbsp;CHECK</span>
-    </div>
-    <h3>What partners &amp; readers say</h3>
-    <div class="proof">
-      <div class="proof-quote">
-        <div class="q">
-          Protocol Pulse reads like ESPN SportsCenter for Bitcoin. It's the first thing I open in the morning —
-          and the audience quality reflects that. When we sponsored, the reply-to rate
-          tracked higher than any podcast network we'd tested.
-        </div>
-        <div class="who">
-          PBX · Founder &amp; EIC<br><span>Protocol Pulse</span>
-        </div>
-      </div>
-      <div class="proof-recent">
-        <h5 aria-level="4">Recent coverage &amp; formats</h5>
-        <ul>
-          <li><span class="tag">Video</span>Daily Pulse Check intelligence broadcast</li>
-          <li><span class="tag">Podcast</span>Boomers weekly long-form with Lepard / Burnett</li>
-          <li><span class="tag">Brief</span>Morning intelligence brief &mdash; 1,300+ daily readers</li>
-          <li><span class="tag">Terminal</span>Commander-tier live dashboard &mdash; real-time on-chain signal</li>
-          <li><span class="tag">Social</span>X / Nostr distribution &mdash; native sovereign-stack reach</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-  <div class="cta">
-    <div class="cta-text">
-      <h3>Ready to run?</h3>
-      <p>Book a 15-minute call to talk placements, custom packages, or a pilot quarter. Reserve your slot before Q2 fills — we cap active partners per category to keep every read authentic.</p>
-    </div>
-    <div class="cta-btns">
-      <a class="cta-btn primary" href="https://calendly.com/protocolpulse" target="_blank" rel="noopener">Book a call</a>
-      <a class="cta-btn" href="mailto:partnerships@protocolpulse.io?subject=Sponsorship%20inquiry{% if prospect_company %}%20%E2%80%94%20{{ prospect_company|urlencode }}{% endif %}">Email us</a>
-    </div>
-  </div>
-  <footer class="deck-footer">
-    <div>
-      <span class="btc">&#8383;</span>&nbsp;&nbsp;Protocol Pulse &middot; Consensus Protocol LLC
-    </div>
-    <div>
-      <a href="https://protocolpulse.io">protocolpulse.io</a>&nbsp;&middot;&nbsp;
-      <a href="mailto:partnerships@protocolpulse.io">partnerships@protocolpulse.io</a>
-    </div>
-    <div class="mono">BRIEF · {{ deck_id or 'PP-SB-2026' }} · {{ issued_date }}</div>
-  </footer>
-</div>
+  <div class="card bundle"><div><h3>Full-Spectrum Sponsor</h3><p>Every month: the newsletter four times, a Pulse Check mid-roll four times, the Terminal banner, and a Boomers mid-roll four times.</p></div><b>$2,800 <small>a month</small></b></div>
+  <p class="note">We look at every sponsor before anything runs. Placements are arranged by email and set up by hand.</p>
+</section>
+
+<section class="sec" aria-labelledby="au">
+  {{ m.head('Audience figures', 'au') }}
+  <p class="lede2">This deck does not state reach, reader or income figures. <a class="link" href="/contact">Ask us for the current ones</a>, and how they were counted, before you decide. Ask for the publishing schedule of each show as well.</p>
+</section>
+
+<section class="sec" aria-labelledby="nx">
+  {{ m.head('Next step', 'nx') }}
+  <p class="lede2">Write to <a class="link" href="mailto:partnerships@protocolpulse.io">partnerships@protocolpulse.io</a> with the placement you are thinking of, and suggest a time if you would rather talk.</p>
+  <p class="acts"><a class="btn btn--primary" href="mailto:partnerships@protocolpulse.io?subject=Sponsorship%20inquiry{% if prospect_company %}%20%E2%80%94%20{{ prospect_company|urlencode }}{% endif %}">Email us</a><a class="btn btn--ghost" href="/contact">Use the contact form</a></p>
+  <p class="note">Protocol Pulse is published by Consensus Protocol LLC.</p>
+</section>
 {% endblock %}

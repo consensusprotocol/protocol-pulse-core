@@ -1,442 +1,50 @@
-{% extends "_legacy.html" %}
-{% block icons %}{{ icon_css('brain copy crown external-link-alt eye eye-slash key play-circle rss satellite-dish sync-alt user-shield') }}{% endblock %}
-{% block title %}Commander Terminal — Protocol Pulse{% endblock %}
-{% block head %}
-<style>
-:where(.legacy) .cmd-wrap{max-width:1400px;margin:0 auto;padding:0 24px}
-:where(.legacy) .cmd-topbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:20px 0;border-bottom:1px solid var(--line)}
-:where(.legacy) .cmd-topbar__title{font-family:var(--font);font-size:1.25rem;font-weight:700;color:var(--text);display:flex;align-items:center;gap:10px}
-:where(.legacy) .cmd-topbar__title i{color:var(--accent)}
-:where(.legacy) .cmd-topbar__meta{display:flex;align-items:center;gap:16px;font-family:var(--font);font-size:0.75rem}
-:where(.legacy) .cmd-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;background:rgb(var(--c-mark) / .12);border:1px solid rgb(var(--c-mark) / .5);border-radius:999px;color:var(--accent);font-weight:600;text-transform:uppercase;font-size:11px;letter-spacing:0.08em}
-:where(.legacy) .cmd-badge--sovereign{background:rgb(var(--c-caution) / .12);border-color:rgb(var(--c-caution) / .5);color:var(--caution)}
-:where(.legacy) .cmd-email{color:var(--text-3)}
-:where(.legacy) .cmd-live-dot{width:8px;height:8px;background:var(--live);border-radius:50%;color:var(--on-accent)}
-:where(.legacy) .cmd-signals{display:grid;grid-template-columns:repeat(4, 1fr);gap:16px;padding:24px 0}
-@media (max-width: 768px){:where(.legacy) .cmd-signals{grid-template-columns:repeat(2, 1fr)}}
-:where(.legacy) .cmd-signal-card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:20px;position:relative;overflow:hidden;transition:border-color 0.2s}
-:where(.legacy) .cmd-signal-card:hover{border-color:rgb(var(--c-mark) / .5)}
-:where(.legacy) .cmd-signal-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--button);color:var(--on-accent)}
-:where(.legacy) .cmd-signal-card__label{font-family:var(--font);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;color:var(--text-3);margin-bottom:8px}
-:where(.legacy) .cmd-signal-card__value{font-family:var(--mono);font-size:1.5rem;font-weight:700;color:var(--text);font-variant-numeric:tabular-nums;line-height:1.2}
-:where(.legacy) .cmd-signal-card__sub{font-family:var(--font);font-size:0.7rem;color:var(--text-3);margin-top:4px}
-:where(.legacy) .cmd-val-green{color:var(--live-text)}
-:where(.legacy) .cmd-val-red{color:var(--negative)}
-:where(.legacy) .cmd-val-amber{color:var(--caution)}
-:where(.legacy) .cmd-columns{display:grid;grid-template-columns:3fr 2fr;gap:24px;padding-bottom:24px}
-@media (max-width: 1024px){:where(.legacy) .cmd-columns{grid-template-columns:1fr}}
-:where(.legacy) .cmd-panel{background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden}
-:where(.legacy) .cmd-panel__head{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--line);background:var(--surface)}
-:where(.legacy) .cmd-panel__title{font-family:var(--font);font-size:0.7rem;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-2);display:flex;align-items:center;gap:8px}
-:where(.legacy) .cmd-panel__body{padding:16px 20px}
-:where(.legacy) .cmd-feed-item{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none;transition:background 0.15s}
-:where(.legacy) .cmd-feed-item:last-child{border-bottom:none}
-:where(.legacy) .cmd-feed-item:hover{background:rgb(var(--c-text) / .06)}
-:where(.legacy) .cmd-feed-item__badge-new{display:inline-block;padding:2px 6px;background:var(--button);color:var(--on-accent);font-family:var(--font);font-size:11px;font-weight:700;border-radius:3px;text-transform:uppercase;letter-spacing:0.05em;flex-shrink:0;margin-top:2px}
-:where(.legacy) .cmd-feed-item__text{flex:1;min-width:0}
-:where(.legacy) .cmd-feed-item__title{font-size:0.875rem;font-weight:500;color:var(--text);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-:where(.legacy) .cmd-feed-item__meta{font-family:var(--mono);font-size:11px;color:var(--text-3);margin-top:4px;display:flex;gap:10px}
-:where(.legacy) .cmd-feed-item__cat{color:var(--accent);text-transform:uppercase;font-weight:600}
-:where(.legacy) .cmd-oracle-input{display:flex;gap:8px;margin-bottom:16px}
-:where(.legacy) .cmd-oracle-input input{flex:1;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;color:var(--text);font-family:var(--font);font-size:0.8rem;outline:none;transition:border-color 0.2s}
-:where(.legacy) .cmd-oracle-input input:focus{border-color:var(--mark)}
-:where(.legacy) .cmd-oracle-input input::placeholder{color:var(--text-3)}
-:where(.legacy) .cmd-oracle-btn{padding:10px 18px;background:var(--button);color:var(--on-accent);border:none;border-radius:6px;font-family:var(--font);font-size:0.75rem;font-weight:600;cursor:pointer;white-space:nowrap;transition:background 0.2s}
-:where(.legacy) .cmd-oracle-btn:hover{background:var(--button);color:var(--on-accent)}
-:where(.legacy) .cmd-oracle-btn:disabled{opacity:0.5;cursor:not-allowed}
-:where(.legacy) .cmd-oracle-response{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 14px;margin-bottom:10px;font-size:0.8rem;color:var(--text-2);line-height:1.5}
-:where(.legacy) .cmd-oracle-response__q{font-family:var(--font);font-size:11px;color:var(--text-3);margin-bottom:6px}
-:where(.legacy) .cmd-api-row{padding-bottom:24px}
-:where(.legacy) .cmd-api-key-display{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 16px;margin-bottom:16px}
-:where(.legacy) .cmd-api-key-val{font-family:var(--mono);font-size:0.85rem;color:var(--text);flex:1;user-select:all;word-break:break-all}
-:where(.legacy) .cmd-copy-btn{padding:6px 12px;background:var(--surface-2);border:1px solid var(--line);border-radius:4px;color:var(--text-3);font-family:var(--font);font-size:11px;cursor:pointer;white-space:nowrap;transition:all 0.2s}
-:where(.legacy) .cmd-copy-btn:hover{background:rgb(var(--c-text) / .1);color:var(--text)}
-:where(.legacy) .cmd-endpoint-table{width:100%;font-family:var(--font);font-size:0.75rem;border-collapse:collapse}
-:where(.legacy) .cmd-endpoint-table th{text-align:left;padding:8px 12px;color:var(--text-3);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:0.08em;border-bottom:1px solid var(--line)}
-:where(.legacy) .cmd-endpoint-table td{padding:10px 12px;color:var(--text);border-bottom:1px solid var(--line)}
-:where(.legacy) .cmd-endpoint-table tr:last-child td{border-bottom:none}
-:where(.legacy) .cmd-endpoint-method{display:inline-block;padding:2px 6px;background:rgb(var(--c-live) / .12);color:var(--live-text);border-radius:3px;font-weight:700;font-size:11px}
-:where(.legacy) .cmd-account-row{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding-bottom:48px}
-@media (max-width: 768px){:where(.legacy) .cmd-account-row{grid-template-columns:1fr}}
-:where(.legacy) .cmd-account-field{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:0.8rem}
-:where(.legacy) .cmd-account-field:last-child{border-bottom:none}
-:where(.legacy) .cmd-account-field__label{font-family:var(--font);font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-3)}
-:where(.legacy) .cmd-account-field__value{color:var(--text);font-weight:500}
-:where(.legacy) .cmd-upgrade-cta{display:flex;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:24px}
-:where(.legacy) .cmd-upgrade-cta__text h3{font-family:var(--font);font-size:1rem;font-weight:700;color:var(--caution);margin:0 0 6px}
-:where(.legacy) .cmd-upgrade-cta__text p{font-size:0.8rem;color:var(--text-3);margin:0}
-:where(.legacy) .cmd-upgrade-btn{padding:10px 24px;background:var(--caution);color:var(--on-accent);border:none;border-radius:6px;font-family:var(--font);font-size:0.75rem;font-weight:700;cursor:pointer;white-space:nowrap;text-decoration:none;transition:background 0.2s}
-:where(.legacy) .cmd-upgrade-btn:hover{background:var(--caution);color:var(--on-accent)}
-:where(.legacy) .cmd-yt-embed{position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:6px;margin-top:12px}
-:where(.legacy) .cmd-yt-embed iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0;border-radius:6px}
-:where(.legacy) .cmd-refresh-bar{display:flex;align-items:center;gap:8px;font-family:var(--font);font-size:11px;color:var(--text-3)}
-:where(.legacy) .cmd-refresh-track{width:50px;height:3px;background:var(--surface-2);border-radius:2px;overflow:hidden}
-:where(.legacy) .cmd-refresh-fill{height:100%;background:var(--button);border-radius:2px;animation:cmd-countdown 30s linear infinite;color:var(--on-accent)}
-@keyframes cmd-countdown{0% {width:100%} 100% {width:0%}}
-</style>
-{% endblock %}
+{% extends '_shell.html' %}
+{% import '_macros.html' as m with context %}
+{% block title %}Member page | Protocol Pulse{% endblock %}
+{% block meta_description %}Your Protocol Pulse membership: the member tools, your API key and your account.{% endblock %}
+{% block robots %}noindex, nofollow{% endblock %}
+{% macro tile(key, title, val) %}<div class="np" data-state="{{ key }}"><h2 class="np__h">{{ title }} <i class="st-dot"></i></h2><div class="np__v val sk" data-{{ val }}>00,000</div>{{ caller() }}<span class="unav">Not available right now.</span><span data-age="{{ key }}">loading…</span></div>{% endmacro %}
+{% block head %}<style>
+.mb-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.mb-k{display:block;margin-top:14px;padding:14px 16px;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);font:500 15px/1.5 var(--mono);overflow-wrap:anywhere}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.sec .hint,.sec .ferr{margin-top:10px;min-height:20px}
+.ask{display:flex;gap:10px}.ask .input{flex:1;min-width:0}
+.ans{margin-top:16px;border-top:1px solid var(--line)}.ans div{padding:14px 0;border-bottom:1px solid var(--line)}.ans dt{font:600 15px/1.4 var(--font)}.ans dd{margin:4px 0 0;color:var(--text-2);font-size:16px;line-height:1.55}
+.aside .defs dd{overflow-wrap:anywhere}
+@media(max-width:900px){.mb-g{grid-template-columns:1fr 1fr;gap:12px}.mb-g .np__v{font-size:20px}}
+@media(max-width:640px){.mb-g .ladder{display:block}.mb-g .ladder div{display:flex;justify-content:space-between;align-items:baseline;padding:3px 0;border:0;background:none}.mb-g .ladder b{display:inline;margin:0}}
+</style>{% endblock %}
+{% set sovereign = user.subscription_tier == 'sovereign' %}
 {% block content %}
-<h1 class="sr-only">{{ self.title()|replace(" | Protocol Pulse", "")|replace(" - Protocol Pulse", "")|replace(" — Protocol Pulse", "") }}</h1>
-<div class="cmd-wrap">
-    <div class="cmd-topbar">
-        <div class="cmd-topbar__title">
-            <i class="ic ic-satellite-dish" aria-hidden="true"></i>
-            COMMANDER TERMINAL
-        </div>
-        <div class="cmd-topbar__meta">
-            <span class="cmd-email">{{ user.email }}</span>
-            <span class="cmd-badge{% if user.subscription_tier == 'sovereign' %} cmd-badge--sovereign{% endif %}">
-                <span class="cmd-live-dot"></span>
-                {{ user.subscription_tier|upper }}
-            </span>
-            <div class="cmd-refresh-bar">
-                <div class="cmd-refresh-track"><div class="cmd-refresh-fill"></div></div>
-                <span id="cmdRefreshTimer">30s</span>
-            </div>
-        </div>
-    </div>
-    <div class="cmd-signals">
-        <div class="cmd-signal-card">
-            <div class="cmd-signal-card__label">BTC Price</div>
-            <div class="cmd-signal-card__value" id="sigBtcPrice">--</div>
-            <div class="cmd-signal-card__sub" id="sigBtcChange">Loading...</div>
-        </div>
-        <div class="cmd-signal-card">
-            <div class="cmd-signal-card__label">Fear &amp; Greed</div>
-            <div class="cmd-signal-card__value" id="sigFearGreed">--</div>
-            <div class="cmd-signal-card__sub" id="sigFearGreedLabel">Loading...</div>
-        </div>
-        <div class="cmd-signal-card">
-            <div class="cmd-signal-card__label">Hashrate</div>
-            <div class="cmd-signal-card__value" id="sigHashrate">-- EH/s</div>
-            <div class="cmd-signal-card__sub">Network Security</div>
-        </div>
-        <div class="cmd-signal-card">
-            <div class="cmd-signal-card__label">Mempool Fees</div>
-            <div class="cmd-signal-card__value" id="sigFees">-- sat/vB</div>
-            <div class="cmd-signal-card__sub" id="sigFeesEcon">Economy: --</div>
-        </div>
-    </div>
-    <div class="cmd-columns">
-        <div class="cmd-panel">
-            <div class="cmd-panel__head">
-                <div class="cmd-panel__title">
-                    <i class="ic ic-rss" style="color:var(--accent)"></i>
-                    YOUR INTELLIGENCE FEED
-                </div>
-                <span id="cmdUnreadCount" style="font-family:var(--font);font-size:11px;color:var(--text-3)"></span>
-            </div>
-            <div class="cmd-panel__body" id="cmdFeedList" style="max-height:520px;overflow-y:auto">
-                {% for a in articles %}
-                <a href="/articles/{{ a.id }}" class="cmd-feed-item">
-                    {% if a.created_at and (now is not defined or True) %}
-                    {% set age_hours = ((import_datetime_utcnow|default(None)) or 0) %}
-                    {% endif %}
-                    <span class="cmd-feed-item__badge-new" data-created="{{ a.created_at.isoformat() if a.created_at else '' }}" style="display:none">NEW</span>
-                    <div class="cmd-feed-item__text">
-                        <div class="cmd-feed-item__title">{{ a.title }}</div>
-                        <div class="cmd-feed-item__meta">
-                            <span class="cmd-feed-item__cat">{{ a.category }}</span>
-                            <span>{{ a.created_at.strftime('%b %d, %H:%M') if a.created_at else '' }}</span>
-                        </div>
-                    </div>
-                </a>
-                {% endfor %}
-            </div>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:24px">
-            <div class="cmd-panel">
-                <div class="cmd-panel__head">
-                    <div class="cmd-panel__title">
-                        <i class="ic ic-brain" style="color:var(--accent)"></i>
-                        ORACLE ACCESS
-                    </div>
-                </div>
-                <div class="cmd-panel__body">
-                    <div class="cmd-oracle-input">
-                        <input type="text" id="oracleInput" placeholder="Ask the Oracle anything about Bitcoin..." maxlength="200">
-                        <button class="cmd-oracle-btn" id="oracleSubmit" onclick="askOracle()">ASK</button>
-                    </div>
-                    <div id="oracleResponses"></div>
-                </div>
-            </div>
-            <div class="cmd-panel">
-                <div class="cmd-panel__head">
-                    <div class="cmd-panel__title">
-                        <i class="ic ic-play-circle" style="color:var(--accent)"></i>
-                        PULSE CHECK — LATEST
-                    </div>
-                </div>
-                <div class="cmd-panel__body">
-                    <div class="cmd-yt-embed">
-                        <iframe src="https://www.youtube.com/embed/videoseries?list=PLQ4MjCv9OedqD_wCzKxCakoRPNUrEu2wq&index=0&rel=0&modestbranding=1" allowfullscreen loading="lazy"></iframe>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="cmd-api-row">
-        <div class="cmd-panel">
-            <div class="cmd-panel__head">
-                <div class="cmd-panel__title">
-                    <i class="ic ic-key" style="color:var(--accent)"></i>
-                    API ACCESS
-                </div>
-                <button class="cmd-copy-btn" onclick="regenerateKey()" id="regenKeyBtn">
-                    <i class="ic ic-sync-alt" aria-hidden="true"></i> REGENERATE
-                </button>
-            </div>
-            <div class="cmd-panel__body">
-                <div class="cmd-api-key-display">
-                    <code class="cmd-api-key-val" id="apiKeyDisplay">{{ 'pp_live_' + ('*' * 36) }}</code>
-                    <button class="cmd-copy-btn" id="apiKeyToggle" onclick="toggleApiKey()">
-                        <i class="ic ic-eye" aria-hidden="true"></i> REVEAL
-                    </button>
-                    <button class="cmd-copy-btn" onclick="copyApiKey()">
-                        <i class="ic ic-copy" aria-hidden="true"></i> COPY
-                    </button>
-                </div>
-                <table class="cmd-endpoint-table">
-                    <thead>
-                        <tr>
-                            <th>Method</th>
-                            <th>Endpoint</th>
-                            <th>Description</th>
-                            <th></th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td><span class="cmd-endpoint-method">GET</span></td>
-                            <td>/api/dashboard/signals</td>
-                            <td style="color:var(--text-3)">Live BTC signals (price, F&amp;G, hashrate, fees)</td>
-                            <td><button class="cmd-copy-btn" onclick="copyEndpoint('/api/dashboard/signals')"><i class="ic ic-copy" aria-hidden="true"></i></button></td>
-                        </tr>
-                        <tr>
-                            <td><span class="cmd-endpoint-method">GET</span></td>
-                            <td>/api/dashboard/feed</td>
-                            <td style="color:var(--text-3)">Latest intelligence articles</td>
-                            <td><button class="cmd-copy-btn" onclick="copyEndpoint('/api/dashboard/feed')"><i class="ic ic-copy" aria-hidden="true"></i></button></td>
-                        </tr>
-                        <tr>
-                            <td><span class="cmd-endpoint-method">POST</span></td>
-                            <td>/api/oracle/query</td>
-                            <td style="color:var(--text-3)">Ask Oracle (Claude Haiku + live BTC context)</td>
-                            <td><button class="cmd-copy-btn" onclick="copyEndpoint('/api/oracle/query')"><i class="ic ic-copy" aria-hidden="true"></i></button></td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    </div>
-    <div class="cmd-account-row">
-        <div class="cmd-panel">
-            <div class="cmd-panel__head">
-                <div class="cmd-panel__title">
-                    <i class="ic ic-user-shield" style="color:var(--accent)"></i>
-                    ACCOUNT
-                </div>
-            </div>
-            <div class="cmd-panel__body">
-                <div class="cmd-account-field">
-                    <span class="cmd-account-field__label">Email</span>
-                    <span class="cmd-account-field__value">{{ user.email }}</span>
-                </div>
-                <div class="cmd-account-field">
-                    <span class="cmd-account-field__label">Tier</span>
-                    <span class="cmd-account-field__value" style="color:var(--accent)">{{ user.subscription_tier|upper }}</span>
-                </div>
-                <div class="cmd-account-field">
-                    <span class="cmd-account-field__label">Member Since</span>
-                    <span class="cmd-account-field__value">{{ user.created_at.strftime('%B %d, %Y') if user.created_at else 'N/A' }}</span>
-                </div>
-                <div class="cmd-account-field">
-                    <span class="cmd-account-field__label">Billing</span>
-                    <span class="cmd-account-field__value">
-                        <a href="/api/stripe/portal" style="color:var(--accent);text-decoration:none;font-family:var(--font);font-size:0.75rem">
-                            Manage Billing <i class="ic ic-external-link-alt" style="font-size:11px"></i>
-                        </a>
-                    </span>
-                </div>
-            </div>
-        </div>
-        {% if user.subscription_tier == 'commander' %}
-        <div class="cmd-upgrade-cta">
-            <div class="cmd-upgrade-cta__text">
-                <h3 aria-level="2"><i class="ic ic-crown" aria-hidden="true"></i> SOVEREIGN UPGRADE</h3>
-                <p>Direct Oracle line, whale alerts, priority API, and more.</p>
-            </div>
-            <a href="/join" class="cmd-upgrade-btn">UPGRADE NOW</a>
-        </div>
-        {% else %}
-        <div class="cmd-panel" style="display:flex;align-items:center;justify-content:center;padding:40px">
-            <div style="text-align:center">
-                <i class="ic ic-crown" style="font-size:2rem;color:var(--caution);margin-bottom:12px;display:block"></i>
-                <span style="font-family:var(--font);font-size:0.8rem;color:var(--caution);font-weight:700">SOVEREIGN TIER ACTIVE</span>
-                <p style="font-size:0.75rem;color:var(--text-3);margin-top:6px">You have maximum clearance.</p>
-            </div>
-        </div>
-        {% endif %}
-    </div>
+<header class="phead"><h1 class="ph1">Member page</h1><p class="lede">Your member tools, your API key and your account in one place.</p></header>
+<div class="mb-g" aria-label="The network now" role="group">
+  {% call tile('price', 'Bitcoin price', 'v-price') %}<div class="np__s val"><span data-v-chg>&nbsp;</span> in 24 hours</div>{% endcall %}
+  {% call tile('fees', 'Next-block fee', 'n-fee') %}<div class="ladder val" data-n-ladder><div>30 min<b>&nbsp;</b></div><div>1 h<b>&nbsp;</b></div><div>economy<b>&nbsp;</b></div></div>{% endcall %}
+  {% call tile('hash', 'Hashrate · estimate', 'n-hash') %}<svg class="spk val" viewBox="0 0 200 34" preserveAspectRatio="none" aria-hidden="true" data-n-spark></svg><div class="np__s val" data-n-hash-sub>&nbsp;</div>{% endcall %}
+  {% call tile('diff', 'Difficulty epoch', 'n-diff') %}<div class="bar val"><i data-n-bar></i></div><div class="np__s val" data-n-diff-sub>&nbsp;</div>{% endcall %}
+</div>
+<div class="cols2 sec">
+  <div>
+    <section aria-labelledby="to">{{ m.head('Member tools', 'to') }}
+      <ul class="links"><li><a href="/hub">The hub <span>Panels you arrange yourself</span></a></li><li><a href="/commander/dashboard">Commander dashboard <span>The morning brief</span></a></li><li><a href="/panopticon">Panopticon <span>Prediction markets and the case writer</span></a></li></ul></section>
+    <section class="sec" aria-labelledby="ke">{{ m.head('API key', 'ke', '/api/v2/terminal/docs', 'API description') }}
+      <p class="lede2">With a key your own program can read topics, sentiment, new reports and the signal score{% if not sovereign %}, up to 1,000 requests an hour{% endif %}. Each account has one key. Its use is on the <a class="link" href="/api/dashboard">API dashboard</a>.</p>
+      <div data-mykey data-apikey=""><p role="status" data-state-text>Looking up your key…</p><code class="mb-k" data-key hidden></code>
+        <div class="acts"><button class="btn btn--primary" type="button" data-copy hidden>Copy the key</button><button class="btn btn--ghost" type="button" data-create hidden>Create a key</button><button class="btn btn--ghost" type="button" data-off hidden>Turn it off</button></div>
+        <p class="hint" role="status" data-msg></p></div></section>
+    <section class="sec" aria-labelledby="as">{{ m.head('Ask a question', 'as') }}
+      <p class="lede2">An AI model answers in one or two sentences. Check facts before you use them.</p>
+      <form class="ask" id="ask"><label class="sr-only" for="ask-q">Your question about Bitcoin</label><input class="input" id="ask-q" maxlength="200" placeholder="Your question about Bitcoin" required><button class="btn btn--primary" type="submit">Ask</button></form>
+      <dl class="ans" aria-live="polite" data-answers hidden></dl></section>
+    <section class="sec" aria-labelledby="ne">{{ m.head('Newest reports', 'ne', '/articles', 'All news') }}
+      <div class="rows text">{% for a in articles %}{{ m.row_text(pp_card(a)) }}{% endfor %}</div></section>
+  </div>
+  <aside class="aside" aria-labelledby="ac"><h2 id="ac">Your account</h2>
+    <dl class="defs"><dt>Email address</dt><dd>{{ user.email }}</dd><dt>Plan</dt><dd>{{ 'Sovereign' if sovereign else 'Commander' }}</dd>{% if user.created_at %}<dt>Member since</dt><dd>{{ user.created_at|dayname }}</dd>{% endif %}
+    <dt>Change or cancel</dt><dd><a class="link" href="/contact">Write to us</a> with this email address. There is no button for it yet.</dd></dl>
+    {% if sovereign %}<h2>Your research question</h2><p>You may ask our team one research question a month. The form is at the end of <a class="link" href="/hub#ask">the hub</a>.</p>
+    {% else %}<h2>Sovereign</h2><p>Adds one research question a month, answered by our team. <a class="link" href="/value-stream">Compare the plans</a></p>{% endif %}
+  </aside>
 </div>
 {% endblock %}
-{% block scripts %}
-<script>
-/* ═══ COMMANDER TERMINAL JS ═══ */
-var _apiKeyRevealed = false;
-var _realApiKey = '{{ user.api_key or "" }}';
-var _oracleHistory = [];
-/* ── Signal Polling ── */
-function loadSignals() {
-    fetch('/api/dashboard/signals')
-        .then(function(r) { return r.json(); })
-        .then(function(d) {
-            var priceEl = document.getElementById('sigBtcPrice');
-            var changeEl = document.getElementById('sigBtcChange');
-            if (priceEl && d.btc_price) {
-                priceEl.textContent = '$' + Number(d.btc_price).toLocaleString('en-US', {maximumFractionDigits: 0});
-            }
-            if (changeEl && d.btc_change_24h !== undefined) {
-                var ch = Number(d.btc_change_24h).toFixed(1);
-                changeEl.textContent = ch + '% 24h';
-                changeEl.className = 'cmd-signal-card__sub ' + (ch >= 0 ? 'cmd-val-green' : 'cmd-val-red');
-            }
-            var fgEl = document.getElementById('sigFearGreed');
-            var fgLabel = document.getElementById('sigFearGreedLabel');
-            if (fgEl && d.fear_greed_score !== undefined) {
-                fgEl.textContent = d.fear_greed_score;
-                var score = d.fear_greed_score;
-                fgEl.className = 'cmd-signal-card__value ' + (score >= 60 ? 'cmd-val-green' : score <= 40 ? 'cmd-val-red' : 'cmd-val-amber');
-            }
-            if (fgLabel && d.fear_greed_label) fgLabel.textContent = d.fear_greed_label;
-            var hrEl = document.getElementById('sigHashrate');
-            if (hrEl && d.hashrate_eh) hrEl.textContent = d.hashrate_eh + ' EH/s';
-            var feeEl = document.getElementById('sigFees');
-            var econEl = document.getElementById('sigFeesEcon');
-            if (feeEl && d.fastest_fee) feeEl.textContent = d.fastest_fee + ' sat/vB';
-            if (econEl && d.economy_fee) econEl.textContent = 'Economy: ' + d.economy_fee + ' sat/vB';
-        })
-        .catch(function() {});
-}
-loadSignals();
-setInterval(loadSignals, 30000);
-/* ── Refresh countdown ── */
-var _refreshCount = 30;
-setInterval(function() {
-    _refreshCount--;
-    if (_refreshCount <= 0) _refreshCount = 30;
-    var el = document.getElementById('cmdRefreshTimer');
-    if (el) el.textContent = _refreshCount + 's';
-}, 1000);
-/* ── NEW badges ── */
-(function() {
-    var now = Date.now();
-    document.querySelectorAll('.cmd-feed-item__badge-new').forEach(function(badge) {
-        var created = badge.getAttribute('data-created');
-        if (created) {
-            var age = now - new Date(created + 'Z').getTime();
-            if (age < 86400000) badge.style.display = 'inline-block';
-        }
-    });
-    var newCount = document.querySelectorAll('.cmd-feed-item__badge-new[style*="inline"]').length;
-    var countEl = document.getElementById('cmdUnreadCount');
-    if (countEl && newCount > 0) countEl.textContent = newCount + ' NEW';
-})();
-/* ── Oracle ── */
-function askOracle() {
-    var input = document.getElementById('oracleInput');
-    var btn = document.getElementById('oracleSubmit');
-    var query = (input.value || '').trim();
-    if (!query) return;
-    btn.disabled = true;
-    btn.textContent = '...';
-    fetch('/api/oracle/query', {
-        method: 'POST',
-        headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({query: query, context: 'Bitcoin'})
-    })
-    .then(function(r) { return r.json(); })
-    .then(function(d) {
-        var resp = d.response || d.error || 'No response';
-        _oracleHistory.unshift({q: query, a: resp});
-        if (_oracleHistory.length > 3) _oracleHistory.pop();
-        renderOracleHistory();
-        input.value = '';
-    })
-    .catch(function() {
-        _oracleHistory.unshift({q: query, a: 'Oracle unavailable. Try again.'});
-        if (_oracleHistory.length > 3) _oracleHistory.pop();
-        renderOracleHistory();
-    })
-    .finally(function() {
-        btn.disabled = false;
-        btn.textContent = 'ASK';
-    });
-}
-function renderOracleHistory() {
-    var container = document.getElementById('oracleResponses');
-    container.innerHTML = _oracleHistory.map(function(item) {
-        return '<div class="cmd-oracle-response">' +
-            '<div class="cmd-oracle-response__q">Q: ' + escapeHtml(item.q) + '</div>' +
-            '<div>' + escapeHtml(item.a) + '</div>' +
-        '</div>';
-    }).join('');
-}
-document.getElementById('oracleInput').addEventListener('keydown', function(e) {
-    if (e.key === 'Enter') askOracle();
-});
-/* ── API Key ── */
-function toggleApiKey() {
-    var el = document.getElementById('apiKeyDisplay');
-    var btn = document.getElementById('apiKeyToggle');
-    _apiKeyRevealed = !_apiKeyRevealed;
-    if (_apiKeyRevealed) {
-        el.textContent = _realApiKey;
-        btn.innerHTML = '<i class="ic ic-eye-slash" aria-hidden="true"></i> HIDE';
-    } else {
-        el.textContent = 'pp_live_' + '************************************';
-        btn.innerHTML = '<i class="ic ic-eye" aria-hidden="true"></i> REVEAL';
-    }
-}
-function copyApiKey() {
-    navigator.clipboard.writeText(_realApiKey).then(function() {
-        showCopyToast('API key copied');
-    });
-}
-function copyEndpoint(endpoint) {
-    var base = window.location.origin;
-    navigator.clipboard.writeText(base + endpoint).then(function() {
-        showCopyToast('Endpoint copied');
-    });
-}
-function regenerateKey() {
-    if (!confirm('Regenerate your API key? The old key will stop working immediately.')) return;
-    var btn = document.getElementById('regenKeyBtn');
-    btn.disabled = true;
-    fetch('/api/dashboard/generate-key', {method: 'POST'})
-        .then(function(r) { return r.json(); })
-        .then(function(d) {
-            if (d.api_key) {
-                _realApiKey = d.api_key;
-                _apiKeyRevealed = false;
-                toggleApiKey(); // show new key
-                showCopyToast('New key generated');
-            }
-        })
-        .finally(function() { btn.disabled = false; });
-}
-/* ── Utils ── */
-function escapeHtml(str) {
-    var div = document.createElement('div');
-    div.textContent = str;
-    return div.innerHTML;
-}
-function showCopyToast(msg) {
-    var toast = document.createElement('div');
-    toast.textContent = msg;
-    toast.style.cssText = 'position:fixed;bottom:24px;right:24px;padding:10px 20px;background:var(--button);color:var(--text);border-radius:6px;font-family:var(--mono);font-size:0.75rem;z-index:9999;animation:fadeIn 0.2s;';
-    document.getElementById('main').appendChild(toast);
-    setTimeout(function() { toast.remove(); }, 2000);
-}
-</script>
-{% endblock %}
+{% block scripts %}<script src="{{ asset_url('js/pp-net.js') }}" defer></script><script src="{{ asset_url('js/pp-apikey.js') }}" defer></script><script src="{{ asset_url('js/pp-ask.js') }}" defer></script>{% endblock %}

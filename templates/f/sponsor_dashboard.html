@@ -1,219 +1,42 @@
-{% extends "_legacy.html" %}
-{% block theme_scope %} data-theme="dark"{% endblock %}
-{% block icons %}{{ icon_css('file-pdf sync-alt') }}{% endblock %}
-{% block title %}Campaign Dashboard — {{ campaign.name }} — Protocol Pulse{% endblock %}
-{% block extra_css %}
+{% extends '_shell.html' %}
+{% import '_macros.html' as m with context %}
+{% block title %}{{ campaign.name }}: campaign figures | Protocol Pulse{% endblock %}
+{% block meta_description %}Impressions and clicks of one sponsor campaign on Protocol Pulse.{% endblock %}
+{% block robots %}noindex, nofollow{% endblock %}
+{% block canonical %}/sponsors{% endblock %}
+{% block og_meta %}<meta property="og:title" content="A sponsor campaign on Protocol Pulse">{% endblock %}
+{% block head %}<meta name="referrer" content="same-origin">
 <style>
-:where(.legacy) .sd-wrap{max-width:1200px;margin:0 auto;padding:2rem 1rem}
-:where(.legacy) .sd-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;margin-bottom:2rem;border-bottom:1px solid var(--line);padding-bottom:1.5rem}
-:where(.legacy) .sd-header h1{font-family:var(--font);font-size:1.3rem;color:var(--text);margin:0}
-:where(.legacy) .sd-header h1 span{color:var(--accent)}
-:where(.legacy) .sd-header .sd-meta{font-size:0.8rem;color:var(--text-3);font-family:var(--font)}
-:where(.legacy) .sd-brand{font-size:0.7rem;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin-bottom:0.25rem}
-:where(.legacy) .sd-kpis{display:grid;grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));gap:1rem;margin-bottom:2rem}
-:where(.legacy) .sd-kpi{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:1.25rem;position:relative;overflow:hidden}
-:where(.legacy) .sd-kpi::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:var(--button);color:var(--on-accent)}
-:where(.legacy) .sd-kpi-label{font-size:0.7rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--text-3);margin-bottom:0.5rem}
-:where(.legacy) .sd-kpi-value{font-family:var(--mono);font-size:2rem;font-weight:700;color:var(--text);line-height:1}
-:where(.legacy) .sd-kpi-value.gold{color:var(--accent)}
-:where(.legacy) .sd-kpi-value.green{color:var(--live-text)}
-:where(.legacy) .sd-kpi-value.red{color:var(--accent)}
-:where(.legacy) .sd-kpi-delta{font-size:0.75rem;color:var(--live-text);margin-top:0.35rem;font-family:var(--mono)}
-:where(.legacy) .sd-chart-row{display:grid;grid-template-columns:2fr 1fr;gap:1rem;margin-bottom:2rem}
-@media (max-width: 768px){:where(.legacy) .sd-chart-row{grid-template-columns:1fr}}
-:where(.legacy) .sd-panel{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:1.25rem}
-:where(.legacy) .sd-panel-title{font-family:var(--font);font-size:0.8rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-3);margin-bottom:1rem}
-:where(.legacy) .sd-chart-canvas{width:100%;height:250px}
-:where(.legacy) .sd-table-wrap{overflow-x:auto;margin-bottom:2rem}
-:where(.legacy) .sd-table{width:100%;border-collapse:collapse;font-size:0.85rem}
-:where(.legacy) .sd-table th{font-family:var(--font);font-size:0.7rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--text-3);text-align:left;padding:0.75rem;border-bottom:1px solid var(--line)}
-:where(.legacy) .sd-table td{padding:0.75rem;border-bottom:1px solid var(--line);color:var(--text)}
-:where(.legacy) .sd-table tr:hover td{background:rgb(var(--c-mark) / .05)}
-:where(.legacy) .sd-table .views{font-family:var(--font);color:var(--accent)}
-:where(.legacy) .sd-actions{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:2rem}
-:where(.legacy) .sd-btn{background:var(--button);border:none;color:var(--on-accent);padding:10px 20px;border-radius:8px;font-family:var(--font);font-size:0.8rem;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:0.5rem}
-:where(.legacy) .sd-btn:hover{background:var(--button);color:var(--on-accent)}
-:where(.legacy) .sd-btn-outline{background:transparent;border:1px solid var(--line);color:var(--text);padding:10px 20px;border-radius:8px;font-family:var(--font);font-size:0.8rem;cursor:pointer}
-:where(.legacy) .sd-btn-outline:hover{border-color:var(--mark)}
-:where(.legacy) .sd-status{display:inline-block;padding:3px 10px;border-radius:20px;font-size:0.7rem;font-family:var(--font);text-transform:uppercase;letter-spacing:0.08em}
-:where(.legacy) .sd-status.active{background:rgb(var(--c-live) / .14);color:var(--live-text);border:1px solid rgb(var(--c-live) / .5)}
-:where(.legacy) .sd-status.paused{background:rgb(var(--c-mark) / .14);color:var(--accent);border:1px solid rgb(var(--c-mark) / .5)}
-:where(.legacy) .sd-status.completed{background:var(--surface-2);color:var(--text-3);border:1px solid var(--line-strong)}
-:where(.legacy) .sd-refresh{position:fixed;bottom:1rem;right:1rem;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-family:var(--font);font-size:0.7rem;color:var(--text-3);z-index:100}
-:where(.legacy) .sd-refresh .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--live);margin-right:6px;color:var(--on-accent)}
-:where(.legacy) .sd-footer{text-align:center;padding:2rem 0;border-top:1px solid var(--line);margin-top:2rem}
-:where(.legacy) .sd-footer p{font-size:0.75rem;color:var(--text-3);font-family:var(--font)}
-</style>
-{% endblock %}
+.sd-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.sd-b{display:flex;align-items:flex-end;gap:3px;height:120px;border-bottom:1px solid var(--line-strong)}.sd-b i{flex:1;background:var(--data-line);border-radius:2px 2px 0 0}
+.sd-t{width:100%;border-collapse:collapse;font-size:15px;margin-top:10px}.sd-t th,.sd-t td{padding:8px 14px 8px 0;border-top:1px solid var(--line);text-align:left}.sd-t td+td,.sd-t th+th{text-align:right;font-variant-numeric:tabular-nums}.sd-t a{display:inline-flex;align-items:center;min-height:28px;overflow-wrap:anywhere}@media(max-width:640px){.sd-t a{min-height:44px}}
+summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font:600 15px/1.4 var(--font)}summary::before{content:'+';width:20px;color:var(--accent)}details[open] summary::before{content:'\2212'}
+@media(max-width:900px){.sd-g{grid-template-columns:1fr 1fr;gap:12px}}
+@media print{html{background:none}.sd-no,.skip{display:none!important}.sd-b i{print-color-adjust:exact;-webkit-print-color-adjust:exact}[data-theme="dark"] main{--text:rgb(var(--c-bg));--text-2:rgb(var(--c-bg) / .85);--text-3:rgb(var(--c-bg) / .7);--line:rgb(var(--c-bg) / .25);--surface:transparent}}
+</style>{% endblock %}
+{% macro tile(name, value, sub='') %}<div class="np"><h2 class="np__h">{{ name }}</h2><div class="np__v">{{ value }}</div><div class="np__s">{{ sub }}</div></div>{% endmacro %}
+{% macro bars(name, k, total) %}{% set top = days|map(attribute=k)|max %}
+<section class="sec" aria-labelledby="b{{ k }}">{{ m.head(name ~ ' a day', 'b' ~ k) }}
+{% if total %}<div class="sd-b" role="img" aria-label="{{ name }} for each of the last 30 days, at most {{ '{:,}'.format(top) }} on one day">{% for d in days %}<i style="height:{{ (d[k] / top * 100)|round(1) if top else 0 }}%"></i>{% endfor %}</div>
+<p class="note">{{ days[0][0]|dayname }} to {{ days[-1][0]|dayname }}, days in UTC. At most {{ '{:,}'.format(top) }} on one day.</p>
+{% else %}<p class="lede2">Nothing was counted in the last {{ metrics.period_days }} days.</p>{% endif %}</section>{% endmacro %}
 {% block content %}
-<section class="sd-wrap">
-  <div class="sd-header">
-    <div>
-      <div class="sd-brand">Protocol Pulse — Campaign Analytics</div>
-      <h1>{{ campaign.name }} <span class="sd-status {{ metrics.status }}">{{ metrics.status }}</span></h1>
-    </div>
-    <div class="sd-meta">
-      {{ metrics.start_date[:10] if metrics.start_date else 'N/A' }} — {{ metrics.end_date[:10] if metrics.end_date else 'Ongoing' }}<br>
-      Last updated: <span id="sd-updated">{{ metrics.generated_at[:19] }}</span>
-    </div>
-  </div>
-  <div class="sd-kpis">
-    <div class="sd-kpi">
-      <div class="sd-kpi-label">Total Impressions</div>
-      <div class="sd-kpi-value red" id="kpi-impressions">{{ "{:,}".format(metrics.total_impressions) }}</div>
-    </div>
-    <div class="sd-kpi">
-      <div class="sd-kpi-label">Click-Through Rate</div>
-      <div class="sd-kpi-value gold" id="kpi-ctr">{{ metrics.ctr }}%</div>
-    </div>
-    <div class="sd-kpi">
-      <div class="sd-kpi-label">Unique Reach</div>
-      <div class="sd-kpi-value" id="kpi-reach">{{ "{:,}".format(metrics.unique_reach) }}</div>
-    </div>
-    <div class="sd-kpi">
-      <div class="sd-kpi-label">Total Clicks</div>
-      <div class="sd-kpi-value green" id="kpi-clicks">{{ "{:,}".format(metrics.total_clicks) }}</div>
-    </div>
-  </div>
-  <div class="sd-actions">
-    <button class="sd-btn" onclick="exportPDF()"><i class="ic ic-file-pdf" aria-hidden="true"></i> Export PDF</button>
-    <button class="sd-btn-outline" onclick="location.reload()"><i class="ic ic-sync-alt" aria-hidden="true"></i> Refresh</button>
-  </div>
-  <div class="sd-chart-row">
-    <div class="sd-panel">
-      <div class="sd-panel-title">Daily Impressions</div>
-      <canvas id="chart-impressions" class="sd-chart-canvas"></canvas>
-    </div>
-    <div class="sd-panel">
-      <div class="sd-panel-title">Placement Breakdown</div>
-      <canvas id="chart-placement" class="sd-chart-canvas"></canvas>
-    </div>
-  </div>
-  <div class="sd-panel" style="margin-bottom:2rem">
-    <div class="sd-panel-title">Daily Clicks</div>
-    <canvas id="chart-clicks" class="sd-chart-canvas"></canvas>
-  </div>
-  <div class="sd-panel">
-    <div class="sd-panel-title">Top Articles — Ad Placements</div>
-    <div class="sd-table-wrap">
-      <table class="sd-table">
-        <thead>
-          <tr>
-            <th>#</th>
-            <th>Page</th>
-            <th>Views</th>
-          </tr>
-        </thead>
-        <tbody>
-          {% for page in metrics.top_pages %}
-          <tr>
-            <td style="color:var(--text-3)">{{ loop.index }}</td>
-            <td><a href="{{ page.path }}" target="_blank" style="color:var(--text);text-decoration:none">{{ page.path | truncate(60) }}</a></td>
-            <td class="views">{{ "{:,}".format(page.views) }}</td>
-          </tr>
-          {% else %}
-          <tr><td colspan="3" style="color:var(--text-3);text-align:center;padding:2rem">No impression data yet — ads will appear as your campaign runs.</td></tr>
-          {% endfor %}
-        </tbody>
-      </table>
-    </div>
-  </div>
-  <div class="sd-footer">
-    <p>Protocol Pulse Campaign Analytics &mdash; Real-time data, auto-refreshes every 5 minutes</p>
-    <p>Questions? <a href="mailto:sponsors@protocolpulse.io" style="color:var(--accent)">sponsors@protocolpulse.io</a></p>
-  </div>
-</section>
-<div class="sd-refresh"><span class="dot"></span>Live &mdash; refreshes every 5 min</div>
+<header class="phead"><h1 class="ph1">{{ campaign.name }}</h1><p class="lede">What was counted for this campaign in the last {{ metrics.period_days }} days.</p></header>
+<div class="sd-g">
+  {{ tile('Impressions', '{:,}'.format(metrics.total_impressions), 'times a page showed your ad') }}
+  {{ tile('Clicks', '{:,}'.format(metrics.total_clicks), 'on your ad') }}
+  {{ tile('Click rate', metrics.ctr ~ '%' if metrics.total_impressions else 'none yet', 'clicks for every 100 impressions') }}
+  {{ tile('Campaign', 'Ended' if campaign.end_date.date() < days[-1][0] else metrics.status|capitalize, campaign.start_date|stamp(time=False) ~ ' to ' ~ campaign.end_date|stamp(time=False)) }}
+</div>
+{{ bars('Impressions', 1, metrics.total_impressions) }}
+{{ bars('Clicks', 2, metrics.total_clicks) }}
+{% if metrics.top_pages %}<section class="sec" aria-labelledby="tp">{{ m.head('Pages that showed it', 'tp') }}
+<div class="scroll-x" tabindex="0" role="region" aria-labelledby="tp"><table class="sd-t"><thead><tr><th scope="col">Page</th><th scope="col">Impressions</th></tr></thead><tbody>
+{% for p in metrics.top_pages %}<tr><td>{% if p.path and p.path.startswith('/') and not p.path.startswith('//') %}<a class="link" href="{{ p.path }}">{{ 'Front page' if p.path == '/' else p.path|truncate(70) }}</a>{% else %}{{ (p.path or 'not reported')|truncate(70) }}{% endif %}</td><td>{{ '{:,}'.format(p.views) }}</td></tr>{% endfor %}</tbody></table></div></section>{% endif %}
+{% if metrics.total_impressions or metrics.total_clicks %}<details class="sec sd-no"><summary>Every day as a table</summary><table class="sd-t"><thead><tr><th scope="col">Day</th><th scope="col">Impressions</th><th scope="col">Clicks</th></tr></thead><tbody>
+{% for d in days|reverse %}<tr><td>{{ d[0]|dayname }}</td><td>{{ '{:,}'.format(d[1]) }}</td><td>{{ '{:,}'.format(d[2]) }}</td></tr>{% endfor %}</tbody></table></details>{% endif %}
+<section class="sec" aria-labelledby="hc">{{ m.head('About these figures', 'hc') }}
+<p class="lede2">We count them ourselves, on our own server, up to the moment you opened this page. They are events, not people: one reader can cause several. This address is private; anyone who has it can read the page.</p>
+<p class="sd-no" style="margin-top:18px"><button class="btn btn--ghost" type="button" id="print">Print or save as PDF</button> <a class="btn btn--ghost" href="/contact">Ask about this campaign</a></p></section>
 {% endblock %}
-{% block extra_js %}
-<script src="{{ asset_url('vendor/chart.umd.min.js') }}"></script>
-<script>
-// ── Data from server ──
-const dailyImpressions = {{ metrics.daily_impressions | tojson }};
-const dailyClicks = {{ metrics.daily_clicks | tojson }};
-const placementBreakdown = {{ metrics.placement_breakdown | tojson }};
-const dashboardToken = "{{ token }}";
-// ── Chart: Daily Impressions ──
-const impCtx = document.getElementById('chart-impressions').getContext('2d');
-new Chart(impCtx, {
-  type: 'line',
-  data: {
-    labels: dailyImpressions.map(d => d.date),
-    datasets: [{
-      label: 'Impressions',
-      data: dailyImpressions.map(d => d.count),
-      borderColor: '#F7931A',
-      backgroundColor: 'rgba(247,147,26,.1)',
-      fill: true,
-      tension: 0.3,
-      pointRadius: 3,
-      pointBackgroundColor: '#F7931A',
-    }]
-  },
-  options: {
-    responsive: true,
-    maintainAspectRatio: false,
-    plugins: { legend: { display: false } },
-    scales: {
-      x: { ticks: { color: '#8A9A91', font: { family: "'JetBrains Mono'", size: 10 } }, grid: { color: '#8A9A91' } },
-      y: { ticks: { color: '#8A9A91', font: { family: "'JetBrains Mono'", size: 10 } }, grid: { color: '#8A9A91' }, beginAtZero: true },
-    }
-  }
-});
-// ── Chart: Daily Clicks ──
-const clickCtx = document.getElementById('chart-clicks').getContext('2d');
-new Chart(clickCtx, {
-  type: 'bar',
-  data: {
-    labels: dailyClicks.map(d => d.date),
-    datasets: [{
-      label: 'Clicks',
-      data: dailyClicks.map(d => d.count),
-      backgroundColor: '#67D8A0',
-      borderColor: '#67D8A0',
-      borderWidth: 1,
-      borderRadius: 4,
-    }]
-  },
-  options: {
-    responsive: true,
-    maintainAspectRatio: false,
-    plugins: { legend: { display: false } },
-    scales: {
-      x: { ticks: { color: '#8A9A91', font: { family: "'JetBrains Mono'", size: 10 } }, grid: { display: false } },
-      y: { ticks: { color: '#8A9A91', font: { family: "'JetBrains Mono'", size: 10 } }, grid: { color: '#8A9A91' }, beginAtZero: true },
-    }
-  }
-});
-// ── Chart: Placement Breakdown ──
-const placementCtx = document.getElementById('chart-placement').getContext('2d');
-const placementLabels = Object.keys(placementBreakdown);
-const placementValues = placementLabels.map(k => placementBreakdown[k].impressions || 0);
-const placementColors = ['#F8665E', '#F7931A', '#67D8A0', '#A4B8AD', '#A4B8AD'];
-new Chart(placementCtx, {
-  type: 'doughnut',
-  data: {
-    labels: placementLabels.length ? placementLabels : ['No data'],
-    datasets: [{
-      data: placementValues.length ? placementValues : [1],
-      backgroundColor: placementValues.length ? placementColors.slice(0, placementLabels.length) : ['#8A9A91'],
-      borderWidth: 0,
-    }]
-  },
-  options: {
-    responsive: true,
-    maintainAspectRatio: false,
-    cutout: '65%',
-    plugins: {
-      legend: { position: 'bottom', labels: { color: '#A4B8AD', font: { family: "'JetBrains Mono'", size: 11 } } },
-    }
-  }
-});
-// ── Auto-refresh every 5 min ──
-setInterval(() => { location.reload(); }, 5 * 60 * 1000);
-// ── Export PDF (print) ──
-function exportPDF() {
-  window.print();
-}
-</script>
-{% endblock %}
+{% block scripts %}<script>document.getElementById('print').addEventListener('click', function () { window.print(); });</script>{% endblock %}

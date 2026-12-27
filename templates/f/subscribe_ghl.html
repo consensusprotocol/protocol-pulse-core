@@ -1,142 +1,18 @@
-{% extends "_legacy.html" %}
-{% block icons %}{{ icon_css('bolt chart-line globe lock shield-alt user') }}{% endblock %}
-{% block title %}Join The Pulse — Sovereign Intelligence Network | Protocol Pulse{% endblock %}
-{% block meta_description %}Subscribe to Protocol Pulse for daily Bitcoin intelligence. Network analysis, market signals, and protocol updates delivered to your inbox.{% endblock %}
-{% block og_meta %}
-<meta property="og:title" content="Join The Pulse — Bitcoin Intelligence Newsletter">
-<meta property="og:description" content="Daily AI-powered Bitcoin intelligence delivered to your inbox. Network analysis, market signals, and sovereign wealth strategies.">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Protocol Pulse">
-<meta property="og:image" content="{{ asset_url('brand/open-graph-1200x630.png') }}">
-<meta property="og:url" content="{{ request.url }}">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:site" content="@ProtocolPulse">
-{% endblock %}
-{% block head %}
-<style>
-:where(.legacy) .sub-hero{min-height:85vh;display:flex;align-items:center;justify-content:center;padding:80px 20px;background:var(--pp-bg)}
-:where(.legacy) .sub-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:48px 40px;max-width:520px;width:100%;box-shadow:var(--shadow);position:relative;overflow:hidden}
-:where(.legacy) .sub-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg, var(--button), var(--caution));color:var(--on-accent)}
-:where(.legacy) .sub-label{font-family:var(--font);font-size:0.6875rem;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px;display:flex;align-items:center;gap:8px}
-:where(.legacy) .sub-label .pp-pulse-dot{width:6px;height:6px;background:var(--button);border-radius:50%;animation:pp-pulse-live 2s infinite;color:var(--on-accent)}
-:where(.legacy) .sub-title{font-size:clamp(1.75rem, 4vw, 2.25rem);font-weight:700;letter-spacing:-0.02em;color:var(--text);margin-bottom:12px}
-:where(.legacy) .sub-desc{color:var(--text-2);font-size:1rem;line-height:1.7;margin-bottom:28px}
-:where(.legacy) .sub-proof{display:flex;align-items:center;gap:12px;margin-bottom:28px;padding:12px 16px;background:rgb(var(--c-live) / .04);border:1px solid var(--line);border-radius:12px}
-:where(.legacy) .sub-proof__avatars{display:flex}
-:where(.legacy) .sub-proof__avatar{width:28px;height:28px;border-radius:50%;background:var(--surface-2);border:2px solid var(--pp-bg);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--accent);margin-left:-8px}
-:where(.legacy) .sub-proof__avatar:first-child{margin-left:0}
-:where(.legacy) .sub-proof__text{font-size:0.8125rem;color:var(--text-2)}
-:where(.legacy) .sub-proof__count{color:var(--accent);font-weight:600;font-family:var(--font)}
-:where(.legacy) .sub-form__group{margin-bottom:16px}
-:where(.legacy) .sub-form__label{display:block;font-family:var(--font);font-size:0.6875rem;color:var(--text-3);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px}
-:where(.legacy) .sub-form__input{width:100%;padding:14px 16px;background:var(--pp-bg);border:1px solid var(--line);border-radius:8px;color:var(--text);font-family:var(--font);font-size:1rem;outline:none;transition:border-color 0.25s ease, box-shadow 0.25s ease}
-:where(.legacy) .sub-form__input:focus{border-color:var(--mark);box-shadow:none}
-:where(.legacy) .sub-form__input::placeholder{color:var(--text-3)}
-:where(.legacy) .sub-form__submit{width:100%;padding:16px;background:var(--button);border:none;border-radius:8px;color:var(--on-accent);font-family:var(--font);font-size:1rem;font-weight:700;cursor:pointer;transition:all 0.25s ease;text-transform:uppercase;letter-spacing:0.05em}
-:where(.legacy) .sub-form__submit:hover{transform:translateY(-1px);box-shadow:none}
-:where(.legacy) .sub-form__submit:active{transform:translateY(0)}
-:where(.legacy) .sub-benefits{margin-top:28px;padding-top:24px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:12px}
-:where(.legacy) .sub-benefit{display:flex;align-items:flex-start;gap:10px;font-size:0.8125rem;color:var(--text-2);line-height:1.4}
-:where(.legacy) .sub-benefit i{color:var(--accent);font-size:0.75rem;margin-top:2px;flex-shrink:0}
-:where(.legacy) .sub-privacy{text-align:center;margin-top:20px;font-size:0.6875rem;color:var(--text-3)}
-:where(.legacy) .sub-privacy a{color:var(--accent);text-decoration:none}
-:where(.legacy) .sub-testimonials{max-width:520px;width:100%;margin-top:32px}
-:where(.legacy) .sub-testimonial{padding:20px;background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:12px}
-:where(.legacy) .sub-testimonial__text{font-size:0.875rem;color:var(--text-2);line-height:1.6;font-style:italic;margin-bottom:8px}
-:where(.legacy) .sub-testimonial__author{font-family:var(--font);font-size:0.6875rem;color:var(--text-3)}
-@media (max-width: 640px){:where(.legacy) .sub-card{padding:32px 24px}:where(.legacy) .sub-benefits{grid-template-columns:1fr}:where(.legacy) .sub-hero{padding:60px 16px;min-height:auto}}
-</style>
-{% endblock %}
+{% extends '_shell.html' %}
+{% import '_macros.html' as m with context %}
+{% block title %}Subscribe | Protocol Pulse{% endblock %}
+{% block meta_description %}Sign up for the Protocol Pulse newsletter: one email each morning with what changed overnight in Bitcoin.{% endblock %}
+{% block canonical %}/newsletter{% endblock %}
 {% block content %}
-<div class="sub-hero">
-    <div style="display:flex;flex-direction:column;align-items:center">
-        <div class="sub-card">
-            <div class="sub-label">
-                <span class="pp-pulse-dot"></span>
-                SECURE CHANNEL
-            </div>
-            <h1 class="sub-title">Join The Pulse</h1>
-            <p class="sub-desc">
-                Daily intelligence briefings on Bitcoin network status, mining economics,
-                and sovereign wealth strategies. Written for transactors, not tourists.
-            </p>
-            <div class="sub-proof">
-                <div class="sub-proof__avatars">
-                    <div class="sub-proof__avatar"><i class="ic ic-user" aria-hidden="true"></i></div>
-                    <div class="sub-proof__avatar"><i class="ic ic-user" aria-hidden="true"></i></div>
-                    <div class="sub-proof__avatar"><i class="ic ic-user" aria-hidden="true"></i></div>
-                    <div class="sub-proof__avatar"><i class="ic ic-user" aria-hidden="true"></i></div>
-                </div>
-                <div class="sub-proof__text">
-                    <span class="sub-proof__count" id="subCount">---</span> transactors receiving daily intel
-                </div>
-            </div>
-            <form method="POST" action="{{ url_for('pages.subscribe_ghl') }}">
-                <div class="sub-form__group">
-                    <label class="sub-form__label">Your Name</label>
-                    <input type="text" name="name" class="sub-form__input" placeholder="Satoshi Nakamoto" autocomplete="name">
-                </div>
-                <div class="sub-form__group">
-                    <label class="sub-form__label">Email Address</label>
-                    <input type="email" name="email" class="sub-form__input" placeholder="sovereign@example.com" required autocomplete="email">
-                </div>
-                <input type="hidden" name="source" value="{{ request.args.get('source', 'website') }}">
-                <button type="submit" class="sub-form__submit">
-                    <i class="ic ic-bolt" style="margin-right:6px"></i> Activate Intelligence Feed
-                </button>
-            </form>
-            <div class="sub-benefits">
-                <div class="sub-benefit">
-                    <i class="ic ic-shield-alt" aria-hidden="true"></i>
-                    <span>Daily hashrate & difficulty reports</span>
-                </div>
-                <div class="sub-benefit">
-                    <i class="ic ic-chart-line" aria-hidden="true"></i>
-                    <span>Mining economics & fee analysis</span>
-                </div>
-                <div class="sub-benefit">
-                    <i class="ic ic-lock" aria-hidden="true"></i>
-                    <span>Self-custody security updates</span>
-                </div>
-                <div class="sub-benefit">
-                    <i class="ic ic-globe" aria-hidden="true"></i>
-                    <span>Geopolitical BTC intelligence</span>
-                </div>
-            </div>
-            <p class="sub-privacy">
-                Your data is sovereign. We never share your information.
-                <a href="/privacy">Privacy Policy</a>
-            </p>
-        </div>
-        <div class="sub-testimonials">
-            <div class="sub-testimonial">
-                <div class="sub-testimonial__text">
-                    "The only Bitcoin newsletter I read every single day. Protocol Pulse cuts through the noise with actual signal."
-                </div>
-                <div class="sub-testimonial__author">-- Bitcoin Node Operator</div>
-            </div>
-            <div class="sub-testimonial">
-                <div class="sub-testimonial__text">
-                    "Hashrate reports alone are worth subscribing for. Better than any paid service."
-                </div>
-                <div class="sub-testimonial__author">-- Mining Pool Operator</div>
-            </div>
-        </div>
-    </div>
-</div>
-{% endblock %}
-{% block scripts %}
-<script>
-(function() {
-    fetch('/api/subscriber-count')
-        .then(function(r) { return r.json(); })
-        .then(function(data) {
-            var el = document.getElementById('subCount');
-            if (el && data.count) {
-                el.textContent = data.count.toLocaleString() + '+';
-            }
-        })
-        .catch(function() {});
-})();
-</script>
+<div class="fpage"><div class="fpage__in">
+  <h1 class="ph1">The morning read</h1><p class="lede">One email each morning with what changed overnight.</p>
+  <form class="fcard fcard--flat" method="post" action="{{ url_for('pages.subscribe_ghl') }}">
+    <input type="hidden" name="csrf_token" value="{{ pp_csrf() }}">
+    <input type="hidden" name="source" value="{{ request.args.get('source', 'website') }}">
+    <div class="field"><label for="name">Your name (optional)</label><input type="text" id="name" name="name" autocomplete="name" maxlength="200"></div>
+    <div class="field"><label for="email">Email address</label><input type="email" id="email" name="email" autocomplete="email" maxlength="200" required aria-describedby="eh"><p class="hint" id="eh">Every issue has an unsubscribe link.</p></div>
+    <button type="submit" class="btn btn--primary">Subscribe</button>
+    <p class="fcard__f">We keep your address in our own database and in HighLevel, the contact software behind this form. More in the <a class="link" href="/privacy-policy">privacy policy</a>.</p>
+  </form>
+</div></div>
 {% endblock %}

@@ -740,6 +740,7 @@ def api_auth_register():
         return jsonify({'error': 'Registration failed. Try again.'}), 500
 
 @auth_bp.route('/commander')
+@features.design('plans.commander')
 def commander_page():
     """Commander conversion page — live signal proof, one dramatic screen."""
     signals = {}
@@ -777,6 +778,7 @@ def commander_page():
 
 @auth_bp.route('/commander/dashboard')
 @login_required
+@features.design('plans.commander_dashboard')
 def commander_dashboard():
     """Commander Dashboard — sovereign Bitcoin intelligence command center."""
     from flask_login import current_user as _cu

@@ -45,7 +45,7 @@
   ('Media', (('/media', 'Media Hub'), ('/podcasts', 'Our Shows'), ('/bitcoin-music', 'Bitcoin Music'), ('/bitcoin-artists', 'Artists'), ('/bitcoin-boomers', 'Bitcoin Boomers'))),
   ('Sovereign Library', (('/books', 'The Library'), ('/sovereign-money', 'Sovereign Money'), ('/freedom-tech', 'Freedom Tech'), ('/cypherpunks', 'Cypherpunks'))),
   ('Network', (('/map', 'Bitcoin Maps'), ('/nostr', 'Nostr'), ('/events', 'Events'), ('/merch', 'Merch'), ('/about', 'About'))),
-  ('Partners', (('/affiliates', 'Affiliates'), ('/curated-mining', 'Curated Mining'), ('/sponsors', 'Sponsor Us')))) %}
+  ('Partners', (('/affiliates', 'Services and tools'), ('/curated-mining', 'Curated Mining'), ('/sponsors', 'Sponsor Us')))) %}
 <a class="skip" href="#main">Skip to main content</a>
 <header class="topnav" id="top">
   <div class="topnav__in">
@@ -89,7 +89,7 @@
 {% block subnav %}{% if pp_subnav %}<nav class="subnav" aria-label="{{ pp_subnav[0] }} pages"><div class="subnav__in">{% for href, name in pp_subnav[1] %}<a href="{{ href }}"{% if request.path == href %} aria-current="page"{% endif %}>{{ name }}</a>{% endfor %}</div></nav>{% endif %}{% endblock %}
 {% block strip %}{% endblock %}
 <main id="main" class="{% block main_class %}page{% endblock %}"{% block theme_scope %}{% endblock %} tabindex="-1">
-{% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}<div class="page flashes">{% for category, message in messages %}<div class="flash flash--{{ category }}" role="alert"><span>{{ message }}</span><button type="button" aria-label="Dismiss" data-dismiss=".flash">&times;</button></div>{% endfor %}</div>{% endif %}{% endwith %}
+{% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}<div class="page flashes">{% for category, message in messages %}<div class="flash flash--{{ category }}" role="alert"><span>{{ message|said }}</span><button type="button" aria-label="Dismiss" data-dismiss=".flash">&times;</button></div>{% endfor %}</div>{% endif %}{% endwith %}
 {% block content %}{% endblock %}
 </main>
 <footer class="foot">

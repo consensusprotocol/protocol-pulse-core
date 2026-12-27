@@ -2,10 +2,10 @@
 {% import '_macros.html' as m with context %}
 {% set name = topic or 'News' %}
 {% block title %}{{ name }}{% if pager.page > 1 %}, page {{ pager.page }}{% endif %} | Protocol Pulse{% endblock %}
-{% block meta_description %}{% if topic %}Protocol Pulse reporting on {{ topic }}, newest first.{% else %}Every Protocol Pulse report, newest first: Bitcoin, markets, mining, regulation and freedom technology.{% endif %} Each report names its source.{% endblock %}
+{% block meta_description %}{% if topic %}Protocol Pulse reporting on {{ topic }}, newest first.{% else %}Every Protocol Pulse report, newest first: Bitcoin, markets, mining, regulation and freedom technology.{% endif %} Each report says whether its claims have been checked.{% endblock %}
 {% block canonical %}{{ request.path }}{% if pager.page > 1 %}?page={{ pager.page }}{% endif %}{% endblock %}
 {% block content %}
-<header class="phead"><h1 class="ph1">{{ name }}</h1><p class="lede">{% if topic %}Our reports on {{ topic }}, newest first.{% else %}Every report we have filed, newest first.{% endif %} Each one names its source and says whether its claims have been checked.</p></header>
+<header class="phead"><h1 class="ph1">{{ name }}</h1><p class="lede">{% if topic %}Our reports on {{ topic }}, newest first.{% else %}Every report we have filed, newest first.{% endif %} Each one says whether its claims have been checked.</p></header>
 <nav class="topics" aria-label="Topics"><a href="/articles"{% if not topic %} aria-current="page"{% endif %}>All</a>{% for c, n in topics %}<a href="/category/{{ c|urlencode }}"{% if c == topic %} aria-current="page"{% endif %}>{{ c }} <span>{{ '{:,}'.format(n) }}</span></a>{% endfor %}</nav>
 {% if items %}
 <div class="agrid">{% for a in items %}{{ m.card(a, big=(loop.index <= 2 and pager.page == 1), lazy=loop.index > 2) }}{% endfor %}</div>

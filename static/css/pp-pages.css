@@ -443,7 +443,7 @@ mark{background:rgb(var(--c-mark) / .22);color:inherit;border-radius:3px;padding
 .plan ul{margin:20px 0 24px;border-top:1px solid var(--line)}
 .plan li{padding:12px 0;border-bottom:1px solid var(--line);font:400 15.5px/1.5 var(--font);color:var(--text-2)}
 .plan li strong{display:block;color:var(--text);font-weight:600}
-.plan .btn{margin-top:auto}
+.plan .btn{margin-top:auto}.plan .tag{margin-top:auto;align-self:flex-start}
 .plans--2 .btn{margin-top:20px}.plans--2 ul{margin-bottom:0}
 .plan__n{font:400 14px/1.5 var(--font);color:var(--text-2);margin-top:12px}
 .plan__n a{color:var(--text);text-decoration:underline;text-underline-offset:3px}

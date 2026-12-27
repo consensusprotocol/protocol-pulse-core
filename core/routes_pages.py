@@ -2601,6 +2601,7 @@ def premium_page():
 @pages_bp.route('/hub')
 @login_required
 @premium_hub_required
+@features.design('plans.hub')
 def premium_hub():
     """Commander Hub v2: configurable widget-based intelligence dashboard.
 
@@ -3012,6 +3013,7 @@ def charts():
 @pages_bp.route('/sponsors')
 @pages_bp.route('/advertise')
 @pages_bp.route('/media-kit')
+@features.design('plans.sponsors')
 def sponsors_page():
     """Media kit and sponsorship landing page."""
     return render_template('sponsors.html')
@@ -3520,6 +3522,7 @@ def blocks_page():
     return redirect('/live')
 
 @pages_bp.route('/sponsor/dashboard/<token>')
+@features.design('plans.sponsor_dashboard')
 def sponsor_dashboard(token):
     """Client-facing sponsor analytics dashboard. Token-based access, no login."""
     from models import SponsorCampaign

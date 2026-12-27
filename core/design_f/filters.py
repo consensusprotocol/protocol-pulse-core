@@ -84,6 +84,21 @@ def dayname(value):
     return f'{d:%b} {d.day}, {d.year}'
 
 
+# The access checks write these messages. Their code stays as it is; the pages of the design say what a plan really opens.
+_SAY = {
+    'Premium Hub requires a paid subscription (Operator $21/mo or higher).': 'The hub comes with Commander.',
+    'Premium Hub requires a Commander ($29/mo) subscription.': 'The hub comes with Commander.',
+    'Sign in to access the Premium Hub.': 'Please log in to open the hub.',
+    'Commander tier required for dashboard access.': 'The member page comes with Commander.',
+    'Commander tier required.': 'This page comes with Commander.',
+    'Successfully subscribed! (CRM sync pending)': 'You are subscribed.',
+}
+
+
+def said(message):
+    return _SAY.get(message, message)
+
+
 def install(app):
     app.jinja_env.globals.update(pp_cover=covers.cover, pp_book=covers.book, pp_series=shows.of_book, pp_card=card, pp_article_path=article_path, icon_css=icons.css, pp_csrf=csrf)
-    app.jinja_env.filters.update(stamp=stamp, plain=plain, host=host, dayname=dayname)
+    app.jinja_env.filters.update(stamp=stamp, plain=plain, host=host, dayname=dayname, said=said)

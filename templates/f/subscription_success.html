@@ -1,84 +1,17 @@
-{% extends "_legacy.html" %}
-{% block icons %}{{ icon_css('broadcast-tower check chevron-right crown folder-open newspaper terminal') }}{% endblock %}
-{% block title %}Welcome, Operator | Protocol Pulse{% endblock %}
-{% block head %}
-<style>
-:where(.legacy) .success-page{min-height:100vh;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:40px 20px}
-:where(.legacy) .success-card{background:var(--bg);border:1px solid rgb(var(--c-caution) / .5);border-radius:20px;padding:50px;text-align:center;max-width:600px}
-:where(.legacy) .success-icon{width:100px;height:100px;background:var(--surface);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 30px}
-:where(.legacy) .success-icon i{font-size:3rem;color:var(--caution)}
-:where(.legacy) .success-title{font-family:var(--font);font-size:2rem;color:var(--text);margin-bottom:15px}
-:where(.legacy) .success-title span{color:var(--caution)}
-:where(.legacy) .success-message{font-family:var(--font);font-size:1rem;color:var(--text-2);line-height:1.7;margin-bottom:35px}
-:where(.legacy) .benefits-list{text-align:left;background:var(--surface);border-radius:12px;padding:25px;margin-bottom:30px}
-:where(.legacy) .benefits-title{font-family:var(--font);font-size:0.8rem;color:var(--caution);text-transform:uppercase;letter-spacing:1px;margin-bottom:15px}
-:where(.legacy) .benefit-item{display:flex;align-items:center;gap:12px;padding:10px 0;font-family:var(--font);font-size:0.9rem;color:var(--text)}
-:where(.legacy) .benefit-item i{color:var(--live-text)}
-:where(.legacy) .action-buttons{display:flex;gap:15px;justify-content:center;flex-wrap:wrap}
-:where(.legacy) .action-btn{padding:14px 28px;border-radius:10px;font-family:var(--font);font-size:0.9rem;font-weight:600;text-decoration:none;transition:all 0.3s ease}
-:where(.legacy) .action-btn.primary{background:var(--caution);color:var(--on-accent)}
-:where(.legacy) .action-btn.primary:hover{background:var(--button);color:var(--on-accent)}
-:where(.legacy) .action-btn.secondary{background:transparent;border:1px solid var(--line-strong);color:var(--text)}
-:where(.legacy) .action-btn.secondary:hover{border-color:var(--caution);color:var(--caution)}
-</style>
-{% endblock %}
+{% extends '_shell.html' %}
+{% import '_macros.html' as m with context %}
+{% block title %}Your subscription | Protocol Pulse{% endblock %}
+{% block meta_description %}What happens after you subscribe.{% endblock %}
+{% block robots %}noindex, follow{% endblock %}
+{% set tier = current_user.subscription_tier or 'free' %}
 {% block content %}
-<div class="success-page">
-    <div class="success-card">
-        <div class="success-icon">
-            <i class="ic ic-crown" aria-hidden="true"></i>
-        </div>
-        <h1 class="success-title">Welcome to <span>Premium Intel</span></h1>
-        <p class="success-message">Your subscription is now active. You've joined an elite group of sovereign-minded individuals committed to understanding Bitcoin at the deepest level.</p>
-        <div class="benefits-list">
-            <div class="benefits-title">Your New Access</div>
-            <div class="benefit-item"><i class="ic ic-check" aria-hidden="true"></i> Priority intel alerts enabled</div>
-            <div class="benefit-item"><i class="ic ic-check" aria-hidden="true"></i> Exclusive deep-dive reports unlocked</div>
-            <div class="benefit-item"><i class="ic ic-check" aria-hidden="true"></i> Ad-free reading experience</div>
-        </div>
-        <div class="action-buttons">
-            <a href="/hub" class="action-btn primary">
-                <i class="ic ic-terminal" style="margin-right:8px;font-size:0.85em"></i>Open Command Center
-            </a>
-            <a href="/profile" class="action-btn secondary">View Profile</a>
-        </div>
-        <div style="margin-top:36px;border-top:1px solid var(--line);padding-top:28px">
-            <div style="font-family:var(--font);font-size:0.6875rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-3);margin-bottom:16px">
-                Recommended: Start Here
-            </div>
-            <div style="display:grid;gap:10px">
-                <a href="/dossier" style="display:flex;align-items:center;gap:14px;padding:14px 16px;background:rgb(var(--c-caution) / .06);border:1px solid var(--line);border-radius:10px;text-decoration:none;transition:all 0.2s ease" onmouseover="this.style.background='rgba(245,166,35,0.1)'" onmouseout="this.style.background='rgba(245,166,35,0.06)'">
-                    <div style="width:38px;height:38px;background:rgb(var(--c-caution) / .14);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0">
-                        <i class="ic ic-folder-open" style="color:var(--caution);font-size:0.9rem"></i>
-                    </div>
-                    <div style="text-align:left">
-                        <div style="font-family:var(--font);font-size:0.75rem;font-weight:700;color:var(--text);margin-bottom:2px">The Dossier</div>
-                        <div style="font-family:var(--font);font-size:0.75rem;color:var(--text-3)">32 intelligence briefs on why Bitcoin wins</div>
-                    </div>
-                    <i class="ic ic-chevron-right" style="color:var(--caution);font-size:0.7rem;margin-left:auto"></i>
-                </a>
-                <a href="/articles" style="display:flex;align-items:center;gap:14px;padding:14px 16px;background:rgb(var(--c-live) / .04);border:1px solid var(--line);border-radius:10px;text-decoration:none;transition:all 0.2s ease" onmouseover="this.style.background='rgba(0,212,170,0.08)'" onmouseout="this.style.background='rgba(0,212,170,0.04)'">
-                    <div style="width:38px;height:38px;background:rgb(var(--c-live) / .1);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0">
-                        <i class="ic ic-newspaper" style="color:var(--accent);font-size:0.9rem"></i>
-                    </div>
-                    <div style="text-align:left">
-                        <div style="font-family:var(--font);font-size:0.75rem;font-weight:700;color:var(--text);margin-bottom:2px">Latest Intel Briefs</div>
-                        <div style="font-family:var(--font);font-size:0.75rem;color:var(--text-3)">Daily Bitcoin intelligence from the signal</div>
-                    </div>
-                    <i class="ic ic-chevron-right" style="color:var(--live-text);font-size:0.7rem;margin-left:auto"></i>
-                </a>
-                <a href="/stage" style="display:flex;align-items:center;gap:14px;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:10px;text-decoration:none;transition:all 0.2s ease" onmouseover="this.style.background='rgba(255,255,255,0.04)'" onmouseout="this.style.background='rgba(255,255,255,0.02)'">
-                    <div style="width:38px;height:38px;background:var(--surface);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0">
-                        <i class="ic ic-broadcast-tower" style="color:var(--text-3);font-size:0.9rem"></i>
-                    </div>
-                    <div style="text-align:left">
-                        <div style="font-family:var(--font);font-size:0.75rem;font-weight:700;color:var(--text);margin-bottom:2px">Avatar Stage ⚡</div>
-                        <div style="font-family:var(--font);font-size:0.75rem;color:var(--text-3)">Watch the live AI briefing with sentiment feed</div>
-                    </div>
-                    <i class="ic ic-chevron-right" style="color:var(--text-3);font-size:0.7rem;margin-left:auto"></i>
-                </a>
-            </div>
-        </div>
-    </div>
-</div>
+<div class="fpage"><div class="fpage__in">
+  {% if tier == 'free' %}<h1 class="ph1">Thank you.</h1><p class="lede">If you have just paid, Stripe is telling us about it now. {{ current_user.email }} is still on the free plan.</p>
+  <ul class="links"><li><a href="/subscription/success">Check again <span>The plan changes when Stripe confirms</span></a></li><li><a href="/contact">Write to us <span>If nothing changes after a few minutes</span></a></li></ul>
+  {% elif tier == 'operator' %}<h1 class="ph1">Thank you for your support.</h1><p class="lede">Your Pulse Operator plan is active for {{ current_user.email }}. It helps pay for our reporting.</p>
+  <ul class="links"><li><a href="/articles">News <span>Every report, newest first</span></a></li><li><a href="/terminal">Terminal <span>Network and market readings</span></a></li><li><a href="/commander">Commander <span>The member tools</span></a></li></ul>
+  {% else %}<h1 class="ph1">Your plan is active.</h1><p class="lede">{{ 'Sovereign' if tier == 'sovereign' else 'Commander' }} is open for {{ current_user.email }}.</p>
+  <ul class="links"><li><a href="/hub">The hub <span>Panels you arrange yourself</span></a></li><li><a href="/commander/dashboard">Commander dashboard <span>The morning brief</span></a></li><li><a href="/panopticon">Panopticon <span>Prediction markets and the case writer</span></a></li><li><a href="/dashboard">API key <span>On the member page</span></a></li></ul>{% endif %}
+  <p class="note">To change or cancel a plan, write to us through the <a href="/contact">contact page</a>.</p>
+</div></div>
 {% endblock %}

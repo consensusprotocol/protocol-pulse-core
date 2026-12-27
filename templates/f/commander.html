@@ -1,185 +1,49 @@
-{% extends "_legacy.html" %}
-{% block icons %}{{ icon_css('bolt hammer lock microphone') }}{% endblock %}
-{% block title %}Commander — Protocol Pulse{% endblock %}
-{% block meta_description %}What the network saw while you were sleeping. Protocol Pulse Commander — live Bitcoin intelligence, $29/mo.{% endblock %}
+{% extends '_shell.html' %}
+{% import '_macros.html' as m with context %}
+{% block title %}Commander | Protocol Pulse{% endblock %}
+{% block meta_description %}Commander opens the member tools of Protocol Pulse: the hub, the Commander dashboard, two more tools on Panopticon and an API key.{% endblock %}
+{% block head %}<style>
+.cm{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:clamp(32px,5vw,72px);align-items:start}
+.cm__buy{grid-column:2;grid-row:1;border:1px solid var(--mark);border-radius:14px;background:var(--surface);padding:26px 24px}
+.cm__in{grid-column:1;grid-row:1}
+.cm__buy h2{font:600 20px/1.25 var(--display)}
+.cm__p{font:600 44px/1 var(--font);letter-spacing:-.03em;margin:14px 0 20px;font-variant-numeric:tabular-nums}
+.cm__p small{font:500 16px/1.3 var(--font);letter-spacing:0;color:var(--text-2)}
+.cm__buy .btn+.btn{margin-top:10px}
+.cm__buy p:not(.cm__p){font:400 15px/1.55 var(--font);color:var(--text-2);margin-top:14px}
+.gets li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;align-items:start;padding:20px 0;border-top:1px solid var(--line)}
+.gets li:first-child{border-top:0;padding-top:4px}
+.gets h3{font:600 19px/1.3 var(--display)}
+.gets p{font:400 16px/1.6 var(--font);color:var(--text-2);grid-column:1}
+.gets .more{grid-column:2;grid-row:1/3;align-self:center}
+@media(max-width:900px){.cm{grid-template-columns:1fr}.cm__buy,.cm__in{grid-column:1;grid-row:auto}.cm__buy p:not(.cm__p){font-size:16px}}
+@media(max-width:640px){.gets li{grid-template-columns:1fr}.gets .more{grid-column:1;grid-row:auto;justify-self:start}}
+</style>{% endblock %}
+{% set member = current_user.is_authenticated and (current_user.subscription_tier or 'free') in ('commander', 'sovereign') %}
+{% macro get(title, text, href='', label='') %}<li><h3>{{ title }}</h3><p>{{ text }}</p>{% if href %}<a class="more" href="{{ href }}">{{ label }} {{ m.icon('arrow', 'svg-i--s') }}</a>{% endif %}</li>{% endmacro %}
 {% block content %}
-<style>
-:where(.legacy) .cmd-page{min-height:100vh;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 24px;position:relative;overflow:hidden}
-:where(.legacy) .cmd-page::before{content:'';position:absolute;inset:0;background:none;pointer-events:none;z-index:0}
-:where(.legacy) .cmd-page::after{content:'';position:absolute;inset:0;background:none;pointer-events:none;z-index:0}
-:where(.legacy) .cmd-inner{position:relative;z-index:1;max-width:960px;width:100%;text-align:center}
-:where(.legacy) .cmd-wordmark{font-family:var(--font);font-size:0.7rem;font-weight:700;letter-spacing:.1em;color:var(--accent);text-transform:uppercase;margin-bottom:48px}
-:where(.legacy) .cmd-headline{font-family:var(--font);font-size:clamp(2rem, 5.5vw, 3.4rem);font-weight:700;line-height:1.05;letter-spacing:-0.04em;color:var(--text);margin:0 0 16px}
-:where(.legacy) .cmd-subline{font-family:var(--font);font-size:0.85rem;color:var(--text-3);letter-spacing:0.02em;margin-bottom:48px}
-:where(.legacy) .cmd-subline .cmd-time-ago{color:var(--accent);font-weight:700}
-:where(.legacy) .cmd-cards{display:grid;grid-template-columns:repeat(3, 1fr);gap:16px;margin-bottom:40px}
-@media (max-width: 700px){:where(.legacy) .cmd-cards{grid-template-columns:1fr}}
-:where(.legacy) .cmd-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px 20px;text-align:left;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);position:relative;overflow:hidden;transition:border-color 0.3s}
-:where(.legacy) .cmd-card:hover{border-color:rgb(var(--c-mark) / .5)}
-:where(.legacy) .cmd-card--locked{filter:blur(6px);user-select:none;pointer-events:none}
-:where(.legacy) .cmd-card__lock-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgb(var(--c-bg) / .6);z-index:2;filter:none !important;border-radius:16px}
-:where(.legacy) .cmd-card__lock-overlay i{font-size:1.5rem;color:var(--text-2);margin-bottom:8px}
-:where(.legacy) .cmd-card__lock-overlay span{font-family:var(--font);font-size:0.7rem;color:var(--text-2);letter-spacing:.1em;text-transform:uppercase}
-:where(.legacy) .cmd-card__eyebrow{font-family:var(--font);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:12px;display:flex;align-items:center;gap:8px}
-:where(.legacy) .cmd-card__eyebrow i{font-size:0.8rem}
-:where(.legacy) .cmd-card__eyebrow .icon-whale{color:var(--accent)}
-:where(.legacy) .cmd-card__eyebrow .icon-spaces{color:var(--caution)}
-:where(.legacy) .cmd-card__eyebrow .icon-miner{color:var(--text-2)}
-:where(.legacy) .cmd-card__score{font-family:var(--font);font-size:1.8rem;font-weight:700;letter-spacing:-0.03em;color:var(--text);margin-bottom:8px}
-:where(.legacy) .cmd-card__score .score-label{font-size:11px;font-weight:700;letter-spacing:.1em;vertical-align:super;margin-left:4px}
-:where(.legacy) .cmd-card__score .score-label--bullish{color:var(--live-text)}
-:where(.legacy) .cmd-card__score .score-label--bearish{color:var(--negative)}
-:where(.legacy) .cmd-card__score .score-label--neutral{color:var(--text-2)}
-:where(.legacy) .cmd-card__detail{font-size:0.8rem;color:var(--text-2);line-height:1.5;margin:0}
-:where(.legacy) .cmd-card__confidence{margin-top:12px;display:flex;align-items:center;gap:8px}
-:where(.legacy) .cmd-card__confidence-bar{flex:1;height:3px;background:var(--surface-2);border-radius:2px;overflow:hidden}
-:where(.legacy) .cmd-card__confidence-fill{height:100%;border-radius:2px;background:var(--button);color:var(--on-accent)}
-:where(.legacy) .cmd-card__confidence-label{font-family:var(--font);font-size:11px;color:var(--text-2);letter-spacing:0.1em;white-space:nowrap}
-:where(.legacy) .cmd-proof{margin-bottom:8px}
-:where(.legacy) .cmd-proof p{font-family:var(--font);font-size:0.95rem;color:var(--text-3);margin:0;line-height:1.6}
-:where(.legacy) .cmd-proof p strong{color:var(--text);font-weight:700}
-:where(.legacy) .cmd-cta-wrap{margin:32px auto 0;max-width:400px}
-:where(.legacy) .cmd-cta{display:block;width:100%;padding:18px 36px;background:var(--button);color:var(--on-accent);font-family:var(--font);font-weight:700;font-size:1.05rem;letter-spacing:0.03em;text-decoration:none;border:none;border-radius:8px;cursor:pointer;text-align:center;transition:box-shadow 0.3s, transform 0.15s}
-:where(.legacy) .cmd-cta:hover{box-shadow:none;transform:translateY(-1px)}
-:where(.legacy) .cmd-cta:disabled{opacity:0.5;cursor:wait}
-:where(.legacy) .cmd-footer-links{margin-top:20px;font-family:var(--font);font-size:0.7rem;color:var(--text-3);letter-spacing:0.02em}
-:where(.legacy) .cmd-footer-links a{color:var(--text-3);text-decoration:none;transition:color 0.2s}
-:where(.legacy) .cmd-footer-links a:hover{color:var(--accent)}
-:where(.legacy) .cmd-card-wrap--locked{position:relative}
-:where(.legacy) .cmd-card-wrap--locked .cmd-card{filter:blur(6px);user-select:none}
-</style>
-<div class="cmd-page">
-    <div class="cmd-inner">
-        <div class="cmd-wordmark">Protocol Pulse</div>
-        <h1 class="cmd-headline">
-            What the network saw<br>while you were sleeping.
-        </h1>
-        <p class="cmd-subline">
-            Commander operators received this <span class="cmd-time-ago">6 hours ago</span>.
-        </p>
-        <div class="cmd-cards">
-            <div class="cmd-card">
-                <div class="cmd-card__eyebrow">
-                    <i class="ic ic-bolt icon-whale" aria-hidden="true"></i>
-                    WHALE ALERT
-                </div>
-                {% if signals.get('on_chain_accumulation') %}
-                <div class="cmd-card__score">
-                    {{ signals.on_chain_accumulation.score }}
-                    {% if signals.on_chain_accumulation.trend == 'up' %}
-                    <span class="score-label score-label--bullish">ACCUMULATING</span>
-                    {% elif signals.on_chain_accumulation.trend == 'down' %}
-                    <span class="score-label score-label--bearish">DISTRIBUTING</span>
-                    {% else %}
-                    <span class="score-label score-label--neutral">NEUTRAL</span>
-                    {% endif %}
-                </div>
-                <p class="cmd-card__detail">{{ signals.on_chain_accumulation.detail }}</p>
-                <div class="cmd-card__confidence">
-                    <div class="cmd-card__confidence-bar">
-                        <div class="cmd-card__confidence-fill" style="width:{{ signals.on_chain_accumulation.confidence }}%"></div>
-                    </div>
-                    <span class="cmd-card__confidence-label">{{ signals.on_chain_accumulation.confidence }}% CONF</span>
-                </div>
-                {% else %}
-                <div class="cmd-card__score">72 <span class="score-label score-label--bullish">ACCUMULATING</span></div>
-                <p class="cmd-card__detail">Exchange outflows detected across major venues</p>
-                {% endif %}
-            </div>
-            <div class="cmd-card">
-                <div class="cmd-card__eyebrow">
-                    <i class="ic ic-microphone icon-spaces" aria-hidden="true"></i>
-                    X SPACES INTEL
-                </div>
-                {% if signals.get('narrative_velocity') %}
-                <div class="cmd-card__score">
-                    {{ signals.narrative_velocity.score }}
-                    {% if signals.narrative_velocity.trend == 'up' %}
-                    <span class="score-label score-label--bullish">ACCELERATING</span>
-                    {% elif signals.narrative_velocity.trend == 'down' %}
-                    <span class="score-label score-label--bearish">FADING</span>
-                    {% else %}
-                    <span class="score-label score-label--neutral">STEADY</span>
-                    {% endif %}
-                </div>
-                <p class="cmd-card__detail">{{ signals.narrative_velocity.detail }}</p>
-                <div class="cmd-card__confidence">
-                    <div class="cmd-card__confidence-bar">
-                        <div class="cmd-card__confidence-fill" style="width:{{ signals.narrative_velocity.confidence }}%"></div>
-                    </div>
-                    <span class="cmd-card__confidence-label">{{ signals.narrative_velocity.confidence }}% CONF</span>
-                </div>
-                {% else %}
-                <div class="cmd-card__score">64 <span class="score-label score-label--neutral">STEADY</span></div>
-                <p class="cmd-card__detail">Narrative momentum tracked across KOL network</p>
-                {% endif %}
-            </div>
-            <div class="cmd-card-wrap--locked">
-                <div class="cmd-card">
-                    <div class="cmd-card__eyebrow">
-                        <i class="ic ic-hammer icon-miner" aria-hidden="true"></i>
-                        MINER SIGNAL
-                    </div>
-                    {% if signals.get('miner_conviction') %}
-                    <div class="cmd-card__score">
-                        {{ signals.miner_conviction.score }}
-                        <span class="score-label score-label--bullish">EXPANDING</span>
-                    </div>
-                    <p class="cmd-card__detail">{{ signals.miner_conviction.detail }}</p>
-                    <div class="cmd-card__confidence">
-                        <div class="cmd-card__confidence-bar">
-                            <div class="cmd-card__confidence-fill" style="width:{{ signals.miner_conviction.confidence|default(70) }}%"></div>
-                        </div>
-                        <span class="cmd-card__confidence-label">{{ signals.miner_conviction.confidence|default(70) }}% CONF</span>
-                    </div>
-                    {% else %}
-                    <div class="cmd-card__score">81 <span class="score-label score-label--bullish">EXPANDING</span></div>
-                    <p class="cmd-card__detail">Hashrate conviction signal with difficulty adjustment</p>
-                    {% endif %}
-                </div>
-                <div class="cmd-card__lock-overlay">
-                    <i class="ic ic-lock" aria-hidden="true"></i>
-                    <span>Commander only</span>
-                </div>
-            </div>
-        </div>
-        <div class="cmd-proof">
-            <p><strong>Commander operators saw all three in real-time.</strong></p>
-            <p>You're seeing this now.</p>
-        </div>
-        <div class="cmd-cta-wrap">
-            <button class="cmd-cta" id="cmd-activate" onclick="activateCommander()">
-                Activate Commander &mdash; $29/mo
-            </button>
-        </div>
-        <div class="cmd-footer-links">
-            Pay in Bitcoin &rarr; coming soon &nbsp;|&nbsp;
-            <a href="/commander/dashboard">Already a Commander? Log in</a>
-        </div>
-    </div>
+<header class="phead"><h1 class="ph1">Commander</h1><p class="lede">Commander opens the member tools of Protocol Pulse and helps pay for the reporting that everyone can read.</p></header>
+<div class="cm">
+  <section class="cm__buy" aria-labelledby="buy"><h2 id="buy">Commander membership</h2><p class="cm__p">$29<small>/mo</small></p>
+    {% if member %}<a class="btn btn--primary btn--wide" href="/hub">Open your hub</a><p>This account has {{ 'Sovereign' if current_user.subscription_tier == 'sovereign' else 'Commander' }}. You do not need to pay again.</p>
+    {% else %}<button class="btn btn--primary btn--wide" type="button" id="cmd-activate">Activate Commander — $29/mo</button>
+    <p class="ferr" role="alert" id="cmd-error" hidden></p>
+    <p>{% if current_user.is_authenticated %}Pay with the address of this account, {{ current_user.email }}. That is how we match the payment to it.{% else %}<a class="link" href="/register">Create your account</a> first and pay with the same email address. That is how we match the payment to you.{% endif %}</p>
+    <p>Card payment through Stripe, billed monthly. Paying in bitcoin is not possible yet. To cancel, <a class="link" href="/contact">write to us</a>.</p>
+    <p><a class="link" href="/commander/dashboard">Already a Commander? Open the dashboard</a></p>{% endif %}
+  </section>
+  <section class="cm__in" aria-labelledby="in">
+    {{ m.head('What it opens', 'in') }}
+    <ul class="gets">
+      {{ get('The hub', 'Options, futures, on-chain, macro, prediction markets and large transactions as panels on one page. Move, resize or hide each panel; the layout stays with your account.', '/hub' if member else '', 'Open') }}
+      {{ get('The Commander dashboard', 'The morning brief, written by an AI model from the posts of accounts we follow on X, beside the readings that are unusual today and the newest network events.', '/commander/dashboard' if member else '', 'Open') }}
+      {{ get('Two more tools on Panopticon', 'Open prediction markets on Bitcoin and policy, and an AI model that writes the case for holding your own keys about an event you name. The public records on that page are free for everyone.', '/panopticon', 'Open' if member else 'See the page') }}
+      {{ get('The whole alert log', 'Our network monitor keeps its last 500 entries, such as large transactions and unusually fast or slow blocks. Members see all of them, everyone else the latest five.', '/intelligence/alerts', 'Open' if member else 'See the latest five') }}
+      {{ get('An API key', 'Read our topics, sentiment, new reports and signal score from your own program, up to 1,000 requests an hour.', '/dashboard' if member else '/api/playground', 'Create a key' if member else 'Try it') }}
+    </ul>
+    <div class="sec">{{ m.head('What stays free', 'fr') }}
+    <p class="lede2">Every report, the <a class="link" href="/terminal">Terminal</a>, the <a class="link" href="/charts">charts</a>, the <a class="link" href="/map">maps</a>, the <a class="link" href="/media">Media Hub</a> and the <a class="link" href="/books">Library</a>. You do not need an account to read them.</p></div>
+  </section>
 </div>
-<script>
-async function activateCommander() {
-    const btn = document.getElementById('cmd-activate');
-    btn.disabled = true;
-    btn.textContent = 'CONNECTING...';
-    try {
-        const resp = await fetch('/api/v1/checkout/create-session', {
-            method: 'POST',
-            headers: {'Content-Type': 'application/json'},
-            body: JSON.stringify({})
-        });
-        const data = await resp.json();
-        if (data.url) {
-            window.location.href = data.url;
-        } else {
-            btn.textContent = 'ERROR \u2014 TRY AGAIN';
-            btn.disabled = false;
-        }
-    } catch(e) {
-        btn.textContent = 'ERROR \u2014 TRY AGAIN';
-        btn.disabled = false;
-    }
-}
-</script>
 {% endblock %}
+{% block scripts %}{% if not member %}<script src="{{ asset_url('js/pp-commander.js') }}" defer></script>{% endif %}{% endblock %}
