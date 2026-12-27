@@ -172,10 +172,11 @@ window.PP = (function () {
     }).join('');
   }
   document.addEventListener('click', function (e) {
-    var b = e.target.closest && e.target.closest('[data-save],[data-unsave],[data-clear-saved]'); if (!b) return;
+    var b = e.target.closest && e.target.closest('[data-save],[data-unsave],[data-clear-saved]'), row = qa('[data-unsave]').indexOf(b), left; if (!b) return;
     if (b.hasAttribute('data-clear-saved')) { saved.clear(); toast('Saved items cleared from this device.'); }
     else { var p = b.getAttribute('data-save') || b.getAttribute('data-unsave'); toast(saved.toggle(p, b.getAttribute('data-title') || saved.all()[p] || p) ? 'Saved on this device.' : 'Removed from saved.'); }
     drawSaved();
+    if (!b.offsetParent) { left = qa('[data-unsave]'); (left[Math.min(row, left.length - 1)] || q('#main')).focus({preventScroll: true}); } /* the pressed button is gone: keep the keyboard's place */
   });
 
   var toastT;
@@ -231,7 +232,7 @@ window.PP = (function () {
         if (more && more.getAttribute('data-open') === '1') { setMore(false); btn.focus(); }
       } else if ((e.metaKey || e.ctrlKey) && e.key === 'k') { e.preventDefault(); location.href = '/search'; }
     });
-    qa('[data-dismiss]').forEach(function (b) { b.addEventListener('click', function () { var t = b.closest(b.getAttribute('data-dismiss')); if (t) t.remove(); }); });
+    qa('[data-dismiss]').forEach(function (b) { b.addEventListener('click', function () { var t = b.closest(b.getAttribute('data-dismiss')); if (t) { t.remove(); q('#main').focus({preventScroll: true}); } }); });
     /* a picture that does not load leaves its empty frame, not a broken-image sign */
     qa('[data-img] img, img[data-img]').forEach(function (i) {
       function h() { i.removeEventListener('error', h); i.removeAttribute('srcset'); i.src = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='; }

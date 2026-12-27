@@ -31,7 +31,7 @@
     if (what !== 'places') return '<p><a href="' + esc(p.website) + '" rel="noopener">About this community</a></p>';
     return '<p>' + esc(line(p)) + '</p>' + (p.hours ? '<p>Open: ' + esc(p.hours) + '</p>' : '') +
       (p.lightning ? '<p>Takes Lightning</p>' : '') + '<p>' + day(p.checked) + '</p><p>' +
-      (p.website ? '<a href="' + esc(p.website) + '" rel="nofollow noopener">Website</a>' : '') + '<a href="https://btcmap.org/merchant/' + esc(p.id) + '" rel="noopener">BTC Map</a></p>';
+      (p.website ? '<a href="' + esc(p.website) + '" rel="nofollow noopener">Website</a>' : '') + '<a href="https://btcmap.org/merchant/' + encodeURIComponent(p.id) + '" rel="noopener">BTC Map</a></p>';
   }
   function plural(n) { return PP.fmt.int(n) + ' ' + (n === 1 ? one : many); }
 

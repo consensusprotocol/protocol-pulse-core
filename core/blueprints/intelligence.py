@@ -575,7 +575,7 @@ def alert_history_page():
 
 
 @intelligence_bp.route("/intelligence/alerts/stats")
-@features.design('intel.tab', 'stats')
+@features.design('intel.alert_stats')
 def alert_stats_page():
     """Alert analytics page — Commander+ auth required."""
     if not _has_access():

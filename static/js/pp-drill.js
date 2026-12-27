@@ -33,7 +33,7 @@
     if (n === 3) {
       var right = slots.filter(function (w, i) { return w === words[i]; }).length;
       q('[data-verdict]', box).textContent = right === 12 ? 'All 12 words are right' : right + ' of 12 words are right';
-      q('[data-why]', box).textContent = right === 12 ? 'Your paper copy is complete and in order. With a real wallet, this is the moment you know that the backup works.'
+      q('[data-why]', box).textContent = right === 12 ? 'Your paper copy is complete and in order. This was only practice: a real backup is tested when the wallet itself, restored from your words, shows your coins again.'
         : 'With one wrong word, or two in the wrong order, a real wallet would not open your coins. Compare the marked places with your paper: was a word misread, skipped or swapped?';
       q('[data-result]', box).innerHTML = words.map(function (w, i) {
         return slots[i] === w ? item(i, '<span>#' + w + '</span>') : item(i, '<span>#<b>' + slots[i] + '</b><small>should be ' + w + '</small></span>', true);

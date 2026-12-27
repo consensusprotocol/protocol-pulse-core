@@ -67,6 +67,7 @@ def test_cached_reads_in_the_background_and_survives_a_restart(clean_net, monkey
     assert time.time() - t < .15
     assert _until(lambda: net._slow.get('k'))
     assert net.cached('k', lambda: calls.append(1), 60, 600)['value'] == [1, 2] and len(calls) == 1
+    assert _until((net._CACHE / 'k.json').is_file)  # it is written just after the value is ready
     net._slow.clear()  # a restart: the copy on disk is used at once
     assert net.cached('k', lambda: calls.append(1), 60, 600)['value'] == [1, 2] and len(calls) == 1
 
@@ -154,10 +155,35 @@ def test_source_checked_needs_a_complete_record(monkeypatch, claims, ok):
     assert bool(editorial.record(7)) is ok
 
 
-def test_no_page_claims_a_check_without_a_record():
-    for path in ('/', '/articles', '/articles/design-0'):
-        t = box.get(m, path).get_data(as_text=True)
-        assert 'Source-checked<' not in t and '>Verified' not in t, path
+def test_no_page_claims_a_check_without_a_record(monkeypatch):
+    def badge(path):
+        return 'ev__v--ok' in box.get(m, path).get_data(as_text=True)
+    assert not any(map(badge, ('/', '/articles', '/articles/design-0')))
+    monkeypatch.setattr(editorial, 'record', lambda article: {'claims': [CLAIM]})
+    assert badge('/articles/design-0'), 'the test looks for the wrong thing'
+
+
+def test_one_bad_filing_does_not_hide_the_others(monkeypatch):
+    good = {'entity': 'Example Capital LLC', 'accession': '1', 'period': '2026-09-30', 'filing_date': '2026-11-14'}
+    bad = [{'entity': None, 'accession': '2'}, {**good, 'filing_date': None}, {'accession': '3'}, 'text', None]
+    monkeypatch.setattr(intel, '_file', lambda name: ([*bad, good], 5))
+    out = intel._filings()
+    assert [r['name'] for r in out['held']] == [r['name'] for r in out['funds']] == ['Example Capital LLC'] and out['at'] == 5
+
+
+def test_a_block_of_an_unknown_pool(monkeypatch):
+    blocks = [{'height': 930000 - i, 'timestamp': time.time() - 600 * i, 'tx_count': 1, 'extras': {'medianFee': 1, 'pool': {'name': None}}} for i in range(3)]
+    monkeypatch.setattr(net, 'seed', lambda: {'blocks': {'data': blocks, 'polled_at': 1}})
+    with m.app.app_context():
+        said = ' '.join(s for _, lines in intel._today([])[0] for s in lines)
+    assert re.search(r'The newest block is 930,000, found at \d\d:\d\d ET\.', said), said
+
+
+def test_partner_links_go_to_https_only(monkeypatch, tmp_path):
+    (tmp_path / 'data').mkdir()
+    (tmp_path / 'data' / 'referrals.json').write_text(json.dumps({'g': {'good': {'url': 'https://example.com/x'}, 'bad': {'url': 'javascript:alert(1)'}, 'plain': {'url': 'http://example.com'}}}))
+    monkeypatch.setattr(tools, 'ROOT', tmp_path)
+    assert [box.get(m, '/go/' + k).headers['Location'] for k in ('good', 'bad', 'plain', 'nobody')] == ['https://example.com/x', '/logistics', '/logistics', '/logistics']
 
 
 # ---- Pulse Check: three gates ----

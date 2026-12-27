@@ -230,5 +230,7 @@ dl>.is-unavailable>dt+dd.val::before{font-size:14px}
   .foot li a{min-height:44px}
 }
 @media (min-width:901px){ .foot{padding-bottom:28px} .toast{bottom:28px} html{scroll-padding-bottom:28px} }
+@media (pointer:coarse){ .topnav__menu a,.foot li a{min-height:44px} }
+@media (forced-colors:active){ .st-dot,.bar i,i[style*="width:"],i[style*="height:"],.pbar__c input{forced-color-adjust:none} [aria-pressed="true"]{forced-color-adjust:none;background:Highlight;color:HighlightText} }
 @media (prefers-reduced-motion:reduce){ *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition:none!important;scroll-behavior:auto!important} }
-@media print{ .topnav,.tabbar,.sheet,.foot,.toast,.save,.nlbox{display:none!important} body{background:#fff;color:#000} }
+@media print{ .topnav,.subnav,.tabbar,.sheet,.foot,.toast,.save,.nlbox,.readbar,.pbar{display:none!important} body{background:#fff;color:#000} }

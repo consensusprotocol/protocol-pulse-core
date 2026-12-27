@@ -28,6 +28,7 @@ pids=(); names=()
 ONLY=${1:-}
 for p in "${PARTS[@]}"; do set -- $p; name=${1%@*}; share=; [[ "$1" == *@* ]] && share=${1#*@}; shift; [[ "$name" == *"$ONLY"* ]] || continue
   cp -a "$BASE/src" "$BASE/$name"; run "$BASE/$name" "$share" "$@" > "$BASE/$name.log" 2>&1 & pids+=($!); names+=("$name"); done
+[ ${#pids[@]} -gt 0 ] || { echo "no part of the suite is called '$ONLY'"; exit 2; }
 rc=0; for i in "${!pids[@]}"; do wait "${pids[$i]}"; c=$?; [ $c -eq 0 ] || rc=1
   printf '%-22s exit %s  %s\n' "${names[$i]}" "$c" "$(grep -E '^=+ .*(passed|failed|error)' "$BASE/${names[$i]}.log" | tail -1)"; done
 echo "total passed: $(cat "$BASE"/*.log | grep -oE '^=+ .*[0-9]+ passed' | grep -oE '[0-9]+ passed' | awk '{n+=$1} END{print n+0}')"

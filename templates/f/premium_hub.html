@@ -27,13 +27,13 @@
 .hb-lead{font:400 17px/1.55 var(--font);color:var(--text)}
 .hb .note{margin-top:auto;padding-top:12px}
 .hb__e{display:none;flex-wrap:wrap;gap:6px;margin-top:12px}
-.hb__e button{min-height:36px;padding:0 12px;border:1px solid var(--line-strong);border-radius:8px;background:var(--bg);color:var(--text);font:600 13px/1 var(--font);cursor:pointer}
+.hb__e button{min-height:44px;padding:0 12px;border:1px solid var(--line-strong);border-radius:8px;background:var(--bg);color:var(--text);font:600 13px/1 var(--font);cursor:pointer}
 .hb__e button:hover{background:var(--hover)}
 .is-edit .hb__e{display:flex}.is-edit .hb{border-style:dashed;border-color:var(--line-strong);cursor:grab}.is-edit .hb.is-over{border-color:var(--mark)}
 #ask .field,#ask .hint{margin-top:16px}.qs{margin-top:14px}.qs li{padding:16px 0;border-top:1px solid var(--line)}.qs li:first-child{border-top:0;padding-top:0}.qs h3{font:600 17px/1.4 var(--font)}.qs p{font:400 16px/1.6 var(--font);color:var(--text-2);margin-top:6px}
 .only{max-width:640px}
 @media(max-width:1100px){.hb,.hb--2{flex-basis:calc(50% - 8px)}.hb--2{flex-basis:100%}}
-@media(max-width:700px){.hb,.hb--2{flex-basis:100%;padding:16px}.hb--2 .odd{display:block}.hb__e button{min-height:44px}.hb__b{font-size:16px}}
+@media(max-width:700px){.hb,.hb--2{flex-basis:100%;padding:16px}.hb--2 .odd{display:block}.hb__b{font-size:16px}}
 </style>{% endblock %}
 
 {% macro body(p) %}
@@ -69,7 +69,7 @@
   <div class="cols2"><div>
     <p class="lede2">Sovereign members may ask our team one question a calendar month. The answer appears here.</p>
     {% if asked %}<p class="hint">You have asked this month's question. The next one is possible from the first day of next month.</p>{% else %}<form action="/hub/ask" method="post"><input type="hidden" name="csrf_token" value="{{ pp_csrf() }}"><div class="field"><label for="ask-t">What should we look into?</label><textarea id="ask-t" name="question" rows="5" minlength="10" maxlength="2000" required></textarea><p class="hint">Between 10 and 2,000 characters.</p></div><button class="btn btn--primary" type="submit" style="margin-top:14px">Send the question</button></form>{% endif %}</div>
-  <aside class="aside" aria-labelledby="mine"><h2 id="mine">What you asked</h2>{% if asks %}<ul class="qs">{% for a in asks %}<li><h3>{{ a.question_text }}</h3><p>{% if a.status == 'answered' %}{{ a.answer_text or '' }}{% if a.answer_url %} <a class="link" href="{{ a.answer_url }}">Read the answer</a>{% endif %}{% else %}Sent {{ a.created_at|dayname }}, not answered yet.{% endif %}</p></li>{% endfor %}</ul>{% else %}<p>Nothing yet.</p>{% endif %}</aside></div>
+  <aside class="aside" aria-labelledby="mine"><h2 id="mine">What you asked</h2>{% if asks %}<ul class="qs">{% for a in asks %}<li><h3>{{ a.question_text }}</h3><p>{% if a.status == 'answered' %}{{ a.answer_text or '' }}{% if (a.answer_url or '').startswith(('https://', 'http://')) %} <a class="link" href="{{ a.answer_url }}">Read the answer</a>{% endif %}{% else %}Sent {{ a.created_at|dayname }}, not answered yet.{% endif %}</p></li>{% endfor %}</ul>{% else %}<p>Nothing yet.</p>{% endif %}</aside></div>
 </section>{% endif %}
 {% endif %}
 {% endblock %}

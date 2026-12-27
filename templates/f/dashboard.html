@@ -47,4 +47,4 @@
   </aside>
 </div>
 {% endblock %}
-{% block scripts %}<script src="{{ asset_url('js/pp-net.js') }}" defer></script><script src="{{ asset_url('js/pp-apikey.js') }}" defer></script><script src="{{ asset_url('js/pp-ask.js') }}" defer></script>{% endblock %}
+{% block scripts %}<script type="application/json" id="pp-net">{{ pp_seed()|tojson }}</script><script src="{{ asset_url('js/pp-net.js') }}" defer></script><script src="{{ asset_url('js/pp-apikey.js') }}" defer></script><script src="{{ asset_url('js/pp-ask.js') }}" defer></script>{% endblock %}

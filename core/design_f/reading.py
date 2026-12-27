@@ -84,7 +84,7 @@ def article(article):
 
 def search():
     import models
-    q = ' '.join((request.args.get('q') or '').split())[:120]
+    q = ' '.join((request.args.get('q') or '').replace('\0', ' ').split())[:120]  # SQLite ends its text at a NUL
     topic = (request.args.get('category') or '').strip()[:60]
     words = ' '.join('"%s"' % w.replace('"', '""') for w in q.split() if re.search(r'\w', w))
     items, by_topic, pager = [], [], _pager(1, 0)

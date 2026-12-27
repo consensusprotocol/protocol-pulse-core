@@ -40,12 +40,12 @@
 <section class="sec" aria-labelledby="rc">
   {{ m.head('Rate card', 'rc') }}
   <div class="duo">
-    <div><h3>Protocol Pulse</h3><table class="rate"><tbody>
+    <div><h3 id="rcp">Protocol Pulse</h3><table class="rate" aria-labelledby="rcp"><tbody>
       {{ rate('Newsletter sponsor', 'Top slot in a single issue', '$800', 'an issue') }}
       {{ rate('Pulse Check segment', '30 seconds in the middle of the video, read by the host, on YouTube and our site', '$1,200', 'an episode') }}
       {{ rate('Terminal banner', 'On the Commander dashboard, in rotation', '$400', 'a month') }}
     </tbody></table></div>
-    <div><h3>The Bitcoin Boomers</h3><table class="rate"><tbody>
+    <div><h3 id="rcb">The Bitcoin Boomers</h3><table class="rate" aria-labelledby="rcb"><tbody>
       {{ rate('Pre-roll read', '15 seconds at the top of the show, read by the host', '$600', 'an episode') }}
       {{ rate('Mid-roll', '60 seconds in the middle of the show, read by the host', '$1,400', 'an episode') }}
       {{ rate('Series sponsor', 'Every episode, with your name in the title, for at least four weeks', '$4,000', 'a month') }}

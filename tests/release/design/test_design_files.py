@@ -50,6 +50,29 @@ def test_template(path):
     assert not re.search(r'fa[srb]? fa-|class="[^"]*\b(col-(md|lg|sm)-|btn-danger|text-danger)', s), 'old library class'
 
 
+def _tokens(theme):
+    css = (ROOT / 'static' / 'css' / 'pp-system.css').read_text()
+    block = re.search(r'\[data-theme="%s"\]\{(.*?)\n\}' % theme, css, re.S)[1]
+    return dict(re.findall(r'--([\w-]+):(#[0-9A-F]{6});', block))
+
+
+def _contrast(a, b):
+    def light(h):
+        return sum(w * (c / 12.92 if c <= .03928 else ((c + .055) / 1.055) ** 2.4) for w, c in zip((.2126, .7152, .0722), (int(h[i:i + 2], 16) / 255 for i in (1, 3, 5))))
+    x, y = sorted((light(a), light(b)))
+    return (y + .05) / (x + .05)
+
+
+@pytest.mark.parametrize('theme', ['dark', 'light'])
+def test_text_colours_are_readable(theme):
+    """WCAG 2.2 AA: 4.5 for text, 3 for marks and controls, on each of our surfaces. The pages themselves are measured by qa/audit.js."""
+    t = _tokens(theme)
+    low = [(ink, on, round(_contrast(t[ink], t[on]), 2)) for on in ('bg', 'surface', 'surface-2', 'strip-bg')
+           for ink, least in (('text', 4.5), ('text-2', 4.5), ('text-3', 4.5), ('accent', 4.5), ('live-text', 4.5), ('caution', 4.5), ('negative', 4.5), ('live', 3), ('mark', 3), ('focus', 3))
+           if _contrast(t[ink], t[on]) < least]
+    assert not low and _contrast(t['on-accent'], t['button']) >= 4.5 and _contrast(t['on-accent'], t['button-hover']) >= 4.5, low
+
+
 def test_fonts_cover_what_we_write():
     from fontTools.ttLib import TTFont
     need = set('ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 .,:;!?\'"()-&%$/+\u2019\u201c\u201d\u2013\u2014\u2026\u00e9')

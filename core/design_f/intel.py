@@ -7,6 +7,7 @@ import re
 import sqlite3
 import time
 from datetime import datetime, timedelta, timezone
+from functools import lru_cache
 from pathlib import Path
 from urllib.parse import urlencode
 
@@ -113,14 +114,18 @@ def _fec():
 _FIRM = re.compile(r'\b(LLC|L\.?P|Inc|Corp|Ltda?|PLC|AG|S\.?p\.?A|S\.?A|Fund|Capital|Partners|Group|Trust|Bank|Holdings|Financial|Management|Advis\w+|Invest\w+|Wealth)\b', re.I)
 
 
+def _filed(r):
+    return bool(isinstance(r, dict) and r.get('entity') and r.get('filing_date'))
+
+
 def _filings():
     held, funds = {}, {}
     rows, at = _file('edgar_cache/edgar_13f_btc.json')
-    for r in rows or []:  # firms only, one line each: a filer that catches up on old quarters files several reports at once
+    for r in filter(_filed, rows or []):  # firms only, one line each: a filer that catches up on old quarters files several reports at once
         if r.get('accession') and _FIRM.search(r['entity']) and r.get('period', '') > held.get(r['entity'], {}).get('period', ''):
             held[r['entity']] = r
     forms, at_d = _file('edgar_cache/edgar_formd_btc.json')
-    for r in forms or []:
+    for r in filter(_filed, forms or []):
         funds.setdefault(' '.join(r['entity'].split()), r)
 
     def newest(found):
@@ -217,10 +222,15 @@ _NAMES = ('Anthropic', 'Binance', 'Bitwise', 'BlackRock', 'CFTC', 'China', 'Coin
 def _coverage():
     """How many of our reports used a topic's or a name's words, in the week up to the newest report and in the week before it."""
     import models
+    end, reports = models.db.session.execute(text('SELECT max(created_at), count(*) FROM articles WHERE published = 1')).fetchone()
+    return _counted(end, reports) if end else None
+
+
+@lru_cache(maxsize=2)
+def _counted(end, reports):
+    """43 searches: done once, and again when a report is added or taken away."""
+    import models
     run = models.db.session.execute
-    end = run(text('SELECT max(created_at) FROM articles WHERE published = 1')).scalar()
-    if not end:
-        return None
 
     def weeks(match=None):
         source = 'articles JOIN articles_fts ON articles.id = articles_fts.rowid WHERE articles_fts MATCH :m AND' if match else 'articles WHERE'
@@ -350,6 +360,12 @@ def _tab_api():
     return {'sample': [(k, json.dumps(data[k])) for k in keys if k in data] if isinstance(data, dict) else []}
 
 
+def alert_stats():
+    """/intelligence/alerts/stats, by the old handler's rule: the figures for members, what /intelligence/demo shows for everybody else."""
+    from blueprints.intelligence import _has_access
+    return tab('stats' if _has_access() else 'alerts')
+
+
 def tab(name, **_):
     data = {'alerts': _tab_alerts, 'stats': _tab_stats, 'backtest': _tab_backtest, 'scenarios': _tab_scenarios, 'api': _tab_api}[name]()
     return render_template('intelligence_terminal.html', tab=name, **data)
@@ -392,8 +408,8 @@ def _today(alerts):
     blocks, fees, queue, diff = feed('blocks'), feed('fees'), feed('mempool'), feed('diff')
     lines = []
     if blocks:
-        b = blocks[0]
-        lines.append(f"The newest block is {b['height']:,}, found by {b['extras']['pool']['name']} at {datetime.fromtimestamp(b['timestamp'], ET):%H:%M} ET.")
+        b, pool = blocks[0], blocks[0]['extras']['pool']['name']
+        lines.append(f"The newest block is {b['height']:,}, found {f'by {pool} ' if pool else ''}at {datetime.fromtimestamp(b['timestamp'], ET):%H:%M} ET.")
     if fees and queue:
         lines.append(f"{queue['count']:,} transactions wait. {fees['fastestFee']} sat/vB gets one into the next block, {fees['hourFee']} within the hour.")
     if diff:

@@ -74,5 +74,5 @@ def serve(kind, width, name):
                     im.save(f, 'WEBP', quality=78, method=4)
                 os.replace(tmp, out)
         return send_file(out, mimetype='image/webp', max_age=31536000)
-    except OSError:  # unreadable image or no space for the copy: the original still works
+    except (ImportError, OSError, SyntaxError, ValueError):  # no Pillow, a damaged image, no space for the copy: the original still works
         return send_file(src, max_age=86400)

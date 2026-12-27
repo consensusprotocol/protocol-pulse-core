@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """The state engine (static/js/pp-system.js) in a real browser: what counts as a reading, and by which clock its age is measured.
+Two more things that only a browser shows: where the keyboard is, and how the page looks in high contrast and on paper.
 
   state_qa.py --base http://127.0.0.1:5079 [--plant]
 
@@ -8,8 +9,10 @@
   copy     a page that the browser takes from its own copy five hours later does not call its old figures live
   fast, slow   a visitor's clock that is an hour wrong changes nothing
   replaced a chart that is no longer in the page stops listening
+  focus    a pressed button that disappears leaves the keyboard at the next one, or at the start of the page's content
+  modes    high contrast keeps the coloured dots; paper gets no bars that belong to the screen
 
---plant serves the script with one fault for each check; every check must then fail (the test of this checker)."""
+--plant serves the script (or the style sheet) with one fault for each check; every check must then fail (the test of this checker)."""
 import argparse
 import asyncio
 import json
@@ -23,7 +26,7 @@ PLANTS = {
     'stalled': (".then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).finally(function () { clearTimeout(to); });",
                 ".then(function (r) { clearTimeout(to); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });"),
     'fast': ('skew = ahead;', 'skew = 0;'), 'slow': ('skew = ahead;', 'skew = 0;'),
-    'replaced': ('=== GONE)', '=== null)'),
+    'replaced': ('=== GONE)', '=== null)'), 'focus': ('if (!b.offsetParent) {', 'if (false) {'), 'modes': (',.readbar,.pbar{display:none!important}', '{display:none!important}'),
 }
 STALL = """window.__stall = false; const real = window.fetch;
 window.fetch = (u, o) => !(window.__stall && String(u).includes('/api/v1/prices')) ? real(u, o) : (window.__stalled = (window.__stalled || 0) + 1,
@@ -64,7 +67,7 @@ async def open_page(browser, name, a, path, hours=None):
             js, (good, bad) = await r.text(), PLANTS[name]
             assert js.count(good) == 1, f'{name}: the planted fault does not fit the script'
             await route.fulfill(response=r, body=js.replace(good, bad))
-        await page.route('**/pp-system*.js*', broken)
+        await page.route('**/pp-system*.css*' if name == 'modes' else '**/pp-system*.js*', broken)
     if name == 'stalled':
         await page.add_init_script(STALL)
     await page.goto(a.base + path, wait_until='load')
@@ -165,6 +168,32 @@ async def replaced(browser, a):
     return [f'the removed chart was called {n} times'] if n != 1 else []
 
 
+async def focus(browser, a):
+    page, _ = await open_page(browser, 'focus', a, '/')
+    out, saved = [], "PP.lsSet('pp.saved.1', {'/articles/a-1': 'First', '/articles/b-2': 'Second', '/articles/c-3': 'Third'})"
+    for button, wants in (('[data-unsave]', ('Remove Second', 'Remove First', 'main')), ('[data-clear-saved]', ('main',))):  # the newest is listed first
+        await page.evaluate(saved)
+        await page.reload(wait_until='load')
+        for want in wants:
+            await page.locator(button).first.focus()
+            await page.keyboard.press('Enter')
+            got = await page.evaluate("(e => e.id || e.getAttribute('aria-label') || e.tagName)(document.activeElement)")
+            out += [f'{button}: the keyboard is at {got}, not at {want}'] if got != want else []
+    await page.context.close()
+    return out
+
+
+async def modes(browser, a):
+    page, _ = await open_page(browser, 'modes', a, '/')
+    await page.emulate_media(forced_colors='active')
+    dots = await page.evaluate("[...document.querySelectorAll('.strip .st-dot')].map(e => getComputedStyle(e).backgroundColor === getComputedStyle(document.body).backgroundColor)")
+    await page.goto(a.base + await page.locator('main a[href^="/articles/"]').first.get_attribute('href'), wait_until='load')
+    await page.emulate_media(media='print', forced_colors='none')
+    left = await page.evaluate("['.topnav', '.tabbar', '.readbar', '.foot'].filter(s => { const e = document.querySelector(s); return !e || getComputedStyle(e).display !== 'none'; })")
+    await page.context.close()
+    return (['not tested: no dots'] if not dots else []) + (['the dots vanish in high contrast'] if any(dots) else []) + [f'{s} is printed' for s in left]
+
+
 async def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--base', default='http://127.0.0.1:5079')
@@ -172,7 +201,8 @@ async def main():
     a = ap.parse_args()
     async with async_playwright() as pw:
         b, alone = await pw.chromium.launch(), await pw.chromium.launch(args=['--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1'])
-        jobs = {'answer': answer(b, a), 'stalled': stalled(b, a), 'copy': copy(alone, a), 'fast': wrong_clock(b, a, 'fast', 1), 'slow': wrong_clock(b, a, 'slow', -1), 'replaced': replaced(b, a)}
+        jobs = {'answer': answer(b, a), 'stalled': stalled(b, a), 'copy': copy(alone, a), 'fast': wrong_clock(b, a, 'fast', 1), 'slow': wrong_clock(b, a, 'slow', -1), 'replaced': replaced(b, a),
+                'focus': focus(b, a), 'modes': modes(b, a)}
         found = dict(zip(jobs, await asyncio.gather(*jobs.values())))
         await b.close()
         await alone.close()

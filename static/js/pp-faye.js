@@ -55,7 +55,9 @@
       r.onresult = function (e) { heard = Array.prototype.map.call(e.results, function (x) { return x[0].transcript; }).join(' ').replace(/\s+/g, ' ').trim(); q('[data-text]', box).textContent = '“' + heard.slice(-160) + '”'; };
       r.onerror = function (e) { if (/not-allowed/.test(e.error)) heard = ''; stop = null; if (!heard) none(/not-allowed/.test(e.error) ? 'Your browser did not let me use the microphone. You can type it in instead.' : ''); };
       r.onend = function () { var was = stop; stop = null; if (heard) send('text', 'transcript', heard.slice(0, 4000)); else if (was) none(); };
-      stop = function () { r.stop(); }; set('listening'); r.start(); return;
+      stop = function () { r.stop(); }; set('listening');
+      try { r.start(); } catch (e) { stop = null; none('Your browser did not let me listen. You can type it in instead.'); }
+      return;
     }
     if (!navigator.mediaDevices || !window.MediaRecorder) return none('This browser cannot listen. Please type it in.');
     navigator.mediaDevices.getUserMedia({audio: true}).then(function (stream) {

@@ -37,6 +37,6 @@ summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font:600 
 {% for d in days|reverse %}<tr><td>{{ d[0]|dayname }}</td><td>{{ '{:,}'.format(d[1]) }}</td><td>{{ '{:,}'.format(d[2]) }}</td></tr>{% endfor %}</tbody></table></details>{% endif %}
 <section class="sec" aria-labelledby="hc">{{ m.head('About these figures', 'hc') }}
 <p class="lede2">We count them ourselves, on our own server, up to the moment you opened this page. They are events, not people: one reader can cause several. This address is private; anyone who has it can read the page.</p>
-<p class="sd-no" style="margin-top:18px"><button class="btn btn--ghost" type="button" id="print">Print or save as PDF</button> <a class="btn btn--ghost" href="/contact">Ask about this campaign</a></p></section>
+<p class="sd-no" style="margin-top:18px"><button class="btn btn--ghost" type="button" data-print>Print or save as PDF</button> <a class="btn btn--ghost" href="/contact">Ask about this campaign</a></p></section>
 {% endblock %}
-{% block scripts %}<script>document.getElementById('print').addEventListener('click', function () { window.print(); });</script>{% endblock %}
+{% block scripts %}<script src="{{ asset_url('js/pp-sponsors.js') }}" defer></script>{% endblock %}

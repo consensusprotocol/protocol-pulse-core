@@ -9,7 +9,7 @@
   ('wallet', 'Create a new wallet on the device', 'Choose &ldquo;new wallet&rdquo; and set a PIN that is not a birthday or a phone number. The device then shows 12, 20 or 24 words. Those words are the wallet: whoever has them has the coins, with or without the device.'),
   ('words', 'Write the words down by hand', 'On paper, numbered and in order, in a room without other people or cameras. Never take a photo of them, and never type them into a phone, a computer, a password manager or a website.'),
   ('check', 'Check your copy on the device', 'Most devices can compare what you wrote with what they hold. The instructions for each device are <a class="link" href="#devices">further down</a>. If you want to practice first, our <a class="link" href="/drill">recovery drill</a> does the same with made-up words.'),
-  ('small', 'Send a small amount, then restore', 'Ask the app for a receive address and compare it with the one on the device’s screen. Send a small amount from the exchange. When it has arrived, wipe the device, restore it from your written words and see whether the amount is there again. This is the only complete test of a backup, and now is the time for it, while there is little to lose.'),
+  ('small', 'Send a small amount, then restore', 'Ask the app for a receive address and compare it with the one on the device’s screen. Send a small amount from the exchange. When it has arrived, wipe the device, restore it from your written words and see whether the amount is there again. If you set a <a class="link" href="#passphrase">passphrase</a>, write that down before you wipe: the words alone do not open its wallet. This is the only complete test of a backup, and now is the time for it, while there is little to lose.'),
   ('rest', 'Move the rest', 'Compare the address with the device’s screen every time. For a large sum, send it in several parts. Leave the exchange account open until everything has arrived.'),
   ('store', 'Keep two copies in two places', 'One fire, flood or burglary should not take both. Read the words once a year to see that they are still legible, and check the backup again when you change devices.')
 ) %}
@@ -50,6 +50,7 @@
 .dev:first-child{border-top:1px solid var(--line-strong)}
 .dev h3{font:600 18px/1.35 var(--font)}
 .dev h3 a{display:inline-flex;align-items:center;min-height:28px}
+@media(pointer:coarse){.dev h3 a{min-height:44px}}
 .dev p{font:400 15px/1.5 var(--font);color:var(--text-2)}
 .dev p b{display:block;font:600 13px/1.4 var(--font);color:var(--text-3)}
 .rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 40px}
@@ -89,7 +90,7 @@
   <div class="rules">
     <div><h3>Do not cut the words into parts</h3><p>If every part is needed, losing one loses the coins. If two of three parts are enough, each part holds eight of twelve words, and that is too many to give away: in 2020 a programmer who knew eight words of a prize wallet <a class="link" href="https://decrypt.co/32853/hacker-reveals-how-he-cracked-a-bitcoin-address" rel="noopener">found the other four</a> by trying them all.</p></div>
     <div><h3>Use a method made for sharing</h3><p>With several keys (multisig) or Shamir shares, one part alone reveals nothing and one lost part does no harm. Both need more care and more practice than one key, so begin with one, and test every part before you rely on it.</p></div>
-    <div><h3>Know what a passphrase does</h3><p>It is an extra secret on top of the words and opens a separate wallet. If you forget it, nobody can reset it, and your words alone will not bring the coins back. Write it down as carefully as the words and keep it in another place.</p></div>
+    <div id="passphrase"><h3>Know what a passphrase does</h3><p>It is an extra secret on top of the words and opens a separate wallet. If you forget it, nobody can reset it, and your words alone will not bring the coins back. Write it down as carefully as the words and keep it in another place.</p></div>
     <div><h3>Choose what it is written on</h3><p>Paper is fine to begin with and does not survive fire or water. Letters stamped into steel last much longer. A screenshot, a cloud note or an email to yourself is not a backup: it is a copy for anyone who gets into that account.</p></div>
   </div>
 </section>

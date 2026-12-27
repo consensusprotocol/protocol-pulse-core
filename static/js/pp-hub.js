@@ -46,9 +46,12 @@
   });
   hub.addEventListener('dragend', function () { held = null; all().forEach(function (el) { el.classList.remove('is-over'); }); });
 
-  setInterval(function () { /* when this fails, the labels turn to STALE by themselves */
+  var again = setInterval(function () { /* when this fails, the labels turn to STALE by themselves */
     if (document.hidden || editing()) return;
-    fetch(location.pathname).then(function (r) { if (!r.ok || r.redirected) throw new Error(r.status); return r.text(); }).then(function (t) {
+    fetch(location.pathname).then(function (r) {
+      if (r.redirected) { clearInterval(again); say.textContent = 'You are signed out. Sign in again to see new readings.'; }
+      if (!r.ok || r.redirected) throw new Error(r.status); return r.text();
+    }).then(function (t) {
       var page = new DOMParser().parseFromString(t, 'text/html');
       all().forEach(function (el) {
         var now = q('[data-w="' + el.dataset.w + '"]', page); if (!now || el.hasAttribute('data-odds')) return;

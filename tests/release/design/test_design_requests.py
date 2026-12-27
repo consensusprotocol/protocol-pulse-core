@@ -82,7 +82,8 @@ def test_release_is_complete():
     assert d['release_integrity'] == 'ok', d
 
 
-def test_newsletter_form_uses_the_existing_address():
-    t = box.get(m, '/newsletter').get_data(as_text=True)
-    assert re.search(r'data-(subscribe|newsletter)|action="/(api/)?(newsletter/)?subscribe', t)
-    assert 'cf-turnstile' in t or 'data-sitekey' in t or 'turnstile' in t.lower() or not m.app.config.get('TURNSTILE_SITE_KEY')
+def test_newsletter_form_uses_the_existing_address(monkeypatch):
+    monkeypatch.setitem(m.app.config, 'TURNSTILE_SITE_KEY', 'test-site-key')
+    form = re.search(r'<form[^>]*data-newsletter.*?</form>', box.get(m, '/newsletter').get_data(as_text=True), re.S)[0]
+    assert 'method="post" action="/newsletter/subscribe"' in form
+    assert re.search(r'class="cf-turnstile"[^>]*data-sitekey="test-site-key"', form), 'the spam check is missing'

@@ -15,6 +15,7 @@ ANSWERS = {'/sentry': 404, '/yield': 404, '/books/market': 404, '/unsubscribe': 
 PAGES = [p for p in box.pages(m)] + ['/articles/' + SLUGS['design-0'], '/category/regulation', '/search?q=bitcoin', '/articles?page=2', '/media?show=test-show',
                                      '/media?kind=listen', '/books?q=lepard&view=list', '/no-such-page']
 TURNSTILE = 'https://challenges.cloudflare.com/turnstile/'
+ODD = ['bitcoin%00x', '%00', '%22', 'a%22b', 'NEAR(', 'AND', '*', 'title:bitcoin', '%27%20OR%201=1', '%ED%A0%80', 'a+' * 900, 'x&page=99999999999999999999', 'x&page=-3', 'x&page=abc', 'x&category=%00']
 IDENTITY = re.compile(r'#dc2626|#ef4444|#b91c1c|bootstrap(\.bundle)?(\.min)?\.(css|js)|font-?awesome|cdnjs\.cloudflare|cdn\.jsdelivr|unpkg\.com|fonts\.(googleapis|gstatic)|three(\.module)?(\.min)?\.js', re.I)
 
 
@@ -243,3 +244,16 @@ def test_error_pages():
     assert 429 in codes, codes
     r = c.get('/contact', base_url=box.HTTPS, headers={'Accept': 'text/html'})
     assert r.status_code == 429 and b'<h1' in r.data
+
+
+@pytest.mark.parametrize('q', ODD, ids=range(len(ODD)))
+def test_odd_searches_are_answered(q):
+    assert box.get(m, '/search?q=' + q).status_code == 200
+
+
+def test_alert_statistics_keep_the_rule_of_their_handler():
+    """Members get the figures, everybody else gets the page that /intelligence/demo shows."""
+    def title(path, user=None):
+        return re.search(r'<title>(.*?)</title>', box.get(m, path, user).get_data(as_text=True))[1]
+    assert title('/intelligence/alerts/stats') == title('/intelligence/alerts/stats', box.user(m, 'free')) == title('/intelligence/demo')
+    assert title('/intelligence/alerts/stats', box.user(m, 'commander')) == title('/intelligence/stats') != title('/intelligence/demo')

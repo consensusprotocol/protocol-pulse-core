@@ -6,7 +6,7 @@ from zoneinfo import ZoneInfo
 
 from markupsafe import Markup
 
-from . import covers, editorial, shows
+from . import covers, editorial, net, shows
 
 ET = ZoneInfo('America/New_York')
 
@@ -100,5 +100,5 @@ def said(message):
 
 
 def install(app):
-    app.jinja_env.globals.update(pp_cover=covers.cover, pp_book=covers.book, pp_series=shows.of_book, pp_card=card, pp_article_path=article_path, pp_csrf=csrf)
+    app.jinja_env.globals.update(pp_cover=covers.cover, pp_book=covers.book, pp_series=shows.of_book, pp_card=card, pp_article_path=article_path, pp_csrf=csrf, pp_seed=net.seed)
     app.jinja_env.filters.update(stamp=stamp, plain=plain, host=host, dayname=dayname, said=said)

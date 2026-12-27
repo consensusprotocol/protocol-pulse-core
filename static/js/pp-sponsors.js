@@ -1,6 +1,7 @@
-/* Sponsor page: the form fills in an email in the visitor's own mail program. Nothing is sent from here. */
+/* Sponsor page: the form fills in an email in the visitor's own mail program. Nothing is sent from here. A sponsor's own figures: print. */
 (function () {
   'use strict';
+  var print = document.querySelector('[data-print]'); if (print) print.addEventListener('click', function () { window.print(); });
   var f = document.getElementById('sponsorForm'); if (!f) return;
   f.addEventListener('submit', function (e) {
     e.preventDefault();

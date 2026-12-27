@@ -9,7 +9,9 @@
   if (bar && body) { addEventListener('scroll', function () { if (!wait) { wait = true; requestAnimationFrame(draw); } }, {passive: true}); draw(); }
   document.querySelectorAll('[data-copy]').forEach(function (b) {
     b.addEventListener('click', function () {
-      navigator.clipboard.writeText(b.getAttribute('data-copy')).then(function () { window.PP.toast('Link copied.'); }, function () { window.PP.toast('Your browser did not allow copying.'); });
+      var fail = function () { window.PP.toast('Your browser did not allow copying.'); };
+      if (!navigator.clipboard) return fail();
+      navigator.clipboard.writeText(b.getAttribute('data-copy')).then(function () { window.PP.toast('Link copied.'); }, fail);
     });
   });
 })();

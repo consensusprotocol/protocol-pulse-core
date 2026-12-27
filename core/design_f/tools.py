@@ -22,7 +22,8 @@ def go(partner_key):
         groups = json.loads((ROOT / 'data' / 'referrals.json').read_text()).values()
     except (OSError, ValueError):  # no file: the page that lists the partners is still an answer
         groups = ()
-    answer = redirect(_MORE.get(partner_key) or next((g[partner_key]['url'] for g in groups if partner_key in g), '/logistics'))
+    url = _MORE.get(partner_key) or next((g[partner_key]['url'] for g in groups if partner_key in g), '')
+    answer = redirect(url if url.startswith('https://') else '/logistics')
     answer.headers['Cache-Control'] = 'no-store'
     return answer
 

@@ -5,7 +5,7 @@
 
 Per page, view and theme it records: HTTP status, console and page errors, failed and third-party requests, transfer size
 (Chromium's encodedDataLength), FCP / LCP / CLS, horizontal overflow, text contrast (WCAG AA, computed from painted
-backgrounds), tap targets under 44 px on mobile, headings order, and leftovers of the old identity (colours, Bootstrap,
+backgrounds), tap targets under 44 px on phones and tablets, headings order, and leftovers of the old identity (colours, Bootstrap,
 Font Awesome). Results: OUT/results.json. Exit code 1 when any page fails a hard check.
 """
 import argparse
@@ -104,7 +104,7 @@ async def one(ctx_factory, a, path, view, theme, out):
         if r.status == a.expect != 200:  # the page's own status is intended; anything else that fails still counts
             rec['http'] = [x for x in rec['http'] if x != f'{r.status} {(a.base + path)[:160]}']
             rec['console'] = [x for x in rec['console'] if f'status of {r.status}' not in x]
-        rec['audit'] = await page.evaluate(AUDIT, {'mobile': view < 700})
+        rec['audit'] = await page.evaluate(AUDIT, {'mobile': view < 1000})
         rec['links'] = await page.evaluate("[...new Set([...document.querySelectorAll('a[href]')].map(e=>e.href))].filter(h=>/^https?:/.test(h))")
         if not a.no_shots:
             name = re.sub(r'[^a-z0-9]+', '-', path.lower()).strip('-') or 'home'
@@ -140,7 +140,7 @@ async def main():
 
         async def ctx_factory(view, theme):
             h = {320: 640, 390: 844, 430: 932, 768: 1024, 1024: 768}.get(view, 900)
-            c = await b.new_context(viewport={'width': view, 'height': h}, device_scale_factor=1, is_mobile=view < 700, has_touch=view < 700,
+            c = await b.new_context(viewport={'width': view, 'height': h}, device_scale_factor=1, is_mobile=view < 700, has_touch=view < 1000,
                                     color_scheme=theme, reduced_motion='reduce', storage_state=a.storage, locale='en-US', timezone_id='America/New_York')
             await c.add_init_script(f"try{{localStorage.setItem('pp-theme','{theme}')}}catch(e){{}}" + VITALS)
             return c
