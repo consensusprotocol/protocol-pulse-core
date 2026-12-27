@@ -80,7 +80,8 @@ socket.getaddrinfo = getaddrinfo
 socket.socket.connect = connect
 socket.socket.connect_ex = connect_ex
 
-app = pp_sandbox.load_app().app
+_module = pp_sandbox.load_app()
+app, cache = _module.app, _module.cache
 app.config.update(TEMPLATES_AUTO_RELOAD=True, SESSION_COOKIE_SECURE=False)
 app.jinja_env.auto_reload = True
 
@@ -102,6 +103,10 @@ def application(environ, start_response):
                             'args': sorted(r.arguments)} for r in app.url_map.iter_rules()]).encode()
         start_response('200 OK', [('Content-Type', 'application/json'), ('Content-Length', str(len(body)))])
         return [body]
+    if environ.get('PATH_INFO') == '/__preview/clear-cache':  # preview only: home_qa.py changes data between two page reads
+        cache.clear()
+        start_response('204 No Content', [])
+        return [b'']
     _where.page = environ.get('REQUEST_METHOD', 'GET') + ' ' + environ.get('PATH_INFO', '/')
     _where.templates = []
     t0 = time.perf_counter()

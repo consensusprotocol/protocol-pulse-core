@@ -4,7 +4,7 @@
 {% block meta_description %}Independent intelligence on the technologies reshaping money, power and freedom. Our reporting starts with Bitcoin, with live network data and every source named.{% endblock %}
 {% block head %}<link rel="preconnect" href="https://mempool.space" crossorigin>{% endblock %}
 {% block strip %}{% include '_strip.html' %}{% endblock %}
-{% macro unav() %}<span class="unav">unavailable</span>{% endmacro %}
+{% macro unav() %}<span class="unav">Not available right now.</span>{% endmacro %}
 {% macro tile(key, title, val, sub='') %}<div class="np" data-state="{{ key }}"><h3 class="np__h">{{ title }} <i class="st-dot"></i></h3><div class="np__v val sk" data-n-{{ val }}>00,000</div>{{ caller() }}{{ unav() }}<span data-age="{{ key }}">loading…</span></div>{% endmacro %}
 {% block content %}
 <section class="hero" aria-labelledby="thesis-h">
