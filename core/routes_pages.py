@@ -242,34 +242,13 @@ def index():
                          default_header_url=default_header_url)
 
 def generate_todays_signal():
-    """Generate rotating 120-word briefing for Today's Signal"""
-    import random
-    
-    # Pool of rotating signals (each under 120 words)
-    signal_pool = [
-        "Bitcoin network security remains robust at 146.47 T difficulty with ~977 EH/s hashrate. Transactors should monitor the upcoming difficulty adjustment for mining economics impact. The protocol continues self-regulating monetary issuance.",
-        "Hashrate at ~977 EH/s demonstrates global miner commitment to network security. Current difficulty 146.47 T ensures 10-minute blocks. Smart transactors batch transactions during low-fee periods for optimal cost efficiency.",
-        "Network fundamentals strong: 146.47 T difficulty secures the monetary base layer while ~977 EH/s proves decentralized work. Unlike fiat policy meetings, Bitcoin's issuance schedule is mathematically predetermined and censorship-resistant.",
-        "Mining economics update: At 146.47 T difficulty, efficient operations remain profitable. Transactors benefit from predictable block times and transparent fee markets. The sound money protocol continues operating as designed.",
-        "Bitcoin's difficulty adjustment mechanism proves protocol resilience. Current 146.47 T difficulty balances miner incentives with network security. ~977 EH/s of global hashpower validates decentralization thesis."
-    ]
-    
-    try:
-        # Get latest network stats from NodeService for dynamic signal
-        stats = NodeService.get_network_stats()
-        if stats and stats.get('height'):
-            difficulty = stats.get('difficulty', '146.47 T')
-            hashrate = stats.get('hashrate', '~977 EH/s')
-            height = stats.get('height', 'Unknown')
-            # Add dynamic signal based on real data
-            dynamic_signal = f"Block {height}: Network difficulty at {difficulty} with {hashrate} hashrate. Transactors should monitor mining economics as the protocol continues self-regulating monetary issuance."
-            signal_pool.append(dynamic_signal)
-    except Exception as e:
-        logging.warning(f"Failed to fetch network stats for signal: {e}")
-    
-    # Rotate based on time (changes every hour)
-    hour_index = datetime.utcnow().hour % len(signal_pool)
-    return signal_pool[hour_index]
+    """One sentence from the latest network reading, or '' when there is none."""
+    stats = NodeService.get_network_stats() or {}
+    if stats.get('status') != 'OPERATIONAL' or not stats.get('hashrate_raw'):
+        return ''
+    left = stats.get('remaining_blocks')
+    return (f"Block {stats['height']}. The network runs at {stats['hashrate']}"
+            + (f", with {left:,} blocks until the next difficulty adjustment." if left else "."))
 
 @pages_bp.route('/live')
 def live_terminal():
@@ -3512,6 +3491,7 @@ def nostr_signal_redirect():
     return redirect('/nostr')
 
 @pages_bp.route('/yield')  
+@features.design('pages.never_built')
 def yield_page():
     return render_template('coming_soon.html', 
         page_title='Yield Intelligence',
