@@ -1,8 +1,28 @@
+"""Book Terminal pages: /books (The Sovereign Library) and /books/market (Book Market).
+
+/books is live. /books/market shows synthetic values only, so it answers 404 unless the
+environment sets PP_BOOK_MARKET=1 (owner approval pending). Their one noindex mechanism is the
+X-Robots-Tag: noindex header every response from this blueprint sends; the templates add no
+robots meta of their own (templates/base.html hard-codes <meta name="robots" content="index,
+follow, ..."> and a page cannot replace it: docs/books/INTEGRATION_NOTES.md has the base.html
+change). noindex is not access control: anyone who can reach the server can open these pages.
+
+/books renders data/books/registry.json only: titles, authors, descriptions, covers,
+purchase and free links. No rank numbers and no sales wording. Search (?q=) and category
+(?cat=) filter on the server too, so the page works without JavaScript; static/js/books.js
+applies the same rules in the browser (fold() below is the shared normalisation).
+
+/books/market renders data/books/market_illustrative.json through core/book_market.py.
+Every value there is synthetic; the page says so in a banner that stays on screen.
+
+Registered with one line in core/routes.py.
+"""
 import os
 import unicodedata
 
-from flask import Blueprint, render_template, request
+from flask import Blueprint, abort, render_template, request
 
+import book_market
 import books_registry
 
 books_bp = Blueprint('books', __name__)
@@ -11,6 +31,11 @@ ASSET_VERSION = '20261125r3'
 
 def _tag():
     return os.environ.get('AMAZON_AFFILIATE_TAG', books_registry.DEFAULT_TAG)
+
+
+def market_enabled():
+    """The illustrative Book Market is off unless PP_BOOK_MARKET=1. Read per request."""
+    return os.environ.get('PP_BOOK_MARKET', '') == '1'
 
 
 def fold(text):
@@ -52,6 +77,12 @@ def library():
         entry['match'] = matches(entry, q, cat)
         shown += entry['match']
     return render_template('books/library.html', lib=lib, q=q, cat=cat, view=view, shown=shown,
-                           asset_version=ASSET_VERSION)
+                           market_enabled=market_enabled(), asset_version=ASSET_VERSION)
 
 
+@books_bp.route('/books/market')
+def market():
+    if not market_enabled():
+        abort(404)
+    m = book_market.view(books_registry.load_registry(), book_market.load(), _tag())
+    return render_template('books/market.html', m=m, asset_version=ASSET_VERSION)

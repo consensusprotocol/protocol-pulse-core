@@ -1,4 +1,4 @@
-{% extends "pp26.html" %}
+{% extends "base.html" %}
 {# /books: The Sovereign Library. Registry data only (core/books_registry.library()): no rank
    numbers, no sales wording. Prototype: noindex through the X-Robots-Tag header that
    core/routes_books.py sends (templates/base.html hard-codes an index,follow meta that a page
@@ -10,7 +10,8 @@
 {% block title %}The Sovereign Library: Bitcoin books worth owning | Protocol Pulse{% endblock %}
 {% block meta_description %}A curated library of essential books on Bitcoin, money, history and strategy, with Protocol Pulse original series and guided reading pathways.{% endblock %}
 {% block head %}
-<link rel="stylesheet" href="{{ url_for('static', filename='pp26/books.css') }}?v={{ asset_version }}">
+<link rel="preload" href="{{ url_for('static', filename='fonts/fraunces/fraunces-roman.woff2') }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/books.css') }}?v={{ asset_version }}">
 {% endblock %}
 
 {% macro play_icon() -%}
@@ -54,6 +55,7 @@
 {% block content %}
 <div class="bt bt-library{% if view == 'list' %} is-list{% endif %}" id="btLibrary">
   <div class="bt-wrap">
+    {% if market_enabled %}{% with active='library' %}{% include 'books/_tabs.html' %}{% endwith %}{% endif %}
 
     <div class="bt-top">
       <header class="bt-hero">
@@ -187,5 +189,5 @@
 {% endblock %}
 
 {% block scripts %}
-<script src="{{ url_for('static', filename='pp26/books.js') }}?v={{ asset_version }}" defer></script>
+<script src="{{ url_for('static', filename='js/books.js') }}?v={{ asset_version }}" defer></script>
 {% endblock %}
