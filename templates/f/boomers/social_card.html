@@ -1,49 +1,24 @@
+{# 1200 x 630 at a 1200 px wide window, smaller on a smaller one: photograph it for social media. Not linked and not indexed. #}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-<meta charset="UTF-8">
-<title>{{ episode.title if episode else 'Episode' }} — The Bitcoin Boomers</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>{{ episode.title }} | social card</title>
+<link rel="stylesheet" href="{{ asset_url('css/pp-system.css') }}">
 <style>
-:where(.legacy) *{margin:0;padding:0;box-sizing:border-box}
-.legacy,.legacy{width:1200px;height:630px;overflow:hidden;font-family:var(--font);background:var(--bg);color:var(--text)}
-:where(.legacy) .card{width:1200px;height:630px;position:relative;background:var(--bg);padding:64px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
-:where(.legacy) .card::before{content:'';position:absolute;inset:0;pointer-events:none}
-:where(.legacy) .card__top-bar{height:6px;background:var(--caution);position:absolute;top:0;left:0;right:0;color:var(--on-accent)}
-:where(.legacy) .card__header{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1}
-:where(.legacy) .card__brand{display:flex;align-items:baseline;gap:14px}
-:where(.legacy) .card__wordmark{font-family:var(--font);font-weight:700;font-size:32px;color:var(--text);letter-spacing:-0.01em}
-:where(.legacy) .card__wordmark-gold{color:var(--caution)}
-:where(.legacy) .card__eyebrow{font-family:var(--font);font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--caution);padding:6px 14px;border:1px solid rgb(var(--c-caution) / .5)}
-:where(.legacy) .card__body{position:relative;z-index:1;max-width:900px}
-:where(.legacy) .card__ep-num{font-family:var(--font);font-size:16px;letter-spacing:.1em;text-transform:uppercase;color:var(--caution);margin-bottom:22px}
-:where(.legacy) .card__title{font-family:var(--font);font-weight:700;font-size:72px;line-height:1.02;color:var(--text);letter-spacing:-0.02em;margin-bottom:32px}
-:where(.legacy) .card__hosts{font-family:var(--font);font-style:italic;font-weight:400;font-size:24px;color:var(--text-2)}
-:where(.legacy) .card__footer{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;padding-top:24px;border-top:1px solid rgb(var(--c-caution) / .5)}
-:where(.legacy) .card__pp-mark{font-family:var(--font);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3)}
-:where(.legacy) .card__pp-mark-red{color:var(--accent);font-weight:600}
-:where(.legacy) .card__date{font-family:var(--font);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3)}
-:where(.legacy) .card__frame{position:absolute;inset:40px;border:1px solid var(--line);pointer-events:none}
+.sc{width:min(100vw,1200px);aspect-ratio:1200/630;container-type:inline-size;overflow:hidden;background:var(--bg);color:var(--text)}
+.sc__in{height:100%;display:grid;grid-template-columns:1fr 44cqw;gap:4cqw;padding:5cqw}
+.sc__t{display:flex;flex-direction:column;justify-content:space-between;min-width:0}
+.sc .lockup{width:21cqw;height:auto;aspect-ratio:775/109;overflow:visible}
+.sc__k{font:600 1.9cqw/1.3 var(--font);color:var(--accent)}
+.sc h1{font:600 {{ '3.9' if episode.title|length > 60 else '4.7' }}cqw/1.12 var(--display);letter-spacing:-.018em;font-feature-settings:'ss02','ss03';margin:1.2cqw 0 0;overflow-wrap:break-word;text-wrap:balance}
+.sc__d{font:500 1.8cqw/1.4 var(--font);color:var(--text-2);white-space:nowrap}
+.sc__p{align-self:center;aspect-ratio:16/9;width:100%;border-radius:1.2cqw;overflow:hidden;background:var(--surface-2)}
+.sc__p img{width:100%;height:100%;object-fit:cover}
 </style>
 </head>
 <body>
-<div class="card">
-    <div class="card__top-bar"></div>
-    <div class="card__frame" aria-hidden="true"></div>
-    <div class="card__header">
-        <div class="card__brand">
-            <span class="card__wordmark">The <span class="card__wordmark-gold">Bitcoin</span> Boomers</span>
-        </div>
-        <div class="card__eyebrow">New Episode</div>
-    </div>
-    <div class="card__body">
-        <div class="card__ep-num">Episode {{ episode.num if episode else '07' }} &middot; {{ episode.duration if episode else '52 min' }}</div>
-        <h1 class="card__title">{{ episode.title if episode else 'Why Your CPA Is Wrong About Bitcoin' }}</h1>
-        <p class="card__hosts">with Gary Leland, Lawrence Lepard &amp; Bob Burnett</p>
-    </div>
-    <div class="card__footer">
-        <span class="card__pp-mark">A <span class="card__pp-mark-red">Protocol Pulse</span> Series</span>
-        <span class="card__date">{{ episode.date if episode else 'April 14, 2026' }}</span>
-    </div>
-</div>
+{% include '_icons.html' %}
+<main class="sc"><div class="sc__in"><div class="sc__t"><svg class="lockup" viewBox="0 0 775 109" role="img" aria-label="Protocol Pulse"><use href="#f-lockup"/></svg><div><p class="sc__k">The Bitcoin Boomers</p><h1>{{ episode.title }}</h1></div><p class="sc__d">{{ episode.date|dayname }} · protocolpulse.io/bitcoin-boomers</p></div><div class="sc__p"><img src="https://i.ytimg.com/vi_webp/{{ episode.id }}/maxresdefault.webp" alt="" width="1280" height="720" referrerpolicy="no-referrer"></div></div></main>
 </body>
 </html>

@@ -1,106 +1,38 @@
-{% extends "_legacy.html" %}
-{% block icons %}{{ icon_css('play') }}{% endblock %}
-{% block title %}{{ episode.title if episode else 'Episode' }} — The Bitcoin Boomers{% endblock %}
-{% block meta_description %}{{ episode.desc if episode else 'The Bitcoin Boomers episode.' }}{% endblock %}
-{% block og_meta %}
-<meta property="og:title" content="{{ episode.title if episode else 'Episode' }} — The Bitcoin Boomers">
-<meta property="og:description" content="{{ episode.desc if episode else 'The Bitcoin Boomers episode.' }}">
-<meta property="og:type" content="article">
-<meta property="og:site_name" content="The Bitcoin Boomers">
-<meta property="og:image" content="{{ url_for('static', filename='images/boomers/logo.svg', _external=True) }}">
-<meta property="og:url" content="{{ request.url }}">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:site" content="@ProtocolPulse">
-{% endblock %}
-{% block extra_css %}
-<link rel="stylesheet" href="{{ url_for('static', filename='css/boomers.css') }}?v=1.0">
-{% endblock %}
-{% block body_class %} bb-body{% endblock %}
+{% extends '_shell.html' %}
+{% import '_macros.html' as m with context %}
+{% block title %}{{ episode.title if episode else 'Episode not found' }} | The Bitcoin Boomers{% endblock %}
+{% block meta_description %}{{ (episode.about[0] if episode and episode.about else 'An episode of The Bitcoin Boomers, plain answers about Bitcoin for people over 40.')|plain(155) }}{% endblock %}
+{% block robots %}{{ 'index, follow, max-image-preview:large, max-video-preview:-1' if episode else 'noindex' }}{% endblock %}
+{% block schema %}{% if episode %}<script type="application/ld+json">{{ {'@context': 'https://schema.org', '@type': 'VideoObject', 'name': episode.title, 'description': (episode.about[0] if episode.about else episode.title), 'uploadDate': episode.date, 'thumbnailUrl': 'https://i.ytimg.com/vi/' ~ episode.id ~ '/maxresdefault.jpg', 'embedUrl': 'https://www.youtube-nocookie.com/embed/' ~ episode.id}|tojson }}</script>{% endif %}{% endblock %}
+{% macro card(e) %}<article class="vc"><a class="vc__p" href="/bitcoin-boomers/episode/{{ e.id }}" tabindex="-1" aria-hidden="true"><img src="https://i.ytimg.com/vi_webp/{{ e.id }}/mqdefault.webp" alt="" width="320" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-img></a><h3><a href="/bitcoin-boomers/episode/{{ e.id }}">{{ e.title }}</a></h3><p class="mm"><time datetime="{{ e.date }}">{{ e.date|dayname }}</time></p></article>{% endmacro %}
 {% block content %}
-<section class="bb-ep-hero">
-    <div class="bb-container bb-container--narrow">
-        <div class="bb-eyebrow"><a href="/bitcoin-boomers" style="color:inherit;text-decoration:none">&larr; The Bitcoin Boomers</a></div>
-        <div class="bb-ep-hero__meta">
-            Episode {{ episode.num if episode else '--' }} · {{ episode.date if episode else 'Unreleased' }} · {{ episode.duration if episode else '' }}
-        </div>
-        <h1 class="bb-ep-hero__title">{{ episode.title if episode else 'Episode Title' }}</h1>
-        <p class="bb-lede">{{ episode.desc if episode else '' }}</p>
-        <div class="bb-cta-row">
-            <a href="#listen" class="bb-btn bb-btn--primary">
-                <i class="ic ic-play" aria-hidden="true"></i> Play Episode
-            </a>
-            <a href="#notes" class="bb-btn bb-btn--ghost">Show Notes</a>
-        </div>
-    </div>
-</section>
-<article class="bb-ep-article" id="notes">
-    <div class="bb-ornament" aria-hidden="true">
-        <span class="bb-ornament__mark">&#10042;</span>
-    </div>
-    <h2>In This Episode</h2>
-    <p>
-        {{ episode.summary if episode and episode.summary else
-           "Gary, Larry, and Bob sit down to talk through the week's most important Bitcoin signal — what it means for allocators, for retirees, and for anyone stewarding serious capital in an uncertain monetary environment." }}
-    </p>
-    {% if episode and episode.topics %}
-    <h2>Topics Covered</h2>
-    <ul>
-        {% for topic in episode.topics %}
-        <li>{{ topic }}</li>
-        {% endfor %}
-    </ul>
-    {% else %}
-    <h2>Topics Covered</h2>
-    <ul>
-        <li>The macro backdrop — rates, liquidity, and the dollar</li>
-        <li>Why this matters for retirees and capital allocators</li>
-        <li>Practical steps for Bitcoin allocation and custody</li>
-        <li>Listener questions from the Boomers Dispatch</li>
-    </ul>
-    {% endif %}
-    <div class="bb-ornament" aria-hidden="true">
-        <span class="bb-ornament__mark">&#10042;</span>
-    </div>
-    <h2 id="listen">Listen</h2>
-    <p style="color:var(--bb-text-muted);font-style:normal;font-size:1rem">
-        Full episode audio drops Mondays at 07:00 ET. Subscribe to the Boomers Dispatch for links the moment they're live.
-    </p>
-    <div style="margin-top:32px;text-align:center">
-        <a href="/bitcoin-boomers#subscribe" class="bb-btn bb-btn--primary bb-btn--lg">Subscribe to the Dispatch</a>
-    </div>
-</article>
-<footer class="bb-footer">
-    <div class="bb-footer__inner">
-        <div class="bb-footer__brand">
-            <span class="bb-footer__brand-wordmark">The <span class="bb-gold">Bitcoin</span> Boomers</span>
-            <p class="bb-footer__tagline">Bitcoin education for the generation that built wealth — and plans to keep it.</p>
-        </div>
-        <div>
-            <div class="bb-footer__heading">Show</div>
-            <ul class="bb-footer__links">
-                <li><a href="/bitcoin-boomers#episodes" class="bb-footer__link">Episodes</a></li>
-                <li><a href="/bitcoin-boomers#hosts" class="bb-footer__link">Hosts</a></li>
-                <li><a href="/bitcoin-boomers#subscribe" class="bb-footer__link">Newsletter</a></li>
-            </ul>
-        </div>
-        <div>
-            <div class="bb-footer__heading">Partner</div>
-            <ul class="bb-footer__links">
-                <li><a href="/bitcoin-boomers#sponsor" class="bb-footer__link">Sponsor</a></li>
-                <li><a href="mailto:sponsor@protocolpulse.io" class="bb-footer__link">Contact</a></li>
-            </ul>
-        </div>
-        <div>
-            <div class="bb-footer__heading">Parent Network</div>
-            <ul class="bb-footer__links">
-                <li><a href="/" class="bb-footer__link">Protocol Pulse</a></li>
-                <li><a href="/articles" class="bb-footer__link">Briefs</a></li>
-            </ul>
-        </div>
-    </div>
-    <div class="bb-footer__bottom">
-        <span>&copy; 2026 The Bitcoin Boomers · A <a href="/" class="bb-footer__pp-link">Protocol Pulse</a> series</span>
-        <span>Intelligence for Transactors · Not Tourists</span>
-    </div>
-</footer>
+{% if episode %}
+<header class="phead"><p class="crumbs"><a href="/bitcoin-boomers">The Bitcoin Boomers</a></p><h1 class="ph1 ep__t">{{ episode.title }}</h1><p class="mm"><time datetime="{{ episode.date }}">{{ episode.date|dayname }}</time></p></header>
+<div class="ep">
+  <div class="ep__m">
+    <div class="ep__v" data-video="{{ episode.id }}" data-title="{{ episode.title }}"><img src="https://i.ytimg.com/vi_webp/{{ episode.id }}/maxresdefault.webp" alt="" width="1280" height="720" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" data-img><button class="play" type="button" data-play aria-label="Play video: {{ episode.title }}">{{ m.icon('play') }}</button></div>
+    {% if episode.about %}<section class="prose prose--page" aria-labelledby="about"><h2 id="about">About this episode</h2>{% for p in episode.about %}<p>{{ p }}</p>{% endfor %}<p class="note">From the show’s own notes. Educational only: not financial, legal, tax or investment advice.</p></section>{% endif %}
+  </div>
+  <aside class="aside" aria-label="Chapters and links">
+    {% if episode.chapters %}<h2 id="ch">Chapters</h2><ol class="links chap">{% for c in episode.chapters %}<li><a href="https://www.youtube.com/watch?v={{ episode.id }}&amp;t={{ c.s }}s" target="_blank" rel="noopener"><span class="mono">{{ c.at }}</span>{{ c.title }}</a></li>{% endfor %}</ol>{% endif %}
+    <h2>Watch or listen elsewhere</h2>
+    <ul class="links"><li><a href="https://www.youtube.com/watch?v={{ episode.id }}" target="_blank" rel="noopener">YouTube <span>This episode</span></a></li>{% for label, href in places if label in ('Apple Podcasts', 'Fountain') %}<li><a href="{{ href }}" target="_blank" rel="noopener">{{ label }} <span>The show</span></a></li>{% endfor %}</ul>
+  </aside>
+</div>
+{% else %}
+<header class="phead"><p class="crumbs"><a href="/bitcoin-boomers">The Bitcoin Boomers</a></p><h1 class="ph1">We have no episode at this address</h1><p class="lede">It may be mistyped or from an older version of this site. These are the newest episodes.</p></header>
+{% endif %}
+{% if more %}<section class="sec{{ ' sec--0' if not episode }}" aria-labelledby="more">{{ m.head('More episodes' if episode else 'Newest episodes', 'more', '/bitcoin-boomers', 'About the show') }}<div class="mlist">{% for e in more %}{{ card(e) }}{% endfor %}</div></section>{% endif %}
 {% endblock %}
+{% block head %}<style>
+.ep__t{max-width:24ch;text-wrap:balance}
+.ep{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:clamp(32px,4vw,56px);align-items:start}
+.ep .prose{margin-top:36px}
+.ep .prose p{max-width:70ch}
+.ep__v{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--surface-2)}
+.ep__v img{width:100%;height:100%;object-fit:cover}
+.ep__v .play{position:absolute;left:50%;top:50%;margin:-32px 0 0 -32px}
+.links.chap a{justify-content:flex-start;min-height:44px;padding:9px 0;font:500 15px/1.35 var(--font)}
+.links.chap .mono{flex:none;width:44px;text-align:left;color:var(--text-3);font:500 13px/1.35 var(--mono)}
+@media(max-width:900px){.ep{grid-template-columns:minmax(0,1fr)}.ep__v{margin:0 -16px;border-radius:0}.ep__v .play{width:56px;height:56px;margin:-28px 0 0 -28px}}
+</style>{% endblock %}

@@ -19,7 +19,7 @@ import pp_sandbox  # noqa: E402  web-rc9's scheduler stubs
 
 PORT = int(os.environ.get('PP_PREVIEW_PORT', '5079'))
 ALLOW = {'mempool.space', 'api.coingecko.com', 'api.alternative.me', 'api.kraken.com', 'api.coinbase.com',
-         'blockchain.info', 'api.blockchain.info', 'blockstream.info', 'btcnodes.io'}
+         'blockchain.info', 'api.blockchain.info', 'blockstream.info', 'btcnodes.io', 'www.youtube.com', 'i.ytimg.com'}
 LOG = open(os.environ.get('PP_PREVIEW_NETLOG', '/tmp/net.jsonl'), 'a', buffering=1)
 _where = threading.local()
 _ips = set()

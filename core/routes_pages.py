@@ -912,6 +912,7 @@ def ask_alex_chat():
     return redirect('/', code=302)
 
 @pages_bp.route('/clips')
+@features.design('culture.clips')
 def clips_gallery():
     """Signal Clips Gallery - Viral short-form content"""
     try:
@@ -1585,6 +1586,7 @@ def curated_mining_page():
     return render_template('curated_mining.html')
 
 @pages_bp.route('/merch')
+@features.design('culture.merch')
 def merch_store():
     """Merch store page"""
     try:
@@ -1835,12 +1837,14 @@ _BOOMERS_EPISODES = [
 
 
 @pages_bp.route('/bitcoin-boomers')
+@features.design('culture.boomers')
 def boomers_index():
     """The Bitcoin Boomers — standalone brand landing page."""
     return render_template('boomers/index.html', episodes=_BOOMERS_EPISODES)
 
 
 @pages_bp.route('/bitcoin-boomers/episode/<slug>')
+@features.design('culture.boomers_episode')
 def boomers_episode(slug):
     """Single episode page for The Bitcoin Boomers."""
     episode = next((e for e in _BOOMERS_EPISODES if e['slug'] == slug), None)
@@ -1884,6 +1888,7 @@ def boomers_subscribe():
 
 
 @pages_bp.route('/bitcoin-boomers/social-card/<slug>')
+@features.design('culture.boomers_card')
 def boomers_social_card(slug):
     """1200x630 social card for episode announcements. Render to PNG via browser screenshot."""
     episode = next((e for e in _BOOMERS_EPISODES if e['slug'] == slug), None)
@@ -2553,6 +2558,7 @@ Add value to the conversation. Reference Bitcoin/crypto context when relevant.""
         return jsonify({'draft': 'Error generating draft. Try again.', 'error': str(e)})
 
 @pages_bp.route('/nostr')
+@features.design('culture.nostr')
 def nostr_page():
     """Public-facing Nostr onboarding + live signal feed."""
     try:
@@ -3026,6 +3032,7 @@ def disruption_tracker():
     return render_template('disruption_tracker.html')
 
 @pages_bp.route('/events')
+@features.design('culture.events')
 def events_page():
     """Events hub — BitcoinDay Naples + BTC in DC."""
     return render_template('events.html')

@@ -4,6 +4,7 @@ Checked on 27 Dec 2026: every video below exists and is on the channel named her
 credited The Bitcoin Boomers to two people who do not host it, and linked a YouTube address and a Spotify page that do
 not exist; the show's own site (thebitcoinboomers.com) is the source for its hosts and links here.
 """
+import html
 import re
 import urllib.request
 
@@ -16,7 +17,7 @@ SERIES = (
      'about': 'Knut Svanholm talks through his book one idea at a time: what a fixed supply does to time, energy, property and people.',
      'episodes': (('FA8tvWEydcA', 'Time'), ('VDordtHAJhg', 'Alchemy'), ('yKbQq66AInU', 'Ownership'), ('rkTbEpAOADI', 'Energy'), ('qG2xYvTVkw0', 'Morality'),
                   ('v7xZPqcXyLk', 'Memetics'), ('RZv_1Qcqik4', 'Symbiosis'), ('UlYSv9SwQGk', 'Violence'), ('_ygND311kVE', 'Deflation'),
-                  ('Nf0LtAk4VBs', 'Adoption'), ('Gt8ycm3-NV8', 'Transition'))},
+                  ('Nf0LtAk4VBs', 'Adoption'), ('Gt8ycm3-NV8', 'Transition'), ('yxpn4Bh6ngI', 'Inevitable'))},
     {'key': 'big_print', 'title': 'The Big Print', 'who': 'Matty Ice and Lawrence Lepard', 'book': 'the-big-print',
      'about': 'Lawrence Lepard on money printing, what it does to savings and wages, and why he thinks sound money is the way out.',
      'episodes': (('W09CNU_q6Yo', 'Why Fixing the Money Is the Only Way'), ('tnthM3uaHbI', 'How Govt Stole 98.5% Since 1971'), ('FRH5w_joMP0', 'How Inflation Steals Your Life'),
@@ -41,35 +42,53 @@ SERIES = (
 CYPHERPUNKD_LINKS = (('YouTube', 'https://www.youtube.com/@Cypherpunkd_Podcast'), ('Apple Podcasts', 'https://podcasts.apple.com/us/podcast/cypherpunkd/id1770567056'))
 BOOMERS_LINKS = (('YouTube', 'https://www.youtube.com/@BTCBoomers'), ('Apple Podcasts', 'https://podcasts.apple.com/us/podcast/the-bitcoin-boomers/id1853058330'),
                  ('Fountain', 'https://fountain.fm/show/kHBRZl0Mb0MGWMELtjw4'), ('X', 'https://x.com/boomer_btc'), ('Website', 'https://thebitcoinboomers.com'))
-BOOMERS_HOSTS = 'Gary Leland, Lawrence Lepard and Bob Burnett'
+BOOMERS_HOSTS = 'Gary Leland, Lawrence Lepard, Bob Burnett and George Bodine'
 
 # Shown until the channel's own list has been read once.
-_BOOMERS = [{'id': 'NIKCYurWli8', 'title': "What Happens If AI Breaks Bitcoin's Security?", 'date': '2026-12-26'},
-            {'id': 'zOUoSL_wqV4', 'title': 'Why Big Tech Wants You to Be Scared of Bitcoin', 'date': '2026-12-23'},
-            {'id': '1W5YIKb-9cs', 'title': 'America Has a $12 Trillion Problem. And You’re Going to Pay for It.', 'date': '2026-12-21'},
-            {'id': 'OIUQTvd1yLo', 'title': 'Why the Fiat System Rewards Financial Irresponsibility', 'date': '2026-12-17'},
-            {'id': 'l0htAXwvJ9c', 'title': 'How Big AI Could Use Fear to Eliminate Competition', 'date': '2026-12-16'},
-            {'id': 'bq30UQehJ2o', 'title': 'Bitcoin Crashed 66%: Here’s What They’re Not Telling You', 'date': '2026-12-15'}]
+_BOOMERS = [{'id': i, 'title': t, 'date': d, 'about': [], 'chapters': []} for i, t, d in (
+    ('NIKCYurWli8', "What Happens If AI Breaks Bitcoin's Security?", '2026-12-26'),
+    ('1W5YIKb-9cs', 'America Has a $12 Trillion Problem. And You’re Going to Pay for It.', '2026-12-21'),
+    ('bq30UQehJ2o', 'Bitcoin Crashed 66%: Here’s What They’re Not Telling You', '2026-12-15'),
+    ('G1p496fYirM', 'How Broken Money Created the AI Bubble', '2026-12-10'),
+    ('AgmLLk57TS8', 'The $1.5 Trillion AI Scare: How to Prepare for What’s Next', '2026-12-08'),
+    ('kmLxrqW_g4o', 'Why Bitcoin’s Biggest Fear Is Its Biggest Opportunity', '2026-12-07'))]
+_FEED = {'id': r'<yt:videoId>([\w-]{11})<', 'title': r'<title>([^<]+)<', 'date': r'<published>(\d{4}-\d\d-\d\d)', 'text': r'<media:description>([^<]*)<'}
+
+
+def _notes(text):
+    """The part of a video's text that is about this episode. The rest (panel, links, sponsors) is the same under every video."""
+    about, chapters = [], []
+    for line in re.split(r'\n\s*(?:The Bitcoin Boomers is a panel|Your hosts:)', text)[0].splitlines():
+        line = line.strip()
+        at = re.match(r'(?:(\d+):)?(\d?\d):(\d\d)\s*[-–—]?\s*(\S.*)$', line)
+        if at:
+            chapters.append({'at': f'{int(at[1] or 0) * 60 + int(at[2])}:{at[3]}', 's': int(at[1] or 0) * 3600 + int(at[2]) * 60 + int(at[3]), 'title': at[4][:120]})
+        elif line and 'http' not in line and not re.fullmatch(r'chapters:?', line, re.I):
+            about.append(line)
+    return about[:12], chapters[:40]
 
 
 def _read_boomers():
-    import html
+    """The feed holds the last 15 videos. Older ones stay in our list, so that an episode page keeps its address. Shorts are left out."""
     req = urllib.request.Request(f'https://www.youtube.com/feeds/videos.xml?channel_id={BOOMERS_CHANNEL}', headers={'User-Agent': 'website/1.0'})
     with urllib.request.urlopen(req, timeout=15) as r:
         feed = r.read(1_000_000).decode('utf-8')
-    out = []
+    new = []
     for entry in feed.split('<entry>')[1:]:
-        found = [re.search(p, entry) for p in (r'<yt:videoId>([\w-]{11})<', r'<title>([^<]+)<', r'<published>(\d{4}-\d\d-\d\d)')]
-        if all(found) and '/shorts/' not in entry:
-            out.append({'id': found[0][1], 'title': html.unescape(found[1][1]).strip()[:140], 'date': found[2][1]})
-    if not out:
+        found = {k: re.search(p, entry) for k, p in _FEED.items()}
+        if all(found.values()) and '/shorts/' not in entry:
+            e = {k: html.unescape(m[1]).strip() for k, m in found.items()}
+            e['about'], e['chapters'] = _notes(e.pop('text'))
+            new.append(e)
+    if not new:
         raise ValueError('no videos in the feed')
-    return out[:12]
+    seen = {e['id'] for e in new}
+    return (new + [e for e in boomers() if e['id'] not in seen])[:300]
 
 
-def boomers(limit=6):
-    """The newest episodes on the show's channel. The page never waits for YouTube."""
-    entry = net.cached('boomers', _read_boomers, 3600, 14 * 86400)
+def boomers(limit=None):
+    """The show's episodes, newest first. The page never waits for YouTube."""
+    entry = net.cached('boomers', _read_boomers, 3600, 400 * 86400)
     return (entry['value'] if entry else _BOOMERS)[:limit]
 
 

@@ -1,620 +1,104 @@
-{% extends "_legacy.html" %}
-{% block title %}Faye — Is it real?{% endblock %}
-{% block meta_description %}Point your phone at anything. Find out if it's a scam before you lose everything.{% endblock %}
-{% block head %}
-<script src="{{ asset_url('vendor/qrcode.min.js') }}"></script>
-<style>
-:where(.legacy) *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-.legacy,.legacy{height:100%}
-.legacy{overscroll-behavior:none;user-select:none;-webkit-user-select:none}
-.legacy::after{content:"";position:fixed;inset:0;pointer-events:none;background-size:3px 3px;mix-blend-mode:overlay;opacity:.6;z-index:50}
-:where(.legacy) .stage{position:fixed;inset:0;display:grid;grid-template-rows:auto auto auto auto;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);overflow-y:auto}
-:where(.legacy) header{display:flex;align-items:center;justify-content:space-between;padding:22px 24px 0;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3)}
-:where(.legacy) header .mark{font-family:var(--font);font-weight:400;font-size:18px;letter-spacing:.04em;text-transform:none;color:var(--text)}
-:where(.legacy) header .mark em{font-style:italic;color:var(--accent);font-weight:500}
-:where(.legacy) header .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--button);margin-right:8px;vertical-align:middle;color:var(--on-accent)}
-:where(.legacy) main{display:flex;flex-direction:column;align-items:center;text-align:center;padding:24px 24px 12px;position:relative}
-:where(.legacy) .orb-wrap{position:relative;width:min(62vw, 320px);aspect-ratio:1/1;display:grid;place-items:center}
-:where(.legacy) canvas#orb{width:100%;height:100%;display:block;border-radius:50%}
-:where(.legacy) .status{margin-top:36px;min-height:108px;display:flex;flex-direction:column;align-items:center;gap:10px}
-:where(.legacy) .status .verdict{font-family:var(--font);font-weight:400;font-size:clamp(28px, 7vw, 40px);line-height:1.05;letter-spacing:-0.02em;color:var(--text);transition:color .8s ease, transform .8s ease}
-:where(.legacy) .status .verdict em{font-style:italic;font-weight:500}
-:where(.legacy) .status .sub{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3);max-width:44ch;line-height:1.5;padding:0 8px}
-:where(.legacy) .state-scam .verdict{color:var(--negative)}
-:where(.legacy) .state-ok .verdict{color:var(--text-2)}
-:where(.legacy) .state-warn .verdict{color:var(--accent)}
-:where(.legacy) .transcript{margin:18px auto 0;max-width:44ch;padding:14px 18px;border:1px solid var(--line);border-left:2px solid var(--mark);border-radius:4px;background:rgb(var(--c-mark) / .04);font-family:var(--font);font-style:italic;font-weight:300;font-size:15px;line-height:1.5;color:var(--text-2);text-align:left;min-height:0;max-height:0;overflow:hidden;opacity:0;transition:opacity .25s ease, max-height .35s ease, padding .25s ease, margin .25s ease;padding-top:0;padding-bottom:0;margin-top:0}
-:where(.legacy) .transcript.show{opacity:1;max-height:220px;overflow-y:auto;padding:14px 18px;margin:18px auto 0}
-:where(.legacy) .transcript::before{content:'"';color:var(--accent);font-weight:500;margin-right:2px}
-:where(.legacy) .transcript::after{content:'"';color:var(--accent);font-weight:500;margin-left:2px}
-:where(.legacy) .transcript.interim{color:var(--text-2)}
-:where(.legacy) .transcript.interim::after{content:'…';color:var(--text-2)}
-:where(.legacy) .btn.recording{border-color:var(--mark);background:rgb(var(--c-mark) / .08)}
-:where(.legacy) footer{display:flex;flex-direction:column;align-items:center;gap:18px;padding:0 24px 28px}
-:where(.legacy) .actions{display:flex;gap:18px}
-:where(.legacy) .btn{-webkit-appearance:none;appearance:none;background:transparent;border:1px solid var(--line);color:var(--text);width:68px;height:68px;border-radius:50%;display:grid;place-items:center;cursor:pointer;transition:border-color .2s ease, transform .15s ease, background .2s ease;backdrop-filter:blur(8px)}
-:where(.legacy) .btn:hover{border-color:var(--line)}
-:where(.legacy) .btn:active{transform:scale(.95)}
-:where(.legacy) .btn.armed{border-color:var(--mark);background:rgb(var(--c-mark) / .06)}
-:where(.legacy) .btn svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-:where(.legacy) .btn-label{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3)}
-:where(.legacy) .btn[disabled]{opacity:.4;pointer-events:none}
-:where(.legacy) .reset{margin-top:4px;background:none;border:none;color:var(--text-3);font-family:inherit;font-size:11px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s ease}
-:where(.legacy) .reset.show{opacity:1;pointer-events:auto}
-:where(.legacy) .reset:hover{color:var(--text)}
-:where(.legacy) .memorial{text-align:center;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3);margin-top:8px}
-:where(.legacy) .memorial em{font-family:var(--font);font-style:italic;text-transform:none;letter-spacing:.02em;color:var(--text-3);font-size:12px;display:block;margin-top:4px}
-:where(.legacy) .donate-link{margin-top:14px;display:inline-flex;align-items:center;gap:8px;color:var(--text-3);text-decoration:none;font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:8px 14px;border:1px solid var(--line);border-radius:999px;transition:color .2s ease, border-color .2s ease, background .2s ease}
-:where(.legacy) .donate-link:hover{color:var(--text);border-color:var(--mark);background:rgb(var(--c-mark) / .05)}
-:where(.legacy) .donate-link .zap{color:var(--accent);font-size:13px}
-:where(.legacy) .nudge{margin-top:18px;padding:14px 16px;border:1px solid var(--line);border-radius:6px;background:rgb(var(--c-mark) / .04);max-width:32ch;text-align:left;opacity:0;transform:translateY(6px);transition:opacity .5s ease, transform .5s ease;pointer-events:none}
-:where(.legacy) .nudge.show{opacity:1;transform:none;pointer-events:auto}
-:where(.legacy) .nudge .kicker{font-family:var(--font);font-style:italic;font-size:14px;color:var(--text);margin-bottom:4px;line-height:1.35}
-:where(.legacy) .nudge .joke{font-size:11px;color:var(--text-3);line-height:1.5;margin-bottom:10px}
-:where(.legacy) .nudge a{display:inline-flex;align-items:center;gap:6px;color:var(--negative);text-decoration:none;font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:500}
-:where(.legacy) .nudge a:hover{color:var(--text)}
-:where(.legacy) .rules{margin:18px 22px 4px;padding:18px 18px 16px;border:1px solid var(--line);border-left:2px solid var(--mark);border-radius:4px;background:var(--surface);max-width:640px;width:calc(100% - 44px);margin-left:auto;margin-right:auto}
-:where(.legacy) .rules .eyebrow{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:10px;display:flex;align-items:center;gap:8px}
-:where(.legacy) .rules .eyebrow::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--button);color:var(--on-accent)}
-:where(.legacy) .rules h2{font-family:var(--font);font-weight:400;font-size:clamp(18px, 4.5vw, 22px);line-height:1.25;letter-spacing:-0.015em;color:var(--text);margin-bottom:14px}
-:where(.legacy) .rules h2 em{font-style:italic;font-weight:500}
-:where(.legacy) .rules ol{list-style:none;counter-reset:rule;display:flex;flex-direction:column;gap:10px}
-:where(.legacy) .rules ol li{counter-increment:rule;position:relative;padding-left:26px;font-size:13px;line-height:1.55;color:var(--text-2);letter-spacing:0.01em}
-:where(.legacy) .rules ol li::before{content:counter(rule, decimal-leading-zero);position:absolute;left:0;top:1px;font-family:var(--font);font-size:11px;color:var(--accent);letter-spacing:.06em;padding-top:3px}
-:where(.legacy) .rules ol li b{color:var(--text);font-weight:500}
-:where(.legacy) .rules ol li .scam-word{color:var(--negative);font-weight:500}
-:where(.legacy) .bridge{display:flex;align-items:center;justify-content:center;gap:14px;padding:22px 0 6px;color:var(--text-3);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
-:where(.legacy) .bridge::before,:where(.legacy) .bridge::after{content:"";width:40px;height:1px;background:var(--surface-2)}
-:where(.legacy) .bridge span{font-family:var(--font);font-style:italic;font-size:13px;letter-spacing:0.02em;text-transform:none;color:var(--text-2);font-weight:400}
-:where(.legacy) #file-cam,:where(.legacy) #file-fallback{position:absolute;left:-9999px}
-:where(.legacy) .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 24px);background:var(--surface);border:1px solid var(--line);color:var(--text);padding:12px 16px;border-radius:6px;font-size:12px;letter-spacing:.04em;backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .25s ease;z-index:60;max-width:84vw;text-align:center}
-:where(.legacy) .toast.show{opacity:1}
-@media (min-width: 640px){:where(.legacy) .orb-wrap{width:min(40vw, 380px)}}
-@media (prefers-reduced-motion: reduce){:where(.legacy) *{animation-duration:.001s !important;transition-duration:.001s !important}}
-:where(.legacy) .tagline{text-align:center;margin:38px auto 8px;padding:0 24px;font-family:var(--font);font-weight:300;font-size:clamp(20px, 5vw, 28px);line-height:1.25;letter-spacing:-0.015em;color:var(--text-2)}
-:where(.legacy) .tagline em{font-style:italic;font-weight:500;color:var(--text)}
-:where(.legacy) .tagline .small{display:block;margin-top:8px;font-family:var(--font);font-style:normal;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:400}
-:where(.legacy) .tribute{max-width:560px;margin:28px auto 0;padding:36px 24px 8px;text-align:center;border-top:1px solid var(--line)}
-:where(.legacy) .tribute .eyebrow{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
-:where(.legacy) .tribute h2{font-family:var(--font);font-weight:400;font-size:clamp(34px, 8vw, 52px);line-height:1;letter-spacing:-0.02em;color:var(--text);margin-bottom:14px}
-:where(.legacy) .tribute h2 em{font-style:italic;font-weight:500}
-:where(.legacy) .tribute .ids{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3);margin-bottom:26px}
-:where(.legacy) .tribute .ids .sep{color:var(--text-3);margin:0 6px}
-:where(.legacy) .tribute .story{font-family:var(--font);font-weight:300;font-size:clamp(15px, 3.6vw, 17px);line-height:1.55;color:var(--text-2);margin:0 auto;max-width:48ch}
-:where(.legacy) .tribute .story em{font-style:italic;color:var(--text)}
-:where(.legacy) .wallet-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:26px 22px 22px;margin:32px auto 18px;max-width:380px;text-align:center}
-:where(.legacy) .wallet-card .label{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:18px;display:flex;align-items:center;justify-content:center;gap:8px}
-:where(.legacy) .wallet-card .label::before,:where(.legacy) .wallet-card .label::after{content:"";flex:1;height:1px;background:var(--surface-2);max-width:50px}
-:where(.legacy) #qrcode{width:224px;height:224px;margin:0 auto 20px;background:var(--text);padding:12px;border-radius:10px;display:flex;align-items:center;justify-content:center;position:relative}
-:where(.legacy) #qrcode img,:where(.legacy) #qrcode canvas{display:block}
-:where(.legacy) .qr-logo{position:absolute;width:38px;height:38px;border-radius:50%;background:var(--button);display:flex;align-items:center;justify-content:center;border:3px solid var(--line-strong);font-family:var(--font);font-weight:600;color:var(--on-accent);font-size:19px;line-height:1}
-:where(.legacy) .wallet-card .address{font-family:var(--font);font-size:11px;letter-spacing:0.04em;color:var(--text);word-break:break-all;background:var(--bg);border:1px solid var(--line);padding:11px 12px;border-radius:6px;margin-bottom:12px;line-height:1.45;text-align:left}
-:where(.legacy) .wallet-card .copy-row{display:flex;gap:8px}
-:where(.legacy) .wallet-btn{flex:1;-webkit-appearance:none;appearance:none;background:transparent;border:1px solid var(--line);color:var(--text);font-family:var(--font);font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:10px 12px;border-radius:6px;cursor:pointer;transition:all 0.15s ease;text-decoration:none;display:flex;align-items:center;justify-content:center}
-:where(.legacy) .wallet-btn:hover{border-color:var(--mark);color:var(--accent)}
-:where(.legacy) .wallet-btn:active{transform:scale(0.98)}
-:where(.legacy) .wallet-btn.copied{border-color:var(--line-strong);color:var(--text-2)}
-:where(.legacy) .verify-pill{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3);margin:6px 0 28px}
-:where(.legacy) .verify-pill::before{content:"";width:6px;height:6px;border-radius:50%;background:rgb(var(--c-text) / .3)}
-:where(.legacy) .listen-cta{display:flex;justify-content:center;margin:0 auto 36px}
-:where(.legacy) .listen-cta a{display:inline-flex;align-items:center;gap:10px;padding:12px 22px;border:1px solid var(--line);border-radius:8px;color:var(--text);text-decoration:none;font-size:11px;letter-spacing:.1em;text-transform:uppercase;transition:all 0.2s ease}
-:where(.legacy) .listen-cta a:hover{border-color:var(--mark);color:var(--accent)}
-:where(.legacy) .listen-cta svg{width:14px;height:14px}
-:where(.legacy) .karen-quote{margin-top:24px;padding:26px 24px 0;border-top:1px solid var(--line);text-align:center;font-family:var(--font);font-style:italic;font-size:14px;color:var(--text-3);line-height:1.6}
-:where(.legacy) .karen-quote .attr{display:block;margin-top:8px;font-family:var(--font);font-style:normal;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3)}
-</style>
-{% endblock %}
+{% extends '_shell.html' %}
+{% import '_macros.html' as m with context %}
+{% block title %}Faye: is it a scam? | Protocol Pulse{% endblock %}
+{% block meta_description %}A free check for letters, messages and calls that might be a scam, and three rules that protect your money. Made in honor of Karen Faye.{% endblock %}
 {% block content %}
-<h1 class="sr-only">{{ self.title()|replace(" | Protocol Pulse", "")|replace(" - Protocol Pulse", "")|replace(" — Protocol Pulse", "") }}</h1>
-<div class="stage">
-  <header>
-    <div class="mark">faye<em>.</em></div>
-    <div><span class="dot"></span>live</div>
-  </header>
-  <section class="rules" aria-label="Safety rules — read first">
-    <div class="eyebrow">Read this first</div>
-    <h2>Three rules. Memorize them. They will save your money.</h2>
-    <ol>
-      <li><b>Anyone asking for your seed phrase, PIN, or wallet access is a <span class="scam-word">scammer</span>.</b> No exceptions. Ledger will never ask. Trezor will never ask. Your exchange will never ask. Real support never needs your keys.</li>
-      <li><b>Do not trust messages that come to you.</b> <b>Not letters in the mail.</b> Not email. Not phone calls. Not SMS. Not DMs. Not chat support. <b>Especially a <span class="scam-word">QR code in mail</span> you didn't request — this is exactly how Karen lost everything.</b> If they reached out first, assume it's fake until you verify it independently — by typing the company's URL yourself or calling the number on the back of your card.</li>
-      <li><b>"Urgent security problem with your account" is a <span class="scam-word">red flag</span>, every time.</b> Real companies don't pressure you. They don't threaten loss of access. They don't have 24-hour countdowns. If it feels rushed, walk away.</li>
+<header class="phead"><h1 class="ph1">When in doubt, Faye it out</h1><p class="lede">A free check for a letter, a message or a call that might be a scam. Made in honor of Karen Faye.</p>{% if check %}<p class="fy__jump"><a class="btn btn--primary btn--wide" href="#check">Check something now</a></p>{% endif %}</header>
+
+<div class="fy">
+  <section aria-labelledby="rules"><h2 class="fy__h" id="rules">Read this first</h2>
+    <p class="fy__s">Three rules. They can save your money.</p>
+    <ol class="fy__rules">
+      <li><b>Anyone who asks for your seed phrase, your PIN or access to your wallet is a scammer.</b> No exceptions. Ledger will never ask. Trezor will never ask. Your exchange will never ask. Real support never needs your keys.</li>
+      <li><b>Do not trust messages that come to you.</b> Not letters in the mail, not email, not calls, not texts, not chat support. Least of all a QR code in a letter you did not ask for: that is how Karen lost everything. If they came to you first, take it for a fake until you have checked it yourself. Type the company’s address into your browser, or call the number on the back of your card.</li>
+      <li><b>“Urgent security problem with your account” is a red flag, every time.</b> Scammers hurry you, because hurry stops you from thinking. If it feels rushed, walk away.</li>
     </ol>
   </section>
-  <div class="bridge" aria-hidden="true">
-    <span>Still not sure?</span>
-  </div>
-  <main>
-    <div class="orb-wrap">
-      <canvas id="orb" width="720" height="720" aria-hidden="true"></canvas>
+
+  <section class="fy__c" id="check" aria-labelledby="ask" data-faye data-mood="{{ 'idle' if check else 'off' }}">
+    <div class="orb" aria-hidden="true"></div>
+    <div role="status"><h2 class="fy__h" id="ask" data-title>{{ 'Not sure? Let me check it.' if check else 'I cannot check anything right now.' }}</h2>
+      <p class="fy__s" data-text>{{ 'Show me a photo or a screenshot, read it to me, or type it in.' if check else 'Please use the three rules. And before you click, sign or send anything, ask somebody you trust.' }}</p>
+      <ul class="fy__why" data-why hidden></ul></div>
+    {% if check %}
+    <div class="fy__ways" data-ways>
+      <button class="btn btn--ghost" type="button" data-way="photo"><i class="ic ic-image" aria-hidden="true"></i>Photo</button>
+      <button class="btn btn--ghost" type="button" data-way="voice"><i class="ic ic-microphone" aria-hidden="true"></i><span data-voice>Read it aloud</span></button>
+      <button class="btn btn--ghost" type="button" data-way="type" aria-expanded="false" aria-controls="fy-form"><i class="ic ic-edit" aria-hidden="true"></i>Type it in</button>
     </div>
-    <div class="status" id="status">
-      <div class="verdict" id="verdict">Not sure? Let me check it.</div>
-      <div class="sub" id="sub">Tap the camera or microphone. I'll cross-reference what you're seeing.</div>
-    </div>
-    <div class="transcript" id="transcript" aria-live="polite"></div>
-  </main>
-  <footer>
-    <div class="actions">
-      <button class="btn" id="btn-cam" aria-label="Capture image">
-        <svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="4"/></svg>
-      </button>
-      <button class="btn" id="btn-mic" aria-label="Record voice or audio">
-        <svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg>
-      </button>
-    </div>
-    <button class="reset" id="btn-reset">Check something else</button>
-    <div class="tagline">
-      When in doubt — <em>Faye it out.</em>
-      <span class="small">A free public tool, in her honor</span>
-    </div>
-    <section class="tribute" aria-label="In honor of Karen Faye">
-      <div class="eyebrow">In honor of</div>
-      <h2>Karen <em>Faye</em></h2>
-      <div class="ids">
-        <span>Nurse</span><span class="sep">·</span><span>Gold Star Widow</span><span class="sep">·</span><span>Honor Flight Guardian</span>
-      </div>
-      <p class="story">
-        Karen gave forty-nine years to nursing. She raised three children alone after Vietnam took her husband. She saved every dollar she could into Bitcoin — her future, her peace of mind, her retirement. <em>One phishing letter took it all.</em>
-      </p>
-    </section>
-    <div class="wallet-card">
-      <div class="label">Help Karen Rebuild</div>
-      <div id="qrcode"><div class="qr-logo">₿</div></div>
-      <div class="address" id="addr">{{ wallet }}</div>
-      <div class="copy-row">
-        <button class="wallet-btn" id="copyBtn" onclick="copyAddr()">Copy address</button>
-        <a class="wallet-btn" href="bitcoin:{{ wallet }}">Open wallet</a>
-      </div>
-    </div>
-    <div style="text-align:center"><span class="verify-pill">Verified on Karen's new hardware wallet</span></div>
-    <div class="listen-cta">
-      <a href="/cypherpunkd">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-        Hear Karen's Story
-      </a>
-    </div>
-    <div class="karen-quote">
-      "I hope this helps somebody and stops them from being scammed."
-      <span class="attr">— Karen Faye</span>
-    </div>
-  </footer>
+    <form class="fy__form" id="fy-form" data-form hidden><div class="field"><label for="fy-text">What does it say?</label><textarea id="fy-text" rows="5" maxlength="4000" required></textarea></div><button class="btn btn--primary btn--wide" type="submit">Check it</button></form>
+    <button class="btn btn--ghost" type="button" data-again hidden>Check something else</button>
+    <input type="file" accept="image/*" data-file hidden>
+    <p class="note">Never show or read me your own recovery words. What you send is read by an AI service, and it can be wrong.</p>
+    <noscript><p class="note">The check needs JavaScript. The three rules work without it.</p></noscript>
+    {% endif %}
+  </section>
 </div>
-<input type="file" id="file-cam" accept="image/*" capture="environment" />
-<div class="toast" id="toast"></div>
-<script>
-/* =========================================================
-   FAYE — minimalist scam-check UI
-   Backend endpoint (to wire): POST /api/faye/analyze
-   ========================================================= */
-const $verdict = document.getElementById('verdict');
-const $sub     = document.getElementById('sub');
-const $status  = document.getElementById('status');
-const $btnCam  = document.getElementById('btn-cam');
-const $btnMic  = document.getElementById('btn-mic');
-const $btnReset= document.getElementById('btn-reset');
-const $fileCam = document.getElementById('file-cam');
-const $toast   = document.getElementById('toast');
-let STATE = 'idle'; // idle | capturing | analyzing | scam | ok | warn | error
-let mediaRecorder = null;
-let audioChunks = [];
-function setState(next, opts={}){
-  STATE = next;
-  $status.classList.remove('state-scam','state-ok','state-warn');
-  if(next === 'scam') $status.classList.add('state-scam');
-  if(next === 'ok')   $status.classList.add('state-ok');
-  if(next === 'warn') $status.classList.add('state-warn');
-  const map = {
-    idle:      { v: "Not sure? Let me check it.", s: "Tap the camera or microphone. I'll cross-reference what you're seeing." },
-    capturing: { v: "Hold steady…",                     s: "Capturing what you're seeing." },
-    listening: { v: "Listening…",                        s: "Speak the message or play the call. Tap mic to stop." },
-    analyzing: { v: "Cross-checking…",                   s: "Still working." },
-    scam:      { v: opts.title || "Likely a scam.",      s: opts.reason || "Do not click. Do not sign. Do not send funds." },
-    ok:        { v: opts.title || "Looks legitimate.",   s: opts.reason || "No fraud patterns matched. Verify the source independently." },
-    warn:      { v: opts.title || "Inconclusive.",       s: opts.reason || "Not enough signal. When in doubt — walk away." },
-    error:     { v: "Service is warming up.",            s: "Try again in a moment." }
-  };
-  const m = map[next] || map.idle;
-  $verdict.textContent = m.v;
-  $sub.textContent = m.s;
-  $btnReset.classList.toggle('show', ['scam','ok','warn','error'].includes(next));
-  $btnCam.toggleAttribute('disabled', ['capturing','listening','analyzing'].includes(next));
-  $btnMic.toggleAttribute('disabled', ['capturing','listening','analyzing'].includes(next));
-}
-function toast(msg, ms=2400){
-  $toast.textContent = msg;
-  $toast.classList.add('show');
-  clearTimeout(toast._t);
-  toast._t = setTimeout(()=> $toast.classList.remove('show'), ms);
-}
-/* =========================================================
-   ORB — Canvas 2D, breathing / pulsing / locked verdict
-   ========================================================= */
-const canvas = document.getElementById('orb');
-const ctx = canvas.getContext('2d');
-const DPR = Math.min(2, window.devicePixelRatio || 1);
-function sizeCanvas(){
-  const r = canvas.getBoundingClientRect();
-  canvas.width  = r.width  * DPR;
-  canvas.height = r.height * DPR;
-}
-new ResizeObserver(sizeCanvas).observe(canvas);
-sizeCanvas();
-let t0 = performance.now();
-const PALETTES = {
-  idle:      { core:[255, 70, 70], aura:[204, 0, 0], outer:[136,0,0] },
-  capturing: { core:[255,120,80],  aura:[230, 40, 30], outer:[136,0,0] },
-  listening: { core:[255,120,80],  aura:[230, 40, 30], outer:[136,0,0] },
-  analyzing: { core:[255,180,80],  aura:[220, 80, 30], outer:[120,30,0] },
-  scam:      { core:[255, 30, 30], aura:[200, 0, 0],   outer:[80,0,0] },
-  ok:        { core:[230,235,225], aura:[155, 184, 155], outer:[40,60,40] },
-  warn:      { core:[230,200,140], aura:[201,166,107], outer:[60,40,10] },
-  error:     { core:[180,180,180], aura:[110,110,110], outer:[40,40,40] }
-};
-function lerp(a,b,t){ return a + (b-a)*t; }
-function lerpRGB(a,b,t){ return [lerp(a[0],b[0],t), lerp(a[1],b[1],t), lerp(a[2],b[2],t)]; }
-function rgba(c,a){ return `rgba(${c[0]|0},${c[1]|0},${c[2]|0},${a})`; }
-let palCur = { ...PALETTES.idle };
-let palTarget = { ...PALETTES.idle };
-function setPalette(name){
-  palTarget = PALETTES[name] || PALETTES.idle;
-}
-function draw(now){
-  const t = (now - t0) / 1000;
-  const W = canvas.width, H = canvas.height;
-  const cx = W/2, cy = H/2;
-  const R = Math.min(W,H)/2 * 0.86;
-  // ease palette toward target
-  const ease = 0.04;
-  palCur.core  = lerpRGB(palCur.core,  palTarget.core,  ease);
-  palCur.aura  = lerpRGB(palCur.aura,  palTarget.aura,  ease);
-  palCur.outer = lerpRGB(palCur.outer, palTarget.outer, ease);
-  ctx.clearRect(0,0,W,H);
-  // breathing amplitude by state
-  let amp = 0.04, speed = 1.0, swirl = 0;
-  if(STATE === 'idle')      { amp = 0.035; speed = 0.9; }
-  if(STATE === 'capturing' || STATE === 'listening'){ amp = 0.07; speed = 2.0; }
-  if(STATE === 'analyzing') { amp = 0.06;  speed = 2.6; swirl = 1; }
-  if(STATE === 'scam')      { amp = 0.09;  speed = 3.4; }
-  if(STATE === 'ok')        { amp = 0.025; speed = 0.7; }
-  if(STATE === 'warn')      { amp = 0.04;  speed = 1.4; }
-  const breathe = 1 + Math.sin(t*speed) * amp + Math.sin(t*speed*0.37)*amp*0.4;
-  const r = R * breathe;
-  // outer aura (very soft)
-  const g1 = ctx.createRadialGradient(cx,cy,r*0.4, cx,cy,r*1.6);
-  g1.addColorStop(0, rgba(palCur.aura, 0.32));
-  g1.addColorStop(0.5, rgba(palCur.outer, 0.10));
-  g1.addColorStop(1, rgba(palCur.outer, 0));
-  ctx.fillStyle = g1;
-  ctx.beginPath(); ctx.arc(cx,cy,r*1.6,0,Math.PI*2); ctx.fill();
-  // body
-  const g2 = ctx.createRadialGradient(cx - r*0.25, cy - r*0.25, r*0.05, cx, cy, r);
-  g2.addColorStop(0, rgba(palCur.core, 0.95));
-  g2.addColorStop(0.45, rgba(palCur.aura, 0.55));
-  g2.addColorStop(1, rgba(palCur.outer, 0.05));
-  ctx.fillStyle = g2;
-  ctx.beginPath(); ctx.arc(cx,cy,r,0,Math.PI*2); ctx.fill();
-  // analyzing swirl — orbiting highlight
-  if(swirl){
-    for(let i=0;i<3;i++){
-      const a = t*1.8 + i*(Math.PI*2/3);
-      const px = cx + Math.cos(a)*r*0.55;
-      const py = cy + Math.sin(a)*r*0.55;
-      const gs = ctx.createRadialGradient(px,py,0, px,py, r*0.45);
-      gs.addColorStop(0, rgba(palCur.core, 0.55));
-      gs.addColorStop(1, rgba(palCur.core, 0));
-      ctx.fillStyle = gs;
-      ctx.beginPath(); ctx.arc(px,py,r*0.45,0,Math.PI*2); ctx.fill();
-    }
-  }
-  // inner specular highlight
-  const g3 = ctx.createRadialGradient(cx - r*0.3, cy - r*0.35, 0, cx - r*0.3, cy - r*0.35, r*0.5);
-  g3.addColorStop(0, 'var(--text-3)');
-  g3.addColorStop(1, 'transparent');
-  ctx.fillStyle = g3;
-  ctx.beginPath(); ctx.arc(cx - r*0.3, cy - r*0.35, r*0.5, 0, Math.PI*2); ctx.fill();
-  // rim
-  ctx.lineWidth = Math.max(1, r * 0.004);
-  ctx.strokeStyle = rgba(palCur.aura, 0.35);
-  ctx.beginPath(); ctx.arc(cx,cy,r,0,Math.PI*2); ctx.stroke();
-  requestAnimationFrame(draw);
-}
-requestAnimationFrame(draw);
-/* =========================================================
-   CAMERA CAPTURE — uses native file input with capture=environment
-   Most reliable cross-device path. Falls back to gallery picker.
-   ========================================================= */
-$btnCam.addEventListener('click', ()=>{
-  if(STATE !== 'idle' && !['scam','ok','warn','error'].includes(STATE)) return;
-  $btnCam.classList.add('armed');
-  $fileCam.click();
-  setTimeout(()=> $btnCam.classList.remove('armed'), 600);
-});
-$fileCam.addEventListener('change', async (e)=>{
-  const f = e.target.files && e.target.files[0];
-  if(!f) return;
-  setState('capturing');
-  setPalette('capturing');
-  await new Promise(r=>setTimeout(r,500));
-  setState('analyzing');
-  setPalette('analyzing');
-  try{
-    const fd = new FormData();
-    fd.append('kind','image');
-    fd.append('file', f, f.name || 'capture.jpg');
-    const verdict = await analyze(fd);
-    applyVerdict(verdict);
-  }catch(err){
-    console.error(err);
-    setState('error');
-    setPalette('error');
-  }finally{
-    $fileCam.value = '';
-  }
-});
-/* =========================================================
-   MIC — Web Speech API with live transcript (Satomi pattern)
-   Falls back to MediaRecorder + audio upload if SR unavailable.
-   ========================================================= */
-const $transcript = document.getElementById('transcript');
-let speechRec = null;
-let isListening = false;
-let finalTranscript = '';
-let interimTranscript = '';
-function showTranscript(text, isInterim){
-  if(!$transcript) return;
-  if(!text){
-    $transcript.classList.remove('show');
-    $transcript.classList.remove('interim');
-    setTimeout(()=> { if(!$transcript.classList.contains('show')) $transcript.textContent = ''; }, 350);
-    return;
-  }
-  $transcript.textContent = text;
-  $transcript.classList.toggle('interim', !!isInterim);
-  $transcript.classList.add('show');
-}
-function _newSR(){
-  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if(!SR) return null;
-  const r = new SR();
-  r.continuous = false;       // single-shot — fires onend reliably on iOS
-  r.interimResults = true;    // LIVE transcript as user speaks
-  r.lang = 'en-US';
-  r.maxAlternatives = 1;
-  return r;
-}
-function startListening(){
-  speechRec = _newSR();
-  if(!speechRec){
-    // Fallback: old audio-blob path for browsers without SR
-    return startLegacyAudioRecord();
-  }
-  finalTranscript = '';
-  interimTranscript = '';
-  let submitted = false;
-  speechRec.onresult = (e) => {
-    let fin = '', interim = '';
-    for(let i = 0; i < e.results.length; i++){
-      if(e.results[i].isFinal) fin += e.results[i][0].transcript;
-      else                      interim += e.results[i][0].transcript;
-    }
-    // REPLACE final transcript with cumulative result (matches Satomi pattern).
-    // The results array is cumulative — appending would duplicate.
-    if(fin) finalTranscript = fin.trim();
-    interimTranscript = interim.trim();
-    const display = (finalTranscript || interimTranscript).trim();
-    showTranscript(display, !fin && !!interim);
-  };
-  speechRec.onend = () => {
-    isListening = false;
-    $btnMic.classList.remove('recording');
-    const text = (finalTranscript || interimTranscript || '').trim();
-    if(submitted) return;
-    submitted = true;
-    if(text){
-      showTranscript(text, false);
-      submitTranscript(text);
-    } else {
-      setState('idle');
-      setPalette('idle');
-      toast("Didn't catch that. Try again.");
-    }
-  };
-  speechRec.onerror = (e) => {
-    console.warn('faye SR error:', e.error);
-    isListening = false;
-    $btnMic.classList.remove('recording');
-    if(e.error === 'not-allowed' || e.error === 'service-not-allowed'){
-      toast('Microphone permission denied.');
-    } else if(e.error === 'no-speech'){
-      toast("Didn't hear anything. Try again.");
-    }
-    setState('idle');
-    setPalette('idle');
-  };
-  try{
-    speechRec.start();
-    isListening = true;
-    setState('listening');
-    setPalette('listening');
-    $btnMic.classList.add('recording');
-    showTranscript('Listening…', true);
-  }catch(err){
-    console.error(err);
-    toast('Microphone failed to start.');
-    setState('idle'); setPalette('idle');
-  }
-}
-function stopListening(){
-  if(!speechRec) return;
-  try{ speechRec.stop(); }catch(e){}
-  $btnMic.classList.remove('recording');
-}
-async function submitTranscript(text){
-  setState('analyzing');
-  setPalette('analyzing');
-  try{
-    const fd = new FormData();
-    fd.append('kind','text');
-    fd.append('transcript', text);
-    const verdict = await analyze(fd);
-    applyVerdict(verdict);
-  }catch(err){
-    console.error(err);
-    setState('error');
-    setPalette('error');
-  }
-}
-/* Legacy fallback for browsers without SpeechRecognition */
-async function startLegacyAudioRecord(){
-  try{
-    const stream = await navigator.mediaDevices.getUserMedia({ audio:true });
-    audioChunks = [];
-    const mime = MediaRecorder.isTypeSupported('audio/webm;codecs=opus') ? 'audio/webm;codecs=opus'
-               : MediaRecorder.isTypeSupported('audio/mp4') ? 'audio/mp4'
-               : '';
-    mediaRecorder = new MediaRecorder(stream, mime ? { mimeType: mime } : undefined);
-    mediaRecorder.ondataavailable = e => { if(e.data && e.data.size) audioChunks.push(e.data); };
-    mediaRecorder.onstop = onLegacyRecordingStop;
-    mediaRecorder.start();
-    setState('listening');
-    setPalette('listening');
-    $btnMic.classList.add('recording');
-    toast('Tap mic again to stop. Auto-stops in 8s.');
-    setTimeout(()=> { if(STATE === 'listening') stopLegacyRecording(); }, 8000);
-  }catch(err){
-    console.error(err);
-    toast('Microphone permission denied.');
-  }
-}
-function stopLegacyRecording(){
-  try{ mediaRecorder && mediaRecorder.state !== 'inactive' && mediaRecorder.stop(); }catch(e){}
-  if(mediaRecorder && mediaRecorder.stream) mediaRecorder.stream.getTracks().forEach(t=>t.stop());
-  $btnMic.classList.remove('recording');
-}
-async function onLegacyRecordingStop(){
-  setState('analyzing'); setPalette('analyzing');
-  try{
-    const blob = new Blob(audioChunks, { type: mediaRecorder.mimeType || 'audio/webm' });
-    const fd = new FormData();
-    fd.append('kind','audio');
-    fd.append('file', blob, 'capture.webm');
-    const verdict = await analyze(fd);
-    applyVerdict(verdict);
-  }catch(err){
-    console.error(err); setState('error'); setPalette('error');
-  }
-}
-$btnMic.addEventListener('click', ()=>{
-  if(isListening){ stopListening(); return; }
-  if(STATE !== 'idle' && !['scam','ok','warn','error'].includes(STATE)) return;
-  // Reset transcript visibility for a fresh session
-  showTranscript('');
-  startListening();
-});
-/* =========================================================
-   BACKEND CALL
-   ========================================================= */
-async function analyze(formData){
-  // Endpoint to be wired on Ultron: POST /api/faye/analyze
-  // Returns: { verdict: 'scam'|'ok'|'warn', title: string, reason: string }
-  const ctrl = new AbortController();
-  // Backend latency is 15–55s (Gemini variance). 60s gives meaningful headroom.
-  const timer = setTimeout(()=> ctrl.abort(), 60000);
-  // Progress: nudge the status copy every few seconds so user knows it's working
-  const progressTimer = setInterval(() => {
-    const cur = $sub.textContent || "";
-    if (cur.startsWith("Still working")) {
-      const dots = (cur.match(/\./g) || []).length;
-      $sub.textContent = "Still working" + ".".repeat((dots % 3) + 1);
-    }
-  }, 1500);
-  try{
-    const res = await fetch('/api/faye/analyze', {
-      method:'POST',
-      body: formData,
-      signal: ctrl.signal,
-      headers: { 'Accept':'application/json' }
-    });
-    clearTimeout(timer);
-    clearInterval(progressTimer);
-    if(!res.ok){
-      if(res.status === 404){
-        // backend not yet deployed — return a graceful inconclusive verdict
-        return { verdict:'warn', title:'Service is warming up.', reason:'Backend not yet live. Treat as inconclusive.' };
-      }
-      throw new Error('http '+res.status);
-    }
-    return await res.json();
-  }catch(err){
-    clearTimeout(timer);
-    clearInterval(progressTimer);
-    if(err.name === 'AbortError'){
-      return { verdict:'warn', title:'Took too long.', reason:'Backend slow. Treat as inconclusive — when in doubt, walk away.' };
-    }
-    throw err;
-  }
-}
-function applyVerdict(v){
-  const verdict = (v && v.verdict) || 'warn';
-  setPalette(verdict);
-  setState(verdict, { title: v.title, reason: v.reason });
-  // haptic for scam
-  if(verdict === 'scam' && navigator.vibrate){ navigator.vibrate([40,60,40,60,200]); }
-  else if(navigator.vibrate){ navigator.vibrate(20); }
-}
-/* RESET */
-$btnReset.addEventListener('click', ()=>{
-  setPalette('idle');
-  setState('idle');
-  showTranscript('');
-  finalTranscript = ''; interimTranscript = '';
-});
-/* prevent pull-to-refresh chaos on mobile */
-document.addEventListener('touchmove', e=>{ if(e.touches.length>1) e.preventDefault(); }, { passive:false });
-/* ─────────────────────────────────────────────────────────────────
-   KAREN DONATION WALLET — QR generation + copy-to-clipboard
-   ───────────────────────────────────────────────────────────────── */
-const KAREN_ADDR = "{{ wallet }}";
-(function initWallet(){
-  if(!KAREN_ADDR) return;
-  try{
-    new QRCode(document.getElementById("qrcode"), {
-      text: "bitcoin:" + KAREN_ADDR,
-      width: 196,
-      height: 196,
-      colorDark: "var(--text-2)",
-      colorLight: "var(--text)",
-      correctLevel: QRCode.CorrectLevel.H,
-    });
-  }catch(e){ console.warn("QR init failed", e); }
-})();
-function copyAddr(){
-  const btn = document.getElementById("copyBtn");
-  const restore = () => { btn.textContent = "Copy address"; btn.classList.remove("copied"); };
-  const ok = () => {
-    btn.textContent = "✓ Copied";
-    btn.classList.add("copied");
-    if(navigator.vibrate) navigator.vibrate(15);
-    clearTimeout(copyAddr._t);
-    copyAddr._t = setTimeout(restore, 2400);
-  };
-  if(navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(KAREN_ADDR).then(ok).catch(()=>{
-      const ta = document.createElement("textarea");
-      ta.value = KAREN_ADDR;
-      document.getElementById('main').appendChild(ta);
-      ta.select(); document.execCommand("copy");
-      document.body.removeChild(ta);
-      ok();
-    });
-  }else{
-    const ta = document.createElement("textarea");
-    ta.value = KAREN_ADDR;
-    document.getElementById('main').appendChild(ta);
-    ta.select(); document.execCommand("copy");
-    document.body.removeChild(ta);
-    ok();
-  }
-}
-</script>
+
+<section class="sec" aria-labelledby="karen">
+  {{ m.head('In honor of Karen Faye', 'karen') }}
+  <div class="fy fy--k">
+    <div class="prose prose--page">
+      <p>Karen was a nurse for 49 years, many of them on night shift on a cancer ward. She is a Gold Star widow and an Honor Flight guardian. Her husband, a Marine, died of Agent Orange poisoning years after Vietnam, and she raised their three children alone.</p>
+      <p>There was no pension, so she put aside what she could, little by little, in Bitcoin. In April 2026 a letter came in the mail. It had her name, her address and the kind of wallet she used, and it asked her to scan a code. <strong>That one letter took it all.</strong></p>
+      <blockquote>“I hope this helps somebody and stops them from being scammed.”</blockquote>
+    </div>
+    <div><div class="fy__v" data-video="J02Ie76vEeU" data-title="A Fake Ledger Letter Cost Her Everything: Karen Faye’s Bitcoin Story"><img src="https://i.ytimg.com/vi_webp/J02Ie76vEeU/sddefault.webp" alt="" width="640" height="480" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-img><button class="play" type="button" data-play aria-label="Play Karen’s story, 19 minutes">{{ m.icon('play') }}</button></div>
+    <p class="note">Hear Karen’s story, 19 minutes. Cypherpunk’d, June 6, 2026.</p></div>
+  </div>
+</section>
+
+{% if wallet %}<section class="sec" aria-labelledby="help">
+  {{ m.head('Help Karen rebuild', 'help') }}
+  <div class="fy__w">
+    <div class="fy__qr" data-qr="bitcoin:{{ wallet }}" data-alt="QR code of Karen’s Bitcoin address"></div>
+    <div><p>This is Karen’s own Bitcoin address, made on a new hardware wallet and verified on May 11, 2026. Every gift goes straight to Karen.</p>
+      <p class="fy__a mono">{{ wallet }}</p>
+      <p class="fy__b"><button class="btn btn--primary" type="button" data-copy="{{ wallet }}" data-said="Address copied.">Copy the address</button><a class="btn btn--ghost" href="bitcoin:{{ wallet }}">Open in a wallet</a></p></div>
+  </div>
+</section>{% endif %}
+
+<p class="note fy__src">Where the rules come from: <a href="https://www.ledger.com/phishing-campaigns-status" target="_blank" rel="noopener">Ledger on fake letters, calls and emails</a>. Karen’s story is told in her own words in the episode above.</p>
 {% endblock %}
+{% block head %}{{ icon_css('image microphone edit') }}<style>
+.fy{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start}
+.fy__h{font:600 clamp(24px,2.2vw,30px)/1.2 var(--display);letter-spacing:-.012em;font-feature-settings:'ss02','ss03'}
+.fy__s{font:400 18px/1.55 var(--font);color:var(--text-2);margin-top:8px}
+.fy__rules{counter-reset:r;margin-top:22px}
+.fy__rules li{counter-increment:r;position:relative;padding:20px 0 20px 56px;border-top:1px solid var(--line);font:400 18px/1.6 var(--font);color:var(--text-2)}
+.fy__rules li::before{content:counter(r);position:absolute;left:0;top:18px;font:600 38px/1 var(--display);color:var(--mark)}
+.fy__rules b{display:block;color:var(--text);font-weight:600;margin-bottom:6px}
+.fy__c{border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:52px clamp(20px,3vw,40px) 28px;text-align:center;position:sticky;top:84px}
+.fy__c .fy__s{max-width:36ch;margin-left:auto;margin-right:auto}
+.fy__c .note{margin:18px auto 0;max-width:44ch}
+/* The orb: Faye's face. Its colour is the answer; it breathes three times, then rests, and goes on breathing while it works. */
+.orb{--o:var(--c-mark);width:148px;aspect-ratio:1;margin:0 auto 48px;border-radius:50%;background:radial-gradient(circle at 36% 32%,rgb(var(--o)) 0,rgb(var(--o) / .78) 42%,rgb(var(--o) / .5) 100%);box-shadow:0 0 0 14px rgb(var(--o) / .16),0 0 0 32px rgb(var(--o) / .08);animation:breathe 4.5s ease-in-out 3}
+[data-mood=listening] .orb,[data-mood=looking] .orb{animation:breathe 2.4s ease-in-out infinite}
+[data-mood=ok] .orb{--o:var(--c-live)}[data-mood=scam] .orb{--o:var(--c-negative)}[data-mood=warn] .orb{--o:var(--c-caution)}[data-mood=off] .orb,[data-mood=error] .orb{--o:var(--c-sage);animation:none}
+@keyframes breathe{50%{transform:scale(1.06)}}
+.fy__ways{display:grid;gap:10px;margin-top:26px}
+.fy__c .btn{min-height:56px;font-size:17px;gap:12px}
+.fy__c .ic{font-size:21px;color:var(--accent)}
+.fy__form{margin-top:18px;text-align:left}.fy__form .btn{margin-top:12px}
+.fy__form textarea{font-size:18px}
+.fy__c>[data-again]{margin-top:24px}
+[data-mood=scam] [data-text],[data-mood=ok] [data-text],[data-mood=warn] [data-text]{color:var(--text);font-weight:600}
+.fy__why{margin:16px auto 0;max-width:42ch;font:400 16px/1.5 var(--font);color:var(--text-2)}
+.fy__why li+li{margin-top:6px}
+.fy--k .prose p{font-size:18px;max-width:62ch}
+.fy__v{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--surface-2)}
+.fy__v img{width:100%;height:100%;object-fit:cover}
+.fy__v .play{position:absolute;left:50%;top:50%;margin:-32px 0 0 -32px}
+.fy__w{display:grid;grid-template-columns:auto minmax(0,1fr);gap:32px;align-items:center;max-width:820px}
+.fy__w p{font:400 18px/1.55 var(--font);color:var(--text-2);max-width:52ch}
+.fy__qr{background:#fff;border-radius:12px;padding:14px;line-height:0;width:216px;aspect-ratio:1}
+.fy__qr svg{width:100%;height:auto}
+.fy__w .fy__a{color:var(--text);font:500 16px/1.6 var(--mono);overflow-wrap:anywhere;margin-top:14px}
+.fy__b{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.fy__src{margin-top:40px}
+.fy--k blockquote{margin:22px 0 0}
+@media(min-width:901px){.fy__jump{display:none}}
+@media(max-width:900px){.fy__jump{margin-top:18px}.fy{grid-template-columns:minmax(0,1fr);gap:32px}.fy__c{position:static;padding-top:46px}.fy__rules li{padding-left:46px;font-size:17px}}
+@media(max-width:560px){.fy__w{grid-template-columns:minmax(0,1fr);gap:20px}.fy__b .btn{flex:1}}
+</style><noscript><style>.fy__qr{display:none}</style></noscript>{% endblock %}
+{% block scripts %}<script src="{{ asset_url('vendor/qrcode-svg.min.js') }}" defer></script><script src="{{ asset_url('js/pp-code.js') }}" defer></script><script src="{{ asset_url('js/pp-faye.js') }}" defer></script>{% endblock %}

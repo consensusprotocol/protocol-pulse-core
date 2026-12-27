@@ -21,7 +21,7 @@ _SECTIONS = {
     'intel': ('terminal', 'signal-terminal', 'intelligence', 'intelligence-terminal', 'intelligence-v2', 'panopticon', 'charts', 'sentiment',
               'dossier', 'live', 'mining', 'mining-risk', 'nodes', 'whale-watcher', 'hud', 'scorecard', 'solo-slayers', 'briefing',
               'sarah-briefing', 'operator-costs', 'ai-tracker', 'disruption-tracker', 'kill-list'),
-    'media': ('media', 'media-hub', 'podcasts', 'podcast', 'bitcoin-music', 'bitcoin-artists', 'bitcoin-boomers', 'events', 'series'),
+    'media': ('media', 'media-hub', 'podcasts', 'podcast', 'bitcoin-music', 'bitcoin-artists', 'bitcoin-boomers', 'events', 'series', 'clips'),
     'books': ('books', 'sovereign-money'),
 }
 # The pages shown in the bar under the header on every page of a section.
@@ -29,7 +29,7 @@ _SUBNAV = {
     'intel': ('Intelligence', (('/terminal', 'Terminal'), ('/live', 'Live network'), ('/charts', 'Charts'), ('/mining', 'Mining'), ('/sentiment', 'Sentiment'),
                                ('/panopticon', 'Panopticon'), ('/dossier', 'Dossier'), ('/briefing', 'Briefings'))),
     'media': ('Media', (('/media', 'Media Hub'), ('/podcasts', 'Our Shows'), ('/bitcoin-music', 'Bitcoin Music'), ('/bitcoin-artists', 'Artists'),
-                        ('/bitcoin-boomers', 'Bitcoin Boomers'), ('/events', 'Events'))),
+                        ('/bitcoin-boomers', 'Bitcoin Boomers'), ('/clips', 'Short Clips'), ('/events', 'Events'))),
 }
 _BY_SEGMENT = {seg: name for name, segs in _SECTIONS.items() for seg in segs}
 

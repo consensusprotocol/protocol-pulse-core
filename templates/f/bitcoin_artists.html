@@ -1,243 +1,79 @@
-{% extends "_legacy.html" %}
-{% block icons %}{{ icon_css('bolt globe paper-plane spinner x-twitter') }}{% endblock %}
-{% block title %}Sovereign Creativity Hub — Bitcoin Artists & Creators | Protocol Pulse{% endblock %}
-{% block meta_description %}Discover Bitcoin's finest artists, makers, and creators. Visual art, digital art, physical goods, apparel, and content from the sovereign creativity movement.{% endblock %}
-{% block head %}
-<style>
-:where(.legacy) .hub-page{min-height:100vh;background:var(--bg);padding-top:100px;padding-bottom:80px}
-:where(.legacy) .hub-hero{text-align:center;padding:70px 20px 40px;max-width:900px;margin:0 auto;position:relative}
-:where(.legacy) .hub-hero::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:600px;height:600px;background:none;pointer-events:none;z-index:0}
-:where(.legacy) .hub-hero > *{position:relative;z-index:1}
-:where(.legacy) .hub-label{font-family:var(--font);font-size:0.7rem;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:20px;display:flex;align-items:center;justify-content:center;gap:10px}
-:where(.legacy) .hub-label::before,:where(.legacy) .hub-label::after{content:'';width:40px;height:1px;background:var(--button);opacity:0.4;color:var(--on-accent)}
-:where(.legacy) .hub-title{font-family:var(--font);font-size:clamp(2.5rem, 5vw, 4rem);font-weight:700;color:var(--text);margin-bottom:20px;line-height:1.05}
-:where(.legacy) .hub-title span{color:var(--text)}
-:where(.legacy) .hub-subtitle{font-family:var(--font);font-size:1.15rem;color:var(--text-2);max-width:600px;margin:0 auto;line-height:1.7}
-:where(.legacy) .filter-bar{display:flex;justify-content:center;gap:10px;padding:30px 20px 10px;flex-wrap:wrap;max-width:900px;margin:0 auto}
-:where(.legacy) .filter-btn{padding:10px 22px;background:transparent;border:1px solid var(--line);border-radius:100px;color:var(--text-3);font-family:var(--font);font-size:0.72rem;cursor:pointer;transition:all 0.3s ease;letter-spacing:0.5px;text-transform:uppercase}
-:where(.legacy) .filter-btn:hover{color:var(--accent);border-color:rgb(var(--c-mark) / .5);background:rgb(var(--c-mark) / .05)}
-:where(.legacy) .filter-btn.active{background:var(--button);color:var(--on-accent);border-color:var(--mark);font-weight:600}
-:where(.legacy) .grid-section{max-width:1400px;margin:0 auto;padding:40px 20px}
-:where(.legacy) .grid-header{display:flex;align-items:center;gap:12px;margin-bottom:30px}
-:where(.legacy) .grid-header-line{flex:1;height:1px;background:var(--surface-2)}
-:where(.legacy) .grid-header-text{font-family:var(--font);font-size:11px;color:var(--text-3);text-transform:uppercase;letter-spacing:.1em;white-space:nowrap}
-:where(.legacy) .artists-grid{display:grid;grid-template-columns:repeat(auto-fill, minmax(320px, 1fr));gap:20px}
-:where(.legacy) .artist-card{background:var(--bg);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:all 0.4s cubic-bezier(0.4, 0, 0.2, 1);backdrop-filter:blur(20px)}
-:where(.legacy) .artist-card:hover{transform:translateY(-6px);border-color:rgb(var(--c-mark) / .5);box-shadow:none}
-:where(.legacy) .artist-card.hidden{display:none}
-:where(.legacy) .artist-img-wrap{position:relative;width:100%;height:200px;overflow:hidden;background:var(--surface)}
-:where(.legacy) .artist-img-wrap img{width:100%;height:100%;object-fit:cover;object-position:center top;transition:transform 0.4s ease}
-:where(.legacy) .artist-card:hover .artist-img-wrap img{transform:scale(1.06)}
-:where(.legacy) .artist-cat-badge{position:absolute;bottom:10px;left:12px;padding:3px 10px;border-radius:20px;font-family:var(--font);font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-2)}
-:where(.legacy) .artist-body{padding:20px 24px 24px}
-:where(.legacy) .artist-meta{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
-:where(.legacy) .artist-category{font-family:var(--font);font-size:11px;text-transform:uppercase;letter-spacing:.1em;padding:4px 10px;border-radius:100px;font-weight:600}
-:where(.legacy) .artist-category.visual{background:rgb(var(--c-mark) / .14);color:var(--accent)}
-:where(.legacy) .artist-category.digital{background:rgb(var(--c-sage) / .15);color:var(--text-2)}
-:where(.legacy) .artist-category.physical{background:rgb(var(--c-live) / .14);color:var(--live-text)}
-:where(.legacy) .artist-category.apparel{background:rgb(var(--c-mark) / .14);color:var(--negative)}
-:where(.legacy) .artist-category.content{background:rgb(var(--c-sage) / .15);color:var(--text-2)}
-:where(.legacy) .artist-handle{font-family:var(--font);font-size:0.72rem;color:var(--text-3)}
-:where(.legacy) .artist-name{font-family:var(--font);font-size:1.35rem;font-weight:700;color:var(--text);margin-bottom:8px}
-:where(.legacy) .artist-desc{font-family:var(--font);font-size:0.92rem;color:var(--text-2);line-height:1.6;margin-bottom:18px;min-height:44px}
-:where(.legacy) .artist-links{display:flex;gap:8px;flex-wrap:wrap}
-:where(.legacy) .artist-link{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;background:var(--surface);border:1px solid var(--line);border-radius:8px;color:var(--text-2);font-family:var(--font);font-size:11px;text-decoration:none;transition:all 0.25s ease}
-:where(.legacy) .artist-link i{flex-shrink:0;width:auto !important;height:auto !important;font-size:0.8rem;line-height:1}
-:where(.legacy) .artist-link:hover{background:var(--button);color:var(--on-accent);border-color:var(--mark)}
-:where(.legacy) .artist-link.zap-btn{background:rgb(var(--c-mark) / .08);border-color:var(--line);color:var(--accent)}
-:where(.legacy) .artist-link.zap-btn:hover{background:var(--button);color:var(--on-accent)}
-:where(.legacy) .submit-section{max-width:700px;margin:60px auto;padding:0 20px}
-:where(.legacy) .submit-card{background:var(--bg);border:1px solid var(--line);border-radius:24px;padding:50px 40px}
-:where(.legacy) .submit-header{text-align:center;margin-bottom:35px}
-:where(.legacy) .submit-title{font-family:var(--font);font-size:1.8rem;color:var(--text);margin-bottom:10px}
-:where(.legacy) .submit-desc{font-family:var(--font);font-size:1rem;color:var(--text-3)}
-:where(.legacy) .submit-form{display:flex;flex-direction:column;gap:16px}
-:where(.legacy) .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-:where(.legacy) .form-group{display:flex;flex-direction:column;gap:6px}
-:where(.legacy) .form-group.full{grid-column:1 / -1}
-:where(.legacy) .form-label{font-family:var(--font);font-size:11px;color:var(--text-3);text-transform:uppercase;letter-spacing:.1em}
-:where(.legacy) .form-input,:where(.legacy) .form-select,:where(.legacy) .form-textarea{padding:12px 16px;background:var(--surface);border:1px solid var(--line);border-radius:10px;color:var(--text);font-family:var(--font);font-size:0.9rem;transition:all 0.3s ease;outline:none}
-:where(.legacy) .form-input:focus,:where(.legacy) .form-select:focus,:where(.legacy) .form-textarea:focus{border-color:var(--mark);box-shadow:none}
-:where(.legacy) .form-select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23666' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
-:where(.legacy) .form-select option{background:var(--surface);color:var(--text)}
-:where(.legacy) .form-textarea{resize:vertical;min-height:80px}
-:where(.legacy) .submit-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 32px;background:var(--button);color:var(--on-accent);font-family:var(--font);font-size:0.85rem;font-weight:600;border:none;border-radius:12px;cursor:pointer;transition:all 0.3s ease;margin-top:8px}
-:where(.legacy) .submit-btn:hover{transform:translateY(-2px);box-shadow:none}
-:where(.legacy) .submit-btn:disabled{opacity:0.5;cursor:not-allowed;transform:none;box-shadow:none}
-:where(.legacy) .submit-status{text-align:center;font-family:var(--font);font-size:0.8rem;margin-top:12px;min-height:24px}
-:where(.legacy) .submit-status.success{color:var(--live-text)}
-:where(.legacy) .submit-status.error{color:var(--negative)}
-@media (max-width: 768px){:where(.legacy) .form-row{grid-template-columns:1fr}:where(.legacy) .artists-grid{grid-template-columns:1fr}:where(.legacy) .submit-card{padding:30px 24px}:where(.legacy) .filter-bar{gap:6px}:where(.legacy) .filter-btn{padding:8px 16px;font-size:11px}}
-</style>
-{% endblock %}
+{% extends '_shell.html' %}
+{% import '_macros.html' as m with context %}
+{% block title %}Bitcoin artists | Protocol Pulse{% endblock %}
+{% block meta_description %}Painters, sculptors, printers and makers who take Bitcoin as their subject, with videos of their work and links to their own pages.{% endblock %}
+{% macro still(id, title) %}<button class="vc__p" type="button" data-watch="{{ id }}" data-title="{{ title }}" aria-label="Play video: {{ title }}"><img src="https://i.ytimg.com/vi_webp/{{ id }}/sddefault.webp" srcset="https://i.ytimg.com/vi_webp/{{ id }}/sddefault.webp 640w, https://i.ytimg.com/vi_webp/{{ id }}/maxresdefault.webp 1280w" sizes="(max-width:760px) 92vw, 600px" alt="" width="640" height="360" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-img><span class="vc__i">{{ m.icon('play', 'svg-i--f') }}</span></button>{% endmacro %}
+{% macro people(list) %}<ul class="dir">{% for mark, name, what, href in list %}<li><a href="{{ href }}" target="_blank" rel="noopener"><span class="dir__m" aria-hidden="true">{{ mark }}</span><span><b>{{ name }}</b>{{ what }}</span></a></li>{% endfor %}</ul>{% endmacro %}
 {% block content %}
-<div class="hub-page">
-    <div class="hub-hero">
-        <div class="hub-label">Protocol Pulse</div>
-        <h1 class="hub-title">Sovereign <span>Creativity Hub</span></h1>
-        <p class="hub-subtitle">Bitcoin's artists, makers, and creators. Discover sovereign art, support creators directly, and explore the growing culture of freedom through craft.</p>
-    </div>
-    <div class="filter-bar">
-        <button class="filter-btn active" data-cat="all">All</button>
-        <button class="filter-btn" data-cat="visual">Visual Art</button>
-        <button class="filter-btn" data-cat="digital">Digital Art</button>
-        <button class="filter-btn" data-cat="physical">Physical Goods</button>
-        <button class="filter-btn" data-cat="apparel">Apparel</button>
-        <button class="filter-btn" data-cat="content">Content & Comics</button>
-    </div>
-    <div class="spotlight-section">
-        <div class="spotlight-label">Featured Artist</div>
-        <div class="spotlight-card">
-            <div <div class="spotlight-visual" style="overflow:hidden;padding:0"><img id="spotlightImg" src="https://unavatar.io/twitter/SusanVanV1" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block" onerror="this.style.background='#1a1a1a'"></div>
-            <div class="spotlight-info">
-                <div class="spotlight-badge">{{ featured.category if featured else 'Visual Art' }} &middot; Weekly Spotlight</div>
-                <h2 class="spotlight-name">{{ featured.name if featured else 'Essence of Bitcoin' }}</h2>
-                <div class="spotlight-handle">{{ featured.handle if featured else '@SusanVanV1' }}</div>
-                <p class="spotlight-desc">{{ featured.description if featured else 'Breathtaking visual art capturing the philosophical essence of Bitcoin \u2014 sovereignty, freedom, and sound money.' }}</p>
-                <div class="spotlight-actions">
-                    {% if featured and featured.website %}
-                    <a href="{{ featured.website }}" target="_blank" class="spotlight-link primary"><i class="ic ic-globe" aria-hidden="true"></i> Visit</a>
-                    {% else %}
-                    <a href="https://essenceofbitcoin.com" target="_blank" class="spotlight-link primary"><i class="ic ic-globe" aria-hidden="true"></i> Visit</a>
-                    {% endif %}
-                    {% if featured and featured.twitter %}
-                    <a href="{{ featured.twitter }}" target="_blank" class="spotlight-link secondary"><i class="ic ic-x-twitter" aria-hidden="true"></i> Follow</a>
-                    {% else %}
-                    <a href="https://x.com/SusanVanV1" target="_blank" class="spotlight-link secondary"><i class="ic ic-x-twitter" aria-hidden="true"></i> Follow</a>
-                    {% endif %}
-                    <a href="#" class="spotlight-link zap" title="Support on Nostr"><i class="ic ic-bolt" aria-hidden="true"></i> Zap</a>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="grid-section">
-        <div class="grid-header">
-            <span class="grid-header-line"></span>
-            <span class="grid-header-text">All Creators</span>
-            <span class="grid-header-line"></span>
-        </div>
-        <div class="artists-grid">
-            <div class="artist-card" data-cat="visual"><div class="artist-img-wrap"><img src="https://unavatar.io/twitter/pascalboyart" alt="Pascal Boyart" loading="lazy" onerror="this.style.background='#1a1a1a'"><div class="artist-cat-badge" style="background:var(--button)">Visual Art</div></div><div class="artist-body"><div class="artist-meta"><span class="artist-handle">@pascalboyart</span></div><h3 class="artist-name">Pascal Boyart</h3><p class="artist-desc">Pioneering street artist who hid Bitcoin QR codes in Paris murals since 2013.</p><div class="artist-links"><a href="https://pboy.fr" target="_blank" class="artist-link"><i class="ic ic-globe" aria-hidden="true"></i> Website</a><a href="https://x.com/pascalboyart" target="_blank" class="artist-link"><i class="ic ic-x-twitter" aria-hidden="true"></i> X</a><a href="#" class="artist-link zap-btn" title="Zap"><i class="ic ic-bolt" aria-hidden="true"></i> Zap</a></div></div></div>
-            <div class="artist-card" data-cat="visual"><div class="artist-img-wrap"><img src="https://unavatar.io/twitter/cryptograffiti" alt="Cryptograffiti" loading="lazy" onerror="this.style.background='#1a1a1a'"><div class="artist-cat-badge" style="background:var(--button)">Visual Art</div></div><div class="artist-body"><div class="artist-meta"><span class="artist-handle">@cryptograffiti</span></div><h3 class="artist-name">Cryptograffiti</h3><p class="artist-desc">Early Bitcoin street artist since 2013. Billboards, puzzles, sovereign money iconography.</p><div class="artist-links"><a href="https://cryptograffiti.com" target="_blank" class="artist-link"><i class="ic ic-globe" aria-hidden="true"></i> Website</a><a href="https://x.com/cryptograffiti" target="_blank" class="artist-link"><i class="ic ic-x-twitter" aria-hidden="true"></i> X</a><a href="#" class="artist-link zap-btn" title="Zap"><i class="ic ic-bolt" aria-hidden="true"></i> Zap</a></div></div></div>
-            <div class="artist-card" data-cat="physical"><div class="artist-img-wrap"><img src="https://unavatar.io/twitter/transparentartist" alt="Transparent Artist" loading="lazy" onerror="this.style.background='#1a1a1a'"><div class="artist-cat-badge" style="background:var(--live)">Physical Goods</div></div><div class="artist-body"><div class="artist-meta"><span class="artist-handle">@transparentartist</span></div><h3 class="artist-name">Transparent Artist</h3><p class="artist-desc">Banksy-inspired Bitcoin prints by Josh Leidolf. Artwork sent to space on SpaceX.</p><div class="artist-links"><a href="https://x.com/transparentartist" target="_blank" class="artist-link"><i class="ic ic-x-twitter" aria-hidden="true"></i> X</a><a href="#" class="artist-link zap-btn" title="Zap"><i class="ic ic-bolt" aria-hidden="true"></i> Zap</a></div></div></div>
-            <div class="artist-card" data-cat="digital"><div class="artist-img-wrap"><img src="https://unavatar.io/twitter/CypherpunkNow" alt="CypherpunkNow" loading="lazy" onerror="this.style.background='#1a1a1a'"><div class="artist-cat-badge" style="background:var(--data-line)">Digital Art</div></div><div class="artist-body"><div class="artist-meta"><span class="artist-handle">@CypherpunkNow</span></div><h3 class="artist-name">CypherpunkNow</h3><p class="artist-desc">Ink, digital pixels, vintage engravings fused with cypherpunk themes.</p><div class="artist-links"><a href="https://x.com/CypherpunkNow" target="_blank" class="artist-link"><i class="ic ic-x-twitter" aria-hidden="true"></i> X</a><a href="#" class="artist-link zap-btn" title="Zap"><i class="ic ic-bolt" aria-hidden="true"></i> Zap</a></div></div></div>
-            <div class="artist-card" data-cat="visual"><div class="artist-img-wrap"><img src="https://unavatar.io/twitter/mx12art" alt="mx12art" loading="lazy" onerror="this.style.background='#1a1a1a'"><div class="artist-cat-badge" style="background:var(--button)">Visual Art</div></div><div class="artist-body"><div class="artist-meta"><span class="artist-handle">@mx12art</span></div><h3 class="artist-name">mx12art</h3><p class="artist-desc">Detailed Bitcoin paintings, halving-themed series, live sketching on Nostr.</p><div class="artist-links"><a href="https://x.com/mx12art" target="_blank" class="artist-link"><i class="ic ic-x-twitter" aria-hidden="true"></i> X</a><a href="#" class="artist-link zap-btn" title="Zap"><i class="ic ic-bolt" aria-hidden="true"></i> Zap</a></div></div></div>
-            <div class="artist-card" data-cat="visual"><div class="artist-img-wrap"><img src="https://unavatar.io/twitter/GarethEckley" alt="Gareth Eckley" loading="lazy" onerror="this.style.background='#1a1a1a'"><div class="artist-cat-badge" style="background:var(--button)">Visual Art</div></div><div class="artist-body"><div class="artist-meta"><span class="artist-handle">@GarethEckley</span></div><h3 class="artist-name">Gareth Eckley</h3><p class="artist-desc">Bitcoin illustrator exhibited at major Bitcoin conferences worldwide.</p><div class="artist-links"><a href="https://x.com/GarethEckley" target="_blank" class="artist-link"><i class="ic ic-x-twitter" aria-hidden="true"></i> X</a><a href="#" class="artist-link zap-btn" title="Zap"><i class="ic ic-bolt" aria-hidden="true"></i> Zap</a></div></div></div>
-            <div class="artist-card" data-cat="visual"><div class="artist-img-wrap"><img src="https://unavatar.io/twitter/MadexArt" alt="Madex" loading="lazy" onerror="this.style.background='#1a1a1a'"><div class="artist-cat-badge" style="background:var(--button)">Visual Art</div></div><div class="artist-body"><div class="artist-meta"><span class="artist-handle">@MadexArt</span></div><h3 class="artist-name">Madex</h3><p class="artist-desc">Creative Director at Bull Bitcoin. High craftsmanship meets deep Bitcoin culture.</p><div class="artist-links"><a href="https://x.com/MadexArt" target="_blank" class="artist-link"><i class="ic ic-x-twitter" aria-hidden="true"></i> X</a><a href="#" class="artist-link zap-btn" title="Zap"><i class="ic ic-bolt" aria-hidden="true"></i> Zap</a></div></div></div>
-            <div class="artist-card" data-cat="visual"><div class="artist-img-wrap"><img src="https://unavatar.io/twitter/AsanohaGold" alt="Asanoha Gold" loading="lazy" onerror="this.style.background='#1a1a1a'"><div class="artist-cat-badge" style="background:var(--button)">Visual Art</div></div><div class="artist-body"><div class="artist-meta"><span class="artist-handle">@AsanohaGold</span></div><h3 class="artist-name">Asanoha Gold</h3><p class="artist-desc">Featured in Bitcoin Art Magazine. Japanese geometry meets Bitcoin philosophy.</p><div class="artist-links"><a href="https://x.com/AsanohaGold" target="_blank" class="artist-link"><i class="ic ic-x-twitter" aria-hidden="true"></i> X</a><a href="#" class="artist-link zap-btn" title="Zap"><i class="ic ic-bolt" aria-hidden="true"></i> Zap</a></div></div></div>
-            <div class="artist-card" data-cat="digital"><div class="artist-img-wrap"><img src="https://unavatar.io/twitter/Pepenardo" alt="X-Nardo (Pepenardo)" loading="lazy" onerror="this.style.background='#1a1a1a'"><div class="artist-cat-badge" style="background:var(--data-line)">Digital Art</div></div><div class="artist-body"><div class="artist-meta"><span class="artist-handle">@Pepenardo</span></div><h3 class="artist-name">X-Nardo (Pepenardo)</h3><p class="artist-desc">Old master painting fused with internet memetics and Bitcoin iconography.</p><div class="artist-links"><a href="https://x.com/Pepenardo" target="_blank" class="artist-link"><i class="ic ic-x-twitter" aria-hidden="true"></i> X</a><a href="#" class="artist-link zap-btn" title="Zap"><i class="ic ic-bolt" aria-hidden="true"></i> Zap</a></div></div></div>
-            <div class="artist-card" data-cat="apparel"><div class="artist-img-wrap"><img src="https://unavatar.io/twitter/SeaIsMedicineX" alt="Sea is Medicine" loading="lazy" onerror="this.style.background='#1a1a1a'"><div class="artist-cat-badge" style="background:var(--button)">Apparel</div></div><div class="artist-body"><div class="artist-meta"><span class="artist-handle">@SeaIsMedicineX</span></div><h3 class="artist-name">Sea is Medicine</h3><p class="artist-desc">Wearable sovereignty art by Naomi. Bitcoin-aligned fashion.</p><div class="artist-links"><a href="https://x.com/SeaIsMedicineX" target="_blank" class="artist-link"><i class="ic ic-x-twitter" aria-hidden="true"></i> X</a><a href="#" class="artist-link zap-btn" title="Zap"><i class="ic ic-bolt" aria-hidden="true"></i> Zap</a></div></div></div>
-            <div class="artist-card" data-cat="visual"><div class="artist-img-wrap"><img src="https://unavatar.io/twitter/FloMontoya_art" alt="Flo Montoya" loading="lazy" onerror="this.style.background='#1a1a1a'"><div class="artist-cat-badge" style="background:var(--button)">Visual Art</div></div><div class="artist-body"><div class="artist-meta"><span class="artist-handle">@FloMontoya_art</span></div><h3 class="artist-name">Flo Montoya</h3><p class="artist-desc">Protest-signage and revolutionary Bitcoin iconography in the streets.</p><div class="artist-links"><a href="https://x.com/FloMontoya_art" target="_blank" class="artist-link"><i class="ic ic-x-twitter" aria-hidden="true"></i> X</a><a href="#" class="artist-link zap-btn" title="Zap"><i class="ic ic-bolt" aria-hidden="true"></i> Zap</a></div></div></div>
-            <div class="artist-card" data-cat="visual"><div class="artist-img-wrap"><img src="https://unavatar.io/twitter/Modeotec" alt="Modeotec" loading="lazy" onerror="this.style.background='#1a1a1a'"><div class="artist-cat-badge" style="background:var(--button)">Visual Art</div></div><div class="artist-body"><div class="artist-meta"><span class="artist-handle">@Modeotec</span></div><h3 class="artist-name">Modeotec</h3><p class="artist-desc">Bitcoin artist with strong Nostr presence capturing financial sovereignty.</p><div class="artist-links"><a href="https://x.com/Modeotec" target="_blank" class="artist-link"><i class="ic ic-x-twitter" aria-hidden="true"></i> X</a><a href="#" class="artist-link zap-btn" title="Zap"><i class="ic ic-bolt" aria-hidden="true"></i> Zap</a></div></div></div>
-            <div class="artist-card" data-cat="visual"><div class="artist-img-wrap"><img src="https://unavatar.io/twitter/YonatVaks" alt="Yonat Vaks" loading="lazy" onerror="this.style.background='#1a1a1a'"><div class="artist-cat-badge" style="background:var(--button)">Visual Art</div></div><div class="artist-body"><div class="artist-meta"><span class="artist-handle">@YonatVaks</span></div><h3 class="artist-name">Yonat Vaks</h3><p class="artist-desc">Bitcoin art in major international exhibitions. Gallery credibility in Bitcoin.</p><div class="artist-links"><a href="https://x.com/YonatVaks" target="_blank" class="artist-link"><i class="ic ic-x-twitter" aria-hidden="true"></i> X</a><a href="#" class="artist-link zap-btn" title="Zap"><i class="ic ic-bolt" aria-hidden="true"></i> Zap</a></div></div></div>
-            <div class="artist-card" data-cat="physical"><div class="artist-img-wrap"><img src="https://unavatar.io/twitter/BrentSerialista" alt="Brent the Serialist" loading="lazy" onerror="this.style.background='#1a1a1a'"><div class="artist-cat-badge" style="background:var(--live)">Physical Goods</div></div><div class="artist-body"><div class="artist-meta"><span class="artist-handle">@BrentSerialista</span></div><h3 class="artist-name">Brent the Serialist</h3><p class="artist-desc">One-of-a-kind Bitcoin paintings. No editions. True physical scarcity.</p><div class="artist-links"><a href="https://x.com/BrentSerialista" target="_blank" class="artist-link"><i class="ic ic-x-twitter" aria-hidden="true"></i> X</a><a href="#" class="artist-link zap-btn" title="Zap"><i class="ic ic-bolt" aria-hidden="true"></i> Zap</a></div></div></div>
-            <div class="artist-card" data-cat="visual"><div class="artist-img-wrap"><img src="https://unavatar.io/twitter/HitomiMatsui_art" alt="Hitomi Matsui" loading="lazy" onerror="this.style.background='#1a1a1a'"><div class="artist-cat-badge" style="background:var(--button)">Visual Art</div></div><div class="artist-body"><div class="artist-meta"><span class="artist-handle">@HitomiMatsui_art</span></div><h3 class="artist-name">Hitomi Matsui</h3><p class="artist-desc">Featured at Bitcoin 2025 gallery. Japanese aesthetic meets Bitcoin themes.</p><div class="artist-links"><a href="https://x.com/HitomiMatsui_art" target="_blank" class="artist-link"><i class="ic ic-x-twitter" aria-hidden="true"></i> X</a><a href="#" class="artist-link zap-btn" title="Zap"><i class="ic ic-bolt" aria-hidden="true"></i> Zap</a></div></div></div>
-            <div class="artist-card" data-cat="visual"><div class="artist-img-wrap"><img src="https://unavatar.io/twitter/AnikMalcolm" alt="Anik Malcolm" loading="lazy" onerror="this.style.background='#1a1a1a'"><div class="artist-cat-badge" style="background:var(--button)">Visual Art</div></div><div class="artist-body"><div class="artist-meta"><span class="artist-handle">@AnikMalcolm</span></div><h3 class="artist-name">Anik Malcolm</h3><p class="artist-desc">Bitcoin-themed paintings and prints for the sovereign individual.</p><div class="artist-links"><a href="https://x.com/AnikMalcolm" target="_blank" class="artist-link"><i class="ic ic-x-twitter" aria-hidden="true"></i> X</a><a href="#" class="artist-link zap-btn" title="Zap"><i class="ic ic-bolt" aria-hidden="true"></i> Zap</a></div></div></div>
-            <div class="artist-card" data-cat="content"><div class="artist-img-wrap"><img src="https://unavatar.io/twitter/BitcoinArtMag" alt="Bitcoin Art Magazine" loading="lazy" onerror="this.style.background='#1a1a1a'"><div class="artist-cat-badge" style="background:var(--data-line)">Content</div></div><div class="artist-body"><div class="artist-meta"><span class="artist-handle">@BitcoinArtMag</span></div><h3 class="artist-name">Bitcoin Art Magazine</h3><p class="artist-desc">The world's first Bitcoin art publication.</p><div class="artist-links"><a href="https://bitcoinartmagazine.com" target="_blank" class="artist-link"><i class="ic ic-globe" aria-hidden="true"></i> Website</a><a href="https://x.com/BitcoinArtMag" target="_blank" class="artist-link"><i class="ic ic-x-twitter" aria-hidden="true"></i> X</a><a href="#" class="artist-link zap-btn" title="Zap"><i class="ic ic-bolt" aria-hidden="true"></i> Zap</a></div></div></div>
-            <div class="artist-card" data-cat="content"><div class="artist-img-wrap"><img src="https://unavatar.io/twitter/BitcoinComics" alt="Bitcoin Comics" loading="lazy" onerror="this.style.background='#1a1a1a'"><div class="artist-cat-badge" style="background:var(--data-line)">Content</div></div><div class="artist-body"><div class="artist-meta"><span class="artist-handle">@BitcoinComics</span></div><h3 class="artist-name">Bitcoin Comics</h3><p class="artist-desc">Original Bitcoin comics. Orange-pilling one panel at a time.</p><div class="artist-links"><a href="https://x.com/BitcoinComics" target="_blank" class="artist-link"><i class="ic ic-x-twitter" aria-hidden="true"></i> X</a><a href="#" class="artist-link zap-btn" title="Zap"><i class="ic ic-bolt" aria-hidden="true"></i> Zap</a></div></div></div>
-            <div class="artist-card" data-cat="content"><div class="artist-img-wrap"><img src="https://unavatar.io/twitter/BitcoinMemeHub" alt="Bitcoin Meme Hub" loading="lazy" onerror="this.style.background='#1a1a1a'"><div class="artist-cat-badge" style="background:var(--data-line)">Content</div></div><div class="artist-body"><div class="artist-meta"><span class="artist-handle">@BitcoinMemeHub</span></div><h3 class="artist-name">Bitcoin Meme Hub</h3><p class="artist-desc">High-quality Bitcoin memes. The most effective orange-pill delivery system.</p><div class="artist-links"><a href="https://x.com/BitcoinMemeHub" target="_blank" class="artist-link"><i class="ic ic-x-twitter" aria-hidden="true"></i> X</a><a href="#" class="artist-link zap-btn" title="Zap"><i class="ic ic-bolt" aria-hidden="true"></i> Zap</a></div></div></div>
-            <div class="artist-card" data-cat="content"><div class="artist-img-wrap"><img src="https://unavatar.io/twitter/21ideas_org" alt="21ideas" loading="lazy" onerror="this.style.background='#1a1a1a'"><div class="artist-cat-badge" style="background:var(--data-line)">Content</div></div><div class="artist-body"><div class="artist-meta"><span class="artist-handle">@21ideas_org</span></div><h3 class="artist-name">21ideas</h3><p class="artist-desc">Bitcoin education with exceptional artistic design.</p><div class="artist-links"><a href="https://21ideas.org" target="_blank" class="artist-link"><i class="ic ic-globe" aria-hidden="true"></i> Website</a><a href="https://x.com/21ideas_org" target="_blank" class="artist-link"><i class="ic ic-x-twitter" aria-hidden="true"></i> X</a><a href="#" class="artist-link zap-btn" title="Zap"><i class="ic ic-bolt" aria-hidden="true"></i> Zap</a></div></div></div>
-            <div class="artist-card" data-cat="visual"><div class="artist-img-wrap"><img src="https://unavatar.io/twitter/rafael_xmr" alt="Rafael xmr" loading="lazy" onerror="this.style.background='#1a1a1a'"><div class="artist-cat-badge" style="background:var(--button)">Visual Art</div></div><div class="artist-body"><div class="artist-meta"><span class="artist-handle">@rafael_xmr</span></div><h3 class="artist-name">Rafael xmr</h3><p class="artist-desc">Bitcoin art bridging Spanish and English communities.</p><div class="artist-links"><a href="https://x.com/rafael_xmr" target="_blank" class="artist-link"><i class="ic ic-x-twitter" aria-hidden="true"></i> X</a><a href="#" class="artist-link zap-btn" title="Zap"><i class="ic ic-bolt" aria-hidden="true"></i> Zap</a></div></div></div>
-            <div class="artist-card" data-cat="digital"><div class="artist-img-wrap"><img src="https://unavatar.io/twitter/FractalEncrypt" alt="FractalEncrypt" loading="lazy" onerror="this.style.background='#1a1a1a'"><div class="artist-cat-badge" style="background:var(--data-line)">Digital Art</div></div><div class="artist-body"><div class="artist-meta"><span class="artist-handle">@FractalEncrypt</span></div><h3 class="artist-name">FractalEncrypt</h3><p class="artist-desc">Generative algorithmic Bitcoin art. Sovereignty in mathematical form.</p><div class="artist-links"><a href="https://x.com/FractalEncrypt" target="_blank" class="artist-link"><i class="ic ic-x-twitter" aria-hidden="true"></i> X</a><a href="#" class="artist-link zap-btn" title="Zap"><i class="ic ic-bolt" aria-hidden="true"></i> Zap</a></div></div></div>
-            <div class="artist-card" data-cat="physical"><div class="artist-img-wrap"><img src="https://unavatar.io/twitter/Coinkite" alt="Coinkite" loading="lazy" onerror="this.style.background='#1a1a1a'"><div class="artist-cat-badge" style="background:var(--live)">Physical Goods</div></div><div class="artist-body"><div class="artist-meta"><span class="artist-handle">@Coinkite</span></div><h3 class="artist-name">Coinkite</h3><p class="artist-desc">Hardware wallets where function meets art. COLDCARD: self-custody gold standard.</p><div class="artist-links"><a href="https://coinkite.com" target="_blank" class="artist-link"><i class="ic ic-globe" aria-hidden="true"></i> Website</a><a href="https://x.com/Coinkite" target="_blank" class="artist-link"><i class="ic ic-x-twitter" aria-hidden="true"></i> X</a><a href="#" class="artist-link zap-btn" title="Zap"><i class="ic ic-bolt" aria-hidden="true"></i> Zap</a></div></div></div>
-            <div class="artist-card" data-cat="apparel"><div class="artist-img-wrap"><img src="https://unavatar.io/twitter/OrangePillApp" alt="Orange Pill App" loading="lazy" onerror="this.style.background='#1a1a1a'"><div class="artist-cat-badge" style="background:var(--button)">Apparel</div></div><div class="artist-body"><div class="artist-meta"><span class="artist-handle">@OrangePillApp</span></div><h3 class="artist-name">Orange Pill App</h3><p class="artist-desc">Premium Bitcoin apparel. Wear your conviction.</p><div class="artist-links"><a href="https://x.com/OrangePillApp" target="_blank" class="artist-link"><i class="ic ic-x-twitter" aria-hidden="true"></i> X</a><a href="#" class="artist-link zap-btn" title="Zap"><i class="ic ic-bolt" aria-hidden="true"></i> Zap</a></div></div></div>
-            <div class="artist-card" data-cat="apparel"><div class="artist-img-wrap"><img src="https://unavatar.io/twitter/BitcoinMagazine" alt="Bitcoin Magazine Store" loading="lazy" onerror="this.style.background='#1a1a1a'"><div class="artist-cat-badge" style="background:var(--button)">Apparel</div></div><div class="artist-body"><div class="artist-meta"><span class="artist-handle">@BitcoinMagazine</span></div><h3 class="artist-name">Bitcoin Magazine Store</h3><p class="artist-desc">Official Bitcoin Magazine merch. Conference exclusives and classics.</p><div class="artist-links"><a href="https://store.bitcoinmagazine.com" target="_blank" class="artist-link"><i class="ic ic-globe" aria-hidden="true"></i> Website</a><a href="https://x.com/BitcoinMagazine" target="_blank" class="artist-link"><i class="ic ic-x-twitter" aria-hidden="true"></i> X</a><a href="#" class="artist-link zap-btn" title="Zap"><i class="ic ic-bolt" aria-hidden="true"></i> Zap</a></div></div></div>
-    <div class="submit-section">
-        <div class="submit-card">
-            <div class="submit-header">
-                <h3 class="submit-title">Submit Your Work</h3>
-                <p class="submit-desc">Are you a Bitcoin creator? Get featured in the Sovereign Creativity Hub.</p>
-            </div>
-            <form class="submit-form" id="artist-submit-form">
-                <div class="form-row">
-                    <div class="form-group">
-                        <label class="form-label">Name / Handle</label>
-                        <input type="text" class="form-input" name="name" placeholder="Your artist name" required>
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label">Category</label>
-                        <select class="form-select" name="category" required>
-                            <option value="">Select...</option>
-                            <option value="visual">Visual Art</option>
-                            <option value="digital">Digital Art</option>
-                            <option value="physical">Physical Goods</option>
-                            <option value="apparel">Apparel</option>
-                            <option value="content">Content & Comics</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="form-row">
-                    <div class="form-group">
-                        <label class="form-label">Website</label>
-                        <input type="url" class="form-input" name="website" placeholder="https://your-site.com">
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label">Nostr npub</label>
-                        <input type="text" class="form-input" name="nostr_npub" placeholder="npub1...">
-                    </div>
-                </div>
-                <div class="form-group full">
-                    <label class="form-label">Description</label>
-                    <textarea class="form-textarea" name="description" placeholder="Tell us about your work..." required></textarea>
-                </div>
-                <div class="form-group full">
-                    <label class="form-label">Sample Work URL</label>
-                    <input type="url" class="form-input" name="sample_url" placeholder="Link to your portfolio or sample piece">
-                </div>
-                <button type="submit" class="submit-btn"><i class="ic ic-paper-plane" aria-hidden="true"></i> Submit for Review</button>
-                <div class="submit-status" id="submit-status"></div>
-            </form>
-        </div>
-    </div>
-</div>
-<script>
-/* ─── Category Filter ─── */
-document.querySelectorAll('.filter-btn').forEach(btn => {
-    btn.addEventListener('click', function() {
-        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-        this.classList.add('active');
-        const cat = this.dataset.cat;
-        document.querySelectorAll('.artist-card').forEach(card => {
-            if (cat === 'all' || card.dataset.cat === cat) {
-                card.classList.remove('hidden');
-            } else {
-                card.classList.add('hidden');
-            }
-        });
-    });
-});
-/* ─── Submit Form ─── */
-document.getElementById('artist-submit-form').addEventListener('submit', async function(e) {
-    e.preventDefault();
-    const btn = this.querySelector('.submit-btn');
-    const status = document.getElementById('submit-status');
-    btn.disabled = true;
-    btn.innerHTML = '<i class="ic ic-spinner ic-spin" aria-hidden="true"></i> Submitting...';
-    status.textContent = '';
-    status.className = 'submit-status';
-    const data = {};
-    new FormData(this).forEach((v, k) => { data[k] = v; });
-    try {
-        const res = await fetch('/api/artists/submit', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(data)
-        });
-        const result = await res.json();
-        if (res.ok) {
-            status.textContent = 'Submission received! We\'ll review your work soon.';
-            status.className = 'submit-status success';
-            this.reset();
-        } else {
-            status.textContent = result.error || 'Something went wrong. Try again.';
-            status.className = 'submit-status error';
-        }
-    } catch (err) {
-        status.textContent = 'Network error. Please try again.';
-        status.className = 'submit-status error';
-    }
-    btn.disabled = false;
-    btn.innerHTML = '<i class="ic ic-paper-plane" aria-hidden="true"></i> Submit for Review';
-});
-</script>
+<header class="phead"><h1 class="ph1">Bitcoin artists</h1><p class="lede">Painters, sculptors, printers and makers who take Bitcoin as their subject, with links to their own pages.</p></header>
+
+<section class="sec sec--0" aria-labelledby="see">
+  {{ m.head('See the work', 'see') }}
+  <div class="bm">{% for id, title, by, about in [
+    ('QzTtqGH_SgI', 'The Bitcoin Full Node Sculpture', 'FractalEncrypt', 'Engraved rings around a coin. One of them reads “block height 170”, the block with the first Bitcoin payment.'),
+    ('JmbBsZhfOy0', 'United Nodes of Bitcoin', 'cryptograffiti', 'A dollar note turned into a Bitcoin note, seen through a phone.'),
+    ('2tHiPZXlEh4', 'Bitcoin Art, Genesis Edition', 'Timechain Art Magazine', 'A look at the magazine’s book of Bitcoin art.'),
+    ('Uq8f4HcZYQg', 'The Whole Entire Universe', 'Anik Malcolm, interviewed by Bitcoin For The Arts', 'An artist who trained in London and lives in Italy talks about his work.')] %}<article class="vc">{{ still(id, title ~ ', ' ~ by) }}<h3><a href="https://www.youtube.com/watch?v={{ id }}" target="_blank" rel="noopener">{{ title }}</a></h3><p class="bm__b">{{ by }}</p><p>{{ about }}</p></article>{% endfor %}</div>
+</section>
+
+<section class="sec" aria-labelledby="paint">
+  {{ m.head('Painting, print and mixed media', 'paint') }}
+  {{ people([
+    ('PB', 'Pascal Boyart', 'Murals, paintings and prints. Paris.', 'https://www.pboy-art.com'),
+    ('AM', 'Anik Malcolm', 'Detailed multimedia works. Italy.', 'https://anikmalcolm.com'),
+    ('YV', 'Yonat Vaks', 'Paintings and sculptures between archaeology and technology. Spain.', 'https://www.yonatvaks.com'),
+    ('GB', 'George Bodine', 'Oil paintings of landscapes, cities and people. On the panel of The Bitcoin Boomers.', 'https://georgebodineart.com'),
+    ('mx', 'mx12Art', 'Paintings, trading cards and wearable art. Kempten, Germany.', 'https://mx12.art'),
+    ('Pe', 'Pepenardo', 'Oil paintings that borrow from internet culture.', 'https://timechainartmagazine.com/artist/pepenardo/'),
+    ('CN', 'CypherpunkNow', 'Hand-pulled screenprints. Prague.', 'https://www.cypherpunknow.com'),
+    ('FM', 'Flo Montoya', 'Drawings, screenprints and metal engravings. Chile.', 'https://ungovernable.store'),
+    ('HM', 'Hitomi Matsui', 'Paintings, miniatures and felt work around a travelling cat named NekoSan.', 'https://hitomimatsui.com')]) }}
+</section>
+
+<section class="sec" aria-labelledby="objects">
+  {{ m.head('Sculpture and objects', 'objects') }}
+  {{ people([
+    ('FE', 'FractalEncrypt', 'Sculptures of a Bitcoin full node, built from engraved rings.', 'https://timechainartmagazine.com/artist/fractalencrypt/'),
+    ('cg', 'cryptograffiti', 'Works made from banknotes, bank material and old mining hardware.', 'https://cryptograffiti.com'),
+    ('T$', 'TRAN$PARENT', 'Art made with money. Miami.', 'https://www.transparentartist.com'),
+    ('Mo', 'Modeotec', 'Pictures built from recycled circuit boards.', 'https://timechainartmagazine.com/artist/modeotec/'),
+    ('GE', 'Gareth Eckley', 'Carved gemstones and jewellery.', 'https://garetheckley.com'),
+    ('Br', 'Brekkie von Bitcoin', 'Sculptures carved from stone by hand. Los Angeles.', 'https://www.vonbitcoin.com'),
+    ('As', 'Asanoha', 'Hand-painted, laser-engraved wood. Founder of Bitcoin Art Magazine.', 'https://sovereignremnant.com'),
+    ('Eb', 'Essence of Bitcoin', 'Wall art burnt into wood with 12,000 volts. It glows in the dark.', 'https://essenceofbitcoin.com'),
+    ('MX', 'MADEX', 'A design house for fine art, objects and regalia.', 'https://madex.art')]) }}
+</section>
+
+<section class="sec" aria-labelledby="use">
+  {{ m.head('To wear, to read and to use', 'use') }}
+  {{ people([
+    ('SM', 'Sea is Medicine', 'Collages, and the beachwear of BTC Aloha.', 'https://btcaloha.shop'),
+    ('TA', 'Timechain Art Magazine', 'A magazine about Bitcoin art, with a shop.', 'https://timechainartmagazine.com'),
+    ('BC', 'Bitcoin Comics', 'Comics about Bitcoin and financial freedom.', 'https://www.bitcoincomics.com'),
+    ('21', '21ideas', 'Bitcoin education in Russian and English.', 'https://21ideas.org'),
+    ('BM', 'Bitcoin Magazine Store', 'Magazines, books and clothes.', 'https://store.bitcoinmagazine.com'),
+    ('Ck', 'Coinkite', 'Makers of COLDCARD, OPENDIME and BLOCKCLOCK. Canada.', 'https://coinkite.com')]) }}
+</section>
+
+<section class="sec cols2" aria-labelledby="you">
+  <div class="aside"><h2 id="you">Do you belong on this list?</h2><p>Tell us who you are and where we can see your work.</p><p class="bm__a"><a class="btn btn--primary" href="/contact">Write to us</a></p></div>
+  <aside class="aside"><h2>More to discover</h2><ul class="links"><li><a href="https://timechainartmagazine.com/artist-directory/" target="_blank" rel="noopener"><span>A directory of more than 80 Bitcoin artists</span>{{ m.icon('ext', 'svg-i--s') }}</a></li><li><a href="https://www.bitcoinforthearts.org" target="_blank" rel="noopener"><span>Bitcoin For The Arts, small grants for artists</span>{{ m.icon('ext', 'svg-i--s') }}</a></li></ul></aside>
+</section>
+<p class="note">Descriptions follow the artists’ own pages and the directory of Timechain Art Magazine, read on Dec 27, 2026. We earn nothing from these links.</p>
 {% endblock %}
+{% block head %}<style>
+.bm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 24px}
+.bm .vc__i{left:50%;top:50%;bottom:auto;width:64px;height:64px;margin:-32px 0 0 -32px}.bm .vc__i svg{width:26px;height:26px}
+.bm h3{font:600 21px/1.25 var(--display)}
+.bm p{font:400 15.5px/1.5 var(--font);color:var(--text-2);margin-top:4px}.bm .bm__b{font-weight:600;color:var(--text)}
+.bm__a{margin-top:18px}
+.dir{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px}
+.dir a{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;align-items:start;padding:18px 0;height:100%;border-top:1px solid var(--line);font:400 14.5px/1.5 var(--font);color:var(--text-2)}
+.dir li:nth-child(-n+3) a{border-top:0;padding-top:4px}
+.dir b{display:block;font:600 17px/1.3 var(--display);color:var(--text);margin-bottom:3px}
+.dir__m{display:flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:10px;background:var(--surface-2);font:600 20px/1 var(--display);color:var(--accent)}
+.dir a:hover b{text-decoration:underline;text-decoration-color:var(--mark);text-underline-offset:4px}.dir a:hover .dir__m{background:var(--hover)}
+@media(max-width:1080px){.dir{grid-template-columns:repeat(2,minmax(0,1fr))}.dir li:nth-child(3) a{border-top:1px solid var(--line);padding-top:18px}}
+@media(max-width:760px){.bm{grid-template-columns:minmax(0,1fr);gap:30px}.dir{grid-template-columns:minmax(0,1fr)}.dir a{font-size:15.5px}.dir li:nth-child(2) a{border-top:1px solid var(--line);padding-top:18px}}
+</style>{% endblock %}
+{% block scripts %}<script src="{{ asset_url('js/pp-player.js') }}" defer></script>{% endblock %}

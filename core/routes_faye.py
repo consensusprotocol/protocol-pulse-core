@@ -32,6 +32,8 @@ from typing import Optional
 
 from flask import Blueprint, jsonify, render_template, request
 
+import features
+
 log = logging.getLogger(__name__)
 faye_bp = Blueprint("faye", __name__)
 
@@ -84,6 +86,7 @@ def _anthropic_available() -> bool:
 
 @faye_bp.route("/faye", methods=["GET"])
 @faye_bp.route("/faye/", methods=["GET"])
+@features.design('culture.faye')
 def faye_page():
     """Serve the Faye landing page — scam-check tool + Karen donation."""
     import json as _json
