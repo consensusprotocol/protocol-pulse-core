@@ -1,0 +1,52 @@
+{% extends "_legacy.html" %}
+{% block icons %}{{ icon_css('arrow-left check') }}{% endblock %}
+{% block title %}Order Complete - Protocol Pulse{% endblock %}
+{% block head %}
+<style>
+:where(.legacy) .success-page{min-height:80vh;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:100px 20px}
+:where(.legacy) .success-card{background:var(--bg);border:1px solid rgb(var(--c-mark) / .5);border-radius:16px;padding:60px;max-width:600px;text-align:center;backdrop-filter:blur(20px)}
+:where(.legacy) .success-icon{width:100px;height:100px;background:var(--live);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 30px;color:var(--on-accent)}
+:where(.legacy) .success-icon i{font-size:50px;color:var(--text)}
+:where(.legacy) .success-title{font-family:var(--font);font-size:2rem;font-weight:700;color:var(--text);margin-bottom:15px}
+:where(.legacy) .success-message{color:var(--text-2);font-size:1.1rem;margin-bottom:30px;line-height:1.6}
+:where(.legacy) .order-details{background:var(--surface);border-radius:12px;padding:25px;margin-bottom:30px;text-align:left}
+:where(.legacy) .detail-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+:where(.legacy) .detail-row:last-child{border-bottom:none}
+:where(.legacy) .detail-label{font-family:var(--font);color:var(--text-3);font-size:0.85rem;text-transform:uppercase}
+:where(.legacy) .detail-value{font-family:var(--mono);color:var(--text);font-weight:600}
+:where(.legacy) .back-btn{display:inline-flex;align-items:center;gap:10px;background:rgb(var(--c-mark) / .14);border:1px solid var(--mark);border-radius:12px;padding:15px 30px;color:var(--text);text-decoration:none;font-family:var(--font);font-size:0.9rem;transition:all 0.3s ease}
+:where(.legacy) .back-btn:hover{background:var(--button);color:var(--on-accent)}
+</style>
+{% endblock %}
+{% block content %}
+<div class="success-page">
+    <div class="success-card">
+        <div class="success-icon">
+            <i class="ic ic-check" aria-hidden="true"></i>
+        </div>
+        <h1 class="success-title">Order Confirmed!</h1>
+        <p class="success-message">
+            Thank you for supporting Protocol Pulse. Your order has been received and is being processed. 
+            You'll receive a confirmation email with tracking information once your order ships.
+        </p>
+        <div class="order-details">
+            <div class="detail-row">
+                <span class="detail-label">Status</span>
+                <span class="detail-value" style="color:var(--live-text)">Processing</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Fulfillment</span>
+                <span class="detail-value">Print-on-Demand</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Estimated Delivery</span>
+                <span class="detail-value">5-12 Business Days</span>
+            </div>
+        </div>
+        <a href="/" class="back-btn">
+            <i class="ic ic-arrow-left" aria-hidden="true"></i>
+            Back to Protocol Pulse
+        </a>
+    </div>
+</div>
+{% endblock %}

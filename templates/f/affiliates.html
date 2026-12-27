@@ -1,0 +1,518 @@
+{% extends "_legacy.html" %}
+{% block icons %}{{ icon_css('arrow-left arrow-right bolt cash-register chart-line chart-network cloud code feather-alt globe handshake key life-ring lock lock-open microchip network-wired plug qrcode server shield-alt store users water') }}{% endblock %}
+{% block title %}Sovereignty Stack — Tools That Make You Free | Protocol Pulse{% endblock %}
+{% block meta_description %}Curated Bitcoin tools for sovereignty — self-custody, accumulation, insurance, and merchant infrastructure. No sales pitches, just tools that make you free.{% endblock %}
+{% block head %}
+<style>
+@keyframes fadeUp{from {opacity:0;transform:translateY(20px)} to {opacity:1;transform:translateY(0)}}
+:where(.legacy) .aff-page{max-width:1100px;margin:0 auto;padding:40px 20px 100px}
+:where(.legacy) .aff-back{display:inline-flex;align-items:center;gap:8px;color:var(--text-3);text-decoration:none;font-size:13px;font-family:var(--font);letter-spacing:0.5px;margin-bottom:60px;transition:color 0.2s}
+:where(.legacy) .aff-back:hover{color:var(--text)}
+:where(.legacy) .aff-hero{text-align:center;margin-bottom:80px;animation:fadeUp 0.6s ease}
+:where(.legacy) .aff-hero-label{font-family:var(--font);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:20px}
+:where(.legacy) .aff-hero h1{font-family:var(--font);font-size:clamp(36px, 6vw, 64px);font-weight:400;color:var(--text);letter-spacing:-1px;line-height:1.1;margin-bottom:24px}
+:where(.legacy) .aff-hero-sub{font-family:var(--font);font-size:16px;color:var(--text-3);max-width:560px;margin:0 auto;line-height:1.7}
+:where(.legacy) .aff-philosophy{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:40px;margin-bottom:80px;animation:fadeUp 0.6s ease 0.1s both}
+:where(.legacy) .aff-philosophy-label{font-family:var(--font);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:16px}
+:where(.legacy) .aff-philosophy p{font-family:var(--font);font-size:15px;color:var(--text);line-height:1.8;margin-bottom:16px}
+:where(.legacy) .aff-philosophy p:last-child{margin-bottom:0}
+:where(.legacy) .aff-philosophy strong{color:var(--text);font-weight:600}
+:where(.legacy) .aff-disclosure{margin-top:24px;padding-top:20px;border-top:1px solid var(--line);font-family:var(--font);font-size:11px;color:var(--text-3);letter-spacing:0.5px;line-height:1.6}
+:where(.legacy) .aff-section{margin-bottom:80px;animation:fadeUp 0.6s ease 0.2s both}
+:where(.legacy) .aff-sec-label{font-family:var(--font);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3);margin-bottom:14px}
+:where(.legacy) .aff-sec-title{font-family:var(--font);font-size:clamp(24px, 3.5vw, 34px);font-weight:400;color:var(--text);margin-bottom:12px;letter-spacing:-0.5px}
+:where(.legacy) .aff-sec-desc{font-size:14px;color:var(--text-3);line-height:1.6;max-width:600px;margin-bottom:40px}
+:where(.legacy) .aff-grid{display:grid;grid-template-columns:repeat(auto-fill, minmax(320px, 1fr));gap:20px}
+:where(.legacy) .aff-card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:28px;transition:all 0.3s;display:flex;flex-direction:column}
+:where(.legacy) .aff-card:hover{border-color:var(--line);transform:translateY(-3px);box-shadow:var(--shadow)}
+:where(.legacy) .aff-card-head{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+:where(.legacy) .aff-card-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+:where(.legacy) .aff-card-name{font-family:var(--font);font-size:17px;font-weight:600;color:var(--text)}
+:where(.legacy) .aff-card-tag{font-family:var(--font);font-size:11px;color:var(--text-3);letter-spacing:0.5px;margin-top:2px}
+:where(.legacy) .aff-card-body{font-family:var(--font);font-size:14px;color:var(--text);line-height:1.7;margin-bottom:20px;flex:1}
+:where(.legacy) .aff-card-detail{font-family:var(--font);font-size:11px;color:var(--text-3);padding:10px 14px;background:var(--surface);border-radius:8px;border:1px solid var(--line);margin-bottom:20px;line-height:1.5}
+:where(.legacy) .aff-card-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
+:where(.legacy) .aff-tag{font-family:var(--font);font-size:11px;letter-spacing:0.5px;padding:4px 10px;border-radius:20px;border:1px solid var(--line);color:var(--text-3);text-transform:uppercase}
+:where(.legacy) .aff-card-cta{display:inline-flex;align-items:center;gap:8px;font-family:var(--font);font-size:11px;letter-spacing:1px;text-transform:uppercase;text-decoration:none;padding:10px 20px;border-radius:8px;transition:all 0.2s;align-self:flex-start}
+:where(.legacy) .aff-card-cta i{font-size:11px;transition:transform 0.2s}
+:where(.legacy) .aff-card-cta:hover i{transform:translateX(3px)}
+:where(.legacy) .meanwhile-bg{position:absolute;inset:0;background:var(--surface);z-index:0}
+:where(.legacy) .meanwhile-bg::before{content:'';position:absolute;top:-50%;right:-20%;width:600px;height:600px;background:none;pointer-events:none}
+:where(.legacy) .meanwhile-bg::after{content:'';position:absolute;bottom:-30%;left:-10%;width:400px;height:400px;background:none;pointer-events:none}
+:where(.legacy) .meanwhile-inner{position:relative;z-index:1;border:1px solid var(--line);border-radius:20px;display:grid;grid-template-columns:1fr 1fr;min-height:480px}
+:where(.legacy) .meanwhile-left{padding:50px;display:flex;flex-direction:column;justify-content:center;border-right:1px solid var(--line)}
+:where(.legacy) .meanwhile-label{font-family:var(--font);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-2);margin-bottom:24px;display:flex;align-items:center;gap:10px}
+:where(.legacy) .meanwhile-label::before{content:'';width:20px;height:1px;background:var(--data-line);color:var(--on-accent)}
+:where(.legacy) .meanwhile-title{font-family:var(--font);font-size:clamp(28px, 4vw, 42px);font-weight:400;color:var(--text);line-height:1.15;letter-spacing:-0.5px;margin-bottom:24px}
+:where(.legacy) .meanwhile-sub{font-family:var(--font);font-size:15px;color:var(--text-3);line-height:1.8;margin-bottom:32px}
+:where(.legacy) .meanwhile-quote{font-family:var(--font);font-size:18px;color:var(--text);font-style:italic;line-height:1.6;padding-left:20px;border-left:2px solid var(--line-strong);margin-bottom:40px}
+:where(.legacy) .meanwhile-cta{display:inline-flex;align-items:center;gap:10px;font-family:var(--font);font-size:12px;letter-spacing:1.5px;text-transform:uppercase;text-decoration:none;color:var(--text);background:rgb(var(--c-sage) / .12);border:1px solid var(--line);padding:14px 28px;border-radius:10px;transition:all 0.3s;align-self:flex-start}
+:where(.legacy) .meanwhile-cta:hover{background:rgb(var(--c-sage) / .16);border-color:var(--line-strong);transform:translateY(-2px);box-shadow:none;color:var(--text)}
+:where(.legacy) .meanwhile-cta i{font-size:11px;transition:transform 0.2s}
+:where(.legacy) .meanwhile-cta:hover i{transform:translateX(4px)}
+:where(.legacy) .meanwhile-right{padding:50px;display:flex;flex-direction:column;justify-content:center;gap:24px}
+:where(.legacy) .mw-stat{padding:20px 24px;background:var(--surface);border:1px solid var(--line);border-radius:12px;transition:border-color 0.2s}
+:where(.legacy) .mw-stat:hover{border-color:var(--line)}
+:where(.legacy) .mw-stat-label{font-family:var(--font);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-2);margin-bottom:8px}
+:where(.legacy) .mw-stat-val{font-family:var(--font);font-size:15px;color:var(--text);line-height:1.6}
+:where(.legacy) .mw-stat-val strong{color:var(--text);font-weight:600}
+:where(.legacy) .aff-card--gold .aff-card-icon{background:rgb(var(--c-mark) / .1);color:var(--accent)}
+:where(.legacy) .aff-card--gold .aff-card-cta{background:rgb(var(--c-mark) / .1);color:var(--accent);border:1px solid var(--line)}
+:where(.legacy) .aff-card--gold .aff-card-cta:hover{background:rgb(var(--c-mark) / .2);border-color:rgb(var(--c-mark) / .5)}
+:where(.legacy) .aff-card--green .aff-card-icon{background:rgb(var(--c-live) / .1);color:var(--live-text)}
+:where(.legacy) .aff-card--green .aff-card-cta{background:rgb(var(--c-live) / .1);color:var(--live-text);border:1px solid var(--line)}
+:where(.legacy) .aff-card--green .aff-card-cta:hover{background:rgb(var(--c-live) / .2);border-color:rgb(var(--c-live) / .5)}
+:where(.legacy) .aff-card--red .aff-card-icon{background:rgb(var(--c-mark) / .12);color:var(--accent)}
+:where(.legacy) .aff-card--red .aff-card-cta{background:rgb(var(--c-mark) / .12);color:var(--accent);border:1px solid var(--line)}
+:where(.legacy) .aff-card--red .aff-card-cta:hover{background:rgb(var(--c-mark) / .2);border-color:rgb(var(--c-mark) / .5)}
+:where(.legacy) .aff-card--purple .aff-card-icon{background:rgb(var(--c-sage) / .1);color:var(--text-2)}
+:where(.legacy) .aff-card--purple .aff-card-cta{background:rgb(var(--c-sage) / .1);color:var(--text-2);border:1px solid var(--line)}
+:where(.legacy) .aff-card--purple .aff-card-cta:hover{background:rgb(var(--c-sage) / .16);border-color:var(--line-strong)}
+:where(.legacy) .aff-card--blue .aff-card-icon{background:rgb(var(--c-sage) / .1);color:var(--text-2)}
+:where(.legacy) .aff-card--blue .aff-card-cta{background:rgb(var(--c-sage) / .1);color:var(--text-2);border:1px solid var(--line)}
+:where(.legacy) .aff-card--blue .aff-card-cta:hover{background:rgb(var(--c-sage) / .16);border-color:var(--line-strong)}
+:where(.legacy) .aff-card--cyan .aff-card-icon{background:rgb(var(--c-sage) / .1);color:var(--text-2)}
+:where(.legacy) .aff-card--cyan .aff-card-cta{background:rgb(var(--c-sage) / .1);color:var(--text-2);border:1px solid var(--line)}
+:where(.legacy) .aff-card--cyan .aff-card-cta:hover{background:rgb(var(--c-sage) / .16);border-color:var(--line-strong)}
+:where(.legacy) .aff-footer{text-align:center;padding-top:60px;border-top:1px solid var(--line)}
+:where(.legacy) .aff-footer p{font-family:var(--font);font-size:11px;color:var(--text-3);letter-spacing:0.5px;line-height:1.8;max-width:600px;margin:0 auto}
+@media (max-width: 768px){:where(.legacy) .aff-page{padding:24px 16px 80px}:where(.legacy) .aff-hero{margin-bottom:50px}:where(.legacy) .aff-philosophy{padding:24px}:where(.legacy) .aff-grid{grid-template-columns:1fr}:where(.legacy) .meanwhile-inner{grid-template-columns:1fr}:where(.legacy) .meanwhile-left{padding:32px 24px;border-right:none;border-bottom:1px solid var(--line)}:where(.legacy) .meanwhile-right{padding:24px}:where(.legacy) .aff-section{margin-bottom:50px}}
+</style>
+{% endblock %}
+{% block content %}
+<div class="aff-page">
+    <a href="/" class="aff-back"><i class="ic ic-arrow-left" aria-hidden="true"></i> Back to Base</a>
+    <div class="aff-hero">
+        <div class="aff-hero-label">Sovereignty Stack</div>
+        <h1>Tools That Make You Free</h1>
+        <p class="aff-hero-sub">
+            These are not products we sell. They are tools we use. Each one removes a dependency, 
+            eliminates a counterparty, or protects something that matters. We only recommend what 
+            we would hand to a friend.
+        </p>
+    </div>
+    <div class="aff-philosophy">
+        <div class="aff-philosophy-label">Our Approach</div>
+        <p>
+            Most affiliate pages exist to extract clicks. Ours exists to save you time. 
+            Every tool here solves a real problem that Bitcoiners face — <strong>custody, accumulation, 
+            protection, or commerce</strong> — and we explain exactly why, with no hype and no hidden agendas.
+        </p>
+        <p>
+            We do not list products because they pay well. We list them because they work. 
+            <strong>If a tool stops serving its users, it leaves this page.</strong> Some of these links 
+            are affiliate partnerships. Some are not. The criteria is the same either way: 
+            does this tool make you more sovereign?
+        </p>
+        <div class="aff-disclosure">
+            Disclosure: Protocol Pulse may receive compensation when you use certain partner links. 
+            This never influences our selection or editorial coverage. We maintain the same standard 
+            regardless of partnership status.
+        </div>
+    </div>
+    <div class="meanwhile-spotlight">
+        <div class="meanwhile-bg"></div>
+        <div class="meanwhile-inner">
+            <div class="meanwhile-left">
+                <div class="meanwhile-label">Featured — Generational Protection</div>
+                <h2 class="meanwhile-title">Meanwhile</h2>
+                <p class="meanwhile-sub">
+                    Most Bitcoiners have a plan for their keys. Almost none have a plan for what happens to 
+                    their stack when they die. Meanwhile is the first life insurance company denominated entirely 
+                    in Bitcoin — your death benefit is paid in BTC, not fiat that has lost 98% of its purchasing 
+                    power since the Fed was created.
+                </p>
+                <blockquote class="meanwhile-quote">
+                    "The point of generational wealth is that it actually reaches the next generation — 
+                    in the same money you earned it in."
+                </blockquote>
+                <a href="/go/meanwhile" class="meanwhile-cta">
+                    Explore Meanwhile <i class="ic ic-arrow-right" aria-hidden="true"></i>
+                </a>
+            </div>
+            <div class="meanwhile-right">
+                <div class="mw-stat">
+                    <div class="mw-stat-label">What It Is</div>
+                    <div class="mw-stat-val">
+                        <strong>Bitcoin-denominated life insurance</strong> built for long-horizon holders. 
+                        Your premiums are in BTC. Your death benefit is in BTC. No forced fiat conversion at any point.
+                    </div>
+                </div>
+                <div class="mw-stat">
+                    <div class="mw-stat-label">Why It Matters</div>
+                    <div class="mw-stat-val">
+                        Without proper planning, your Bitcoin gets liquidated into fiat during probate. 
+                        <strong>Your heirs inherit dollars, not sats.</strong> Meanwhile solves the estate 
+                        planning gap that no traditional insurer touches.
+                    </div>
+                </div>
+                <div class="mw-stat">
+                    <div class="mw-stat-label">Who It's For</div>
+                    <div class="mw-stat-val">
+                        Bitcoiners with <strong>significant holdings</strong> who want their generational 
+                        wealth to survive them — in the hardest money ever created, not a depreciating unit 
+                        of account.
+                    </div>
+                </div>
+                <div class="mw-stat">
+                    <div class="mw-stat-label">Availability</div>
+                    <div class="mw-stat-val">
+                        Bermuda-regulated. Available in <strong>select regions</strong>. 
+                        Application takes ~10 minutes. Underwriting is human-reviewed.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="aff-section">
+        <div class="aff-sec-label">01 — Accumulate</div>
+        <h2 class="aff-sec-title">Stack Without Thinking</h2>
+        <p class="aff-sec-desc">
+            The best strategy is the one you never have to remember. Automated recurring buys 
+            remove emotion from the equation and let dollar-cost averaging do the work.
+        </p>
+        <div class="aff-grid">
+            <div class="aff-card aff-card--gold">
+                <div class="aff-card-head">
+                    <div class="aff-card-icon"><i class="ic ic-water" aria-hidden="true"></i></div>
+                    <div>
+                        <div class="aff-card-name">River</div>
+                        <div class="aff-card-tag">Bitcoin-only accumulation</div>
+                    </div>
+                </div>
+                <div class="aff-card-body">
+                    A Bitcoin-only exchange built for people who plan to hold for decades, not trade for weeks. 
+                    Automatic recurring buys, Lightning withdrawals, and zero altcoin noise. River treats Bitcoin 
+                    as savings technology, not a speculative asset.
+                </div>
+                <div class="aff-card-detail">
+                    <i class="ic ic-bolt" style="color:var(--accent);margin-right:6px"></i>
+                    Lightning withdrawals standard. No minimum DCA amount. Bitcoin-only — no altcoin distractions.
+                </div>
+                <div class="aff-card-tags">
+                    <span class="aff-tag">US</span>
+                    <span class="aff-tag">KYC</span>
+                    <span class="aff-tag">Auto-DCA</span>
+                    <span class="aff-tag">Lightning</span>
+                </div>
+                <a href="/go/river" class="aff-card-cta">Explore River <i class="ic ic-arrow-right" aria-hidden="true"></i></a>
+            </div>
+            <div class="aff-card aff-card--green">
+                <div class="aff-card-head">
+                    <div class="aff-card-icon"><i class="ic ic-feather-alt" aria-hidden="true"></i></div>
+                    <div>
+                        <div class="aff-card-name">Swan Bitcoin</div>
+                        <div class="aff-card-tag">Long-term savings plans</div>
+                    </div>
+                </div>
+                <div class="aff-card-body">
+                    Built for the long game. Swan offers automatic Bitcoin savings plans, IRA options, 
+                    and an advisor network for people who see Bitcoin as a multi-decade commitment. 
+                    The interface is deliberately simple — fewer buttons, fewer mistakes.
+                </div>
+                <div class="aff-card-detail">
+                    <i class="ic ic-shield-alt" style="color:var(--live-text);margin-right:6px"></i>
+                    IRA accounts available. Advisor network for guided onboarding. Auto-withdrawal to cold storage.
+                </div>
+                <div class="aff-card-tags">
+                    <span class="aff-tag">US</span>
+                    <span class="aff-tag">DCA</span>
+                    <span class="aff-tag">IRA</span>
+                    <span class="aff-tag">Beginner-Friendly</span>
+                </div>
+                <a href="/go/swan" class="aff-card-cta">Explore Swan <i class="ic ic-arrow-right" aria-hidden="true"></i></a>
+            </div>
+        </div>
+    </div>
+    <div class="aff-section">
+        <div class="aff-sec-label">02 — Self-Custody</div>
+        <h2 class="aff-sec-title">Own Your Keys</h2>
+        <p class="aff-sec-desc">
+            Not your keys, not your Bitcoin. Self-custody is the entire point. 
+            These tools move your Bitcoin off exchange risk and into your direct control.
+        </p>
+        <div class="aff-grid">
+            <div class="aff-card aff-card--red">
+                <div class="aff-card-head">
+                    <div class="aff-card-icon"><i class="ic ic-microchip" aria-hidden="true"></i></div>
+                    <div>
+                        <div class="aff-card-name">Trezor</div>
+                        <div class="aff-card-tag">Open-source hardware wallet</div>
+                    </div>
+                </div>
+                <div class="aff-card-body">
+                    The original hardware wallet, still one of the best. Fully open-source firmware means 
+                    anyone can audit the code that secures your Bitcoin. No black boxes, no trust assumptions. 
+                    Your keys never touch the internet.
+                </div>
+                <div class="aff-card-detail">
+                    <i class="ic ic-code" style="color:var(--accent);margin-right:6px"></i>
+                    Open-source firmware. Air-gapped signing options. Supports passphrase for hidden wallets.
+                </div>
+                <div class="aff-card-tags">
+                    <span class="aff-tag">Global</span>
+                    <span class="aff-tag">Hardware</span>
+                    <span class="aff-tag">Open Source</span>
+                </div>
+                <a href="/go/trezor" class="aff-card-cta">Explore Trezor <i class="ic ic-arrow-right" aria-hidden="true"></i></a>
+            </div>
+            <div class="aff-card aff-card--purple">
+                <div class="aff-card-head">
+                    <div class="aff-card-icon"><i class="ic ic-key" aria-hidden="true"></i></div>
+                    <div>
+                        <div class="aff-card-name">Blockstream Jade</div>
+                        <div class="aff-card-tag">Air-gapped Bitcoin security</div>
+                    </div>
+                </div>
+                <div class="aff-card-body">
+                    Blockstream's hardware wallet with full air-gap capability via camera-based QR signing. 
+                    No USB, no Bluetooth, no wireless attack surface. Built by the team behind Liquid and 
+                    Bitcoin satellite — pure protocol focus.
+                </div>
+                <div class="aff-card-detail">
+                    <i class="ic ic-qrcode" style="color:var(--text-2);margin-right:6px"></i>
+                    Fully air-gapped via QR code. Open source. Camera-based signing eliminates all wired connections.
+                </div>
+                <div class="aff-card-tags">
+                    <span class="aff-tag">Global</span>
+                    <span class="aff-tag">Air-Gapped</span>
+                    <span class="aff-tag">Open Source</span>
+                </div>
+                <a href="/go/jade" class="aff-card-cta">Explore Jade <i class="ic ic-arrow-right" aria-hidden="true"></i></a>
+            </div>
+            <div class="aff-card aff-card--blue">
+                <div class="aff-card-head">
+                    <div class="aff-card-icon"><i class="ic ic-lock" aria-hidden="true"></i></div>
+                    <div>
+                        <div class="aff-card-name">Unchained</div>
+                        <div class="aff-card-tag">Collaborative multisig custody</div>
+                    </div>
+                </div>
+                <div class="aff-card-body">
+                    True ownership through collaborative multisig. Unchained holds one key, you hold two. 
+                    No single point of failure — not even Unchained can move your Bitcoin without you. 
+                    This is self-custody with a safety net.
+                </div>
+                <div class="aff-card-detail">
+                    <i class="ic ic-users" style="color:var(--text-2);margin-right:6px"></i>
+                    2-of-3 multisig. You control the majority of keys. Inheritance planning built in.
+                </div>
+                <div class="aff-card-tags">
+                    <span class="aff-tag">US</span>
+                    <span class="aff-tag">Multisig</span>
+                    <span class="aff-tag">Inheritance</span>
+                </div>
+                <a href="/go/unchained" class="aff-card-cta">Explore Unchained <i class="ic ic-arrow-right" aria-hidden="true"></i></a>
+            </div>
+            <div class="aff-card aff-card--cyan">
+                <div class="aff-card-head">
+                    <div class="aff-card-icon"><i class="ic ic-shield-alt" aria-hidden="true"></i></div>
+                    <div>
+                        <div class="aff-card-name">Casa</div>
+                        <div class="aff-card-tag">Guided multisig security</div>
+                    </div>
+                </div>
+                <div class="aff-card-body">
+                    Multi-signature security with guided setup and recovery. Casa eliminates single points 
+                    of failure while keeping the UX approachable. If you lose a key, you can recover. 
+                    If Casa disappears, your Bitcoin is still yours.
+                </div>
+                <div class="aff-card-detail">
+                    <i class="ic ic-life-ring" style="color:var(--text-2);margin-right:6px"></i>
+                    2-of-3 or 3-of-5 multisig. Guided recovery process. No single key compromise risk.
+                </div>
+                <div class="aff-card-tags">
+                    <span class="aff-tag">Global</span>
+                    <span class="aff-tag">Multisig</span>
+                    <span class="aff-tag">Guided UX</span>
+                </div>
+                <a href="/go/casa" class="aff-card-cta">Explore Casa <i class="ic ic-arrow-right" aria-hidden="true"></i></a>
+            </div>
+        </div>
+    </div>
+    <div class="aff-section">
+        <div class="aff-sec-label">03 — Transact</div>
+        <h2 class="aff-sec-title">Use Your Bitcoin</h2>
+        <p class="aff-sec-desc">
+            Bitcoin is money. These tools let you send, spend, and accept it — 
+            instantly, globally, with near-zero fees via the Lightning Network.
+        </p>
+        <div class="aff-grid">
+            <div class="aff-card aff-card--green">
+                <div class="aff-card-head">
+                    <div class="aff-card-icon"><i class="ic ic-bolt" aria-hidden="true"></i></div>
+                    <div>
+                        <div class="aff-card-name">Strike</div>
+                        <div class="aff-card-tag">Instant Bitcoin payments</div>
+                    </div>
+                </div>
+                <div class="aff-card-body">
+                    The simplest way to send and receive Bitcoin anywhere in the world. Lightning-native 
+                    from the ground up — payments settle in seconds for fractions of a penny. Strike is 
+                    what makes Bitcoin feel like the future of money, not just a store of value.
+                </div>
+                <div class="aff-card-detail">
+                    <i class="ic ic-globe" style="color:var(--live-text);margin-right:6px"></i>
+                    Lightning-native. Instant settlement. Global corridors for cross-border payments.
+                </div>
+                <div class="aff-card-tags">
+                    <span class="aff-tag">US</span>
+                    <span class="aff-tag">Global Corridors</span>
+                    <span class="aff-tag">Lightning</span>
+                    <span class="aff-tag">Mobile</span>
+                </div>
+                <a href="/go/strike" class="aff-card-cta">Explore Strike <i class="ic ic-arrow-right" aria-hidden="true"></i></a>
+            </div>
+            <div class="aff-card aff-card--gold">
+                <div class="aff-card-head">
+                    <div class="aff-card-icon"><i class="ic ic-store" aria-hidden="true"></i></div>
+                    <div>
+                        <div class="aff-card-name">OpenNode</div>
+                        <div class="aff-card-tag">Merchant Bitcoin payments</div>
+                    </div>
+                </div>
+                <div class="aff-card-body">
+                    Add Bitcoin as a payment rail to any business without rebuilding your commerce stack. 
+                    OpenNode handles invoicing, checkout integration, and Lightning — you focus on running 
+                    your business. Built for merchants who want Bitcoin revenue without the complexity.
+                </div>
+                <div class="aff-card-detail">
+                    <i class="ic ic-plug" style="color:var(--accent);margin-right:6px"></i>
+                    API-first. Drop-in checkout. Handles both on-chain and Lightning payments.
+                </div>
+                <div class="aff-card-tags">
+                    <span class="aff-tag">Business</span>
+                    <span class="aff-tag">Global</span>
+                    <span class="aff-tag">API</span>
+                    <span class="aff-tag">Lightning</span>
+                </div>
+                <a href="/go/opennode" class="aff-card-cta">Explore OpenNode <i class="ic ic-arrow-right" aria-hidden="true"></i></a>
+            </div>
+        </div>
+    </div>
+    <div class="aff-section">
+        <div class="aff-sec-label">04 — Borrow</div>
+        <h2 class="aff-sec-title">Liquidity Without Selling</h2>
+        <p class="aff-sec-desc">
+            Sometimes you need cash but selling Bitcoin is the wrong move. 
+            These tools let you access liquidity while keeping your stack intact.
+        </p>
+        <div class="aff-grid">
+            <div class="aff-card aff-card--purple">
+                <div class="aff-card-head">
+                    <div class="aff-card-icon"><i class="ic ic-handshake" aria-hidden="true"></i></div>
+                    <div>
+                        <div class="aff-card-name">Hodl Hodl</div>
+                        <div class="aff-card-tag">Peer-to-peer Bitcoin lending</div>
+                    </div>
+                </div>
+                <div class="aff-card-body">
+                    A peer-to-peer lending marketplace where Bitcoin is the collateral and there is no 
+                    central custodian. Your Bitcoin is held in multisig escrow — not on someone's balance sheet. 
+                    Unlock liquidity without a single KYC form and without sale pressure on your stack.
+                </div>
+                <div class="aff-card-detail">
+                    <i class="ic ic-network-wired" style="color:var(--text-2);margin-right:6px"></i>
+                    P2P marketplace. Multisig escrow. No central custodian holds your Bitcoin.
+                </div>
+                <div class="aff-card-tags">
+                    <span class="aff-tag">Global</span>
+                    <span class="aff-tag">P2P</span>
+                    <span class="aff-tag">Non-Custodial</span>
+                    <span class="aff-tag">Experienced</span>
+                </div>
+                <a href="/go/hodlhodl" class="aff-card-cta">Explore Hodl Hodl <i class="ic ic-arrow-right" aria-hidden="true"></i></a>
+            </div>
+        </div>
+    </div>
+    <div class="aff-section">
+        <div class="aff-sec-label">05 — Infrastructure</div>
+        <h2 class="aff-sec-title">Build on Bitcoin</h2>
+        <p class="aff-sec-desc">
+            For builders, node operators, and businesses running on the Lightning Network.
+        </p>
+        <div class="aff-grid">
+            <div class="aff-card aff-card--cyan">
+                <div class="aff-card-head">
+                    <div class="aff-card-icon"><i class="ic ic-server" aria-hidden="true"></i></div>
+                    <div>
+                        <div class="aff-card-name">Voltage</div>
+                        <div class="aff-card-tag">Lightning node hosting</div>
+                    </div>
+                </div>
+                <div class="aff-card-body">
+                    Enterprise-grade Lightning node hosting without the DevOps overhead. Voltage lets you 
+                    deploy and manage Lightning nodes in minutes — whether you're routing payments, building 
+                    apps, or running infrastructure for your business.
+                </div>
+                <div class="aff-card-detail">
+                    <i class="ic ic-cloud" style="color:var(--text-2);margin-right:6px"></i>
+                    Managed Lightning nodes. One-click deployment. Enterprise-grade uptime and monitoring.
+                </div>
+                <div class="aff-card-tags">
+                    <span class="aff-tag">Global</span>
+                    <span class="aff-tag">Infrastructure</span>
+                    <span class="aff-tag">Lightning</span>
+                </div>
+                <a href="/go/voltage" class="aff-card-cta">Explore Voltage <i class="ic ic-arrow-right" aria-hidden="true"></i></a>
+            </div>
+            <div class="aff-card aff-card--blue">
+                <div class="aff-card-head">
+                    <div class="aff-card-icon"><i class="ic ic-chart-network" aria-hidden="true"></i></div>
+                    <div>
+                        <div class="aff-card-name">Amboss</div>
+                        <div class="aff-card-tag">Lightning network intelligence</div>
+                    </div>
+                </div>
+                <div class="aff-card-body">
+                    The intelligence layer for Lightning Network operators. Amboss provides node analytics, 
+                    channel recommendations, and network-wide insights that help you route more efficiently 
+                    and earn more from your Lightning node.
+                </div>
+                <div class="aff-card-detail">
+                    <i class="ic ic-chart-line" style="color:var(--text-2);margin-right:6px"></i>
+                    Node analytics. Channel recommendations. Network intelligence and scoring.
+                </div>
+                <div class="aff-card-tags">
+                    <span class="aff-tag">Global</span>
+                    <span class="aff-tag">Analytics</span>
+                    <span class="aff-tag">Lightning</span>
+                </div>
+                <a href="/go/amboss" class="aff-card-cta">Explore Amboss <i class="ic ic-arrow-right" aria-hidden="true"></i></a>
+            </div>
+            <div class="aff-card aff-card--red">
+                <div class="aff-card-head">
+                    <div class="aff-card-icon"><i class="ic ic-cash-register" aria-hidden="true"></i></div>
+                    <div>
+                        <div class="aff-card-name">BTCPay Server</div>
+                        <div class="aff-card-tag">Self-hosted payment processing</div>
+                    </div>
+                </div>
+                <div class="aff-card-body">
+                    Free, open-source, self-hosted payment processor. No third party ever touches your money. 
+                    BTCPay Server is the most sovereign way to accept Bitcoin — you run the server, 
+                    you control the keys, you answer to no one.
+                </div>
+                <div class="aff-card-detail">
+                    <i class="ic ic-lock-open" style="color:var(--accent);margin-right:6px"></i>
+                    Free and open source. Self-hosted. Zero fees. Complete payment sovereignty.
+                </div>
+                <div class="aff-card-tags">
+                    <span class="aff-tag">Global</span>
+                    <span class="aff-tag">Self-Hosted</span>
+                    <span class="aff-tag">Open Source</span>
+                    <span class="aff-tag">Free</span>
+                </div>
+                <a href="/go/btcpay" class="aff-card-cta">Explore BTCPay <i class="ic ic-arrow-right" aria-hidden="true"></i></a>
+            </div>
+        </div>
+    </div>
+    <div class="aff-footer">
+        <p>
+            Protocol Pulse may receive compensation when you use certain partner links. 
+            This never influences our selection criteria. Every tool on this page 
+            exists because it makes Bitcoiners more sovereign — not because it pays us to be here.
+        </p>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Offline | Protocol Pulse</title>
+    <style>
+:where(.legacy) *{margin:0;padding:0;box-sizing:border-box}
+.legacy{align-items:center;justify-content:center;text-align:center}
+:where(.legacy) .offline-container{max-width:420px}
+:where(.legacy) .offline-icon{width:80px;height:80px;border-radius:50%;border:2px solid var(--negative);margin:0 auto 28px;display:flex;align-items:center;justify-content:center}
+:where(.legacy) .offline-icon svg{width:32px;height:32px;color:var(--negative)}
+:where(.legacy) .offline-label{font-family:var(--font);font-size:0.6875rem;color:var(--negative);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px}
+:where(.legacy) h1{font-size:1.5rem;font-weight:700;margin-bottom:12px;color:var(--text)}
+:where(.legacy) p{color:var(--text-3);line-height:1.7;margin-bottom:28px;font-size:0.9375rem}
+:where(.legacy) .retry-btn{background:var(--button);color:var(--on-accent);border:none;padding:14px 28px;border-radius:8px;font-family:var(--font);font-size:0.9375rem;font-weight:600;cursor:pointer;transition:all 0.25s ease}
+:where(.legacy) .retry-btn:hover{transform:translateY(-1px);box-shadow:none}
+:where(.legacy) .retry-btn:active{transform:translateY(0)}
+:where(.legacy) .offline-note{margin-top:24px;font-size:0.75rem;color:var(--text-3)}
+</style>
+</head>
+<body>
+    <div class="offline-container">
+        <div class="offline-icon">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M18.364 5.636a9 9 0 010 12.728M15.536 8.464a5 5 0 010 7.072M3 3l18 18"/>
+            </svg>
+        </div>
+        <div class="offline-label">Signal Lost</div>
+        <h1>You're Offline</h1>
+        <p>The intelligence network will reconnect when your signal is restored. Previously cached articles may still be available.</p>
+        <button class="retry-btn" onclick="location.reload()">
+            Retry Connection
+        </button>
+        <div class="offline-note">Protocol Pulse</div>
+    </div>
+</body>
+</html>

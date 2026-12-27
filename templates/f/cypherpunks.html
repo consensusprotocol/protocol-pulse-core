@@ -1,0 +1,628 @@
+{% extends "_legacy.html" %}
+{% block icons %}{{ icon_css('arrow-right') }}{% endblock %}
+{% block title %}The Cypherpunks — A Museum | Protocol Pulse{% endblock %}
+{% block meta_description %}Walk through the history of the cypherpunk movement. From Diffie-Hellman to Bitcoin — the visionaries who wrote code to break the state.{% endblock %}
+{% block head %}
+<style>
+@keyframes cursorBlink{0%, 49% {opacity:1} 50%, 100% {opacity:0}}
+@keyframes fadeInUp{from {opacity:0;transform:translateY(40px)} to {opacity:1;transform:translateY(0)}}
+@keyframes glowPulse{0%, 100% {} 50% {}}
+@keyframes typeWriter{from {width:0} to {width:100%}}
+:where(.legacy) .museum-page{min-height:100vh;background:var(--bg);position:relative;overflow-x:hidden;font-family:var(--font)}
+:where(.legacy) .museum-page::before{content:'';position:fixed;top:0;left:0;right:0;height:4px;background:rgb(var(--c-mark) / .06);z-index:1000;pointer-events:none}
+:where(.legacy) .museum-page::after{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background:none;pointer-events:none;z-index:999}
+:where(.legacy) .museum-hero{text-align:center;padding:140px 20px 100px;position:relative;background:var(--surface)}
+:where(.legacy) .museum-hero::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h60v60H0z' fill='none'/%3E%3Cpath d='M30 0v60M0 30h60' stroke='rgb(var(--c-mark) / .04)' stroke-width='0.5'/%3E%3C/svg%3E");pointer-events:none}
+:where(.legacy) .hero-overline{font-size:0.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:30px;opacity:0.8}
+:where(.legacy) .hero-title{font-size:clamp(2.5rem, 7vw, 5rem);font-weight:700;color:var(--text);letter-spacing:-1px;margin-bottom:25px}
+:where(.legacy) .hero-subtitle{font-size:clamp(0.85rem, 2vw, 1.15rem);color:var(--text-3);max-width:750px;margin:0 auto 40px;line-height:1.8;letter-spacing:0.5px}
+:where(.legacy) .hero-subtitle em{color:var(--accent);font-style:normal}
+:where(.legacy) .hero-divider{width:60px;height:2px;background:var(--button);margin:0 auto;color:var(--on-accent)}
+:where(.legacy) .museum-section{max-width:1300px;margin:0 auto;padding:80px 20px}
+:where(.legacy) .section-label{display:flex;align-items:center;gap:12px;font-size:0.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+:where(.legacy) .section-label::before{content:'';width:20px;height:1px;background:var(--button);color:var(--on-accent)}
+:where(.legacy) .section-heading{font-size:clamp(1.5rem, 3vw, 2.2rem);color:var(--text);font-weight:700;margin-bottom:15px}
+:where(.legacy) .section-desc{font-size:0.85rem;color:var(--text-3);max-width:600px;line-height:1.7;margin-bottom:50px}
+:where(.legacy) .manifesto-section{max-width:900px;margin:0 auto;padding:40px 20px 80px}
+:where(.legacy) .manifesto-terminal{background:var(--bg);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+:where(.legacy) .terminal-header{background:rgb(var(--c-mark) / .08);padding:10px 16px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
+:where(.legacy) .terminal-dot{width:8px;height:8px;border-radius:50%;background:rgb(var(--c-mark) / .14)}
+:where(.legacy) .terminal-dot:nth-child(2){background:rgb(var(--c-mark) / .14)}
+:where(.legacy) .terminal-dot:nth-child(3){background:rgb(var(--c-live) / .14)}
+:where(.legacy) .terminal-title{font-size:0.7rem;color:var(--text-3);margin-left:8px;letter-spacing:1px}
+:where(.legacy) .terminal-body{padding:30px}
+:where(.legacy) .manifesto-line{font-size:0.9rem;color:var(--text);line-height:1.9;margin-bottom:20px;padding-left:20px;border-left:2px solid rgb(var(--c-mark) / .5)}
+:where(.legacy) .manifesto-line:last-child{margin-bottom:0}
+:where(.legacy) .manifesto-attribution{text-align:right;font-size:0.75rem;color:var(--accent);margin-top:25px;padding-top:15px;border-top:1px solid var(--line)}
+:where(.legacy) .gallery-grid{display:grid;grid-template-columns:repeat(auto-fill, minmax(280px, 1fr));gap:24px}
+:where(.legacy) .exhibit-card{background:var(--bg);border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;transition:all 0.4s cubic-bezier(0.4, 0, 0.2, 1);position:relative}
+:where(.legacy) .exhibit-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--button);opacity:0;transition:opacity 0.4s;color:var(--on-accent)}
+:where(.legacy) .exhibit-card:hover{border-color:rgb(var(--c-mark) / .5);transform:translateY(-4px);box-shadow:var(--shadow)}
+:where(.legacy) .exhibit-card:hover::before{opacity:1}
+:where(.legacy) .portrait-frame{width:100%;height:220px;background:var(--surface);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+:where(.legacy) .portrait-frame::after{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:var(--bg);pointer-events:none}
+:where(.legacy) .portrait-img{width:100%;height:100%;object-fit:cover;filter:grayscale(100%) contrast(1.1) brightness(0.7);transition:filter 0.4s}
+:where(.legacy) .exhibit-card:hover .portrait-img{filter:grayscale(60%) contrast(1.1) brightness(0.8)}
+:where(.legacy) .portrait-initials{font-size:2.8rem;font-weight:700;color:var(--accent);letter-spacing:.1em;position:relative;z-index:1}
+:where(.legacy) .portrait-initials.satoshi{font-size:3.5rem;color:var(--accent)}
+:where(.legacy) .portrait-frame .exhibit-number{position:absolute;top:12px;right:14px;font-size:11px;color:var(--text-3);z-index:2;letter-spacing:1px}
+:where(.legacy) .portrait-frame .classified-stamp{position:absolute;bottom:12px;left:14px;font-size:11px;color:var(--accent);letter-spacing:.1em;text-transform:uppercase;z-index:2;border:1px solid var(--line);padding:2px 8px;border-radius:2px}
+:where(.legacy) .exhibit-info{padding:20px}
+:where(.legacy) .exhibit-name{font-size:1.05rem;color:var(--text);font-weight:600;margin-bottom:6px}
+:where(.legacy) .exhibit-tagline{font-size:0.78rem;color:var(--text-3);line-height:1.6;margin-bottom:10px}
+:where(.legacy) .exhibit-era{font-size:11px;color:var(--accent);letter-spacing:1px}
+:where(.legacy) .exhibit-cta{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text-3);margin-top:12px;transition:color 0.3s}
+:where(.legacy) .exhibit-card:hover .exhibit-cta{color:var(--accent)}
+:where(.legacy) .timeline-section{padding:80px 0;overflow:hidden}
+:where(.legacy) .timeline-section .museum-section{padding-top:0;padding-bottom:0}
+:where(.legacy) .timeline-track-wrapper{position:relative;overflow-x:auto;overflow-y:hidden;padding:40px 20px 30px;scrollbar-width:thin;scrollbar-color:var(--button) transparent;-webkit-overflow-scrolling:touch}
+:where(.legacy) .timeline-track{display:flex;align-items:flex-start;gap:0;min-width:max-content;position:relative;padding-top:30px}
+:where(.legacy) .timeline-track::before{content:'';position:absolute;top:37px;left:0;right:0;height:2px;background:none}
+:where(.legacy) .timeline-node{display:flex;flex-direction:column;align-items:center;min-width:160px;position:relative;padding:0 10px}
+:where(.legacy) .timeline-dot{width:12px;height:12px;border-radius:50%;background:var(--button);border:2px solid var(--line);position:relative;z-index:2;flex-shrink:0;color:var(--on-accent)}
+:where(.legacy) .timeline-node.major .timeline-dot{width:16px;height:16px;background:var(--button);color:var(--on-accent)}
+:where(.legacy) .timeline-year{font-size:0.75rem;font-weight:700;color:var(--accent);margin-top:16px;margin-bottom:6px}
+:where(.legacy) .timeline-event{font-size:0.72rem;color:var(--text);text-align:center;font-weight:600;margin-bottom:4px;max-width:140px}
+:where(.legacy) .timeline-desc{font-size:11px;color:var(--text-3);text-align:center;max-width:140px;line-height:1.5}
+:where(.legacy) .code-grid{display:grid;grid-template-columns:repeat(auto-fill, minmax(320px, 1fr));gap:20px}
+:where(.legacy) .code-card{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:24px;transition:all 0.3s;position:relative}
+:where(.legacy) .code-card:hover{border-color:rgb(var(--c-live) / .5);transform:translateY(-2px);box-shadow:var(--shadow)}
+:where(.legacy) .code-card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+:where(.legacy) .code-project-name{font-size:1rem;color:var(--live-text);font-weight:600}
+:where(.legacy) .code-year{font-size:0.7rem;color:var(--text-3);background:rgb(var(--c-live) / .08);padding:2px 10px;border-radius:4px}
+:where(.legacy) .code-creator{font-size:0.75rem;color:var(--text-2);margin-bottom:10px}
+:where(.legacy) .code-desc{font-size:0.78rem;color:var(--text-3);line-height:1.7}
+:where(.legacy) .code-badge{display:inline-block;font-size:11px;letter-spacing:1px;text-transform:uppercase;padding:3px 8px;border-radius:3px;margin-top:12px}
+:where(.legacy) .code-badge.genesis{background:rgb(var(--c-mark) / .12);color:var(--accent);border:1px solid var(--line)}
+:where(.legacy) .code-badge.privacy{background:rgb(var(--c-mark) / .1);color:var(--accent);border:1px solid var(--line)}
+:where(.legacy) .code-badge.crypto{background:rgb(var(--c-live) / .1);color:var(--live-text);border:1px solid var(--line)}
+:where(.legacy) .article-link{display:block;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:22px;margin-bottom:14px;text-decoration:none;transition:all 0.3s}
+:where(.legacy) .article-link:hover{border-color:rgb(var(--c-mark) / .5);transform:translateX(6px)}
+:where(.legacy) .article-link-title{font-size:1rem;color:var(--text);margin-bottom:6px}
+:where(.legacy) .article-link-meta{font-size:0.75rem;color:var(--text-3)}
+:where(.legacy) .empty-articles{text-align:center;padding:50px 20px;color:var(--text-3);font-size:0.85rem}
+:where(.legacy) .exhibit-modal-overlay{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:var(--bg);backdrop-filter:blur(10px);z-index:10000;overflow-y:auto;padding:40px 20px}
+:where(.legacy) .exhibit-modal-overlay.active{display:flex;align-items:flex-start;justify-content:center;animation:fadeInUp 0.3s ease}
+:where(.legacy) .exhibit-modal{background:var(--bg);border:1px solid var(--line);border-radius:16px;max-width:720px;width:100%;margin:20px 0;overflow:hidden;position:relative}
+:where(.legacy) .modal-close{position:absolute;top:16px;right:18px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:rgb(var(--c-bg) / .6);color:var(--text);font-size:1.1rem;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.2s;z-index:10}
+:where(.legacy) .modal-close:hover{border-color:var(--mark);background:rgb(var(--c-mark) / .15)}
+:where(.legacy) .modal-portrait{width:100%;height:260px;background:var(--surface);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+:where(.legacy) .modal-portrait img{width:100%;height:100%;object-fit:cover;filter:grayscale(80%) contrast(1.1) brightness(0.7)}
+:where(.legacy) .modal-portrait .portrait-initials{font-size:4rem}
+:where(.legacy) .modal-portrait::after{content:'';position:absolute;bottom:0;left:0;right:0;height:100px;background:var(--bg);pointer-events:none}
+:where(.legacy) .modal-body{padding:30px}
+:where(.legacy) .modal-name{font-size:1.6rem;color:var(--text);font-weight:700;margin-bottom:4px}
+:where(.legacy) .modal-era{font-size:0.75rem;color:var(--accent);letter-spacing:1px;margin-bottom:20px}
+:where(.legacy) .modal-bio{font-size:0.88rem;color:var(--text-2);line-height:1.85;margin-bottom:24px}
+:where(.legacy) .modal-quote{background:rgb(var(--c-mark) / .06);border-left:3px solid var(--mark);padding:16px 20px;margin-bottom:24px;font-size:0.88rem;color:var(--text);font-style:italic;line-height:1.7}
+:where(.legacy) .modal-contributions-title{font-size:0.7rem;color:var(--accent);letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px}
+:where(.legacy) .modal-contributions{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+:where(.legacy) .contribution-tag{font-size:0.72rem;color:var(--text-2);background:rgb(var(--c-mark) / .08);border:1px solid var(--line);padding:5px 12px;border-radius:4px}
+:where(.legacy) .modal-connection{background:rgb(var(--c-mark) / .06);border:1px solid var(--line);border-radius:8px;padding:16px 20px}
+:where(.legacy) .modal-connection-title{font-size:11px;color:var(--accent);letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+:where(.legacy) .modal-connection-text{font-size:0.82rem;color:var(--text-2);line-height:1.7}
+:where(.legacy) .reveal{opacity:0;transform:translateY(30px);transition:opacity 0.6s ease, transform 0.6s ease}
+:where(.legacy) .reveal.visible{opacity:1;transform:translateY(0)}
+@media (max-width: 768px){:where(.legacy) .museum-hero{padding:110px 16px 70px}:where(.legacy) .gallery-grid{grid-template-columns:1fr 1fr;gap:14px}:where(.legacy) .portrait-frame{height:160px}:where(.legacy) .exhibit-info{padding:14px}:where(.legacy) .exhibit-name{font-size:0.9rem}:where(.legacy) .exhibit-tagline{font-size:0.72rem}:where(.legacy) .code-grid{grid-template-columns:1fr}:where(.legacy) .museum-section{padding:50px 16px}:where(.legacy) .manifesto-section{padding:20px 16px 50px}:where(.legacy) .terminal-body{padding:20px}:where(.legacy) .manifesto-line{font-size:0.82rem}:where(.legacy) .modal-body{padding:20px}:where(.legacy) .modal-name{font-size:1.3rem}}
+@media (max-width: 480px){:where(.legacy) .gallery-grid{grid-template-columns:1fr}:where(.legacy) .portrait-frame{height:200px}}
+</style>
+{% endblock %}
+{% block content %}
+<div class="museum-page">
+    <section class="museum-hero">
+        <div class="hero-overline">Protocol Pulse — Exhibit Hall</div>
+        <h1 class="hero-title">The Cypherpunks</h1>
+        <p class="hero-subtitle">
+            <em>They Wrote the Code. They Broke the State. They Built Bitcoin.</em>
+        </p>
+        <div class="hero-divider"></div>
+    </section>
+    <section style="padding:40px 0 20px;text-align:center">
+        <div style="display:inline-block;position:relative;max-width:340px;width:90%">
+            <img src="/static/images/satoshi_we_want_you.svg"
+                 alt="Satoshi Nakamoto — We Want You for the Cypherpunk Revolution"
+                 style="width:100%;border-radius:8px;border:1px solid rgb(var(--c-mark) / .5)">
+            <div style="margin-top:14px;font-family:var(--font);font-size:11px;letter-spacing:.1em;color:var(--text-3);text-transform:uppercase">
+                Generated by Protocol Pulse AI &nbsp;·&nbsp; Inspired by the Original Cypherpunk Call to Arms
+            </div>
+        </div>
+    </section>
+    <section class="manifesto-section reveal">
+        <div class="manifesto-terminal">
+            <div class="terminal-header">
+                <span class="terminal-dot"></span>
+                <span class="terminal-dot"></span>
+                <span class="terminal-dot"></span>
+                <span class="terminal-title">A CYPHERPUNK'S MANIFESTO — ERIC HUGHES, 9 MARCH 1993</span>
+            </div>
+            <div class="terminal-body">
+                <div class="manifesto-line">
+                    <span class="highlight">Privacy is necessary for an open society in the electronic age.</span> Privacy is not secrecy. A private matter is something one doesn't want the whole world to know, but a secret matter is something one doesn't want anybody to know. Privacy is the power to selectively reveal oneself to the world.
+                </div>
+                <div class="manifesto-line">
+                    We cannot expect governments, corporations, or other large, faceless organizations to grant us privacy out of their beneficence. We must defend our own privacy if we expect to have any. <span class="highlight">We must come together and create systems which allow anonymous transactions to take place.</span>
+                </div>
+                <div class="manifesto-line">
+                    <span class="highlight">Cypherpunks write code.</span> We know that someone has to write software to defend privacy, and since we can't get privacy unless we all do, we're going to write it.
+                </div>
+                <div class="manifesto-line">
+                    We the Cypherpunks are dedicated to building anonymous systems. We are defending our privacy with cryptography, with anonymous mail forwarding systems, with digital signatures, and with electronic money.
+                </div>
+                <div class="manifesto-attribution">— Eric Hughes, Berkeley, California, 1993</div>
+            </div>
+        </div>
+    </section>
+    <section class="museum-section">
+        <div class="section-label reveal">The Exhibit</div>
+        <h2 class="section-heading reveal">The Pioneers</h2>
+        <p class="section-desc reveal">Thirteen individuals who laid the cryptographic foundations for a world where privacy is a right, not a privilege. Click to enter each exhibit.</p>
+        <div class="gallery-grid">
+            {% for pioneer in pioneers %}
+            <div class="exhibit-card reveal" data-name="{{ pioneer.name }}" onclick="openExhibit('{{ pioneer.name }}')">
+                <div class="portrait-frame">
+                    <span class="exhibit-number">EXHIBIT {{ '%02d' % loop.index }}</span>
+                    <span class="portrait-initials {% if pioneer.name == 'Satoshi Nakamoto' %}satoshi{% endif %}" id="initials-{{ loop.index }}">
+                        {% if pioneer.name == 'Satoshi Nakamoto' %}?{% else %}{{ pioneer.name.split()[0][0] }}{{ pioneer.name.split()[-1][0] }}{% endif %}
+                    </span>
+                    <img class="portrait-img" id="img-{{ loop.index }}" style="display:none;position:absolute;top:0;left:0"
+                         onerror="this.style.display='none'; document.getElementById('initials-{{ loop.index }}').style.display='flex';"
+                         onload="this.style.display='block'; document.getElementById('initials-{{ loop.index }}').style.display='none';">
+                    {% if pioneer.name == 'Satoshi Nakamoto' %}
+                    <span class="classified-stamp">Identity Unknown</span>
+                    {% endif %}
+                </div>
+                <div class="exhibit-info">
+                    <div class="exhibit-name">{{ pioneer.name }}</div>
+                    <div class="exhibit-tagline">{{ pioneer.role }}</div>
+                    <div class="exhibit-era">{{ pioneer.era }}</div>
+                    <div class="exhibit-cta"><i class="ic ic-arrow-right" style="font-size:11px"></i> View Exhibit</div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+    <section class="timeline-section">
+        <div class="museum-section" style="padding-bottom:0">
+            <div class="section-label reveal">The Timeline</div>
+            <h2 class="section-heading reveal">From Cipher to Coin</h2>
+            <p class="section-desc reveal">Five decades of cryptographic breakthroughs that made digital sovereignty possible.</p>
+        </div>
+        <div class="timeline-track-wrapper">
+            <div class="timeline-track">
+                <div class="timeline-node major">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-year">1976</div>
+                    <div class="timeline-event">Diffie-Hellman</div>
+                    <div class="timeline-desc">Public-key cryptography invented</div>
+                </div>
+                <div class="timeline-node">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-year">1977</div>
+                    <div class="timeline-event">RSA Algorithm</div>
+                    <div class="timeline-desc">Rivest, Shamir, Adleman publish RSA</div>
+                </div>
+                <div class="timeline-node major">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-year">1982</div>
+                    <div class="timeline-event">Blind Signatures</div>
+                    <div class="timeline-desc">Chaum invents anonymous digital cash</div>
+                </div>
+                <div class="timeline-node">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-year">1985</div>
+                    <div class="timeline-event">DigiCash Founded</div>
+                    <div class="timeline-desc">First electronic cash company</div>
+                </div>
+                <div class="timeline-node major">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-year">1988</div>
+                    <div class="timeline-event">Crypto Anarchist Manifesto</div>
+                    <div class="timeline-desc">Timothy May envisions crypto-liberty</div>
+                </div>
+                <div class="timeline-node major">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-year">1991</div>
+                    <div class="timeline-event">PGP Released</div>
+                    <div class="timeline-desc">Zimmermann gives encryption to the people</div>
+                </div>
+                <div class="timeline-node major">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-year">1992</div>
+                    <div class="timeline-event">Cypherpunks Mailing List</div>
+                    <div class="timeline-desc">Hughes, May, Gilmore launch the movement</div>
+                </div>
+                <div class="timeline-node">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-year">1993</div>
+                    <div class="timeline-event">Cypherpunk Manifesto</div>
+                    <div class="timeline-desc">Eric Hughes codifies the philosophy</div>
+                </div>
+                <div class="timeline-node major">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-year">1997</div>
+                    <div class="timeline-event">Hashcash</div>
+                    <div class="timeline-desc">Adam Back invents proof-of-work</div>
+                </div>
+                <div class="timeline-node major">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-year">1998</div>
+                    <div class="timeline-event">b-money & Bit Gold</div>
+                    <div class="timeline-desc">Wei Dai and Nick Szabo design digital gold</div>
+                </div>
+                <div class="timeline-node">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-year">2002</div>
+                    <div class="timeline-event">Tor Project</div>
+                    <div class="timeline-desc">Anonymous routing goes live</div>
+                </div>
+                <div class="timeline-node">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-year">2004</div>
+                    <div class="timeline-event">RPOW</div>
+                    <div class="timeline-desc">Hal Finney builds reusable proof-of-work</div>
+                </div>
+                <div class="timeline-node">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-year">2006</div>
+                    <div class="timeline-event">WikiLeaks</div>
+                    <div class="timeline-desc">Assange proves crypto enables accountability</div>
+                </div>
+                <div class="timeline-node major">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-year">2008</div>
+                    <div class="timeline-event">Bitcoin Whitepaper</div>
+                    <div class="timeline-desc">Satoshi publishes the blueprint</div>
+                </div>
+                <div class="timeline-node major">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-year">2009</div>
+                    <div class="timeline-event">Genesis Block</div>
+                    <div class="timeline-desc">"Chancellor on brink of second bailout"</div>
+                </div>
+                <div class="timeline-node">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-year">2009</div>
+                    <div class="timeline-event">First BTC Transaction</div>
+                    <div class="timeline-desc">Satoshi sends 10 BTC to Hal Finney</div>
+                </div>
+                <div class="timeline-node">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-year">2010</div>
+                    <div class="timeline-event">Satoshi Vanishes</div>
+                    <div class="timeline-desc">The creator disappears forever</div>
+                </div>
+                <div class="timeline-node">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-year">2014</div>
+                    <div class="timeline-event">Hal Finney Passes</div>
+                    <div class="timeline-desc">A cypherpunk legend preserved in cryo</div>
+                </div>
+                <div class="timeline-node major">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-year">2021</div>
+                    <div class="timeline-event">Bitcoin Hits \$69K ATH</div>
+                    <div class="timeline-desc">Market cap peaks at $1.27 trillion. Every central bank on earth takes notice.</div>
+</div>
+                <div class="timeline-node major">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-year">Now</div>
+                    <div class="timeline-event">The Code Runs</div>
+                    <div class="timeline-desc">Bitcoin: block 900,000+</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="museum-section">
+        <div class="section-label reveal">Hall of Code</div>
+        <h2 class="section-heading reveal">Landmark Projects</h2>
+        <p class="section-desc reveal">The code that changed civilization. Each project a brick in the wall of digital sovereignty.</p>
+        <div class="code-grid">
+            <div class="code-card reveal">
+                <div class="code-card-header">
+                    <span class="code-project-name">PGP</span>
+                    <span class="code-year">1991</span>
+                </div>
+                <div class="code-creator">Philip Zimmermann</div>
+                <div class="code-desc">Pretty Good Privacy — the first widely available strong encryption for the masses. Published as free software, triggering a federal investigation and establishing the precedent that code is speech.</div>
+                <span class="code-badge privacy">Privacy</span>
+            </div>
+            <div class="code-card reveal">
+                <div class="code-card-header">
+                    <span class="code-project-name">Hashcash</span>
+                    <span class="code-year">1997</span>
+                </div>
+                <div class="code-creator">Adam Back</div>
+                <div class="code-desc">A proof-of-work system originally designed to limit email spam. Its core mechanism — computational puzzles that cost real energy to solve — became the foundation of Bitcoin mining.</div>
+                <span class="code-badge genesis">Bitcoin Precursor</span>
+            </div>
+            <div class="code-card reveal">
+                <div class="code-card-header">
+                    <span class="code-project-name">b-money</span>
+                    <span class="code-year">1998</span>
+                </div>
+                <div class="code-creator">Wei Dai</div>
+                <div class="code-desc">A theoretical proposal for a decentralized digital currency with an anonymous, distributed ledger. Never implemented, but directly cited in the Bitcoin whitepaper as foundational inspiration.</div>
+                <span class="code-badge genesis">Bitcoin Precursor</span>
+            </div>
+            <div class="code-card reveal">
+                <div class="code-card-header">
+                    <span class="code-project-name">Bit Gold</span>
+                    <span class="code-year">1998</span>
+                </div>
+                <div class="code-creator">Nick Szabo</div>
+                <div class="code-desc">A mechanism for decentralized digital scarcity using chained proof-of-work. Never launched, but considered the closest direct ancestor to Bitcoin's architecture.</div>
+                <span class="code-badge genesis">Bitcoin Precursor</span>
+            </div>
+            <div class="code-card reveal">
+                <div class="code-card-header">
+                    <span class="code-project-name">Tor</span>
+                    <span class="code-year">2002</span>
+                </div>
+                <div class="code-creator">Dingledine, Mathewson, Syverson</div>
+                <div class="code-desc">The Onion Router — anonymity network that routes traffic through encrypted relays worldwide. Essential infrastructure for privacy, whistleblowing, and censorship resistance.</div>
+                <span class="code-badge privacy">Privacy</span>
+            </div>
+            <div class="code-card reveal">
+                <div class="code-card-header">
+                    <span class="code-project-name">RPOW</span>
+                    <span class="code-year">2004</span>
+                </div>
+                <div class="code-creator">Hal Finney</div>
+                <div class="code-desc">Reusable Proofs of Work — a system for transferring proof-of-work tokens. Bridged the gap between Hashcash's one-time proofs and Bitcoin's reusable digital currency.</div>
+                <span class="code-badge genesis">Bitcoin Precursor</span>
+            </div>
+            <div class="code-card reveal">
+                <div class="code-card-header">
+                    <span class="code-project-name">Bitcoin</span>
+                    <span class="code-year">2009</span>
+                </div>
+                <div class="code-creator">Satoshi Nakamoto</div>
+                <div class="code-desc">A peer-to-peer electronic cash system. Combined proof-of-work, a distributed ledger, cryptographic signatures, and economic incentives into a trustless monetary network. 31,000 lines of C++ that changed everything.</div>
+                <span class="code-badge genesis">Genesis</span>
+            </div>
+        </div>
+    </section>
+    <section class="museum-section">
+        <div class="section-label reveal">The Archives</div>
+        <h2 class="section-heading reveal">Further Reading</h2>
+        <p class="section-desc reveal">Deep dives into the cypherpunk movement and its legacy.</p>
+        {% if articles %}
+            {% for article in articles %}
+            <a href="/articles/{{ article.id }}" class="article-link reveal">
+                <div class="article-link-title">{{ article.title }}</div>
+                <div class="article-link-meta">{{ article.created_at.strftime('%B %d, %Y') }} · {{ article.author }}</div>
+            </a>
+            {% endfor %}
+        {% else %}
+            <div class="empty-articles reveal">
+                <p>Archives are being compiled. Check back for deep dives into the pioneers who made Bitcoin possible.</p>
+            </div>
+        {% endif %}
+    </section>
+</div>
+<div class="exhibit-modal-overlay" id="exhibitModal" onclick="if(event.target===this)closeExhibit()">
+    <div class="exhibit-modal">
+        <button class="modal-close" onclick="closeExhibit()">&times;</button>
+        <div class="modal-portrait" id="modalPortrait">
+            <span class="portrait-initials" id="modalInitials"></span>
+        </div>
+        <div class="modal-body">
+            <div class="modal-name" id="modalName"></div>
+            <div class="modal-era" id="modalEra"></div>
+            <div class="modal-bio" id="modalBio"></div>
+            <div class="modal-quote" id="modalQuote"></div>
+            <div class="modal-contributions-title">KEY CONTRIBUTIONS</div>
+            <div class="modal-contributions" id="modalContributions"></div>
+            <div class="modal-connection" id="modalConnection">
+                <div class="modal-connection-title">Connection to Bitcoin</div>
+                <div class="modal-connection-text" id="modalConnectionText"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+/* ══════════════════════════════════════════════════
+   EXHIBIT DATA — Embedded for zero-latency modals
+   ══════════════════════════════════════════════════ */
+const EXHIBITS = {
+    'Satoshi Nakamoto': {
+        initials: '?',
+        specialClass: 'satoshi',
+        era: '2008 – 2010 (active)',
+        bio: 'The pseudonymous creator of Bitcoin who released the whitepaper "Bitcoin: A Peer-to-Peer Electronic Cash System" on October 31, 2008 and launched the network on January 3, 2009. Satoshi mined the genesis block — embedding the headline "Chancellor on brink of second bailout for banks" — then collaborated with early developers via email and the Bitcointalk forum before vanishing in April 2011. An estimated 1.1 million BTC sit untouched in wallets attributed to Satoshi. No one knows their true identity.',
+        quote: 'The root problem with conventional currency is all the trust that\'s required to make it work. The central bank must be trusted not to debase the currency, but the history of fiat currencies is full of breaches of that trust.',
+        contributions: ['Bitcoin Protocol', 'Proof-of-Work Consensus', 'Genesis Block', 'Blockchain Architecture', 'UTXO Model'],
+        connection: 'Satoshi IS Bitcoin. Every prior cypherpunk project — Hashcash, b-money, Bit Gold, RPOW — was synthesized into Bitcoin\'s elegant design. The creator then did the most cypherpunk thing possible: disappeared, leaving the code to speak for itself.'
+    },
+    'Hal Finney': {
+        initials: 'HF',
+        era: '1992 – 2014',
+        bio: 'Legendary cryptographer who received the very first Bitcoin transaction — 10 BTC from Satoshi Nakamoto on January 12, 2009. A key developer of PGP 2.0 and creator of Reusable Proofs of Work (RPOW), Finney was among the first to run Bitcoin\'s software alongside Satoshi. Despite being diagnosed with ALS in 2009, he continued contributing to Bitcoin until his death in August 2014. His body was cryopreserved by the Alcor Life Extension Foundation.',
+        quote: 'Bitcoin seems to be a very promising idea. I like the idea of basing security on the assumption that the CPU power of honest participants outweighs that of the attacker.',
+        contributions: ['First BTC Transaction Recipient', 'RPOW System', 'PGP 2.0 Development', 'Early Bitcoin Mining & Bug Fixes'],
+        connection: 'Hal Finney was Bitcoin\'s first believer. He ran the second node, received the first transaction, reported the first bugs, and mined blocks in Bitcoin\'s earliest days. His RPOW system was the most direct technical ancestor to Bitcoin\'s reusable proof-of-work.'
+    },
+    'Nick Szabo': {
+        initials: 'NS',
+        era: '1990s – present',
+        bio: 'Polymath computer scientist, legal scholar, and cryptographer who designed Bit Gold in 1998 — widely considered the most direct precursor to Bitcoin. Coined the term "smart contracts" in 1994 and pioneered theoretical work on digital property rights and trustless agreements. His deep interdisciplinary knowledge of cryptography, economics, and law made him uniquely positioned to envision decentralized money.',
+        quote: 'Trusted third parties are security holes.',
+        contributions: ['Bit Gold Design', 'Smart Contracts Concept', 'Digital Property Rights Theory', 'Secure Timestamping'],
+        connection: 'Bit Gold is the closest known ancestor to Bitcoin\'s architecture. Szabo\'s concept of unforgeable digital scarcity through computational proof-of-work directly maps to Bitcoin\'s mining mechanism. His "smart contracts" concept later inspired Ethereum and the entire programmable money movement.'
+    },
+    'Adam Back': {
+        initials: 'AB',
+        era: '1997 – present',
+        bio: 'British cryptographer who invented Hashcash in 1997, a proof-of-work system designed to combat email spam. Hashcash became the core mining mechanism cited in the Bitcoin whitepaper. Back is now CEO of Blockstream, building Bitcoin infrastructure including the Liquid sidechain and satellite network. One of the few people Satoshi directly emailed before launching Bitcoin.',
+        quote: 'Bitcoin is the first time we\'ve achieved digital scarcity. You can\'t copy it, you can\'t counterfeit it, and no government can inflate it away.',
+        contributions: ['Hashcash (Proof-of-Work)', 'Blockstream', 'Liquid Network', 'Bitcoin Satellite'],
+        connection: 'Hashcash is cited in the Bitcoin whitepaper as foundational technology. The proof-of-work concept — that solving a computational puzzle proves real-world energy expenditure — is the beating heart of Bitcoin mining. Satoshi contacted Back personally before launching Bitcoin.'
+    },
+    'Wei Dai': {
+        initials: 'WD',
+        era: '1998 – present',
+        bio: 'Computer engineer and cryptographer who proposed b-money in November 1998, a protocol for a decentralized digital currency maintained by an anonymous distributed network. Also created the Crypto++ cryptographic library, one of the most widely-used crypto libraries in the world. Intensely private, Wei Dai rarely makes public appearances.',
+        quote: 'I am fascinated by Tim May\'s crypto-anarchy. Unlike the communities traditionally associated with the word "anarchy," in a crypto-anarchy the government is not temporarily destroyed but permanently forbidden.',
+        contributions: ['b-money Proposal', 'Crypto++ Library', 'VMAC Algorithm', 'Digital Cash Theory'],
+        connection: 'The b-money proposal is the FIRST citation in the Bitcoin whitepaper. Wei Dai\'s concept of a decentralized ledger maintained by participants who prove computational work directly influenced Bitcoin\'s design. The smallest unit of Ether is named "wei" in his honor.'
+    },
+    'David Chaum': {
+        initials: 'DC',
+        era: '1983 – present',
+        bio: 'The godfather of digital currency. In 1982, Chaum invented blind signatures — a cryptographic technique enabling anonymous digital payments. He founded DigiCash in 1990 and launched ecash, the world\'s first digital currency, which was tested by Deutsche Bank and others. Though DigiCash went bankrupt in 1998, every digital currency since stands on Chaum\'s foundational work.',
+        quote: 'You have to let people approach you on their own terms. Security without identification protects the privacy of the individual.',
+        contributions: ['Blind Signatures', 'DigiCash / eCash', 'Mix Networks', 'Anonymous Credentials', 'Dining Cryptographers Problem'],
+        connection: 'Chaum solved the fundamental problem of digital cash: how to prove a payment is valid without revealing who made it. His blind signature scheme and digital cash concepts established the entire field that Bitcoin later revolutionized by removing the need for a trusted central server.'
+    },
+    'Timothy C. May': {
+        initials: 'TM',
+        era: '1988 – 2018',
+        bio: 'Former Intel physicist who authored "The Crypto Anarchist Manifesto" in 1988, predicting that cryptography would fundamentally alter the relationship between individuals and the state. Co-founded the Cypherpunks mailing list in 1992 with Eric Hughes and John Gilmore. His vision of "crypto-anarchy" — where cryptography enables individuals to transact, communicate, and organize beyond government reach — directly prefigured Bitcoin. Passed away in 2018.',
+        quote: 'Just as the technology of printing altered and reduced the power of medieval guilds and the social power structure, so too will cryptologic methods fundamentally alter the nature of corporations and of government interference in economic transactions.',
+        contributions: ['Crypto Anarchist Manifesto', 'Cypherpunks Mailing List Co-founder', 'BlackNet Concept', 'Cyphernomicon FAQ'],
+        connection: 'May\'s Crypto Anarchist Manifesto (1988) was the philosophical declaration of independence that inspired the entire cypherpunk movement. His vision of anonymous digital cash, untraceable transactions, and economic sovereignty became reality twenty years later with Bitcoin.'
+    },
+    'Eric Hughes': {
+        initials: 'EH',
+        era: '1993 – present',
+        bio: 'Mathematician and programmer who co-founded the Cypherpunks mailing list and authored "A Cypherpunk\'s Manifesto" on March 9, 1993 — the definitive statement of the movement\'s philosophy. The manifesto\'s central thesis — "Cypherpunks write code" — established that privacy must be built with technology, not begged from legislators. Hughes organized the first physical cypherpunk meetings in the San Francisco Bay Area.',
+        quote: 'Cypherpunks write code. We know that someone has to write software to defend privacy, and since we can\'t get privacy unless we all do, we\'re going to write it.',
+        contributions: ['A Cypherpunk\'s Manifesto', 'Cypherpunks Mailing List Co-founder', 'Anonymous Remailer Systems', 'Cypherpunk Philosophy'],
+        connection: 'Hughes\' manifesto crystallized the ethos that produced Bitcoin. "Cypherpunks write code" is not a slogan — it is a strategic doctrine. The insistence on building systems rather than petitioning authorities is what led, step by step, from anonymous remailers to PGP to Hashcash to Bitcoin.'
+    },
+    'John Gilmore': {
+        initials: 'JG',
+        era: '1990s – present',
+        bio: 'Early Sun Microsystems employee (employee #5) who became one of the most important digital rights activists in history. Co-founded both the Electronic Frontier Foundation (EFF) and the Cypherpunks mailing list. His famous declaration "The Net interprets censorship as damage and routes around it" became a defining principle of internet freedom. Funded key legal battles for encryption rights.',
+        quote: 'The Net interprets censorship as damage and routes around it.',
+        contributions: ['EFF Co-founder', 'Cypherpunks Mailing List Co-founder', 'GNU Project Contributor', 'Digital Rights Legal Battles'],
+        connection: 'Gilmore\'s legal and financial support was crucial to establishing that strong encryption is a constitutional right, not a weapon. Without the legal precedents he helped fund — especially against US export controls on cryptography — the tools needed to build Bitcoin might have remained classified.'
+    },
+    'Philip Zimmermann': {
+        initials: 'PZ',
+        era: '1991 – present',
+        bio: 'Creator of Pretty Good Privacy (PGP), the most widely used email encryption software in history. When Zimmermann published PGP as free software in 1991, the US government launched a three-year criminal investigation for "exporting munitions" — because strong encryption was classified as a weapon. The case was eventually dropped, establishing the principle that publishing cryptographic code is protected speech.',
+        quote: 'If privacy is outlawed, only outlaws will have privacy.',
+        contributions: ['PGP Encryption', 'OpenPGP Standard', 'Silent Circle', 'ZRTP Voice Encryption'],
+        connection: 'PGP proved that military-grade encryption could be given to ordinary people — and that the government couldn\'t stop it. This legal and philosophical victory was essential to Bitcoin: if publishing strong crypto code were still illegal, the Bitcoin whitepaper and software could never have been freely distributed.'
+    },
+    'Julian Assange': {
+        initials: 'JA',
+        era: '2006 – present',
+        bio: 'Australian publisher, activist, and programmer who founded WikiLeaks in 2006, creating the world\'s first large-scale platform for anonymous whistleblowing using cryptographic submission systems. A cypherpunk in the truest sense — he used code to enable accountability. Spent seven years in the Ecuadorian embassy in London and years in Belmarsh prison for publishing classified documents that exposed government and corporate malfeasance.',
+        quote: 'Cryptography is the ultimate form of non-violent direct action.',
+        contributions: ['WikiLeaks', 'Rubberhose Deniable Encryption', 'Anonymous Submission Systems', 'Crypto-Enabled Whistleblowing'],
+        connection: 'WikiLeaks proved that cryptography could hold the most powerful institutions on earth accountable. When traditional payment processors blocked WikiLeaks in 2010, Bitcoin provided an uncensorable alternative — one of Bitcoin\'s earliest and most consequential real-world use cases.'
+    },
+    'Whitfield Diffie': {
+        initials: 'WD',
+        era: '1976 – present',
+        bio: 'American cryptographer who, alongside Martin Hellman, invented public-key cryptography in 1976 — arguably the most important breakthrough in the history of cryptography. The Diffie-Hellman key exchange enabled two parties to establish a shared secret over an insecure channel without prior contact. This single innovation made secure internet communication, digital signatures, and ultimately cryptocurrency possible.',
+        quote: 'The way to build a secure system is not to make everything secret. The way to build a secure system is to make the mechanism for encryption public.',
+        contributions: ['Diffie-Hellman Key Exchange', 'Public-Key Cryptography', 'Turing Award (2015)', 'Cryptographic Revolution'],
+        connection: 'Without Diffie-Hellman, there is no Bitcoin. Public-key cryptography is the foundation upon which all cryptocurrency rests — it enables users to have a public address (public key) while maintaining exclusive control of their funds (private key). Every Bitcoin transaction uses Diffie\'s invention.'
+    },
+    'Ralph Merkle': {
+        initials: 'RM',
+        era: '1970s – present',
+        bio: 'Computer scientist who independently invented public-key cryptography and created Merkle trees — a data structure where every leaf node is labeled with the hash of a data block, and every non-leaf node is labeled with the cryptographic hash of its children. This elegant structure enables efficient and secure verification of large data sets. Merkle\'s work on cryptographic hashing laid essential groundwork for blockchain technology.',
+        quote: 'The goal of cryptography is to enable two entities to communicate in a way that is private — to share information without fear of eavesdroppers.',
+        contributions: ['Merkle Trees', 'Public-Key Cryptography', 'Cryptographic Hashing', 'Merkle Puzzles'],
+        connection: 'Merkle trees are fundamental to Bitcoin\'s block structure. Every Bitcoin block organizes its transactions into a Merkle tree, enabling any node to efficiently verify that a transaction is included in a block without downloading the entire blockchain. This is how SPV (Simplified Payment Verification) wallets work.'
+    }
+};
+/* ── IMAGE MAP (Wikipedia Commons where available, graceful fallback) ── */
+const PORTRAIT_IMAGES = {
+    'David Chaum': 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/David_Chaum_in_2019.png/440px-David_Chaum_in_2019.png',
+    'Whitfield Diffie': 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/Whitfield_Diffie_Royal_Society.jpg/440px-Whitfield_Diffie_Royal_Society.jpg',
+    'Philip Zimmermann': 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Philip_Zimmermann.jpg/440px-Philip_Zimmermann.jpg',
+    'Ralph Merkle': 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/RalphMerkle.jpg/440px-RalphMerkle.jpg',
+    'Julian Assange': 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Julian_Assange_26C3.jpg/440px-Julian_Assange_26C3.jpg',
+    'Adam Back': 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Adam_Back_profile_photo.jpg/440px-Adam_Back_profile_photo.jpg',
+    'Hal Finney': 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Hal_Finney_%28computer_scientist%29.jpg/440px-Hal_Finney_%28computer_scientist%29.jpg',
+    'Tim May': 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Timothy_C_May.jpg/440px-Timothy_C_May.jpg',
+    'Eric Hughes': 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/EricHughes.jpg/440px-EricHughes.jpg',
+    'John Gilmore': 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/John_Gilmore_at_EFF.jpg/440px-John_Gilmore_at_EFF.jpg',
+    'Nick Szabo': 'https://unavatar.io/twitter/NickSzabo4',
+    'Wei Dai': 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Wei_Dai_2004.jpg/440px-Wei_Dai_2004.jpg',
+    'Satoshi Nakamoto': null
+};
+/* Load portraits into gallery cards */
+document.addEventListener('DOMContentLoaded', function() {
+    const cards = document.querySelectorAll('.exhibit-card');
+    cards.forEach(function(card, idx) {
+        const name = card.getAttribute('data-name');
+        if (PORTRAIT_IMAGES[name]) {
+            const img = card.querySelector('.portrait-img');
+            if (img) {
+                img.onload = function() { this.style.display='block'; var ini=card.querySelector('.portrait-initials'); if(ini) ini.style.display='none'; };
+                img.onerror = function() { this.style.display='none'; };
+                img.src = PORTRAIT_IMAGES[name];
+            }
+        }
+    });
+    /* Scroll reveal */
+    const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(e) {
+            if (e.isIntersecting) {
+                e.target.classList.add('visible');
+                observer.unobserve(e.target);
+            }
+        });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal').forEach(function(el) { observer.observe(el); });
+    /* Keyboard close */
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') closeExhibit();
+    });
+});
+/* ── MODAL LOGIC ── */
+function openExhibit(name) {
+    const data = EXHIBITS[name];
+    if (!data) return;
+    const overlay = document.getElementById('exhibitModal');
+    /* Portrait */
+    const portrait = document.getElementById('modalPortrait');
+    const initials = document.getElementById('modalInitials');
+    const existingImg = portrait.querySelector('img');
+    if (existingImg) existingImg.remove();
+    if (PORTRAIT_IMAGES[name]) {
+        const img = document.createElement('img');
+        img.src = PORTRAIT_IMAGES[name];
+        img.alt = name;
+        img.onerror = function() { this.remove(); initials.style.display = 'flex'; };
+        img.onload = function() { initials.style.display = 'none'; };
+        portrait.insertBefore(img, initials);
+    }
+    initials.textContent = data.initials;
+    initials.className = 'portrait-initials' + (data.specialClass ? ' ' + data.specialClass : '');
+    initials.style.display = PORTRAIT_IMAGES[name] ? 'none' : 'flex';
+    /* Text */
+    document.getElementById('modalName').textContent = name;
+    document.getElementById('modalEra').textContent = data.era;
+    document.getElementById('modalBio').textContent = data.bio;
+    document.getElementById('modalQuote').textContent = '"' + data.quote + '"';
+    /* Contributions */
+    const contEl = document.getElementById('modalContributions');
+    contEl.innerHTML = '';
+    data.contributions.forEach(function(c) {
+        const tag = document.createElement('span');
+        tag.className = 'contribution-tag';
+        tag.textContent = c;
+        contEl.appendChild(tag);
+    });
+    /* Connection */
+    document.getElementById('modalConnectionText').textContent = data.connection;
+    overlay.classList.add('active');
+    document.body.style.overflow = 'hidden';
+    document.documentElement.style.overflow = 'hidden';
+}
+function closeExhibit() {
+    var el = document.getElementById('exhibitModal');
+    el.classList.remove('active');
+    document.body.style.overflow = '';
+    document.body.style.position = '';
+    document.documentElement.style.overflow = '';
+}
+</script>
+{% endblock %}

@@ -1,0 +1,139 @@
+{% extends "_legacy.html" %}
+{% block title %}Sarah's Daily Intelligence Briefing | Protocol Pulse{% endblock %}
+{% block extra_css %}
+<style>
+:where(.legacy) .sarah-briefing{font-family:var(--font);line-height:1.8}
+:where(.legacy) .sarah-header{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:2rem;margin-bottom:2rem;backdrop-filter:blur(10px)}
+:where(.legacy) .sarah-avatar{width:60px;height:60px;border-radius:50%;background:var(--button);display:flex;align-items:center;justify-content:center;font-size:1.5rem;font-weight:600;color:var(--on-accent);border:2px solid rgb(var(--c-mark) / .5)}
+:where(.legacy) .sarah-name{font-family:var(--font);font-size:1.5rem;font-weight:600;color:var(--text)}
+:where(.legacy) .sarah-title{color:var(--accent);font-size:0.9rem;letter-spacing:0.05em}
+:where(.legacy) .brief-date{font-family:var(--font);font-size:0.85rem;color:var(--text-3)}
+:where(.legacy) .glass-panel{background:rgb(var(--c-bg) / .7);border:1px solid var(--line);border-radius:12px;padding:1.5rem;margin-bottom:1.5rem;backdrop-filter:blur(10px)}
+:where(.legacy) .section-title{font-family:var(--font);font-size:1.3rem;font-weight:600;color:var(--text);margin-bottom:1rem;display:flex;align-items:center;gap:0.5rem}
+:where(.legacy) .section-title::before{content:'';width:4px;height:20px;background:var(--button);border-radius:2px;color:var(--on-accent)}
+:where(.legacy) .macro-state{font-size:1.1rem;color:var(--text)}
+:where(.legacy) .signal-card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:1.25rem;margin-bottom:1rem;transition:all 0.3s ease}
+:where(.legacy) .signal-card:hover{border-color:rgb(var(--c-mark) / .5);transform:translateX(4px)}
+:where(.legacy) .signal-number{font-family:var(--font);font-size:0.75rem;color:var(--accent);letter-spacing:0.1em;margin-bottom:0.5rem}
+:where(.legacy) .signal-quote{font-family:var(--font);font-size:1.05rem;color:var(--text);font-style:italic;margin-bottom:0.75rem;border-left:2px solid rgb(var(--c-mark) / .5);padding-left:1rem}
+:where(.legacy) .signal-source{font-family:var(--font);font-size:0.8rem}
+:where(.legacy) .signal-source a{color:var(--accent);text-decoration:none;transition:color 0.2s ease}
+:where(.legacy) .signal-source a:hover{color:var(--accent);text-decoration:underline}
+:where(.legacy) .impact-score{font-family:var(--mono);font-size:0.75rem;padding:0.25rem 0.5rem;border-radius:4px;background:rgb(var(--c-mark) / .14);color:var(--accent)}
+:where(.legacy) .network-metrics{display:grid;grid-template-columns:repeat(auto-fit, minmax(150px, 1fr));gap:1rem}
+:where(.legacy) .metric-card{background:rgb(var(--c-bg) / .6);border:1px solid var(--line);border-radius:8px;padding:1rem;text-align:center}
+:where(.legacy) .metric-label{font-family:var(--font);font-size:0.7rem;color:var(--text-3);letter-spacing:0.05em;margin-bottom:0.5rem}
+:where(.legacy) .metric-value{font-family:var(--mono);font-size:1.1rem;color:var(--text);font-weight:500}
+:where(.legacy) .calibration-text{font-family:var(--font);font-size:1rem;color:var(--text)}
+:where(.legacy) .emergency-flash{background:var(--bg);border:2px solid rgb(var(--c-mark) / .5)}
+:where(.legacy) .flash-badge{background:var(--button);color:var(--on-accent);font-family:var(--font);font-size:0.7rem;padding:0.25rem 0.75rem;border-radius:4px;letter-spacing:0.1em}
+:where(.legacy) .no-briefings{text-align:center;padding:3rem;color:var(--text-3)}
+:where(.legacy) .briefing-list{margin-top:2rem}
+:where(.legacy) .briefing-item{display:flex;align-items:center;justify-content:space-between;padding:1rem;background:rgb(var(--c-bg) / .5);border:1px solid var(--line);border-radius:8px;margin-bottom:0.75rem;transition:all 0.2s ease}
+:where(.legacy) .briefing-item:hover{border-color:rgb(var(--c-mark) / .5);background:rgb(var(--c-bg) / .7)}
+:where(.legacy) .briefing-item a{color:var(--text);text-decoration:none}
+</style>
+{% endblock %}
+{% block content %}
+<h1 class="sr-only">{{ self.title()|replace(" | Protocol Pulse", "")|replace(" - Protocol Pulse", "")|replace(" — Protocol Pulse", "") }}</h1>
+<div class="container py-5 sarah-briefing">
+    <div class="sarah-header">
+        <div class="d-flex align-items-center gap-3 mb-3">
+            <div class="sarah-avatar">S</div>
+            <div>
+                <div class="sarah-name">Sarah Chen</div>
+                <div class="sarah-title">MACRO ANALYST | PROTOCOL PULSE INTELLIGENCE</div>
+            </div>
+        </div>
+        <p class="mb-0 text-white-50" style="font-size:0.95rem">
+            Daily intelligence briefings powered by AI analysis of the Master Operative Relay. 
+            Tracking 20+ legendary voices in the Bitcoin ecosystem.
+        </p>
+    </div>
+    {% if latest_brief %}
+    <div class="glass-panel">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2 class="section-title mb-0">The Macro State</h2>
+            <span class="brief-date">{{ latest_brief.brief_date.strftime('%B %d, %Y') }} | 06:00 UTC</span>
+        </div>
+        <p class="macro-state">{{ latest_brief.macro_state }}</p>
+    </div>
+    <div class="glass-panel">
+        <h2 class="section-title">Top 3 Intercepted Signals</h2>
+        {% set signals = latest_brief.get_signals() %}
+        {% for signal in signals %}
+        <div class="signal-card">
+            <div class="signal-number">SIGNAL {{ '%02d' | format(loop.index) }}</div>
+            <div class="signal-quote">"{{ signal.title }}"</div>
+            <div class="d-flex justify-content-between align-items-center">
+                <div class="signal-source">
+                    <a href="{{ signal.url }}" target="_blank" rel="noopener">{{ signal.source }}</a>
+                </div>
+                <span class="impact-score">Impact: {{ '%.0f' | format(signal.impact) }}/100</span>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    <div class="glass-panel">
+        <h2 class="section-title">Network Calibration</h2>
+        <p class="calibration-text">{{ latest_brief.network_calibration }}</p>
+        <div class="network-metrics mt-4">
+            <div class="metric-card">
+                <div class="metric-label">MEMPOOL STATE</div>
+                <div class="metric-value">{{ latest_brief.mempool_state or 'N/A' }}</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-label">HASHRATE</div>
+                <div class="metric-value">{{ latest_brief.hashrate_state or 'N/A' }}</div>
+            </div>
+        </div>
+    </div>
+    {% if latest_brief.article_id %}
+    <div class="text-center mt-4">
+        <a href="{{ '/articles/' + str(latest_brief.article_id) }}" class="btn btn-outline-danger">
+            Read Full Briefing Article
+        </a>
+    </div>
+    {% endif %}
+    {% else %}
+    <div class="glass-panel no-briefings">
+        <i class="bi bi-broadcast" style="font-size:3rem;opacity:0.3"></i>
+        <h3 class="mt-3">No Briefings Yet</h3>
+        <p class="text-white-50">Sarah's first daily intelligence briefing will be published at 06:00 UTC.</p>
+    </div>
+    {% endif %}
+    {% if emergency_flash %}
+    <div class="glass-panel emergency-flash mt-4">
+        <div class="d-flex align-items-center gap-2 mb-3">
+            <span class="flash-badge">EMERGENCY FLASH</span>
+            <span class="text-white-50" style="font-size:0.8rem">{{ emergency_flash.triggered_at.strftime('%H:%M UTC') }}</span>
+        </div>
+        <h4 class="text-white mb-2">{{ emergency_flash.direction|upper }} Sentiment Shift Detected</h4>
+        <p class="text-white-50 mb-2">
+            Drift magnitude: {{ '%.0f' | format(emergency_flash.drift_magnitude * 100) }}% in 60 minutes
+        </p>
+        {% if emergency_flash.article_id %}
+        <a href="{{ '/articles/' + str(emergency_flash.article_id) }}" class="btn btn-danger btn-sm">
+            View Full Alert
+        </a>
+        {% endif %}
+    </div>
+    {% endif %}
+    {% if past_briefs %}
+    <div class="briefing-list">
+        <h3 class="section-title">Previous Briefings</h3>
+        {% for brief in past_briefs %}
+        <div class="briefing-item">
+            <div>
+                <a href="{{ '/articles/' + str(brief.article_id) }}">
+                    <strong>{{ brief.brief_date.strftime('%B %d, %Y') }}</strong>
+                </a>
+                <div class="text-white-50" style="font-size:0.85rem">{{ brief.macro_state[:100] }}...</div>
+            </div>
+            <span class="brief-date">{{ brief.brief_date.strftime('%a') }}</span>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

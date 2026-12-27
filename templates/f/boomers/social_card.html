@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>{{ episode.title if episode else 'Episode' }} — The Bitcoin Boomers</title>
+<style>
+:where(.legacy) *{margin:0;padding:0;box-sizing:border-box}
+.legacy,.legacy{width:1200px;height:630px;overflow:hidden;font-family:var(--font);background:var(--bg);color:var(--text)}
+:where(.legacy) .card{width:1200px;height:630px;position:relative;background:var(--bg);padding:64px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+:where(.legacy) .card::before{content:'';position:absolute;inset:0;pointer-events:none}
+:where(.legacy) .card__top-bar{height:6px;background:var(--caution);position:absolute;top:0;left:0;right:0;color:var(--on-accent)}
+:where(.legacy) .card__header{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1}
+:where(.legacy) .card__brand{display:flex;align-items:baseline;gap:14px}
+:where(.legacy) .card__wordmark{font-family:var(--font);font-weight:700;font-size:32px;color:var(--text);letter-spacing:-0.01em}
+:where(.legacy) .card__wordmark-gold{color:var(--caution)}
+:where(.legacy) .card__eyebrow{font-family:var(--font);font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--caution);padding:6px 14px;border:1px solid rgb(var(--c-caution) / .5)}
+:where(.legacy) .card__body{position:relative;z-index:1;max-width:900px}
+:where(.legacy) .card__ep-num{font-family:var(--font);font-size:16px;letter-spacing:.1em;text-transform:uppercase;color:var(--caution);margin-bottom:22px}
+:where(.legacy) .card__title{font-family:var(--font);font-weight:700;font-size:72px;line-height:1.02;color:var(--text);letter-spacing:-0.02em;margin-bottom:32px}
+:where(.legacy) .card__hosts{font-family:var(--font);font-style:italic;font-weight:400;font-size:24px;color:var(--text-2)}
+:where(.legacy) .card__footer{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;padding-top:24px;border-top:1px solid rgb(var(--c-caution) / .5)}
+:where(.legacy) .card__pp-mark{font-family:var(--font);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3)}
+:where(.legacy) .card__pp-mark-red{color:var(--accent);font-weight:600}
+:where(.legacy) .card__date{font-family:var(--font);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3)}
+:where(.legacy) .card__frame{position:absolute;inset:40px;border:1px solid var(--line);pointer-events:none}
+</style>
+</head>
+<body>
+<div class="card">
+    <div class="card__top-bar"></div>
+    <div class="card__frame" aria-hidden="true"></div>
+    <div class="card__header">
+        <div class="card__brand">
+            <span class="card__wordmark">The <span class="card__wordmark-gold">Bitcoin</span> Boomers</span>
+        </div>
+        <div class="card__eyebrow">New Episode</div>
+    </div>
+    <div class="card__body">
+        <div class="card__ep-num">Episode {{ episode.num if episode else '07' }} &middot; {{ episode.duration if episode else '52 min' }}</div>
+        <h1 class="card__title">{{ episode.title if episode else 'Why Your CPA Is Wrong About Bitcoin' }}</h1>
+        <p class="card__hosts">with Gary Leland, Lawrence Lepard &amp; Bob Burnett</p>
+    </div>
+    <div class="card__footer">
+        <span class="card__pp-mark">A <span class="card__pp-mark-red">Protocol Pulse</span> Series</span>
+        <span class="card__date">{{ episode.date if episode else 'April 14, 2026' }}</span>
+    </div>
+</div>
+</body>
+</html>

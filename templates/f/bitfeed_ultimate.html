@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bitfeed Ultimate | Protocol Pulse</title>
+    <style>
+:where(.legacy) *{margin:0;padding:0;box-sizing:border-box}
+:where(.legacy) #container{position:fixed;top:0;left:0;width:100vw;height:100vh}
+:where(.legacy) #bitfeed-canvas{display:block;width:100%;height:100%}
+:where(.legacy) .hud{position:fixed;top:30px;left:30px;background:var(--bg);border:1px solid rgb(var(--c-mark) / .5);border-radius:12px;padding:20px;backdrop-filter:blur(10px);z-index:100;min-width:240px}
+:where(.legacy) .hud-label{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--text-3);margin-bottom:8px}
+:where(.legacy) .hud-value{font-size:24px;font-weight:700;color:var(--accent);margin-bottom:20px}
+:where(.legacy) .hud-progress{width:200px;height:4px;background:var(--surface-2);border-radius:2px;overflow:hidden;margin-bottom:8px}
+:where(.legacy) .hud-progress-bar{height:100%;background:var(--button);transition:width 0.3s ease;width:0%;color:var(--on-accent)}
+:where(.legacy) .hud-status{font-size:11px;color:var(--text-2)}
+:where(.legacy) .sovereign-toggle{margin-top:15px;padding-top:15px;border-top:1px solid var(--line);display:flex;align-items:center;gap:10px}
+:where(.legacy) .sovereign-toggle label{font-size:11px;color:var(--text-2);text-transform:uppercase;letter-spacing:0.1em}
+:where(.legacy) .toggle-switch{position:relative;width:44px;height:24px}
+:where(.legacy) .toggle-switch input{opacity:0;width:0;height:0}
+:where(.legacy) .toggle-slider{position:absolute;cursor:pointer;top:0;left:0;right:0;bottom:0;background:var(--surface-2);transition:0.3s;border-radius:24px}
+:where(.legacy) .toggle-slider:before{position:absolute;content:"";height:16px;width:16px;left:4px;bottom:4px;background:var(--text);transition:0.3s;border-radius:50%}
+:where(.legacy) input:checked + .toggle-slider{background:var(--data-line);color:var(--on-accent)}
+:where(.legacy) input:checked + .toggle-slider:before{transform:translateX(20px)}
+:where(.legacy) #block-notification{position:fixed;top:50%;left:50%;transform:translate(-50%, -50%) scale(0);background:var(--button);border:3px solid var(--line-strong);border-radius:16px;padding:40px 60px;text-align:center;z-index:1000;transition:transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);color:var(--on-accent)}
+:where(.legacy) #block-notification.show{transform:translate(-50%, -50%) scale(1)}
+:where(.legacy) #block-notification h2{font-size:48px;font-weight:700;margin-bottom:15px}
+:where(.legacy) #block-notification p{font-size:20px;opacity:0.9}
+:where(.legacy) .back-link{position:fixed;bottom:30px;right:30px;background:var(--bg);border:1px solid var(--line);color:var(--text-3);text-decoration:none;padding:12px 24px;border-radius:8px;font-size:14px;transition:all 0.3s ease;z-index:100}
+:where(.legacy) .back-link:hover{border-color:var(--mark);color:var(--text)}
+</style>
+</head>
+<body>
+    <div id="container">
+        <canvas id="bitfeed-canvas"></canvas>
+    </div>
+    <div class="hud">
+        <div class="hud-label">Current Block</div>
+        <div class="hud-value" id="block-height">---</div>
+        <div class="hud-label">Assembly Progress</div>
+        <div class="hud-progress">
+            <div class="hud-progress-bar" id="progress-bar"></div>
+        </div>
+        <div class="hud-status" id="status">Initializing...</div>
+        <div class="sovereign-toggle">
+            <label for="sovereign-toggle">Sovereign Mode</label>
+            <label class="toggle-switch">
+                <input type="checkbox" id="sovereign-toggle">
+                <span class="toggle-slider"></span>
+            </label>
+        </div>
+    </div>
+    <div id="block-notification">
+        <h2>NEW BLOCK MINED</h2>
+        <p id="notification-height">Block #---</p>
+    </div>
+    <a href="/" class="back-link">← Back to Protocol Pulse</a>
+    <script src="{{ url_for('static', filename='js/bitfeed_ultimate.js') }}?v={{ range(100000, 999999) | random }}"></script>
+</body>
+</html>

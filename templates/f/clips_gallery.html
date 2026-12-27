@@ -1,0 +1,270 @@
+{% extends "_legacy.html" %}
+{% block icons %}{{ icon_css('arrow-left brain check-circle download film magic pause play share spinner video video-slash x-twitter youtube') }}{% endblock %}
+{% block title %}Signal Clips | Protocol Pulse{% endblock %}
+{% block head %}
+<style>
+.legacy{--pp-blur:45px}
+:where(.legacy) .clips-page{min-height:100vh;background:var(--bg);padding:100px 20px 60px;position:relative}
+:where(.legacy) .clips-page::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background:none;pointer-events:none;z-index:0}
+:where(.legacy) .clips-page > *{position:relative;z-index:1}
+:where(.legacy) .clips-header{text-align:center;margin-bottom:50px}
+:where(.legacy) .back-nav{position:fixed;top:80px;left:20px;z-index:1000}
+:where(.legacy) .back-btn{display:inline-flex;align-items:center;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 20px;color:var(--text);text-decoration:none;font-family:var(--font);font-size:0.85rem;backdrop-filter:blur(45px);-webkit-backdrop-filter:blur(45px);transition:all 0.3s ease}
+:where(.legacy) .back-btn:hover{background:rgb(var(--c-mark) / .2);border-color:var(--mark);color:var(--text);transform:translateX(-3px)}
+:where(.legacy) .back-btn i{color:var(--accent)}
+:where(.legacy) .clips-title{font-family:var(--font);font-size:clamp(2rem, 5vw, 3rem);font-weight:700;color:var(--text);margin-bottom:15px;letter-spacing:-1px}
+:where(.legacy) .clips-title i{color:var(--accent);margin-right:15px}
+:where(.legacy) .clips-subtitle{color:var(--text-3);font-family:var(--font);font-size:0.9rem;letter-spacing:1px}
+:where(.legacy) .clips-grid{display:grid;grid-template-columns:repeat(auto-fill, minmax(300px, 1fr));gap:25px;max-width:1400px;margin:0 auto}
+:where(.legacy) .clip-card{background:var(--bg);border:1px solid var(--line);border-radius:20px;overflow:hidden;backdrop-filter:blur(45px);-webkit-backdrop-filter:blur(45px);transition:all 0.4s cubic-bezier(0.4, 0, 0.2, 1)}
+:where(.legacy) .clip-card:hover{border-color:var(--mark);transform:translateY(-5px);box-shadow:none}
+:where(.legacy) .clip-video-container{position:relative;padding-top:177.78%;background:var(--bg)}
+:where(.legacy) .clip-video{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover}
+:where(.legacy) .clip-overlay{position:absolute;inset:0;background:var(--bg);display:flex;align-items:flex-end;padding:20px;opacity:0;transition:opacity 0.3s ease}
+:where(.legacy) .clip-card:hover .clip-overlay{opacity:1}
+:where(.legacy) .play-btn{position:absolute;top:50%;left:50%;transform:translate(-50%, -50%);width:70px;height:70px;background:var(--button);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--on-accent);font-size:1.8rem;cursor:pointer;transition:all 0.3s ease}
+:where(.legacy) .play-btn:hover{transform:translate(-50%, -50%) scale(1.1);background:var(--button);color:var(--on-accent)}
+:where(.legacy) .clip-info{padding:20px}
+:where(.legacy) .clip-title{font-family:var(--font);font-size:1rem;color:var(--text);margin-bottom:10px;font-weight:600;line-height:1.4}
+:where(.legacy) .clip-meta{display:flex;justify-content:space-between;align-items:center}
+:where(.legacy) .clip-date{font-family:var(--font);font-size:0.75rem;color:var(--text-3)}
+:where(.legacy) .clip-badge{background:rgb(var(--c-mark) / .14);color:var(--accent);padding:5px 12px;border-radius:20px;font-family:var(--font);font-size:0.7rem;font-weight:600}
+:where(.legacy) .clip-actions{display:flex;gap:10px;margin-top:15px}
+:where(.legacy) .clip-action-btn{flex:1;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px;color:var(--text-2);font-family:var(--font);font-size:0.75rem;cursor:pointer;transition:all 0.3s ease;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:6px}
+:where(.legacy) .clip-action-btn:hover{background:rgb(var(--c-mark) / .2);border-color:var(--mark);color:var(--text)}
+:where(.legacy) .clip-publish-btn{flex:0 0 auto;padding:10px 12px}
+:where(.legacy) .clip-publish-btn:hover{transform:scale(1.1)}
+:where(.legacy) .clip-publish-btn i.ic-x-twitter{color:var(--text)}
+:where(.legacy) .clip-publish-btn i.ic-youtube{color:var(--accent)}
+:where(.legacy) .empty-state{text-align:center;padding:100px 20px;color:var(--text-3);font-family:var(--mono)}
+:where(.legacy) .empty-state i{font-size:5rem;margin-bottom:25px;opacity:0.2}
+:where(.legacy) .empty-state h3{color:var(--text-2);margin-bottom:15px}
+:where(.legacy) .clips-status{display:flex;justify-content:center;gap:12px;margin-top:20px;flex-wrap:wrap}
+:where(.legacy) .status-badge{display:inline-flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:6px 14px;font-family:var(--font);font-size:0.7rem;color:var(--text-3)}
+:where(.legacy) .status-badge.active{border-color:rgb(var(--c-live) / .5);color:var(--live-text)}
+:where(.legacy) .status-badge.inactive{border-color:rgb(var(--c-negative) / .5);color:var(--negative)}
+:where(.legacy) .admin-controls{margin-top:25px;display:flex;flex-direction:column;align-items:center;gap:10px}
+:where(.legacy) .admin-btn{background:var(--surface);border:1px solid rgb(var(--c-mark) / .5);border-radius:10px;padding:14px 28px;color:var(--text);font-family:var(--font);font-size:0.85rem;cursor:pointer;transition:all 0.3s ease;display:inline-flex;align-items:center;gap:10px}
+:where(.legacy) .admin-btn:hover{background:none;border-color:var(--mark);transform:translateY(-2px)}
+:where(.legacy) .admin-btn:disabled{opacity:0.5;cursor:not-allowed}
+:where(.legacy) .admin-btn.loading i{animation:spin 1s linear infinite}
+@keyframes spin{from {transform:rotate(0deg)} to {transform:rotate(360deg)}}
+:where(.legacy) .admin-note{font-size:0.7rem;color:var(--text-3);font-family:var(--font)}
+@media (max-width: 768px){:where(.legacy) .clips-title{font-size:1.8rem}:where(.legacy) .clips-grid{grid-template-columns:repeat(auto-fill, minmax(250px, 1fr));gap:15px}}
+</style>
+{% endblock %}
+{% block content %}
+<nav class="back-nav">
+    <a href="/" class="back-btn">
+        <i class="ic ic-arrow-left" aria-hidden="true"></i>
+        <span>Back to Home</span>
+    </a>
+</nav>
+<div class="clips-page">
+    <div class="clips-header">
+        <h1 class="clips-title"><i class="ic ic-film" aria-hidden="true"></i>Signal Clips</h1>
+        <p class="clips-subtitle">High-signal moments extracted from the noise</p>
+        {% if status %}
+        <div class="clips-status">
+            <span class="status-badge {{ 'active' if status.ffmpeg_available else 'inactive' }}">
+                <i class="ic ic-check-circle" aria-hidden="true"></i> FFmpeg
+            </span>
+            <span class="status-badge {{ 'active' if status.ytdlp_available else 'inactive' }}">
+                <i class="ic ic-check-circle" aria-hidden="true"></i> yt-dlp
+            </span>
+            <span class="status-badge {{ 'active' if status.openai_configured else 'inactive' }}">
+                <i class="ic ic-brain" aria-hidden="true"></i> AI
+            </span>
+            <span class="status-badge">
+                <i class="ic ic-video" aria-hidden="true"></i> {{ status.clips_count }} clips
+            </span>
+        </div>
+        {% endif %}
+        {% if current_user.is_authenticated and current_user.is_admin %}
+        <div class="admin-controls">
+            <button class="admin-btn" onclick="generateClips()" id="generate-btn">
+                <i class="ic ic-magic" aria-hidden="true"></i> Generate Daily Clips
+            </button>
+            <span class="admin-note">Pulls from Protocol Pulse + partner channels</span>
+        </div>
+        {% endif %}
+    </div>
+    {% if clips %}
+    <div class="clips-grid">
+        {% for clip in clips %}
+        <div class="clip-card">
+            <div class="clip-video-container">
+                <video class="clip-video" poster="" preload="metadata" muted>
+                    <source src="{{ clip.url }}" type="video/mp4">
+                </video>
+                <div class="play-btn" onclick="playClip(this)">
+                    <i class="ic ic-play" aria-hidden="true"></i>
+                </div>
+            </div>
+            <div class="clip-info">
+                <div class="clip-title">{{ clip.filename | replace('_', ' ') | replace('.mp4', '') | truncate(40) }}</div>
+                <div class="clip-meta">
+                    <span class="clip-date">{{ clip.created[:10] }}</span>
+                    {% if clip.is_final %}
+                    <span class="clip-badge">BRANDED</span>
+                    {% endif %}
+                </div>
+                <div class="clip-actions">
+                    <a href="{{ clip.url }}" download class="clip-action-btn">
+                        <i class="ic ic-download" aria-hidden="true"></i> Download
+                    </a>
+                    <button class="clip-action-btn" onclick="shareClip('{{ clip.url }}')">
+                        <i class="ic ic-share" aria-hidden="true"></i> Share
+                    </button>
+                    {% if current_user.is_authenticated and current_user.is_admin %}
+                    <button class="clip-action-btn clip-publish-btn" onclick="publishToX('{{ clip.filepath }}', '{{ clip.filename | replace('_', ' ') | replace('.mp4', '') }}')" title="Post to X">
+                        <i class="ic ic-x-twitter" aria-hidden="true"></i>
+                    </button>
+                    <button class="clip-action-btn clip-publish-btn" onclick="publishToYouTube('{{ clip.filepath }}', '{{ clip.filename | replace('_', ' ') | replace('.mp4', '') }}')" title="Upload to YouTube">
+                        <i class="ic ic-youtube" style="color:var(--accent)"></i>
+                    </button>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <i class="ic ic-video-slash" aria-hidden="true"></i>
+        <h3 aria-level="2">No Clips Yet</h3>
+        <p>Signal clips from partner channels will appear here once processed.</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+function playClip(btn) {
+    const video = btn.parentElement.querySelector('video');
+    if (video.paused) {
+        document.querySelectorAll('.clip-video').forEach(v => {
+            v.pause();
+            v.parentElement.querySelector('.play-btn i').className = 'ic ic-play';
+        });
+        video.muted = false;
+        video.play();
+        btn.querySelector('i').className = 'ic ic-pause';
+    } else {
+        video.pause();
+        btn.querySelector('i').className = 'ic ic-play';
+    }
+}
+function shareClip(url) {
+    const fullUrl = window.location.origin + url;
+    if (navigator.share) {
+        navigator.share({
+            title: 'Protocol Pulse Signal Clip',
+            text: 'Check out this Bitcoin intelligence clip',
+            url: fullUrl
+        });
+    } else {
+        navigator.clipboard.writeText(fullUrl).then(() => {
+            alert('Link copied to clipboard!');
+        });
+    }
+}
+document.querySelectorAll('.clip-video').forEach(video => {
+    video.addEventListener('ended', () => {
+        video.parentElement.querySelector('.play-btn i').className = 'ic ic-play';
+    });
+});
+async function generateClips() {
+    const btn = document.getElementById('generate-btn');
+    if (!btn) return;
+    btn.disabled = true;
+    btn.classList.add('loading');
+    btn.innerHTML = '<i class="ic ic-spinner" aria-hidden="true"></i> Generating...';
+    try {
+        const response = await fetch('/admin/api/clips/generate', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' }
+        });
+        const data = await response.json();
+        if (data.clips_created > 0) {
+            alert(`Generated ${data.clips_created} new clips! Refreshing page...`);
+            window.location.reload();
+        } else if (data.errors && data.errors.length > 0) {
+            alert('Some errors occurred. Check console for details.');
+            console.log('Clip generation errors:', data.errors);
+        } else {
+            alert('No new clips generated. Daily limits may have been reached or no new videos available.');
+        }
+    } catch (error) {
+        console.error('Generate clips error:', error);
+        alert('Error generating clips. Check console for details.');
+    } finally {
+        btn.disabled = false;
+        btn.classList.remove('loading');
+        btn.innerHTML = '<i class="ic ic-magic" aria-hidden="true"></i> Generate Daily Clips';
+    }
+}
+async function publishToX(clipPath, title) {
+    const caption = prompt('Enter caption for X post:', title);
+    if (!caption) return;
+    const btn = event.target.closest('button');
+    btn.disabled = true;
+    btn.innerHTML = '<i class="ic ic-spinner ic-spin" aria-hidden="true"></i>';
+    try {
+        const response = await fetch('/admin/api/post-to-x', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                clip_path: clipPath,
+                caption: caption
+            })
+        });
+        const data = await response.json();
+        if (data.success) {
+            alert('Posted to X! View: ' + data.tweet_url);
+            window.open(data.tweet_url, '_blank');
+        } else {
+            alert('Error: ' + (data.error || 'Failed to post'));
+        }
+    } catch (error) {
+        console.error('X post error:', error);
+        alert('Error posting to X. Check console for details.');
+    } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="ic ic-x-twitter" aria-hidden="true"></i>';
+    }
+}
+async function publishToYouTube(clipPath, title) {
+    const shortTitle = prompt('Enter title for YouTube Short:', title + ' #shorts #bitcoin');
+    if (!shortTitle) return;
+    const btn = event.target.closest('button');
+    btn.disabled = true;
+    btn.innerHTML = '<i class="ic ic-spinner ic-spin" aria-hidden="true"></i>';
+    try {
+        const response = await fetch('/admin/api/upload-short', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                clip_path: clipPath,
+                title: shortTitle,
+                description: 'Daily Bitcoin intelligence from Protocol Pulse',
+                tags: ['bitcoin', 'crypto', 'shorts', 'btc'],
+                privacy: 'private'
+            })
+        });
+        const data = await response.json();
+        if (data.success) {
+            alert('Uploaded to YouTube (as private)! Video ID: ' + data.video_id);
+        } else {
+            alert('Error: ' + (data.error || 'Failed to upload'));
+        }
+    } catch (error) {
+        console.error('YouTube upload error:', error);
+        alert('Error uploading to YouTube. Check console for details.');
+    } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="ic ic-youtube" style="color: var(--accent);"></i>';
+    }
+}
+</script>
+{% endblock %}

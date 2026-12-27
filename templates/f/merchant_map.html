@@ -1,0 +1,666 @@
+{% extends "_legacy.html" %}
+{% block icons %}{{ icon_css('arrow-left bed bitcoin bolt calendar-alt circle-notch clock crosshairs directions external-link-alt globe info-circle map-marker-alt money-bill-wave phone search shopping-bag star sync-alt tag user-tie users utensils') }}{% endblock %}
+{% set show_btc_in_dc = false %}
+{% block title %}Bitcoin Map | Protocol Pulse{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="{{ asset_url('vendor/leaflet.css') }}">
+<style>
+:where(.legacy) .map-page{position:relative;width:100%;min-height:calc(100vh - 60px);background:var(--bg);display:flex}
+:where(.legacy) .back-nav{position:fixed;top:80px;right:20px;z-index:1000}
+:where(.legacy) .back-btn{display:inline-flex;align-items:center;gap:10px;background:var(--bg);border:1px solid rgb(var(--c-mark) / .5);border-radius:12px;padding:12px 20px;color:var(--text);text-decoration:none;font-family:var(--font);font-size:0.85rem;backdrop-filter:blur(20px);transition:all 0.3s ease}
+:where(.legacy) .back-btn:hover{background:rgb(var(--c-mark) / .2);border-color:var(--mark);color:var(--text);transform:translateX(-3px)}
+:where(.legacy) .merchant-sidebar{width:380px;min-width:380px;background:var(--bg);border-right:1px solid var(--line);height:calc(100vh - 60px);overflow-y:auto;z-index:100;display:flex;flex-direction:column}
+:where(.legacy) .sidebar-header{padding:25px 20px;border-bottom:1px solid var(--line);background:var(--surface)}
+:where(.legacy) .sidebar-title{font-family:var(--font);color:var(--text);font-size:1.2rem;font-weight:700;margin-bottom:5px;display:flex;align-items:center;gap:12px}
+:where(.legacy) .sidebar-title i{color:var(--accent);font-size:1.4rem}
+:where(.legacy) .sidebar-subtitle{color:var(--text-3);font-size:0.8rem;font-family:var(--font)}
+:where(.legacy) .stats-bar{display:flex;gap:10px;padding:15px 20px;border-bottom:1px solid var(--line);background:rgb(var(--c-mark) / .05);flex-wrap:wrap}
+:where(.legacy) .stat-card{flex:1;min-width:65px;text-align:center;padding:10px 6px;background:var(--surface);border-radius:10px;border:1px solid var(--line)}
+:where(.legacy) .stat-value{font-family:var(--mono);font-size:1.3rem;font-weight:700;color:var(--text)}
+:where(.legacy) .stat-label{font-size:11px;color:var(--text-3);text-transform:uppercase;letter-spacing:1px;margin-top:4px}
+:where(.legacy) .search-section{padding:15px 20px;border-bottom:1px solid var(--line)}
+:where(.legacy) .search-input-group{display:flex;gap:10px;margin-bottom:10px}
+:where(.legacy) .search-input{flex:1;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 16px;color:var(--text);font-family:var(--font);font-size:0.85rem}
+:where(.legacy) .search-input::placeholder{color:var(--text-3)}
+:where(.legacy) .search-input:focus{outline:none;border-color:var(--mark)}
+:where(.legacy) .search-btn{background:var(--button);border:none;border-radius:10px;padding:12px 18px;color:var(--on-accent);cursor:pointer;transition:all 0.3s ease}
+:where(.legacy) .search-btn:hover{background:var(--button);transform:scale(1.05);color:var(--on-accent)}
+:where(.legacy) .location-btn{width:100%;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px;color:var(--text-2);font-family:var(--font);font-size:0.8rem;cursor:pointer;transition:all 0.3s ease;display:flex;align-items:center;justify-content:center;gap:10px}
+:where(.legacy) .location-btn:hover{background:rgb(var(--c-mark) / .2);border-color:var(--mark);color:var(--text)}
+:where(.legacy) .category-filter{padding:12px 20px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px}
+:where(.legacy) .category-btn{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:6px 12px;color:var(--text-2);font-family:var(--font);font-size:0.7rem;cursor:pointer;transition:all 0.3s ease;display:flex;align-items:center;gap:5px;white-space:nowrap}
+:where(.legacy) .category-btn:hover{background:rgb(var(--c-text) / .1);color:var(--text)}
+:where(.legacy) .category-btn.active{color:var(--text);font-weight:600}
+:where(.legacy) .category-btn[data-cat="all"].active{background:var(--button);border-color:var(--mark);color:var(--on-accent)}
+:where(.legacy) .category-btn[data-cat="restaurant"].active{background:var(--button);border-color:var(--mark);color:var(--on-accent)}
+:where(.legacy) .category-btn[data-cat="shop"].active{background:var(--button);border-color:var(--mark);color:var(--on-accent)}
+:where(.legacy) .category-btn[data-cat="hotel"].active{background:var(--data-line);border-color:var(--line-strong);color:var(--on-accent)}
+:where(.legacy) .category-btn[data-cat="atm"].active{background:var(--data-line);border-color:var(--line-strong);color:var(--on-accent)}
+:where(.legacy) .category-btn[data-cat="meetup"].active{background:var(--data-line);border-color:var(--line-strong);color:var(--on-accent)}
+:where(.legacy) .category-btn[data-cat="event"].active{background:var(--caution);border-color:var(--caution);color:var(--on-accent)}
+:where(.legacy) .category-btn i{font-size:0.8rem}
+:where(.legacy) .merchant-list{flex:1;overflow-y:auto;padding:10px 0}
+:where(.legacy) .merchant-card{padding:14px 20px;border-bottom:1px solid var(--line);cursor:pointer;transition:all 0.3s ease}
+:where(.legacy) .merchant-card:hover{background:rgb(var(--c-mark) / .1)}
+:where(.legacy) .merchant-card-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px}
+:where(.legacy) .merchant-name{font-family:var(--font);font-size:0.9rem;font-weight:600;color:var(--text);margin-bottom:2px}
+:where(.legacy) .merchant-location{font-size:0.75rem;color:var(--text-3)}
+:where(.legacy) .merchant-badges{display:flex;gap:6px}
+:where(.legacy) .badge{font-size:11px;padding:3px 7px;border-radius:12px;font-family:var(--font);white-space:nowrap}
+:where(.legacy) .badge-onchain{background:rgb(var(--c-mark) / .14);color:var(--accent)}
+:where(.legacy) .badge-meetup{background:rgb(var(--c-sage) / .16);color:var(--text-2)}
+:where(.legacy) .badge-event{background:rgb(var(--c-caution) / .14);color:var(--caution)}
+:where(.legacy) .badge-pp{background:rgb(var(--c-mark) / .14);color:var(--negative);font-weight:700}
+:where(.legacy) .merchant-meta{display:flex;gap:12px;margin-top:8px}
+:where(.legacy) .merchant-meta-item{font-size:0.7rem;color:var(--text-3);display:flex;align-items:center;gap:5px}
+:where(.legacy) .merchant-meta-item i{color:var(--accent);font-size:11px}
+:where(.legacy) .map-container{flex:1;position:relative}
+:where(.legacy) #merchant-map{width:100%;height:calc(100vh - 60px);background:var(--surface)}
+:where(.legacy) .leaflet-tile{filter:saturate(0.15) brightness(1.3) contrast(1.1)}
+:where(.legacy) .pin-marker{border:2px solid var(--line-strong);border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;color:var(--text);font-size:12px}
+:where(.legacy) .pin-marker i,:where(.legacy) .pin-marker .fab,:where(.legacy) .pin-marker .fas{display:flex;align-items:center;justify-content:center;line-height:1;width:100%;height:100%}
+:where(.legacy) .pin-merchant{background:var(--button);color:var(--on-accent)}
+:where(.legacy) .pin-restaurant{background:var(--button);color:var(--on-accent)}
+:where(.legacy) .pin-shop{background:var(--button);color:var(--on-accent)}
+:where(.legacy) .pin-hotel{background:var(--data-line);color:var(--on-accent)}
+:where(.legacy) .pin-atm{background:var(--data-line);color:var(--on-accent)}
+:where(.legacy) .pin-meetup{background:var(--data-line);width:30px;height:30px;font-size:13px;color:var(--on-accent)}
+:where(.legacy) .pin-event{background:var(--caution);width:32px;height:32px;font-size:14px;color:var(--on-accent)}
+:where(.legacy) .pin-event-pp{background:linear-gradient(135deg, var(--button), var(--negative));width:34px;height:34px;font-size:15px;color:var(--on-accent)}
+:where(.legacy) .marker-cluster-small,:where(.legacy) .marker-cluster-medium,:where(.legacy) .marker-cluster-large{background:rgb(var(--c-mark) / .14)}
+:where(.legacy) .marker-cluster-small div,:where(.legacy) .marker-cluster-medium div,:where(.legacy) .marker-cluster-large div{background:var(--button);color:var(--on-accent);font-family:var(--font);font-weight:700}
+:where(.legacy) .map-legend{position:absolute;bottom:30px;left:15px;z-index:500;background:var(--bg);border:1px solid rgb(var(--c-mark) / .5);border-radius:12px;padding:14px 18px;backdrop-filter:blur(20px);font-family:var(--font)}
+:where(.legacy) .legend-title{color:var(--text-3);font-size:11px;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px}
+:where(.legacy) .legend-item{display:flex;align-items:center;gap:10px;padding:3px 0;font-size:0.75rem;color:var(--text)}
+:where(.legacy) .legend-dot{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--line-strong);flex-shrink:0}
+:where(.legacy) .merchant-popup .leaflet-popup-content-wrapper{background:var(--bg);border:1px solid rgb(var(--c-mark) / .5);border-radius:12px;backdrop-filter:blur(20px)}
+:where(.legacy) .merchant-popup .leaflet-popup-content{margin:18px;font-family:var(--font)}
+:where(.legacy) .merchant-popup .leaflet-popup-tip{background:var(--bg)}
+:where(.legacy) .popup-name{color:var(--accent);font-size:1.05rem;font-weight:700;margin-bottom:4px}
+:where(.legacy) .popup-category{color:var(--text-3);font-size:0.7rem;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px}
+:where(.legacy) .popup-badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;background:rgb(var(--c-bg) / .6);backdrop-filter:blur(8px);padding:10px;border-radius:8px;border:1px solid var(--line)}
+:where(.legacy) .popup-badges .badge{filter:none !important;box-shadow:none !important}
+:where(.legacy) .popup-detail{display:flex;align-items:flex-start;gap:10px;padding:6px 0;color:var(--text);font-size:0.78rem;line-height:1.4}
+:where(.legacy) .popup-detail i{color:var(--accent);width:16px;text-align:center;flex-shrink:0}
+:where(.legacy) .popup-detail a{color:var(--text-2);text-decoration:none}
+:where(.legacy) .popup-detail a:hover{color:var(--text-2);text-decoration:underline}
+:where(.legacy) .popup-actions{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+:where(.legacy) .directions-btn{display:inline-flex;align-items:center;gap:6px;background:var(--button);color:var(--on-accent);padding:8px 14px;border-radius:8px;text-decoration:none;font-size:0.75rem;font-weight:600;transition:all 0.2s ease}
+:where(.legacy) .directions-btn:hover{background:var(--button);color:var(--on-accent);transform:translateY(-1px)}
+:where(.legacy) .popup-event-date{display:inline-flex;align-items:center;gap:6px;background:rgb(var(--c-caution) / .14);border:1px solid rgb(var(--c-caution) / .5);border-radius:8px;padding:6px 12px;color:var(--caution);font-size:0.75rem;font-weight:600;margin-bottom:10px}
+:where(.legacy) .popup-event-date.past{color:var(--text-3);border-color:var(--line);background:var(--surface)}
+:where(.legacy) .loading-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:2000;opacity:0;pointer-events:none;transition:opacity 0.3s ease}
+:where(.legacy) .loading-overlay.active{opacity:1;pointer-events:auto}
+:where(.legacy) .loading-spinner{font-family:var(--font);color:var(--accent);font-size:1.1rem}
+:where(.legacy) .loading-progress{margin-top:15px;width:200px;height:4px;background:var(--surface-2);border-radius:2px;overflow:hidden}
+:where(.legacy) .loading-bar{height:100%;background:var(--button);animation:loading 1.5s ease-in-out infinite;color:var(--on-accent)}
+@keyframes loading{0% {width:0;margin-left:0} 50% {width:60%;margin-left:20%} 100% {width:0;margin-left:100%}}
+:where(.legacy) .empty-state{padding:40px 20px;text-align:center;color:var(--text-3)}
+:where(.legacy) .empty-state i{font-size:3rem;color:var(--accent);margin-bottom:15px;opacity:0.5}
+@media (max-width: 992px){:where(.legacy) .merchant-sidebar{display:none}:where(.legacy) .mobile-panel{display:block;position:fixed;bottom:0;left:0;right:0;background:var(--bg);border-top:1px solid rgb(var(--c-mark) / .5);padding:12px;z-index:1000;backdrop-filter:blur(20px)}:where(.legacy) .map-legend{bottom:75px}}
+@media (min-width: 993px){:where(.legacy) .mobile-panel{display:none}}
+</style>
+{% endblock %}
+{% block content %}
+<h1 class="sr-only">{{ self.title()|replace(" | Protocol Pulse", "")|replace(" - Protocol Pulse", "")|replace(" — Protocol Pulse", "") }}</h1>
+<nav class="back-nav">
+    <a href="/" class="back-btn">
+        <i class="ic ic-arrow-left" aria-hidden="true"></i>
+        <span>Back to Home</span>
+    </a>
+</nav>
+<div class="map-page">
+    <aside class="merchant-sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-title">
+                <i class="ic ic-bitcoin" aria-hidden="true"></i>
+                Bitcoin Map
+            </div>
+            <div class="sidebar-subtitle">Merchants, meetups, events &amp; ATMs worldwide</div>
+        </div>
+        <div class="stats-bar">
+            <div class="stat-card">
+                <div class="stat-value" id="total-count">--</div>
+                <div class="stat-label">Merchants</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="lightning-count">--</div>
+                <div class="stat-label">Lightning</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="meetup-count">--</div>
+                <div class="stat-label">Meetups</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="event-count">--</div>
+                <div class="stat-label">Events</div>
+            </div>
+        </div>
+        <div class="search-section">
+            <div class="search-input-group">
+                <input type="text" class="search-input" id="location-search" placeholder="City, ZIP, or Address...">
+                <button class="search-btn" onclick="searchLocation()">
+                    <i class="ic ic-search" aria-hidden="true"></i>
+                </button>
+            </div>
+            <button class="location-btn" onclick="useCurrentLocation()">
+                <i class="ic ic-crosshairs" aria-hidden="true"></i>
+                Use My Location
+            </button>
+        </div>
+        <div class="category-filter">
+            <button class="category-btn active" data-cat="all" onclick="filterCategory(null, this)">
+                <i class="ic ic-globe" aria-hidden="true"></i> All
+            </button>
+            <button class="category-btn" data-cat="restaurant" onclick="filterCategory('restaurant', this)">
+                <i class="ic ic-utensils" aria-hidden="true"></i> Food
+            </button>
+            <button class="category-btn" data-cat="shop" onclick="filterCategory('shop', this)">
+                <i class="ic ic-shopping-bag" aria-hidden="true"></i> Retail
+            </button>
+            <button class="category-btn" data-cat="hotel" onclick="filterCategory('hotel', this)">
+                <i class="ic ic-bed" aria-hidden="true"></i> Lodging
+            </button>
+            <button class="category-btn" data-cat="atm" onclick="filterCategory('atm', this)">
+                <i class="ic ic-money-bill-wave" aria-hidden="true"></i> ATM
+            </button>
+            <button class="category-btn" data-cat="lightning" onclick="filterCategory('lightning', this)">
+                <i class="ic ic-bolt" aria-hidden="true"></i> Lightning
+            </button>
+            <button class="category-btn" data-cat="meetup" onclick="filterCategory('meetup', this)">
+                <i class="ic ic-users" aria-hidden="true"></i> Meetups
+            </button>
+            <button class="category-btn" data-cat="event" onclick="filterCategory('event', this)">
+                <i class="ic ic-star" aria-hidden="true"></i> Events
+            </button>
+        </div>
+        <div class="merchant-list" id="merchant-list">
+            <div class="empty-state">
+                <i class="ic ic-bitcoin" aria-hidden="true"></i>
+                <p>Navigate the map or search a location<br>to discover Bitcoin merchants</p>
+            </div>
+        </div>
+    </aside>
+    <div class="map-container">
+        <div id="merchant-map"></div>
+        <div class="map-legend" id="map-legend">
+            <div class="legend-title">Legend</div>
+            <div class="legend-item"><div class="legend-dot" style="background:var(--button)"></div> Restaurant / Food</div>
+            <div class="legend-item"><div class="legend-dot" style="background:var(--button)"></div> Retail / Shop</div>
+            <div class="legend-item"><div class="legend-dot" style="background:var(--data-line)"></div> Lodging</div>
+            <div class="legend-item"><div class="legend-dot" style="background:var(--data-line)"></div> Bitcoin ATM</div>
+            <div class="legend-item"><div class="legend-dot" style="background:var(--caution)"></div> Lightning Enabled</div>
+            <div class="legend-item"><div class="legend-dot" style="background:var(--data-line)"></div> Bitcoin Meetup</div>
+            <div class="legend-item"><div class="legend-dot" style="background:var(--caution)"></div> Conference / Event</div>
+        </div>
+    </div>
+    <div class="mobile-panel">
+        <div class="search-input-group">
+            <input type="text" class="search-input" id="mobile-search" placeholder="Search location...">
+            <button class="search-btn" onclick="searchLocationMobile()">
+                <i class="ic ic-search" aria-hidden="true"></i>
+            </button>
+        </div>
+    </div>
+    <div class="loading-overlay" id="loading-overlay">
+        <div class="loading-spinner">
+            <i class="ic ic-circle-notch ic-spin me-2" aria-hidden="true"></i>
+            Scanning the Bitcoin network...
+        </div>
+        <div class="loading-progress">
+            <div class="loading-bar"></div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ asset_url('vendor/leaflet.js') }}"></script>
+<script src="{{ asset_url('vendor/leaflet.markercluster.js') }}"></script>
+<script>
+let map;
+let markerCluster;
+let allItems = [];       // merchants + meetups + events combined
+let currentCategory = null;
+let eventLayer;          // separate layer for events (not clustered)
+let meetupLayer;         // separate layer for meetups
+// --- Pin icon factory ---
+function makeIcon(cssClass, icon, size) {
+    size = size || 28;
+    return L.divIcon({
+        className: 'pin-wrapper',
+        html: '<div class="pin-marker ' + cssClass + '"><i class="' + icon + '"></i></div>',
+        iconSize: [size, size],
+        iconAnchor: [size/2, size/2]
+    });
+}
+const ICONS = {
+    restaurant: makeIcon('pin-restaurant', 'ic ic-utensils'),
+    shop:       makeIcon('pin-shop', 'ic ic-shopping-bag'),
+    hotel:      makeIcon('pin-hotel', 'ic ic-bed'),
+    atm:        makeIcon('pin-atm', 'ic ic-money-bill-wave'),
+    lightning:  makeIcon('pin-lightning', 'ic ic-bolt'),
+    merchant:   makeIcon('pin-merchant', 'ic ic-bitcoin'),
+    meetup:     makeIcon('pin-meetup', 'ic ic-users', 30),
+    event:      makeIcon('pin-event', 'ic ic-star', 32),
+    eventPP:    makeIcon('pin-event-pp', 'ic ic-star', 34)
+};
+// --- Classify merchant by OSM tags ---
+function classifyMerchant(m) {
+    if (m.pinType) return m.pinType; // meetup/event pre-classified
+    if (m.hasLightning) return 'lightning';
+    if (m.category === 'atm' || (m.name && m.name.toLowerCase().includes('atm'))) return 'atm';
+    if (['restaurant','fast_food','cafe','bar','pub','food'].includes(m.category)) return 'restaurant';
+    if (m.category && (m.category.includes('shop') || ['supermarket','convenience','clothes','electronics'].includes(m.category))) return 'shop';
+    if (['hotel','hostel','guest_house','motel','apartment'].includes(m.category)) return 'hotel';
+    return 'merchant';
+}
+function iconFor(m) {
+    var cls = classifyMerchant(m);
+    if (cls === 'event' && m.isProtocolPulse) return ICONS.eventPP;
+    return ICONS[cls] || ICONS.merchant;
+}
+// --- Bitcoin events data ---
+const BITCOIN_EVENTS = [
+    { name: 'BitcoinDay Naples', lat: 26.142, lon: -81.795, date: '2026-01-17', venue: 'Four Seasons Naples', url: '/events', organizer: 'Protocol Pulse', isProtocolPulse: true, description: 'Premium Bitcoin networking event at Four Seasons Naples.' },
+{% if show_btc_in_dc %}
+    { name: 'BTC in DC', lat: 38.907, lon: -77.037, date: '2026-04-15', venue: 'Kennedy Center', url: '/events', organizer: 'Protocol Pulse', isProtocolPulse: true, description: 'Protocol Pulse flagship event at Kennedy Center, Washington DC.' },
+{% endif %}
+    { name: 'BitcoinDay Tampa', lat: 27.950, lon: -82.457, date: '2026-06-20', venue: 'Tampa Convention Center', url: '/events', organizer: 'Protocol Pulse', isProtocolPulse: true, description: 'Full-day Bitcoin education and networking in Tampa.' },
+    { name: 'Bitcoin 2026', lat: 36.163, lon: -86.781, date: '2026-07-24', venue: 'Music City Center, Nashville', url: 'https://b.tc/conference', organizer: 'Bitcoin Magazine', isProtocolPulse: false, description: 'The world\'s largest Bitcoin conference.' },
+    { name: 'Bitcoin Amsterdam', lat: 52.370, lon: 4.895, date: '2026-10-09', venue: 'Westergas, Amsterdam', url: 'https://b.tc/conference/amsterdam', organizer: 'Bitcoin Magazine', isProtocolPulse: false, description: 'Europe\'s premier Bitcoin conference in Amsterdam.' },
+    { name: 'Pacific Bitcoin', lat: 34.052, lon: -118.243, date: '2026-11-10', venue: 'Los Angeles', url: 'https://pacificbitcoin.com', organizer: 'Pacific Bitcoin', isProtocolPulse: false, description: 'West coast Bitcoin conference in LA.' },
+    { name: 'Mining Disrupt', lat: 25.761, lon: -80.192, date: '2026-07-15', venue: 'Miami Beach Convention Center', url: 'https://miningdisrupt.com', organizer: 'Mining Disrupt', isProtocolPulse: false, description: 'The leading Bitcoin mining conference.' },
+    { name: 'Baltic Honeybadger', lat: 56.946, lon: 24.106, date: '2026-09-05', venue: 'Riga, Latvia', url: 'https://baltichoneybadger.com', organizer: 'Hodl Hodl', isProtocolPulse: false, description: 'Cypherpunk-focused Bitcoin conference in Riga.' },
+    { name: 'Adopting Bitcoin', lat: 13.692, lon: -89.218, date: '2026-11-15', venue: 'San Salvador, El Salvador', url: 'https://adoptingbitcoin.org', organizer: 'Galoy', isProtocolPulse: false, description: 'Technical Bitcoin conference in the first Bitcoin nation.' },
+    { name: 'Bitcoin Atlantis', lat: 35.899, lon: 14.514, date: '2026-03-01', venue: 'Valletta, Malta', url: 'https://bitcoinatlantis.com', organizer: 'Bitcoin Atlantis', isProtocolPulse: false, description: 'Bitcoin conference in Malta bringing together global Bitcoiners.' }
+];
+// --- Bitcoin meetups data ---
+const BITCOIN_MEETUPS = [
+    { name: 'Bitcoin Park Nashville', lat: 36.157, lon: -86.774, city: 'Nashville, TN', frequency: 'Weekly', url: 'https://bitcoinpark.com', description: 'Dedicated Bitcoin co-working & event space.' },
+    { name: 'Austin Bitcoin Club', lat: 30.267, lon: -97.743, city: 'Austin, TX', frequency: 'Weekly', url: 'https://austinbitcoinclub.com', description: 'Austin\'s largest Bitcoin-only meetup.' },
+    { name: 'Bitcoin Meetup NYC', lat: 40.713, lon: -74.006, city: 'New York, NY', frequency: 'Monthly', description: 'New York City Bitcoin community meetup.' },
+    { name: 'SF Bitcoin Devs', lat: 37.774, lon: -122.419, city: 'San Francisco, CA', frequency: 'Monthly', description: 'Technical Bitcoin developer meetup.' },
+    { name: 'LA Bitcoin', lat: 34.052, lon: -118.243, city: 'Los Angeles, CA', frequency: 'Monthly', description: 'Los Angeles Bitcoin community.' },
+    { name: 'Miami Bitcoin Meetup', lat: 25.761, lon: -80.192, city: 'Miami, FL', frequency: 'Monthly', description: 'South Florida Bitcoin community.' },
+    { name: 'Chicago BitDevs', lat: 41.878, lon: -87.630, city: 'Chicago, IL', frequency: 'Monthly', description: 'Chicago Bitcoin developers meetup.' },
+    { name: 'Denver Bitcoin', lat: 39.739, lon: -104.990, city: 'Denver, CO', frequency: 'Monthly', description: 'Denver area Bitcoin meetup.' },
+    { name: 'London Bitcoin Devs', lat: 51.509, lon: -0.118, city: 'London, UK', frequency: 'Monthly', description: 'London\'s technical Bitcoin meetup.' },
+    { name: 'Bitcoin Meetup Berlin', lat: 52.520, lon: 13.405, city: 'Berlin, Germany', frequency: 'Bi-weekly', description: 'Berlin\'s thriving Bitcoin community.' },
+    { name: 'Bitcoin Meetup Prague', lat: 50.075, lon: 14.438, city: 'Prague, Czech Republic', frequency: 'Monthly', description: 'Prague\'s cypherpunk Bitcoin meetup. Paralelni Polis area.' },
+    { name: 'Bitcoin Meetup Z\u00fcrich', lat: 47.376, lon: 8.541, city: 'Z\u00fcrich, Switzerland', frequency: 'Monthly', description: 'Swiss Bitcoin community in Crypto Valley.' },
+    { name: 'Riga Bitcoin', lat: 56.946, lon: 24.106, city: 'Riga, Latvia', frequency: 'Monthly', description: 'Baltic Bitcoin community.' },
+    { name: 'Bitcoin Meetup Melbourne', lat: -37.814, lon: 144.963, city: 'Melbourne, Australia', frequency: 'Monthly', description: 'Melbourne Australian Bitcoin meetup.' },
+    { name: 'Tokyo Bitcoin Meetup', lat: 35.682, lon: 139.762, city: 'Tokyo, Japan', frequency: 'Monthly', description: 'Japan Bitcoin community.' },
+    { name: 'Bitcoin Meetup S\u00e3o Paulo', lat: -23.550, lon: -46.633, city: 'S\u00e3o Paulo, Brazil', frequency: 'Monthly', description: 'Brazil\'s largest Bitcoin meetup.' },
+    { name: 'Bitcoin Beach El Zonte', lat: 13.498, lon: -89.384, city: 'El Zonte, El Salvador', frequency: 'Weekly', description: 'The original Bitcoin Beach community.' },
+    { name: 'Singapore Bitcoin', lat: 1.352, lon: 103.820, city: 'Singapore', frequency: 'Monthly', description: 'Singapore Bitcoin community meetup.' },
+    { name: 'Dubai Bitcoin', lat: 25.204, lon: 55.270, city: 'Dubai, UAE', frequency: 'Monthly', description: 'Dubai Bitcoin & Lightning community.' },
+    { name: 'Naples Bitcoin Meetup', lat: 26.142, lon: -81.795, city: 'Naples, FL', frequency: 'Monthly', url: '/events', description: 'Southwest Florida Bitcoin community. Protocol Pulse home base.', isProtocolPulse: true }
+];
+function initMap() {
+    map = L.map('merchant-map', {
+        zoomControl: true,
+        attributionControl: false
+    }).setView([25, 0], 2);
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+        maxZoom: 19
+    }).addTo(map);
+    markerCluster = L.markerClusterGroup({
+        showCoverageOnHover: false,
+        maxClusterRadius: 50,
+        spiderfyOnMaxZoom: true,
+        disableClusteringAtZoom: 16
+    });
+    eventLayer = L.layerGroup().addTo(map);
+    meetupLayer = L.layerGroup().addTo(map);
+    map.addLayer(markerCluster);
+    map.on('moveend', updateSidebar);
+    loadBTCMapMerchants();
+    addMeetups();
+    addEvents();
+    updateStats();
+}
+function addEvents() {
+    BITCOIN_EVENTS.forEach(function(evt) {
+        var icon = evt.isProtocolPulse ? ICONS.eventPP : ICONS.event;
+        var marker = L.marker([evt.lat, evt.lon], { icon: icon });
+        var now = new Date();
+        var evtDate = new Date(evt.date + 'T00:00:00');
+        var diffMs = evtDate - now;
+        var diffDays = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
+        var dateLabel;
+        if (diffDays > 0) {
+            dateLabel = diffDays + ' day' + (diffDays !== 1 ? 's' : '') + ' away';
+        } else if (diffDays === 0) {
+            dateLabel = 'TODAY';
+        } else {
+            dateLabel = Math.abs(diffDays) + ' day' + (Math.abs(diffDays) !== 1 ? 's' : '') + ' ago';
+        }
+        var isPast = diffDays < 0;
+        var popup = '<div class="popup-name">' + escapeHtml(evt.name) + '</div>' +
+            '<div class="popup-category">Bitcoin Conference / Event</div>' +
+            (evt.isProtocolPulse ? '<div style="margin-bottom:8px;"><span class="badge badge-pp">PROTOCOL PULSE EVENT</span></div>' : '') +
+            '<div class="popup-event-date' + (isPast ? ' past' : '') + '"><i class="ic ic-calendar-alt" aria-hidden="true"></i> ' + formatDate(evt.date) + ' &mdash; ' + dateLabel + '</div>' +
+            '<div class="popup-detail"><i class="ic ic-map-marker-alt" aria-hidden="true"></i> ' + escapeHtml(evt.venue) + '</div>' +
+            '<div class="popup-detail"><i class="ic ic-info-circle" aria-hidden="true"></i> ' + escapeHtml(evt.description) + '</div>' +
+            (evt.organizer ? '<div class="popup-detail"><i class="ic ic-user-tie" aria-hidden="true"></i> ' + escapeHtml(evt.organizer) + '</div>' : '') +
+            '<div class="popup-actions">' +
+                '<a href="' + escapeHtml(evt.url) + '" target="_blank" class="directions-btn" style="background:var(--caution);"><i class="ic ic-external-link-alt" aria-hidden="true"></i> Details</a>' +
+                '<a href="https://www.google.com/maps/dir/?api=1&destination=' + evt.lat + ',' + evt.lon + '" target="_blank" class="directions-btn"><i class="ic ic-directions" aria-hidden="true"></i> Directions</a>' +
+            '</div>';
+        marker.bindPopup(popup, { className: 'merchant-popup', maxWidth: 320 });
+        marker.itemData = {
+            lat: evt.lat, lon: evt.lon, name: evt.name,
+            pinType: 'event', isProtocolPulse: evt.isProtocolPulse,
+            date: evt.date, venue: evt.venue, description: evt.description
+        };
+        eventLayer.addLayer(marker);
+    });
+    allItems.push(...BITCOIN_EVENTS.map(function(evt) {
+        return {
+            lat: evt.lat, lon: evt.lon, name: evt.name,
+            pinType: 'event', isProtocolPulse: evt.isProtocolPulse,
+            category: 'event', date: evt.date, venue: evt.venue,
+            description: evt.description, url: evt.url
+        };
+    }));
+}
+function addMeetups() {
+    BITCOIN_MEETUPS.forEach(function(mu) {
+        var icon = ICONS.meetup;
+        var marker = L.marker([mu.lat, mu.lon], { icon: icon });
+        var popup = '<div class="popup-name">' + escapeHtml(mu.name) + '</div>' +
+            '<div class="popup-category">Bitcoin Meetup</div>' +
+            (mu.isProtocolPulse ? '<div style="margin-bottom:8px;"><span class="badge badge-pp">PROTOCOL PULSE</span></div>' : '') +
+            '<div class="popup-badges"><span class="badge badge-meetup"><i class="ic ic-users me-1" aria-hidden="true"></i>' + escapeHtml(mu.frequency) + '</span></div>' +
+            '<div class="popup-detail"><i class="ic ic-map-marker-alt" aria-hidden="true"></i> ' + escapeHtml(mu.city) + '</div>' +
+            '<div class="popup-detail"><i class="ic ic-info-circle" aria-hidden="true"></i> ' + escapeHtml(mu.description) + '</div>' +
+            '<div class="popup-actions">' +
+                (mu.url ? '<a href="' + escapeHtml(mu.url) + '" target="_blank" class="directions-btn" style="background:var(--data-line);"><i class="ic ic-external-link-alt" aria-hidden="true"></i> Visit</a>' : '') +
+                '<a href="https://www.google.com/maps/dir/?api=1&destination=' + mu.lat + ',' + mu.lon + '" target="_blank" class="directions-btn"><i class="ic ic-directions" aria-hidden="true"></i> Directions</a>' +
+            '</div>';
+        marker.bindPopup(popup, { className: 'merchant-popup', maxWidth: 300 });
+        marker.itemData = {
+            lat: mu.lat, lon: mu.lon, name: mu.name,
+            pinType: 'meetup', city: mu.city, frequency: mu.frequency
+        };
+        meetupLayer.addLayer(marker);
+    });
+    allItems.push(...BITCOIN_MEETUPS.map(function(mu) {
+        return {
+            lat: mu.lat, lon: mu.lon, name: mu.name,
+            pinType: 'meetup', category: 'meetup', city: mu.city,
+            frequency: mu.frequency, description: mu.description,
+            isProtocolPulse: mu.isProtocolPulse
+        };
+    }));
+}
+async function loadBTCMapMerchants() {
+    showLoading();
+    try {
+        var response = await fetch('/api/map/btcmap');
+        if (!response.ok) throw new Error('API error ' + response.status);
+        var data = await response.json();
+        var lightningCount = 0;
+        data.forEach(function(merchant) {
+            if (merchant.osm_json && merchant.osm_json.lat && merchant.osm_json.lon) {
+                var tags = (merchant.osm_json && merchant.osm_json.tags) || {};
+                var hasLightning = tags['payment:lightning'] === 'yes' || tags['payment:lightning_contactless'] === 'yes';
+                if (hasLightning) lightningCount++;
+                var m = {
+                    lat: merchant.osm_json.lat,
+                    lon: merchant.osm_json.lon,
+                    name: tags.name || 'Bitcoin Merchant',
+                    category: tags.amenity || tags.shop || tags.tourism || 'merchant',
+                    hasLightning: hasLightning,
+                    hasOnchain: tags['payment:bitcoin'] === 'yes',
+                    address: buildAddress(tags),
+                    phone: tags.phone || tags['contact:phone'] || '',
+                    website: tags.website || tags['contact:website'] || '',
+                    hours: tags.opening_hours || '',
+                    pinType: 'merchant'
+                };
+                allItems.push(m);
+            }
+        });
+        document.getElementById('total-count').textContent = allItems.filter(function(i) { return i.pinType === 'merchant'; }).length.toLocaleString();
+        document.getElementById('lightning-count').textContent = lightningCount.toLocaleString();
+        addMerchantMarkers();
+        hideLoading();
+        updateSidebar();
+    } catch (error) {
+        console.error('BTCMap load failed, trying direct:', error);
+        // Fallback: direct BTCMap call
+        try {
+            var response2 = await fetch('https://api.btcmap.org/v2/elements?limit=10000');
+            var data2 = await response2.json();
+            var lightningCount2 = 0;
+            data2.forEach(function(merchant) {
+                if (merchant.osm_json && merchant.osm_json.lat && merchant.osm_json.lon) {
+                    var tags = (merchant.osm_json && merchant.osm_json.tags) || {};
+                    var hasLightning = tags['payment:lightning'] === 'yes' || tags['payment:lightning_contactless'] === 'yes';
+                    if (hasLightning) lightningCount2++;
+                    allItems.push({
+                        lat: merchant.osm_json.lat,
+                        lon: merchant.osm_json.lon,
+                        name: tags.name || 'Bitcoin Merchant',
+                        category: tags.amenity || tags.shop || tags.tourism || 'merchant',
+                        hasLightning: hasLightning,
+                        hasOnchain: tags['payment:bitcoin'] === 'yes',
+                        address: buildAddress(tags),
+                        phone: tags.phone || tags['contact:phone'] || '',
+                        website: tags.website || tags['contact:website'] || '',
+                        hours: tags.opening_hours || '',
+                        pinType: 'merchant'
+                    });
+                }
+            });
+            document.getElementById('total-count').textContent = allItems.filter(function(i) { return i.pinType === 'merchant'; }).length.toLocaleString();
+            document.getElementById('lightning-count').textContent = lightningCount2.toLocaleString();
+            addMerchantMarkers();
+        } catch (e2) {
+            console.error('Direct BTCMap also failed:', e2);
+        }
+        hideLoading();
+        updateSidebar();
+    }
+}
+function addMerchantMarkers(category) {
+    markerCluster.clearLayers();
+    var merchants = allItems.filter(function(m) { return m.pinType === 'merchant'; });
+    var filtered = merchants;
+    if (category === 'lightning') {
+        filtered = merchants.filter(function(m) { return m.hasLightning; });
+    } else if (category === 'restaurant') {
+        filtered = merchants.filter(function(m) { return ['restaurant','fast_food','cafe','bar','pub','food'].includes(m.category); });
+    } else if (category === 'shop') {
+        filtered = merchants.filter(function(m) { return m.category.indexOf('shop') !== -1 || ['supermarket','convenience','clothes','electronics'].includes(m.category); });
+    } else if (category === 'hotel') {
+        filtered = merchants.filter(function(m) { return ['hotel','hostel','guest_house','motel','apartment'].includes(m.category); });
+    } else if (category === 'atm') {
+        filtered = merchants.filter(function(m) { return m.category === 'atm' || (m.name && m.name.toLowerCase().indexOf('atm') !== -1); });
+    }
+    filtered.forEach(function(m) {
+        var marker = L.marker([m.lat, m.lon], { icon: iconFor(m) });
+        marker.itemData = m;
+        marker.on('click', function() { showMerchantPopup(m, marker); });
+        markerCluster.addLayer(marker);
+    });
+}
+function filterCategory(category, btn) {
+    currentCategory = category;
+    document.querySelectorAll('.category-btn').forEach(function(b) { b.classList.remove('active'); });
+    if (btn) btn.classList.add('active');
+    // Show/hide layers based on category
+    if (category === 'meetup') {
+        markerCluster.clearLayers();
+        map.addLayer(meetupLayer);
+        map.removeLayer(eventLayer);
+    } else if (category === 'event') {
+        markerCluster.clearLayers();
+        map.removeLayer(meetupLayer);
+        map.addLayer(eventLayer);
+    } else {
+        // Merchant categories
+        if (!map.hasLayer(meetupLayer)) map.addLayer(meetupLayer);
+        if (!map.hasLayer(eventLayer)) map.addLayer(eventLayer);
+        addMerchantMarkers(category);
+        if (category) {
+            // Hide meetup/event layers when filtering specific merchant types
+            map.removeLayer(meetupLayer);
+            map.removeLayer(eventLayer);
+        }
+    }
+    updateSidebar();
+}
+function updateSidebar() {
+    var bounds = map.getBounds();
+    var listEl = document.getElementById('merchant-list');
+    var filtered = allItems.filter(function(m) {
+        return bounds.contains([m.lat, m.lon]);
+    });
+    // Apply category filter
+    if (currentCategory === 'meetup') {
+        filtered = filtered.filter(function(m) { return m.pinType === 'meetup'; });
+    } else if (currentCategory === 'event') {
+        filtered = filtered.filter(function(m) { return m.pinType === 'event'; });
+    } else if (currentCategory === 'lightning') {
+        filtered = filtered.filter(function(m) { return m.hasLightning; });
+    } else if (currentCategory === 'restaurant') {
+        filtered = filtered.filter(function(m) { return m.pinType === 'merchant' && ['restaurant','fast_food','cafe','bar','pub','food'].includes(m.category); });
+    } else if (currentCategory === 'shop') {
+        filtered = filtered.filter(function(m) { return m.pinType === 'merchant' && (m.category.indexOf('shop') !== -1 || ['supermarket','convenience','clothes','electronics'].includes(m.category)); });
+    } else if (currentCategory === 'hotel') {
+        filtered = filtered.filter(function(m) { return m.pinType === 'merchant' && ['hotel','hostel','guest_house','motel','apartment'].includes(m.category); });
+    } else if (currentCategory === 'atm') {
+        filtered = filtered.filter(function(m) { return m.pinType === 'merchant' && (m.category === 'atm' || (m.name && m.name.toLowerCase().indexOf('atm') !== -1)); });
+    }
+    var visible = filtered.slice(0, 100);
+    if (visible.length === 0) {
+        listEl.innerHTML = '<div class="empty-state"><i class="ic ic-bitcoin" aria-hidden="true"></i><p>No results in this view.<br>Zoom out or pan the map.</p></div>';
+        return;
+    }
+    listEl.innerHTML = visible.map(function(m) {
+        var cls = classifyMerchant(m);
+        var badgeHtml = '';
+        if (m.pinType === 'event') {
+            badgeHtml = '<span class="badge badge-event"><i class="ic ic-star" aria-hidden="true"></i> Event</span>';
+            if (m.isProtocolPulse) badgeHtml += ' <span class="badge badge-pp">PP</span>';
+        } else if (m.pinType === 'meetup') {
+            badgeHtml = '<span class="badge badge-meetup"><i class="ic ic-users" aria-hidden="true"></i> Meetup</span>';
+            if (m.isProtocolPulse) badgeHtml += ' <span class="badge badge-pp">PP</span>';
+        } else {
+            if (m.hasLightning) badgeHtml += '<span class="badge badge-lightning"><i class="ic ic-bolt" aria-hidden="true"></i> LN</span>';
+            if (m.hasOnchain) badgeHtml += '<span class="badge badge-onchain"><i class="ic ic-bitcoin" aria-hidden="true"></i></span>';
+        }
+        var subtitle = '';
+        if (m.pinType === 'event') subtitle = m.venue || formatDate(m.date);
+        else if (m.pinType === 'meetup') subtitle = m.city || '';
+        else subtitle = m.address || formatCategory(m.category);
+        var metaHtml = '';
+        if (m.pinType === 'event') {
+            metaHtml = '<span class="merchant-meta-item"><i class="ic ic-calendar-alt" aria-hidden="true"></i> ' + formatDate(m.date) + '</span>';
+        } else if (m.pinType === 'meetup') {
+            metaHtml = '<span class="merchant-meta-item"><i class="ic ic-sync-alt" aria-hidden="true"></i> ' + escapeHtml(m.frequency || 'Regular') + '</span>';
+        } else {
+            metaHtml = '<span class="merchant-meta-item"><i class="ic ic-tag" aria-hidden="true"></i> ' + formatCategory(m.category) + '</span>';
+            if (m.hours) metaHtml += '<span class="merchant-meta-item"><i class="ic ic-clock" aria-hidden="true"></i> Open</span>';
+        }
+        return '<div class="merchant-card" onclick="flyToItem(' + m.lat + ',' + m.lon + ')">' +
+            '<div class="merchant-card-header"><div>' +
+                '<div class="merchant-name">' + escapeHtml(m.name) + '</div>' +
+                '<div class="merchant-location">' + escapeHtml(subtitle) + '</div>' +
+            '</div><div class="merchant-badges">' + badgeHtml + '</div></div>' +
+            '<div class="merchant-meta">' + metaHtml + '</div></div>';
+    }).join('');
+}
+function updateStats() {
+    document.getElementById('meetup-count').textContent = BITCOIN_MEETUPS.length;
+    document.getElementById('event-count').textContent = BITCOIN_EVENTS.length;
+}
+function showMerchantPopup(m, marker) {
+    var detailsHtml = '';
+    if (m.address) detailsHtml += '<div class="popup-detail"><i class="ic ic-map-marker-alt" aria-hidden="true"></i> ' + escapeHtml(m.address) + '</div>';
+    if (m.phone) detailsHtml += '<div class="popup-detail"><i class="ic ic-phone" aria-hidden="true"></i> <a href="tel:' + m.phone.replace(/\s/g, '') + '">' + escapeHtml(m.phone) + '</a></div>';
+    if (m.website) {
+        var displayUrl = m.website.replace(/^https?:\/\//, '').replace(/\/$/, '').substring(0, 40);
+        detailsHtml += '<div class="popup-detail"><i class="ic ic-globe" aria-hidden="true"></i> <a href="' + escapeHtml(m.website) + '" target="_blank">' + escapeHtml(displayUrl) + '</a></div>';
+    }
+    if (m.hours) detailsHtml += '<div class="popup-detail"><i class="ic ic-clock" aria-hidden="true"></i> ' + escapeHtml(m.hours) + '</div>';
+    var cls = classifyMerchant(m);
+    var catLabel = formatCategory(m.category);
+    if (cls === 'lightning') catLabel = 'Lightning-Enabled Business';
+    else if (cls === 'atm') catLabel = 'Bitcoin ATM';
+    var popupContent = '<div class="popup-name">' + escapeHtml(m.name) + '</div>' +
+        '<div class="popup-category">' + catLabel + '</div>' +
+        '<div class="popup-badges">' +
+            (m.hasLightning ? '<span class="badge badge-lightning"><i class="ic ic-bolt me-1" aria-hidden="true"></i>Lightning</span>' : '') +
+            (m.hasOnchain ? '<span class="badge badge-onchain"><i class="ic ic-bitcoin me-1" aria-hidden="true"></i>On-chain</span>' : '') +
+        '</div>' +
+        detailsHtml +
+        '<div class="popup-actions">' +
+            '<a href="https://www.google.com/maps/dir/?api=1&destination=' + m.lat + ',' + m.lon + '" target="_blank" class="directions-btn"><i class="ic ic-directions" aria-hidden="true"></i> Directions</a>' +
+        '</div>';
+    marker.bindPopup(popupContent, { className: 'merchant-popup', maxWidth: 300 }).openPopup();
+}
+function flyToItem(lat, lon) {
+    map.flyTo([lat, lon], 14, { duration: 1 });
+}
+function buildAddress(tags) {
+    var parts = [];
+    if (tags['addr:housenumber']) parts.push(tags['addr:housenumber']);
+    if (tags['addr:street']) parts.push(tags['addr:street']);
+    if (tags['addr:city']) parts.push(tags['addr:city']);
+    if (tags['addr:country']) parts.push(tags['addr:country']);
+    return parts.join(', ');
+}
+function formatCategory(cat) {
+    if (!cat) return 'Business';
+    return cat.replace(/_/g, ' ').replace(/\b\w/g, function(l) { return l.toUpperCase(); });
+}
+function formatDate(dateStr) {
+    if (!dateStr) return '';
+    var d = new Date(dateStr + 'T00:00:00');
+    return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+}
+function escapeHtml(text) {
+    if (!text) return '';
+    var div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+}
+async function searchLocation() {
+    var query = document.getElementById('location-search').value;
+    if (!query) return;
+    try {
+        var response = await fetch('https://nominatim.openstreetmap.org/search?format=json&q=' + encodeURIComponent(query));
+        var results = await response.json();
+        if (results.length > 0) {
+            map.flyTo([parseFloat(results[0].lat), parseFloat(results[0].lon)], 12, { duration: 1.5 });
+        }
+    } catch (error) {
+        console.error('Search failed:', error);
+    }
+}
+function searchLocationMobile() {
+    document.getElementById('location-search').value = document.getElementById('mobile-search').value;
+    searchLocation();
+}
+function useCurrentLocation() {
+    if ('geolocation' in navigator) {
+        navigator.geolocation.getCurrentPosition(
+            function(pos) { map.flyTo([pos.coords.latitude, pos.coords.longitude], 13, { duration: 1.5 }); },
+            function() { alert('Could not get your location. Please enable location services.'); }
+        );
+    } else {
+        alert('Geolocation is not supported by your browser.');
+    }
+}
+function showLoading() { document.getElementById('loading-overlay').classList.add('active'); }
+function hideLoading() { document.getElementById('loading-overlay').classList.remove('active'); }
+document.getElementById('location-search').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') searchLocation();
+});
+document.addEventListener('DOMContentLoaded', initMap);
+</script>
+{% endblock %}

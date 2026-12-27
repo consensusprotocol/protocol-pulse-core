@@ -1,0 +1,107 @@
+"""News list, topics, article and search pages. Laws followed: ARTICLE_PAGE_LAWS (cover_image_url only, slug addresses,
+twenty per page, working topic filters, 720px body, no sidebar). No provider is called and nothing is written."""
+import re
+from urllib.parse import quote_plus
+
+from flask import abort, redirect, render_template, request, url_for
+from markupsafe import Markup, escape
+from sqlalchemy import func, text
+
+from . import covers
+from .filters import card, plain
+
+PER_PAGE = 20
+
+
+def _page():
+    return max(1, min(request.args.get('page', 1, type=int) or 1, 100000))
+
+
+def _pager(page, total, **args):
+    """Addresses for the pager; every other query value (topic, search words) is kept."""
+    pages = max(1, -(-total // PER_PAGE))
+    page = min(page, pages)
+
+    def at(n):
+        q = {k: v for k, v in {**args, 'page': n if n > 1 else None}.items() if v}
+        return request.path + ('?' + '&'.join(f'{k}={quote_plus(str(v))}' for k, v in q.items()) if q else '')
+    near = [n for n in range(page - 2, page + 3) if 1 <= n <= pages]
+    return {'page': page, 'pages': pages, 'total': total, 'offset': (page - 1) * PER_PAGE, 'near': [(n, at(n)) for n in near],
+            'first': at(1) if near[0] > 1 else '', 'last': (pages, at(pages)) if near[-1] < pages else None,
+            'newer': at(page - 1) if page > 1 else '', 'older': at(page + 1) if page < pages else ''}
+
+
+def topics():
+    import models
+    import routes_helpers
+    rows = (models.db.session.query(models.Article.category, func.count()).filter(routes_helpers.public_article_filter())
+            .group_by(models.Article.category).all())
+    return sorted(((c, n) for c, n in rows if c), key=lambda x: -x[1])
+
+
+def _listing(topic=''):
+    import models
+    import routes_helpers
+    q = routes_helpers.public_articles()
+    found = topics()
+    if topic:
+        topic = next((c for c, _ in found if c.lower() == topic.lower()), topic)
+        q = q.filter(models.Article.category == topic)
+    total = dict(found).get(topic, 0) if topic else sum(n for _, n in found)
+    pager = _pager(_page(), total)
+    rows = q.order_by(models.Article.created_at.desc()).offset(pager['offset']).limit(PER_PAGE).all()
+    return render_template('articles.html', items=[card(a, 180) for a in rows], topic=topic, topics=found, pager=pager)
+
+
+def articles():
+    topic = (request.args.get('category') or '').strip()
+    if topic:  # one address per topic
+        return redirect(url_for('pages.category_articles', category=topic), code=302)
+    return _listing()
+
+
+def category(category):
+    if len(category) > 60:
+        abort(404)
+    return _listing(category.strip())
+
+
+def article(article):
+    import models
+    import routes_helpers
+    import routes_pages as pages
+    a = card(article, 0)
+    points = [p.strip().rstrip('.') + '.' for p in re.split(r'(?<=[a-z0-9%)"\u201d])\.\s+', plain(pages._article_key_takeaways(article))) if len(p.strip()) > 10]
+    more = (routes_helpers.public_articles().filter(models.Article.category == article.category, models.Article.id != article.id)
+            .order_by(models.Article.created_at.desc()).limit(8).all())
+    words = len(plain(article.content).split())
+    return render_template('article_detail.html', article=article, a=a, points=points[:4],
+                           body_html=pages._article_body_without_tldr(article.content or ''),
+                           more=[c for c in map(card, more) if c['eligible']][:3], minutes=max(1, round(words / 230)), words=words,
+                           share_image=covers.share(article.cover_image_url), canonical=url_for('pages.article_detail_by_slug', slug=article.slug) if article.slug else request.path)
+
+
+def search():
+    import models
+    q = ' '.join((request.args.get('q') or '').split())[:120]
+    topic = (request.args.get('category') or '').strip()[:60]
+    words = ' '.join('"%s"' % w.replace('"', '""') for w in q.split() if re.search(r'\w', w))
+    items, by_topic, pager = [], [], _pager(1, 0)
+    if words:
+        run = models.db.session.execute
+        where = 'FROM articles JOIN articles_fts ON articles.id = articles_fts.rowid WHERE articles_fts MATCH :w AND articles.published = 1'
+        by_topic = run(text(f'SELECT articles.category, count(*) {where} GROUP BY 1 ORDER BY 2 DESC'), {'w': words}).fetchall()
+        total = sum(n for c, n in by_topic if not topic or c == topic)
+        pager = _pager(_page(), total, q=q, category=topic)
+        hits = run(text(f"SELECT articles.id, highlight(articles_fts, 1, char(1), char(2)) {where} AND (:c = '' OR articles.category = :c) "
+                        'ORDER BY rank LIMIT :n OFFSET :o'), {'w': words, 'c': topic, 'n': PER_PAGE, 'o': pager['offset']}).fetchall()
+        rows = {a.id: a for a in models.Article.query.filter(models.Article.id.in_([h[0] for h in hits])).all()}
+        for i, marked in hits:
+            if i in rows:
+                c = card(rows[i])
+                c['marked'] = Markup(str(escape(plain(marked, 260))).replace('\x01', '<mark>').replace('\x02', '</mark>'))
+                if c['marked'].count('<mark>') != c['marked'].count('</mark>'):  # the cut fell inside a match
+                    c['marked'] += Markup('</mark>')
+                items.append(c)
+    return render_template('search.html', q=q, topic=topic, items=items, topics=by_topic, pager=pager)
+

@@ -1,0 +1,289 @@
+{% extends "_legacy.html" %}
+{% block title %}Bitcoin Life Insurance — Meanwhile | Protocol Pulse{% endblock %}
+{% block meta_description %}Protect your Bitcoin legacy with life insurance denominated in BTC — not fiat. Meanwhile offers self-sovereign estate planning for Bitcoiners.{% endblock %}
+{% block og_meta %}
+<meta property="og:title" content="Bitcoin Life Insurance — Meanwhile | Protocol Pulse">
+<meta property="og:description" content="Death benefit in BTC. Your family inherits sovereignty, not a fiat check.">
+<meta property="og:type" content="website">
+{% endblock %}
+{% block extra_css %}
+<style>
+:where(.legacy) .meanwhile-page{background:var(--bg);min-height:100vh;color:var(--text);font-family:var(--font)}
+:where(.legacy) .mw-hero{position:relative;padding:100px 0 80px;overflow:hidden;text-align:center}
+:where(.legacy) .mw-hero::before{content:'';position:absolute;top:-120px;left:50%;transform:translateX(-50%);width:700px;height:700px;background:none;pointer-events:none}
+:where(.legacy) .mw-hero::after{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:none;pointer-events:none}
+:where(.legacy) .mw-kicker{font-family:var(--font);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:1.2rem;display:flex;align-items:center;justify-content:center;gap:0.6rem}
+:where(.legacy) .mw-kicker-dot{width:6px;height:6px;border-radius:50%;background:var(--button);color:var(--on-accent)}
+:where(.legacy) .mw-hero h1{font-size:clamp(2.2rem, 5vw, 3.8rem);font-weight:700;line-height:1.05;letter-spacing:-0.04em;color:var(--text);max-width:820px;margin:0 auto 1.4rem}
+:where(.legacy) .mw-hero h1 span{color:var(--accent)}
+:where(.legacy) .mw-hero-sub{font-size:1.15rem;color:var(--text-2);max-width:540px;margin:0 auto 2.5rem;line-height:1.6}
+:where(.legacy) .mw-cta-btn{display:inline-flex;align-items:center;gap:0.5rem;background:var(--button);color:var(--on-accent);font-weight:700;font-size:1rem;padding:0.85rem 2.2rem;border-radius:8px;text-decoration:none;transition:background 0.2s, transform 0.15s, box-shadow 0.2s;border:none}
+:where(.legacy) .mw-cta-btn:hover{background:var(--button);transform:translateY(-2px);box-shadow:none;color:var(--on-accent);text-decoration:none}
+:where(.legacy) .mw-disclaimer-small{margin-top:1.2rem;font-size:0.72rem;color:var(--text-3);letter-spacing:0.04em}
+:where(.legacy) .mw-section{padding:80px 0}
+:where(.legacy) .mw-section-kicker{font-family:var(--font);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:0.8rem}
+:where(.legacy) .mw-section-title{font-size:clamp(1.6rem, 3.5vw, 2.4rem);font-weight:700;letter-spacing:-0.03em;color:var(--text);margin-bottom:3rem}
+:where(.legacy) .mw-cards{display:grid;grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));gap:1.5rem}
+:where(.legacy) .mw-card{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--mark);border-radius:14px;padding:1.8rem;transition:border-color 0.2s, box-shadow 0.2s}
+:where(.legacy) .mw-card:hover{border-left-color:var(--mark);box-shadow:var(--shadow)}
+:where(.legacy) .mw-card-icon{font-size:1.8rem;margin-bottom:1rem;display:block}
+:where(.legacy) .mw-card h3{font-size:1rem;font-weight:700;color:var(--text);margin-bottom:0.6rem}
+:where(.legacy) .mw-card p{font-size:0.9rem;color:var(--text-2);line-height:1.6;margin:0}
+:where(.legacy) .mw-how-bg{background:none;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+:where(.legacy) .mw-steps{display:grid;grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));gap:1.5rem;counter-reset:step}
+:where(.legacy) .mw-step{position:relative;padding:1.5rem;background:var(--surface);border-radius:12px;border:1px solid var(--line)}
+:where(.legacy) .mw-step-num{font-family:var(--mono);font-size:2rem;font-weight:700;color:var(--accent);line-height:1;margin-bottom:0.8rem}
+:where(.legacy) .mw-step h4{font-size:0.95rem;font-weight:700;color:var(--text);margin-bottom:0.4rem}
+:where(.legacy) .mw-step p{font-size:0.85rem;color:var(--text-2);margin:0;line-height:1.5}
+:where(.legacy) .mw-editorial{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:3rem;position:relative}
+:where(.legacy) .mw-editorial::before{content:'"';position:absolute;top:1.5rem;left:2rem;font-size:6rem;line-height:1;color:var(--accent);font-family:var(--font);pointer-events:none}
+:where(.legacy) .mw-editorial-byline{display:flex;align-items:center;gap:1rem;margin-bottom:1.8rem}
+:where(.legacy) .mw-editorial-avatar{width:48px;height:48px;border-radius:50%;background:var(--button);display:flex;align-items:center;justify-content:center;font-size:1.2rem;font-weight:700;color:var(--on-accent);flex-shrink:0}
+:where(.legacy) .mw-editorial-author{font-weight:700;color:var(--text);font-size:0.95rem}
+:where(.legacy) .mw-editorial-role{font-size:0.8rem;color:var(--text-2);margin-top:0.15rem}
+:where(.legacy) .mw-editorial p{font-size:1.05rem;color:var(--text-2);line-height:1.75;margin-bottom:1.2rem}
+:where(.legacy) .mw-editorial p:last-of-type{margin-bottom:0}
+:where(.legacy) .mw-affiliate-badge{display:inline-flex;align-items:center;gap:0.4rem;font-family:var(--font);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:rgb(var(--c-mark) / .08);border:1px solid var(--line);color:var(--accent);padding:0.3rem 0.8rem;border-radius:999px;margin-top:1.5rem}
+:where(.legacy) .mw-sov-score{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:2rem;margin-top:3rem}
+:where(.legacy) .mw-sov-title{font-family:var(--font);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:1.2rem}
+:where(.legacy) .mw-sov-rows{display:flex;flex-direction:column;gap:0.7rem}
+:where(.legacy) .mw-sov-row{display:flex;align-items:center;gap:1rem}
+:where(.legacy) .mw-sov-label{font-size:0.8rem;color:var(--text-2);width:130px;flex-shrink:0}
+:where(.legacy) .mw-sov-bars{display:flex;gap:4px}
+:where(.legacy) .mw-sov-bar{width:18px;height:10px;border-radius:3px;background:var(--surface-2);border:1px solid var(--line)}
+:where(.legacy) .mw-sov-bar.filled{background:var(--button);border-color:var(--mark);color:var(--on-accent)}
+:where(.legacy) .mw-faq{display:flex;flex-direction:column;gap:0.8rem}
+:where(.legacy) .mw-faq-item{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+:where(.legacy) .mw-faq-q{width:100%;background:none;border:none;padding:1.2rem 1.5rem;text-align:left;color:var(--text);font-size:0.95rem;font-weight:600;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;transition:color 0.2s}
+:where(.legacy) .mw-faq-q:hover{color:var(--accent)}
+:where(.legacy) .mw-faq-q::after{content:'+';font-size:1.2rem;font-weight:300;color:var(--accent);flex-shrink:0;transition:transform 0.2s}
+:where(.legacy) .mw-faq-item.open .mw-faq-q::after{content:'−'}
+:where(.legacy) .mw-faq-a{display:none;padding:0 1.5rem 1.2rem;font-size:0.9rem;color:var(--text-2);line-height:1.7;border-top:1px solid var(--line)}
+:where(.legacy) .mw-faq-item.open .mw-faq-a{display:block}
+:where(.legacy) .mw-cta-footer{text-align:center;padding:80px 0;background:var(--surface)}
+:where(.legacy) .mw-cta-footer h2{font-size:clamp(1.8rem, 4vw, 3rem);font-weight:700;letter-spacing:-0.03em;color:var(--text);margin-bottom:1rem}
+:where(.legacy) .mw-cta-footer p{color:var(--text-2);font-size:1.05rem;margin-bottom:2rem}
+:where(.legacy) .mw-disclaimer{font-size:0.75rem;color:var(--text-3);max-width:500px;margin:1.5rem auto 0;line-height:1.6}
+@media (max-width: 768px){:where(.legacy) .mw-hero{padding:70px 0 60px}:where(.legacy) .mw-editorial{padding:1.8rem}:where(.legacy) .mw-editorial::before{display:none}:where(.legacy) .mw-section{padding:56px 0}}
+</style>
+{% endblock %}
+{% block content %}
+<div class="meanwhile-page">
+  <section class="mw-hero">
+    <div class="container">
+      <div class="mw-kicker">
+        <span class="mw-kicker-dot"></span>
+        AFFILIATE PARTNERSHIP &nbsp;•&nbsp; BITCOIN SOVEREIGN TOOLS
+      </div>
+      <h1>Your Bitcoin Legacy<br>Deserves <span>Protection</span></h1>
+      <p class="mw-hero-sub">
+        Life insurance denominated in Bitcoin — not fiat. Not stocks.
+        <strong>Bitcoin.</strong> Your family inherits sovereignty, not a check.
+      </p>
+      <a href="/go/meanwhile?ref=/bitcoin-life-insurance&v=hero"
+         class="mw-cta-btn"
+         data-partner="meanwhile"
+         onclick="trackAffClick('meanwhile','hero')">
+        Get Your Quote →
+      </a>
+      <p class="mw-disclaimer-small">
+        Affiliate partnership. Not financial advice. See disclaimer below.
+      </p>
+    </div>
+  </section>
+  <section class="mw-section">
+    <div class="container">
+      <div class="mw-section-kicker">Why Bitcoiners Choose Meanwhile</div>
+      <h2 class="mw-section-title">Protect Your Stack. Protect Your Family.</h2>
+      <div class="mw-cards">
+        <div class="mw-card">
+          <span class="mw-card-icon">₿</span>
+          <h3>Death benefit in BTC</h3>
+          <p>Your family inherits sovereignty — a Bitcoin-denominated benefit, not a fiat check subject to monetary debasement.</p>
+        </div>
+        <div class="mw-card">
+          <span class="mw-card-icon">🛡</span>
+          <h3>No fiat conversion risk</h3>
+          <p>The benefit doesn't lose purchasing power. Denominated and paid in Bitcoin. No forced liquidation at inopportune times.</p>
+        </div>
+        <div class="mw-card">
+          <span class="mw-card-icon">🔑</span>
+          <h3>Self-sovereign planning</h3>
+          <p>Outside the traditional insurance industry's fiat-first assumptions. Designed specifically for Bitcoiners who think in sats.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="mw-section mw-how-bg">
+    <div class="container">
+      <div class="mw-section-kicker">How Meanwhile Works</div>
+      <h2 class="mw-section-title">From Application to Coverage</h2>
+      <div class="mw-steps">
+        <div class="mw-step">
+          <div class="mw-step-num">01</div>
+          <h4 aria-level="3">Apply online</h4>
+          <p>Full application process online. No in-person meetings required.</p>
+        </div>
+        <div class="mw-step">
+          <div class="mw-step-num">02</div>
+          <h4>Whole life product</h4>
+          <p>BTC-denominated whole life insurance policy from a regulated insurer.</p>
+        </div>
+        <div class="mw-step">
+          <div class="mw-step-num">03</div>
+          <h4>BTC-denominated policy</h4>
+          <p>Policy value tracked in Bitcoin from day one. No fiat intermediary.</p>
+        </div>
+        <div class="mw-step">
+          <div class="mw-step-num">04</div>
+          <h4>Benefit paid in BTC</h4>
+          <p>Death benefit paid directly to a Bitcoin wallet. Sovereign inheritance.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="mw-section">
+    <div class="container">
+      <div class="mw-section-kicker">Protocol Pulse Perspective</div>
+      <h2 class="mw-section-title">Why We Partner With Meanwhile</h2>
+      <div class="mw-editorial">
+        <div class="mw-editorial-byline">
+          <div class="mw-editorial-avatar">PP</div>
+          <div>
+            <div class="mw-editorial-author">Protocol Pulse Editorial</div>
+            <div class="mw-editorial-role">Intelligence for Transactors</div>
+          </div>
+        </div>
+        <p>
+          Most Bitcoiners think about sovereignty in terms of keys and custody.
+          But there's a dimension of sovereignty almost no one addresses: generational
+          transfer. What happens to your stack when you're gone? If the answer is
+          "my family figures it out," that's not a plan — that's a fiat outcome
+          dressed up in orange coin.
+        </p>
+        <p>
+          Meanwhile solves a real problem. Life insurance that pays out in Bitcoin,
+          denominated in Bitcoin, without forcing your family to sell into a fiat
+          intermediary to receive a "benefit" that's actually a debasement-adjusted
+          fraction of what you earned. This is what sovereignty looks like extended
+          across time — not just across border.
+        </p>
+        <p>
+          We vetted Meanwhile before partnering. The product is real, the insurer is
+          regulated, and the Bitcoin-native architecture is genuine. For Bitcoiners
+          with dependents and meaningful stacks, this isn't a financial product —
+          it's a cypherpunk responsibility. We stand behind this.
+        </p>
+        <div class="mw-affiliate-badge">
+          ⚡ Affiliate Partnership — We earn a commission if you apply through our link.
+          This is not financial advice.
+        </div>
+      </div>
+      <div class="mw-sov-score">
+        <div class="mw-sov-title">Protocol Pulse Sovereignty Score — Meanwhile</div>
+        <div class="mw-sov-rows">
+          {% set scores = [
+            ('Privacy', 4),
+            ('BTC-Native Architecture', 5),
+            ('Non-Custodial Structure', 3),
+            ('Regulatory Compliance', 4),
+            ('Transparency', 4)
+          ] %}
+          {% for label, score in scores %}
+          <div class="mw-sov-row">
+            <span class="mw-sov-label">{{ label }}</span>
+            <div class="mw-sov-bars">
+              {% for i in range(1, 6) %}
+              <div class="mw-sov-bar {% if i <= score %}filled{% endif %}"></div>
+              {% endfor %}
+            </div>
+            <span style="font-family:var(--font);font-size:0.72rem;color:var(--accent);font-weight:700">{{ score }}/5</span>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="mw-section mw-how-bg">
+    <div class="container">
+      <div class="mw-section-kicker">Common Questions</div>
+      <h2 class="mw-section-title">FAQ</h2>
+      <div class="mw-faq" style="max-width:740px">
+        {% set faqs = [
+          ("Who is Meanwhile?",
+           "Meanwhile is a life insurance company designed specifically for the Bitcoin economy. Founded by Bitcoiners, for Bitcoiners. They offer whole life insurance products denominated and payable in Bitcoin."),
+          ("Is this regulated?",
+           "Yes. Meanwhile works with regulated insurance carriers. The product operates under existing life insurance regulatory frameworks while being structured to pay benefits in Bitcoin."),
+          ("How is the benefit paid?",
+           "The death benefit is paid directly in Bitcoin to the wallet address designated in the policy. No fiat conversion required unless the beneficiary chooses it."),
+          ("What happens to the BTC if the price drops?",
+           "The policy is denominated in Bitcoin, not USD. If Bitcoin's price in fiat terms drops, the Bitcoin amount is unaffected. This is a feature for those who measure wealth in sats, not dollars."),
+          ("Is there a medical exam?",
+           "Meanwhile's application process varies by coverage amount. Smaller policies may not require a medical exam. The application is handled entirely online."),
+          ("What coverage amounts are available?",
+           "Coverage amounts vary based on the applicant's profile. Visit Meanwhile's site through our link for current availability and to get a personalized quote."),
+        ] %}
+        {% for q, a in faqs %}
+        <div class="mw-faq-item">
+          <button class="mw-faq-q" onclick="toggleFaq(this)">{{ q }}</button>
+          <div class="mw-faq-a">{{ a }}</div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+  <section class="mw-cta-footer">
+    <div class="container">
+      <div class="mw-section-kicker" style="justify-content:center">Take Action</div>
+      <h2>Start Your Application</h2>
+      <p>Protect your Bitcoin legacy. Your family's sovereignty depends on it.</p>
+      <a href="/go/meanwhile?ref=/bitcoin-life-insurance&v=footer"
+         class="mw-cta-btn"
+         data-partner="meanwhile"
+         onclick="trackAffClick('meanwhile','footer')"
+         style="font-size:1.1rem;padding:1rem 2.8rem">
+        Get Your Quote →
+      </a>
+      <p class="mw-disclaimer">
+        Protocol Pulse may earn compensation when you apply through our link.
+        This is not financial advice. Insurance products are subject to availability
+        and eligibility requirements. Review all policy terms with Meanwhile directly.
+      </p>
+    </div>
+  </section>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script>
+// FAQ toggle
+function toggleFaq(btn) {
+    const item = btn.closest('.mw-faq-item');
+    item.classList.toggle('open');
+    btn.setAttribute('aria-expanded', item.classList.contains('open'));
+}
+// P0 FIX (I1 + U4): track final CTA click as click (not impression)
+// variant is passed via URL param from the article page, or defaults to 'LP' for direct traffic
+function trackAffClick(partner, placement) {
+    // Read variant from URL if navigated from article (e.g., ?v=A or ?v=B)
+    const urlParams = new URLSearchParams(window.location.search);
+    const variant = urlParams.get('v') || 'direct';
+    const payload = JSON.stringify({
+        partner: partner,
+        variant: variant,
+        referrer_page: window.location.pathname + '?placement=' + placement
+    });
+    // Use /api/affiliates/click for final click events, not impression
+    if (navigator.sendBeacon) {
+        navigator.sendBeacon('/api/affiliates/click', new Blob([payload], {type:'application/json'}));
+    }
+}
+// Keyboard nav for FAQ
+document.querySelectorAll('.mw-faq-q').forEach(function(btn, i, all) {
+    btn.setAttribute('aria-expanded', 'false');
+    btn.addEventListener('keydown', function(e) {
+        if (e.key === 'ArrowDown' && all[i+1]) { all[i+1].focus(); e.preventDefault(); }
+        if (e.key === 'ArrowUp' && all[i-1]) { all[i-1].focus(); e.preventDefault(); }
+    });
+});
+</script>
+{% endblock %}

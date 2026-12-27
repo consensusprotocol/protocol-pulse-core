@@ -1,0 +1,438 @@
+{% extends "_legacy.html" %}
+{% block title %}Debate the Schiff Bot — Protocol Pulse{% endblock %}
+{% block meta_description %}Can you out-argue the most famous Bitcoin skeptic? The Schiff Bot argues Peter Schiff's gold-bug positions. Make your case for Bitcoin.{% endblock %}
+{% block og_meta %}
+<meta property="og:title" content="Debate the Schiff Bot — Protocol Pulse">
+<meta property="og:description" content="Can you out-argue the most famous Bitcoin skeptic? Debate AI-powered Peter Schiff on gold vs Bitcoin.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Protocol Pulse">
+<meta property="og:url" content="{{ request.url }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@ProtocolPulse">
+{% endblock %}
+{% block extra_css %}
+<style>
+:where(.legacy) *,:where(.legacy) *::before,:where(.legacy) *::after{box-sizing:border-box}
+:where(.legacy) .sb-wrap{background:var(--bg);min-height:100vh;color:var(--text);font-family:var(--font)}
+:where(.legacy) .sb-header{position:relative;padding:80px 24px 48px;overflow:hidden;text-align:center}
+:where(.legacy) .sb-header::before{content:'';position:absolute;inset:0;background:none;pointer-events:none}
+:where(.legacy) .sb-header-inner{position:relative;max-width:800px;margin:0 auto}
+:where(.legacy) .sb-badge{display:inline-block;font-family:var(--font);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);border:1px solid rgb(var(--c-mark) / .5);padding:4px 12px;border-radius:2px;background:rgb(var(--c-mark) / .1);margin-bottom:20px}
+:where(.legacy) .sb-header h1{font-size:clamp(1.8rem, 4vw, 3rem);font-weight:700;letter-spacing:-0.02em;line-height:1.15;margin:0 0 14px}
+:where(.legacy) .sb-header h1 .gold{color:var(--caution)}
+:where(.legacy) .sb-header p{font-size:1rem;color:var(--text-3);margin:0;line-height:1.6}
+:where(.legacy) .sb-split{display:grid;grid-template-columns:1fr 1fr;height:6px;margin:0 0 32px}
+:where(.legacy) .sb-split-gold{background:linear-gradient(90deg, var(--button), var(--caution));color:var(--on-accent)}
+:where(.legacy) .sb-split-orange{background:var(--button);color:var(--on-accent)}
+:where(.legacy) .sb-layout{max-width:1200px;margin:0 auto;padding:0 24px 80px;display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:start}
+@media (max-width: 960px){:where(.legacy) .sb-layout{grid-template-columns:1fr}}
+:where(.legacy) .sb-arena{display:flex;flex-direction:column;gap:0}
+:where(.legacy) .sb-combatants{display:grid;grid-template-columns:1fr 48px 1fr;align-items:center;margin-bottom:16px}
+:where(.legacy) .sb-combatant{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:6px;border:1px solid var(--line);background:var(--bg)}
+:where(.legacy) .sb-combatant.schiff{border-color:var(--line);background:rgb(var(--c-caution) / .04)}
+:where(.legacy) .sb-combatant.user{border-color:var(--line);background:rgb(var(--c-mark) / .04);flex-direction:row-reverse}
+:where(.legacy) .sb-avatar{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.7rem;font-weight:700;font-family:var(--font);flex-shrink:0}
+:where(.legacy) .sb-avatar.schiff-av{background:rgb(var(--c-caution) / .14);border:1px solid rgb(var(--c-caution) / .5);color:var(--caution)}
+:where(.legacy) .sb-avatar.user-av{background:rgb(var(--c-mark) / .14);border:1px solid rgb(var(--c-mark) / .5);color:var(--accent)}
+:where(.legacy) .sb-combatant-info{flex:1}
+:where(.legacy) .sb-combatant-name{font-family:var(--font);font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase}
+:where(.legacy) .sb-combatant.schiff .sb-combatant-name{color:var(--caution)}
+:where(.legacy) .sb-combatant.user .sb-combatant-name{color:var(--accent);text-align:right}
+:where(.legacy) .sb-combatant-stance{font-size:11px;color:var(--text-3);margin-top:2px}
+:where(.legacy) .sb-combatant.user .sb-combatant-stance{text-align:right}
+:where(.legacy) .sb-vs{text-align:center;font-family:var(--font);font-size:13px;font-weight:700;color:var(--text-3);letter-spacing:0.1em}
+:where(.legacy) .sb-chat-box{background:var(--bg);border:1px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+:where(.legacy) .sb-chat-log{min-height:420px;max-height:560px;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:16px;scroll-behavior:smooth}
+:where(.legacy) .sb-msg{display:flex;gap:10px;align-items:flex-start;animation:sb-fadein 0.25s ease}
+@keyframes sb-fadein{from {opacity:0;transform:translateY(6px)} to {opacity:1}}
+:where(.legacy) .sb-msg.schiff-msg{flex-direction:row}
+:where(.legacy) .sb-msg.user-msg{flex-direction:row-reverse}
+:where(.legacy) .sb-msg-avatar{width:32px;height:32px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;font-family:var(--font)}
+:where(.legacy) .schiff-msg .sb-msg-avatar{background:rgb(var(--c-caution) / .12);border:1px solid var(--line);color:var(--caution)}
+:where(.legacy) .user-msg .sb-msg-avatar{background:rgb(var(--c-mark) / .12);border:1px solid var(--line);color:var(--accent)}
+:where(.legacy) .sb-msg-bubble{max-width:82%;padding:12px 16px;border-radius:8px;font-size:0.9rem;line-height:1.6}
+:where(.legacy) .schiff-msg .sb-msg-bubble{background:rgb(var(--c-caution) / .06);border:1px solid var(--line);color:var(--text);border-top-left-radius:2px}
+:where(.legacy) .user-msg .sb-msg-bubble{background:rgb(var(--c-mark) / .08);border:1px solid var(--line);color:var(--text);border-top-right-radius:2px}
+:where(.legacy) .sb-msg-meta{font-family:var(--font);font-size:11px;color:var(--text-3);margin-top:5px;letter-spacing:0.05em}
+:where(.legacy) .user-msg .sb-msg-meta{text-align:right}
+:where(.legacy) .sb-typing{display:flex;align-items:center;gap:4px;padding:12px 16px;background:rgb(var(--c-caution) / .04);border:1px solid var(--line);border-radius:8px;border-top-left-radius:2px;width:64px}
+:where(.legacy) .sb-typing-dot{width:6px;height:6px;border-radius:50%;background:var(--caution);opacity:0.4;color:var(--on-accent)}
+:where(.legacy) .sb-typing-dot:nth-child(2){animation-delay:0.2s}
+:where(.legacy) .sb-typing-dot:nth-child(3){animation-delay:0.4s}
+:where(.legacy) .sb-share-strip{padding:10px 20px;background:var(--surface);border-top:1px solid var(--line);display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-height:46px}
+:where(.legacy) .sb-share-btn-inline{display:inline-flex;align-items:center;gap:6px;background:transparent;border:1px solid rgb(var(--c-mark) / .5);color:var(--accent);font-family:var(--font);font-size:11px;letter-spacing:0.1em;text-transform:uppercase;padding:6px 14px;border-radius:3px;cursor:pointer;transition:all 0.18s ease}
+:where(.legacy) .sb-share-btn-inline:hover{background:rgb(var(--c-mark) / .1);border-color:rgb(var(--c-mark) / .5)}
+:where(.legacy) .sb-exchange-count{font-family:var(--font);font-size:11px;color:var(--text-3);letter-spacing:0.05em;margin-left:auto}
+:where(.legacy) .sb-input-wrap{padding:16px 20px;background:var(--surface);border-top:1px solid var(--line);display:flex;gap:12px;align-items:flex-end}
+:where(.legacy) .sb-input{flex:1;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 16px;color:var(--text);font-family:var(--font);font-size:0.9rem;line-height:1.5;resize:none;min-height:48px;max-height:120px;outline:none;transition:border-color 0.2s ease}
+:where(.legacy) .sb-input:focus{border-color:rgb(var(--c-mark) / .5)}
+:where(.legacy) .sb-input::placeholder{color:var(--text-3)}
+:where(.legacy) .sb-input:disabled{opacity:0.5;cursor:not-allowed}
+:where(.legacy) .sb-send-btn{background:var(--button);border:none;color:var(--on-accent);font-family:var(--font);font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;padding:0 20px;border-radius:6px;cursor:pointer;transition:opacity 0.2s ease, transform 0.1s ease;white-space:nowrap;height:48px}
+:where(.legacy) .sb-send-btn:hover{opacity:0.88}
+:where(.legacy) .sb-send-btn:active{transform:scale(0.97)}
+:where(.legacy) .sb-send-btn:disabled{opacity:0.4;cursor:not-allowed;transform:none}
+:where(.legacy) .sb-input-hint{padding:8px 20px 12px;font-family:var(--font);font-size:11px;color:var(--text-3);letter-spacing:0.05em;background:var(--surface);display:flex;justify-content:space-between}
+:where(.legacy) .sb-hint-limit.warning{color:var(--accent)}
+:where(.legacy) .sb-error-toast{position:fixed;bottom:24px;right:24px;background:var(--negative);color:var(--on-accent);padding:12px 20px;border-radius:6px;font-family:var(--font);font-size:12px;z-index:9999;transform:translateY(80px);opacity:0;transition:all 0.3s ease;max-width:340px;pointer-events:none}
+:where(.legacy) .sb-error-toast.show{transform:translateY(0);opacity:1}
+:where(.legacy) .sb-debate-over{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;text-align:center;margin:0 20px 16px;display:none}
+:where(.legacy) .sb-debate-over.visible{display:block;animation:sb-fadein 0.4s ease}
+:where(.legacy) .sb-debate-over p{font-family:var(--font);font-size:11px;color:var(--caution);margin:0 0 12px;letter-spacing:0.08em;text-transform:uppercase}
+:where(.legacy) .sb-final-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+:where(.legacy) .sb-restart-btn{background:transparent;border:1px solid rgb(var(--c-mark) / .5);color:var(--accent);font-family:var(--font);font-size:11px;letter-spacing:0.1em;text-transform:uppercase;padding:8px 16px;border-radius:3px;cursor:pointer;transition:all 0.18s ease}
+:where(.legacy) .sb-restart-btn:hover{background:rgb(var(--c-mark) / .1)}
+:where(.legacy) .sb-share-final-btn{background:transparent;border:1px solid rgb(var(--c-caution) / .5);color:var(--caution);font-family:var(--font);font-size:11px;letter-spacing:0.1em;text-transform:uppercase;padding:8px 16px;border-radius:3px;cursor:pointer;transition:all 0.18s ease}
+:where(.legacy) .sb-share-final-btn:hover{background:rgb(var(--c-caution) / .1)}
+:where(.legacy) .sb-sidebar{display:flex;flex-direction:column;gap:20px}
+:where(.legacy) .sb-card{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:20px}
+:where(.legacy) .sb-card-title{font-family:var(--font);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3);margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+:where(.legacy) .sb-hit{padding:12px 0;border-bottom:1px solid var(--line)}
+:where(.legacy) .sb-hit:last-child{border-bottom:none;padding-bottom:0}
+:where(.legacy) .sb-hit-quote{font-style:italic;font-size:0.82rem;color:var(--text-2);line-height:1.5}
+:where(.legacy) .sb-hit-quote::before{content:'"';color:var(--caution)}
+:where(.legacy) .sb-hit-quote::after{content:'"';color:var(--caution)}
+:where(.legacy) .sb-hit-meta{margin-top:6px;font-family:var(--font);font-size:11px;color:var(--text-3)}
+:where(.legacy) .sb-hit-date{color:var(--text-3)}
+:where(.legacy) .sb-hit-then{color:var(--accent)}
+:where(.legacy) .sb-hit-now{color:var(--live-text)}
+:where(.legacy) .sb-hit-arrow{font-size:11px;color:var(--text-3);margin:0 3px}
+:where(.legacy) .sb-rule{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:0.82rem}
+:where(.legacy) .sb-rule:last-child{border-bottom:none}
+:where(.legacy) .sb-rule-n{font-family:var(--font);font-size:11px;font-weight:700;color:var(--accent);min-width:18px;flex-shrink:0;margin-top:1px}
+:where(.legacy) .sb-rule-text{color:var(--text-3);line-height:1.45}
+@media (max-width: 640px){:where(.legacy) .sb-header{padding:70px 16px 36px}:where(.legacy) .sb-layout{padding:0 16px 60px}:where(.legacy) .sb-combatants{grid-template-columns:1fr 32px 1fr}:where(.legacy) .sb-combatant{padding:10px 12px}:where(.legacy) .sb-chat-log{min-height:300px;max-height:420px;padding:14px}:where(.legacy) .sb-msg-bubble{max-width:90%;font-size:0.875rem}:where(.legacy) .sb-input-wrap{padding:12px 14px;gap:8px}}
+</style>
+{% endblock %}
+{% block content %}
+<div class="sb-wrap">
+  <div class="sb-header">
+    <div class="sb-header-inner">
+      <div class="sb-badge">AI DEBATE ARENA — LIVE</div>
+      <h1>Debate the <span class="gold">Schiff Bot</span></h1>
+      <p>Can you out-argue the most famous Bitcoin skeptic?<br>
+         Peter Schiff is in the building. Make your case for Bitcoin.</p>
+    </div>
+  </div>
+  <div class="sb-split">
+    <div class="sb-split-gold"></div>
+    <div class="sb-split-orange"></div>
+  </div>
+  <div class="sb-layout">
+    <div class="sb-arena">
+      <div class="sb-combatants">
+        <div class="sb-combatant schiff">
+          <div class="sb-avatar schiff-av">PS</div>
+          <div class="sb-combatant-info">
+            <div class="sb-combatant-name">Peter Schiff</div>
+            <div class="sb-combatant-stance">Gold &gt; Bitcoin. Always.</div>
+          </div>
+        </div>
+        <div class="sb-vs">VS</div>
+        <div class="sb-combatant user">
+          <div class="sb-avatar user-av">₿</div>
+          <div class="sb-combatant-info">
+            <div class="sb-combatant-name">You</div>
+            <div class="sb-combatant-stance">Bitcoin maximalist</div>
+          </div>
+        </div>
+      </div>
+      <div class="sb-chat-box">
+        <div class="sb-chat-log" id="sb-chat-log">
+          <div class="sb-msg schiff-msg">
+            <div class="sb-msg-avatar schiff-av">PS</div>
+            <div>
+              <div class="sb-msg-bubble" id="sb-opening-text">{{ opening_line }}</div>
+              <div class="sb-msg-meta">PETER SCHIFF · NOW</div>
+            </div>
+          </div>
+        </div>
+        <div class="sb-debate-over" id="sb-debate-over">
+          <p>⚔ Debate complete — Peter has left the building</p>
+          <div class="sb-final-btns">
+            <button class="sb-restart-btn" onclick="restartDebate()">↺ NEW DEBATE</button>
+            <button class="sb-share-final-btn" onclick="shareDebate()">✕ SHARE RESULT</button>
+          </div>
+        </div>
+        <div class="sb-share-strip">
+          <button class="sb-share-btn-inline" id="sb-share-btn" onclick="shareDebate()" style="display:none">
+            ✕ SHARE THIS DEBATE
+          </button>
+          <span class="sb-exchange-count" id="sb-exchange-label">Exchange 0 of 6</span>
+        </div>
+        <div class="sb-input-wrap">
+          <textarea
+            id="sb-input"
+            class="sb-input"
+            placeholder="Make your case for Bitcoin…"
+            rows="1"
+            maxlength="1000"
+          ></textarea>
+          <button class="sb-send-btn" id="sb-send-btn" onclick="sendMessage()">
+            ARGUE →
+          </button>
+        </div>
+        <div class="sb-input-hint">
+          <span id="sb-hint-chars" class="sb-hint-limit">0 / 1000</span>
+          <span>Enter to send · Shift+Enter for new line</span>
+        </div>
+      </div>
+    </div>
+    <div class="sb-sidebar">
+      <div class="sb-card">
+        <div class="sb-card-title">Schiff's Greatest Hits</div>
+        {% for hit in schiff_hits %}
+        <div class="sb-hit">
+          <div class="sb-hit-quote">{{ hit.quote }}</div>
+          <div class="sb-hit-meta">
+            <span class="sb-hit-date">{{ hit.date }}</span>
+            —
+            BTC was <span class="sb-hit-then">${{ '{:,}'.format(hit.btc_then) }}</span>
+            <span class="sb-hit-arrow">→</span>
+            now <span class="sb-hit-now">${{ '{:,}'.format(hit.btc_now) }}</span>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      <div class="sb-card">
+        <div class="sb-card-title">Rules of Engagement</div>
+        <div class="sb-rule">
+          <div class="sb-rule-n">01</div>
+          <div class="sb-rule-text">6 exchanges per debate. Make every one count.</div>
+        </div>
+        <div class="sb-rule">
+          <div class="sb-rule-n">02</div>
+          <div class="sb-rule-text">Schiff argues gold-bug positions faithfully. No mercy given.</div>
+        </div>
+        <div class="sb-rule">
+          <div class="sb-rule-n">03</div>
+          <div class="sb-rule-text">Share your best debate on X to prove Bitcoin wins the argument.</div>
+        </div>
+        <div class="sb-rule">
+          <div class="sb-rule-n">04</div>
+          <div class="sb-rule-text">Rate limit: 10 debates per hour. Quality over quantity.</div>
+        </div>
+      </div>
+      <div class="sb-card" style="background:rgb(var(--c-mark) / .04);border-color:var(--line)">
+        <div class="sb-card-title" style="color:var(--accent)">Share Your Debate</div>
+        <p style="font-size:0.83rem;color:var(--text-3);line-height:1.55;margin:0 0 14px">
+          Screenshot your best exchange. Post it on X.<br>
+          Did Bitcoin win? Let the timeline decide.
+        </p>
+        <button
+          class="sb-share-btn-inline"
+          style="width:100%;justify-content:center;font-size:11px;padding:10px"
+          onclick="shareDebate()">
+          ✕ SHARE ON X / TWITTER
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="sb-error-toast" id="sb-error-toast"></div>
+{% endblock %}
+{% block extra_js %}
+<script>
+(function () {
+  'use strict';
+  // ── STATE ─────────────────────────────────────────────────────
+  let exchangeCount = 0;
+  let isLoading     = false;
+  let debateOver    = false;
+  const history = [{
+    role: 'assistant',
+    content: document.getElementById('sb-opening-text').textContent.trim()
+  }];
+  // ── DOM ──────────────────────────────────────────────────────
+  const chatLog    = document.getElementById('sb-chat-log');
+  const input      = document.getElementById('sb-input');
+  const sendBtn    = document.getElementById('sb-send-btn');
+  const shareBtn   = document.getElementById('sb-share-btn');
+  const debateOverEl = document.getElementById('sb-debate-over');
+  const exchLabel  = document.getElementById('sb-exchange-label');
+  const hintChars  = document.getElementById('sb-hint-chars');
+  const errorToast = document.getElementById('sb-error-toast');
+  // ── HELPERS ──────────────────────────────────────────────────
+  function scrollBottom() { chatLog.scrollTop = chatLog.scrollHeight; }
+  function ts() {
+    return new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
+  }
+  function escHtml(str) {
+    const d = document.createElement('div');
+    d.textContent = str;
+    return d.innerHTML;
+  }
+  function showError(msg) {
+    errorToast.textContent = msg;
+    errorToast.classList.add('show');
+    setTimeout(() => errorToast.classList.remove('show'), 5000);
+  }
+  function setLoading(v) {
+    isLoading = v;
+    sendBtn.disabled = v;
+    input.disabled = v;
+    sendBtn.textContent = v ? '…' : 'ARGUE →';
+  }
+  function appendMsg(role, text) {
+    const isSchiff = role === 'schiff';
+    const div = document.createElement('div');
+    div.className = 'sb-msg ' + (isSchiff ? 'schiff-msg' : 'user-msg');
+    div.innerHTML =
+      '<div class="sb-msg-avatar ' + (isSchiff ? 'schiff-av' : '') + '">' +
+        (isSchiff ? 'PS' : '₿') +
+      '</div>' +
+      '<div>' +
+        '<div class="sb-msg-bubble">' + escHtml(text) + '</div>' +
+        '<div class="sb-msg-meta">' + (isSchiff ? 'PETER SCHIFF' : 'YOU') + ' · ' + ts() + '</div>' +
+      '</div>';
+    chatLog.appendChild(div);
+    scrollBottom();
+  }
+  function appendTyping() {
+    const div = document.createElement('div');
+    div.className = 'sb-msg schiff-msg';
+    div.id = 'sb-typing';
+    div.innerHTML =
+      '<div class="sb-msg-avatar schiff-av">PS</div>' +
+      '<div class="sb-typing">' +
+        '<div class="sb-typing-dot"></div>' +
+        '<div class="sb-typing-dot"></div>' +
+        '<div class="sb-typing-dot"></div>' +
+      '</div>';
+    chatLog.appendChild(div);
+    scrollBottom();
+  }
+  function removeTyping() {
+    const t = document.getElementById('sb-typing');
+    if (t) t.remove();
+  }
+  function updateLabel() {
+    exchLabel.textContent = 'Exchange ' + exchangeCount + ' of 6';
+    if (exchangeCount >= 1) shareBtn.style.display = 'inline-flex';
+  }
+  // ── CHAR COUNTER + AUTO-RESIZE ───────────────────────────────
+  input.addEventListener('input', function () {
+    const len = this.value.length;
+    hintChars.textContent = len + ' / 1000';
+    hintChars.className = 'sb-hint-limit' + (len > 800 ? ' warning' : '');
+    this.style.height = 'auto';
+    this.style.height = Math.min(this.scrollHeight, 120) + 'px';
+  });
+  // ── KEYBOARD SUBMIT ──────────────────────────────────────────
+  input.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      if (!isLoading && !debateOver) sendMessage();
+    }
+  });
+  // ── SEND MESSAGE ─────────────────────────────────────────────
+  window.sendMessage = function () {
+    if (isLoading || debateOver) return;
+    const msg = input.value.trim();
+    if (!msg) return;
+    if (msg.length > 1000) { showError('Message too long (max 1000 characters).'); return; }
+    appendMsg('user', msg);
+    history.push({ role: 'user', content: msg });
+    input.value = '';
+    input.style.height = 'auto';
+    hintChars.textContent = '0 / 1000';
+    setLoading(true);
+    appendTyping();
+    fetch('/api/schiff/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        message: msg,
+        history: history.slice(-12),
+        exchange_count: exchangeCount
+      })
+    })
+    .then(function (r) {
+      return r.json().then(function (d) { return { ok: r.ok, status: r.status, data: d }; });
+    })
+    .then(function (res) {
+      removeTyping();
+      setLoading(false);
+      if (!res.ok) {
+        const errMsg = res.data.message || res.data.error || 'Something went wrong.';
+        showError(errMsg);
+        if (res.status === 429) {
+          debateOver = true;
+          input.disabled = true;
+          sendBtn.disabled = true;
+        }
+        return;
+      }
+      const reply = res.data.response;
+      exchangeCount = res.data.exchange_count;
+      appendMsg('schiff', reply);
+      history.push({ role: 'assistant', content: reply });
+      updateLabel();
+      if (exchangeCount >= 6) {
+        debateOver = true;
+        debateOverEl.classList.add('visible');
+        input.disabled = true;
+        sendBtn.disabled = true;
+        scrollBottom();
+      }
+    })
+    .catch(function (err) {
+      removeTyping();
+      setLoading(false);
+      console.error('Schiff API error:', err);
+      showError('Network error — check your connection and try again.');
+    });
+  };
+  // ── SHARE ─────────────────────────────────────────────────────
+  window.shareDebate = function () {
+    let outcome = 'held my ground';
+    if (exchangeCount >= 6) outcome = 'survived all 6 rounds';
+    else if (exchangeCount >= 3) outcome = 'made some strong points';
+    const text = encodeURIComponent(
+      'I just debated the Schiff Bot on @ProtocolPulse and ' + outcome + '. ' +
+      'Can you do better? Peter is waiting.\n\n' +
+      '#Bitcoin #Gold #SchiffBot\nprotocolpulse.io/schiff'
+    );
+    window.open(
+      'https://twitter.com/intent/tweet?text=' + text,
+      '_blank',
+      'width=600,height=400,noopener,noreferrer'
+    );
+  };
+  // ── RESTART ───────────────────────────────────────────────────
+  window.restartDebate = function () {
+    fetch('/api/schiff/opening')
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        chatLog.innerHTML = '';
+        history.length = 0;
+        exchangeCount = 0;
+        debateOver = false;
+        debateOverEl.classList.remove('visible');
+        shareBtn.style.display = 'none';
+        updateLabel();
+        input.disabled = false;
+        sendBtn.disabled = false;
+        const opening = d.opening || 'Bitcoin is a fraud. Fight me.';
+        history.push({ role: 'assistant', content: opening });
+        const div = document.createElement('div');
+        div.className = 'sb-msg schiff-msg';
+        div.innerHTML =
+          '<div class="sb-msg-avatar schiff-av">PS</div>' +
+          '<div>' +
+            '<div class="sb-msg-bubble">' + escHtml(opening) + '</div>' +
+            '<div class="sb-msg-meta">PETER SCHIFF · ' + ts() + '</div>' +
+          '</div>';
+        chatLog.appendChild(div);
+        scrollBottom();
+        input.focus();
+      })
+      .catch(function () { location.reload(); });
+  };
+  // ── INIT ──────────────────────────────────────────────────────
+  updateLabel();
+  input.focus();
+  scrollBottom();
+})();
+</script>
+{% endblock %}

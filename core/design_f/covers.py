@@ -41,6 +41,14 @@ def cover(article, ratio=1.6):
     return {'src': at(400), 'srcset': ', '.join(f'{at(w)} {w}w' for w in WIDTHS), 'full': at(800)}
 
 
+def share(url):
+    """The cover at 1200 x 630 for link previews, or None (the page then uses the site's own share image)."""
+    parts = urlsplit(url or '')
+    if parts.scheme == 'https' and parts.hostname == 'images.pexels.com' and _PEXELS.match(parts.path):
+        return f'https://images.pexels.com{parts.path}?auto=compress&cs=tinysrgb&fit=crop&w=1200&h=630'
+    return 'https://protocolpulse.io' + url if local(url, 200) else None
+
+
 def serve(kind, width, name):
     from flask import abort, send_file
     if kind not in _SETS or width not in WIDTHS or not _NAME.match(name) or not (_SETS[kind] / name).is_file():

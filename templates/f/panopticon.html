@@ -1,0 +1,2188 @@
+{% extends "_legacy.html" %}
+{% block theme_scope %} data-theme="dark"{% endblock %}
+{% block title %}PANOPTICON — Congressional Intelligence | Protocol Pulse
+<script src="/static/js/panopticon_stream.js"></script>
+{% endblock %}
+{% block meta_description %}Real-time intelligence dashboard tracking congressional disclosures, whale wallet movements, and geopolitical financial signals cross-referenced with Bitcoin data.{% endblock %}
+{% block head %}
+<style>
+:where(.legacy) *{box-sizing:border-box}
+:where(.legacy) .panopticon-body{background:var(--surface) !important;color:var(--text);font-family:var(--font);margin:0;padding:0;overflow-x:hidden}
+:where(.legacy) .panopticon-body nav,:where(.legacy) .panopticon-body .navbar,:where(.legacy) .panopticon-body footer,:where(.legacy) .panopticon-body .site-footer,:where(.legacy) .panopticon-body .pp-nav,:where(.legacy) .panopticon-body .pp-footer{display:none !important}
+:where(.legacy) .pn-hero{position:relative;width:100%;height:clamp(320px, 18vh, 400px);min-height:320px;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-direction:column;border-bottom:1px solid var(--line)}
+:where(.legacy) .pn-hero-radar{position:absolute;inset:0;overflow:hidden}
+:where(.legacy) .pn-radar-rings{position:absolute;top:50%;left:50%;width:600px;height:600px;transform:translate(-50%, -50%)}
+:where(.legacy) .pn-radar-ring{position:absolute;top:50%;left:50%;border:1px solid var(--line);border-radius:50%}
+:where(.legacy) .pn-radar-ring:nth-child(1){width:150px;height:150px;transform:translate(-50%,-50%)}
+:where(.legacy) .pn-radar-ring:nth-child(2){width:300px;height:300px;transform:translate(-50%,-50%)}
+:where(.legacy) .pn-radar-ring:nth-child(3){width:450px;height:450px;transform:translate(-50%,-50%)}
+:where(.legacy) .pn-radar-ring:nth-child(4){width:600px;height:600px;transform:translate(-50%,-50%)}
+:where(.legacy) .pn-radar-cross{position:absolute;top:50%;left:50%;width:600px;height:600px;transform:translate(-50%,-50%)}
+:where(.legacy) .pn-radar-cross::before,:where(.legacy) .pn-radar-cross::after{content:'';position:absolute;background:rgb(var(--c-mark) / .04)}
+:where(.legacy) .pn-radar-cross::before{top:0;left:50%;width:1px;height:100%}
+:where(.legacy) .pn-radar-cross::after{top:50%;left:0;width:100%;height:1px}
+:where(.legacy) .pn-radar-sweep{position:absolute;top:50%;left:50%;width:300px;height:300px;transform-origin:0 0;animation:radarSweep 6s linear infinite;background:var(--surface);border-radius:0 300px 0 0;pointer-events:none}
+@keyframes radarSweep{from {transform:rotate(0deg)} to {transform:rotate(360deg)}}
+:where(.legacy) .pn-scanlines{position:absolute;inset:0;background:none;pointer-events:none}
+:where(.legacy) .pn-hero-content{position:relative;z-index:2;text-align:center}
+:where(.legacy) .pn-hero-title{font-family:var(--font);font-weight:700;font-size:clamp(32px, 3vw, 52px);letter-spacing:clamp(6px, 0.7vw, 14px);text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+:where(.legacy) .pn-hero-tagline{font-family:var(--font);font-size:clamp(12px, 0.9vw, 15px);letter-spacing:clamp(4px, 0.4vw, 7px);text-transform:uppercase;color:var(--text-2);margin:0 0 28px}
+:where(.legacy) .pn-hero-stats{display:flex;gap:clamp(24px, 2.5vw, 48px);justify-content:center;align-items:center;min-height:clamp(60px, 6vh, 84px);padding:0 clamp(16px, 2vw, 32px);flex-wrap:wrap}
+:where(.legacy) .pn-hero-stat{text-align:center;min-width:92px}
+:where(.legacy) .pn-hero-stat-val{font-family:var(--mono);font-size:clamp(22px, 1.9vw, 32px);font-weight:700;color:var(--text);line-height:1.1}
+:where(.legacy) .pn-hero-stat-label{font-family:var(--font);font-size:clamp(10px, 0.7vw, 13px);letter-spacing:clamp(1.5px, 0.15vw, 2.5px);text-transform:uppercase;color:var(--text-3);margin-top:6px}
+:where(.legacy) .pn-hero-stat-sep{width:1px;height:clamp(28px, 2.5vh, 44px);background:var(--surface-2)}
+:where(.legacy) .pn-topbar{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:8px 16px;background:var(--bg);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+:where(.legacy) .pn-topbar-left{display:flex;align-items:center;gap:16px}
+:where(.legacy) .pn-topbar-logo{font-family:var(--font);font-weight:700;font-size:12px;letter-spacing:.1em;color:var(--accent)}
+:where(.legacy) .pn-topbar-status{display:flex;align-items:center;gap:6px;font-family:var(--font);font-size:11px;color:var(--accent);letter-spacing:1px}
+:where(.legacy) .pn-topbar-dot{width:6px;height:6px;border-radius:50%;background:var(--button);color:var(--on-accent)}
+:where(.legacy) .pn-topbar-right{display:flex;align-items:center;gap:20px}
+:where(.legacy) .pn-topbar-clock{font-family:var(--font);font-size:13px;font-weight:500;color:var(--text);letter-spacing:1px}
+:where(.legacy) .pn-topbar-btc{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--accent)}
+:where(.legacy) .pn-topbar-back{color:var(--text-3);text-decoration:none;font-family:var(--font);font-size:11px;letter-spacing:1px;transition:color 0.2s}
+:where(.legacy) .pn-topbar-back:hover{color:var(--text)}
+:where(.legacy) .pn-ticker{display:flex;align-items:center;padding:clamp(8px, 0.8vw, 12px) clamp(16px, 1.5vw, 24px);border-bottom:1px solid var(--line);background:var(--bg);gap:clamp(12px, 1.2vw, 18px);overflow:hidden;min-height:clamp(36px, 3vh, 44px)}
+:where(.legacy) .pn-ticker-tag{font-family:var(--font);font-size:clamp(10px, 0.7vw, 12px);font-weight:700;letter-spacing:clamp(1.5px, 0.15vw, 2.5px);text-transform:uppercase;color:var(--accent);padding:3px 10px;border:1px solid rgb(var(--c-mark) / .5);background:rgb(var(--c-mark) / .06);white-space:nowrap;flex-shrink:0}
+:where(.legacy) .pn-ticker-scroll{flex:1;overflow:hidden;position:relative;height:clamp(18px, 1.4vh, 22px)}
+:where(.legacy) .pn-ticker-text{font-family:var(--font);font-size:clamp(11px, 0.8vw, 13px);color:var(--text-2);white-space:nowrap;position:absolute;animation:tickerScroll 40s linear infinite}
+@keyframes tickerScroll{0% {transform:translateX(0)} 100% {transform:translateX(-50%)}}
+:where(.legacy) .pn-main{max-width:clamp(1280px, 94vw, 2400px);margin:0 auto;padding:0 clamp(0px, 1vw, 24px)}
+:where(.legacy) .pn-grid{display:grid;grid-template-columns:65fr 35fr;gap:clamp(16px, 1.5vw, 28px);background:transparent;min-height:calc(100vh - 420px);padding:clamp(16px, 1.5vw, 28px) 0;align-items:start}
+:where(.legacy) .pn-grid > .pn-right-rail{position:sticky;top:52px;max-height:calc(100vh - 64px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgb(var(--c-mark) / .14) transparent}
+@media (max-width: 1100px){:where(.legacy) .pn-grid{grid-template-columns:1fr}:where(.legacy) .pn-grid > .pn-right-rail{position:static;max-height:none}}
+@media (max-width: 768px){:where(.legacy) .pn-grid{grid-template-columns:1fr;gap:12px;padding:12px 0}:where(.legacy) .pn-hero{height:240px;min-height:240px}:where(.legacy) .pn-hero-title{font-size:24px;letter-spacing:.1em}:where(.legacy) .pn-hero-tagline{font-size:11px;letter-spacing:.1em}:where(.legacy) .pn-hero-stats{flex-wrap:wrap;gap:16px;min-height:0}:where(.legacy) .pn-hero-stat-val{font-size:18px}:where(.legacy) .pn-hero-stat-label{font-size:11px}}
+:where(.legacy) .pn-panel{background:var(--surface);padding:clamp(20px, 2vw, 32px) clamp(16px, 1.5vw, 24px);position:relative;overflow-y:auto;max-height:calc(100vh - 200px);border:1px solid var(--line);border-radius:6px}
+:where(.legacy) .pn-panel-head{font-family:var(--font);font-size:clamp(12px, 0.85vw, 15px);font-weight:700;text-transform:uppercase;letter-spacing:clamp(1.5px, 0.18vw, 2.5px);margin-bottom:clamp(16px, 1.4vw, 22px);padding-bottom:clamp(10px, 1vw, 14px);padding-left:12px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+:where(.legacy) .pn-tier-confirmed .pn-panel-head{border-left:2px solid var(--mark)}
+:where(.legacy) .pn-tier-flagged .pn-panel-head{border-left:2px solid var(--mark)}
+:where(.legacy) .pn-tier-feed .pn-panel-head{border-left:2px solid var(--line-strong)}
+:where(.legacy) .pn-panel-head .tier-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+:where(.legacy) .pn-panel-head .tier-label{flex:1}
+:where(.legacy) .pn-panel-head .tier-count{font-size:clamp(10px, 0.7vw, 12px);color:var(--text-3);font-weight:500}
+:where(.legacy) .pn-tier-confirmed .tier-dot{background:var(--button);color:var(--on-accent)}
+:where(.legacy) .pn-tier-confirmed .pn-panel-head{color:var(--accent)}
+:where(.legacy) .pn-tier-flagged .tier-dot{background:var(--button);color:var(--on-accent)}
+:where(.legacy) .pn-tier-flagged .pn-panel-head{color:var(--accent)}
+:where(.legacy) .pn-tier-feed .tier-dot{background:var(--text)}
+:where(.legacy) .pn-tier-feed .pn-panel-head{color:var(--text)}
+:where(.legacy) .pn-section-label{font-family:var(--font);font-size:clamp(11px, 0.75vw, 13px);font-weight:700;letter-spacing:clamp(1.5px, 0.18vw, 2.5px);text-transform:uppercase;color:var(--text-3);margin:clamp(24px, 2vw, 36px) 0 clamp(14px, 1.2vw, 18px);padding:clamp(16px, 1.4vw, 20px) 0 0 12px;border-top:1px solid var(--line);border-left:2px solid rgb(var(--c-mark) / .5)}
+:where(.legacy) .pn-disc-card{background:var(--bg);border:1px solid var(--line);border-left:3px solid var(--mark);padding:14px 16px;margin-bottom:clamp(10px, 1vw, 14px);border-radius:4px;transition:border-color 0.3s, transform 0.3s;opacity:0;transform:translateX(-8px);animation:cardEnter 0.4s ease forwards;position:relative}
+:where(.legacy) .pn-disc-card[data-party="R"]{border-left-color:var(--mark)}
+:where(.legacy) .pn-disc-card[data-party="D"]{border-left-color:var(--line-strong)}
+:where(.legacy) .pn-disc-card[data-party="I"]{border-left-color:var(--line-strong)}
+:where(.legacy) .pn-disc-card + .pn-disc-card::before{content:'';display:block;position:absolute;top:-6px;left:10%;right:10%;height:1px;background:none}
+:where(.legacy) .pn-disc-card:nth-child(1){animation-delay:0.1s}
+:where(.legacy) .pn-disc-card:nth-child(2){animation-delay:0.2s}
+:where(.legacy) .pn-disc-card:nth-child(3){animation-delay:0.3s}
+:where(.legacy) .pn-disc-card:nth-child(4){animation-delay:0.4s}
+:where(.legacy) .pn-disc-card:nth-child(5){animation-delay:0.5s}
+@keyframes cardEnter{to {opacity:1;transform:translateX(0)}}
+:where(.legacy) .pn-disc-card:hover{border-color:var(--mark)}
+:where(.legacy) .pn-disc-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px}
+:where(.legacy) .pn-disc-amount-tag{font-family:var(--font);font-size:11px;color:var(--text-2);background:var(--surface);border:1px solid var(--line);padding:2px 8px;border-radius:3px;white-space:nowrap;flex-shrink:0}
+:where(.legacy) .pn-disc-entity{font-size:13px;font-weight:700;color:var(--text);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;line-height:1.35}
+:where(.legacy) .pn-disc-entity.typewriter{border-right:2px solid var(--mark);width:0;display:inline-block}
+:where(.legacy) .pn-disc-party{font-family:var(--font);font-size:11px;font-weight:700;padding:2px 8px;letter-spacing:1px;flex-shrink:0;border-radius:10px}
+:where(.legacy) .pn-disc-party.R{background:rgb(var(--c-mark) / .14);color:var(--accent);border:1px solid rgb(var(--c-mark) / .5)}
+:where(.legacy) .pn-disc-party.D{background:rgb(var(--c-sage) / .12);color:var(--text-2);border:1px solid var(--line)}
+:where(.legacy) .pn-disc-party.I{background:var(--surface);color:var(--text-3);border:1px solid var(--line)}
+:where(.legacy) .pn-disc-fields{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px, 0.8vw, 14px)}
+:where(.legacy) .pn-disc-field-label{font-family:var(--font);font-size:clamp(10px, 0.7vw, 11px);font-weight:700;letter-spacing:clamp(1.2px, 0.12vw, 1.8px);text-transform:uppercase;color:var(--text-3);margin-bottom:3px}
+:where(.legacy) .pn-disc-field-val{font-family:var(--mono);font-size:12px;font-weight:500;color:var(--text);line-height:1.35}
+:where(.legacy) .pn-disc-field-val.asset-val{color:var(--accent);font-size:11px}
+:where(.legacy) .pn-disc-field-val.type-val{font-size:11px;text-transform:uppercase;letter-spacing:0.5px}
+:where(.legacy) .pn-disc-field-val.buy{color:var(--live-text)}
+:where(.legacy) .pn-disc-field-val.sell{color:var(--negative)}
+:where(.legacy) .pn-disc-correlation{margin-top:10px;padding:8px 10px;background:rgb(var(--c-mark) / .04);border:1px solid var(--line);font-family:var(--font);font-size:11px;color:var(--accent);line-height:1.4;position:relative;overflow:hidden}
+:where(.legacy) .pn-disc-correlation::before{content:"PATTERN DETECTED";display:block;font-size:11px;font-weight:700;letter-spacing:.1em;margin-bottom:4px;opacity:0.7}
+:where(.legacy) .pn-disc-correlation::after{content:'';position:absolute;top:50%;left:50%;width:200%;height:200%;transform:translate(-50%,-50%) scale(0);background:none;pointer-events:none}
+:where(.legacy) .pn-disc-source{margin-top:8px;font-family:var(--font);font-size:11px;color:var(--text-3)}
+:where(.legacy) .pn-disc-source a{color:var(--text-2);text-decoration:none}
+:where(.legacy) .pn-disc-source a:hover{color:var(--accent)}
+:where(.legacy) .pn-tier-badge{font-family:var(--font);font-size:11px;font-weight:700;letter-spacing:.1em;padding:3px 10px;text-transform:uppercase;opacity:0;transform:scale(0.8);animation:badgeReveal 0.4s ease forwards}
+:where(.legacy) .pn-tier-badge.tier-1{background:rgb(var(--c-mark) / .12);color:var(--accent);border:1px solid var(--line);animation-delay:0.6s}
+:where(.legacy) .pn-tier-badge.tier-2{background:rgb(var(--c-mark) / .12);color:var(--accent);border:1px solid var(--line);animation-delay:0.7s}
+@keyframes badgeReveal{to {opacity:1;transform:scale(1)}}
+:where(.legacy) .pn-corr-timeline{margin:12px 0;padding:16px;background:var(--bg);border:1px solid var(--line);overflow-x:auto}
+:where(.legacy) .pn-corr-timeline svg{display:block;margin:0 auto;overflow:visible}
+:where(.legacy) .pn-corr-node{cursor:default}
+:where(.legacy) .pn-corr-node circle{transition:r 0.3s ease}
+:where(.legacy) .pn-corr-node:hover circle{r:14}
+:where(.legacy) .pn-corr-path{fill:none;stroke-linecap:round;animation:pathDraw 1.5s ease forwards;stroke-dasharray:300;stroke-dashoffset:300}
+@keyframes pathDraw{to {stroke-dashoffset:0}}
+:where(.legacy) .pn-corr-summary{font-family:var(--font);font-size:12px;color:var(--text-2);line-height:1.5;margin:10px 0}
+:where(.legacy) .pn-corr-event-row{display:flex;align-items:center;gap:8px;padding:6px 10px;background:var(--surface);margin-bottom:4px;font-family:var(--font);font-size:11px;color:var(--text-2)}
+:where(.legacy) .pn-corr-event-tag{font-size:11px;font-weight:700;letter-spacing:1px;padding:2px 6px;text-transform:uppercase;flex-shrink:0}
+:where(.legacy) .pn-corr-event-tag.disclosure{background:rgb(var(--c-mark) / .1);color:var(--accent)}
+:where(.legacy) .pn-corr-event-tag.whale{background:var(--surface-2);color:var(--text)}
+:where(.legacy) .pn-corr-event-tag.geo{background:var(--surface);color:var(--text-3)}
+:where(.legacy) .pn-disclaimer-note{margin-bottom:12px;padding:8px 12px;background:rgb(var(--c-mark) / .03);border:1px solid var(--line);font-family:var(--font);font-size:11px;color:var(--text-3);letter-spacing:0.5px;line-height:1.5}
+:where(.legacy) .pn-whale-item{background:var(--bg);border:1px solid var(--line);padding:12px 14px;margin-bottom:6px;position:relative;opacity:0;transform:translateY(-20px);animation:whaleDrop 0.5s ease forwards}
+:where(.legacy) .pn-whale-item:nth-child(1){animation-delay:0.1s}
+:where(.legacy) .pn-whale-item:nth-child(2){animation-delay:0.25s}
+:where(.legacy) .pn-whale-item:nth-child(3){animation-delay:0.4s}
+:where(.legacy) .pn-whale-item:nth-child(4){animation-delay:0.55s}
+:where(.legacy) .pn-whale-item:nth-child(5){animation-delay:0.7s}
+@keyframes whaleDrop{to {opacity:1;transform:translateY(0)}}
+:where(.legacy) .pn-whale-item.inflow{border-left:3px solid var(--mark)}
+:where(.legacy) .pn-whale-item.outflow{border-left:3px solid var(--line-strong)}
+:where(.legacy) .pn-whale-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+:where(.legacy) .pn-whale-entity{font-size:12px;font-weight:600;color:var(--text)}
+:where(.legacy) .pn-whale-type-tag{font-family:var(--font);font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:2px 6px}
+:where(.legacy) .pn-whale-type-tag.inflow{background:rgb(var(--c-mark) / .1);color:var(--accent)}
+:where(.legacy) .pn-whale-type-tag.outflow{background:var(--surface-2);color:var(--text)}
+:where(.legacy) .pn-whale-amt{font-family:var(--font);font-size:20px;font-weight:700}
+:where(.legacy) .pn-whale-amt.inflow{color:var(--accent)}
+:where(.legacy) .pn-whale-amt.outflow{color:var(--text)}
+:where(.legacy) .pn-whale-usd{font-family:var(--mono);font-size:11px;color:var(--text-2);margin-bottom:6px}
+:where(.legacy) .pn-whale-meta{display:flex;justify-content:space-between;font-family:var(--font);font-size:11px;color:var(--text-3)}
+:where(.legacy) .pn-whale-meta a{color:var(--text-2);text-decoration:none}
+:where(.legacy) .pn-whale-meta a:hover{color:var(--accent)}
+:where(.legacy) .pn-whale-size-bar{height:2px;background:var(--button);margin-top:8px;border-radius:1px;transition:width 0.6s ease;color:var(--on-accent)}
+:where(.legacy) .pn-poly-item{background:var(--bg);border:1px solid var(--line);padding:12px 14px;margin-bottom:6px}
+:where(.legacy) .pn-poly-question{font-size:11px;font-weight:600;color:var(--text);margin-bottom:8px;line-height:1.3}
+:where(.legacy) .pn-poly-row{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+:where(.legacy) .pn-poly-pct{font-family:var(--mono);font-size:20px;font-weight:700}
+:where(.legacy) .pn-poly-pct.pct-high{color:var(--live-text)}
+:where(.legacy) .pn-poly-pct.pct-low{color:var(--accent)}
+:where(.legacy) .pn-poly-pct.pct-mid{color:var(--accent)}
+:where(.legacy) .pn-poly-yes{font-family:var(--font);font-size:11px;color:var(--text-3);text-transform:uppercase}
+:where(.legacy) .pn-poly-signal{margin-left:auto;font-family:var(--font);font-size:11px;font-weight:700;letter-spacing:1px;padding:2px 6px;text-transform:uppercase}
+:where(.legacy) .pn-poly-signal.bullish{background:var(--surface-2);color:var(--text)}
+:where(.legacy) .pn-poly-signal.bearish{background:rgb(var(--c-negative) / .1);color:var(--negative)}
+:where(.legacy) .pn-poly-signal.neutral{background:var(--surface);color:var(--text-3)}
+:where(.legacy) .pn-poly-bar{height:3px;background:var(--surface-2);margin-bottom:8px;overflow:hidden}
+:where(.legacy) .pn-poly-bar-fill{height:100%;transition:width 0.8s ease}
+:where(.legacy) .pn-poly-bar-fill.bullish{background:var(--text)}
+:where(.legacy) .pn-poly-bar-fill.bearish{background:var(--negative);color:var(--on-accent)}
+:where(.legacy) .pn-poly-bar-fill.neutral{background:var(--surface-2)}
+:where(.legacy) .pn-poly-meta{display:flex;gap:12px;font-family:var(--font);font-size:11px;color:var(--text-3)}
+:where(.legacy) .pn-poly-meta a{color:var(--text-2);text-decoration:none}
+:where(.legacy) .pn-poly-meta a:hover{color:var(--accent)}
+:where(.legacy) .pn-forex-item{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:var(--bg);border:1px solid var(--line);margin-bottom:4px}
+:where(.legacy) .pn-forex-pair{font-family:var(--font);font-size:12px;font-weight:700;color:var(--text)}
+:where(.legacy) .pn-forex-rate{font-family:var(--mono);font-size:14px;font-weight:700;color:var(--accent)}
+:where(.legacy) .pn-geo-item{background:var(--bg);border:1px solid var(--line);padding:12px 14px;margin-bottom:6px}
+:where(.legacy) .pn-geo-headline{font-size:13px;font-weight:600;color:var(--text);margin-bottom:8px;line-height:1.3}
+:where(.legacy) .pn-geo-signal-tag{display:inline-flex;align-items:center;gap:4px;font-family:var(--font);font-size:11px;font-weight:700;letter-spacing:1px;padding:2px 8px;text-transform:uppercase;margin-bottom:6px}
+:where(.legacy) .pn-geo-signal-tag.bullish{background:var(--surface-2);color:var(--text)}
+:where(.legacy) .pn-geo-signal-tag.bearish{background:rgb(var(--c-negative) / .1);color:var(--negative)}
+:where(.legacy) .pn-geo-signal-tag.neutral{background:var(--surface);color:var(--text-3)}
+:where(.legacy) .pn-geo-rationale{font-family:var(--font);font-size:11px;color:var(--text-2);line-height:1.4;margin-top:6px}
+:where(.legacy) .pn-geo-meta{margin-top:8px;font-family:var(--font);font-size:11px;color:var(--text-3);display:flex;justify-content:space-between}
+:where(.legacy) .pn-watchlist-item{display:flex;align-items:center;gap:12px;padding:8px 12px;background:var(--bg);border:1px solid var(--line);margin-bottom:4px}
+:where(.legacy) .pn-watchlist-name{font-size:12px;font-weight:600;color:var(--text);min-width:120px}
+:where(.legacy) .pn-watchlist-note{font-family:var(--font);font-size:11px;color:var(--text-2);flex:1}
+:where(.legacy) .pn-btc-case-btn{display:inline-flex;align-items:center;gap:6px;background:transparent;border:1px solid var(--mark);color:var(--accent);font-family:var(--font);font-size:11px;font-weight:700;letter-spacing:1px;padding:8px 16px;cursor:pointer;margin-top:10px;transition:all 0.2s;text-transform:uppercase}
+:where(.legacy) .pn-btc-case-btn:hover{background:rgb(var(--c-mark) / .08)}
+:where(.legacy) .pn-btc-case-btn:disabled{opacity:0.5;cursor:not-allowed}
+:where(.legacy) .pn-btc-case-output{display:none;margin-top:10px;padding:14px;background:var(--bg);border:1px solid var(--line);font-family:var(--mono);font-size:11px;color:var(--accent);line-height:1.6}
+:where(.legacy) .pn-btc-case-output.visible{display:block}
+:where(.legacy) .pn-btc-case-label{font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--accent);margin-bottom:8px;opacity:0.6}
+:where(.legacy) .pn-typewriter-cursor{display:inline-block;width:2px;height:14px;background:var(--button);margin-left:1px;vertical-align:text-bottom;color:var(--on-accent)}
+:where(.legacy) .pn-btc-case-model{margin-top:8px;font-size:11px;color:var(--text-3)}
+:where(.legacy) .pn-classified-overlay{position:absolute;inset:0;z-index:10;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);background:rgb(var(--c-bg) / .6);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+:where(.legacy) .pn-classified-stamp{font-family:var(--font);font-size:28px;font-weight:700;letter-spacing:.1em;color:var(--accent);text-transform:uppercase;transform:rotate(-8deg);border:3px solid var(--mark);padding:8px 24px;opacity:0.85}
+:where(.legacy) .pn-classified-sub{font-family:var(--font);font-size:11px;color:var(--text-2);letter-spacing:.1em}
+:where(.legacy) .pn-upgrade-btn{display:inline-block;padding:10px 24px;background:var(--button);color:var(--on-accent);font-family:var(--font);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;transition:all 0.2s;margin-top:4px}
+:where(.legacy) .pn-upgrade-btn:hover{background:var(--button);box-shadow:none;color:var(--on-accent)}
+:where(.legacy) .pn-fallback-banner{background:rgb(var(--c-mark) / .04);border:1px solid var(--line);padding:10px 14px;margin-bottom:12px;font-family:var(--font);font-size:11px;color:var(--accent);letter-spacing:0.5px}
+:where(.legacy) .pn-empty{font-family:var(--font);font-size:11px;color:var(--text-3);padding:20px;text-align:center}
+:where(.legacy) .pn-loading{display:flex;align-items:center;justify-content:center;gap:6px;font-family:var(--font);font-size:11px;color:var(--text-3);padding:20px}
+:where(.legacy) .pn-loading-dot{width:4px;height:4px;border-radius:50%;background:var(--button);color:var(--on-accent)}
+:where(.legacy) .pn-loading-dot:nth-child(2){animation-delay:0.2s}
+:where(.legacy) .pn-loading-dot:nth-child(3){animation-delay:0.4s}
+:where(.legacy) .pn-history{max-width:1800px;margin:0 auto;padding:32px 16px 40px;position:relative}
+:where(.legacy) .pn-history-header{font-family:var(--font);font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+:where(.legacy) .pn-history-subhead{font-family:var(--font);font-size:12px;color:var(--text-3);margin-bottom:24px;line-height:1.6}
+:where(.legacy) .pn-timeline-scroll{overflow-x:auto;overflow-y:visible;-webkit-overflow-scrolling:touch;padding-bottom:16px;scrollbar-width:thin;scrollbar-color:rgb(var(--c-mark) / .14) transparent}
+:where(.legacy) .pn-timeline{display:flex;align-items:center;position:relative;min-width:max-content;padding:140px 40px 140px}
+:where(.legacy) .pn-timeline::before{content:'';position:absolute;top:50%;left:20px;right:20px;height:1px;background:var(--button);opacity:0.6;transform:translateY(-50%);color:var(--on-accent)}
+:where(.legacy) .pn-tl-node{position:relative;flex:0 0 auto;min-width:110px;text-align:center;display:flex;flex-direction:column;align-items:center}
+:where(.legacy) .pn-tl-node.tl-above{flex-direction:column-reverse;margin-bottom:0;margin-top:-120px}
+:where(.legacy) .pn-tl-node.tl-below{margin-top:120px}
+:where(.legacy) .pn-tl-year{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--accent);margin-bottom:2px;white-space:nowrap}
+:where(.legacy) .tl-above .pn-tl-year{margin-bottom:0;margin-top:2px}
+:where(.legacy) .pn-tl-name{font-family:var(--font);font-size:11px;font-weight:600;color:var(--text);line-height:1.3;max-width:100px;margin-bottom:6px;opacity:0.85}
+:where(.legacy) .tl-above .pn-tl-name{margin-bottom:0;margin-top:6px}
+:where(.legacy) .pn-tl-stem{width:1px;height:30px;background:rgb(var(--c-mark) / .14)}
+:where(.legacy) .tl-above .pn-tl-stem{background:rgb(var(--c-mark) / .14)}
+:where(.legacy) .pn-tl-dot{width:16px;height:16px;border-radius:50%;background:var(--button);cursor:pointer;position:relative;flex-shrink:0;transition:transform 0.2s, box-shadow 0.2s;z-index:2;color:var(--on-accent)}
+:where(.legacy) .pn-tl-dot:hover{transform:scale(1.3);box-shadow:none}
+:where(.legacy) .pn-tl-dot.active{background:var(--text);animation:none}
+:where(.legacy) .pn-tl-card{position:fixed;max-width:340px;min-width:280px;background:var(--bg);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgb(var(--c-mark) / .5);border-radius:12px;padding:20px;text-align:left;opacity:0;pointer-events:none;transform:translateY(-8px);transition:opacity 0.25s ease, transform 0.25s ease;z-index:10000;box-shadow:var(--shadow)}
+:where(.legacy) .pn-tl-card.active{opacity:1;pointer-events:auto;transform:translateY(0)}
+:where(.legacy) .pn-tl-card-close{position:absolute;top:10px;right:12px;background:none;border:none;color:var(--text-3);font-size:16px;cursor:pointer;padding:2px 6px;line-height:1;transition:color 0.2s}
+:where(.legacy) .pn-tl-card-close:hover{color:var(--text)}
+:where(.legacy) .pn-tl-card-header{font-family:var(--font);font-size:11px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;padding-right:24px}
+:where(.legacy) .pn-tl-card-short{font-family:var(--font);font-size:13px;color:var(--text);line-height:1.7;margin-bottom:10px}
+:where(.legacy) .pn-tl-card-detail{font-family:var(--font);font-size:12px;color:var(--text-2);line-height:1.7;margin-bottom:12px}
+:where(.legacy) .pn-tl-card-btc{font-family:var(--mono);font-size:11px;color:var(--accent);padding:8px 10px;background:rgb(var(--c-mark) / .08);border-left:2px solid var(--mark);border-radius:0 6px 6px 0;line-height:1.5}
+:where(.legacy) .pn-history-coda{font-family:var(--font);font-size:11px;color:var(--accent);margin-top:24px;line-height:1.6;max-width:800px;font-style:italic;opacity:0.85}
+:where(.legacy) .pn-disclaimer{padding:20px 16px;font-family:var(--font);font-size:11px;color:var(--text-3);line-height:1.6;max-width:1800px;margin:0 auto;border-top:1px solid var(--line)}
+:where(.legacy) .pn-status-chip{font-family:var(--font);font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:2px 8px}
+:where(.legacy) .pn-status-chip.loading{background:var(--surface);color:var(--text-3)}
+:where(.legacy) .pn-conviction{display:flex;align-items:center;gap:6px;margin-top:8px;padding:6px 10px;background:var(--surface);border:1px solid var(--line)}
+:where(.legacy) .pn-conviction-label{font-family:var(--font);font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-3)}
+:where(.legacy) .pn-conviction-score{font-family:var(--mono);font-size:14px;font-weight:700}
+:where(.legacy) .pn-conviction-score.high{color:var(--accent)}
+:where(.legacy) .pn-conviction-score.medium{color:var(--accent)}
+:where(.legacy) .pn-conviction-score.low{color:var(--text-3)}
+:where(.legacy) .pn-conviction-tag{font-family:var(--font);font-size:11px;font-weight:700;letter-spacing:1px;padding:2px 6px;text-transform:uppercase}
+:where(.legacy) .pn-conviction-tag.high{background:rgb(var(--c-mark) / .14);color:var(--accent);border:1px solid rgb(var(--c-mark) / .5)}
+:where(.legacy) .pn-conviction-tag.medium{background:rgb(var(--c-mark) / .14);color:var(--accent);border:1px solid rgb(var(--c-mark) / .5)}
+:where(.legacy) .pn-conviction-tag.low{background:transparent;color:var(--text-3);border:1px solid var(--line)}
+:where(.legacy) .pn-conviction-bar{flex:1;height:3px;background:var(--surface-2);overflow:hidden}
+:where(.legacy) .pn-conviction-bar-fill{height:100%;transition:width 0.8s ease}
+:where(.legacy) .pn-conviction-bar-fill.high{background:var(--button);color:var(--on-accent)}
+:where(.legacy) .pn-conviction-bar-fill.medium{background:var(--button);color:var(--on-accent)}
+:where(.legacy) .pn-conviction-bar-fill.low{background:var(--surface-2)}
+:where(.legacy) .pn-whale-flow{margin-top:6px;padding:6px 10px;font-family:var(--font);font-size:11px;line-height:1.4;border-left:2px solid var(--line)}
+:where(.legacy) .pn-whale-flow.bullish{background:rgb(var(--c-live) / .04);border-left-color:var(--live);color:var(--live-text)}
+:where(.legacy) .pn-whale-flow.bearish{background:rgb(var(--c-negative) / .04);border-left-color:var(--negative);color:var(--negative)}
+:where(.legacy) .pn-whale-flow.neutral{background:var(--surface);border-left-color:var(--line-strong);color:var(--text-2)}
+:where(.legacy) .pn-whale-flow-label{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:2px;opacity:0.7}
+:where(.legacy) .pn-whale-signal-tag{font-family:var(--font);font-size:11px;font-weight:700;letter-spacing:1px;padding:2px 6px;text-transform:uppercase;margin-left:8px}
+:where(.legacy) .pn-whale-signal-tag.bullish{background:rgb(var(--c-live) / .12);color:var(--live-text)}
+:where(.legacy) .pn-whale-signal-tag.bearish{background:rgb(var(--c-negative) / .12);color:var(--negative)}
+:where(.legacy) .pn-whale-signal-tag.neutral{background:var(--surface);color:var(--text-3)}
+:where(.legacy) .pn-corr-gap{font-family:var(--font);font-size:11px;font-weight:700;padding:4px 8px;display:inline-flex;align-items:center;gap:4px;margin-bottom:6px}
+:where(.legacy) .pn-corr-gap.red{background:rgb(var(--c-mark) / .12);color:var(--accent)}
+:where(.legacy) .pn-corr-gap.orange{background:rgb(var(--c-mark) / .12);color:var(--accent)}
+:where(.legacy) .pn-corr-gap.white{background:var(--surface-2);color:var(--text)}
+:where(.legacy) .pn-poly-hero{background:var(--bg);border:1px solid var(--line);border-left:3px solid var(--mark);padding:16px;margin-bottom:10px}
+:where(.legacy) .pn-poly-hero .pn-poly-question{font-size:14px;font-weight:700;margin-bottom:10px}
+:where(.legacy) .pn-poly-hero .pn-poly-pct{font-size:28px}
+:where(.legacy) .pn-poly-hero-bar{height:6px;background:var(--surface-2);overflow:hidden;margin-bottom:8px;position:relative}
+:where(.legacy) .pn-poly-hero-bar-fill{height:100%;background:var(--button);transition:width 1.2s ease;position:relative;color:var(--on-accent)}
+:where(.legacy) .pn-poly-hero-bar-fill::after{content:'';position:absolute;right:0;top:-2px;width:2px;height:10px;background:var(--text)}
+:where(.legacy) .pn-poly-vol-badge{font-family:var(--font);font-size:11px;font-weight:700;color:var(--accent);letter-spacing:1px}
+</style>
+{% endblock %}
+{% block body_class %}panopticon-body{% endblock %}
+{% block content %}
+<div class="pn-topbar">
+    <div class="pn-topbar-left">
+        <span class="pn-topbar-logo">PANOPTICON</span>
+        <div class="pn-topbar-status">
+            <div class="pn-topbar-dot"></div>
+            <span>SCANNING</span>
+        </div>
+    </div>
+    <div class="pn-topbar-right">
+        <span class="pn-topbar-btc" id="pnBtcPrice">
+            {% if data.btc_price %}BTC ${{ "{:,.0f}".format(data.btc_price) }}{% else %}BTC --{% endif %}
+        </span>
+        <span class="pn-topbar-clock" id="pnClock">--:--:-- UTC</span>
+        <a href="/" class="pn-topbar-back">&larr; PROTOCOL PULSE</a>
+    </div>
+</div>
+<section class="pn-hero">
+    <div class="pn-hero-radar">
+        <div class="pn-radar-rings">
+            <div class="pn-radar-ring"></div>
+            <div class="pn-radar-ring"></div>
+            <div class="pn-radar-ring"></div>
+            <div class="pn-radar-ring"></div>
+        </div>
+        <div class="pn-radar-cross"></div>
+        <div class="pn-radar-sweep"></div>
+        <div class="pn-scanlines"></div>
+    </div>
+    <div class="pn-hero-content">
+        <h1 class="pn-hero-title">PANOPTICON</h1>
+        <p class="pn-hero-tagline">They watch us. Now we watch them.</p>
+        <div class="pn-hero-stats">
+            <div class="pn-hero-stat">
+                <div class="pn-hero-stat-val" id="pnStatDisc">{{ data.disclosures|length }}</div>
+                <div class="pn-hero-stat-label">Disclosures</div>
+            </div>
+            <div class="pn-hero-stat-sep"></div>
+            <div class="pn-hero-stat">
+                <div class="pn-hero-stat-val" id="pnStatWhales">{{ data.whales|length }}</div>
+                <div class="pn-hero-stat-label">Whale Moves</div>
+            </div>
+            <div class="pn-hero-stat-sep"></div>
+            <div class="pn-hero-stat">
+                <div class="pn-hero-stat-val" id="pnStatFlags">{{ data.flagged|length }}</div>
+                <div class="pn-hero-stat-label">Patterns</div>
+            </div>
+            <div class="pn-hero-stat-sep"></div>
+            <div class="pn-hero-stat">
+                <div class="pn-hero-stat-val" id="pnStatEvents">{{ data.events_today }}</div>
+                <div class="pn-hero-stat-label">Events Today</div>
+            </div>
+        </div>
+    </div>
+</section>
+<div class="pn-ticker">
+    <span class="pn-ticker-tag">LIVE FEED</span>
+    <div class="pn-ticker-scroll">
+        <span class="pn-ticker-text">
+            {% if data.whales %}{% for w in data.whales[:3] %}{{ w.entity }}: {{ w.amount_btc }} BTC {{ w.tx_type }} &nbsp;&bull;&nbsp; {% endfor %}{% endif %}{% for d in data.disclosures[:3] %}{{ d.entity }} &mdash; {{ d.asset }} ({{ d.trade_type }}) &nbsp;&bull;&nbsp; {% endfor %}PANOPTICON monitoring {{ data.events_today }} events &nbsp;&bull;&nbsp; All data from public sources &nbsp;&bull;&nbsp; {% if data.whales %}{% for w in data.whales[:3] %}{{ w.entity }}: {{ w.amount_btc }} BTC {{ w.tx_type }} &nbsp;&bull;&nbsp; {% endfor %}{% endif %}{% for d in data.disclosures[:3] %}{{ d.entity }} &mdash; {{ d.asset }} ({{ d.trade_type }}) &nbsp;&bull;&nbsp; {% endfor %}PANOPTICON monitoring {{ data.events_today }} events &nbsp;&bull;&nbsp;
+        </span>
+    </div>
+</div>
+{% if demo_mode %}
+<div style="display:flex;align-items:center;padding:8px 16px;background:rgb(var(--c-mark) / .04);border-bottom:1px solid var(--line);gap:12px">
+    <div style="display:flex;align-items:center;gap:6px">
+        <div class="pn-topbar-dot"></div>
+        <span style="font-family:var(--font);font-size:11px;font-weight:700;color:var(--accent);letter-spacing:1px">CLASSIFIED — COMMANDER ACCESS REQUIRED</span>
+    </div>
+    <a href="/join" style="margin-left:auto;font-family:var(--font);font-size:11px;color:var(--text-3);text-decoration:none;letter-spacing:1px">Upgrade &rarr;</a>
+</div>
+{% endif %}
+<div id="ss2-root">
+<div id="ss2-header">
+  <div>
+    <div class="ss2-overline">PROTOCOL PULSE · INTELLIGENCE SYNTHESIS · LIVE</div>
+    <div class="ss2-title">SOVEREIGN SIGNAL</div>
+  </div>
+  <div id="ss2-composite-block">
+    <div class="ss2-overline" style="text-align:right">CONVERGENCE INDEX</div>
+    <div id="ss2-score-display">
+      <span id="ss2-score-num">—</span><span class="ss2-score-denom">/100</span>
+    </div>
+    <div id="ss2-verdict">▋ LOADING STREAMS...</div>
+  </div>
+</div>
+<div id="ss2-gauges-row">
+  <div class="ss2-gauge-cell" id="gc-congress"   data-stream="congress">
+    <svg class="ss2-gauge-svg" viewBox="0 0 120 70">
+      <path class="ss2-arc-bg"  d="M10,65 A50,50 0 0,1 110,65"/>
+      <path class="ss2-arc-fill" id="ga-congress" d="M10,65 A50,50 0 0,1 110,65" stroke-dasharray="0 157"/>
+      <line class="ss2-needle" id="gn-congress" x1="60" y1="65" x2="60" y2="20"/>
+      <circle cx="60" cy="65" r="4" class="ss2-needle-hub"/>
+      <text class="ss2-gauge-score" id="gs-congress" x="60" y="58">—</text>
+    </svg>
+    <div class="ss2-gauge-label">CONGRESS</div>
+    <div class="ss2-gauge-sub" id="gd-congress">IHX · INSIDER TRADES</div>
+    <div class="ss2-gauge-arrow" id="garr-congress">—</div>
+  </div>
+  <div class="ss2-gauge-cell" id="gc-pac" data-stream="pac">
+    <svg class="ss2-gauge-svg" viewBox="0 0 120 70">
+      <path class="ss2-arc-bg"  d="M10,65 A50,50 0 0,1 110,65"/>
+      <path class="ss2-arc-fill" id="ga-pac" d="M10,65 A50,50 0 0,1 110,65" stroke-dasharray="0 157"/>
+      <line class="ss2-needle" id="gn-pac" x1="60" y1="65" x2="60" y2="20"/>
+      <circle cx="60" cy="65" r="4" class="ss2-needle-hub"/>
+      <text class="ss2-gauge-score" id="gs-pac" x="60" y="58">—</text>
+    </svg>
+    <div class="ss2-gauge-label">PAC CAPITAL</div>
+    <div class="ss2-gauge-sub" id="gd-pac">FAIRSHAKE · POLITICAL SPEND</div>
+    <div class="ss2-gauge-arrow" id="garr-pac">—</div>
+  </div>
+  <div class="ss2-gauge-cell" id="gc-legislation" data-stream="legislation">
+    <svg class="ss2-gauge-svg" viewBox="0 0 120 70">
+      <path class="ss2-arc-bg"  d="M10,65 A50,50 0 0,1 110,65"/>
+      <path class="ss2-arc-fill" id="ga-legislation" d="M10,65 A50,50 0 0,1 110,65" stroke-dasharray="0 157"/>
+      <line class="ss2-needle" id="gn-legislation" x1="60" y1="65" x2="60" y2="20"/>
+      <circle cx="60" cy="65" r="4" class="ss2-needle-hub"/>
+      <text class="ss2-gauge-score" id="gs-legislation" x="60" y="58">—</text>
+    </svg>
+    <div class="ss2-gauge-label">LEGISLATION</div>
+    <div class="ss2-gauge-sub" id="gd-legislation">BILL MOMENTUM · VOTES</div>
+    <div class="ss2-gauge-arrow" id="garr-legislation">—</div>
+  </div>
+  <div class="ss2-gauge-cell" id="gc-onchain" data-stream="onchain">
+    <svg class="ss2-gauge-svg" viewBox="0 0 120 70">
+      <path class="ss2-arc-bg"  d="M10,65 A50,50 0 0,1 110,65"/>
+      <path class="ss2-arc-fill" id="ga-onchain" d="M10,65 A50,50 0 0,1 110,65" stroke-dasharray="0 157"/>
+      <line class="ss2-needle" id="gn-onchain" x1="60" y1="65" x2="60" y2="20"/>
+      <circle cx="60" cy="65" r="4" class="ss2-needle-hub"/>
+      <text class="ss2-gauge-score" id="gs-onchain" x="60" y="58">—</text>
+    </svg>
+    <div class="ss2-gauge-label">ON-CHAIN</div>
+    <div class="ss2-gauge-sub" id="gd-onchain">HASHRATE · ACCUMULATION</div>
+    <div class="ss2-gauge-arrow" id="garr-onchain">—</div>
+  </div>
+  <div class="ss2-gauge-cell" id="gc-institutional" data-stream="institutional">
+    <svg class="ss2-gauge-svg" viewBox="0 0 120 70">
+      <path class="ss2-arc-bg"  d="M10,65 A50,50 0 0,1 110,65"/>
+      <path class="ss2-arc-fill" id="ga-institutional" d="M10,65 A50,50 0 0,1 110,65" stroke-dasharray="0 157"/>
+      <line class="ss2-needle" id="gn-institutional" x1="60" y1="65" x2="60" y2="20"/>
+      <circle cx="60" cy="65" r="4" class="ss2-needle-hub"/>
+      <text class="ss2-gauge-score" id="gs-institutional" x="60" y="58">—</text>
+    </svg>
+    <div class="ss2-gauge-label">INSTITUTIONAL</div>
+    <div class="ss2-gauge-sub" id="gd-institutional">13F · FORM D · EDGAR</div>
+    <div class="ss2-gauge-arrow" id="garr-institutional">—</div>
+  </div>
+  <div class="ss2-gauge-cell" id="gc-geo" data-stream="geo">
+    <svg class="ss2-gauge-svg" viewBox="0 0 120 70">
+      <path class="ss2-arc-bg"  d="M10,65 A50,50 0 0,1 110,65"/>
+      <path class="ss2-arc-fill" id="ga-geo" d="M10,65 A50,50 0 0,1 110,65" stroke-dasharray="0 157"/>
+      <line class="ss2-needle" id="gn-geo" x1="60" y1="65" x2="60" y2="20"/>
+      <circle cx="60" cy="65" r="4" class="ss2-needle-hub"/>
+      <text class="ss2-gauge-score" id="gs-geo" x="60" y="58">—</text>
+    </svg>
+    <div class="ss2-gauge-label">GEOPOLITICAL</div>
+    <div class="ss2-gauge-sub" id="gd-geo">MACRO · NATION-STATE</div>
+    <div class="ss2-gauge-arrow" id="garr-geo">—</div>
+  </div>
+</div>
+<div id="ss2-datacard">
+  <div id="ss2-dc-header">
+    <div>
+      <div id="ss2-dc-stream" class="ss2-overline"></div>
+      <div id="ss2-dc-title"></div>
+    </div>
+    <div id="ss2-dc-score-wrap">
+      <div id="ss2-dc-score"></div>
+      <div id="ss2-dc-verdict"></div>
+    </div>
+  </div>
+  <div id="ss2-dc-rows"></div>
+  <div id="ss2-dc-insight"></div>
+</div>
+<div id="ss2-middle">
+  <div id="ss2-map-wrap">
+    <div class="ss2-overline" style="padding:clamp(14px,1.2vw,18px) clamp(16px,1.4vw,22px) 8px">SIGNAL CORRELATION MAP  <span style="color:var(--text-3);font-weight:400">{% if is_commander %}· HOVER FOR DRILL-DOWN{% else %}· COMMANDER INTELLIGENCE{% endif %}</span></div>
+    <div class="ss2-map-graph-holder" style="position:relative;flex:1">
+      <div id="ss2-map-graph" {% if not is_commander %}style="filter:blur(8px);opacity:0.55;pointer-events:none;"{% endif %}></div>
+      <div id="ss2-map-tooltip"></div>
+      {% if not is_commander %}
+      <div class="ss2-map-lock">
+        <div class="ss2-map-lock-box">
+          <div class="ss2-map-lock-badge">COMMANDER</div>
+          <div class="ss2-map-lock-title">SIGNAL CORRELATION MAP</div>
+          <div class="ss2-map-lock-sub">Unlock to see live correlation between all 6 sovereign indices — congress, PAC capital, legislation, on-chain, institutional, and geopolitical.</div>
+          <a class="ss2-map-lock-cta" href="/join">UNLOCK COMMANDER →</a>
+        </div>
+      </div>
+      {% endif %}
+    </div>
+    <div id="ss2-map-legend">
+      <span class="ss2-leg-item"><span class="ss2-leg-line ss2-leg-high"></span> HIGH CORR</span>
+      <span class="ss2-leg-item"><span class="ss2-leg-line ss2-leg-med"></span> MEDIUM</span>
+      <span class="ss2-leg-sep">|</span>
+      <span class="ss2-leg-item">SIZE = SCORE</span>
+      <span class="ss2-leg-sep">|</span>
+      <span class="ss2-leg-item"><span class="ss2-leg-dot" style="background:var(--live)"></span> BULLISH</span>
+      <span class="ss2-leg-item"><span class="ss2-leg-dot" style="background:var(--caution)"></span> NEUTRAL</span>
+      <span class="ss2-leg-item"><span class="ss2-leg-dot" style="background:var(--button)"></span> BEARISH</span>
+    </div>
+    <div class="ss2-map-prox-note">Node position reflects simulation layout, not correlation. Edge thickness and style encode correlation strength.</div>
+  </div>
+  <div id="ss2-board-wrap">
+    <div class="ss2-overline" style="padding:12px 16px 8px;display:flex;justify-content:space-between">
+      <span>LIVE SIGNAL BOARD</span>
+      <span id="ss2-board-ts" style="color:var(--text-3);font-weight:400;font-size:clamp(8px,0.6vw,10px);letter-spacing:.1em"></span>
+    </div>
+    <div id="ss2-signal-board"></div>
+  </div>
+</div>
+<div id="ss2-waterfall">
+  <div class="ss2-overline" style="padding:10px 16px 8px">CONVERGENCE WATERFALL  <span style="color:var(--text-3);font-weight:400">· CONTRIBUTION TO 74/100</span></div>
+  <div id="ss2-waterfall-bars"></div>
+  <div style="padding:6px 16px 10px;font-size:11px;color:var(--text-3);font-family:var(--font)">
+    SOURCE: OPENFEC · SEC EDGAR · LEGISCAN CC BY 4.0 · MEMPOOL.SPACE · POLYMARKET &nbsp;·&nbsp; NOT FINANCIAL ADVICE
+  </div>
+</div>
+</div>
+<style>
+:where(.legacy) #ss2-root{font-family:var(--font);background:var(--bg);border-top:1px solid var(--line);border-bottom:1px solid var(--line);color:var(--text);position:relative;overflow:hidden;max-width:clamp(1280px, 94vw, 2400px);margin:clamp(16px, 1.5vw, 28px) auto;border-left:1px solid var(--line);border-right:1px solid var(--line);border-radius:6px}
+:where(.legacy) #ss2-root::before{content:'';position:absolute;inset:0;background:none;pointer-events:none;z-index:0}
+:where(.legacy) #ss2-root > *{position:relative;z-index:1}
+:where(.legacy) .ss2-overline{font-size:clamp(10px, 0.7vw, 12px);letter-spacing:.1em;color:var(--accent);font-weight:700;text-transform:uppercase}
+:where(.legacy) .ss2-title{font-size:clamp(22px, 1.8vw, 30px);font-weight:700;letter-spacing:.1em;color:var(--text);line-height:1;margin-top:6px}
+:where(.legacy) #ss2-header{display:flex;justify-content:space-between;align-items:flex-start;padding:clamp(18px, 1.5vw, 26px) clamp(20px, 1.8vw, 32px) clamp(14px, 1.2vw, 20px);border-bottom:1px solid var(--line);gap:clamp(16px, 1.5vw, 24px);flex-wrap:wrap}
+:where(.legacy) #ss2-composite-block{text-align:right}
+:where(.legacy) #ss2-score-display{display:flex;align-items:baseline;gap:3px;justify-content:flex-end;margin-top:4px}
+:where(.legacy) #ss2-score-num{font-size:clamp(52px, 4.5vw, 72px);font-weight:700;line-height:1;color:var(--accent);transition:color .5s}
+:where(.legacy) .ss2-score-denom{font-size:clamp(16px, 1.2vw, 20px);color:var(--text-3)}
+:where(.legacy) #ss2-verdict{font-size:clamp(11px, 0.75vw, 13px);letter-spacing:.1em;margin-top:5px;transition:color .5s}
+:where(.legacy) #ss2-gauges-row{display:grid;grid-template-columns:repeat(6, 1fr);border-bottom:1px solid var(--line)}
+:where(.legacy) .ss2-gauge-cell{padding:clamp(16px, 1.4vw, 24px) clamp(12px, 1.5vw, 22px) clamp(12px, 1.1vw, 18px);border-right:1px solid var(--line);cursor:pointer;transition:background .15s;position:relative}
+:where(.legacy) .ss2-gauge-cell:last-child{border-right:none}
+:where(.legacy) .ss2-gauge-cell:hover,:where(.legacy) .ss2-gauge-cell.active{background:rgb(var(--c-mark) / .05)}
+:where(.legacy) .ss2-gauge-cell.active{background:rgb(var(--c-mark) / .08)}
+:where(.legacy) .ss2-gauge-svg{width:100%;height:auto;display:block;margin-bottom:6px;overflow:visible}
+:where(.legacy) .ss2-arc-bg{fill:none;stroke:rgb(var(--c-text) / .06);stroke-width:5;stroke-linecap:round}
+:where(.legacy) .ss2-arc-fill{fill:none;stroke-width:5;stroke-linecap:round;stroke:var(--mark);transition:stroke-dasharray 1.2s cubic-bezier(.22,.61,.36,1)}
+:where(.legacy) .ss2-arc-fill.skeleton{opacity:0.3}
+:where(.legacy) .ss2-needle{stroke:var(--text);stroke-width:1.5;stroke-linecap:round;transform-origin:60px 65px;transition:transform 1.4s cubic-bezier(.34,1.56,.64,1)}
+:where(.legacy) .ss2-needle-hub{fill:var(--text)}
+:where(.legacy) .ss2-gauge-score{font-family:var(--mono);font-size:15px;font-weight:700;text-anchor:middle;fill:var(--text)}
+:where(.legacy) .ss2-gauge-label{font-size:clamp(11px, 0.8vw, 14px);font-weight:700;letter-spacing:.1em;text-align:center;color:var(--text)}
+:where(.legacy) .ss2-gauge-sub{font-size:clamp(10px, 0.65vw, 12px);color:var(--text-3);text-align:center;margin-top:4px;letter-spacing:.04em;line-height:1.45}
+:where(.legacy) .ss2-gauge-arrow{font-size:clamp(11px, 0.75vw, 13px);text-align:center;margin-top:5px;transition:color .5s;letter-spacing:.06em}
+:where(.legacy) #ss2-datacard{display:none;background:var(--bg);border:1px solid rgb(var(--c-mark) / .5);border-radius:4px;padding:18px 20px;position:absolute;top:100px;left:50%;transform:translateX(-50%);z-index:50;box-shadow:var(--shadow);width:580px;max-width:calc(100% - 40px);animation:ss2FadeIn .15s ease}
+:where(.legacy) #ss2-datacard.visible{display:block}
+@keyframes ss2FadeIn{from{opacity:0;transform:translateY(-6px)} to{opacity:1;transform:translateY(0)}}
+:where(.legacy) #ss2-dc-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+:where(.legacy) #ss2-dc-title{font-size:13px;font-weight:700;color:var(--text);margin-top:4px}
+:where(.legacy) #ss2-dc-score{font-size:32px;font-weight:700;line-height:1}
+:where(.legacy) #ss2-dc-verdict{font-size:11px;letter-spacing:.1em;margin-top:2px}
+:where(.legacy) #ss2-dc-rows{display:grid;grid-template-columns:1fr 1fr;gap:5px 20px;margin-bottom:10px}
+:where(.legacy) .ss2-dc-row{display:flex;justify-content:space-between;align-items:baseline;padding:5px 0;border-bottom:1px solid var(--line);font-size:clamp(11px, 0.75vw, 13px)}
+:where(.legacy) .ss2-dc-key{color:var(--text-3)}
+:where(.legacy) .ss2-dc-val{color:var(--text);font-weight:700}
+:where(.legacy) .ss2-dc-val.hot{color:var(--accent)}
+:where(.legacy) .ss2-dc-val.gold{color:var(--accent)}
+:where(.legacy) .ss2-dc-val.green{color:var(--live-text)}
+:where(.legacy) #ss2-dc-insight{font-size:clamp(11px, 0.8vw, 13px);color:var(--text-2);line-height:1.65;border-top:1px solid var(--line);padding-top:10px;font-style:italic}
+:where(.legacy) #ss2-middle{display:grid;grid-template-columns:1fr clamp(380px, 24vw, 520px);border-bottom:1px solid var(--line);min-height:clamp(340px, 32vh, 440px);position:relative}
+:where(.legacy) #ss2-map-wrap{border-right:1px solid var(--line);display:flex;flex-direction:column;position:relative}
+:where(.legacy) #ss2-map-graph{width:100%;flex:1;min-height:clamp(260px, 28vh, 400px)}
+:where(.legacy) #ss2-map-graph svg{display:block;width:100%;height:100%}
+:where(.legacy) #ss2-map-legend{display:flex;align-items:center;gap:clamp(8px, 0.7vw, 14px);padding:6px 16px 10px;font-family:var(--font);font-size:clamp(8px, 0.6vw, 10px);color:var(--text-3);letter-spacing:.1em;flex-wrap:wrap}
+:where(.legacy) .ss2-leg-item{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+:where(.legacy) .ss2-leg-line{display:inline-block;width:16px;height:0;border-top:2px solid}
+:where(.legacy) .ss2-leg-line.ss2-leg-high{border-top-width:3px;border-color:var(--line-strong)}
+:where(.legacy) .ss2-leg-line.ss2-leg-med{border-top-width:1.5px;border-color:var(--line-strong);border-style:dashed}
+:where(.legacy) .ss2-leg-dot{display:inline-block;width:7px;height:7px;border-radius:50%}
+:where(.legacy) .ss2-leg-sep{color:var(--text-3)}
+:where(.legacy) .ss2-map-prox-note{font-family:var(--font);font-size:clamp(7px, 0.5vw, 9px);color:var(--text-3);padding:0 16px 8px;letter-spacing:.05em;line-height:1.5}
+:where(.legacy) #ss2-map-tooltip{position:absolute;pointer-events:none;opacity:0;background:var(--bg);border:1px solid rgb(var(--c-mark) / .5);border-radius:3px;padding:8px 10px;font-size:clamp(10px, 0.7vw, 12px);color:var(--text);transition:opacity .12s;z-index:30;min-width:140px;line-height:1.6}
+:where(.legacy) .ss2-map-lock{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:20;background:rgb(var(--c-bg) / .55);padding:clamp(16px, 2vw, 32px)}
+:where(.legacy) .ss2-map-lock-box{background:var(--bg);border:1px solid rgb(var(--c-mark) / .5);border-radius:6px;padding:clamp(20px, 2vw, 32px) clamp(24px, 2.2vw, 36px);max-width:460px;text-align:center;box-shadow:var(--shadow);backdrop-filter:blur(4px)}
+:where(.legacy) .ss2-map-lock-badge{display:inline-block;font-family:var(--font);font-size:clamp(10px, 0.75vw, 12px);font-weight:700;letter-spacing:clamp(2px, 0.2vw, 3.5px);color:var(--accent);padding:4px 12px;border:1px solid rgb(var(--c-mark) / .5);border-radius:2px;margin-bottom:14px;background:rgb(var(--c-mark) / .08)}
+:where(.legacy) .ss2-map-lock-title{font-family:var(--font);font-size:clamp(16px, 1.3vw, 22px);font-weight:700;color:var(--text);letter-spacing:.08em;line-height:1.2;margin-bottom:10px}
+:where(.legacy) .ss2-map-lock-sub{font-family:var(--font);font-size:clamp(12px, 0.85vw, 14px);color:var(--text-2);line-height:1.55;margin-bottom:18px}
+:where(.legacy) .ss2-map-lock-cta{display:inline-block;font-family:var(--font);font-size:clamp(11px, 0.8vw, 13px);font-weight:700;letter-spacing:clamp(1.5px, 0.15vw, 2.5px);color:var(--on-accent);background:var(--button);padding:11px 22px;border-radius:3px;text-decoration:none;border:1px solid rgb(var(--c-mark) / .5);transition:background .2s, transform .15s, box-shadow .2s;text-transform:uppercase}
+:where(.legacy) .ss2-map-lock-cta:hover{background:var(--button);transform:translateY(-1px);box-shadow:none;color:var(--on-accent)}
+:where(.legacy) #ss2-board-wrap{overflow:hidden;display:flex;flex-direction:column}
+:where(.legacy) #ss2-signal-board{padding:4px 0;overflow-y:auto;flex:1;max-height:clamp(310px, 32vh, 440px)}
+:where(.legacy) .ss2-signal-item{display:flex;align-items:flex-start;gap:clamp(10px, 0.8vw, 14px);padding:clamp(10px, 0.9vw, 14px) clamp(16px, 1.2vw, 20px);border-bottom:1px solid var(--line);cursor:default;transition:background .12s}
+:where(.legacy) .ss2-signal-item:hover{background:rgb(var(--c-text) / .06)}
+:where(.legacy) .ss2-si-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:5px}
+:where(.legacy) .ss2-si-body{flex:1;min-width:0}
+:where(.legacy) .ss2-si-label{font-size:clamp(10px, 0.7vw, 12px);letter-spacing:.1em;margin-bottom:4px;font-weight:700}
+:where(.legacy) .ss2-si-text{font-size:clamp(11px, 0.8vw, 13px);color:var(--text-2);line-height:1.55;white-space:normal}
+:where(.legacy) .ss2-si-val{font-size:clamp(12px, 0.85vw, 14px);font-weight:700;flex-shrink:0;text-align:right;min-width:54px}
+:where(.legacy) #ss2-waterfall{border-top:1px solid var(--line)}
+:where(.legacy) #ss2-waterfall-bars{display:grid;grid-template-columns:repeat(6, 1fr);gap:1px;padding:clamp(4px, 0.5vw, 8px) clamp(20px, 1.8vw, 32px) clamp(16px, 1.4vw, 22px)}
+:where(.legacy) .ss2-wf-col{padding:clamp(6px, 0.6vw, 10px) clamp(10px, 0.9vw, 14px);cursor:pointer;transition:background .12s;border-right:1px solid var(--line)}
+:where(.legacy) .ss2-wf-col:last-child{border-right:none}
+:where(.legacy) .ss2-wf-col:hover{background:rgb(var(--c-text) / .06)}
+:where(.legacy) .ss2-wf-bar-wrap{height:clamp(54px, 4.5vh, 78px);display:flex;align-items:flex-end;justify-content:center;margin-bottom:8px;gap:2px}
+:where(.legacy) .ss2-wf-bar{width:50%;border-radius:2px 2px 0 0;min-height:2px;transition:height 1.5s cubic-bezier(.22,.61,.36,1)}
+:where(.legacy) .ss2-wf-score{font-size:clamp(13px, 0.95vw, 16px);font-weight:700;text-align:center;margin-bottom:4px}
+:where(.legacy) .ss2-wf-label{font-size:clamp(10px, 0.7vw, 12px);color:var(--text-2);text-align:center;letter-spacing:.08em;line-height:1.45;font-weight:600}
+:where(.legacy) .ss2-wf-contrib{font-size:clamp(9px, 0.6vw, 11px);color:var(--text-3);text-align:center;margin-top:4px;letter-spacing:.04em}
+@media(max-width:1100px){:where(.legacy) #ss2-middle{grid-template-columns:1fr 340px}}
+@media(max-width:900px){:where(.legacy) #ss2-middle{grid-template-columns:1fr;min-height:auto}:where(.legacy) #ss2-map-graph{min-height:220px}:where(.legacy) #ss2-board-wrap{border-top:1px solid var(--line)}}
+@media(max-width:768px){:where(.legacy) #ss2-gauges-row{grid-template-columns:repeat(3,1fr)}:where(.legacy) #ss2-waterfall-bars{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:480px){:where(.legacy) #ss2-gauges-row{grid-template-columns:repeat(2,1fr)}:where(.legacy) #ss2-waterfall-bars{grid-template-columns:repeat(2,1fr)}:where(.legacy) #ss2-score-num{font-size:40px}}
+@media (max-width: 768px){:where(.legacy) .pn-topbar{flex-wrap:wrap;padding:6px 12px;gap:6px 10px}:where(.legacy) .pn-topbar-left{gap:10px}:where(.legacy) .pn-topbar-right{gap:10px;flex-wrap:wrap}:where(.legacy) .pn-topbar-logo{font-size:11px;letter-spacing:.1em}:where(.legacy) .pn-topbar-status{font-size:11px;letter-spacing:0.5px;gap:4px}:where(.legacy) .pn-topbar-clock{font-size:11px;letter-spacing:0.5px}:where(.legacy) .pn-topbar-btc{font-size:11px}:where(.legacy) .pn-topbar-back{font-size:11px}:where(.legacy) .pn-hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;width:100%;max-width:320px;justify-items:center}:where(.legacy) .pn-hero-stats .pn-hero-stat-sep{display:none}:where(.legacy) .pn-hero-stat{text-align:center}:where(.legacy) .pn-ticker{padding:6px 12px;min-height:30px;gap:10px}:where(.legacy) .pn-ticker-tag{font-size:11px;letter-spacing:1px}:where(.legacy) .pn-ticker-text{font-size:11px}:where(.legacy) #ss2-header{flex-direction:column;align-items:flex-start;gap:10px;padding:14px 16px 10px}:where(.legacy) #ss2-composite-block{text-align:left;width:100%}:where(.legacy) .ss2-overline[style*="text-align:right"]{text-align:left !important}:where(.legacy) #ss2-score-display{justify-content:flex-start}:where(.legacy) #ss2-score-num{font-size:36px}:where(.legacy) .ss2-score-denom{font-size:14px}:where(.legacy) #ss2-verdict{font-size:11px;letter-spacing:0.08em}:where(.legacy) .ss2-title{font-size:20px;letter-spacing:0.08em}:where(.legacy) #ss2-gauges-row{grid-template-columns:repeat(2, 1fr)}:where(.legacy) .ss2-gauge-cell{padding:8px 6px 6px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);-webkit-tap-highlight-color:rgb(var(--c-mark) / .14)}:where(.legacy) .ss2-gauge-cell:nth-child(2n){border-right:none}:where(.legacy) .ss2-gauge-cell:nth-last-child(-n+2){border-bottom:none}:where(.legacy) .ss2-gauge-cell.touch-active{background:rgb(var(--c-mark) / .1)}:where(.legacy) .ss2-gauge-svg{max-width:100px;margin:0 auto 4px}:where(.legacy) .ss2-gauge-label{font-size:11px;letter-spacing:0.08em}:where(.legacy) .ss2-gauge-sub{font-size:11px;margin-top:2px;line-height:1.35}:where(.legacy) .ss2-gauge-arrow{font-size:11px;margin-top:3px}:where(.legacy) #ss2-middle{grid-template-columns:1fr;min-height:auto}:where(.legacy) #ss2-map-wrap{border-right:none;border-bottom:1px solid var(--line)}:where(.legacy) #ss2-map-graph{min-height:220px}:where(.legacy) #ss2-map-legend{padding:6px 12px 8px;font-size:11px;gap:6px}:where(.legacy) .ss2-map-prox-note{padding:0 12px 8px;font-size:11px}:where(.legacy) .ss2-map-lock-title{font-size:15px}:where(.legacy) .ss2-map-lock-sub{font-size:12px}:where(.legacy) #ss2-board-wrap{border-top:1px solid var(--line)}:where(.legacy) #ss2-signal-board{max-height:300px}:where(.legacy) .ss2-signal-item{padding:10px 14px;gap:10px}:where(.legacy) .ss2-si-label{font-size:11px}:where(.legacy) .ss2-si-text{font-size:11px;line-height:1.5}:where(.legacy) .ss2-si-val{font-size:12px;min-width:46px}:where(.legacy) #ss2-waterfall-bars{grid-template-columns:repeat(3, 1fr);padding:6px 12px 16px}:where(.legacy) .ss2-wf-col{padding:6px 8px}:where(.legacy) .ss2-wf-col:nth-child(3n){border-right:none}:where(.legacy) .ss2-wf-score{font-size:13px}:where(.legacy) .ss2-wf-label{font-size:11px}:where(.legacy) .ss2-wf-contrib{font-size:11px}:where(.legacy) .ss2-wf-bar-wrap{height:52px}:where(.legacy) #ss2-datacard{width:calc(100% - 24px);max-width:calc(100% - 24px);left:12px;right:12px;transform:none;padding:14px 16px}:where(.legacy) #ss2-dc-header{gap:10px}:where(.legacy) #ss2-dc-rows{grid-template-columns:1fr;gap:2px 0}:where(.legacy) #ss2-dc-title{font-size:12px}:where(.legacy) #ss2-dc-score{font-size:26px}:where(.legacy) #ss2-dc-insight{font-size:11px;line-height:1.55}:where(.legacy) .ss2-dc-row{font-size:11px;padding:4px 0}:where(.legacy) .pn-panel-head{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:8px}:where(.legacy) .pn-panel{padding:16px 12px;max-height:none}:where(.legacy) .panopticon-body div[style*="CLASSIFIED"]{flex-wrap:wrap;gap:6px !important}}
+@media (max-width: 480px){:where(.legacy) .pn-topbar-logo{font-size:11px;letter-spacing:1.5px}:where(.legacy) .pn-topbar{padding:5px 10px}:where(.legacy) #ss2-score-num{font-size:28px}:where(.legacy) .ss2-score-denom{font-size:12px}:where(.legacy) .ss2-title{font-size:18px}:where(.legacy) .pn-hero{height:200px;min-height:200px}:where(.legacy) .pn-hero-title{font-size:20px;letter-spacing:.1em}:where(.legacy) .pn-hero-tagline{font-size:11px;letter-spacing:.1em}:where(.legacy) .pn-hero-stat-val{font-size:16px}:where(.legacy) .pn-hero-stat-label{font-size:11px}:where(.legacy) .pn-hero-stats{gap:8px 10px}:where(.legacy) .ss2-gauge-cell{padding:6px 4px 4px}:where(.legacy) .ss2-gauge-svg{max-width:86px}:where(.legacy) .ss2-gauge-label{font-size:11px;letter-spacing:0.05em}:where(.legacy) .ss2-gauge-sub{font-size:11px;line-height:1.3}:where(.legacy) .ss2-gauge-arrow{font-size:11px}:where(.legacy) #ss2-signal-board{max-height:200px}:where(.legacy) .ss2-signal-item{padding:8px 12px}:where(.legacy) #ss2-waterfall-bars{grid-template-columns:repeat(2, 1fr)}:where(.legacy) .ss2-wf-col:nth-child(3n){border-right:1px solid var(--line)}:where(.legacy) .ss2-wf-col:nth-child(2n){border-right:none}:where(.legacy) #ss2-datacard{padding:12px 14px;top:80px}:where(.legacy) #ss2-dc-score{font-size:22px}:where(.legacy) #ss2-dc-title{font-size:11px}:where(.legacy) .ss2-map-lock-box{padding:16px 18px}:where(.legacy) .ss2-map-lock-title{font-size:14px}:where(.legacy) .ss2-map-lock-sub{font-size:11px;margin-bottom:12px}:where(.legacy) .ss2-map-lock-cta{padding:9px 16px;font-size:11px}:where(.legacy) .pn-ticker-tag{font-size:11px}}
+</style>
+<script src="{{ asset_url('vendor/d3.min.js') }}"></script>
+<script>
+(function() {
+'use strict';
+// ─── Stream definitions ─────────────────────────────────────────────────────
+var STREAMS = {
+  congress:    { label:'CONGRESS',      sub:'IHX · INSIDER TRADES',   color:'#F7931A', apiKey:'ihx' },
+  pac:         { label:'PAC CAPITAL',   sub:'FAIRSHAKE · SPEND',       color:'#F7931A', apiKey:'pac' },
+  legislation: { label:'LEGISLATION',   sub:'BILL MOMENTUM',           color:'#67D8A0', apiKey:'leg' },
+  onchain:     { label:'ON-CHAIN',      sub:'HASHRATE · ACCUM',        color:'#F7931A', apiKey:'orb' },
+  institutional:{ label:'INSTITUTIONAL',sub:'13F · FORM D',            color:'#67D8A0', apiKey:'inst' },
+  geo:         { label:'GEOPOLITICAL',  sub:'MACRO · NATION-STATE',    color:'#67D8A0', apiKey:'orb' },
+};
+var streamOrder = ['congress','pac','legislation','onchain','institutional','geo'];
+var liveData = window._pnLiveData = window._pnLiveData || {};   // filled by API calls, shared across scopes
+var scores = {};     // filled after data arrives
+// ─── Gauge arc math ─────────────────────────────────────────────────────────
+var ARC_LEN = 157; // approx circumference of the half-circle path at r=50
+function scoreToArc(score) {
+  return Math.max(0, Math.min(ARC_LEN, (score / 100) * ARC_LEN));
+}
+function scoreToNeedleAngle(score) {
+  // -90deg (full left) to +90deg (full right)
+  return -90 + (score / 100) * 180;
+}
+function scoreToColor(score) {
+  if (score >= 80) return '#F7931A';
+  if (score >= 65) return '#F7931A';
+  if (score >= 50) return '#67D8A0';
+  return '#8A9A91';
+}
+function scoreToVerdict(score) {
+  if (score >= 85) return { label:'▲ STRONG BULL', col:'#F7931A' };
+  if (score >= 70) return { label:'▲ BULLISH', col:'#F7931A' };
+  if (score >= 55) return { label:'→ NEUTRAL', col:'#8A9A91' };
+  return { label:'▼ CAUTION', col:'#A4B8AD' };
+}
+function animateGauge(streamId, score) {
+  var color = scoreToColor(score);
+  var arcEl = document.getElementById('ga-' + streamId);
+  var needleEl = document.getElementById('gn-' + streamId);
+  var scoreEl = document.getElementById('gs-' + streamId);
+  var arrEl = document.getElementById('garr-' + streamId);
+  if (!arcEl) return;
+  // Remove skeleton state once real data arrives
+  arcEl.classList.remove('skeleton');
+  arcEl.style.stroke = color;
+  arcEl.style.strokeDasharray = scoreToArc(score) + ' ' + ARC_LEN;
+  var angle = scoreToNeedleAngle(score);
+  needleEl.style.transform = 'rotate(' + angle + 'deg)';
+  scoreEl.textContent = score;
+  scoreEl.style.fill = color;
+  var v = scoreToVerdict(score);
+  arrEl.textContent = v.label.split(' ')[0];
+  arrEl.style.color = v.col;
+}
+function updateComposite(allScores) {
+  var vals = Object.values(allScores);
+  if (!vals.length) return;
+  var avg = Math.round(vals.reduce(function(a,b){return a+b;},0)/vals.length);
+  var scoreEl = document.getElementById('ss2-score-num');
+  var verdEl = document.getElementById('ss2-verdict');
+  var v = scoreToVerdict(avg);
+  if (scoreEl) { scoreEl.textContent = avg; scoreEl.style.color = v.col; }
+  if (verdEl) { verdEl.textContent = v.label; verdEl.style.color = v.col; }
+  // Update waterfall heading
+  var wfHead = document.querySelector('#ss2-waterfall .ss2-overline');
+  if (wfHead) wfHead.innerHTML = 'CONVERGENCE WATERFALL &nbsp;<span style="color:#8A9A91;font-size:6px;">· CONTRIBUTION TO ' + avg + '/100</span>';
+  return avg;
+}
+// ─── API fetches — progressive rendering with error handling + timeouts ──────
+var _fetchCycleId = 0;  // prevents stale renders from old fetch cycles
+function progressiveRender() {
+  computeScores();
+  renderAll();
+}
+window.fetchWithTimeout = function fetchWithTimeout(url, timeoutMs) {
+  var controller = new AbortController();
+  var timeoutId = setTimeout(function(){ controller.abort(); }, timeoutMs || 10000);
+  return fetch(url, { signal: controller.signal })
+    .then(function(r){ clearTimeout(timeoutId); return r.json(); })
+    .catch(function(err){
+      clearTimeout(timeoutId);
+      console.warn('[PANOPTICON] Fetch failed: ' + url, err.name === 'AbortError' ? '(timeout)' : err.message);
+      return null;
+    });
+}
+function fetchAll() {
+  var cycleId = ++_fetchCycleId;
+  var calls = [
+    fetchWithTimeout('/api/congress/ihx', 10000).then(function(d){ if(d && cycleId===_fetchCycleId){ liveData.ihx=d; progressiveRender(); } }),
+    fetchWithTimeout('/api/donations/pulse', 10000).then(function(d){ if(d && cycleId===_fetchCycleId){ liveData.pac=d; progressiveRender(); } }),
+    fetchWithTimeout('/api/panopticon/bills', 10000).then(function(d){ if(d && cycleId===_fetchCycleId){ liveData.bills=d; progressiveRender(); } }),
+    fetchWithTimeout('/api/orb', 10000).then(function(d){ if(d && cycleId===_fetchCycleId){ liveData.orb=d; progressiveRender(); } }),
+    fetchWithTimeout('/api/panopticon/institutional', 10000).then(function(d){ if(d && cycleId===_fetchCycleId){ liveData.inst=d; progressiveRender(); } }),
+    fetchWithTimeout('/api/congress/trades', 10000).then(function(d){ if(d && cycleId===_fetchCycleId){ liveData.trades=d; progressiveRender(); } }),
+    fetchWithTimeout('/api/panopticon/pe-datastream', 10000).then(function(d){ if(d && cycleId===_fetchCycleId){ liveData.pe=d; progressiveRender(); } }),
+  ];
+  // Final pass after all settle to ensure complete render
+  Promise.allSettled(calls).then(function(){ if(cycleId===_fetchCycleId) progressiveRender(); });
+}
+function computeScores() {
+  var ihx = liveData.ihx || {};
+  var pac = liveData.pac || {};
+  var bills = liveData.bills || {};
+  var orb = (liveData.orb || {});
+  var inst = liveData.inst || {};
+  var streams = orb.streams || {};
+  // Congress: IHX score is 0-100
+  scores.congress = ihx.score || 64;
+  // PAC: donation pulse score
+  scores.pac = pac.score || 88;
+  // Legislation: weight GENIUS (passed=+25), bill bullish count, bills_with_votes
+  var legBase = 50;
+  var billsWithVotes = bills.bills_with_votes || 0;
+  var bullish = bills.bullish_count || 0;
+  legBase += Math.min(30, billsWithVotes * 6);
+  legBase += Math.min(10, bullish * 5);
+  legBase += 15; // GENIUS Act supermajority permanent bonus
+  scores.legislation = Math.min(100, legBase);
+  // On-chain: blend ORB streams (hashrate, accum, exchange_flow, whale)
+  var hashrate = streams.hashrate || 83;
+  var accum = streams.accum || 65;
+  var exchFlow = streams.exchange_flow || 50;
+  var whale = streams.whale || 90;
+  scores.onchain = Math.round((hashrate * 0.3 + accum * 0.3 + exchFlow * 0.2 + whale * 0.2));
+  // Institutional: filers + coalition signal
+  var filers = inst.total_institutional_filers || 20;
+  var coalition = (inst.coalition_summary || {}).count || 0;
+  scores.institutional = Math.min(100, Math.round(40 + filers * 1.2 + coalition * 0.5));
+  // Geo: macro_corr + polymarket blend from ORB
+  var macro = streams.macro_corr || 69.8;
+  var poly = streams.polymarket || 74;
+  var putcall = streams.put_call || 70;
+  scores.geo = Math.round((macro * 0.4 + poly * 0.3 + putcall * 0.3));
+}
+// ─── Render all elements ─────────────────────────────────────────────────────
+function renderAll() {
+  streamOrder.forEach(function(id) {
+    animateGauge(id, scores[id] || 50);
+    // Update gauge sub-label with live key stat
+    var subEl = document.getElementById('gd-' + id);
+    if (subEl) subEl.textContent = getLiveSubLabel(id);
+  });
+  var avg = updateComposite(scores);
+  renderSignalBoard();
+  renderCorrelationMap();
+  renderWaterfall();
+  document.getElementById('ss2-board-ts').textContent = new Date().toLocaleTimeString() + ' LOCAL';
+}
+function getLiveSubLabel(id) {
+  var ihx = liveData.ihx || {}, pac = liveData.pac || {}, orb = liveData.orb || {};
+  var inst = liveData.inst || {}, bills = liveData.bills || {};
+  var streams = orb.streams || {};
+  switch(id) {
+    case 'congress':     return 'IHX ' + (ihx.score||'—') + ' · ' + (ihx.buy_count||0) + 'B/' + (ihx.sell_count||0) + 'S · ' + (ihx.crypto_trades||0) + ' crypto';
+    case 'pac':          return '$' + ((pac.fairshake_raised||0)/1e6).toFixed(0) + 'M raised · $' + ((pac.fairshake_spend||0)/1e6).toFixed(1) + 'M spent';
+    case 'legislation':  return (bills.bills_with_votes||0) + ' with votes · GENIUS 66–32';
+    case 'onchain':      return 'HR ' + (streams.hashrate||0) + ' · ACCUM ' + (streams.accum||0) + ' · WHALE ' + (streams.whale||0);
+    case 'institutional':return (inst.total_institutional_filers||0) + ' filers · ' + ((inst.coalition_summary||{}).count||0) + ' coalition';
+    case 'geo':          return 'MACRO ' + Math.round(streams.macro_corr||0) + ' · POLY ' + (streams.polymarket||0) + ' · P/C ' + Math.round(streams.put_call||0);
+  }
+  return '';
+}
+// ─── Data card (expanded on gauge click) ────────────────────────────────────
+var activeGauge = null;
+document.addEventListener('click', function(e) {
+  var cell = e.target.closest('.ss2-gauge-cell');
+  if (cell) {
+    var sid = cell.getAttribute('data-stream');
+    if (activeGauge === sid) {
+      closeCard();
+    } else {
+      openCard(sid, cell);
+    }
+    return;
+  }
+  if (!e.target.closest('#ss2-datacard')) closeCard();
+});
+// ─── Touch feedback for mobile: instant active-state on touchstart ──────────
+document.addEventListener('touchstart', function(e) {
+  var cell = e.target.closest('.ss2-gauge-cell');
+  if (cell) cell.classList.add('touch-active');
+}, { passive: true });
+document.addEventListener('touchend', function(e) {
+  var cells = document.querySelectorAll('.ss2-gauge-cell.touch-active');
+  for (var i = 0; i < cells.length; i++) cells[i].classList.remove('touch-active');
+}, { passive: true });
+document.addEventListener('touchcancel', function() {
+  var cells = document.querySelectorAll('.ss2-gauge-cell.touch-active');
+  for (var i = 0; i < cells.length; i++) cells[i].classList.remove('touch-active');
+}, { passive: true });
+function closeCard() {
+  var card = document.getElementById('ss2-datacard');
+  card.classList.remove('visible');
+  if (activeGauge) {
+    document.getElementById('gc-' + activeGauge).classList.remove('active');
+  }
+  activeGauge = null;
+}
+function openCard(sid, cell) {
+  if (activeGauge) document.getElementById('gc-' + activeGauge).classList.remove('active');
+  activeGauge = sid;
+  cell.classList.add('active');
+  var card = document.getElementById('ss2-datacard');
+  var score = scores[sid] || 50;
+  var v = scoreToVerdict(score);
+  document.getElementById('ss2-dc-stream').textContent = STREAMS[sid].label + ' STREAM';
+  document.getElementById('ss2-dc-title').textContent = STREAMS[sid].sub;
+  document.getElementById('ss2-dc-score').textContent = score;
+  document.getElementById('ss2-dc-score').style.color = scoreToColor(score);
+  document.getElementById('ss2-dc-verdict').textContent = v.label;
+  document.getElementById('ss2-dc-verdict').style.color = v.col;
+  var rows = getCardRows(sid);
+  var rowsEl = document.getElementById('ss2-dc-rows');
+  rowsEl.innerHTML = rows.map(function(r) {
+    return '<div class="ss2-dc-row"><span class="ss2-dc-key">' + r.k + '</span><span class="ss2-dc-val ' + (r.cls||'') + '">' + r.v + '</span></div>';
+  }).join('');
+  document.getElementById('ss2-dc-insight').textContent = getInsight(sid);
+  // Position card below the clicked gauge row
+  var rect = cell.getBoundingClientRect();
+  var rootRect = document.getElementById('ss2-root').getBoundingClientRect();
+  card.style.top = (rect.bottom - rootRect.top + 8) + 'px';
+  card.classList.add('visible');
+}
+function getCardRows(sid) {
+  var ihx = liveData.ihx || {}, pac = liveData.pac || {}, bills = liveData.bills || {};
+  var orb = liveData.orb || {}, streams = (orb.streams || {}), inst = liveData.inst || {};
+  var pe = liveData.pe || {}, trades = liveData.trades || {};
+  switch(sid) {
+    case 'congress': return [
+      { k:'IHX Score',        v: ihx.score + '/100',                    cls: ihx.score>=70?'green':ihx.score>=50?'gold':'hot' },
+      { k:'Buy / Sell',       v: (ihx.buy_count||0) + ' buys / ' + (ihx.sell_count||0) + ' sells' },
+      { k:'Crypto Trades',    v: (ihx.crypto_trades||0) + ' / 8 total' },
+      { k:'Signal',           v: (ihx.signal||'neutral').toUpperCase() },
+      { k:'Top buy',          v: 'McCormick — Bitwise BTC ETF',         cls:'green' },
+      { k:'Top sell',         v: 'Tim Moore — COIN (2-day filing)',      cls:'hot' },
+      { k:'Conviction peak',  v: '95% — Moore COIN, 80-95% — McCormick' },
+      { k:'Net positioning',  v: ihx.buy_count > ihx.sell_count ? 'BULLISH BIAS' : 'MIXED', cls:'gold' },
+    ];
+    case 'pac': var exps = pac.fairshake_expenditures || []; return [
+      { k:'Fairshake raised',  v: '$' + ((pac.fairshake_raised||0)/1e6).toFixed(0) + 'M (2026 cycle)', cls:'hot' },
+      { k:'Deployed',          v: '$' + ((pac.fairshake_spend||0)/1e6).toFixed(1) + 'M' },
+      { k:'Pulse score',       v: (pac.score||88) + '/100 ' + (pac.label||'HIGH') },
+      { k:'Crypto PACs',       v: (pac.crypto_committees||0) + ' active committees' },
+      { k:'Top donor',         v: 'a16z (AH Capital) — $23.8M',         cls:'gold' },
+      { k:'#2 donor',          v: 'Ben Horowitz — $11.9M' },
+      { k:'#3 donor',          v: 'Marc Andreessen — $11.9M' },
+      { k:'Biggest OPPOSE',    v: (exps[0] ? (exps[0].candidate||'?').substring(0,28) + ' $' + ((exps[0].amount||0)/1e6).toFixed(1)+'M' : '—'), cls:'hot' },
+    ];
+    case 'legislation': var blist = (bills.bills||[]).filter(function(b){return b.congress_score>50;}).slice(0,4); return [
+      { k:'Bills tracked',     v: ((bills.bills||[]).length || 18) + ' total' },
+      { k:'With floor votes',  v: (bills.bills_with_votes||0) + ' bills' },
+      { k:'GENIUS Act',        v: 'PASSED 66–32 Senate',                 cls:'green' },
+      { k:'Market Clarity',    v: '69% congressional support',           cls:'green' },
+      { k:'Anti-CBDC',         v: 'Introduced — Tom Emmer',              cls:'gold' },
+      { k:'BTC Reserve Act',   v: 'Introduced — Tim Burchett',           cls:'gold' },
+      { k:'STABLE Act',        v: 'Introduced — Bryan Steil' },
+      { k:'Bullish vs bearish',v: (bills.bullish_count||0) + 'B / ' + (bills.bearish_count||0) + 'B gap' },
+    ];
+    case 'onchain': return [
+      { k:'Hashrate signal',   v: (streams.hashrate||0) + '/100',         cls: streams.hashrate>=80?'green':'gold' },
+      { k:'Accumulation',      v: (streams.accum||0) + '/100' },
+      { k:'Exchange flow',     v: (streams.exchange_flow||0) + '/100' },
+      { k:'Whale signal',      v: (streams.whale||0) + '/100',            cls: streams.whale>=80?'green':'gold' },
+      { k:'Fear & Greed',      v: (streams.fear_greed||0) + '/100 (FEAR)',cls: streams.fear_greed<=30?'hot':'' },
+      { k:'Fee signal',        v: (streams.fees||0) + '/100',             cls: streams.fees>=90?'green':'' },
+      { k:'SOPR',              v: '0.15 — capitulation zone',             cls:'hot' },
+      { k:'Puell Multiple',    v: 'Green accumulation band',              cls:'green' },
+    ];
+    case 'institutional': return [
+      { k:'Total 13F filers',  v: (inst.total_institutional_filers||0),  cls:'green' },
+      { k:'Coalition detected',v: ((inst.coalition_summary||{}).count||0) + ' coordinated', cls:'hot' },
+      { k:'PE Form D rounds',  v: (pe.pe_count||0) + ' active raises' },
+      { k:'Top filer',         v: 'ParaFi Capital LP — hedge fund',       cls:'gold' },
+      { k:'#2 filer',          v: 'Avenir Tech Ltd — hedge fund' },
+      { k:'#3 filer',          v: 'Galaxy Institutional Bitcoin Fund' },
+      { k:'Coalition signal',  v: (inst.coalition_summary||{}).detected ? 'ACTIVE — coordinated accumulation' : 'None', cls:(inst.coalition_summary||{}).detected?'hot':'' },
+      { k:'Form 4 insiders',   v: 'Coinbase exec cluster buying',         cls:'green' },
+    ];
+    case 'geo': return [
+      { k:'Macro correlation', v: Math.round(streams.macro_corr||0) + '/100',   cls: streams.macro_corr>=65?'green':'' },
+      { k:'Polymarket signal', v: (streams.polymarket||0) + '/100' },
+      { k:'Put/Call ratio',    v: Math.round(streams.put_call||0) + '/100',      cls:'green' },
+      { k:'US Strategic Res.', v: 'EO 14233 — BTC stockpile active',     cls:'green' },
+      { k:'Fed rate (Apr)',    v: '98.2% NO CHANGE (Polymarket)',          cls:'green' },
+      { k:'10Y Treasury',      v: '3.21%' },
+      { k:'JPY pressure',      v: 'Yen debasement accelerating',          cls:'gold' },
+      { k:'EU MiCA',           v: 'Full implementation — neutral' },
+    ];
+  }
+  return [];
+}
+function getInsight(sid) {
+  var insights = {
+    congress:    'IHX at 64 (neutral) with 6/8 crypto-adjacent. McCormick buying Bitwise BTC ETF at 80-95% conviction while Tim Moore\'s 2-day COIN filing speed signals insider awareness. Net positioning: informed bifurcation between senators and representatives.',
+    pac:         'Fairshake 2026 is the largest crypto political operation in US history. a16z, Horowitz, Andreessen coordinating $134M to reshape the congressional map — primarily opposing anti-crypto incumbents. This capital velocity is unprecedented and structurally bullish for regulatory outcomes.',
+    legislation: 'GENIUS Act passing 66-32 was the first major crypto legislation through the Senate. Digital Asset Market Clarity at 69% support signals bipartisan floor momentum. The regulatory moat is forming faster than previous cycles.',
+    onchain:     'SOPR at 0.15 is a deep loss-realization signal. Historical analogue: sub-0.2 SOPR in Q4 2018 preceded +312% over 18 months. Puell Multiple in green band + ATH hashrate (miners not selling) = smart money accumulation concurrent with retail capitulation.',
+    institutional:'Coalition of 18 institutions with coordinated accumulation windows. Galaxy, ParaFi, Coinbase insiders buying via separate channels. Classic informed money vs uninformed market divergence.',
+    geo:         'US Strategic Bitcoin Reserve (EO 14233) represents sovereign demand. 98.2% Polymarket probability of Fed hold removes tail risk. Yen debasement creates structural Bitcoin demand from Japanese capital. Macro backdrop is the most constructive since 2020.',
+  };
+  return insights[sid] || '';
+}
+// ─── Correlation network graph (D3 force-directed) ──────────────────────────
+var _d3Sim = null;  // hold simulation reference for cleanup
+function renderCorrelationMap() {
+  var container = document.getElementById('ss2-map-graph');
+  if (!container) return;
+  // ── Use live scores from the Sovereign Signal data ──
+  var scoreMap = {};
+  streamOrder.forEach(function(sid) { scoreMap[sid] = scores[sid] || 50; });
+  var STREAMS = [
+    { id:'congress',      label:'CONGRESS',    code:'IHX', color:'#F7931A' },
+    { id:'pac',           label:'PAC CAPITAL', code:'EPX', color:'#F7931A' },
+    { id:'legislation',   label:'LEGISLATION', code:'MCX', color:'#F7931A' },
+    { id:'onchain',       label:'ON-CHAIN',    code:'OCX', color:'#67D8A0' },
+    { id:'institutional', label:'INSTITUTIONAL',code:'FDX', color:'#A4B8AD' },
+    { id:'geo',           label:'GEOPOLITICAL',code:'OPX', color:'#A4B8AD' },
+  ];
+  var N = STREAMS.length;
+  var W = container.clientWidth  || 500;
+  var H = Math.max(container.clientHeight || 0, 300);
+  // ── Remove old SVG ──
+  while (container.firstChild) container.removeChild(container.firstChild);
+  // ── Correlation matrix: real score-based correlation ──
+  // corr[i][j] = 1 - abs(score_i - score_j)/100
+  // 1.0 = perfectly correlated, 0.0 = max divergence
+  var corr = [];
+  for (var i = 0; i < N; i++) {
+    corr[i] = [];
+    for (var j = 0; j < N; j++) {
+      if (i === j) { corr[i][j] = 1.0; continue; }
+      var diff = Math.abs(scoreMap[STREAMS[i].id] - scoreMap[STREAMS[j].id]);
+      corr[i][j] = parseFloat((1 - diff / 100).toFixed(2));
+    }
+  }
+  // ── Layout constants ──
+  var LABEL_W  = 90;
+  var LABEL_H  = 22;
+  var CELL_PAD = 4;
+  var GRID_W   = W - LABEL_W - 12;
+  var GRID_H   = H - LABEL_H - 28;
+  var CELL_W   = GRID_W / N;
+  var CELL_H   = GRID_H / N;
+  var svg = d3.select(container).append('svg')
+    .attr('width', W).attr('height', H)
+    .style('background', '#141C18')
+    .style('font-family', "'JetBrains Mono', monospace");
+  // Background
+  svg.append('rect').attr('width', W).attr('height', H).attr('fill', '#282F2B');
+  // WCAG
+  svg.append('title').text('Sovereign Signal Correlation Heatmap');
+  svg.append('desc').text('6x6 correlation heatmap. Brighter red = stronger correlation between two signal streams.');
+  var g = svg.append('g').attr('transform', 'translate(' + LABEL_W + ',' + LABEL_H + ')');
+  // ── Color scale: cool dark → warm red ──
+  function corrColor(c) {
+    if (c >= 0.85) return '#F7931A';
+    if (c >= 0.70) return '#F7931A';
+    if (c >= 0.55) return '#F7931A';
+    if (c >= 0.40) return '#A4B8AD';
+    return '#A4B8AD';
+  }
+  function corrTextColor(c) {
+    return c >= 0.70 ? '#F6F3EB' : c >= 0.50 ? '#A4B8AD' : '#8A9A91';
+  }
+  // Tooltip div
+  var tip = d3.select(container).append('div')
+    .style('position','absolute').style('pointer-events','none')
+    .style('opacity','0').style('background','#141C18')
+    .style('border','1px solid rgba(247,147,26,.5)').style('border-radius','4px')
+    .style('padding','10px 14px').style('font-family',"'JetBrains Mono',monospace")
+    .style('font-size','10px').style('color','#F6F3EB').style('z-index','30')
+    .style('min-width','190px').style('line-height','1.7')
+    .style('top','0').style('left','0');
+  // ── Cells ──
+  for (var i = 0; i < N; i++) {
+    for (var j = 0; j < N; j++) {
+      (function(ii, jj) {
+        var c = corr[ii][jj];
+        var isDiag = ii === jj;
+        var cx = jj * CELL_W;
+        var cy = ii * CELL_H;
+        var cell = g.append('g')
+          .style('cursor', isDiag ? 'default' : 'pointer')
+          .on('mouseover', function(event) {
+            if (isDiag) return;
+            d3.select(this).select('rect').attr('stroke', '#F7931A').attr('stroke-width', 1.5);
+            var sA = STREAMS[ii], sB = STREAMS[jj];
+            var scoreA = Math.round(scoreMap[sA.id]), scoreB = Math.round(scoreMap[sB.id]);
+            var direction = scoreA > 60 && scoreB > 60 ? '▲ CO-BULLISH' : scoreA < 40 && scoreB < 40 ? '▼ CO-BEARISH' : '↔ DIVERGING';
+            var strength = c >= 0.85 ? 'STRONG' : c >= 0.70 ? 'MODERATE' : c >= 0.55 ? 'WEAK' : 'NONE';
+            tip.style('opacity','1')
+              .style('top', (cy + LABEL_H + 4) + 'px')
+              .style('left', (cx + LABEL_W + CELL_W + 6) + 'px')
+              .html(
+                '<span style="color:#F7931A">' + sA.code + ' × ' + sB.code + '</span><br>' +
+                '<span style="color:#8A9A91">Correlation: </span>' +
+                '<span style="font-weight:700">' + Math.round(c * 100) + '%</span> — ' + strength + '<br>' +
+                '<span style="color:' + sA.color + '">' + sA.label + '</span>: ' + scoreA + '/100<br>' +
+                '<span style="color:' + sB.color + '">' + sB.label + '</span>: ' + scoreB + '/100<br>' +
+                '<span style="font-size:8px;color:#8A9A91">' + direction + '</span>'
+              );
+          })
+          .on('mouseout', function() {
+            d3.select(this).select('rect').attr('stroke', 'rgba(246,243,235,.04)').attr('stroke-width', 0.5);
+            tip.style('opacity','0');
+          });
+        // Background rect
+        cell.append('rect')
+          .attr('x', cx + CELL_PAD).attr('y', cy + CELL_PAD)
+          .attr('width', CELL_W - CELL_PAD * 2).attr('height', CELL_H - CELL_PAD * 2)
+          .attr('rx', 3)
+          .attr('fill', isDiag ? 'rgba(247,147,26,.12)' : corrColor(c))
+          .attr('stroke', isDiag ? 'rgba(247,147,26,.4)' : 'rgba(246,243,235,.04)')
+          .attr('stroke-width', isDiag ? 1 : 0.5);
+        // Diagonal: stream code
+        if (isDiag) {
+          cell.append('text')
+            .attr('x', cx + CELL_W / 2).attr('y', cy + CELL_H / 2 - 4)
+            .attr('text-anchor', 'middle').attr('dominant-baseline', 'middle')
+            .attr('font-size', 9).attr('font-weight', 700).attr('fill', STREAMS[ii].color)
+            .text(STREAMS[ii].code);
+          cell.append('text')
+            .attr('x', cx + CELL_W / 2).attr('y', cy + CELL_H / 2 + 9)
+            .attr('text-anchor', 'middle').attr('dominant-baseline', 'middle')
+            .attr('font-size', 7).attr('fill', 'rgba(246,243,235,.35)')
+            .text(Math.round(scoreMap[STREAMS[ii].id]));
+        } else {
+          // Correlation value
+          cell.append('text')
+            .attr('x', cx + CELL_W / 2).attr('y', cy + CELL_H / 2)
+            .attr('text-anchor', 'middle').attr('dominant-baseline', 'middle')
+            .attr('font-size', CELL_W < 50 ? 8 : 9).attr('font-weight', c >= 0.7 ? 700 : 400)
+            .attr('fill', corrTextColor(c))
+            .text(Math.round(c * 100) + '%');
+        }
+      })(i, j);
+    }
+  }
+  // ── Column headers (top) ──
+  STREAMS.forEach(function(s, j) {
+    svg.append('text')
+      .attr('x', LABEL_W + j * CELL_W + CELL_W / 2)
+      .attr('y', LABEL_H - 6)
+      .attr('text-anchor', 'middle')
+      .attr('font-size', 7).attr('font-weight', 700)
+      .attr('fill', s.color)
+      .attr('letter-spacing', '0.08em')
+      .text(s.code);
+  });
+  // ── Row labels (left) ──
+  STREAMS.forEach(function(s, i) {
+    svg.append('text')
+      .attr('x', LABEL_W - 8)
+      .attr('y', LABEL_H + i * CELL_H + CELL_H / 2)
+      .attr('text-anchor', 'end')
+      .attr('dominant-baseline', 'middle')
+      .attr('font-size', 7).attr('font-weight', 700)
+      .attr('fill', s.color)
+      .attr('letter-spacing', '0.06em')
+      .text(s.code);
+  });
+  // ── Legend strip ──
+  var legendY = LABEL_H + GRID_H + 10;
+  var legendX = LABEL_W;
+  var legendW = GRID_W;
+  var LH = 6;
+  // Gradient rect
+  var gradId = 'corr-legend-grad';
+  var defs = svg.append('defs');
+  var lg = defs.append('linearGradient').attr('id', gradId)
+    .attr('x1','0%').attr('x2','100%').attr('y1','0%').attr('y2','0%');
+  lg.append('stop').attr('offset','0%').attr('stop-color','#A4B8AD');
+  lg.append('stop').attr('offset','40%').attr('stop-color','#F7931A');
+  lg.append('stop').attr('offset','70%').attr('stop-color','#F7931A');
+  lg.append('stop').attr('offset','100%').attr('stop-color','#F7931A');
+  svg.append('rect')
+    .attr('x', legendX).attr('y', legendY)
+    .attr('width', legendW).attr('height', LH)
+    .attr('rx', 2).attr('fill', 'url(#' + gradId + ')');
+  svg.append('text').attr('x', legendX).attr('y', legendY + LH + 10)
+    .attr('font-size', 7).attr('fill', 'rgba(246,243,235,.25)').text('LOW CORR');
+  svg.append('text').attr('x', legendX + legendW).attr('y', legendY + LH + 10)
+    .attr('text-anchor', 'end')
+    .attr('font-size', 7).attr('fill', '#F7931A').text('HIGH CORR');
+}
+function renderSignalBoard() {
+  var board = document.getElementById('ss2-signal-board');
+  if (!board) return;
+  var ihx = liveData.ihx || {}, pac = liveData.pac || {};
+  var orb = liveData.orb || {}, streams = orb.streams || {};
+  var inst = liveData.inst || {}, bills = liveData.bills || {};
+  var exps = pac.fairshake_expenditures || [];
+  var items = [
+    // CRITICAL (red)
+    { col:'#F8665E', label:'PAC CAPITAL · CRITICAL', text:'Fairshake PAC raised $' + ((pac.fairshake_raised||0)/1e6).toFixed(0) + 'M — largest crypto political operation in US history', val: '$' + ((pac.fairshake_raised||0)/1e6).toFixed(0) + 'M' },
+    exps[0] ? { col:'#F7931A', label:'FAIRSHAKE · TOP EXPENDITURE', text:exps[0].candidate + ' — ' + (exps[0].support==='O'?'OPPOSE':'SUPPORT'), val: '$' + ((exps[0].amount||0)/1e6).toFixed(1) + 'M' } : null,
+    // SIGNAL (orange)
+    { col:'#F7931A', label:'ON-CHAIN · SOPR SIGNAL', text:'SOPR at 0.15 — historical capitulation. Prior sub-0.2 episodes: avg +312% over 18 months', val: '0.15' },
+    streams.hashrate >= 80 ? { col:'#F7931A', label:'ON-CHAIN · HASHRATE', text:'Hashrate signal at ' + streams.hashrate + '/100 — miners holding, not selling into weakness', val: streams.hashrate + '/100' } : null,
+    { col:'#F7931A', label:'CONGRESS · IHX', text:'Insider Heat Index ' + (ihx.score||64) + '/100 — ' + (ihx.buy_count||0) + ' buys vs ' + (ihx.sell_count||0) + ' sells, ' + (ihx.crypto_trades||0) + ' crypto-adjacent', val: (ihx.score||64) + '/100' },
+    { col:'#67D8A0', label:'LEGISLATION · GENIUS ACT', text:'Passed Senate 66–32. Digital Asset Market Clarity at 69% congressional support. Regulatory moat forming.', val: '66–32' },
+    (inst.total_institutional_filers||0) > 15 ? { col:'#67D8A0', label:'INSTITUTIONAL · COALITION', text:((inst.coalition_summary||{}).count||0) + ' institutions in coordinated BTC ETF accumulation windows — ' + (inst.total_institutional_filers||0) + ' total 13F filers', val: (inst.total_institutional_filers||0) + ' filers' } : null,
+    streams.whale >= 80 ? { col:'#67D8A0', label:'ON-CHAIN · WHALE SIGNAL', text:'Whale accumulation signal at ' + streams.whale + '/100 — on-chain large wallet flows bullish', val: streams.whale + '/100' } : null,
+    // NOTE (dim)
+    { col:'#8A9A91', label:'GEO · FED RATE', text:'98.2% Polymarket probability of no rate change in April — macro tail risk removed for current cycle', val: '98.2%' },
+    { col:'#8A9A91', label:'GEO · US STRATEGIC RESERVE', text:'Executive Order 14233 establishes national Bitcoin stockpile — sovereign demand signal', val: 'EO 14233' },
+  ].filter(Boolean);
+  board.innerHTML = items.map(function(item) {
+    return '<div class="ss2-signal-item">'
+      + '<div class="ss2-si-dot" style="background:' + item.col + ';box-shadow:0 0 4px ' + item.col + ';"></div>'
+      + '<div class="ss2-si-body">'
+      + '<div class="ss2-si-label" style="color:' + item.col + ';">' + item.label + '</div>'
+      + '<div class="ss2-si-text">' + item.text + '</div>'
+      + '</div>'
+      + '<div class="ss2-si-val" style="color:' + item.col + ';">' + item.val + '</div>'
+      + '</div>';
+  }).join('');
+}
+// ─── Waterfall bars ───────────────────────────────────────────────────────────
+function renderWaterfall() {
+  var el = document.getElementById('ss2-waterfall-bars');
+  if (!el) return;
+  var totalScore = 0;
+  streamOrder.forEach(function(id) { totalScore += (scores[id]||0); });
+  var avg = totalScore / streamOrder.length;
+  el.innerHTML = streamOrder.map(function(sid) {
+    var score = scores[sid] || 50;
+    var color = scoreToColor(score);
+    var contrib = Math.round((score / totalScore) * 100);
+    var pct = (score / 100) * 100;
+    return '<div class="ss2-wf-col" onclick="(function(){var cell=document.getElementById(\'gc-\'+\'' + sid + '\');if(cell)cell.click();})();">'
+      + '<div class="ss2-wf-bar-wrap"><div class="ss2-wf-bar" style="height:' + pct + '%;background:' + color + ';box-shadow:0 0 8px ' + color + '44;"></div></div>'
+      + '<div class="ss2-wf-score" style="color:' + color + ';">' + score + '</div>'
+      + '<div class="ss2-wf-label">' + STREAMS[sid].label + '</div>'
+      + '<div class="ss2-wf-contrib">' + contrib + '% weight</div>'
+      + '</div>';
+  }).join('');
+}
+// ─── Init ────────────────────────────────────────────────────────────────────
+// Set skeleton state on all gauge arcs before data arrives
+streamOrder.forEach(function(id) {
+  var arcEl = document.getElementById('ga-' + id);
+  if (arcEl) arcEl.classList.add('skeleton');
+});
+fetchAll();
+var _ss2RefreshInterval = setInterval(fetchAll, 120000); // refresh every 2 min
+// Cleanup intervals on page unload to prevent memory leaks
+window.addEventListener('beforeunload', function() {
+  clearInterval(_ss2RefreshInterval);
+});
+// Close card when pressing Escape
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeCard();
+});
+})();
+</script>
+<div class="pn-main">
+    <div class="pn-grid">
+        <div class="pn-left-main">
+        <div class="pn-panel pn-tier-confirmed">
+            <div class="pn-panel-head">
+                <span class="tier-dot"></span>
+                <span class="tier-label">TIER 1 — CONFIRMED</span>
+                <span class="pn-tier-badge tier-1">STOCK ACT</span>
+                <span class="tier-count">{{ data.disclosures|length }} FILED</span>
+            </div>
+            {% if not demo_mode and data.disclosures_live is defined and not data.disclosures_live %}
+            <div class="pn-fallback-banner">
+                <strong>HISTORICAL DATA</strong> &mdash; Live data from efts.house.gov temporarily unavailable. Displaying documented public examples from {{ data.fallback_as_of|default('recent filings') }}.
+            </div>
+            {% endif %}
+            <div id="pnDisclosures">
+                {% for d in data.disclosures %}
+                <div class="pn-disc-card" data-party="{{ d.party|default('') }}">
+                    <div class="pn-disc-head">
+                        <div class="pn-disc-entity">{{ d.entity }}</div>
+                        {% if d.amount_range %}<span class="pn-disc-amount-tag">{{ d.amount_range }}</span>{% endif %}
+                        {% if d.party %}
+                        <span class="pn-disc-party {{ d.party }}">{{ d.party }}</span>
+                        {% endif %}
+                    </div>
+                    <div class="pn-disc-fields">
+                        <div>
+                            <div class="pn-disc-field-label">Asset</div>
+                            <div class="pn-disc-field-val asset-val">{{ d.asset }}</div>
+                        </div>
+                        <div>
+                            <div class="pn-disc-field-label">Type</div>
+                            <div class="pn-disc-field-val type-val {{ 'buy' if d.trade_type == 'purchase' else 'sell' if d.trade_type == 'sale' else '' }}">{{ d.trade_type|upper }}</div>
+                        </div>
+                        <div>
+                            <div class="pn-disc-field-label">Amount</div>
+                            <div class="pn-disc-field-val">{{ d.amount_range }}</div>
+                        </div>
+                        <div>
+                            <div class="pn-disc-field-label">Filed</div>
+                            <div class="pn-disc-field-val">{{ d.date_filed }}</div>
+                        </div>
+                        {% if d.get('days_to_file') %}
+                        <div>
+                            <div class="pn-disc-field-label">Days to File</div>
+                            <div class="pn-disc-field-val">{{ d.days_to_file }}d</div>
+                        </div>
+                        {% endif %}
+                        {% if d.get('committee') %}
+                        <div>
+                            <div class="pn-disc-field-label">Committee</div>
+                            <div class="pn-disc-field-val">{{ d.committee }}</div>
+                        </div>
+                        {% endif %}
+                    </div>
+                    {% if d.get('conviction') and d.conviction.score > 0 %}
+                    <div class="pn-conviction">
+                        <span class="pn-conviction-label">CONVICTION</span>
+                        <span class="pn-conviction-score {{ d.conviction.color }}">{{ d.conviction.score }}%</span>
+                        <span class="pn-conviction-tag {{ d.conviction.color }}">{{ d.conviction.label }}</span>
+                        <div class="pn-conviction-bar">
+                            <div class="pn-conviction-bar-fill {{ d.conviction.color }}" style="width:{{ d.conviction.score }}%"></div>
+                        </div>
+                    </div>
+                    {% endif %}
+                    {% if d.get('correlation_note') %}
+                    <div class="pn-disc-correlation">{{ d.correlation_note }}</div>
+                    {% endif %}
+                    {% if d.get('status') == 'loading' %}
+                    <div style="margin-top:8px">
+                        <span class="pn-status-chip loading">Awaiting Live Data</span>
+                    </div>
+                    {% endif %}
+                    <div class="pn-disc-source">
+                        Source: <a href="{{ d.source_url }}" target="_blank" rel="noopener">Public Financial Disclosure</a>
+                    </div>
+                </div>
+                {% endfor %}
+                {% if not data.disclosures %}
+                <div class="pn-empty">No crypto-related disclosures in current window</div>
+                {% endif %}
+            </div>
+            {% if data.watch_list %}
+            <div class="pn-section-label">TIER 3 — WATCH LIST</div>
+            {% for w in data.watch_list %}
+            <div class="pn-watchlist-item">
+                <div class="pn-watchlist-name">
+                    {{ w.name }}
+                    <span class="pn-disc-party {{ w.party }}" style="margin-left:4px;font-size:11px">{{ w.party }}</span>
+                </div>
+                <div class="pn-watchlist-note">{{ w.note }}</div>
+            </div>
+            {% endfor %}
+            {% endif %}
+        </div>
+        <div class="pn-panel pn-tier-flagged">
+            <div class="pn-panel-head">
+                <span class="tier-dot"></span>
+                <span class="tier-label">TIER 2 — FLAGGED</span>
+                <span class="pn-tier-badge tier-2">PATTERNS</span>
+                <span class="tier-count">{{ data.flagged|length }} DETECTED</span>
+            </div>
+            {% if demo_mode %}
+            <div class="pn-classified-overlay">
+                <div class="pn-classified-stamp">CLASSIFIED</div>
+                <div class="pn-classified-sub">Commander Access Required</div>
+                <a href="/join" class="pn-upgrade-btn">Unlock Intelligence</a>
+            </div>
+            {% endif %}
+            <div class="pn-disclaimer-note">
+                PATTERN FOR RESEARCH &mdash; NOT VERIFIED. Statistical correlations shown for independent research purposes only. These are computed patterns, not accusations.
+            </div>
+            <div class="pn-section-label">CORRELATION TIMELINE</div>
+            <div id="pnCorrelations">
+                {% for c in data.correlations %}
+                <div class="pn-corr-timeline" data-idx="{{ loop.index }}">
+                    {% set gap = c.get('gap_days', 0) %}
+                    {% set gap_color = 'red' if gap < 7 else ('orange' if gap < 30 else 'white') %}
+                    <div class="pn-corr-gap {{ c.get('gap_color', gap_color) }}">
+                        {% if gap < 7 %}&#9888;{% elif gap < 30 %}&#9679;{% else %}&#9675;{% endif %}
+                        {{ gap }} DAY GAP
+                    </div>
+                    <svg width="100%" height="90" viewBox="0 0 500 90" preserveAspectRatio="xMidYMid meet">
+                        <g class="pn-corr-node" transform="translate(60,40)">
+                            <circle r="10" fill="{{ '#ff3b5f' if gap < 7 else ('#f8c15c' if gap < 30 else '#fff') }}" opacity="0.9"/>
+                            <text y="-16" text-anchor="middle" fill="var(--text-3)" font-family="JetBrains Mono" font-size="7" letter-spacing="1">TRADE</text>
+                            <text y="28" text-anchor="middle" fill="var(--text-3)" font-family="JetBrains Mono" font-size="7">{{ c.disclosure.date[:10] if c.disclosure else '' }}</text>
+                        </g>
+                        <path class="pn-corr-path" d="M70,40 L230,40" stroke="{{ '#ff3b5f' if gap < 7 else ('#f8c15c' if gap < 30 else '#555') }}" stroke-width="2" style="animation-delay:0.2s"/>
+                        <text x="150" y="32" text-anchor="middle" fill="{{ '#ff3b5f' if gap < 7 else '#f8c15c' }}" font-family="JetBrains Mono" font-size="10" font-weight="700">{{ gap }}d</text>
+                        <g class="pn-corr-node" transform="translate(240,40)">
+                            <circle r="10" fill="var(--text)" opacity="0.7"/>
+                            <text y="-16" text-anchor="middle" fill="var(--text-3)" font-family="JetBrains Mono" font-size="7" letter-spacing="1">EVENT</text>
+                        </g>
+                        <path class="pn-corr-path" d="M250,40 L400,40" stroke="var(--pn-gold)" stroke-width="1.5" style="animation-delay:0.6s"/>
+                        <g class="pn-corr-node" transform="translate(420,40)">
+                            <circle r="14" fill="none" stroke="{{ '#ff3b5f' if c.correlation_score > 0.8 else '#f8c15c' }}" stroke-width="2" opacity="0.8"/>
+                            <text y="4" text-anchor="middle" fill="{{ '#ff3b5f' if c.correlation_score > 0.8 else '#f8c15c' }}" font-family="JetBrains Mono" font-size="10" font-weight="700">{{ "%.0f"|format(c.correlation_score * 100) }}%</text>
+                            <text y="28" text-anchor="middle" fill="var(--text-3)" font-family="JetBrains Mono" font-size="7" letter-spacing="1">SCORE</text>
+                        </g>
+                    </svg>
+                    <div class="pn-corr-summary">{{ c.timeline_summary }}</div>
+                    <div>
+                        {% if c.disclosure %}
+                        <div class="pn-corr-event-row">
+                            <span class="pn-corr-event-tag disclosure">DISCLOSURE</span>
+                            {{ c.disclosure.entity }} &mdash; {{ c.disclosure.asset }} ({{ c.disclosure.trade_type }})
+                        </div>
+                        {% endif %}
+                        {% for w in c.related_whales %}
+                        <div class="pn-corr-event-row">
+                            <span class="pn-corr-event-tag whale">WHALE</span>
+                            {{ w.entity }} &mdash; {{ w.amount }} {{ w.direction }}
+                        </div>
+                        {% endfor %}
+                        {% for g in c.related_geo %}
+                        <div class="pn-corr-event-row">
+                            <span class="pn-corr-event-tag geo">GEO</span>
+                            {{ g.headline[:80] }}{% if g.headline|length > 80 %}...{% endif %}
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% if not demo_mode %}
+                    <button class="pn-btc-case-btn" onclick="makeBitcoinCase(this, '{{ c.timeline_summary|e }}')" data-idx="{{ loop.index }}">
+                        &#x20BF; Make the Bitcoin Case
+                    </button>
+                    <div class="pn-btc-case-output" id="btcCase{{ loop.index }}"></div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+                {% if not data.correlations %}
+                <div class="pn-empty">Awaiting correlated events...</div>
+                {% endif %}
+            </div>
+            <div class="pn-section-label">FLAGGED TRADES</div>
+            {% for f in data.flagged %}
+            <div class="pn-disc-card" style="border-left-color:var(--mark)">
+                <div class="pn-disc-head">
+                    <div class="pn-disc-entity">{{ f.entity }}</div>
+                    {% if f.party %}
+                    <span class="pn-disc-party {{ f.party }}">{{ f.party }}</span>
+                    {% endif %}
+                </div>
+                <div class="pn-disc-fields">
+                    <div>
+                        <div class="pn-disc-field-label">Asset</div>
+                        <div class="pn-disc-field-val">{{ f.asset }}</div>
+                    </div>
+                    <div>
+                        <div class="pn-disc-field-label">Score</div>
+                        <div class="pn-disc-field-val" style="color:var(--accent)">{{ "%.0f"|format(f.correlation_score * 100) }}%</div>
+                    </div>
+                </div>
+                <div class="pn-disc-correlation" style="border-color:var(--line);color:var(--accent)">{{ f.flag_reason }}</div>
+            </div>
+            {% endfor %}
+            {% if not data.flagged %}
+            <div class="pn-empty">No statistical patterns detected in current window</div>
+            {% endif %}
+        </div>
+        </div>
+        <div class="pn-right-rail">
+        <div class="pn-panel pn-tier-feed">
+            <div class="pn-panel-head">
+                <span class="tier-dot"></span>
+                <span class="tier-label">REAL-TIME FEED</span>
+                <span class="tier-count">WHALE + MARKET + GEO</span><span style="display:inline-flex;align-items:center;gap:5px;margin-left:10px"><span id="pnStreamDot" style="width:7px;height:7px;border-radius:50%;background:rgb(var(--c-text) / .3);display:inline-block"></span><span id="pnStreamLabel" style="font-family:var(--font);font-size:11px;letter-spacing:.1em;color:var(--text-2)">CONNECTING</span></span>
+            </div>
+            <div class="pn-section-label">WHALE TRACKER</div>
+            <div id="pnWhales">
+                {% for w in data.whales %}
+                <div class="pn-whale-item {{ w.tx_type }}">
+                    <div class="pn-whale-row">
+                        <div class="pn-whale-entity">{{ w.entity }}</div>
+                        <span class="pn-whale-type-tag {{ w.tx_type }}">{{ w.tx_type|upper }}</span>
+                        {% if w.get('flow_signal') %}
+                        <span class="pn-whale-signal-tag {{ w.flow_signal }}">{{ w.flow_signal|upper }}</span>
+                        {% endif %}
+                    </div>
+                    <div class="pn-whale-amt {{ w.tx_type }}">
+                        {% if w.tx_type == 'inflow' %}+{% else %}-{% endif %}{{ w.amount_btc }} BTC
+                    </div>
+                    {% if w.amount_usd %}
+                    <div class="pn-whale-usd">${{ "{:,.0f}".format(w.amount_usd) }} USD</div>
+                    {% endif %}
+                    {% if w.get('flow_context') %}
+                    <div class="pn-whale-flow {{ w.flow_signal|default('neutral') }}">
+                        <div class="pn-whale-flow-label">{{ w.flow_label|default('TRANSFER') }}</div>
+                        {{ w.flow_context }}
+                    </div>
+                    {% endif %}
+                    <div class="pn-whale-size-bar" style="width:{{ [w.amount_btc / 10, 100]|min }}%"></div>
+                    <div class="pn-whale-meta">
+                        <span>{{ w.address }}</span>
+                        <a href="{{ w.source_url }}" target="_blank" rel="noopener">View TX &rarr;</a>
+                    </div>
+                </div>
+                {% endfor %}
+                {% if not data.whales %}
+                <div class="pn-loading">
+                    <div class="pn-loading-dot"></div>
+                    <div class="pn-loading-dot"></div>
+                    <div class="pn-loading-dot"></div>
+                    Scanning whale wallets...
+                </div>
+                {% endif %}
+            </div>
+            <div class="pn-section-label">BITCOIN PREDICTION MARKETS</div>
+            <div id="pnPolymarket">
+                {% if data.polymarket %}
+                {% set hero = data.polymarket[0] %}
+                <div class="pn-poly-hero">
+                    {% if hero.get('event_title') %}
+                    <div style="font-family:var(--font);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:6px">TOP MARKET</div>
+                    {% endif %}
+                    <div class="pn-poly-question">{{ hero.question }}</div>
+                    <div class="pn-poly-row">
+                        {% if hero.yes_price %}
+                        <span class="pn-poly-pct">{{ hero.yes_price }}%</span>
+                        <span class="pn-poly-yes">YES</span>
+                        {% else %}
+                        <span class="pn-poly-pct" style="color:var(--text-3)">--</span>
+                        {% endif %}
+                        <span class="pn-poly-signal {{ hero.btc_signal }}">
+                            {% if hero.btc_signal == 'bullish' %}&#9650;{% elif hero.btc_signal == 'bearish' %}&#9660;{% else %}&#9644;{% endif %}
+                            {{ hero.btc_signal|upper }}
+                        </span>
+                    </div>
+                    {% if hero.yes_price %}
+                    <div class="pn-poly-hero-bar">
+                        <div class="pn-poly-hero-bar-fill" style="width:{{ hero.yes_price }}%"></div>
+                    </div>
+                    {% endif %}
+                    <div class="pn-poly-meta">
+                        {% if hero.volume %}<span class="pn-poly-vol-badge">${{ "{:,.0f}".format(hero.volume) }} TOTAL VOL</span>{% endif %}
+                        {% if hero.volume_24h %}<span>${{ "{:,.0f}".format(hero.volume_24h) }} 24h</span>{% endif %}
+                        {% if hero.end_date %}<span>Expires {{ hero.end_date[:10] }}</span>{% endif %}
+                        {% if hero.source_url %}<a href="{{ hero.source_url }}" target="_blank" rel="noopener">Polymarket &rarr;</a>{% endif %}
+                    </div>
+                </div>
+                {% for p in data.polymarket[1:] %}
+                <div class="pn-poly-item">
+                    <div class="pn-poly-question">{{ p.question }}</div>
+                    <div class="pn-poly-row">
+                        {% if p.yes_price %}
+                        <span class="pn-poly-pct">{{ p.yes_price }}%</span>
+                        <span class="pn-poly-yes">YES</span>
+                        {% else %}
+                        <span class="pn-poly-pct" style="color:var(--text-3)">--</span>
+                        {% endif %}
+                        <span class="pn-poly-signal {{ p.btc_signal }}">
+                            {% if p.btc_signal == 'bullish' %}&#9650;{% elif p.btc_signal == 'bearish' %}&#9660;{% else %}&#9644;{% endif %}
+                            {{ p.btc_signal|upper }}
+                        </span>
+                    </div>
+                    {% if p.yes_price %}
+                    <div class="pn-poly-bar">
+                        <div class="pn-poly-bar-fill {{ p.btc_signal }}" style="width:{{ p.yes_price }}%"></div>
+                    </div>
+                    {% endif %}
+                    <div class="pn-poly-meta">
+                        {% if p.volume %}<span>${{ "{:,.0f}".format(p.volume) }} vol</span>{% endif %}
+                        {% if p.volume_24h %}<span>${{ "{:,.0f}".format(p.volume_24h) }} 24h</span>{% endif %}
+                        {% if p.end_date %}<span>Expires {{ p.end_date[:10] }}</span>{% endif %}
+                        {% if p.source_url %}<a href="{{ p.source_url }}" target="_blank" rel="noopener">Polymarket &rarr;</a>{% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+                {% else %}
+                <div class="pn-loading">
+                    <div class="pn-loading-dot"></div>
+                    <div class="pn-loading-dot"></div>
+                    <div class="pn-loading-dot"></div>
+                    Fetching prediction markets...
+                </div>
+                {% endif %}
+            </div>
+            {% if data.forex %}
+            <div class="pn-section-label">NATION-STATE SIGNALS</div>
+            <div id="pnForex">
+                {% for f in data.forex %}
+                <div class="pn-forex-item">
+                    <span class="pn-forex-pair">{{ f.pair }}</span>
+                    {% if f.rate %}<span class="pn-forex-rate">{{ f.rate }}</span>{% endif %}
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+            <div class="pn-section-label">GEOPOLITICAL ALERT FEED</div>
+            <div id="pnGeo">
+                {% for g in data.geopolitical %}
+                <div class="pn-geo-item">
+                    <div class="pn-geo-headline">{{ g.headline }}</div>
+                    <span class="pn-geo-signal-tag {{ g.btc_signal }}">
+                        {% if g.btc_signal == 'bullish' %}&#9650;{% elif g.btc_signal == 'bearish' %}&#9660;{% else %}&#9644;{% endif %}
+                        BTC {{ g.btc_signal|upper }}
+                    </span>
+                    <div class="pn-geo-rationale">{{ g.btc_rationale }}</div>
+                    <div class="pn-geo-meta">
+                        <span>{{ g.source }}</span>
+                        <span>{{ g.timestamp[:10] if g.timestamp else '' }}</span>
+                    </div>
+                </div>
+                {% endfor %}
+                {% if not data.geopolitical %}
+                <div class="pn-empty">No geopolitical signals in current window</div>
+                {% endif %}
+            </div>
+            <div class="pn-section-label">POLITICAL DONATION PULSE</div>
+            <div id="pnDonations" style="padding:12px">
+                <div style="color:var(--text-3);font-size:11px;font-family:var(--font);padding:4px 0">Loading PAC intelligence...</div>
+            <div class="pn-section-label">INSTITUTIONAL ACCUMULATION</div>
+            <div id="pnInstitutional" style="padding:8px 12px">
+                <div style="color:var(--text-3);font-size:11px;font-family:var(--font)">
+                    Loading institutional data...
+                </div>
+            </div>
+            <div id="pnCoalitionBanner" style="display:none;margin:0 12px 8px;padding:10px 14px;background:rgb(var(--c-mark) / .1);border:1px solid rgb(var(--c-mark) / .5);border-radius:6px">
+                <div style="display:flex;align-items:center;gap:8px">
+                    <div style="width:8px;height:8px;border-radius:50%;background:var(--button);animation:pn-pulse 1s ease-in-out infinite;flex-shrink:0"></div>
+                    <div style="font-family:var(--font);font-size:11px;letter-spacing:.1em;color:var(--accent);font-weight:700">COALITION SIGNAL DETECTED</div>
+                </div>
+                <div id="pnCoalitionNote" style="font-family:var(--font);font-size:11px;color:var(--text-2);margin-top:6px;line-height:1.5"></div>
+            </div>
+            <div class="pn-section-label">PRIVATE EQUITY DATASTREAM</div>
+            <div id="pnPEDatastream" style="padding:8px 12px">
+                <div style="color:var(--text-3);font-size:11px;font-family:var(--font)">
+                    Loading PE fundraising data...
+                </div>
+            </div>
+            <div class="pn-section-label" style="display:flex;justify-content:space-between;align-items:center">
+                <span>BITCOIN BILL TRACKER</span>
+                <span style="font-family:var(--font);font-size:11px;color:var(--text-3);letter-spacing:.08em">Source: LegiScan · CC BY 4.0</span>
+            </div>
+            <div id="pnBillTracker" style="padding:8px 12px">
+                <div style="color:var(--text-3);font-size:11px;font-family:var(--font)">Loading congressional bill data...</div>
+            </div>
+            <div class="pn-section-label" style="display:flex;justify-content:space-between;align-items:center"><span>CONGRESSIONAL STOCK TRADES</span><span id="pnLastUpdate" style="font-family:var(--font);font-size:11px;color:var(--text-3);letter-spacing:.06em"></span></div>
+            <div id="pnCongress" style="padding:8px 12px">
+                <div style="color:var(--text-3);font-size:11px">Loading STOCK Act filings...</div>
+            </div>
+            <div class="pn-section-label">PARTY TRADING BREAKDOWN</div>
+            <div id="pnPartyBreakdown" style="padding:8px 12px">
+                <div style="color:var(--text-3);font-size:11px">Analyzing party patterns...</div>
+            </div>
+            <div class="pn-section-label">INSIDER HEAT INDEX (IHX)</div>
+            <div id="pnIHX" style="padding:12px">
+                <div style="color:var(--text-3);font-size:11px">Computing insider heat...</div>
+            </div>
+                    </div>
+                    <div>
+                        <div style="font-family:var(--font);font-size:28px;font-weight:700;color:var(--text)" id="donCommittees">--</div>
+                        <div style="font-family:var(--font);font-size:11px;letter-spacing:.1em;color:var(--text-3);margin-top:4px">CRYPTO COMMITTEES</div>
+                    </div>
+                    <div>
+                        <div style="font-family:var(--font);font-size:28px;font-weight:700;color:var(--accent)" id="donStates">--</div>
+                        <div style="font-family:var(--font);font-size:11px;letter-spacing:.1em;color:var(--text-3);margin-top:4px">STATES ACTIVE</div>
+                    </div>
+                </div>
+                <div style="margin-top:12px;text-align:center">
+                    <span id="donLabel" style="font-family:var(--font);font-size:11px;font-weight:700;letter-spacing:.1em;padding:4px 12px;border:1px solid var(--line);background:rgb(var(--c-mark) / .04);color:var(--text-3)">LOADING</span>
+                </div>
+            </div>
+        </div>
+        </div>
+    </div>
+</div>
+<div class="pn-history">
+    <div class="pn-history-header">HISTORICAL PRECEDENTS</div>
+    <div class="pn-history-subhead">Documented cases of government financial overreach — the pattern Bitcoin was engineered to break.</div>
+    <div class="pn-timeline-scroll">
+        <div class="pn-timeline" id="pn-timeline">
+            <div class="pn-tl-node tl-above" style="margin-right:20px">
+                <div class="pn-tl-year">60 AD</div>
+                <div class="pn-tl-name">Roman Coin Debasement</div>
+                <div class="pn-tl-stem"></div>
+                <div class="pn-tl-dot" data-evt="0" onclick="tlToggle(this)"></div>
+            </div>
+            <div class="pn-tl-node tl-below" style="margin-right:40px">
+                <div class="pn-tl-dot" data-evt="1" onclick="tlToggle(this)"></div>
+                <div class="pn-tl-stem"></div>
+                <div class="pn-tl-year">1544</div>
+                <div class="pn-tl-name">Henry VIII Great Debasement</div>
+            </div>
+            <div class="pn-tl-node tl-above" style="margin-right:20px">
+                <div class="pn-tl-year">1789</div>
+                <div class="pn-tl-name">French Assignat Hyperinflation</div>
+                <div class="pn-tl-stem"></div>
+                <div class="pn-tl-dot" data-evt="2" onclick="tlToggle(this)"></div>
+            </div>
+            <div class="pn-tl-node tl-below" style="margin-right:20px">
+                <div class="pn-tl-dot" data-evt="3" onclick="tlToggle(this)"></div>
+                <div class="pn-tl-stem"></div>
+                <div class="pn-tl-year">1921</div>
+                <div class="pn-tl-name">Weimar Hyperinflation</div>
+            </div>
+            <div class="pn-tl-node tl-above" style="margin-right:20px">
+                <div class="pn-tl-year">1933</div>
+                <div class="pn-tl-name">FDR Gold Seizure</div>
+                <div class="pn-tl-stem"></div>
+                <div class="pn-tl-dot" data-evt="4" onclick="tlToggle(this)"></div>
+            </div>
+            <div class="pn-tl-node tl-below" style="margin-right:20px">
+                <div class="pn-tl-dot" data-evt="5" onclick="tlToggle(this)"></div>
+                <div class="pn-tl-stem"></div>
+                <div class="pn-tl-year">1944</div>
+                <div class="pn-tl-name">Bretton Woods Dollar Peg</div>
+            </div>
+            <div class="pn-tl-node tl-above" style="margin-right:20px">
+                <div class="pn-tl-year">1946</div>
+                <div class="pn-tl-name">Hungarian Hyperinflation</div>
+                <div class="pn-tl-stem"></div>
+                <div class="pn-tl-dot" data-evt="6" onclick="tlToggle(this)"></div>
+            </div>
+            <div class="pn-tl-node tl-below" style="margin-right:20px">
+                <div class="pn-tl-dot" data-evt="7" onclick="tlToggle(this)"></div>
+                <div class="pn-tl-stem"></div>
+                <div class="pn-tl-year">1971</div>
+                <div class="pn-tl-name">Nixon Shock</div>
+            </div>
+            <div class="pn-tl-node tl-above" style="margin-right:20px">
+                <div class="pn-tl-year">1980s</div>
+                <div class="pn-tl-name">S&amp;L Crisis</div>
+                <div class="pn-tl-stem"></div>
+                <div class="pn-tl-dot" data-evt="8" onclick="tlToggle(this)"></div>
+            </div>
+            <div class="pn-tl-node tl-below" style="margin-right:20px">
+                <div class="pn-tl-dot" data-evt="9" onclick="tlToggle(this)"></div>
+                <div class="pn-tl-stem"></div>
+                <div class="pn-tl-year">2001</div>
+                <div class="pn-tl-name">Argentina Corralito</div>
+            </div>
+            <div class="pn-tl-node tl-above" style="margin-right:20px">
+                <div class="pn-tl-year">2008</div>
+                <div class="pn-tl-name">Global Financial Crisis</div>
+                <div class="pn-tl-stem"></div>
+                <div class="pn-tl-dot" data-evt="10" onclick="tlToggle(this)"></div>
+            </div>
+            <div class="pn-tl-node tl-below" style="margin-right:20px">
+                <div class="pn-tl-dot" data-evt="11" onclick="tlToggle(this)"></div>
+                <div class="pn-tl-stem"></div>
+                <div class="pn-tl-year">2013</div>
+                <div class="pn-tl-name">Cyprus Bail-In</div>
+            </div>
+            <div class="pn-tl-node tl-above" style="margin-right:20px">
+                <div class="pn-tl-year">2016</div>
+                <div class="pn-tl-name">India Demonetization</div>
+                <div class="pn-tl-stem"></div>
+                <div class="pn-tl-dot" data-evt="12" onclick="tlToggle(this)"></div>
+            </div>
+            <div class="pn-tl-node tl-below" style="margin-right:20px">
+                <div class="pn-tl-dot" data-evt="13" onclick="tlToggle(this)"></div>
+                <div class="pn-tl-stem"></div>
+                <div class="pn-tl-year">2020</div>
+                <div class="pn-tl-name">COVID Money Printing</div>
+            </div>
+            <div class="pn-tl-node tl-above" style="margin-right:20px">
+                <div class="pn-tl-year">2022</div>
+                <div class="pn-tl-name">Russia SWIFT Exclusion</div>
+                <div class="pn-tl-stem"></div>
+                <div class="pn-tl-dot" data-evt="14" onclick="tlToggle(this)"></div>
+            </div>
+            <div class="pn-tl-node tl-below" style="margin-right:20px">
+                <div class="pn-tl-dot" data-evt="15" onclick="tlToggle(this)"></div>
+                <div class="pn-tl-stem"></div>
+                <div class="pn-tl-year">2022</div>
+                <div class="pn-tl-name">Canada Trucker Freeze</div>
+            </div>
+            <div class="pn-tl-node tl-above" style="margin-right:20px">
+                <div class="pn-tl-year">2023</div>
+                <div class="pn-tl-name">U.S. Banking Crisis</div>
+                <div class="pn-tl-stem"></div>
+                <div class="pn-tl-dot" data-evt="16" onclick="tlToggle(this)"></div>
+            </div>
+            <div class="pn-tl-node tl-below" style="margin-right:20px">
+                <div class="pn-tl-dot" data-evt="17" onclick="tlToggle(this)"></div>
+                <div class="pn-tl-stem"></div>
+                <div class="pn-tl-year">NOW</div>
+                <div class="pn-tl-name">CBDC Push</div>
+            </div>
+        </div>
+    </div>
+    <div class="pn-history-coda">
+        WHY HISTORY MATTERS — These are not conspiracy theories. These are documented events. Bitcoin was built to prevent them.
+    </div>
+</div>
+<div class="pn-tl-card" id="pn-tl-card">
+    <button class="pn-tl-card-close" onclick="tlClose()">&times;</button>
+    <div class="pn-tl-card-header" id="tlCardHeader"></div>
+    <div class="pn-tl-card-short" id="tlCardShort"></div>
+    <div class="pn-tl-card-detail" id="tlCardDetail"></div>
+    <div class="pn-tl-card-btc" id="tlCardBtc"></div>
+</div>
+<script>
+(function(){
+var TL_EVENTS=[
+{year:"60 AD",title:"Roman Coin Debasement",short:"Nero reduces silver content from 90% to near 0% over centuries. Denarius becomes copper-clad.",detail:"Roman emperors starting with Nero systematically reduced silver content in the denarius from ~90% to under 5% to fund wars and government spending. By the Crisis of the Third Century (235\u2013284 AD), 26 emperors ruled in 49 years as the currency collapsed and hyperinflation took hold. The pattern: spend beyond means, debase the money, watch civilization fracture.",btc:"\u26a1 BITCOIN PARALLEL: 21 million coins. No emperor can change that."},
+{year:"1544",title:"Henry VIII Great Debasement",short:"England\u2019s king secretly reduces gold/silver in coins to fund wars. Coins dubbed \u2018Old Coppernose.\u2019",detail:"King Henry VIII reduced gold content from 23 to 20 karat and silver content to just 25% (rest copper) to fund wars with France and Scotland and his lifestyle. Citizens noticed when the copper showed through the silver on the king\u2019s portrait \u2014 the nose turned copper first. Result: Severe inflation, erosion of trust, economic damage lasting decades until reversed by Elizabeth I in 1560.",btc:"\u26a1 BITCOIN PARALLEL: Cryptographically verified. No hidden copper."},
+{year:"1789",title:"French Assignat Hyperinflation",short:"Revolutionary France prints paper money backed by seized church land. Massive over-issue destroys savings.",detail:"The revolutionary government issued paper \u2018assignats\u2019 backed by confiscated church lands, then printed them without restraint to fund wars and deficits. Total issuance: 45 billion livres. Result: Hyperinflation wiped out the middle class, triggered food riots, and contributed to the Reign of Terror. The paper money became so worthless it was burned for heat.",btc:"\u26a1 BITCOIN PARALLEL: Cannot be printed. Supply is fixed at genesis."},
+{year:"1921",title:"Weimar Republic Hyperinflation",short:"Germany prints trillions of marks to pay WWI reparations. A loaf of bread costs 200 billion marks by 1923.",detail:"The German government printed money to pay WWI war reparations imposed by the Treaty of Versailles. By November 1923, a single loaf of bread cost 200 billion marks. Citizens carried cash in wheelbarrows. Middle-class savings were completely destroyed. The resulting economic chaos and resentment directly enabled the rise of extremism. The Reichsbank printed notes so fast new denominations were issued daily.",btc:"\u26a1 BITCOIN PARALLEL: No central bank. No war reparations. 21 million."},
+{year:"1933",title:"FDR Gold Seizure",short:"Executive Order 6102 forces citizens to surrender gold. Penalty: 10 years prison or $10,000 fine.",detail:"President Roosevelt signed Executive Order 6102 requiring all U.S. persons to deliver their gold coins, bullion, and certificates to Federal Reserve banks at $20.67/oz. Days later, the government revalued gold to $35/oz \u2014 an immediate 41% wealth transfer from citizens to the state. Noncompliance carried criminal penalties of up to 10 years imprisonment. This was not a purchase \u2014 it was confiscation.",btc:"\u26a1 BITCOIN PARALLEL: Stored in your head as 12 words. No EO can seize a seed phrase."},
+{year:"1944",title:"Bretton Woods Dollar Peg",short:"USD becomes global reserve currency backed by gold. Seeds Nixon Shock 27 years later.",detail:"44 nations signed the Bretton Woods Agreement making the USD the world reserve currency pegged at $35/oz gold. The U.S. promised to maintain convertibility. For 27 years, the system worked \u2014 until the U.S. printed more dollars than it had gold to back them, setting the stage for Nixon\u2019s 1971 unilateral break.",btc:"\u26a1 BITCOIN PARALLEL: No central peg. No promise of convertibility. It just works."},
+{year:"1946",title:"Hungarian Hyperinflation",short:"Worst hyperinflation in recorded history. Prices doubled every 15 hours. Currency abandoned entirely.",detail:"Post-WWII Hungary experienced the most extreme hyperinflation ever recorded. The Hungarian peng\u0151 lost all value \u2014 at peak, prices doubled every 15.6 hours. The government printed a 100 quintillion peng\u0151 note. Total currency abandoned. A new currency (forint) was introduced, but savings were destroyed absolutely. Workers were paid daily and ran to spend before prices doubled again.",btc:"\u26a1 BITCOIN PARALLEL: Cannot be inflated. Ever."},
+{year:"1971",title:"Nixon Shock",short:"Nixon ends gold convertibility \u2018temporarily.\u2019 54 years later, still temporary.",detail:"On August 15, 1971, President Nixon unilaterally terminated USD convertibility to gold, ending the Bretton Woods system. He called it \u2018temporary.\u2019 Every dollar since has been backed only by government debt. The result: USD has lost 85%+ of its purchasing power since 1971. The move enabled unlimited government spending backed by nothing but future tax obligations and the threat of military force.",btc:"\u26a1 BITCOIN PARALLEL: Born the day Satoshi embedded the bank bailout headline in the genesis block."},
+{year:"1980s",title:"U.S. Savings & Loan Crisis",short:"1,000+ S&Ls fail after deregulation. $160 billion taxpayer bailout. First major \u2018too big to fail.\u2019",detail:"Deregulation of the savings and loan industry combined with government-backed deposit insurance led to reckless lending and outright fraud at over 1,000 institutions. When they failed, taxpayers were forced to cover losses of $124\u2013160 billion. The S&L crisis established the template: privatize profits, socialize losses. Executives faced minimal consequences.",btc:"\u26a1 BITCOIN PARALLEL: No deposit insurance needed. Not your keys, not your coins \u2014 but if it is your keys, no bailout required."},
+{year:"2001",title:"Argentina Corralito",short:"Bank accounts frozen. USD deposits forcibly converted to devalued pesos. Riots in the streets.",detail:"After pegging the peso to the USD, Argentina\u2019s government froze all bank accounts (the \u2018corralito\u2019) limiting withdrawals to $250/week. When the peg broke, USD deposits were forcibly converted to pesos at a rate that immediately lost 70% of value \u2014 wiping out savings overnight. Multiple presidents resigned in weeks. Riots killed dozens. Argentina defaulted on $100 billion in debt.",btc:"\u26a1 BITCOIN PARALLEL: Your wallet. Your keys. No bank holiday can freeze a UTXO."},
+{year:"2008",title:"Global Financial Crisis Bailouts",short:"TARP: $700B. Total Fed backstop: $29 trillion. Banks rescued. Homeowners foreclosed.",detail:"The U.S. government passed TARP ($700B+) and the Federal Reserve provided up to $29 trillion in emergency backstops to rescue banks, AIG, Fannie Mae, Freddie Mac, and the auto industry after the subprime mortgage collapse. While institutions deemed \u2018too big to fail\u2019 were rescued, 10 million Americans lost their homes to foreclosure. The genesis block of Bitcoin was mined January 3, 2009 \u2014 with a newspaper headline about bank bailouts embedded as a timestamp.",btc:"\u26a1 BITCOIN PARALLEL: The genesis block timestamp: \u2018Chancellor on brink of second bailout for banks.\u2019 Satoshi saw this coming."},
+{year:"2013",title:"Cyprus Bail-In",short:"EU forces haircut of 47.5% on deposits over \u20ac100,000. First direct bank account confiscation in modern Europe.",detail:"The European Union forced Cyprus to impose a \u2018bail-in\u2019 as a condition of a \u20ac10B rescue \u2014 directly seizing up to 47.5% of bank deposits over \u20ac100,000. This was the first time in modern history that EU governments explicitly took depositor money to rescue a bank. It established the legal template that deposits are not cash \u2014 they are unsecured loans to the bank.",btc:"\u26a1 BITCOIN PARALLEL: People who held BTC were not subject to the bail-in."},
+{year:"2016",title:"India Demonetization",short:"86% of all currency invalidated overnight. Chaos, queues, economic disruption. Affected 1.3 billion people.",detail:"Indian Prime Minister Modi announced with 4 hours notice that \u20b9500 and \u20b91,000 notes \u2014 86% of all currency in circulation \u2014 were immediately invalid. Citizens had weeks to exchange limited amounts. Result: Cash chaos, severe disruption to the informal economy (which employs 90% of Indians), GDP growth slowed, and the stated goal of eliminating \u2018black money\u2019 largely failed. The demonetization affected 1.3 billion people with near-zero time to prepare.",btc:"\u26a1 BITCOIN PARALLEL: A Bitcoin private key cannot be demonetized by government decree."},
+{year:"2020",title:"COVID Money Printing",short:"$5\u20136 trillion U.S. stimulus + Fed balance sheet to $9T. Highest inflation in 40 years follows.",detail:"The U.S. government passed ~$5\u20136 trillion in fiscal stimulus packages (CARES Act, American Rescue Plan, etc.) while the Federal Reserve doubled its balance sheet from $4T to $9T through quantitative easing. The result: 9.1% inflation in June 2022 \u2014 the highest in 40 years. Purchasing power of savings eroded. Asset owners saw portfolios surge while wage earners fell behind. The Cantillon effect: those closest to the money printer benefit first.",btc:"\u26a1 BITCOIN PARALLEL: Bitcoin supply did not change. 21 million. The halving in May 2020 reduced new issuance. Bitcoiners called it."},
+{year:"2022",title:"Russia SWIFT Exclusion",short:"$300B in sovereign reserves frozen. Proof that nation-state assets are weapons.",detail:"Following Russia\u2019s invasion of Ukraine, Western nations froze approximately $300 billion in Russian central bank reserves held in Western financial institutions. This demonstrated that sovereign wealth \u2014 money a country legally owns \u2014 can be weaponized by adversaries with institutional access. No court order, no due process. Every central bank in the world took note.",btc:"\u26a1 BITCOIN PARALLEL: Censorship-resistant by design. No counterparty holds your sats."},
+{year:"2022",title:"Canada Trucker Freeze",short:"Bank accounts frozen without court order. Protesters financially silenced in 48 hours.",detail:"The Canadian government invoked the Emergencies Act to freeze bank accounts of Freedom Convoy protesters and donors without court orders. Financial institutions were directed to freeze accounts based on government lists. Accounts were blocked within 48 hours of the declaration. A peaceful protest was financially neutralized. The act was later found to have been applied unlawfully by a Federal Court, but the damage was done.",btc:"\u26a1 BITCOIN PARALLEL: Bitcoin transactions cannot be stopped. A node in your home means no one can freeze your economic activity."},
+{year:"2023",title:"U.S. Banking Crisis",short:"SVB, Signature, Silvergate collapse. Crypto-friendly banks systematically shut down \u2014 Operation Chokepoint 2.0.",detail:"Silicon Valley Bank ($212B), Signature Bank ($110B), and Silvergate Bank collapsed in rapid succession. SVB\u2019s failure was partly triggered by the Fed\u2019s rate hiking cycle destroying its bond portfolio. Signature and Silvergate \u2014 both crypto-friendly banks \u2014 were also shut down by regulators. Critics and a Congressional investigation documented \u2018Operation Chokepoint 2.0\u2019: a coordinated effort to deny banking services to crypto businesses.",btc:"\u26a1 BITCOIN PARALLEL: A bank that cannot be closed. Runs 24/7/365. No bank holiday."},
+{year:"NOW",title:"CBDC Push",short:"130+ countries developing programmable digital currencies. Expiry dates. Spending restrictions. Surveillance.",detail:"As of 2026, 130+ countries (representing 98% of global GDP) are developing or piloting Central Bank Digital Currencies. Unlike cash, CBDCs are programmable: governments can set expiry dates (spend it or lose it), restrict what categories of goods can be purchased, tie spending to social credit scores, and surveil every transaction in real time. China\u2019s digital yuan has already been deployed with regional spending restrictions.",btc:"\u26a1 BITCOIN PARALLEL: Bitcoin is the opt-out. Permissionless. Unseizable. 21 million. Forever."}
+];
+var openDot=null,card=document.getElementById('pn-tl-card');
+function tlToggle(dot){
+    var idx=parseInt(dot.dataset.evt),e=TL_EVENTS[idx];
+    if(openDot===dot){tlClose();return;}
+    if(openDot)openDot.classList.remove('active');
+    dot.classList.add('active');
+    openDot=dot;
+    document.getElementById('tlCardHeader').textContent=e.year+' \u2014 '+e.title;
+    document.getElementById('tlCardShort').textContent=e.short;
+    document.getElementById('tlCardDetail').textContent=e.detail;
+    document.getElementById('tlCardBtc').textContent=e.btc;
+    /* Position card near the dot */
+    var r=dot.getBoundingClientRect(),cw=340;
+    card.style.visibility='hidden';card.style.display='block';
+    var ch=card.offsetHeight||300;
+    card.style.visibility='';card.style.display='';
+    var left=r.left+r.width/2-cw/2;
+    var top=r.top+window.scrollY-ch-16;
+    if(dot.closest('.tl-below'))top=r.bottom+window.scrollY+12;
+    if(left<8)left=8;
+    if(left+cw>window.innerWidth-8)left=window.innerWidth-cw-8;
+    if(top<8)top=r.bottom+window.scrollY+12;
+    card.style.left=left+'px';card.style.top=top+'px';
+    card.classList.add('active');
+}
+function tlClose(){
+    card.classList.remove('active');
+    if(openDot){openDot.classList.remove('active');openDot=null;}
+}
+window.tlToggle=tlToggle;window.tlClose=tlClose;
+/* Close on click outside */
+document.addEventListener('click',function(ev){
+    if(!ev.target.closest('.pn-tl-dot')&&!ev.target.closest('.pn-tl-card'))tlClose();
+});
+/* Close on scroll */
+var scr=document.querySelector('.pn-timeline-scroll');
+if(scr)scr.addEventListener('scroll',tlClose);
+})();
+</script>
+<div class="pn-disclaimer">
+    All data sourced from public filings (STOCK Act, SEC EDGAR), public blockchain explorers (mempool.space), and open APIs.
+    Correlation shown for independent research purposes only. Protocol Pulse does not make accusations of insider trading.
+    "FLAGGED" items are statistical patterns, not verified misconduct. Always consult original sources.
+    <strong>This is not financial, investment, or legal advice.</strong> Nothing on this dashboard constitutes a recommendation to buy, sell, or hold any asset.
+    All information is provided for educational and research purposes only.
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+(function() {
+    // ── UTC Clock ──
+    function updateClock() {
+        var now = new Date();
+        var h = String(now.getUTCHours()).padStart(2, '0');
+        var m = String(now.getUTCMinutes()).padStart(2, '0');
+        var s = String(now.getUTCSeconds()).padStart(2, '0');
+        var el = document.getElementById('pnClock');
+        if (el) el.textContent = h + ':' + m + ':' + s + ' UTC';
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+    // ── Whale Tracker: fetch from /api/orb (works for all users) ──
+    (function() {
+        var el = document.getElementById('pnWhales');
+        if (!el) return;
+        function loadWhales() {
+            fetch('/api/orb')
+                .then(function(r) { return r.json(); })
+                .then(function(d) {
+                    var raw = d.raw || {};
+                    var whales = raw.whale_alerts_list || [];
+                    if (!whales.length) {
+                        el.innerHTML = '<div class="pn-empty">No whale activity detected</div>';
+                        return;
+                    }
+                    var html = '';
+                    whales.slice(0, 5).forEach(function(w) {
+                        var tierCol = w.tier === 'CRITICAL' ? '#F8665E' : (w.tier === 'WARNING' ? '#F7931A' : '#8A9A91');
+                        var isInflow = (w.message || '').toLowerCase().indexOf('inflow') >= 0;
+                        var flowClass = isInflow ? 'inflow' : 'outflow';
+                        html += '<div class="pn-whale-item ' + flowClass + '">';
+                        html += '<div class="pn-whale-row">';
+                        html += '<div class="pn-whale-entity" style="color:' + tierCol + ';font-weight:700;font-size:9px;letter-spacing:1px;">' + (w.tier || 'NOTE') + '</div>';
+                        html += '</div>';
+                        html += '<div style="font-size:12px;color:#A4B8AD;padding:4px 0;">' + (w.message || '') + '</div>';
+                        html += '<div class="pn-whale-meta"><span style="color:#8A9A91;font-size:10px;">Score: ' + (w.score || 0) + '</span></div>';
+                        html += '</div>';
+                    });
+                    el.innerHTML = html;
+                    var c = document.getElementById('pnStatWhales');
+                    if (c) c.textContent = whales.length;
+                })
+                .catch(function() {});
+        }
+        loadWhales();
+        var _whaleInterval = setInterval(loadWhales, 60000);
+        window.addEventListener('beforeunload', function(){ clearInterval(_whaleInterval); });
+    })();
+    // ── Political Donation Pulse (rebuilt) ──
+    (function() {
+        fetch('/api/donations/pulse')
+            .then(function(r) { return r.json(); })
+            .then(function(d) {
+                var el = document.getElementById('pnDonations');
+                if (!el) return;
+                var score    = d.score || 0;
+                var label    = d.label || 'LOW';
+                var spend    = d.fairshake_spend || 0;
+                var nComm    = d.crypto_committees || 0;
+                var nStates  = d.states_active || 0;
+                var exps     = d.fairshake_expenditures || [];
+                var topDons  = d.top_donations || [];
+                var scoreCol = score > 70 ? '#F7931A' : score > 40 ? '#F7931A' : '#8A9A91';
+                var spendFmt = spend >= 1e6 ? '$' + (spend/1e6).toFixed(1) + 'M'
+                             : spend >= 1e3 ? '$' + (spend/1e3).toFixed(0) + 'K' : '$0';
+                var html = '<div style="display:flex;gap:12px;margin-bottom:10px;align-items:flex-start;">';
+                // Pulse score
+                html += '<div style="text-align:center;min-width:64px;">'
+                      + '<div style="font-family:var(--mono);font-size:28px;font-weight:900;color:' + scoreCol + ';">' + score + '</div>'
+                      + '<div style="font-size:7px;letter-spacing:.1em;color:#8A9A91;margin-top:2px;">PULSE SCORE</div>'
+                      + '</div>';
+                // Stats
+                html += '<div style="display:flex;flex-direction:column;gap:6px;flex:1;">';
+                html += '<div style="display:flex;gap:16px;">';
+                html += '<div style="text-align:center;">'
+                      + '<div style="font-family:var(--mono);font-size:16px;font-weight:700;color:#F7931A;">' + spendFmt + '</div>'
+                      + '<div style="font-size:7px;letter-spacing:.08em;color:#8A9A91;">FAIRSHAKE SPEND</div>'
+                      + '</div>';
+                html += '<div style="text-align:center;">'
+                      + '<div style="font-family:var(--mono);font-size:16px;font-weight:700;color:#A4B8AD;">' + nComm + '</div>'
+                      + '<div style="font-size:7px;letter-spacing:.08em;color:#8A9A91;">CRYPTO PACs</div>'
+                      + '</div>';
+                html += '<div style="text-align:center;">'
+                      + '<div style="font-family:var(--mono);font-size:16px;font-weight:700;color:#A4B8AD;">' + nStates + '</div>'
+                      + '<div style="font-size:7px;letter-spacing:.08em;color:#8A9A91;">STATES ACTIVE</div>'
+                      + '</div>';
+                html += '</div>'; // stats row
+                html += '</div></div>'; // right col + header
+                // Fairshake expenditures
+                if (exps.length) {
+                    html += '<div style="font-size:7px;letter-spacing:.1em;color:#8A9A91;margin-bottom:4px;">FAIRSHAKE PAC — INDEPENDENT EXPENDITURES</div>';
+                    exps.slice(0,4).forEach(function(e) {
+                        var amtFmt = e.amount >= 1e6 ? '$'+(e.amount/1e6).toFixed(1)+'M'
+                                   : e.amount >= 1e3 ? '$'+(e.amount/1e3).toFixed(0)+'K'
+                                   : '$'+e.amount;
+                        var suppCol = e.support === 'S' ? '#67D8A0' : '#F8665E';
+                        var suppTxt = e.support === 'S' ? 'SUPPORT' : 'OPPOSE';
+                        html += '<div style="display:flex;justify-content:space-between;align-items:center;padding:4px 0;border-bottom:1px solid #343A36;">'
+                              + '<div>'
+                              + '<span style="font-family:var(--mono);font-size:9px;color:#F6F3EB;">' + (e.candidate||'?').substring(0,28) + '</span>'
+                              + '<span style="font-size:7px;color:' + suppCol + ';margin-left:6px;border:1px solid '+suppCol+';padding:1px 4px;border-radius:2px;">' + suppTxt + '</span>'
+                              + '</div>'
+                              + '<span style="font-family:var(--mono);font-size:10px;font-weight:700;color:#F7931A;">' + amtFmt + '</span>'
+                              + '</div>';
+                    });
+                }
+                // Top donations
+                if (topDons.length) {
+                    html += '<div style="font-size:7px;letter-spacing:.1em;color:#8A9A91;margin:8px 0 4px;">TOP INDIVIDUAL DONATIONS TO CRYPTO PACs</div>';
+                    topDons.slice(0,4).forEach(function(d2) {
+                        var amtFmt = d2.amount >= 1e6 ? '$'+(d2.amount/1e6).toFixed(1)+'M'
+                                   : d2.amount >= 1e3 ? '$'+(d2.amount/1e3).toFixed(0)+'K'
+                                   : '$'+d2.amount;
+                        var loc = d2.city ? d2.city + ', ' + d2.state : d2.state || '';
+                        html += '<div style="display:flex;justify-content:space-between;align-items:center;padding:4px 0;border-bottom:1px solid #343A36;">'
+                              + '<div>'
+                              + '<div style="font-family:var(--mono);font-size:9px;color:#F6F3EB;">' + (d2.donor||'Anonymous').substring(0,26) + '</div>'
+                              + '<div style="font-size:7px;color:#8A9A91;">' + loc + (d2.employer ? ' · ' + d2.employer.substring(0,20) : '') + '</div>'
+                              + '</div>'
+                              + '<span style="font-family:var(--mono);font-size:10px;font-weight:700;color:#F7931A;">' + amtFmt + '</span>'
+                              + '</div>';
+                    });
+                }
+                if (!exps.length && !topDons.length) {
+                    html += '<div style="color:#8A9A91;font-size:9px;font-family:var(--mono);margin-top:8px;">'
+                          + (d.key_type === 'demo' ? 'Add OPENFEC_API_KEY to .env for live data' : 'No recent expenditure data')
+                          + '</div>';
+                }
+                html += '<div style="font-size:7px;color:#8A9A91;margin-top:8px;font-family:var(--mono);">Source: OpenFEC Public API · FEC.gov</div>';
+                el.innerHTML = html;
+            })
+            .catch(function(err) {
+                var el = document.getElementById('pnDonations');
+                if (el) el.innerHTML = '<div style="color:#8A9A91;font-size:9px;font-family:var(--mono);">Donation data unavailable</div>';
+            });
+    })();
+    {% if not demo_mode %}
+    // ── Make the Bitcoin Case (typewriter 18ms/char, gold cursor) ──
+    var _btcCaseCooldown = false;
+    window.makeBitcoinCase = function(btn, eventSummary) {
+        var idx = btn.getAttribute('data-idx');
+        var outputEl = document.getElementById('btcCase' + idx);
+        if (!outputEl) return;
+        // Rate limit: 5s cooldown between requests
+        if (_btcCaseCooldown) return;
+        _btcCaseCooldown = true;
+        setTimeout(function(){ _btcCaseCooldown = false; }, 5000);
+        btn.disabled = true;
+        btn.textContent = 'GENERATING...';
+        outputEl.innerHTML = '';
+        outputEl.classList.add('visible');
+        fetch('/api/panopticon/make-bitcoin-case', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({event_summary: eventSummary})
+        })
+        .then(function(r) { return r.json(); })
+        .then(function(data) {
+            if (data.error) {
+                outputEl.innerHTML = '<span style="color:#F8665E">' + data.error + '</span>';
+                btn.disabled = false;
+                btn.innerHTML = '&#x20BF; Make the Bitcoin Case';
+                return;
+            }
+            var text = data.case_text || '';
+            var model = data.model || '';
+            outputEl.innerHTML = '<div class="pn-btc-case-label">THE BITCOIN CASE</div><span id="typewriter' + idx + '"></span><span class="pn-typewriter-cursor"></span>';
+            var twEl = document.getElementById('typewriter' + idx);
+            var i = 0;
+            function typeChar() {
+                if (i < text.length) {
+                    twEl.textContent += text.charAt(i);
+                    i++;
+                    setTimeout(typeChar, 18 + Math.random() * 12);
+                } else {
+                    var cursor = outputEl.querySelector('.pn-typewriter-cursor');
+                    if (cursor) cursor.remove();
+                    outputEl.innerHTML += '<div class="pn-btc-case-model">Model: ' + model + '</div>';
+                    btn.disabled = false;
+                    btn.innerHTML = '&#x20BF; Regenerate Case';
+                }
+            }
+            typeChar();
+        })
+        .catch(function() {
+            outputEl.innerHTML = '<span style="color:#F8665E">Failed to generate. Try again.</span>';
+            btn.disabled = false;
+            btn.innerHTML = '&#x20BF; Make the Bitcoin Case';
+        });
+    };
+    // ── Auto-refresh every 5 minutes ──
+    function refreshData() {
+        fetch('/api/panopticon/whale-alerts')
+            .then(function(r) { return r.json(); })
+            .then(function(data) {
+                if (data.alerts && data.alerts.length > 0) {
+                    var c = document.getElementById('pnStatWhales');
+                    if (c) c.textContent = data.alerts.length;
+                }
+            })
+            .catch(function() {});
+        fetch('/api/panopticon/geopolitical')
+            .then(function(r) { return r.json(); })
+            .then(function(data) {
+                if (data.geopolitical) {
+                    var c = document.getElementById('pnStatGeo');
+                    if (c) c.textContent = data.geopolitical.length;
+                }
+            })
+            .catch(function() {});
+    }
+    var _refreshDataInterval = setInterval(refreshData, 300000);
+    window.addEventListener('beforeunload', function(){ clearInterval(_refreshDataInterval); });
+    {% endif %}
+})();
+/* ═══ CONGRESSIONAL TRADING ═══ */
+(function(){
+  // Helper: reuse liveData cache from SS2 fetchAll() if available, else fetch once
+  var liveData = window._pnLiveData || {};
+  function getCachedOrFetch(key, url) {
+    if (liveData[key]) return Promise.resolve(liveData[key]);
+    return (window.fetchWithTimeout || function(u){ return fetch(u).then(function(r){return r.json();}); })(url, 10000)
+      .then(function(d){ if(d) liveData[key] = d; return d || {}; });
+  }
+  // Recent trades (deduped — uses liveData.trades from SS2 fetchAll)
+  getCachedOrFetch('trades', '/api/congress/trades').then(function(d){
+    var el = document.getElementById('pnCongress');
+    if (!el) return;
+    var trades = d.trades || [];
+    if (!trades.length) { el.innerHTML = '<div style="color:#8A9A91;font-size:10px;">No trades available</div>'; return; }
+    var html = '';
+    trades.slice(0, 8).forEach(function(t) {
+      var isBuy = (t.transaction || '').toLowerCase().indexOf('purchase') >= 0;
+      var partyCol = t.party === 'D' ? '#A4B8AD' : t.party === 'R' ? '#F8665E' : '#A4B8AD';
+      html += '<div style="display:flex;align-items:center;gap:6px;padding:5px 0;border-bottom:1px solid #343A36;font-family:var(--mono);font-size:9px;">';
+      html += '<span style="color:' + partyCol + ';font-weight:700;min-width:14px;">' + (t.party || '?') + '</span>';
+      html += '<span style="color:#A4B8AD;min-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + (t.member || 'Unknown') + '</span>';
+      html += '<span style="color:' + (isBuy ? '#67D8A0' : '#F8665E') + ';font-weight:600;min-width:45px;">' + (isBuy ? 'BUY' : 'SELL') + '</span>';
+      html += '<span style="color:#F7931A;font-weight:700;min-width:40px;">' + (t.ticker || '???') + '</span>';
+      html += '<span style="color:#8A9A91;margin-left:auto;">' + (t.amount || '') + '</span>';
+      html += '</div>';
+    });
+    if (d.trades && d.trades[0] && d.trades[0].source === 'fallback') {
+      html += '<div style="font-size:7px;color:#8A9A91;margin-top:8px;">Source: Public STOCK Act filings (add QUIVER_API_KEY for live data)</div>';
+    }
+    el.innerHTML = html;
+  }).catch(function(e){ console.warn('Congress trades:', e); });
+  // Party breakdown (deduped — reuses liveData.trades)
+  getCachedOrFetch('trades', '/api/congress/trades').then(function(d){
+    var el = document.getElementById('pnPartyBreakdown');
+    if (!el) return;
+    var pb = d.party_breakdown || {};
+    var html = '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">';
+    [{k:'D',label:'DEMOCRAT',col:'#A4B8AD'},{k:'R',label:'REPUBLICAN',col:'#F8665E'},{k:'I',label:'INDEPENDENT',col:'#A4B8AD'}].forEach(function(p){
+      var data = pb[p.k] || {buys:0,sells:0,total:0};
+      html += '<div style="text-align:center;padding:8px;background:#1E2621;border:1px solid #343A36;border-radius:4px;">';
+      html += '<div style="font-size:7px;font-weight:700;letter-spacing:0.12em;color:' + p.col + ';">' + p.label + '</div>';
+      html += '<div style="font-size:18px;font-weight:900;color:#F6F3EB;margin-top:4px;">' + data.total + '</div>';
+      html += '<div style="font-size:8px;color:#8A9A91;margin-top:2px;">' + data.buys + ' BUY / ' + data.sells + ' SELL</div>';
+      html += '</div>';
+    });
+    html += '</div>';
+    el.innerHTML = html;
+  }).catch(function(){});
+  // IHX Score (deduped — reuses liveData.ihx)
+  getCachedOrFetch('ihx', '/api/congress/ihx').then(function(d){
+    var el = document.getElementById('pnIHX');
+    if (!el) return;
+    var s = d.score || 50;
+    var col = s > 65 ? '#67D8A0' : s < 35 ? '#F8665E' : '#F7931A';
+    var signal = (d.signal || 'neutral').toUpperCase();
+    el.innerHTML = '<div style="display:flex;align-items:center;gap:12px;">'
+      + '<div style="font-size:28px;font-weight:900;color:' + col + ';">' + s + '</div>'
+      + '<div><div style="font-size:10px;font-weight:700;color:' + col + ';">' + signal + '</div>'
+      + '<div style="font-size:8px;color:#8A9A91;margin-top:2px;">' + (d.interpretation || '') + '</div></div></div>'
+      + '<div style="height:3px;background:#1E2621;border-radius:2px;margin-top:8px;"><div style="height:100%;width:' + s + '%;background:' + col + ';border-radius:2px;"></div></div>'
+      + '<div style="font-size:7px;color:#8A9A91;margin-top:6px;">' + (d.trade_count || 0) + ' trades analyzed • ' + (d.crypto_trades || 0) + ' crypto-adjacent</div>';
+  }).catch(function(){});
+  // ── Institutional Accumulation (SEC EDGAR 13F) ─────────────────
+  getCachedOrFetch('inst', '/api/panopticon/institutional').then(function(d){
+    var el13f = document.getElementById('pnInstitutional');
+    var elBanner = document.getElementById('pnCoalitionBanner');
+    var elNote = document.getElementById('pnCoalitionNote');
+    if (!el13f) return;
+    // Coalition banner
+    if (d.coalition_summary && d.coalition_summary.detected && elBanner) {
+      var months = d.coalition_summary.active_months || {};
+      var monthKeys = Object.keys(months);
+      var bestMonth = monthKeys.length ? months[monthKeys[0]] : null;
+      if (bestMonth) {
+        elNote.textContent = bestMonth.note || (bestMonth.filers + ' institutions in coordinated accumulation window');
+        elBanner.style.display = 'block';
+      }
+    }
+    var filers = d.institutional_13f || [];
+    if (!filers.length) { el13f.innerHTML = '<div style="color:#8A9A91;font-size:10px;font-family:var(--mono);">No 13F data in current window</div>'; return; }
+    var html = '<div style="display:flex;flex-direction:column;gap:6px;">';
+    filers.slice(0,8).forEach(function(f){
+      var score = f.coalition_score || 0;
+      var scoreCol = score >= 80 ? '#F8665E' : score >= 50 ? '#F7931A' : '#A4B8AD';
+      var tag = f.coalition_detected ? '<span style="background:rgba(247,147,26,.14);color:#F7931A;font-size:7px;padding:2px 6px;border-radius:3px;letter-spacing:.08em;margin-left:6px;">COALITION</span>' : '';
+      html += '<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #343A36;">'
+        + '<div><div style="font-family:var(--mono);font-size:10px;color:#F6F3EB;">' + f.entity + tag + '</div>'
+        + '<div style="font-size:8px;color:#8A9A91;margin-top:2px;">' + f.institution_type + ' · ' + (f.filing_date || '') + ' · 13F-HR</div></div>'
+        + '<div style="font-size:9px;color:#67D8A0;font-family:var(--mono);">BTC ETF ↑</div>'
+        + '</div>';
+    });
+    html += '</div><div style="font-size:7px;color:#8A9A91;margin-top:8px;font-family:var(--mono);">Source: SEC EDGAR 13F · ' + (d.total_institutional_filers || 0) + ' filers</div>';
+    el13f.innerHTML = html;
+  }).catch(function(){ });
+  // ── Private Equity Datastream (Form D + Coalition) ────────────
+  getCachedOrFetch('pe', '/api/panopticon/pe-datastream').then(function(d){
+    var elPE = document.getElementById('pnPEDatastream');
+    if (!elPE) return;
+    var rounds = d.pe_rounds || [];
+    if (!rounds.length) { elPE.innerHTML = '<div style="color:#8A9A91;font-size:10px;font-family:var(--mono);">No PE rounds in current window</div>'; return; }
+    var html = '';
+    if (d.coalition_active) {
+      html += '<div style="background:rgba(247,147,26,.08);border-left:3px solid #F7931A;padding:8px 12px;margin-bottom:10px;border-radius:0 4px 4px 0;">'
+        + '<div style="font-family:var(--mono);font-size:8px;letter-spacing:.15em;color:#F7931A;font-weight:700;">COALITION EFFECT ACTIVE</div>'
+        + '<div style="font-size:10px;color:#A4B8AD;margin-top:4px;">' + (d.insight || '') + '</div>'
+        + '</div>';
+    }
+    html += '<div style="display:flex;flex-direction:column;gap:6px;">';
+    rounds.slice(0,8).forEach(function(r){
+      html += '<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #343A36;">'
+        + '<div><div style="font-family:var(--mono);font-size:10px;color:#F6F3EB;">' + r.entity + '</div>'
+        + '<div style="font-size:8px;color:#8A9A91;margin-top:2px;">' + (r.filing_date || '') + ' · Form D · Digital Assets</div></div>'
+        + '<div style="font-size:9px;color:#F7931A;font-family:var(--mono);">RAISE ↑</div>'
+        + '</div>';
+    });
+    html += '</div><div style="font-size:7px;color:#8A9A91;margin-top:8px;font-family:var(--mono);">Source: SEC EDGAR Form D · ' + (d.pe_count || 0) + ' rounds</div>';
+    elPE.innerHTML = html;
+  }).catch(function(){ });
+  // ── Bitcoin Bill Gap Tracker ──────────────────────────────────────────────
+  (function loadBillTracker() {
+    var el = document.getElementById('pnBillTracker');
+    if (!el) return;
+    fetch('/api/panopticon/bills')
+      .then(function(r) { return r.json(); })
+      .then(function(data) {
+        var bills = (data.bills || []).slice(0, 12);
+        if (!bills.length) {
+          el.innerHTML = '<div style="color:#8A9A91;font-size:10px;">No active Bitcoin legislation found</div>';
+          return;
+        }
+        var html = '<div style="display:flex;flex-direction:column;gap:10px;">';
+        bills.forEach(function(b) {
+          var gap = b.gap_score !== null ? b.gap_score : null;
+          var gapCol = gap === null ? '#A4B8AD' : gap >= 40 ? '#F8665E' : gap >= 20 ? '#F7931A' : '#67D8A0';
+          var gapLabel = b.gap_label || 'PENDING';
+          var congPct = b.congress_pct || 0;
+          var pubPct  = b.public_pct  || 50;
+          var hasCongVote = b.vote_tally && b.vote_tally.total > 0;
+          var btcCol = b.btc_signal === 'bullish' ? '#67D8A0' : b.btc_signal === 'bearish' ? '#F8665E' : '#A4B8AD';
+          var cats = (b.categories || []).join(', ').replace(/_/g,' ');
+          html += '<div style="background:#1E2621;border:1px solid #343A36;border-radius:6px;padding:10px 12px;">';
+          // Header row
+          html += '<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px;">'
+            + '<div>'
+            + '<div style="font-family:var(--mono);font-size:10px;font-weight:700;color:#F6F3EB;">'
+            + b.bill_number + ' — ' + (b.short_title || '').substring(0,40) + '</div>'
+            + '<div style="font-size:7px;color:#8A9A91;margin-top:2px;text-transform:uppercase;letter-spacing:.06em;">'
+            + cats.substring(0,35) + '</div>'
+            + '</div>'
+            + '<div style="text-align:right;flex-shrink:0;margin-left:8px;">'
+            + (gap !== null ? '<div style="font-family:var(--mono);font-size:14px;font-weight:900;color:' + gapCol + ';">' + gap + '%</div>'
+                           : '<div style="font-size:8px;color:#A4B8AD;font-family:var(--mono);">PENDING</div>')
+            + '<div style="font-size:6px;letter-spacing:.1em;color:' + gapCol + ';font-weight:700;">GAP</div>'
+            + '</div>'
+            + '</div>';
+          // Progress bars
+          html += '<div style="display:flex;flex-direction:column;gap:5px;margin-bottom:6px;">';
+          // Public bar
+          html += '<div style="display:flex;align-items:center;gap:6px;">'
+            + '<div style="font-size:7px;color:#8A9A91;width:50px;flex-shrink:0;font-family:var(--mono);">PUBLIC</div>'
+            + '<div style="flex:1;height:14px;background:#1E2621;border-radius:3px;overflow:hidden;position:relative;">'
+            + '<div style="height:100%;width:' + pubPct + '%;background:linear-gradient(90deg,#67D8A0,#67D8A0);border-radius:3px;transition:width .8s ease;"></div>'
+            + '</div>'
+            + '<div style="font-family:var(--mono);font-size:9px;font-weight:700;color:#67D8A0;width:30px;text-align:right;">' + pubPct + '%</div>'
+            + '</div>';
+          // Congress bar
+          if (hasCongVote) {
+            var congBarColor = congPct >= 67 ? '#67D8A0' : congPct >= 50 ? '#F7931A' : '#F8665E';
+            var nayPct = 100 - congPct;
+            html += '<div style="display:flex;align-items:center;gap:6px;">'
+              + '<div style="font-size:7px;color:#8A9A91;width:50px;flex-shrink:0;font-family:var(--mono);">CONGRESS</div>'
+              + '<div style="flex:1;height:14px;background:#1E2621;border-radius:3px;overflow:hidden;display:flex;">'
+              + '<div style="height:100%;width:' + congPct + '%;background:' + congBarColor + ';transition:width .8s ease;"></div>'
+              + '<div style="height:100%;width:' + nayPct + '%;background:#F8665E;opacity:0.5;"></div>'
+              + '</div>'
+              + '<div style="font-family:var(--mono);font-size:9px;font-weight:700;color:' + congBarColor + ';width:30px;text-align:right;">' + congPct + '%</div>'
+              + '</div>';
+          } else {
+            html += '<div style="display:flex;align-items:center;gap:6px;">'
+              + '<div style="font-size:7px;color:#8A9A91;width:50px;font-family:var(--mono);">CONGRESS</div>'
+              + '<div style="flex:1;height:14px;background:#1E2621;border-radius:3px;display:flex;align-items:center;padding-left:8px;">'
+              + '<span style="font-size:7px;color:#8A9A91;font-family:var(--mono);">NO VOTE YET</span>'
+              + '</div></div>';
+          }
+          html += '</div>'; // end bars
+          // Footer: status + vote buttons
+          html += '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px;">'
+            + '<div>'
+            + '<span style="font-size:7px;color:#8A9A91;">' + (b.status||'') + '</span>'
+            + (b.sponsor ? '<span style="font-size:7px;color:#8A9A91;margin-left:8px;">Sponsor: ' + b.sponsor.substring(0,20) + '</span>' : '')
+            + '</div>'
+            + '<div style="display:flex;gap:4px;align-items:center;">'
+            + '<span style="font-size:7px;color:#8A9A91;font-family:var(--mono);">SHOULD PASS?</span>'
+            + '<button onclick="castBillVote(' + b.bill_id + ',\'' + b.bill_number + '\',\'yes\')" '
+            +   'style="background:rgba(103,216,160,.14);border:1px solid rgba(103,216,160,.5);color:#67D8A0;padding:2px 8px;border-radius:3px;font-size:8px;font-family:var(--mono);cursor:pointer;letter-spacing:.08em;">YES</button>'
+            + '<button onclick="castBillVote(' + b.bill_id + ',\'' + b.bill_number + '\',\'no\')" '
+            +   'style="background:rgba(248,102,94,.14);border:1px solid rgba(248,102,94,.5);color:#F8665E;padding:2px 8px;border-radius:3px;font-size:8px;font-family:var(--mono);cursor:pointer;letter-spacing:.08em;">NO</button>'
+            + '</div>'
+            + '</div>';
+          html += '</div>'; // end card
+        });
+        html += '</div>';
+        html += '<div style="font-size:7px;color:#8A9A91;margin-top:8px;font-family:var(--mono);">'
+          + 'Source: LegiScan API (CC BY 4.0) · ' + data.total_bills + ' bills tracked'
+          + '</div>';
+        el.innerHTML = html;
+      })
+      .catch(function(e) {
+        if (el) el.innerHTML = '<div style="color:#8A9A91;font-size:9px;">Bill tracker unavailable</div>';
+      });
+  })();
+  function castBillVote(billId, billNumber, vote) {
+    // Frontend validation — backend must also validate (secondary defense only)
+    if (typeof billId !== 'number' || !Number.isFinite(billId)) return;
+    if (typeof billNumber !== 'string' || !/^[A-Za-z0-9.\- ]+$/.test(billNumber)) return;
+    if (vote !== 'yes' && vote !== 'no') return;
+    fetch('/api/panopticon/bills/vote', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({bill_id: billId, bill_number: billNumber, vote: vote})
+    })
+    .then(function(r) { return r.json(); })
+    .then(function(d) {
+      if (d.success) {
+        // Flash the bill card
+        var cards = document.querySelectorAll('#pnBillTracker > div > div');
+        // Reload the tracker to show updated votes
+        setTimeout(function() {
+          document.getElementById('pnBillTracker').innerHTML =
+            '<div style="color:#67D8A0;font-size:9px;font-family:var(--mono);padding:8px;">Vote recorded. Reloading...</div>';
+          setTimeout(function() { loadBillTracker(); }, 1500);
+        }, 300);
+      }
+    })
+    .catch(function() {});
+  }
+})();
+</script>
+{% endblock %}

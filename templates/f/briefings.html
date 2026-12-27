@@ -1,0 +1,60 @@
+{% extends "_legacy.html" %}
+{% block title %}Oracle Briefings — Protocol Pulse{% endblock %}
+{% block content %}
+<style>
+:where(.legacy) .briefings-hero{padding:4rem 2rem 2rem;text-align:center}
+:where(.legacy) .briefings-hero h1{font-size:2.5rem;font-weight:700;color:var(--text);margin-bottom:0.5rem}
+:where(.legacy) .briefings-hero .subtitle{color:var(--text-2);font-size:1.1rem}
+:where(.legacy) .briefings-container{max-width:900px;margin:0 auto;padding:0 1.5rem 4rem}
+:where(.legacy) .date-group{margin-bottom:2.5rem}
+:where(.legacy) .date-label{font-family:var(--font);font-size:0.9rem;color:var(--accent);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:1rem;padding-bottom:0.5rem;border-bottom:1px solid var(--line)}
+:where(.legacy) .briefing-card{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:1.5rem;margin-bottom:1rem;transition:border-color 0.2s}
+:where(.legacy) .briefing-card:hover{border-color:var(--mark)}
+:where(.legacy) .briefing-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem}
+:where(.legacy) .briefing-type{font-family:var(--font);font-size:0.85rem;color:var(--accent);text-transform:uppercase;letter-spacing:0.05em}
+:where(.legacy) .briefing-time{font-family:var(--mono);font-size:0.8rem;color:var(--text-3)}
+:where(.legacy) .briefing-meta{font-size:0.8rem;color:var(--text-3);margin-bottom:0.75rem}
+:where(.legacy) .briefing-script{color:var(--text);font-size:0.9rem;line-height:1.6}
+:where(.legacy) .briefing-video{width:100%;max-width:100%;border-radius:6px;margin-top:1rem;background:var(--bg)}
+:where(.legacy) .no-briefings{text-align:center;color:var(--text-3);padding:3rem 0;font-size:1.1rem}
+</style>
+<div class="briefings-hero">
+  <h1>Oracle Briefings</h1>
+  <p class="subtitle">3x daily market intelligence from Sarah — powered by HeyGen</p>
+</div>
+<div class="briefings-container">
+  {% if briefings_by_date %}
+    {% for date, briefings in briefings_by_date|dictsort(reverse=true) %}
+    <div class="date-group">
+      <div class="date-label">{{ date }}</div>
+      {% for b in briefings %}
+      <div class="briefing-card">
+        <div class="briefing-header">
+          <span class="briefing-type">{{ b.type }}</span>
+          <span class="briefing-time">{{ b.time }} UTC</span>
+        </div>
+        {% if b.get('title') %}<h3 aria-level="2" style="color:var(--text);margin:0 0 0.5rem;font-size:1rem">{{ b.title }}</h3>{% endif %}
+        {% if b.get('duration') or b.get('size_mb') or b.get('btc_price') %}
+        <div class="briefing-meta">
+          {% if b.get('duration') %}{{ b.duration|round(0)|int }}s{% endif %}
+          {% if b.get('size_mb') %} · {{ b.size_mb }}MB{% endif %}
+          {% if b.get('btc_price') %} · BTC ${{ "{:,.0f}".format(b.btc_price) }}{% endif %}
+        </div>
+        {% endif %}
+        {% if b.get('video_url') %}
+        <video class="briefing-video" controls preload="metadata" poster="">
+          <source src="{{ b.video_url }}" type="video/mp4">
+        </video>
+        {% endif %}
+        {% if b.get('script_preview') %}
+        <p class="briefing-script">{{ b.script_preview[:300] }}{% if b.script_preview|length > 300 %}...{% endif %}</p>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    {% endfor %}
+  {% else %}
+    <div class="no-briefings">No briefings found in the last 7 days.</div>
+  {% endif %}
+</div>
+{% endblock %}

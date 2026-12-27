@@ -7,6 +7,7 @@ from flask_login import login_required, login_user, logout_user, current_user
 from werkzeug.security import generate_password_hash, check_password_hash
 from werkzeug.utils import secure_filename
 from app import app, db, limiter, cache
+import features
 from routes_helpers import public_articles, public_article_filter, public_article_by_id, public_article_by_slug
 from routes_helpers import (
     models, verify_turnstile, admin_required, premium_required,
@@ -961,6 +962,7 @@ def commander_dashboard():
     return render_template('dashboard.html', user=current_user, articles=articles)
 
 @pages_bp.route('/articles')
+@features.design('reading.articles')
 def articles():
     """Intelligence Terminal: Bento layout with hero, grid, Network Health sidebar. Paginated so all articles load."""
     now = datetime.utcnow()
@@ -1098,6 +1100,7 @@ def _article_key_takeaways(article):
     plain = re.sub(r"<[^>]+>", "", content).strip()
     return plain[:400] + ("…" if len(plain) > 400 else "") if plain else ""
 
+@features.design('reading.article')
 def _render_article(article):
     """Shared renderer for article detail — used by both int and slug routes."""
     try:
@@ -1179,6 +1182,7 @@ def article_detail_by_slug(slug):
     return _render_article(article)
 
 @pages_bp.route('/category/<category>')
+@features.design('reading.category')
 def category_articles(category):
     """Category-filtered article listing with premium design"""
     articles = models.Article.query.filter(
@@ -1634,30 +1638,35 @@ def merch_success():
     return render_template('merch_success.html', session_id=session_id)
 
 @pages_bp.route('/bitcoin')
+@features.design('reading.category', 'Bitcoin')
 def bitcoin_category():
     """Bitcoin category page"""
     articles = models.Article.query.filter_by(published=True, category='Bitcoin').order_by(models.Article.created_at.desc()).all()
     return render_template('category.html', articles=articles, category='Bitcoin')
 
 @pages_bp.route('/defi')
+@features.design('reading.category', 'DeFi')
 def defi_category():
     """DeFi category page"""
     articles = models.Article.query.filter_by(published=True, category='DeFi').order_by(models.Article.created_at.desc()).all()
     return render_template('category.html', articles=articles, category='DeFi')
 
 @pages_bp.route('/regulation')
+@features.design('reading.category', 'Regulation')
 def regulation_category():
     """Regulation category page"""
     articles = models.Article.query.filter_by(published=True, category='Regulation').order_by(models.Article.created_at.desc()).all()
     return render_template('category.html', articles=articles, category='Regulation')
 
 @pages_bp.route('/privacy')
+@features.design('reading.category', 'Privacy')
 def privacy_category():
     """Privacy category page"""
     articles = models.Article.query.filter_by(published=True, category='Privacy').order_by(models.Article.created_at.desc()).all()
     return render_template('category.html', articles=articles, category='Privacy')
 
 @pages_bp.route('/innovation')
+@features.design('reading.category', 'Innovation')
 def innovation_category():
     """Innovation category page"""
     articles = models.Article.query.filter_by(published=True, category='Innovation').order_by(models.Article.created_at.desc()).all()
@@ -3392,6 +3401,7 @@ def pulse_terminal():
     )
 
 @pages_bp.route('/search')
+@features.design('reading.search')
 def search_page():
     """Full-text search page with FTS5."""
     q = request.args.get('q', '').strip()

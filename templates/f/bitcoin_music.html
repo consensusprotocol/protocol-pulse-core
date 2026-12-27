@@ -1,0 +1,142 @@
+{% extends "_legacy.html" %}
+{% block icons %}{{ icon_css('bandcamp envelope instagram soundcloud spotify x-twitter youtube') }}{% endblock %}
+{% block title %}Bitcoin Music | Protocol Pulse{% endblock %}
+{% block head %}
+<style>
+:where(.legacy) .music-page{min-height:100vh;background:var(--bg);padding-top:100px;padding-bottom:80px}
+:where(.legacy) .music-header{text-align:center;padding:40px 20px;max-width:900px;margin:0 auto}
+:where(.legacy) .music-title{font-family:var(--font);font-size:3.5rem;font-weight:700;color:var(--text);margin-bottom:20px;line-height:1.1}
+:where(.legacy) .music-title span{color:var(--accent)}
+:where(.legacy) .music-subtitle{font-family:var(--font);font-size:1rem;color:var(--text-2);max-width:600px;margin:0 auto;line-height:1.6}
+:where(.legacy) .artists-grid{display:grid;grid-template-columns:repeat(auto-fill, minmax(320px, 1fr));gap:30px;max-width:1400px;margin:0 auto;padding:40px 20px}
+:where(.legacy) .artist-card{background:var(--bg);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:all 0.4s cubic-bezier(0.4, 0, 0.2, 1);backdrop-filter:blur(40px)}
+:where(.legacy) .artist-card:hover{transform:translateY(-8px);border-color:var(--mark);box-shadow:none}
+:where(.legacy) .artist-image{width:100%;height:200px;background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:4rem;position:relative;overflow:hidden;font-family:var(--font)}
+:where(.legacy) .artist-image{-webkit-text-fill-color:initial;-webkit-background-clip:unset}
+:where(.legacy) .artist-image::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:none;animation:shimmer 3s ease-in-out infinite}
+@keyframes shimmer{0% {left:-100%} 100% {left:200%}}
+:where(.legacy) .artist-content{padding:1.5rem}
+:where(.legacy) .artist-name{font-family:var(--font);font-size:1.5rem;font-weight:700;color:var(--text);margin-bottom:8px}
+:where(.legacy) .artist-genre{font-family:var(--font);font-size:0.7rem;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:12px}
+:where(.legacy) .artist-bio{font-family:var(--font);font-size:0.95rem;color:var(--text-2);line-height:1.6;margin-bottom:15px}
+:where(.legacy) .artist-links{display:flex;gap:10px;flex-wrap:wrap}
+:where(.legacy) .artist-link{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;background:var(--surface);border:1px solid var(--line);border-radius:8px;color:var(--text);font-family:var(--font);font-size:0.75rem;text-decoration:none;transition:all 0.2s ease}
+:where(.legacy) .artist-link:hover{background:var(--button);color:var(--on-accent);border-color:var(--mark)}
+:where(.legacy) .featured-playlist{max-width:1000px;margin:60px auto;padding:0 20px}
+:where(.legacy) .playlist-card{background:var(--bg);border:1px solid rgb(var(--c-mark) / .5);border-radius:24px;padding:40px;text-align:center}
+:where(.legacy) .playlist-label{font-family:var(--font);font-size:0.7rem;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:15px}
+:where(.legacy) .playlist-title{font-family:var(--font);font-size:2.5rem;color:var(--text);margin-bottom:20px}
+:where(.legacy) .playlist-desc{font-family:var(--font);font-size:1.1rem;color:var(--text-2);max-width:600px;margin:0 auto 30px;line-height:1.6}
+:where(.legacy) .playlist-embed{border-radius:16px;overflow:hidden}
+:where(.legacy) .section-divider{text-align:center;padding:60px 20px}
+:where(.legacy) .divider-text{font-family:var(--font);font-size:0.8rem;color:var(--text-3);text-transform:uppercase;letter-spacing:.1em}
+</style>
+{% endblock %}
+{% block content %}
+<div class="music-page">
+    <div class="music-header">
+        <h1 class="music-title">The Sound of <span>Sovereignty</span></h1>
+        <p class="music-subtitle">Music from the Bitcoin community. Artists who understand that sound money deserves sound art.</p>
+    </div>
+    <div class="featured-playlist">
+        <div class="playlist-card">
+            <div class="playlist-label">Featured Playlist</div>
+            <h2 class="playlist-title">Bitcoin Anthems</h2>
+            <p class="playlist-desc">A curated collection of Bitcoin-inspired music. From cypherpunk electronica to sovereign hip-hop.</p>
+            <div class="playlist-embed">
+                <iframe style="border-radius:12px" src="https://open.spotify.com/embed/playlist/37i9dQZF1DX5trt9i14X7j?utm_source=generator&theme=0" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            </div>
+        </div>
+    </div>
+    <div class="section-divider">
+        <span class="divider-text">Featured Bitcoin Artists</span>
+    </div>
+    <div class="artists-grid">
+        <div class="artist-card">
+            <div class="artist-image">🎸</div>
+            <div class="artist-content">
+                <h3 class="artist-name">Fifty Shades of Fiat</h3>
+                <div class="artist-genre">Hip-Hop / Conscious Rap</div>
+                <p class="artist-bio">Sharp lyrics about monetary policy, Fed printing, and the path to financial freedom. Every track is a red pill.</p>
+                <div class="artist-links">
+                    <a href="https://twitter.com/50shadesoffiat" target="_blank" class="artist-link"><i class="ic ic-x-twitter" aria-hidden="true"></i> X</a>
+                    <a href="#" class="artist-link"><i class="ic ic-spotify" aria-hidden="true"></i> Spotify</a>
+                </div>
+            </div>
+        </div>
+        <div class="artist-card">
+            <div class="artist-image">🎹</div>
+            <div class="artist-content">
+                <h3 class="artist-name">Satoshi Sound</h3>
+                <div class="artist-genre">Electronic / Ambient</div>
+                <p class="artist-bio">Ethereal soundscapes inspired by the blockchain. Generative music that evolves like the network itself.</p>
+                <div class="artist-links">
+                    <a href="#" class="artist-link"><i class="ic ic-soundcloud" aria-hidden="true"></i> SoundCloud</a>
+                    <a href="#" class="artist-link"><i class="ic ic-youtube" aria-hidden="true"></i> YouTube</a>
+                </div>
+            </div>
+        </div>
+        <div class="artist-card">
+            <div class="artist-image">🎤</div>
+            <div class="artist-content">
+                <h3 class="artist-name">Rock Komodo</h3>
+                <div class="artist-genre">Rock / Alternative</div>
+                <p class="artist-bio">Raw, unfiltered rock anthems about sovereignty, privacy, and building outside the system.</p>
+                <div class="artist-links">
+                    <a href="#" class="artist-link"><i class="ic ic-bandcamp" aria-hidden="true"></i> Bandcamp</a>
+                    <a href="#" class="artist-link"><i class="ic ic-instagram" aria-hidden="true"></i> Instagram</a>
+                </div>
+            </div>
+        </div>
+        <div class="artist-card">
+            <div class="artist-image">🎺</div>
+            <div class="artist-content">
+                <h3 class="artist-name">Ainsley Costello</h3>
+                <div class="artist-genre">Folk / Acoustic</div>
+                <p class="artist-bio">Beautiful acoustic songs about hope, freedom, and the Bitcoin revolution. Pure and authentic.</p>
+                <div class="artist-links">
+                    <a href="https://twitter.com/AinsleyCostello" target="_blank" class="artist-link"><i class="ic ic-x-twitter" aria-hidden="true"></i> X</a>
+                    <a href="#" class="artist-link"><i class="ic ic-spotify" aria-hidden="true"></i> Spotify</a>
+                </div>
+            </div>
+        </div>
+        <div class="artist-card">
+            <div class="artist-image">🎧</div>
+            <div class="artist-content">
+                <h3 class="artist-name">Mandrik</h3>
+                <div class="artist-genre">Electronic / Synthwave</div>
+                <p class="artist-bio">Retro-futuristic beats with a cypherpunk edge. Music for running nodes at midnight.</p>
+                <div class="artist-links">
+                    <a href="#" class="artist-link"><i class="ic ic-spotify" aria-hidden="true"></i> Spotify</a>
+                    <a href="#" class="artist-link"><i class="ic ic-youtube" aria-hidden="true"></i> YouTube</a>
+                </div>
+            </div>
+        </div>
+        <div class="artist-card">
+            <div class="artist-image">🎻</div>
+            <div class="artist-content">
+                <h3 class="artist-name">Brekkie von Bitcoin</h3>
+                <div class="artist-genre">Parody / Comedy</div>
+                <p class="artist-bio">Hilarious Bitcoin parodies of popular songs. Making orange-pilling fun since 2020.</p>
+                <div class="artist-links">
+                    <a href="https://twitter.com/BrekkievonBTC" target="_blank" class="artist-link"><i class="ic ic-x-twitter" aria-hidden="true"></i> X</a>
+                    <a href="#" class="artist-link"><i class="ic ic-youtube" aria-hidden="true"></i> YouTube</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="section-divider">
+        <span class="divider-text">Submit Your Music</span>
+    </div>
+    <div class="featured-playlist">
+        <div class="playlist-card" style="background:var(--bg);border-color:rgb(var(--c-mark) / .5)">
+            <div class="playlist-label" style="color:var(--accent)">For Artists</div>
+            <h2 class="playlist-title">Get Featured</h2>
+            <p class="playlist-desc">Are you a Bitcoin musician? We want to hear from you. Submit your music to be featured on Protocol Pulse.</p>
+            <a href="mailto:music@protocolpulse.ai" class="artist-link" style="display:inline-flex;padding:12px 24px;font-size:0.9rem;background:var(--button);border-color:var(--mark);color:var(--on-accent)">
+                <i class="ic ic-envelope" aria-hidden="true"></i> Submit Your Music
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

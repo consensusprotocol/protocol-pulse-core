@@ -30,7 +30,7 @@
 {% endmacro %}
 
 {# The existing newsletter endpoint and its Turnstile check, unchanged (action "newsletter"). #}
-{% macro newsletter(id='nl', title='The morning read.', text='One email each morning: what changed overnight, with every source named.', cls='') %}
+{% macro newsletter(id='nl', title='The morning read.', text='One email each morning with what changed overnight.', cls='') %}
 <section class="nlbox {{ cls }}" aria-labelledby="{{ id }}-h">
 <h2 id="{{ id }}-h">{{ title }}</h2><p>{{ text }}</p>
 <form class="nl" method="post" action="/newsletter/subscribe" data-newsletter><label for="{{ id }}-e">Email address</label><input id="{{ id }}-e" name="email" type="email" placeholder="you@domain.com" autocomplete="email" required>
@@ -46,4 +46,22 @@
 {% for c in a.record.claims %}<tr><td>{{ c.claim }}</td><td>{{ c.source }}</td><td>{{ c.result }}</td><td>{{ c.checked_by }}, {{ c.checked_at|stamp }}</td></tr>{% endfor %}</tbody></table></div>
 {% if a.record.updated %}<p>Updated {{ a.record.updated.at|stamp }}: {{ a.record.updated.note }}</p>{% endif %}</div>{% endfor %}
 </section>
+{% endmacro %}
+
+{# Pager: links, not scripts. pager comes from reading._pager(). #}
+{% macro pages(p, what='reports') %}
+{% if p.pages > 1 %}<nav class="pager" aria-label="Pages">
+{% if p.newer %}<a class="pager__n" rel="prev" href="{{ p.newer }}">Newer</a>{% endif %}
+{% if p.first %}<a href="{{ p.first }}" aria-label="Page 1">1</a><span aria-hidden="true">…</span>{% endif %}
+{% for n, href in p.near %}<a href="{{ href }}"{% if n == p.page %} aria-current="page"{% endif %} aria-label="Page {{ n }}">{{ n }}</a>{% endfor %}
+{% if p.last %}<span aria-hidden="true">…</span><a href="{{ p.last[1] }}" aria-label="Page {{ p.last[0] }}">{{ p.last[0] }}</a>{% endif %}
+{% if p.older %}<a class="pager__n" rel="next" href="{{ p.older }}">Older</a>{% endif %}
+</nav>{% endif %}
+<p class="note pager__c">{{ '{:,}'.format(p.total) }} {{ what }}{% if p.pages > 1 %}, page {{ '{:,}'.format(p.page) }} of {{ '{:,}'.format(p.pages) }}{% endif %}.</p>
+{% endmacro %}
+
+{# Card of a report in a grid (ARTICLE_PAGE_LAWS: 16:9 cover, 20px title, topic, date). #}
+{% macro card(a, h='h2', big=false, lazy=true) %}
+<article class="acard{{ ' acard--big' if big }}"><a class="acard__im" href="{{ a.path }}" tabindex="-1" aria-hidden="true">{{ img(a, '(max-width:640px) 92vw, (max-width:1100px) 45vw, ' ~ ('620px' if big else '400px'), 400, 225, lazy) }}</a>
+<div class="acard__b"><{{ h }}><a href="{{ a.path }}">{{ a.title }}</a></{{ h }}>{% if a.excerpt %}<p>{{ a.excerpt }}</p>{% endif %}<div class="acard__f">{{ ev(a, true) }}{{ save(a) }}</div></div></article>
 {% endmacro %}

@@ -1,0 +1,289 @@
+{% extends "_legacy.html" %}
+{% block title %}Protocol Pulse Newsletter — Bitcoin Intelligence, Delivered Daily{% endblock %}
+{% block meta_description %}80 sources. Distilled to 5 minutes. Every morning. Join the Protocol Pulse daily Bitcoin intelligence briefing.{% endblock %}
+{% block og_meta %}
+<meta property="og:title" content="Protocol Pulse Newsletter — Bitcoin Intelligence, Delivered Daily">
+<meta property="og:description" content="80 sources. Distilled to 5 minutes. Every morning. Join thousands receiving the daily Pulse Check briefing.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Protocol Pulse">
+<meta property="og:image" content="{{ asset_url('brand/open-graph-1200x630.png') }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@ProtocolPulse">
+{% endblock %}
+{% block content %}
+<style>
+:where(.legacy) .nl-page{background:var(--bg);min-height:100vh}
+:where(.legacy) .nl-hero{position:relative;padding:100px 0 80px;text-align:center;overflow:hidden;border-bottom:1px solid var(--line)}
+:where(.legacy) .nl-hero::before{content:'';position:absolute;inset:0;background:none;pointer-events:none}
+:where(.legacy) .nl-hero-eyebrow{display:inline-block;font-family:var(--font);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);border:1px solid rgb(var(--c-mark) / .5);padding:5px 14px;border-radius:3px;margin-bottom:28px}
+:where(.legacy) .nl-hero h1{font-family:var(--font);font-size:clamp(28px, 5vw, 54px);font-weight:700;color:var(--accent);letter-spacing:-1px;line-height:1.1;margin-bottom:20px}
+:where(.legacy) .nl-hero-sub{font-size:clamp(15px, 2vw, 19px);color:var(--text-2);max-width:520px;margin:0 auto 40px;line-height:1.6}
+:where(.legacy) .nl-form-wrap{max-width:500px;margin:0 auto 24px}
+:where(.legacy) .nl-form{display:flex;gap:10px;flex-wrap:wrap}
+:where(.legacy) .nl-input{flex:1;min-width:220px;padding:14px 18px;background:var(--surface);border:1px solid var(--line);border-radius:6px;color:var(--text);font-family:var(--font);font-size:14px;outline:none;transition:border-color 0.2s}
+:where(.legacy) .nl-input:focus{border-color:var(--mark)}
+:where(.legacy) .nl-input::placeholder{color:var(--text-3)}
+:where(.legacy) .nl-btn{padding:14px 28px;background:var(--button);color:var(--on-accent);border:none;border-radius:6px;font-family:var(--font);font-size:13px;font-weight:700;letter-spacing:1px;cursor:pointer;transition:background 0.2s, transform 0.1s;white-space:nowrap}
+:where(.legacy) .nl-btn:hover{background:var(--button);transform:translateY(-1px);color:var(--on-accent)}
+:where(.legacy) .nl-btn:active{transform:translateY(0)}
+:where(.legacy) .nl-social-proof{font-family:var(--font);font-size:12px;color:var(--text-2);letter-spacing:0.5px}
+:where(.legacy) .nl-social-proof span{color:var(--accent);font-weight:700}
+:where(.legacy) .nl-toast{display:none;margin-top:16px;padding:12px 20px;border-radius:6px;font-family:var(--font);font-size:13px;text-align:center}
+:where(.legacy) .nl-toast.success{background:rgb(var(--c-live) / .1);border:1px solid rgb(var(--c-live) / .5);color:var(--live-text)}
+:where(.legacy) .nl-toast.error{background:rgb(var(--c-negative) / .1);border:1px solid rgb(var(--c-negative) / .5);color:var(--negative)}
+:where(.legacy) .nl-preview{padding:80px 0;background:var(--bg);border-bottom:1px solid var(--line)}
+:where(.legacy) .nl-section-label{font-family:var(--font);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-2);margin-bottom:12px}
+:where(.legacy) .nl-section-title{font-family:var(--font);font-size:clamp(20px, 3vw, 28px);font-weight:700;color:var(--text);margin-bottom:40px}
+:where(.legacy) .nl-email-mockup{max-width:600px;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:var(--shadow)}
+:where(.legacy) .nl-email-chrome{background:var(--surface-2);padding:12px 16px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
+:where(.legacy) .nl-dot{width:12px;height:12px;border-radius:50%}
+:where(.legacy) .nl-dot.r{background:var(--button);color:var(--on-accent)}
+:where(.legacy) .nl-dot.y{background:var(--caution);color:var(--on-accent)}
+:where(.legacy) .nl-dot.g{background:var(--live);color:var(--on-accent)}
+:where(.legacy) .nl-chrome-url{flex:1;background:var(--surface);border-radius:4px;padding:5px 12px;font-family:var(--font);font-size:11px;color:var(--text-3);margin-left:8px}
+:where(.legacy) .nl-email-header{padding:24px 28px 18px;background:var(--surface);border-bottom:2px solid var(--mark);display:flex;justify-content:space-between;align-items:flex-start}
+:where(.legacy) .nl-email-logo{font-family:var(--font);font-size:18px;font-weight:700;letter-spacing:.1em;color:var(--accent)}
+:where(.legacy) .nl-email-date{font-family:var(--font);font-size:11px;color:var(--text-3);text-transform:uppercase;letter-spacing:1px;margin-top:4px}
+:where(.legacy) .nl-email-btc{text-align:right}
+:where(.legacy) .nl-email-btc-price{font-family:var(--mono);font-size:18px;font-weight:700;color:var(--text)}
+:where(.legacy) .nl-email-btc-change{font-family:var(--mono);font-size:12px;font-weight:700}
+:where(.legacy) .nl-email-btc-change.pos{color:var(--live-text)}
+:where(.legacy) .nl-email-btc-change.neg{color:var(--negative)}
+:where(.legacy) .nl-email-signal{margin:0;padding:12px 28px;background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px}
+:where(.legacy) .nl-signal-label{font-family:var(--font);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3)}
+:where(.legacy) .nl-signal-score{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--accent)}
+:where(.legacy) .nl-signal-tag{font-family:var(--font);font-size:11px;padding:2px 8px;border-radius:3px;font-weight:700}
+:where(.legacy) .nl-signal-tag.BULLISH{background:rgb(var(--c-live) / .14);color:var(--live-text)}
+:where(.legacy) .nl-signal-tag.BEARISH{background:rgb(var(--c-negative) / .14);color:var(--negative)}
+:where(.legacy) .nl-signal-tag.NEUTRAL{background:rgb(var(--c-mark) / .14);color:var(--accent)}
+:where(.legacy) .nl-email-articles{padding:20px 28px}
+:where(.legacy) .nl-lead-story{border-left:3px solid var(--mark);padding-left:14px;margin-bottom:20px}
+:where(.legacy) .nl-lead-eyebrow{font-family:var(--font);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:6px}
+:where(.legacy) .nl-lead-title{font-size:16px;font-weight:700;color:var(--text);line-height:1.35;margin-bottom:8px}
+:where(.legacy) .nl-lead-summary{font-size:13px;color:var(--text-2);line-height:1.6}
+:where(.legacy) .nl-story-item{padding:12px 0;border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:10px}
+:where(.legacy) .nl-story-item:last-child{border-bottom:none}
+:where(.legacy) .nl-story-num{font-family:var(--mono);font-size:11px;color:var(--text-3);min-width:18px}
+:where(.legacy) .nl-story-title{font-size:13px;color:var(--text-2);line-height:1.4}
+:where(.legacy) .nl-email-footer{padding:16px 28px;background:var(--bg);border-top:1px solid var(--line);text-align:center}
+:where(.legacy) .nl-email-footer-text{font-size:11px;color:var(--text-3);font-family:var(--font)}
+:where(.legacy) .nl-preview-cta{max-width:600px;margin:32px auto 0;text-align:center}
+:where(.legacy) .nl-preview-cta-text{font-size:15px;color:var(--text-2);margin-bottom:20px}
+:where(.legacy) .nl-preview-cta-form{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+:where(.legacy) .nl-stats{padding:80px 0;border-bottom:1px solid var(--line)}
+:where(.legacy) .nl-stats-grid{display:grid;grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));gap:16px;max-width:900px;margin:0 auto}
+:where(.legacy) .nl-stat-card{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:28px 24px;text-align:center;position:relative;overflow:hidden}
+:where(.legacy) .nl-stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--button);color:var(--on-accent)}
+:where(.legacy) .nl-stat-value{font-family:var(--mono);font-size:32px;font-weight:700;color:var(--accent);margin-bottom:8px;line-height:1}
+:where(.legacy) .nl-stat-label{font-family:var(--font);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-2)}
+:where(.legacy) .nl-footer-cta{padding:80px 0;text-align:center;background:var(--bg);border-top:1px solid var(--line)}
+:where(.legacy) .nl-footer-cta h2{font-family:var(--font);font-size:clamp(20px, 3vw, 32px);font-weight:700;color:var(--text);margin-bottom:16px}
+:where(.legacy) .nl-footer-cta p{color:var(--text-2);font-size:15px;margin-bottom:32px;max-width:420px;margin-left:auto;margin-right:auto}
+</style>
+<div class="nl-page">
+  {% if status == 'confirmed' %}
+  <div style="background:rgb(var(--c-live) / .1);border-bottom:1px solid rgb(var(--c-live) / .5);padding:16px;text-align:center;font-family:var(--font);font-size:14px;color:var(--live-text)">
+    Subscription confirmed! You're now receiving the daily Protocol Pulse briefing.
+  </div>
+  {% elif status == 'already_confirmed' %}
+  <div style="background:rgb(var(--c-mark) / .1);border-bottom:1px solid rgb(var(--c-mark) / .5);padding:16px;text-align:center;font-family:var(--font);font-size:14px;color:var(--accent)">
+    Your subscription is already confirmed. You're in the feed.
+  </div>
+  {% endif %}
+  <section class="nl-hero">
+    <div class="container">
+      <div class="nl-hero-eyebrow">Daily Bitcoin Briefing</div>
+      <h1>BITCOIN INTELLIGENCE.<br>DELIVERED DAILY.</h1>
+      <p class="nl-hero-sub">80 sources. Distilled to 5 minutes. Every morning.</p>
+      <div class="nl-form-wrap">
+        <form class="nl-form" id="heroForm" onsubmit="nlSubscribe(event, 'heroForm')">
+          <input
+            type="email"
+            name="email"
+            class="nl-input"
+            placeholder="Your sovereign signal inbox"
+            required
+            autocomplete="email"
+          >
+          <div class="cf-turnstile" data-action="newsletter" data-sitekey="{{ config.get('TURNSTILE_SITE_KEY', '') }}" data-theme="dark" data-size="compact"></div>
+          <button type="submit" class="nl-btn" id="heroBtn">JOIN THE SIGNAL</button>
+        </form>
+        <div class="nl-toast" id="heroToast"></div>
+        <p class="nl-social-proof" style="margin-top:16px">
+          Join <span>{{ subscriber_count if subscriber_count > 0 else '—' }}</span>
+          readers receiving the daily Pulse Check briefing
+        </p>
+      </div>
+    </div>
+  </section>
+  <section class="nl-preview">
+    <div class="container">
+      <div class="nl-section-label">What You'll Receive</div>
+      <div class="nl-section-title">Today's Pulse Check — <span style="color:var(--accent)">{{ today_str }}</span></div>
+      <div class="nl-email-mockup">
+        <div class="nl-email-chrome">
+          <div class="nl-dot r"></div>
+          <div class="nl-dot y"></div>
+          <div class="nl-dot g"></div>
+          <div class="nl-chrome-url">Daily Bitcoin Intelligence Brief &mdash; {{ today_str }}</div>
+        </div>
+        <div class="nl-email-header">
+          <div>
+            <div class="nl-email-logo">PROTOCOL PULSE</div>
+            <div class="nl-email-date">Bitcoin Intelligence Brief &mdash; {{ today_str }}</div>
+          </div>
+          <div class="nl-email-btc">
+            <div class="nl-email-btc-price">{{ btc.price }}</div>
+            <div class="nl-email-btc-change {{ 'pos' if btc.positive else 'neg' }}">{{ btc.change }}</div>
+          </div>
+        </div>
+        <div class="nl-email-signal">
+          <span class="nl-signal-label">Today's Signal</span>
+          <span class="nl-signal-score">{{ signal.score }}/100</span>
+          <span class="nl-signal-tag {{ signal.label }}">{{ signal.label }}</span>
+          {% if signal.narrative %}
+          <span style="font-size:12px;color:var(--text-3);font-family:var(--font);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:200px">
+            {{ signal.narrative[:60] }}{% if signal.narrative|length > 60 %}...{% endif %}
+          </span>
+          {% endif %}
+        </div>
+        <div class="nl-email-articles">
+          {% if articles %}
+            {% set lead = articles[0] %}
+            <div class="nl-lead-story">
+              <div class="nl-lead-eyebrow">Top Story</div>
+              <div class="nl-lead-title">{{ lead.title }}</div>
+              {% if lead.summary %}
+              <div class="nl-lead-summary">{{ lead.summary[:180] }}{% if lead.summary|length > 180 %}...{% endif %}</div>
+              {% endif %}
+            </div>
+            {% for art in articles[1:] %}
+            <div class="nl-story-item">
+              <span class="nl-story-num">{{ loop.index }}.</span>
+              <span class="nl-story-title">{{ art.title }}</span>
+            </div>
+            {% endfor %}
+          {% else %}
+            <div style="text-align:center;padding:24px;font-family:var(--font);color:var(--text-3);font-size:13px">
+              No articles available — check back tomorrow
+            </div>
+          {% endif %}
+        </div>
+        <div class="nl-email-footer">
+          <div class="nl-email-footer-text">Protocol Pulse &bull; Unsubscribe &bull; protocolpulse.io</div>
+        </div>
+      </div>
+      <div class="nl-preview-cta">
+        <p class="nl-preview-cta-text">Get this every morning &rarr;</p>
+        <form class="nl-preview-cta-form" id="previewForm" onsubmit="nlSubscribe(event, 'previewForm')">
+          <input type="email" name="email" class="nl-input" placeholder="Your sovereign signal inbox" required style="max-width:280px">
+          <div class="cf-turnstile" data-action="newsletter" data-sitekey="{{ config.get('TURNSTILE_SITE_KEY', '') }}" data-theme="dark" data-size="compact"></div>
+          <button type="submit" class="nl-btn">START RECEIVING</button>
+        </form>
+        <div class="nl-toast" id="previewToast" style="margin-top:12px"></div>
+      </div>
+    </div>
+  </section>
+  <section class="nl-stats">
+    <div class="container">
+      <div style="text-align:center;margin-bottom:48px">
+        <div class="nl-section-label">By The Numbers</div>
+        <div class="nl-section-title">The Signal Behind the Signal</div>
+      </div>
+      <div class="nl-stats-grid">
+        <div class="nl-stat-card">
+          <div class="nl-stat-value">80+</div>
+          <div class="nl-stat-label">Sources Monitored Daily</div>
+        </div>
+        <div class="nl-stat-card">
+          <div class="nl-stat-value">{{ total_articles if total_articles > 0 else '1,300+' }}</div>
+          <div class="nl-stat-label">Articles Published</div>
+        </div>
+        <div class="nl-stat-card">
+          <div class="nl-stat-value">15<span style="font-size:18px">MIN</span></div>
+          <div class="nl-stat-label">Update Frequency</div>
+        </div>
+        <div class="nl-stat-card">
+          <div class="nl-stat-value">5<span style="font-size:18px">MIN</span></div>
+          <div class="nl-stat-label">To Read Each Issue</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="nl-footer-cta">
+    <div class="container">
+      <h2>Don't miss tomorrow's briefing.</h2>
+      <p>Join the Protocol Pulse daily intelligence feed. Free. No noise. Just signal.</p>
+      <form id="footerForm" onsubmit="nlSubscribe(event, 'footerForm')"
+            style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;max-width:480px;margin:0 auto">
+        <input type="email" name="email" class="nl-input" placeholder="Your sovereign signal inbox" required style="flex:1;min-width:220px">
+        <div class="cf-turnstile" data-action="newsletter" data-sitekey="{{ config.get('TURNSTILE_SITE_KEY', '') }}" data-theme="dark" data-size="compact"></div>
+        <button type="submit" class="nl-btn">JOIN THE SIGNAL</button>
+      </form>
+      <div class="nl-toast" id="footerToast" style="margin-top:16px;max-width:480px;margin-left:auto;margin-right:auto"></div>
+    </div>
+  </section>
+</div>
+{% if request.args.get('subscribed') == '1' %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const t = document.getElementById('heroToast');
+  if (t) {
+    t.className = 'nl-toast success';
+    t.style.display = 'block';
+    t.textContent = '⚡ Check your inbox to confirm. Welcome to the signal.';
+  }
+});
+</script>
+{% endif %}
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<script>
+async function nlSubscribe(e, formId) {
+  e.preventDefault();
+  const form = document.getElementById(formId);
+  const toastId = formId.replace('Form', 'Toast');
+  const toast = document.getElementById(toastId);
+  const btn = form.querySelector('button[type=submit]');
+  const email = form.querySelector('input[type=email]').value.trim();
+  if (!email) return;
+  // Get Turnstile token from the form's widget
+  const turnstileInput = form.querySelector('[name="cf-turnstile-response"]');
+  const cfToken = turnstileInput ? turnstileInput.value : '';
+  const orig = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = 'SENDING...';
+  if (toast) { toast.style.display = 'none'; toast.className = 'nl-toast'; }
+  try {
+    const resp = await fetch('/newsletter/subscribe', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, 'cf-turnstile-response': cfToken })
+    });
+    const data = await resp.json();
+    if (toast) {
+      toast.style.display = 'block';
+      if (data.success) {
+        toast.className = 'nl-toast success';
+        toast.textContent = '⚡ ' + (data.message || 'Check your inbox to confirm.');
+        form.querySelector('input[type=email]').value = '';
+      } else {
+        toast.className = 'nl-toast error';
+        toast.textContent = data.message || 'Something went wrong. Please try again.';
+      }
+    }
+  } catch (err) {
+    if (toast) {
+      toast.style.display = 'block';
+      toast.className = 'nl-toast error';
+      toast.textContent = 'Network error. Please try again.';
+    }
+  } finally {
+    btn.disabled = false;
+    btn.textContent = orig;
+    // Reset Turnstile widget for re-submission
+    const widget = form.querySelector('.cf-turnstile');
+    if (widget && window.turnstile) turnstile.reset(widget);
+  }
+}
+</script>
+{% endblock %}

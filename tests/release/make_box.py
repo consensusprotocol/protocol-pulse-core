@@ -36,8 +36,8 @@ def wanted(path):
 
 # Everything the design adds to web-rc9's 65 files. A release lists each of them in core/RELEASE.json, and the site
 # checks that list when it starts, so a partly copied release reports "mismatch" on /health.
-DESIGN = ('core/design_f/*.py', 'templates/f/**/*.html', 'static/css/pp-system.css', 'static/css/pp-pages.css', 'static/css/pp-legacy.css',
-          'static/css/pp-icons.css', 'static/js/pp-*.js', 'static/fonts/*', 'static/brand/*')
+DESIGN = ('core/design_f/*.py', 'core/design_f/*.json', 'templates/f/**/*.html', 'static/css/pp-system.css', 'static/css/pp-pages.css', 'static/css/pp-legacy.css',
+          'static/js/pp-*.js', 'static/vendor/*', 'static/fonts/*', 'static/brand/*')
 
 
 def release_json(root, name):

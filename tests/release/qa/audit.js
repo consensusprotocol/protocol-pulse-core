@@ -16,10 +16,12 @@
   const name = (e) => { const c = (typeof e.className === 'string' ? e.className : '').trim().split(/\s+/).filter(Boolean).slice(0, 3).join('.'); return e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + (c ? '.' + c : ''); };
   const out = {contrast: [], small: [], headings: [], legacy: []};
   const seen = new Set(), w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-  let checked = 0;
+  let checked = 0; out.tinyDisplay = []; out.monoText = [];
   while (w.nextNode() && checked < 6000) {
     const t = w.currentNode.nodeValue.trim(), e = w.currentNode.parentElement; if (!t || !e || /^(SCRIPT|STYLE|NOSCRIPT|TEMPLATE|TITLE)$/.test(e.tagName) || e.closest('svg,[aria-hidden="true"],.sk,.cf-turnstile,[disabled]') || !vis(e)) continue;
-    checked++; const s = getComputedStyle(e), b = bg(e); if (!b) continue;
+    checked++; const s = getComputedStyle(e), b = bg(e);
+    if (/^["']?Space Grotesk/.test(s.fontFamily) && parseFloat(s.fontSize) < 17 && out.tinyDisplay.length < 10) out.tinyDisplay.push(name(e) + ' ' + s.fontSize + ' ' + t.slice(0, 30));
+    if (/^["']?JetBrains/.test(s.fontFamily) && t.length > 45 && !e.closest('pre,code') && out.monoText.length < 10) out.monoText.push(name(e) + ' ' + t.slice(0, 40)); if (!b) continue;
     let op = 1; for (let p = e; p; p = p.parentElement) op *= +getComputedStyle(p).opacity;
     let f = rgba(s.webkitTextFillColor && s.webkitTextFillColor !== s.color ? s.webkitTextFillColor : s.color); f[3] *= op; const r = ratio(over(f, b), b), px = parseFloat(s.fontSize), big = px >= 24 || (px >= 18.66 && +s.fontWeight >= 700);
     if (r < (big ? 3 : 4.5) - .02) { const k = name(e) + Math.round(r * 10); if (!seen.has(k)) { seen.add(k); if (out.contrast.length < 40) out.contrast.push([+r.toFixed(2), name(e), t.slice(0, 40), s.color, 'on ' + b.slice(0, 3).map(Math.round).join(',')]); } }
@@ -32,8 +34,8 @@
     /* a text link whose block is the target (cards, headlines): 24 px is enough when it has its own line */
     const headline = e.closest('h1,h2,h3,h4,p,li,td,dd') && h >= 20 && wd >= 44;
     if ((h < 43.5 || wd < 43.5) && !headline && out.small.length < 40) out.small.push([Math.round(wd), Math.round(h), name(e), (e.getAttribute('aria-label') || e.textContent || e.placeholder || '').trim().slice(0, 30)]); });
-  let last = 0; document.querySelectorAll('h1,h2,h3,h4,h5,h6').forEach((h) => { if (!vis(h) && !h.closest('.sr-only')) return; const l = +h.tagName[1]; if (last && l > last + 1) out.headings.push(`h${last}->h${l} ${h.textContent.trim().slice(0, 40)}`); last = l; });
-  const h1 = [...document.querySelectorAll('h1')].filter(vis).length; if (h1 !== 1) out.headings.push(`${h1} visible h1`);
+  let last = 0; document.querySelectorAll('h1,h2,h3,h4,h5,h6').forEach((h) => { if (!vis(h) && !h.closest('.sr-only')) return; const l = +(h.getAttribute('aria-level') || h.tagName[1]); if (last && l > last + 1) out.headings.push(`h${last}->h${l} ${h.textContent.trim().slice(0, 40)}`); last = l; });
+  const h1 = document.querySelectorAll('h1:not([aria-level])').length; if (h1 !== 1) out.headings.push(`${h1} h1`);
   /* old identity: painted colours, not just source text */
   const red = (c) => c[3] > .3 && c[0] > 150 && c[1] < 62 && c[2] < 62, cool = (c) => { const mx = Math.max(c[0], c[1], c[2]), mn = Math.min(c[0], c[1], c[2]); return c[3] > .3 && mx - mn > 60 && c[2] === mx; };
   const tally = {}; document.querySelectorAll('body *').forEach((e) => { if (!vis(e) || e.closest('.cf-turnstile')) return; const s = getComputedStyle(e);

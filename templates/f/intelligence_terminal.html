@@ -1,0 +1,1721 @@
+{% extends "_legacy.html" %}
+{% block theme_scope %} data-theme="dark"{% endblock %}
+{% block title %}Intelligence Terminal | Protocol Pulse{% endblock %}
+{% block head %}
+<script src="{{ asset_url('vendor/d3.min.js') }}" defer></script>
+<style>
+:where(.legacy) .intel-terminal{background:var(--surface) !important;color:var(--text);font-family:var(--font);margin:0;padding:0;overflow-x:hidden}
+:where(.legacy) .intel-terminal nav,:where(.legacy) .intel-terminal .navbar,:where(.legacy) .intel-terminal footer,:where(.legacy) .intel-terminal .site-footer{display:none !important}
+:where(.legacy) .it-container{max-width:1600px;margin:0 auto;padding:0 12px}
+:where(.legacy) .it-header{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--surface)}
+:where(.legacy) .it-header-left{display:flex;align-items:center;gap:12px}
+:where(.legacy) .it-logo{color:var(--accent);font-family:var(--font);font-weight:700;font-size:14px;letter-spacing:.1em;text-transform:uppercase}
+:where(.legacy) .it-title{font-family:var(--font);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-2)}
+:where(.legacy) .it-clock{font-family:var(--font);font-size:16px;font-weight:500;color:var(--text);letter-spacing:1px}
+:where(.legacy) .it-status{display:flex;align-items:center;gap:6px;font-family:var(--font);font-size:11px;color:var(--live-text);text-transform:uppercase;letter-spacing:1px}
+:where(.legacy) .it-status-dot{width:6px;height:6px;border-radius:50%;background:var(--live);color:var(--on-accent)}
+:where(.legacy) .it-alert-rail{display:flex;align-items:center;padding:6px 16px;border-bottom:1px solid var(--line);background:var(--surface);min-height:32px;gap:16px;position:sticky;top:0;z-index:100}
+:where(.legacy) .it-alert-critical{display:flex;align-items:center;gap:8px;color:var(--negative);font-family:var(--font);font-size:11px;font-weight:700}
+:where(.legacy) .it-alert-critical .pulse-indicator{width:8px;height:8px;border-radius:50%;background:var(--negative);color:var(--on-accent)}
+:where(.legacy) .it-alert-watch{color:var(--caution);font-family:var(--font);font-size:11px}
+:where(.legacy) .it-alert-notes{margin-left:auto;color:var(--text-3);font-family:var(--font);font-size:11px;text-transform:uppercase}
+:where(.legacy) .it-grid{display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:1px;background:var(--surface-2);margin-top:1px}
+:where(.legacy) .it-grid-phase2{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:1px;background:var(--surface-2);margin-top:0}
+:where(.legacy) .it-panel{background:var(--surface);padding:16px;border:1px solid var(--line);min-height:280px;position:relative}
+:where(.legacy) .it-panel-header{font-family:var(--font);font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.1em;color:var(--text-2);margin-bottom:16px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+:where(.legacy) .it-value-primary{font-family:var(--mono);font-size:28px;font-weight:700;color:var(--text);line-height:1.1}
+:where(.legacy) .it-value-label{font-family:var(--font);font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--text-2);margin-top:2px}
+:where(.legacy) .it-value-row{display:flex;justify-content:space-between;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--line)}
+:where(.legacy) .it-value-row-label{font-family:var(--font);font-size:11px;color:var(--text-2)}
+:where(.legacy) .it-value-row-data{font-family:var(--mono);font-size:13px;font-weight:500;color:var(--text)}
+:where(.legacy) .it-stale{color:var(--text-3) !important}
+:where(.legacy) .it-stale::before{content:"~"}
+@keyframes criticalFlash{0%, 100% {border-color:transparent} 25%, 75% {border-color:var(--negative)}}
+:where(.legacy) .it-flash-critical{animation:criticalFlash 2s ease !important;border:2px solid transparent}
+:where(.legacy) .it-drilldown{border-top:1px solid var(--line);padding-top:8px;margin-top:8px}
+:where(.legacy) .it-kb-overlay{display:none;position:fixed;top:50%;left:50%;transform:translate(-50%, -50%);background:var(--surface);border:1px solid var(--line);padding:24px;z-index:200;font-family:var(--font);font-size:12px;color:var(--text);min-width:280px}
+:where(.legacy) .it-kb-overlay h3{margin:0 0 12px 0;font-size:14px;color:var(--accent)}
+:where(.legacy) .it-kb-overlay .kb-row{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--line)}
+:where(.legacy) .it-kb-overlay .kb-key{background:var(--surface-2);padding:2px 8px;font-size:11px}
+:where(.legacy) .sovereign-hex-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;position:relative;padding:8px 0 60px}
+:where(.legacy) .sovereign-hex{clip-path:polygon(50% 0%, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%);background:var(--surface);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;flex-direction:column;align-items:center;justify-content:center;aspect-ratio:1 / 1.05;text-align:center;position:relative;transition:border-color 0.4s ease, box-shadow 0.4s ease;padding:18px 4px 12px}
+:where(.legacy) .sovereign-hex::before{content:'';position:absolute;inset:1px;clip-path:polygon(50% 0%, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%);background:var(--surface);z-index:-1}
+:where(.legacy) .sovereign-hex::after{content:'';position:absolute;inset:0;clip-path:polygon(50% 0%, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%);border:1px solid var(--line);z-index:1;pointer-events:none;transition:border-color 0.4s ease, box-shadow 0.4s ease}
+:where(.legacy) .sovereign-hex-label{font-family:var(--font);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-2);margin-bottom:4px;line-height:1.2}
+:where(.legacy) .sovereign-hex-score{font-family:var(--mono);font-size:22px;font-weight:700;line-height:1;color:var(--text)}
+:where(.legacy) .sovereign-hex-trend{font-family:var(--font);font-size:11px;margin-top:3px;letter-spacing:0.5px}
+:where(.legacy) .sovereign-hex-center{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:52%;aspect-ratio:1 / 1.05;clip-path:polygon(50% 0%, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%);background:var(--surface);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:10;animation:hexPulse 3s ease-in-out infinite}
+:where(.legacy) .sovereign-hex-center::after{content:'';position:absolute;inset:0;clip-path:polygon(50% 0%, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%);border:1px solid var(--line);pointer-events:none}
+:where(.legacy) .sovereign-hex-center .sovereign-hex-label{font-size:11px;letter-spacing:.1em;color:var(--accent)}
+:where(.legacy) .sovereign-hex-center .sovereign-hex-score{font-size:30px;font-weight:700}
+:where(.legacy) .sovereign-hex-center .sovereign-hex-bias{font-family:var(--font);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-2);margin-top:2px}
+:where(.legacy) .hex-high::after{border-color:rgb(var(--c-mark) / .5)}
+:where(.legacy) .hex-mid::after{border-color:rgb(var(--c-mark) / .5)}
+:where(.legacy) .hex-low::after{border-color:var(--line)}
+:where(.legacy) .hex-low{filter:none}
+@keyframes hexPulse{0%, 100% {transform:translateX(-50%) scale(1)} 50% {transform:translateX(-50%) scale(1.03)}}
+:where(.legacy) .it-momentum-row{display:flex;align-items:center;gap:8px;padding:4px 0;border-bottom:1px solid var(--line);font-family:var(--font);font-size:11px}
+:where(.legacy) .it-momentum-topic{min-width:80px;color:var(--text-2);text-transform:uppercase;letter-spacing:1px}
+:where(.legacy) .it-momentum-bar-wrap{flex:1;height:8px;background:rgb(var(--c-bg) / .5);position:relative;overflow:hidden}
+:where(.legacy) .it-momentum-bar{height:100%;transition:width 0.5s ease}
+:where(.legacy) .it-momentum-delta{min-width:50px;text-align:right;font-weight:700}
+:where(.legacy) .it-momentum-arrow{font-size:12px;min-width:16px;text-align:center}
+:where(.legacy) .it-leading-signal{font-family:var(--font);font-size:11px;padding:4px 6px;margin:2px 0;background:rgb(var(--c-mark) / .06);border-left:2px solid var(--caution);color:var(--text)}
+:where(.legacy) .it-divergence-banner{padding:10px 14px;margin-bottom:12px;border:1px solid var(--mark);background:rgb(var(--c-mark) / .06);font-family:var(--font);font-size:12px;color:var(--accent);font-weight:700;letter-spacing:1px;animation:criticalFlash 2s ease-in-out infinite}
+:where(.legacy) .it-divergence-banner.moderate{border-color:var(--caution);background:rgb(var(--c-caution) / .06);color:var(--caution);animation:none}
+:where(.legacy) .it-divergence-context{font-family:var(--font);font-size:11px;color:var(--text-2);margin-top:6px;font-weight:400;letter-spacing:0}
+:where(.legacy) .it-signal-chip{display:inline-block;padding:2px 8px;margin:2px;border-radius:2px;font-family:var(--font);font-size:11px;font-weight:700;letter-spacing:1px}
+:where(.legacy) .it-signal-chip.bullish{background:rgb(var(--c-live) / .1);color:var(--live-text);border:1px solid var(--line)}
+:where(.legacy) .it-signal-chip.bearish{background:rgb(var(--c-negative) / .1);color:var(--negative);border:1px solid var(--line)}
+:where(.legacy) .it-signal-chip.neutral{background:rgb(var(--c-text) / .1);color:var(--text-2);border:1px solid var(--line-strong)}
+:where(.legacy) .it-warning-item{padding:8px 0;border-bottom:1px solid var(--line)}
+:where(.legacy) .it-warning-header{display:flex;align-items:center;justify-content:space-between;gap:8px}
+:where(.legacy) .it-warning-name{font-family:var(--font);font-size:11px;font-weight:700;color:var(--text)}
+:where(.legacy) .it-warning-conf{font-family:var(--font);font-size:11px;font-weight:700}
+:where(.legacy) .it-warning-badge{display:inline-block;padding:1px 6px;border-radius:2px;font-family:var(--font);font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+:where(.legacy) .it-warning-badge.bullish{background:rgb(var(--c-live) / .12);color:var(--live-text)}
+:where(.legacy) .it-warning-badge.bearish{background:rgb(var(--c-negative) / .12);color:var(--negative)}
+:where(.legacy) .it-warning-badge.watch{background:rgb(var(--c-caution) / .12);color:var(--caution)}
+:where(.legacy) .it-warning-detail{font-family:var(--font);font-size:11px;color:var(--text-2);margin-top:3px}
+:where(.legacy) .it-warning-precedent{font-family:var(--font);font-size:11px;color:var(--text-3);margin-top:2px;font-style:italic}
+:where(.legacy) .it-warning-timeframe{font-family:var(--font);font-size:11px;color:var(--text-2);margin-top:2px}
+:where(.legacy) .it-grid-alpha{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--surface-2);margin-top:0}
+:where(.legacy) .it-grid-alpha-bottom{display:grid;grid-template-columns:1.2fr 0.8fr;gap:1px;background:var(--surface-2);margin-top:0}
+@media (max-width: 768px){:where(.legacy) .it-grid,:where(.legacy) .it-grid-phase2,:where(.legacy) .it-grid-alpha,:where(.legacy) .it-grid-alpha-bottom{grid-template-columns:1fr}:where(.legacy) #network-svg{display:none}:where(.legacy) .it-header{flex-wrap:wrap;gap:8px}:where(.legacy) .it-data-rail{flex-wrap:wrap}:where(.legacy) .it-panel{min-height:auto}:where(.legacy) .sovereign-hex-grid{grid-template-columns:1fr 1fr;gap:6px;padding-bottom:50px}:where(.legacy) .sovereign-hex-center{width:60%}}
+:where(.legacy) .it-anomaly-bar{width:100%;height:8px;background:var(--surface-2);margin:12px 0;position:relative;overflow:hidden}
+:where(.legacy) .it-anomaly-fill{height:100%;transition:width 0.5s ease, background 0.5s ease}
+:where(.legacy) .it-anomaly-fill.green{background:var(--live);color:var(--on-accent)}
+:where(.legacy) .it-anomaly-fill.amber{background:var(--caution);color:var(--on-accent)}
+:where(.legacy) .it-anomaly-fill.red{background:var(--button);color:var(--on-accent)}
+:where(.legacy) .it-fee-row{display:flex;align-items:center;gap:8px;padding:2px 0;font-family:var(--mono);font-size:11px}
+:where(.legacy) .it-fee-label{width:80px;text-align:right;color:var(--text-2);flex-shrink:0}
+:where(.legacy) .it-fee-bar{flex:1;height:10px;background:rgb(var(--c-bg) / .5);position:relative;overflow:hidden}
+:where(.legacy) .it-fee-bar-fill{height:100%;background:var(--live);transition:width 0.3s ease;color:var(--on-accent)}
+:where(.legacy) .it-fee-pct{width:35px;text-align:right;color:var(--text-3);flex-shrink:0}
+:where(.legacy) .it-whale-feed{max-height:140px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--surface-2) transparent}
+:where(.legacy) .it-whale-item{font-family:var(--font);font-size:11px;padding:3px 0;color:var(--text);border-bottom:1px solid var(--line)}
+:where(.legacy) .it-whale-time{color:var(--text-3)}
+:where(.legacy) .it-whale-value{color:var(--caution);font-weight:700}
+:where(.legacy) .it-rule{font-family:var(--font);font-size:11px;padding:4px 6px;margin:2px 0;background:rgb(var(--c-mark) / .06);border-left:2px solid var(--mark);color:var(--text)}
+:where(.legacy) .it-rule.watch{border-left-color:var(--caution);background:rgb(var(--c-caution) / .06)}
+:where(.legacy) .it-rule.note{border-left-color:var(--line-strong);background:rgb(var(--c-text) / .06)}
+:where(.legacy) .it-data-rail{display:flex;align-items:center;justify-content:space-around;padding:10px 16px;border-top:1px solid var(--line);background:var(--surface);flex-wrap:wrap;gap:8px}
+:where(.legacy) .it-rail-item{display:flex;align-items:baseline;gap:6px;font-family:var(--font);font-size:12px}
+:where(.legacy) .it-rail-label{color:var(--text-2);font-size:11px;text-transform:uppercase;letter-spacing:1px}
+:where(.legacy) .it-rail-value{color:var(--text);font-weight:500}
+:where(.legacy) .it-connecting{font-family:var(--font);font-size:12px;color:var(--text-2)}
+:where(.legacy) .it-demo-overlay{position:absolute;inset:0;background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:10}
+:where(.legacy) .it-demo-badge{font-family:var(--font);font-size:13px;font-weight:700;color:var(--caution);letter-spacing:.1em;text-transform:uppercase;padding:10px 20px;border:1px solid var(--caution);margin-bottom:12px}
+:where(.legacy) .it-demo-cta{font-family:var(--font);font-size:11px;color:var(--text-2)}
+:where(.legacy) .it-demo-cta a{color:var(--caution);text-decoration:none}
+@keyframes criticalFlash{0%, 100% {border-color:var(--line)} 25%, 75% {border-color:var(--negative)}}
+:where(.legacy) .it-flash-critical{animation:criticalFlash 2s ease-in-out}
+:where(.legacy) .it-sentiment-score{font-family:var(--mono);font-size:42px;font-weight:700;line-height:1}
+:where(.legacy) .it-sentiment-trend{font-family:var(--font);font-size:16px;margin-left:8px}
+:where(.legacy) .it-source-bar{display:flex;align-items:center;gap:6px;padding:3px 0;font-family:var(--font);font-size:11px}
+:where(.legacy) .it-source-label{color:var(--text-2);min-width:48px}
+:where(.legacy) .it-source-fill-wrap{flex:1;height:6px;background:var(--surface-2);overflow:hidden}
+:where(.legacy) .it-source-fill{height:100%;transition:width 0.5s ease}
+:where(.legacy) .it-source-pct{color:var(--text-3);min-width:36px;text-align:right}
+:where(.legacy) .it-tier1-dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:6px}
+:where(.legacy) .it-tier1-dot.active{background:var(--caution);color:var(--on-accent)}
+:where(.legacy) .it-tier1-dot.inactive{background:rgb(var(--c-text) / .3)}
+:where(.legacy) .it-jurisdiction-summary{display:flex;gap:12px;margin:8px 0;font-family:var(--font);font-size:11px}
+:where(.legacy) .it-jurisdiction-count{padding:4px 8px;border-radius:2px;background:rgb(var(--c-bg) / .5)}
+:where(.legacy) .it-custody-row{display:flex;align-items:center;gap:8px;padding:4px 0;font-family:var(--font);font-size:11px}
+:where(.legacy) .it-custody-label{color:var(--text-2);min-width:100px}
+:where(.legacy) .it-custody-bar{flex:1;height:6px;background:var(--surface-2);overflow:hidden}
+:where(.legacy) .it-custody-fill{height:100%;background:var(--live);transition:width 0.5s ease;color:var(--on-accent)}
+:where(.legacy) .it-custody-value{color:var(--text);min-width:60px;text-align:right}
+:where(.legacy) #network-svg{width:100%}
+:where(.legacy) .it-graph-tooltip{position:absolute;display:none;padding:6px 10px;background:var(--surface);border:1px solid var(--line);font-family:var(--font);font-size:11px;color:var(--text);pointer-events:none;z-index:20;white-space:nowrap}
+@media (max-width: 900px){:where(.legacy) .it-grid{grid-template-columns:1fr}:where(.legacy) .it-grid-phase2{grid-template-columns:1fr}:where(.legacy) .it-data-rail{flex-direction:column;align-items:flex-start}}
+:where(.legacy) .it-panel[data-state="nominal"]{border-left:2px solid rgb(var(--c-live) / .5);transition:border-color 0.3s ease, background 0.3s ease}
+:where(.legacy) .it-panel[data-state="watch"]{border-left:2px solid var(--caution);background:rgb(var(--c-caution) / .02);transition:border-color 0.3s ease, background 0.3s ease}
+:where(.legacy) .it-panel[data-state="critical"]{border-left:2px solid var(--negative);background:rgb(var(--c-negative) / .03);transition:border-color 0.3s ease, background 0.3s ease}
+:where(.legacy) .it-panel[data-state="critical"] .it-panel-header{color:var(--negative)}
+:where(.legacy) .it-panel[data-state="scanning"]{border-left:2px solid var(--line-strong);position:relative;overflow:hidden}
+:where(.legacy) .it-panel[data-state="scanning"]::after{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:none;animation:scanLine 4s linear infinite}
+@keyframes scanLine{0% {top:0} 100% {top:100%}}
+:where(.legacy) .it-panel[data-state="loading"]{opacity:0.5}
+:where(.legacy) .it-panel[data-state="loading"] .it-panel-header::after{content:' ...'}
+@keyframes valueFlashUp{0% {color:var(--live-text)} 100% {color:var(--text)}}
+@keyframes valueFlashDown{0% {color:var(--negative)} 100% {color:var(--text)}}
+:where(.legacy) .value-flash-up{animation:valueFlashUp 450ms ease-out}
+:where(.legacy) .value-flash-down{animation:valueFlashDown 450ms ease-out}
+:where(.legacy) .it-value-primary,:where(.legacy) .it-value-row-data,:where(.legacy) .it-rail-value,:where(.legacy) .it-sentiment-score,:where(.legacy) .it-fee-pct,:where(.legacy) .it-whale-value{font-variant-numeric:tabular-nums}
+:where(.legacy) .intel-subnav{display:flex;align-items:center;padding:0 16px;height:36px;background:var(--surface);border-bottom:1px solid var(--line);gap:0}
+:where(.legacy) .intel-subnav-tab{display:flex;align-items:center;gap:6px;padding:0 16px;height:36px;font-family:var(--font);font-size:11px;font-weight:400;text-transform:uppercase;letter-spacing:.1em;color:var(--text-3);text-decoration:none;border-bottom:2px solid transparent;transition:color 0.2s ease, border-color 0.2s ease;white-space:nowrap}
+:where(.legacy) .intel-subnav-tab:hover{color:var(--text-2)}
+:where(.legacy) .intel-subnav-tab.active{color:var(--text);font-weight:600;border-bottom-color:var(--mark)}
+:where(.legacy) .subnav-dot{width:6px;height:6px;border-radius:50%;background:rgb(var(--c-text) / .3);flex-shrink:0}
+:where(.legacy) .subnav-dot.live{background:var(--live);color:var(--on-accent)}
+:where(.legacy) .subnav-dot.alert{background:var(--caution);color:var(--on-accent)}
+:where(.legacy) .subnav-badge{display:inline-flex;align-items:center;justify-content:center;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--button);color:var(--on-accent);font-size:11px;font-weight:700;font-family:var(--font);line-height:1}
+:where(.legacy) .it-threat-matrix{width:100%;height:80px;background:var(--surface);border:1px solid var(--line);position:relative;overflow:hidden;margin-top:1px}
+:where(.legacy) .it-threat-matrix-grid{position:absolute;inset:0;background-size:40px 16px}
+:where(.legacy) .it-threat-lane{position:absolute;left:120px;right:80px;height:12px;display:flex;align-items:center}
+:where(.legacy) .it-threat-lane-label{position:absolute;left:16px;font-family:var(--font);font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--text-3);width:90px}
+:where(.legacy) .it-threat-lane:nth-child(2){top:6px}
+:where(.legacy) .it-threat-lane:nth-child(3){top:20px}
+:where(.legacy) .it-threat-lane:nth-child(4){top:34px}
+:where(.legacy) .it-threat-lane:nth-child(5){top:48px}
+:where(.legacy) .it-threat-lane:nth-child(6){top:62px}
+:where(.legacy) .it-threat-dot{width:6px;height:6px;border-radius:50%;position:absolute;transition:opacity 0.5s ease}
+:where(.legacy) .it-threat-convergence-line{position:absolute;width:2px;top:4px;bottom:4px;background:var(--data-line);opacity:0.8;color:var(--on-accent)}
+:where(.legacy) .it-threat-state{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-family:var(--font);font-size:20px;font-weight:700;letter-spacing:.1em;color:var(--live-text)}
+:where(.legacy) .it-threat-state.watch{color:var(--caution)}
+:where(.legacy) .it-threat-state.alert{color:var(--caution)}
+:where(.legacy) .it-threat-state.critical{color:var(--negative)}
+@media (max-width: 900px){:where(.legacy) .intel-subnav{overflow-x:auto}:where(.legacy) .intel-subnav-tab{padding:0 10px;font-size:11px}:where(.legacy) .it-threat-matrix{height:60px}:where(.legacy) .it-threat-lane-label{display:none}:where(.legacy) .it-threat-lane{left:8px}:where(.legacy) .it-threat-state{font-size:14px}}
+</style>
+{% endblock %}
+{% block content %}
+<h1 class="sr-only">{{ self.title()|replace(" | Protocol Pulse", "")|replace(" - Protocol Pulse", "")|replace(" — Protocol Pulse", "") }}</h1>
+<body class="intel-terminal">
+<div class="it-container">
+    <div class="it-header">
+        <div class="it-header-left">
+            <div class="it-logo">PP</div>
+            <div class="it-title">Intelligence Terminal</div>
+            <div class="it-status">
+                <div class="it-status-dot"></div>
+                <span id="itConnectionStatus">CONNECTING<span class="it-blink">_</span></span>
+            </div>
+        </div>
+        <div class="it-clock" id="itClock">--:--:-- ET</div>
+    </div>
+    {% include "macros/intel_subnav.html" %}
+    <div class="it-alert-rail" id="itAlertRail">
+        {% if demo_mode %}
+        <div class="it-alert-critical" style="display:flex">
+            <div class="pulse-indicator"></div>
+            <span>[ CLASSIFIED — Commander Access Required ]</span>
+        </div>
+        <div class="it-alert-notes"><a href="/join" style="color:var(--text-2);text-decoration:none">UNLOCK ALERTS →</a></div>
+        {% else %}
+        <div class="it-alert-critical" id="itAlertCritical" style="display:none">
+            <div class="pulse-indicator"></div>
+            <span id="itCriticalText"></span>
+        </div>
+        <div class="it-alert-watch" id="itAlertWatch" style="display:none">
+            <span id="itWatchText"></span>
+        </div>
+        <div class="it-alert-notes" id="itAlertNotes">0 NOTES</div>
+        {% endif %}
+    </div>
+    <div class="it-grid">
+        <div class="it-panel" id="panelSentinel" data-state="nominal">
+            <div class="it-panel-header">Sentinel Core</div>
+            <div class="it-value-label">PCAF ANOMALY SCORE</div>
+            <div class="it-value-primary" id="itPcafScore">--</div>
+            <div class="it-anomaly-bar">
+                <div class="it-anomaly-fill green" id="itAnomalyFill" style="width:0%"></div>
+            </div>
+            <div class="it-value-row">
+                <span class="it-value-row-label">Top Signal</span>
+                <span class="it-value-row-data" id="itTopSignal">--</span>
+            </div>
+            <div class="it-value-row">
+                <span class="it-value-row-label">Confidence</span>
+                <span class="it-value-row-data" id="itConfidence">--%</span>
+            </div>
+            <div style="margin-top:12px">
+                <div class="it-value-label" style="margin-bottom:6px">ACTIVE RULES</div>
+                <div id="itActiveRules">
+                    <div class="it-connecting">No signals<span class="it-blink">_</span></div>
+                </div>
+            </div>
+            {% if demo_mode %}
+            <div class="it-demo-overlay">
+                <div class="it-demo-badge">CLASSIFIED — Commander Access Required</div>
+                <div class="it-demo-cta"><a href="/join" class="demo-unlock-link">Unlock — $29/mo</a></div>
+            </div>
+            {% endif %}
+        </div>
+        <div class="it-panel" id="panelConvergence" data-state="scanning">
+            <div class="it-panel-header">Convergence Matrix</div>
+            <div class="it-value-label">CONVERGENCE STATE</div>
+            <div class="it-value-primary" id="itConvergenceState" style="font-size:28px">IDLE</div>
+            <div class="it-anomaly-bar" style="margin-top:8px">
+                <div class="it-anomaly-fill green" id="itConvergenceFill" style="width:0%"></div>
+            </div>
+            <div class="it-value-row">
+                <span class="it-value-row-label">Active Signals</span>
+                <span class="it-value-row-data" id="itConvergenceSignals">0</span>
+            </div>
+            <div class="it-value-row">
+                <span class="it-value-row-label">Contradiction</span>
+                <span class="it-value-row-data" id="itConvergenceContradiction" style="color:var(--live-text)">CLEAR</span>
+            </div>
+            <div style="margin-top:12px">
+                <div class="it-value-label" style="margin-bottom:6px">PATTERN STATUS</div>
+                <div id="itConvergencePatterns">
+                    <div class="it-connecting">Initializing<span class="it-blink">_</span></div>
+                </div>
+            </div>
+            <div style="margin-top:12px">
+                <div class="it-value-label" style="margin-bottom:6px">SIGNAL FEED</div>
+                <div id="itConvergenceSignalFeed" style="max-height:120px;overflow-y:auto">
+                    <div class="it-connecting">Waiting<span class="it-blink">_</span></div>
+                </div>
+            </div>
+            {% if demo_mode %}
+            <div class="it-demo-overlay">
+                <div class="it-demo-badge">CLASSIFIED — Commander Access Required</div>
+                <div class="it-demo-cta"><a href="/join" class="demo-unlock-link">Unlock — $29/mo</a></div>
+            </div>
+            {% endif %}
+        </div>
+        <div class="it-panel" id="panelMempool" data-state="nominal">
+            <div class="it-panel-header">Mempool Live</div>
+            <div class="it-value-label">UNCONFIRMED TXS</div>
+            <div class="it-value-primary" id="itMempoolCount">--</div>
+            <div class="it-value-row">
+                <span class="it-value-row-label">Mempool Size</span>
+                <span class="it-value-row-data" id="itMempoolVsize">-- vMB</span>
+            </div>
+            <div class="it-value-row">
+                <span class="it-value-row-label">Total Fees</span>
+                <span class="it-value-row-data" id="itMempoolFees">-- BTC</span>
+            </div>
+            <div style="margin-top:12px">
+                <div class="it-value-label" style="margin-bottom:6px">FEE BANDS (sat/vB)</div>
+                <div id="itFeeHistogram">
+                    <div class="it-connecting">Loading<span class="it-blink">_</span></div>
+                </div>
+            </div>
+            <div style="margin-top:12px">
+                <div class="it-value-label" style="margin-bottom:6px">WHALE TX FEED</div>
+                <div class="it-whale-feed" id="itWhaleFeed">
+                    <div class="it-connecting">Monitoring<span class="it-blink">_</span></div>
+                </div>
+            </div>
+            {% if demo_mode %}
+            <div class="it-demo-overlay">
+                <div class="it-demo-badge">CLASSIFIED — Commander Access Required</div>
+                <div class="it-demo-cta"><a href="/join" class="demo-unlock-link">Unlock — $29/mo</a></div>
+            </div>
+            {% endif %}
+        </div>
+        <div class="it-panel" id="panelNetwork" data-state="nominal">
+            <div class="it-panel-header">Network State</div>
+            <div class="it-value-label">BLOCK HEIGHT</div>
+            <div class="it-value-primary" id="itBlockHeight">--</div>
+            <div class="it-value-row">
+                <span class="it-value-row-label">Hashrate (3d avg)</span>
+                <span class="it-value-row-data" id="itHashrate">-- EH/s</span>
+            </div>
+            <div class="it-value-row">
+                <span class="it-value-row-label">Difficulty Change</span>
+                <span class="it-value-row-data" id="itDifficulty">--%</span>
+            </div>
+            <div class="it-value-row">
+                <span class="it-value-row-label">Next Adj Progress</span>
+                <span class="it-value-row-data" id="itNextAdj">--%</span>
+            </div>
+            <div class="it-value-row">
+                <span class="it-value-row-label">Avg Block Time (10)</span>
+                <span class="it-value-row-data" id="itAvgBlockTime">--s</span>
+            </div>
+            <div class="it-value-row">
+                <span class="it-value-row-label">Orphans (6h)</span>
+                <span class="it-value-row-data" id="itOrphanCount">--</span>
+            </div>
+            {% if demo_mode %}
+            <div class="it-demo-overlay">
+                <div class="it-demo-badge">CLASSIFIED — Commander Access Required</div>
+                <div class="it-demo-cta"><a href="/join" class="demo-unlock-link">Unlock — $29/mo</a></div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+    <div class="it-threat-matrix" id="itThreatMatrix">
+        <div class="it-threat-matrix-grid"></div>
+        <div class="it-threat-lane"><span class="it-threat-lane-label" style="top:6px">ON-CHAIN</span></div>
+        <div class="it-threat-lane"><span class="it-threat-lane-label" style="top:20px">MACRO</span></div>
+        <div class="it-threat-lane"><span class="it-threat-lane-label" style="top:34px">SENTIMENT</span></div>
+        <div class="it-threat-lane"><span class="it-threat-lane-label" style="top:48px">REGULATORY</span></div>
+        <div class="it-threat-lane"><span class="it-threat-lane-label" style="top:62px">TECHNICAL</span></div>
+        <canvas id="threatCanvas" style="position:absolute;left:120px;top:0;right:80px;bottom:0;width:calc(100% - 200px);height:100%"></canvas>
+        <div class="it-threat-state" id="itThreatState">IDLE</div>
+    </div>
+    <div class="it-grid-phase2">
+        <div class="it-panel" id="panelSentiment" data-state="nominal">
+            <div class="it-panel-header">Sentiment Pulse</div>
+            <div class="it-value-label">NETWORK SENTIMENT</div>
+            <div style="display:flex;align-items:baseline;gap:8px;margin:4px 0 8px">
+                <div class="it-sentiment-score" id="itSentimentScore" style="color:var(--live-text)">0</div>
+                <span class="it-sentiment-trend" id="itSentimentTrend">→ stable</span>
+            </div>
+            <div class="it-value-row">
+                <span class="it-value-row-label">30m Ago</span>
+                <span class="it-value-row-data" id="itSentiment30m">0</span>
+            </div>
+            <div style="margin-top:10px">
+                <div class="it-value-label" style="margin-bottom:6px">SOURCE BREAKDOWN</div>
+                <div class="it-source-bar">
+                    <span class="it-source-label">X</span>
+                    <div class="it-source-fill-wrap"><div class="it-source-fill" id="itSrcX" style="width:0%;background:var(--live)"></div></div>
+                    <span class="it-source-pct" id="itSrcXPct">0%</span>
+                </div>
+                <div class="it-source-bar">
+                    <span class="it-source-label">Nostr</span>
+                    <div class="it-source-fill-wrap"><div class="it-source-fill" id="itSrcNostr" style="width:0%;background:var(--data-line)"></div></div>
+                    <span class="it-source-pct" id="itSrcNostrPct">0%</span>
+                </div>
+                <div class="it-source-bar">
+                    <span class="it-source-label">Reddit</span>
+                    <div class="it-source-fill-wrap"><div class="it-source-fill" id="itSrcReddit" style="width:0%;background:var(--button)"></div></div>
+                    <span class="it-source-pct" id="itSrcRedditPct">0%</span>
+                </div>
+            </div>
+            <div class="it-value-row" style="margin-top:8px">
+                <span class="it-value-row-label"><span class="it-tier1-dot inactive" id="itTier1Dot"></span>TIER 1 SIGNAL</span>
+                <span class="it-value-row-data" id="itTier1Status" style="color:var(--text-3)">QUIET</span>
+            </div>
+            <div class="it-value-row">
+                <span class="it-value-row-label">Volume (24h)</span>
+                <span class="it-value-row-data" id="itSentimentVolume">0 posts</span>
+            </div>
+            {% if demo_mode %}
+            <div class="it-demo-overlay">
+                <div class="it-demo-badge">CLASSIFIED — Commander Access Required</div>
+                <div class="it-demo-cta"><a href="/join" class="demo-unlock-link">Unlock — $29/mo</a></div>
+            </div>
+            {% endif %}
+        </div>
+        <div class="it-panel" id="panelGraph" data-state="nominal" style="min-height:320px">
+            <div class="it-panel-header">Network State</div>
+            <svg id="network-svg" height="260"></svg>
+            <div class="it-graph-tooltip" id="networkTooltip"></div>
+            {% if demo_mode %}
+            <div class="it-demo-overlay">
+                <div class="it-demo-badge">CLASSIFIED — Commander Access Required</div>
+                <div class="it-demo-cta"><a href="/join" class="demo-unlock-link">Unlock — $29/mo</a></div>
+            </div>
+            {% endif %}
+        </div>
+        <div class="it-panel" id="panelSovereign" data-state="nominal">
+            <div class="it-panel-header">Sovereign Intelligence</div>
+            <div class="it-value-label">LATEST CBDC ALERT</div>
+            <div id="itSovereignAlert" style="font-family:var(--font);font-size:11px;color:var(--caution);margin:4px 0 8px;min-height:28px">
+                <div class="it-connecting">Monitoring<span class="it-blink">_</span></div>
+            </div>
+            <div class="it-value-label" style="margin-bottom:4px">JURISDICTIONS</div>
+            <div class="it-jurisdiction-summary">
+                <span class="it-jurisdiction-count" style="color:var(--live-text)"><span id="itJurFriendly">0</span> FRIENDLY</span>
+                <span class="it-jurisdiction-count" style="color:var(--caution)"><span id="itJurNeutral">0</span> NEUTRAL</span>
+                <span class="it-jurisdiction-count" style="color:var(--accent)"><span id="itJurHostile">0</span> HOSTILE</span>
+            </div>
+            <div style="margin-top:10px">
+                <div class="it-value-label" style="margin-bottom:6px">SELF-CUSTODY HEALTH</div>
+                <div class="it-custody-row">
+                    <span class="it-custody-label">Exch Reserves</span>
+                    <div class="it-custody-bar"><div class="it-custody-fill" id="itCustodyReserves" style="width:0%"></div></div>
+                    <span class="it-custody-value" id="itCustodyReservesPct">--%</span>
+                </div>
+                <div class="it-custody-row">
+                    <span class="it-custody-label">Coinjoin Vol</span>
+                    <div class="it-custody-bar"><div class="it-custody-fill" id="itCustodyCoinjoin" style="width:50%;background:var(--live)"></div></div>
+                    <span class="it-custody-value" id="itCustodyCoinjoinVal">--</span>
+                </div>
+                <div class="it-custody-row">
+                    <span class="it-custody-label">CDD Signal</span>
+                    <div class="it-custody-bar"><div class="it-custody-fill" id="itCustodyCDD" style="width:30%;background:var(--live)"></div></div>
+                    <span class="it-custody-value" id="itCustodyCDDVal">--</span>
+                </div>
+            </div>
+            <div class="it-value-row" style="margin-top:8px">
+                <span class="it-value-row-label">Capital Flight</span>
+                <span class="it-value-row-data" id="itCapitalFlight" style="color:var(--live-text)">CLEAR</span>
+            </div>
+            {% if demo_mode %}
+            <div class="it-demo-overlay">
+                <div class="it-demo-badge">CLASSIFIED — Commander Access Required</div>
+                <div class="it-demo-cta"><a href="/join" class="demo-unlock-link">Unlock — $29/mo</a></div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+    <div class="it-grid-phase2">
+        <div class="it-panel" id="panelDarkPool" data-state="nominal" data-shortcut="d">
+            <div class="it-panel-header" style="cursor:pointer" onclick="toggleDrilldown(this)">Dark Pool / Whale Intel</div>
+            <div class="it-value-label">DARK POOL SIGNAL</div>
+            <div style="display:flex;align-items:baseline;gap:8px;margin:4px 0 8px">
+                <span class="it-value-primary" id="itDarkPoolSignal" style="font-size:20px;color:var(--live-text)">CLEAR</span>
+            </div>
+            <div class="it-value-row">
+                <span class="it-value-row-label">Volume (4h)</span>
+                <span class="it-value-row-data" id="itDarkPoolVol">0 BTC</span>
+            </div>
+            <div class="it-value-row">
+                <span class="it-value-row-label">Tx Count (4h)</span>
+                <span class="it-value-row-data" id="itDarkPoolTx">0</span>
+            </div>
+            <div class="it-value-row">
+                <span class="it-value-row-label">Exchange Flow %</span>
+                <span class="it-value-row-data" id="itDarkPoolExchPct">0%</span>
+            </div>
+            <div style="margin-top:10px;border-top:1px solid var(--line);padding-top:8px">
+                <div class="it-value-label" style="margin-bottom:4px">WHALE COORDINATION</div>
+                <div class="it-value-row">
+                    <span class="it-value-row-label">Signal</span>
+                    <span class="it-value-row-data" id="itWhaleCoordSignal" style="color:var(--live-text)">CLEAR</span>
+                </div>
+                <div class="it-value-row">
+                    <span class="it-value-row-label">Txs (90min)</span>
+                    <span class="it-value-row-data" id="itWhaleCoordCount">0</span>
+                </div>
+                <div class="it-value-row">
+                    <span class="it-value-row-label">Taint Linked</span>
+                    <span class="it-value-row-data" id="itWhaleCoordTaint" style="color:var(--live-text)">NO</span>
+                </div>
+                <div class="it-value-row">
+                    <span class="it-value-row-label">Total BTC</span>
+                    <span class="it-value-row-data" id="itWhaleCoordBtc">0</span>
+                </div>
+            </div>
+            <div class="it-drilldown" style="display:none">
+                <div class="it-value-label" style="margin-top:8px">TOP DARK POOL DESTINATIONS</div>
+                <div id="itDarkPoolDest" style="font-family:var(--font);font-size:11px;color:var(--text-3)">None</div>
+            </div>
+        </div>
+        <div class="it-panel" id="panelMiner" data-state="nominal" data-shortcut="m">
+            <div class="it-panel-header" style="cursor:pointer" onclick="toggleDrilldown(this)">Miner Health</div>
+            <div class="it-value-label">MINER HEALTH SCORE</div>
+            <div style="display:flex;align-items:baseline;gap:8px;margin:4px 0 4px">
+                <span class="it-value-primary" id="itMinerScore">100</span>
+                <span style="font-family:var(--font);font-size:12px" id="itMinerLabel">HEALTHY</span>
+            </div>
+            <div class="it-anomaly-bar">
+                <div class="it-anomaly-fill green" id="itMinerFill" style="width:100%"></div>
+            </div>
+            <div class="it-value-row">
+                <span class="it-value-row-label">Hashrate Impact</span>
+                <span class="it-value-row-data" id="itMinerHashrate">0</span>
+            </div>
+            <div class="it-value-row">
+                <span class="it-value-row-label">Difficulty Impact</span>
+                <span class="it-value-row-data" id="itMinerDifficulty">0</span>
+            </div>
+            <div class="it-value-row">
+                <span class="it-value-row-label">Fee Pressure</span>
+                <span class="it-value-row-data" id="itMinerFees">0</span>
+            </div>
+            <div class="it-value-row">
+                <span class="it-value-row-label">Block Time</span>
+                <span class="it-value-row-data" id="itMinerBlockTime">0</span>
+            </div>
+            <div class="it-value-row">
+                <span class="it-value-row-label">Exchange Flow</span>
+                <span class="it-value-row-data" id="itMinerExchFlow">0</span>
+            </div>
+            <div class="it-value-row" id="itMiner90dRow" style="display:none">
+                <span class="it-value-row-label" style="color:var(--accent)">90-DAY LOW</span>
+                <span class="it-value-row-data" style="color:var(--accent)">YES</span>
+            </div>
+        </div>
+        <div class="it-panel" id="panelPrivacy" data-state="nominal" data-shortcut="p">
+            <div class="it-panel-header" style="cursor:pointer" onclick="toggleDrilldown(this)">Privacy Tech / DeFi</div>
+            <div class="it-value-label">SOVEREIGNTY INDEX</div>
+            <div style="display:flex;align-items:baseline;gap:8px;margin:4px 0 4px">
+                <span class="it-value-primary" id="itSovIndex" style="font-size:24px">50</span>
+                <span style="font-family:var(--font);font-size:11px;color:var(--text-2)">/100</span>
+            </div>
+            <div class="it-anomaly-bar">
+                <div class="it-anomaly-fill green" id="itSovIndexFill" style="width:50%"></div>
+            </div>
+            <div class="it-value-row">
+                <span class="it-value-row-label">Taproot Txs</span>
+                <span class="it-value-row-data" id="itTaprootPct">0%</span>
+            </div>
+            <div class="it-value-row">
+                <span class="it-value-row-label">Tor Nodes</span>
+                <span class="it-value-row-data" id="itTorPct">0%</span>
+            </div>
+            <div class="it-value-row">
+                <span class="it-value-row-label">Coinjoin</span>
+                <span class="it-value-row-data" id="itCoinjoinSignal">NORMAL</span>
+            </div>
+            <div class="it-value-row">
+                <span class="it-value-row-label">Nostr (24h)</span>
+                <span class="it-value-row-data" id="itNostrEvents">0</span>
+            </div>
+            <div style="margin-top:10px;border-top:1px solid var(--line);padding-top:8px">
+                <div class="it-value-label" style="margin-bottom:4px">DEFI BTC COLLATERAL</div>
+                <div class="it-value-row">
+                    <span class="it-value-row-label">Total in DeFi</span>
+                    <span class="it-value-row-data" id="itDefiBtcTotal">0 BTC</span>
+                </div>
+                <div class="it-value-row">
+                    <span class="it-value-row-label">24h Delta</span>
+                    <span class="it-value-row-data" id="itDefiBtcDelta">0 BTC</span>
+                </div>
+                <div class="it-value-row">
+                    <span class="it-value-row-label">Signal</span>
+                    <span class="it-value-row-data" id="itDefiBtcSignal" style="color:var(--text-3)">NEUTRAL</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="it-grid-alpha">
+        <div class="it-panel" id="panelSignalMatrix" data-state="scanning" data-shortcut="x">
+            <div class="it-panel-header">Sovereign Signal Matrix</div>
+            <div class="sovereign-hex-grid" id="sovereignHexGrid">
+                <div class="sovereign-hex" id="hexMiner">
+                    <div class="sovereign-hex-label">Miner Health</div>
+                    <div class="sovereign-hex-score" id="itRL_miner">--</div>
+                    <div class="sovereign-hex-trend" id="itHT_miner"></div>
+                </div>
+                <div class="sovereign-hex" id="hexExchange">
+                    <div class="sovereign-hex-label">Exchange Pressure</div>
+                    <div class="sovereign-hex-score" id="itRL_exch">--</div>
+                    <div class="sovereign-hex-trend" id="itHT_exch"></div>
+                </div>
+                <div class="sovereign-hex" id="hexNarrative">
+                    <div class="sovereign-hex-label">Narrative Mom</div>
+                    <div class="sovereign-hex-score" id="itRL_narr">--</div>
+                    <div class="sovereign-hex-trend" id="itHT_narr"></div>
+                </div>
+                <div class="sovereign-hex" id="hexOnchain">
+                    <div class="sovereign-hex-label">On-Chain Acc</div>
+                    <div class="sovereign-hex-score" id="itRL_chain">--</div>
+                    <div class="sovereign-hex-trend" id="itHT_chain"></div>
+                </div>
+                <div class="sovereign-hex" id="hexMacro">
+                    <div class="sovereign-hex-label">Macro Correlation</div>
+                    <div class="sovereign-hex-score" id="itRL_macro">--</div>
+                    <div class="sovereign-hex-trend" id="itHT_macro"></div>
+                </div>
+                <div class="sovereign-hex" id="hexOptions">
+                    <div class="sovereign-hex-label">Options Market</div>
+                    <div class="sovereign-hex-score" id="itRL_options">--</div>
+                    <div class="sovereign-hex-trend" id="itHT_options"></div>
+                </div>
+                <div class="sovereign-hex-center" id="hexCenter">
+                    <div class="sovereign-hex-label">Sovereign Score</div>
+                    <div class="sovereign-hex-score" id="itMatrixComposite">--</div>
+                    <div class="sovereign-hex-bias" id="itMatrixBias">COMPUTING</div>
+                </div>
+            </div>
+            {% if demo_mode %}
+            <div class="it-demo-overlay">
+                <div class="it-demo-badge">CLASSIFIED — Commander Access Required</div>
+                <div class="it-demo-cta"><a href="/join" class="demo-unlock-link">Unlock — $29/mo</a></div>
+            </div>
+            {% endif %}
+        </div>
+        <div class="it-panel" id="panelDivergence" data-state="nominal">
+            <div class="it-panel-header">Cross-Signal Divergence</div>
+            <div id="itDivergenceAlerts">
+                <div class="it-connecting">Scanning signals<span class="it-blink">_</span></div>
+            </div>
+            <div style="margin-top:12px">
+                <div class="it-value-label" style="margin-bottom:6px">SIGNAL ALIGNMENT</div>
+                <div style="display:flex;gap:12px;margin-bottom:8px">
+                    <div style="text-align:center">
+                        <div style="font-family:var(--font);font-size:20px;font-weight:700;color:var(--live-text)" id="itDivBullCount">0</div>
+                        <div style="font-family:var(--font);font-size:11px;letter-spacing:1px;color:var(--text-2)">BULLISH</div>
+                    </div>
+                    <div style="text-align:center">
+                        <div style="font-family:var(--font);font-size:20px;font-weight:700;color:var(--text-3)" id="itDivNeutralCount">0</div>
+                        <div style="font-family:var(--font);font-size:11px;letter-spacing:1px;color:var(--text-2)">NEUTRAL</div>
+                    </div>
+                    <div style="text-align:center">
+                        <div style="font-family:var(--font);font-size:20px;font-weight:700;color:var(--accent)" id="itDivBearCount">0</div>
+                        <div style="font-family:var(--font);font-size:11px;letter-spacing:1px;color:var(--text-2)">BEARISH</div>
+                    </div>
+                </div>
+                <div id="itDivSignalChips"></div>
+            </div>
+            {% if demo_mode %}
+            <div class="it-demo-overlay">
+                <div class="it-demo-badge">CLASSIFIED — Commander Access Required</div>
+                <div class="it-demo-cta"><a href="/join" class="demo-unlock-link">Unlock — $29/mo</a></div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+    <div class="it-grid-alpha-bottom">
+        <div class="it-panel" id="panelNarrative" data-state="scanning">
+            <div class="it-panel-header">Narrative Momentum Tracker</div>
+            <div style="display:flex;gap:12px;margin-bottom:8px">
+                <div>
+                    <div class="it-value-label">ARTICLES (3D)</div>
+                    <div class="it-value-primary" id="itNarrCount3d" style="font-size:20px">--</div>
+                </div>
+                <div>
+                    <div class="it-value-label">ARTICLES (10D)</div>
+                    <div class="it-value-primary" id="itNarrCount10d" style="font-size:20px">--</div>
+                </div>
+            </div>
+            <div class="it-value-label" style="margin-bottom:6px">TOPIC MOMENTUM</div>
+            <div id="itNarrMomentum">
+                <div class="it-connecting">Analyzing articles<span class="it-blink">_</span></div>
+            </div>
+            <div style="margin-top:10px">
+                <div class="it-value-label" style="margin-bottom:4px">LEADING SIGNALS</div>
+                <div id="itNarrLeading">
+                    <div style="font-family:var(--font);font-size:11px;color:var(--text-3)">No signals</div>
+                </div>
+            </div>
+            <div style="margin-top:10px">
+                <div class="it-value-label" style="margin-bottom:4px">TRENDING TAGS</div>
+                <div id="itNarrTags" style="display:flex;flex-wrap:wrap;gap:4px">
+                    <div class="it-connecting">Loading<span class="it-blink">_</span></div>
+                </div>
+            </div>
+            {% if demo_mode %}
+            <div class="it-demo-overlay">
+                <div class="it-demo-badge">CLASSIFIED — Commander Access Required</div>
+                <div class="it-demo-cta"><a href="/join" class="demo-unlock-link">Unlock — $29/mo</a></div>
+            </div>
+            {% endif %}
+        </div>
+        <div class="it-panel" id="panelEarlyWarning" data-state="scanning">
+            <div class="it-panel-header">Early Warning Feed</div>
+            <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:8px">
+                <div class="it-value-label">ACTIVE WARNINGS</div>
+                <div class="it-value-primary" id="itEwCount" style="font-size:20px;color:var(--caution)">0</div>
+            </div>
+            <div id="itEarlyWarnings">
+                <div class="it-connecting">Scanning precursors<span class="it-blink">_</span></div>
+            </div>
+            {% if demo_mode %}
+            <div class="it-demo-overlay">
+                <div class="it-demo-badge">CLASSIFIED — Commander Access Required</div>
+                <div class="it-demo-cta"><a href="/join" class="demo-unlock-link">Unlock — $29/mo</a></div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+    <div class="it-data-rail">
+        <div class="it-rail-item">
+            <span class="it-rail-label">BTC</span>
+            <span class="it-rail-value" id="itPrice">$--</span>
+        </div>
+        <div class="it-rail-item">
+            <span class="it-rail-label">24h</span>
+            <span class="it-rail-value" id="itPriceChange">--%</span>
+        </div>
+        <div class="it-rail-item">
+            <span class="it-rail-label">F&G</span>
+            <span class="it-rail-value" id="itFng">--</span>
+        </div>
+        <div class="it-rail-item">
+            <span class="it-rail-label">LN Cap</span>
+            <span class="it-rail-value" id="itLnCapacity">-- BTC</span>
+        </div>
+        <div class="it-rail-item">
+            <span class="it-rail-label">LN Chan</span>
+            <span class="it-rail-value" id="itLnChannels">--</span>
+        </div>
+        <div class="it-rail-item">
+            <span class="it-rail-label">ETF</span>
+            <span class="it-rail-value" id="itEtfFlow" style="color:var(--text-3)">→ NEUTRAL $0M</span>
+        </div>
+        <div class="it-rail-item">
+            <span class="it-rail-label">CME</span>
+            <span class="it-rail-value" id="itCmeBasis">+0.0%</span>
+        </div>
+        <div class="it-rail-item">
+            <span class="it-rail-label">Sentinel</span>
+            <span class="it-rail-value" id="itSentinelStatus" style="color:var(--live-text)">ACTIVE</span>
+        </div>
+    </div>
+    <div class="it-kb-overlay" id="itKbOverlay">
+        <h3 aria-level="2">KEYBOARD SHORTCUTS</h3>
+        <div class="kb-row"><span class="kb-key">C</span><span>Convergence Matrix</span></div>
+        <div class="kb-row"><span class="kb-key">S</span><span>Sentinel Core</span></div>
+        <div class="kb-row"><span class="kb-key">M</span><span>Mempool Live</span></div>
+        <div class="kb-row"><span class="kb-key">D</span><span>Dark Pool / Whale</span></div>
+        <div class="kb-row"><span class="kb-key">P</span><span>Privacy Tech</span></div>
+        <div class="kb-row"><span class="kb-key">?</span><span>This help</span></div>
+        <div style="margin-top:12px;color:var(--text-3);font-size:11px">Press any key to close</div>
+    </div>
+</div>
+<script>
+(function() {
+    'use strict';
+    const DEMO_MODE = {{ 'true' if demo_mode else 'false' }};
+    const SSE_URL = '/api/intelligence/stream';
+    let sse = null;
+    let reconnectDelay = 1000;
+    let lastDataTs = 0;
+    // ── Clock ──────────────────────────────────────────────────
+    function updateClock() {
+        const now = new Date();
+        const et = now.toLocaleTimeString('en-US', {
+            timeZone: 'America/New_York',
+            hour12: false,
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit'
+        });
+        document.getElementById('itClock').textContent = et + ' ET';
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+    // ── Number formatting ──────────────────────────────────────
+    function fmtNum(n) {
+        if (n === null || n === undefined) return '--';
+        return n.toLocaleString('en-US');
+    }
+    function fmtPrice(n) {
+        if (!n) return '$--';
+        return '$' + n.toLocaleString('en-US', {maximumFractionDigits: 0});
+    }
+    // ── Staleness check ────────────────────────────────────────
+    function isStale(ts) {
+        if (!ts) return true;
+        return (Date.now() / 1000 - ts) > 60;
+    }
+    function setVal(id, value, ts) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.textContent = value;
+        if (isStale(ts)) {
+            el.classList.add('it-stale');
+        } else {
+            el.classList.remove('it-stale');
+        }
+    }
+    // ── Fee histogram render ───────────────────────────────────
+    function renderFeeHistogram(histogram) {
+        const container = document.getElementById('itFeeHistogram');
+        if (!histogram || !histogram.length) {
+            container.innerHTML = '<div class="it-connecting">No data<span class="it-blink">_</span></div>';
+            return;
+        }
+        const totalVsize = histogram.reduce((s, b) => s + (b.vsize || 0), 0) || 1;
+        let html = '';
+        for (const band of histogram) {
+            const pct = Math.round((band.vsize / totalVsize) * 100);
+            if (pct === 0 && band.min_fee > 100) continue;
+            const label = band.max_fee >= 9999 ? band.min_fee + '+' : band.min_fee + '-' + band.max_fee;
+            const color = band.min_fee <= 10 ? '#67D8A0' :
+                          band.min_fee <= 50 ? '#F8C15C' : '#F7931A';
+            html += `<div class="it-fee-row">
+                <span class="it-fee-label">${label}</span>
+                <div class="it-fee-bar"><div class="it-fee-bar-fill" style="width:${pct}%;background:${color}"></div></div>
+                <span class="it-fee-pct">${pct}%</span>
+            </div>`;
+        }
+        container.innerHTML = html || '<div class="it-connecting">Empty<span class="it-blink">_</span></div>';
+    }
+    // ── Whale feed render ──────────────────────────────────────
+    function renderWhaleFeed(whales) {
+        const container = document.getElementById('itWhaleFeed');
+        if (!whales || !whales.length) {
+            container.innerHTML = '<div class="it-connecting">No whales detected<span class="it-blink">_</span></div>';
+            return;
+        }
+        let html = '';
+        for (const w of whales.slice(0, 10)) {
+            const t = new Date(w.timestamp * 1000);
+            const ts = t.toLocaleTimeString('en-US', {hour12: false, hour:'2-digit', minute:'2-digit'});
+            const txid = (w.txid || '').substring(0, 8);
+            html += `<div class="it-whale-item">
+                <span class="it-whale-time">[${ts}]</span>
+                <span class="it-whale-value">${w.value_btc} BTC</span>
+                <span style="color:#8A9A91">${txid}...</span>
+            </div>`;
+        }
+        container.innerHTML = html;
+    }
+    // ── Active rules render ────────────────────────────────────
+    function renderActiveRules(rules) {
+        const container = document.getElementById('itActiveRules');
+        if (!rules || !rules.length) {
+            container.innerHTML = '<div style="font-family:var(--mono);font-size:10px;color:#8A9A91">No active signals</div>';
+            return;
+        }
+        let html = '';
+        for (const r of rules) {
+            html += `<div class="it-rule">${r}</div>`;
+        }
+        container.innerHTML = html;
+    }
+    // ── Alert rail render ──────────────────────────────────────
+    function renderAlerts(alerts) {
+        if (!alerts || !alerts.active) return;
+        const active = alerts.active;
+        const criticals = active.filter(a => a.tier === 'CRITICAL');
+        const watches = active.filter(a => a.tier === 'WATCH');
+        const notes = active.filter(a => a.tier === 'NOTE');
+        const critEl = document.getElementById('itAlertCritical');
+        const critText = document.getElementById('itCriticalText');
+        if (criticals.length > 0) {
+            critEl.style.display = 'flex';
+            critText.textContent = criticals[0].message;
+        } else {
+            critEl.style.display = 'none';
+        }
+        const watchEl = document.getElementById('itAlertWatch');
+        const watchText = document.getElementById('itWatchText');
+        if (watches.length > 0) {
+            watchEl.style.display = 'block';
+            watchText.textContent = watches[0].message;
+        } else {
+            watchEl.style.display = 'none';
+        }
+        document.getElementById('itAlertNotes').textContent = notes.length + ' NOTES';
+        // Critical flash
+        if (criticals.length > 0 && criticals[0].created_at > lastDataTs - 5) {
+            document.querySelector('.it-container').classList.add('it-flash-critical');
+            setTimeout(() => {
+                document.querySelector('.it-container').classList.remove('it-flash-critical');
+            }, 2000);
+        }
+    }
+    // ── Anomaly bar ────────────────────────────────────────────
+    function updateAnomalyBar(score) {
+        const fill = document.getElementById('itAnomalyFill');
+        fill.style.width = Math.min(score, 100) + '%';
+        fill.className = 'it-anomaly-fill ' + (score >= 70 ? 'red' : score >= 30 ? 'amber' : 'green');
+    }
+    // ── Convergence panel ─────────────────────────────────────
+    function updateConvergence(conv) {
+        if (!conv) return;
+        const stateEl = document.getElementById('itConvergenceState');
+        const fillEl = document.getElementById('itConvergenceFill');
+        const stateColors = {IDLE:'#67D8A0',WATCH:'#F8C15C',ALERT:'#F8665E',CRITICAL:'#F8665E'};
+        const statePct = {IDLE:0,WATCH:33,ALERT:66,CRITICAL:100};
+        stateEl.textContent = conv.state || 'IDLE';
+        stateEl.style.color = stateColors[conv.state] || '#67D8A0';
+        fillEl.style.width = (statePct[conv.state] || 0) + '%';
+        fillEl.className = 'it-anomaly-fill ' + (conv.state==='CRITICAL'||conv.state==='ALERT' ? 'red' : conv.state==='WATCH' ? 'amber' : 'green');
+        const signals = conv.signals || [];
+        document.getElementById('itConvergenceSignals').textContent = signals.length;
+        const contraEl = document.getElementById('itConvergenceContradiction');
+        if (conv.contradiction) {
+            contraEl.textContent = 'DETECTED';
+            contraEl.style.color = '#F7931A';
+        } else {
+            contraEl.textContent = 'CLEAR';
+            contraEl.style.color = '#67D8A0';
+        }
+        // Pattern results
+        const patternsEl = document.getElementById('itConvergencePatterns');
+        const pr = conv.pattern_results || {};
+        const patternKeys = Object.keys(pr);
+        if (patternKeys.length) {
+            patternsEl.innerHTML = patternKeys.map(function(k) {
+                const r = pr[k];
+                const color = r.state==='ALERT'||r.state==='CRITICAL' ? '#F8665E' : r.state==='WATCH' ? '#F8C15C' : '#8A9A91';
+                return '<div class="it-value-row"><span class="it-value-row-label">' + k + '</span><span class="it-value-row-data" style="color:'+color+'">' + r.state + (r.contradiction?' !!':'') + '</span></div>';
+            }).join('');
+        }
+        // Signal feed
+        const feedEl = document.getElementById('itConvergenceSignalFeed');
+        if (signals.length) {
+            feedEl.innerHTML = signals.slice(0,10).map(function(s) {
+                const age = s.timestamp ? Math.round((Date.now()/1000 - s.timestamp)/60) + 'm ago' : '';
+                const dw = s.decay_weight !== undefined ? ' dw=' + s.decay_weight.toFixed(2) : '';
+                return '<div style="font-family:var(--mono);font-size:10px;color:#A4B8AD;padding:2px 0;border-bottom:1px solid #343A36">' + s.name + ': <span style="color:#F6F3EB">' + s.value + '</span> <span style="color:#8A9A91">' + age + dw + '</span></div>';
+            }).join('');
+        }
+    }
+    // ── Full state update ──────────────────────────────────────
+    function updateState(state) {
+        lastDataTs = Date.now() / 1000;
+        // Connection status
+        document.getElementById('itConnectionStatus').textContent = 'LIVE';
+        document.getElementById('itConnectionStatus').closest('.it-status').style.color = '#67D8A0';
+        // Mempool
+        const mem = state.mempool || {};
+        setVal('itMempoolCount', fmtNum(mem.count), mem.updated_at);
+        setVal('itMempoolVsize', (mem.vsize ? (mem.vsize / 1e6).toFixed(1) : '--') + ' vMB', mem.updated_at);
+        setVal('itMempoolFees', (mem.total_fee ? (mem.total_fee / 1e8).toFixed(4) : '--') + ' BTC', mem.updated_at);
+        renderFeeHistogram(mem.fee_histogram);
+        renderWhaleFeed(mem.whale_txs);
+        // Network
+        const net = state.network || {};
+        setVal('itBlockHeight', fmtNum(net.block_height), net.updated_at);
+        setVal('itHashrate', (net.hashrate_3d || '--') + ' EH/s', net.updated_at);
+        setVal('itDifficulty', (net.difficulty !== undefined ? net.difficulty.toFixed(2) : '--') + '%', net.updated_at);
+        setVal('itNextAdj', (net.next_difficulty_adj_pct || '--') + '%', net.updated_at);
+        setVal('itAvgBlockTime', (net.avg_block_time_10 || '--') + 's', net.updated_at);
+        setVal('itOrphanCount', '' + (net.orphan_count_6h || 0), net.updated_at);
+        // PCAF
+        const pcaf = state.pcaf_v0 || {};
+        setVal('itPcafScore', '' + (pcaf.anomaly_score || 0), pcaf.updated_at);
+        setVal('itTopSignal', pcaf.top_signal || 'None', pcaf.updated_at);
+        setVal('itConfidence', (pcaf.confidence_pct || 0) + '%', pcaf.updated_at);
+        updateAnomalyBar(pcaf.anomaly_score || 0);
+        renderActiveRules(pcaf.active_rules);
+        // Lightning
+        const ln = state.lightning || {};
+        setVal('itLnCapacity', (ln.capacity_btc || '--') + ' BTC', ln.updated_at);
+        setVal('itLnChannels', fmtNum(ln.channel_count), ln.updated_at);
+        // Price (from SSE if available)
+        if (state.price) {
+            document.getElementById('itPrice').textContent = fmtPrice(state.price.usd);
+            const change = state.price.change_24h;
+            const changeEl = document.getElementById('itPriceChange');
+            changeEl.textContent = (change >= 0 ? '+' : '') + change.toFixed(2) + '%';
+            changeEl.style.color = change >= 0 ? '#67D8A0' : '#F8665E';
+        }
+        // FNG
+        if (state.fng) {
+            const fngEl = document.getElementById('itFng');
+            fngEl.textContent = state.fng.value + ' ' + (state.fng.label || '');
+        }
+        // Alerts
+        renderAlerts(state.alerts);
+        // Convergence
+        updateConvergence(state.convergence);
+        // Phase 2: Sentiment Pulse (F2)
+        if (state.sentiment) updateSentiment(state.sentiment);
+        // Phase 2: Sovereign Layer (F3)
+        if (state.sovereign) updateSovereign(state.sovereign);
+        // Phase 2: ETF Flow Monitor (F4)
+        if (state.etf) updateETF(state.etf);
+        // Phase 2: Network State Graph (F5)
+        if (state.network_graph) renderNetworkGraph(state.network_graph);
+        // Phase 2 F6: Dark Pool
+        if (state.dark_pool) updateDarkPool(state.dark_pool);
+        // Phase 2 F7: Miner Health
+        if (state.miner_health) updateMinerHealth(state.miner_health);
+        // Phase 3 F1: Whale Coordination
+        if (state.whale_coordination) updateWhaleCoordination(state.whale_coordination);
+        // Phase 3 F3: Privacy Tech
+        if (state.privacy_tech) updatePrivacyTech(state.privacy_tech);
+        // Phase 3 F5: DeFi BTC
+        if (state.defi_btc) updateDefiBtc(state.defi_btc);
+        // Phase 3 F2: Regulatory (in sovereign panel update)
+        if (state.regulatory) updateRegulatory(state.regulatory);
+        // Phase 4 Alpha Intelligence
+        if (state.signal_matrix) renderRadarChart(state.signal_matrix);
+        if (state.narrative_momentum) updateNarrativeMomentum(state.narrative_momentum);
+        if (state.divergence) updateDivergence(state.divergence);
+        if (state.early_warnings) updateEarlyWarnings(state.early_warnings);
+        // ── Panel State System (data-state driven by live data) ────
+        updatePanelStates(state);
+        // ── Threat Matrix (screenshot moment) ──────────────────────
+        updateThreatMatrix(state);
+    }
+    // ── Panel State Logic ───────────────────────────────────────
+    function updatePanelStates(state) {
+        // Sentinel: driven by PCAF anomaly score
+        var pcafScore = (state.pcaf_v0 || {}).anomaly_score || 0;
+        setPanelState('panelSentinel', pcafScore >= 70 ? 'critical' : pcafScore >= 30 ? 'watch' : 'nominal');
+        // Convergence: driven by convergence state
+        var convState = ((state.convergence || {}).state || 'IDLE').toLowerCase();
+        setPanelState('panelConvergence', convState === 'critical' ? 'critical' : convState === 'alert' ? 'critical' : convState === 'watch' ? 'watch' : 'scanning');
+        // Mempool: driven by mempool fullness (vsize)
+        var vsize = ((state.mempool || {}).vsize || 0) / 1e6; // vMB
+        setPanelState('panelMempool', vsize > 200 ? 'critical' : vsize > 100 ? 'watch' : 'nominal');
+        // Miner Health: driven by health score
+        var minerScore = ((state.miner_health || {}).score || 100);
+        setPanelState('panelMiner', minerScore < 50 ? 'critical' : minerScore < 80 ? 'watch' : 'nominal');
+        // Sentiment: driven by extreme scores
+        var sentScore = Math.abs((state.sentiment || {}).score || 0);
+        setPanelState('panelSentiment', sentScore > 60 ? 'watch' : 'nominal');
+        // Dark Pool: driven by dark pool signal
+        var dpSignal = ((state.dark_pool || {}).signal || 'CLEAR').toUpperCase();
+        setPanelState('panelDarkPool', dpSignal === 'CRITICAL' ? 'critical' : dpSignal !== 'CLEAR' ? 'watch' : 'nominal');
+        // Sovereign: driven by capital flight
+        var capFlight = (state.sovereign || {}).capital_flight_signal;
+        setPanelState('panelSovereign', capFlight ? 'watch' : 'nominal');
+    }
+    function setPanelState(panelId, newState) {
+        var panel = document.getElementById(panelId);
+        if (panel && panel.dataset.state !== newState) {
+            panel.dataset.state = newState;
+        }
+    }
+    // ── Value Flash (animate value changes) ─────────────────────
+    var _prevValues = {};
+    function setValFlash(id, value, ts) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        var numVal = parseFloat(String(value).replace(/[^0-9.\-]/g, ''));
+        var prev = _prevValues[id];
+        el.textContent = value;
+        if (isStale(ts)) {
+            el.classList.add('it-stale');
+        } else {
+            el.classList.remove('it-stale');
+        }
+        if (prev !== undefined && !isNaN(numVal) && numVal !== prev) {
+            el.classList.remove('value-flash-up', 'value-flash-down');
+            void el.offsetWidth; // force reflow
+            el.classList.add(numVal > prev ? 'value-flash-up' : 'value-flash-down');
+        }
+        if (!isNaN(numVal)) _prevValues[id] = numVal;
+    }
+    // ── Threat Matrix Renderer ──────────────────────────────────
+    var _threatSignals = []; // rolling 60min buffer
+    function updateThreatMatrix(state) {
+        var conv = state.convergence || {};
+        var stateEl = document.getElementById('itThreatState');
+        var matrixEl = document.getElementById('itThreatMatrix');
+        var convState = (conv.state || 'IDLE').toUpperCase();
+        stateEl.textContent = convState;
+        stateEl.className = 'it-threat-state' + (convState === 'WATCH' ? ' watch' : convState === 'ALERT' ? ' alert' : convState === 'CRITICAL' ? ' critical' : '');
+        matrixEl.classList.toggle('critical-vignette', convState === 'CRITICAL');
+        // Plot signals on canvas
+        var canvas = document.getElementById('threatCanvas');
+        if (!canvas) return;
+        var ctx = canvas.getContext('2d');
+        var rect = canvas.parentElement.getBoundingClientRect();
+        canvas.width = rect.width - 200;
+        canvas.height = 80;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        var signals = conv.signals || [];
+        var now = Date.now() / 1000;
+        var windowSec = 3600; // 60 min
+        // Lane mapping: on-chain=0, macro=1, sentiment=2, regulatory=3, technical=4
+        var laneColors = ['#A4B8AD', '#F8C15C', '#A4B8AD', '#F8665E', '#67D8A0'];
+        var laneMap = {onchain:0, chain:0, macro:1, vix:1, spy:1, sentiment:2, regulatory:3, sovereign:3, technical:4, hashrate:4, mining:4};
+        signals.forEach(function(s) {
+            var age = now - (s.timestamp || now);
+            if (age > windowSec || age < 0) return;
+            var x = canvas.width * (1 - age / windowSec);
+            var name = (s.name || '').toLowerCase();
+            var lane = 2; // default to sentiment
+            for (var key in laneMap) {
+                if (name.indexOf(key) !== -1) { lane = laneMap[key]; break; }
+            }
+            var y = 6 + lane * 14 + 4;
+            var opacity = Math.max(0.2, 1 - age / windowSec);
+            ctx.beginPath();
+            ctx.arc(x, y, 3, 0, Math.PI * 2);
+            ctx.fillStyle = laneColors[lane];
+            ctx.globalAlpha = opacity;
+            ctx.fill();
+            ctx.globalAlpha = 1;
+        });
+    }
+    // ── Sentiment Pulse (F2) ────────────────────────────────────
+    function updateSentiment(s) {
+        if (!s) return;
+        var scoreEl = document.getElementById('itSentimentScore');
+        var score = s.score || 0;
+        scoreEl.textContent = (score >= 0 ? '+' : '') + Math.round(score);
+        scoreEl.style.color = score > 20 ? '#67D8A0' : score < -20 ? '#F8665E' : '#F8C15C';
+        var trendArrow = {rising: '↑', falling: '↓', stable: '→'};
+        document.getElementById('itSentimentTrend').textContent = (trendArrow[s.trend] || '→') + ' ' + (s.trend || 'stable');
+        document.getElementById('itSentimentTrend').style.color = s.trend === 'rising' ? '#67D8A0' : s.trend === 'falling' ? '#F8665E' : '#8A9A91';
+        document.getElementById('itSentiment30m').textContent = Math.round(s.score_30m_ago || 0);
+        // Source breakdown bars
+        var bd = s.source_breakdown || {};
+        var sources = [{id: 'X', val: bd.x || 0}, {id: 'Nostr', val: bd.nostr || 0}, {id: 'Reddit', val: bd.reddit || 0}];
+        sources.forEach(function(src) {
+            var fillId = 'itSrc' + src.id;
+            var pctId = fillId + 'Pct';
+            var absVal = Math.min(Math.abs(src.val), 100);
+            var fill = document.getElementById(fillId);
+            var pct = document.getElementById(pctId);
+            if (fill) fill.style.width = absVal + '%';
+            if (pct) pct.textContent = Math.round(src.val) + '%';
+        });
+        // Tier 1 signal
+        var dot = document.getElementById('itTier1Dot');
+        var status = document.getElementById('itTier1Status');
+        if (s.tier1_signal) {
+            dot.className = 'it-tier1-dot active';
+            status.textContent = 'ACTIVE';
+            status.style.color = '#F8C15C';
+        } else {
+            dot.className = 'it-tier1-dot inactive';
+            status.textContent = 'QUIET';
+            status.style.color = '#8A9A91';
+        }
+        document.getElementById('itSentimentVolume').textContent = fmtNum(s.volume_24h || 0) + ' posts';
+    }
+    // ── Sovereign Layer (F3) ─────────────────────────────────────
+    function updateSovereign(s) {
+        if (!s) return;
+        // Top alert
+        var alertEl = document.getElementById('itSovereignAlert');
+        var alerts = s.top_alerts || [];
+        if (alerts.length > 0) {
+            var a = alerts[0];
+            alertEl.textContent = (a.title || 'No alerts').substring(0, 80);
+            alertEl.style.color = a.is_critical ? '#F8665E' : '#F8C15C';
+        } else {
+            alertEl.innerHTML = '<span style="color:#67D8A0">NO ACTIVE ALERTS</span>';
+        }
+        // Jurisdiction counts
+        var js = s.jurisdiction_summary || {};
+        document.getElementById('itJurFriendly').textContent = js.friendly || 0;
+        document.getElementById('itJurNeutral').textContent = js.neutral || 0;
+        document.getElementById('itJurHostile').textContent = js.hostile || 0;
+        // Custody health
+        var ch = s.custody_health || {};
+        var reservePct = ch.exchange_reserve_ratio || 0;
+        var reserveFill = document.getElementById('itCustodyReserves');
+        if (reserveFill) {
+            reserveFill.style.width = Math.min(reservePct, 100) + '%';
+            reserveFill.style.background = reservePct > 60 ? '#F8665E' : reservePct > 40 ? '#F8C15C' : '#67D8A0';
+        }
+        document.getElementById('itCustodyReservesPct').textContent = reservePct.toFixed(1) + '%';
+        document.getElementById('itCustodyCoinjoinVal').textContent = ch.coinjoin_signal || 'NORMAL';
+        document.getElementById('itCustodyCDDVal').textContent = ch.cdd_signal || 'STABLE';
+        // Capital flight
+        var cfEl = document.getElementById('itCapitalFlight');
+        if (s.capital_flight_signal) {
+            cfEl.textContent = '⚠ DETECTED';
+            cfEl.style.color = '#F8C15C';
+        } else {
+            cfEl.textContent = 'CLEAR';
+            cfEl.style.color = '#67D8A0';
+        }
+    }
+    // ── ETF Flow Monitor (F4) ────────────────────────────────────
+    function updateETF(etf) {
+        if (!etf) return;
+        var el = document.getElementById('itEtfFlow');
+        var dir = etf.net_6h_direction || 'neutral';
+        var arrows = {inflow: '↑', outflow: '↓', neutral: '→'};
+        var colors = {inflow: '#67D8A0', outflow: '#F8665E', neutral: '#8A9A91'};
+        var usd = Math.abs(etf.net_6h_usd || 0);
+        var usdStr = usd >= 1e6 ? (usd/1e6).toFixed(0) + 'M' : usd >= 1e3 ? (usd/1e3).toFixed(0) + 'K' : Math.round(usd);
+        el.textContent = (arrows[dir] || '→') + ' ' + dir.toUpperCase() + ' $' + usdStr + ' (est)';
+        el.style.color = colors[dir] || '#8A9A91';
+        var cmEl = document.getElementById('itCmeBasis');
+        var rate = etf.deribit_funding_rate || 0;
+        cmEl.textContent = (rate >= 0 ? '+' : '') + (rate * 100).toFixed(3) + '%';
+        cmEl.style.color = rate > 0 ? '#67D8A0' : rate < 0 ? '#F8665E' : '#8A9A91';
+    }
+    // ── Network State Graph (F5) ─────────────────────────────────
+    var _graphLastRender = 0;
+    var _graphSim = null;
+    function renderNetworkGraph(graphData) {
+        if (!graphData || !graphData.nodes || !graphData.nodes.length) return;
+        var now = Date.now();
+        if (now - _graphLastRender < 5000 && _graphSim) return; // Throttle 5s
+        _graphLastRender = now;
+        if (typeof d3 === 'undefined') return; // D3 not loaded yet
+        var svg = d3.select('#network-svg');
+        var container = svg.node().parentNode;
+        var width = container.clientWidth - 32;
+        var height = 260;
+        svg.attr('width', width).attr('height', height);
+        // Clear previous
+        svg.selectAll('*').remove();
+        var g = svg.append('g');
+        var nodes = graphData.nodes.map(function(n) { return Object.assign({}, n); });
+        var edges = graphData.edges.map(function(e) { return {source: e.source, target: e.target, weight: e.weight}; });
+        // Create simulation
+        _graphSim = d3.forceSimulation(nodes)
+            .force('center', d3.forceCenter(width / 2, height / 2))
+            .force('charge', d3.forceManyBody().strength(-150))
+            .force('link', d3.forceLink(edges).id(function(d) { return d.id; }).distance(100).strength(0.4))
+            .force('collide', d3.forceCollide().radius(function(d) { return (d.size || 8) + 8; }))
+            .alphaDecay(0.05);
+        // Draw edges
+        var link = g.selectAll('.graph-link')
+            .data(edges)
+            .enter().append('line')
+            .attr('stroke', '#282F2B')
+            .attr('stroke-width', function(d) { return Math.max(0.5, d.weight * 2); });
+        // Draw nodes
+        var node = g.selectAll('.graph-node')
+            .data(nodes)
+            .enter().append('circle')
+            .attr('r', function(d) { return d.size || 8; })
+            .attr('fill', function(d) { return d.color || '#8A9A91'; })
+            .attr('stroke', 'rgba(246,243,235,.1)')
+            .attr('stroke-width', 1)
+            .style('cursor', 'pointer');
+        // Labels for larger nodes
+        var label = g.selectAll('.graph-label')
+            .data(nodes.filter(function(d) { return d.size > 10; }))
+            .enter().append('text')
+            .text(function(d) { return d.label; })
+            .attr('fill', '#8A9A91')
+            .attr('font-family', 'JetBrains Mono, monospace')
+            .attr('font-size', '8px')
+            .attr('text-anchor', 'middle')
+            .attr('dy', function(d) { return -(d.size || 8) - 4; });
+        // Tooltip
+        var tooltip = document.getElementById('networkTooltip');
+        node.on('mouseover', function(event, d) {
+            tooltip.style.display = 'block';
+            tooltip.textContent = d.label + ' — ' + d.metric;
+            tooltip.style.left = event.offsetX + 10 + 'px';
+            tooltip.style.top = event.offsetY - 10 + 'px';
+        }).on('mouseout', function() {
+            tooltip.style.display = 'none';
+        });
+        // Tick
+        _graphSim.on('tick', function() {
+            link
+                .attr('x1', function(d) { return d.source.x; })
+                .attr('y1', function(d) { return d.source.y; })
+                .attr('x2', function(d) { return d.target.x; })
+                .attr('y2', function(d) { return d.target.y; });
+            node
+                .attr('cx', function(d) { return d.x = Math.max(d.size, Math.min(width - d.size, d.x)); })
+                .attr('cy', function(d) { return d.y = Math.max(d.size, Math.min(height - d.size, d.y)); });
+            label
+                .attr('x', function(d) { return d.x; })
+                .attr('y', function(d) { return d.y - (d.size || 8) - 4; });
+        });
+    }
+    // ── Dark Pool (F-P2-6) ──────────────────────────────────────
+    function updateDarkPool(dp) {
+        if (!dp) return;
+        var sigEl = document.getElementById('itDarkPoolSignal');
+        var sigColors = {CLEAR:'#67D8A0',WATCH:'#F8C15C',ACCUMULATION:'#F8665E'};
+        sigEl.textContent = dp.signal || 'CLEAR';
+        sigEl.style.color = sigColors[dp.signal] || '#67D8A0';
+        setVal('itDarkPoolVol', (dp.volume_4h_btc || 0) + ' BTC', dp.updated_at);
+        setVal('itDarkPoolTx', '' + (dp.tx_count_4h || 0), dp.updated_at);
+        setVal('itDarkPoolExchPct', (dp.exchange_pct || 0) + '%', dp.updated_at);
+        var destEl = document.getElementById('itDarkPoolDest');
+        if (destEl && dp.top_destinations && dp.top_destinations.length) {
+            destEl.textContent = dp.top_destinations.join(', ');
+        }
+    }
+    // ── Miner Health (F-P2-7) ─────────────────────────────────
+    function updateMinerHealth(mh) {
+        if (!mh) return;
+        var score = mh.score || 100;
+        setVal('itMinerScore', '' + score, mh.updated_at);
+        var labelEl = document.getElementById('itMinerLabel');
+        var labelColors = {HEALTHY:'#67D8A0',STRESSED:'#F8C15C',CAPITULATION_WATCH:'#F8665E',CAPITULATION_CRITICAL:'#F8665E'};
+        labelEl.textContent = (mh.label || 'HEALTHY').replace(/_/g, ' ');
+        labelEl.style.color = labelColors[mh.label] || '#67D8A0';
+        var fill = document.getElementById('itMinerFill');
+        fill.style.width = score + '%';
+        fill.className = 'it-anomaly-fill ' + (score >= 60 ? 'green' : score >= 30 ? 'amber' : 'red');
+        var c = mh.components || {};
+        setVal('itMinerHashrate', (c.hashrate_decline ? c.hashrate_decline.penalty : 0), mh.updated_at);
+        setVal('itMinerDifficulty', (c.difficulty_adj ? c.difficulty_adj.penalty : 0), mh.updated_at);
+        setVal('itMinerFees', (c.fee_softness ? c.fee_softness.penalty : 0), mh.updated_at);
+        setVal('itMinerBlockTime', (c.block_time ? c.block_time.penalty : 0), mh.updated_at);
+        setVal('itMinerExchFlow', (c.miner_exchange_flow ? c.miner_exchange_flow.penalty : 0), mh.updated_at);
+        document.getElementById('itMiner90dRow').style.display = mh.is_90d_low ? 'flex' : 'none';
+    }
+    // ── Whale Coordination (F-P3-1) ──────────────────────────
+    function updateWhaleCoordination(wc) {
+        if (!wc) return;
+        var sigEl = document.getElementById('itWhaleCoordSignal');
+        var sigColors = {CLEAR:'#67D8A0',NOTE:'#F8C15C',WATCH:'#F8665E'};
+        sigEl.textContent = wc.signal || 'CLEAR';
+        sigEl.style.color = sigColors[wc.signal] || '#67D8A0';
+        setVal('itWhaleCoordCount', '' + (wc.tx_count_90min || 0), wc.updated_at);
+        var taintEl = document.getElementById('itWhaleCoordTaint');
+        taintEl.textContent = wc.taint_linked ? 'YES' : 'NO';
+        taintEl.style.color = wc.taint_linked ? '#F8665E' : '#67D8A0';
+        setVal('itWhaleCoordBtc', (wc.total_btc_90min || 0) + ' BTC', wc.updated_at);
+    }
+    // ── Privacy Tech (F-P3-3) ─────────────────────────────────
+    function updatePrivacyTech(pt) {
+        if (!pt) return;
+        var idx = pt.sovereignty_index || 50;
+        setVal('itSovIndex', '' + Math.round(idx), pt.updated_at);
+        var fill = document.getElementById('itSovIndexFill');
+        fill.style.width = idx + '%';
+        fill.className = 'it-anomaly-fill ' + (idx >= 60 ? 'green' : idx >= 30 ? 'amber' : 'red');
+        setVal('itTaprootPct', (pt.taproot_tx_pct || 0).toFixed(1) + '%', pt.updated_at);
+        setVal('itTorPct', (pt.tor_node_pct || 0).toFixed(1) + '%', pt.updated_at);
+        var cjEl = document.getElementById('itCoinjoinSignal');
+        var cjColors = {NORMAL:'#67D8A0',ELEVATED:'#F8C15C',SPIKE:'#F8665E'};
+        cjEl.textContent = pt.coinjoin_signal || 'NORMAL';
+        cjEl.style.color = cjColors[pt.coinjoin_signal] || '#67D8A0';
+        setVal('itNostrEvents', fmtNum(pt.nostr_24h_events || 0), pt.updated_at);
+    }
+    // ── DeFi BTC (F-P3-5) ────────────────────────────────────
+    function updateDefiBtc(db) {
+        if (!db) return;
+        setVal('itDefiBtcTotal', fmtNum(Math.round(db.total_btc_in_defi || 0)) + ' BTC', db.updated_at);
+        var delta = db.delta_24h_btc || 0;
+        var deltaEl = document.getElementById('itDefiBtcDelta');
+        deltaEl.textContent = (delta >= 0 ? '+' : '') + Math.round(delta) + ' BTC';
+        deltaEl.style.color = delta > 0 ? '#67D8A0' : delta < 0 ? '#F8665E' : '#8A9A91';
+        var sigEl = document.getElementById('itDefiBtcSignal');
+        var sigColors = {ACCUMULATING:'#67D8A0',NEUTRAL:'#8A9A91',DECLINING:'#F8665E'};
+        sigEl.textContent = db.signal || 'NEUTRAL';
+        sigEl.style.color = sigColors[db.signal] || '#8A9A91';
+    }
+    // ── Regulatory Intelligence (F-P3-2) ──────────────────────
+    function updateRegulatory(reg) {
+        if (!reg) return;
+        // Update threat level indicator (add to sovereign panel if not present)
+        var cfEl = document.getElementById('itCapitalFlight');
+        if (reg.threat_level === 'HIGH') {
+            cfEl.textContent = 'REG THREAT: HIGH';
+            cfEl.style.color = '#F7931A';
+        }
+    }
+    // ── Sovereign Signal Matrix (Hex Orb Grid) ─────────────────
+    function renderRadarChart(matrix) {
+        if (!matrix || !matrix.axes) return;
+        var axes = matrix.axes;
+        // Map keys to hex element IDs and trend IDs
+        var hexMap = {
+            miner_health:        { score: 'itRL_miner',   trend: 'itHT_miner',   hex: 'hexMiner' },
+            exchange_pressure:   { score: 'itRL_exch',    trend: 'itHT_exch',    hex: 'hexExchange' },
+            narrative_momentum:  { score: 'itRL_narr',    trend: 'itHT_narr',    hex: 'hexNarrative' },
+            onchain_accumulation:{ score: 'itRL_chain',   trend: 'itHT_chain',   hex: 'hexOnchain' },
+            macro_correlation:   { score: 'itRL_macro',   trend: 'itHT_macro',   hex: 'hexMacro' },
+            options_market:      { score: 'itRL_options', trend: 'itHT_options', hex: 'hexOptions' }
+        };
+        for (var k in hexMap) {
+            var val = axes[k] || 0;
+            var ids = hexMap[k];
+            // Update score
+            var scoreEl = document.getElementById(ids.score);
+            if (scoreEl) scoreEl.textContent = val;
+            // Apply glow class
+            var hexEl = document.getElementById(ids.hex);
+            if (hexEl) {
+                hexEl.classList.remove('hex-high', 'hex-mid', 'hex-low');
+                if (val >= 70) hexEl.classList.add('hex-high');
+                else if (val >= 40) hexEl.classList.add('hex-mid');
+                else hexEl.classList.add('hex-low');
+            }
+            // Update trend indicator
+            var trendEl = document.getElementById(ids.trend);
+            if (trendEl) {
+                var prev = trendEl.dataset.prev ? parseInt(trendEl.dataset.prev) : val;
+                var diff = val - prev;
+                trendEl.dataset.prev = val;
+                if (diff > 0) {
+                    trendEl.textContent = '\u25B2 +' + diff;
+                    trendEl.style.color = '#A4B8AD';
+                } else if (diff < 0) {
+                    trendEl.textContent = '\u25BC ' + diff;
+                    trendEl.style.color = '#F7931A';
+                } else {
+                    trendEl.textContent = '\u25C6 0';
+                    trendEl.style.color = '#A4B8AD';
+                }
+            }
+            // Score color
+            if (scoreEl) {
+                scoreEl.style.color = val >= 70 ? '#F7931A' : val >= 40 ? '#F7931A' : '#F6F3EB';
+            }
+        }
+        // Composite center hex
+        var compEl = document.getElementById('itMatrixComposite');
+        if (compEl) {
+            compEl.textContent = matrix.composite;
+            compEl.style.color = matrix.bias === 'BULLISH' ? '#67D8A0' : matrix.bias === 'BEARISH' ? '#F8665E' : '#F8C15C';
+        }
+        var biasEl = document.getElementById('itMatrixBias');
+        if (biasEl) biasEl.textContent = matrix.bias;
+        // Center hex glow
+        var centerEl = document.getElementById('hexCenter');
+        if (centerEl) {
+            centerEl.classList.remove('hex-high', 'hex-mid', 'hex-low');
+            if (matrix.composite >= 70) centerEl.classList.add('hex-high');
+            else if (matrix.composite >= 40) centerEl.classList.add('hex-mid');
+            else centerEl.classList.add('hex-low');
+        }
+        // Panel state
+        setPanelState('panelSignalMatrix', matrix.composite >= 65 ? 'nominal' : matrix.composite <= 35 ? 'critical' : 'watch');
+    }
+    // ── Narrative Momentum Tracker ───────────────────────────────
+    function updateNarrativeMomentum(narr) {
+        if (!narr) return;
+        document.getElementById('itNarrCount3d').textContent = narr.article_count_3d || 0;
+        document.getElementById('itNarrCount10d').textContent = narr.article_count_10d || 0;
+        // Momentum bars
+        var momEl = document.getElementById('itNarrMomentum');
+        var momentum = narr.momentum || [];
+        if (!momentum.length) {
+            momEl.innerHTML = '<div style="font-family:var(--mono);font-size:10px;color:#8A9A91">No article data</div>';
+        } else {
+            var html = '';
+            for (var i = 0; i < momentum.length; i++) {
+                var m = momentum[i];
+                var barColor = m.trend === 'accelerating' ? '#67D8A0' : m.trend === 'decelerating' ? '#F8665E' : '#8A9A91';
+                var arrow = m.trend === 'accelerating' ? '↑' : m.trend === 'decelerating' ? '↓' : '→';
+                var arrowColor = m.trend === 'accelerating' ? '#67D8A0' : m.trend === 'decelerating' ? '#F8665E' : '#8A9A91';
+                var deltaSign = m.delta >= 0 ? '+' : '';
+                html += '<div class="it-momentum-row">' +
+                    '<span class="it-momentum-topic">' + m.topic + '</span>' +
+                    '<div class="it-momentum-bar-wrap"><div class="it-momentum-bar" style="width:' + Math.min(m.recent_pct, 100) + '%;background:' + barColor + '"></div></div>' +
+                    '<span class="it-momentum-delta" style="color:' + arrowColor + '">' + deltaSign + m.delta + 'pp</span>' +
+                    '<span class="it-momentum-arrow" style="color:' + arrowColor + '">' + arrow + '</span>' +
+                    '</div>';
+            }
+            momEl.innerHTML = html;
+        }
+        // Leading signals
+        var leadEl = document.getElementById('itNarrLeading');
+        var signals = narr.leading_signals || [];
+        if (signals.length) {
+            leadEl.innerHTML = signals.map(function(s) {
+                return '<div class="it-leading-signal">' + s + '</div>';
+            }).join('');
+        } else {
+            leadEl.innerHTML = '<div style="font-family:var(--mono);font-size:10px;color:#8A9A91">No leading signals detected</div>';
+        }
+        // Trending tags
+        var tagsEl = document.getElementById('itNarrTags');
+        var tags = narr.trending_tags || [];
+        if (tags.length) {
+            tagsEl.innerHTML = tags.slice(0, 8).map(function(t) {
+                var cls = t.new ? 'bullish' : 'neutral';
+                return '<span class="it-signal-chip ' + cls + '">' + t.tag + ' (' + t.recent + ')' + (t.new ? ' NEW' : '') + '</span>';
+            }).join('');
+        } else {
+            tagsEl.innerHTML = '<span class="it-signal-chip neutral">No trending tags</span>';
+        }
+        setPanelState('panelNarrative', signals.length > 0 ? 'watch' : 'nominal');
+    }
+    // ── Cross-Signal Divergence Alert ────────────────────────────
+    function updateDivergence(div) {
+        if (!div) return;
+        var alertsEl = document.getElementById('itDivergenceAlerts');
+        var alerts = div.alerts || [];
+        if (alerts.length > 0) {
+            var html = '';
+            for (var i = 0; i < alerts.length; i++) {
+                var a = alerts[i];
+                var cls = a.severity === 'HIGH' ? '' : ' moderate';
+                html += '<div class="it-divergence-banner' + cls + '">';
+                html += '⚡ DIVERGENCE DETECTED — ' + a.message;
+                if (a.context) {
+                    html += '<div class="it-divergence-context">' + a.context + '</div>';
+                }
+                html += '</div>';
+            }
+            alertsEl.innerHTML = html;
+            setPanelState('panelDivergence', 'critical');
+        } else {
+            alertsEl.innerHTML = '<div style="font-family:var(--mono);font-size:12px;color:#67D8A0;font-weight:700">ALL SIGNALS ALIGNED</div>' +
+                '<div style="font-family:Inter,sans-serif;font-size:11px;color:#A4B8AD;margin-top:4px">No cross-signal divergence detected</div>';
+            setPanelState('panelDivergence', 'nominal');
+        }
+        // Counts
+        document.getElementById('itDivBullCount').textContent = div.bullish_count || 0;
+        document.getElementById('itDivNeutralCount').textContent = div.neutral_count || 0;
+        document.getElementById('itDivBearCount').textContent = div.bearish_count || 0;
+        // Signal chips
+        var chipsEl = document.getElementById('itDivSignalChips');
+        var signals = div.signals || [];
+        chipsEl.innerHTML = signals.map(function(s) {
+            var cls = s.direction === 1 ? 'bullish' : s.direction === -1 ? 'bearish' : 'neutral';
+            return '<span class="it-signal-chip ' + cls + '">' + s.name + ': ' + s.value + '</span>';
+        }).join('');
+    }
+    // ── Early Warning Feed ───────────────────────────────────────
+    function updateEarlyWarnings(ew) {
+        if (!ew) return;
+        document.getElementById('itEwCount').textContent = ew.total_active || 0;
+        document.getElementById('itEwCount').style.color = ew.total_active > 0 ? '#F8C15C' : '#67D8A0';
+        var container = document.getElementById('itEarlyWarnings');
+        var warnings = ew.warnings || [];
+        if (!warnings.length) {
+            container.innerHTML = '<div style="font-family:var(--mono);font-size:11px;color:#67D8A0;font-weight:700">NO ACTIVE WARNINGS</div>' +
+                '<div style="font-family:Inter,sans-serif;font-size:11px;color:#A4B8AD;margin-top:4px">All precursor indicators within normal range</div>';
+            setPanelState('panelEarlyWarning', 'nominal');
+            return;
+        }
+        var html = '';
+        for (var i = 0; i < warnings.length; i++) {
+            var w = warnings[i];
+            var dirCls = w.direction === 'BULLISH' ? 'bullish' : w.direction === 'BEARISH' ? 'bearish' : 'watch';
+            var confColor = w.confidence >= 70 ? '#F7931A' : w.confidence >= 50 ? '#F8C15C' : '#8A9A91';
+            html += '<div class="it-warning-item">' +
+                '<div class="it-warning-header">' +
+                    '<span class="it-warning-name">' + w.name + '</span>' +
+                    '<span class="it-warning-badge ' + dirCls + '">' + w.direction + '</span>' +
+                    '<span class="it-warning-conf" style="color:' + confColor + '">' + w.confidence + '%</span>' +
+                '</div>' +
+                '<div class="it-warning-detail">' + w.detail + '</div>' +
+                '<div class="it-warning-precedent">' + w.precedent + '</div>' +
+                '<div class="it-warning-timeframe">⏱ ' + w.timeframe + '</div>' +
+                '</div>';
+        }
+        container.innerHTML = html;
+        setPanelState('panelEarlyWarning', ew.highest_confidence >= 70 ? 'critical' : ew.total_active > 0 ? 'watch' : 'nominal');
+    }
+    // ── Drill-down toggle ─────────────────────────────────────
+    function toggleDrilldown(headerEl) {
+        var panel = headerEl.closest('.it-panel');
+        var dd = panel.querySelector('.it-drilldown');
+        if (dd) {
+            dd.style.display = dd.style.display === 'none' ? 'block' : 'none';
+        }
+    }
+    // ── Keyboard Shortcuts ────────────────────────────────────
+    document.addEventListener('keydown', function(e) {
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+        var overlay = document.getElementById('itKbOverlay');
+        if (overlay.style.display === 'block') {
+            overlay.style.display = 'none';
+            return;
+        }
+        var panelMap = {
+            'c': 'Convergence Matrix',
+            's': 'Sentinel Core',
+            'm': 'Mempool Live',
+            'd': 'Dark Pool / Whale Intel',
+            'p': 'Privacy Tech / DeFi',
+        };
+        if (e.key === '?') {
+            overlay.style.display = 'block';
+            return;
+        }
+        var target = panelMap[e.key.toLowerCase()];
+        if (target) {
+            var headers = document.querySelectorAll('.it-panel-header');
+            headers.forEach(function(h) {
+                if (h.textContent.trim() === target) {
+                    h.closest('.it-panel').scrollIntoView({behavior: 'smooth', block: 'center'});
+                }
+            });
+        }
+    });
+    // ── Signal Polling (fills data rail from /api/signals, works without sentinel) ──
+    var _signalPollTimer = null;
+    var _lastSignalTs = 0;
+    function pollSignals() {
+        fetch('/api/signals').then(function(r) { return r.json(); }).then(function(sig) {
+            if (!sig || sig.error) return;
+            _lastSignalTs = Date.now();
+            // ── Data Rail ──
+            var bp = sig.btc_price || {};
+            if (bp.value) {
+                setValFlash('itPrice', fmtPrice(bp.value));
+                var chEl = document.getElementById('itPriceChange');
+                var ch = bp.change_24h || 0;
+                chEl.textContent = (ch >= 0 ? '+' : '') + ch.toFixed(2) + '%';
+                chEl.style.color = ch >= 0 ? '#67D8A0' : '#F8665E';
+            }
+            var fg = sig.fear_greed || {};
+            if (fg.value != null) {
+                document.getElementById('itFng').textContent = fg.value + ' ' + (fg.label || '');
+            }
+            var ln = sig.lightning || {};
+            if (ln.capacity_btc != null) {
+                document.getElementById('itLnCapacity').textContent = fmtNum(ln.capacity_btc) + ' BTC';
+                document.getElementById('itLnChannels').textContent = fmtNum(ln.channel_count);
+            }
+            var fr = sig.funding_rate || {};
+            if (fr.annualized != null) {
+                var cmEl = document.getElementById('itCmeBasis');
+                cmEl.textContent = (fr.annualized >= 0 ? '+' : '') + fr.annualized.toFixed(2) + '%';
+                cmEl.style.color = fr.annualized > 0 ? '#67D8A0' : fr.annualized < 0 ? '#F8665E' : '#8A9A91';
+            }
+            // ── Network State Panel ──
+            var bh = sig.block_height || {};
+            if (bh.value) setValFlash('itBlockHeight', fmtNum(bh.value));
+            var hr = sig.hashrate || {};
+            if (hr.value) setVal('itHashrate', hr.value);
+            var da = sig.difficulty_adjustment || {};
+            if (da.percent != null) setVal('itDifficulty', da.percent.toFixed(2) + '%');
+            if (da.blocks_remaining != null) {
+                var progress = Math.round((2016 - da.blocks_remaining) / 2016 * 100);
+                setVal('itNextAdj', progress + '%');
+            }
+            // ── Mempool Panel ──
+            var mp = sig.mempool_size || {};
+            if (mp.tx_count != null) setValFlash('itMempoolCount', fmtNum(mp.tx_count));
+            if (mp.vsize_mb != null) setVal('itMempoolVsize', mp.vsize_mb.toFixed(1) + ' vMB');
+            var fees = sig.recommended_fees || {};
+            if (fees.fastest != null) {
+                var feeHtml = '';
+                [['Priority', fees.fastest], ['Standard', fees.hour], ['Economy', fees.economy]].forEach(function(pair) {
+                    if (pair[1] == null) return;
+                    var pct = Math.min(100, pair[1] / Math.max(1, fees.fastest) * 100);
+                    var color = pair[1] <= 10 ? '#67D8A0' : pair[1] <= 50 ? '#F8C15C' : '#F8665E';
+                    feeHtml += '<div class="it-fee-row"><span class="it-fee-label">' + pair[0] + '</span>' +
+                        '<div class="it-fee-bar"><div class="it-fee-bar-fill" style="width:' + pct + '%;background:' + color + '"></div></div>' +
+                        '<span class="it-fee-pct">' + pair[1] + '</span></div>';
+                });
+                var feeEl = document.getElementById('itFeeHistogram');
+                if (feeEl && feeHtml) feeEl.innerHTML = feeHtml;
+            }
+            // ── Whale Feed ──
+            var wh = sig.whale_moves || {};
+            if (wh.count > 0 && wh.txs && wh.txs.length > 0) {
+                var whtml = '';
+                wh.txs.forEach(function(t) {
+                    whtml += '<div class="it-whale-item"><span class="it-whale-value">' + t.btc + ' BTC</span> <span style="color:#8A9A91">' + t.txid + '...</span></div>';
+                });
+                var whEl = document.getElementById('itWhaleFeed');
+                if (whEl) whEl.innerHTML = whtml;
+            }
+            // ── Halving in data rail label ──
+            var halv = sig.halving || {};
+            if (halv.days_to_next) {
+                var etfEl = document.getElementById('itEtfFlow');
+                if (etfEl && etfEl.textContent.indexOf('NEUTRAL') !== -1) {
+                    etfEl.textContent = '⏱ Halving: ' + halv.days_to_next + 'd';
+                    etfEl.style.color = '#F8C15C';
+                }
+            }
+            // ── Connection status ──
+            document.getElementById('itConnectionStatus').textContent = 'LIVE';
+            document.getElementById('itConnectionStatus').closest('.it-status').style.color = '#67D8A0';
+            document.getElementById('itSentinelStatus').textContent = 'ACTIVE';
+            document.getElementById('itSentinelStatus').style.color = '#67D8A0';
+        }).catch(function(err) {
+            console.warn('Signal poll error:', err);
+        });
+    }
+    // Poll signals immediately, then every 60s
+    pollSignals();
+    _signalPollTimer = setInterval(pollSignals, 60000);
+    // ── SSE Connection ─────────────────────────────────────────
+    function connectSSE() {
+        if (sse) { sse.close(); }
+        sse = new EventSource(SSE_URL);
+        sse.onopen = function() {
+            reconnectDelay = 1000;
+        };
+        sse.onmessage = function(event) {
+            try {
+                const state = JSON.parse(event.data);
+                if (state.error) return;
+                updateState(state);
+            } catch(e) {
+                console.warn('SSE parse error:', e);
+            }
+        };
+        sse.onerror = function() {
+            sse.close();
+            document.getElementById('itConnectionStatus').innerHTML = 'RECONNECTING<span class="it-blink">_</span>';
+            document.getElementById('itConnectionStatus').closest('.it-status').style.color = '#F8C15C';
+            setTimeout(connectSSE, reconnectDelay);
+            reconnectDelay = Math.min(reconnectDelay * 2, 30000);
+        };
+    }
+    // ── Init ───────────────────────────────────────────────────
+    connectSSE();
+    // ── Welcome overlay (post-payment) ──────────────────────
+    {% if show_welcome %}
+    (function() {
+        const overlay = document.createElement('div');
+        overlay.id = 'welcomeOverlay';
+        overlay.innerHTML = `
+            <div style="max-width:480px;text-align:center;">
+                <div style="font-family:var(--mono);font-size:12px;color:#F7931A;letter-spacing:3px;text-transform:uppercase;margin-bottom:16px;">
+                    ◆ TERMINAL ACCESS GRANTED ◆
+                </div>
+                <div style="font-family:var(--mono);font-size:28px;font-weight:700;color:#F6F3EB;margin-bottom:24px;line-height:1.3;">
+                    Welcome, Commander.
+                </div>
+                <div style="text-align:left;font-size:14px;color:#F6F3EB;line-height:1.8;margin-bottom:32px;">
+                    <div style="margin-bottom:8px;">› <strong style="color:#F6F3EB;">Your first alert</strong> — PCAF is now monitoring every block for anomalies. You'll see them in the alert rail above.</div>
+                    <div style="margin-bottom:8px;">› <strong style="color:#F6F3EB;">Check the PCAF score</strong> — top-left panel. When it crosses 0.7, pay attention.</div>
+                    <div>› <strong style="color:#F6F3EB;">Explore Scenarios</strong> — Monte Carlo engine runs every 6 hours. Check <a href="/intelligence/scenarios" style="color:#A4B8AD;">/scenarios</a> for probability distributions.</div>
+                </div>
+                <div style="font-family:var(--mono);font-size:11px;color:#8A9A91;">
+                    Press <kbd style="background:#1E2621;padding:2px 6px;border-radius:2px;color:#F6F3EB;">?</kbd> for keyboard shortcuts &nbsp;·&nbsp; Click anywhere to dismiss
+                </div>
+            </div>
+        `;
+        overlay.style.cssText = 'position:fixed;inset:0;background:#1E2621;z-index:10000;display:flex;align-items:center;justify-content:center;cursor:pointer;';
+        document.getElementById('main').appendChild(overlay);
+        function dismiss() { overlay.remove(); }
+        overlay.addEventListener('click', dismiss);
+        document.addEventListener('keydown', function onKey(e) {
+            if (e.key === 'Escape' || e.key === 'Enter') { dismiss(); document.removeEventListener('keydown', onKey); }
+        });
+    })();
+    {% endif %}
+})();
+</script>
+{% endblock %}

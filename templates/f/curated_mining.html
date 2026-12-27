@@ -1,0 +1,561 @@
+{% extends "_legacy.html" %}
+{% block title %}Curated Mining — White-Glove Bitcoin Mining | Consensus Protocol LLC{% endblock %}
+{% block meta_description %}White-glove Bitcoin mining setup. LLC structure, Section 179 tax benefits, passive BTC income. Naples, FL. Schedule your consultation.{% endblock %}
+{% block head %}
+<style>
+:where(.legacy) .cm-wrap *{box-sizing:border-box}
+:where(.legacy) .cm-wrap{background:var(--bg);color:var(--text);font-family:var(--font)}
+:where(.legacy) .cm-hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:100px 24px 60px;background:var(--bg);position:relative;overflow:hidden}
+:where(.legacy) .cm-hero::before{content:'';position:absolute;inset:0;background-size:60px 60px;pointer-events:none}
+:where(.legacy) .cm-eyebrow{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-family:var(--font);margin-bottom:20px;display:inline-flex;align-items:center;gap:10px}
+:where(.legacy) .cm-eyebrow::before,:where(.legacy) .cm-eyebrow::after{content:'';display:block;width:40px;height:1px;background:var(--button);opacity:.5;color:var(--on-accent)}
+:where(.legacy) .cm-hero h1{font-size:clamp(2.8rem,7vw,6rem);font-weight:700;line-height:1.0;letter-spacing:-.02em;margin-bottom:24px;color:var(--text)}
+:where(.legacy) .cm-hero-sub{font-size:clamp(1rem,2.5vw,1.35rem);color:var(--text-3);max-width:580px;line-height:1.6;margin-bottom:44px}
+:where(.legacy) .cm-cta-group{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+:where(.legacy) .cm-btn-primary{background:var(--button);color:var(--on-accent);font-weight:700;padding:16px 36px;border-radius:6px;text-decoration:none;font-size:1rem;letter-spacing:.05em;text-transform:uppercase;transition:all .2s;border:none;cursor:pointer;display:inline-block}
+:where(.legacy) .cm-btn-primary:hover{background:var(--caution);transform:translateY(-2px);box-shadow:none;color:var(--on-accent)}
+:where(.legacy) .cm-btn-secondary{background:transparent;color:var(--text);font-weight:600;padding:16px 36px;border-radius:6px;text-decoration:none;font-size:1rem;letter-spacing:.05em;border:1px solid rgb(var(--c-mark) / .5);transition:all .2s;display:inline-block}
+:where(.legacy) .cm-btn-secondary:hover{border-color:var(--mark);color:var(--accent)}
+:where(.legacy) .cm-pulse-dot{width:8px;height:8px;border-radius:50%;background:var(--live);display:inline-block;color:var(--on-accent)}
+:where(.legacy) .cm-stats{display:flex;justify-content:center;flex-wrap:wrap;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--surface)}
+:where(.legacy) .cm-stat{flex:1;min-width:160px;padding:28px 20px;text-align:center;border-right:1px solid var(--line)}
+:where(.legacy) .cm-stat:last-child{border-right:none}
+:where(.legacy) .cm-stat-val{font-size:2rem;font-weight:700;color:var(--accent);font-family:var(--mono)}
+:where(.legacy) .cm-stat-label{font-size:11px;color:var(--text-3);text-transform:uppercase;letter-spacing:.1em;margin-top:4px}
+:where(.legacy) .cm-section{padding:80px 24px;max-width:1100px;margin:0 auto}
+:where(.legacy) .cm-section-title{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:700;margin-bottom:12px;letter-spacing:-.02em}
+:where(.legacy) .cm-section-title span{color:var(--accent)}
+:where(.legacy) .cm-section-sub{color:var(--text-3);font-size:1.1rem;margin-bottom:48px;max-width:560px}
+:where(.legacy) .cm-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2px}
+:where(.legacy) .cm-step{background:var(--surface);padding:40px 32px;border:1px solid var(--line);transition:border-color .2s}
+:where(.legacy) .cm-step:hover{border-color:rgb(var(--c-mark) / .5)}
+:where(.legacy) .cm-step-num{font-size:4rem;font-weight:700;font-family:var(--mono);color:var(--accent);line-height:1;margin-bottom:16px}
+:where(.legacy) .cm-step h3{font-size:1.3rem;font-weight:700;margin-bottom:10px;color:var(--accent)}
+:where(.legacy) .cm-step p{color:var(--text-3);line-height:1.7;font-size:.95rem}
+:where(.legacy) .cm-benefits{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;background:rgb(var(--c-mark) / .14);border:1px solid var(--line)}
+:where(.legacy) .cm-benefit{background:var(--surface);padding:32px 28px;transition:background .2s}
+:where(.legacy) .cm-benefit:hover{background:var(--surface)}
+:where(.legacy) .cm-benefit-icon{font-size:2rem;margin-bottom:14px}
+:where(.legacy) .cm-benefit h4{font-size:1.05rem;font-weight:700;margin-bottom:8px}
+:where(.legacy) .cm-benefit p{color:var(--text-3);font-size:.9rem;line-height:1.6}
+:where(.legacy) .cm-hl{color:var(--accent);font-weight:700}
+:where(.legacy) .cm-tax-box{background:var(--surface);border:1px solid rgb(var(--c-mark) / .5);padding:44px 48px;text-align:center;position:relative;overflow:hidden}
+:where(.legacy) .cm-tax-box::before{content:'§179';position:absolute;right:-10px;top:50%;transform:translateY(-50%);font-size:9rem;font-weight:700;color:var(--accent);font-family:var(--font);pointer-events:none}
+:where(.legacy) .cm-tax-amount{font-size:clamp(2.5rem,6vw,4.5rem);font-weight:700;color:var(--accent);font-family:var(--mono)}
+:where(.legacy) .cm-tax-label{font-size:1rem;color:var(--text-3);margin-top:8px}
+:where(.legacy) .cm-tax-detail{font-size:.95rem;color:var(--text);margin-top:20px;max-width:600px;margin-left:auto;margin-right:auto;line-height:1.7}
+:where(.legacy) .cm-calc-outer{background:var(--bg);padding:0 24px 80px}
+:where(.legacy) .cm-calc-inner{max-width:1100px;margin:0 auto}
+:where(.legacy) .cm-calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+@media(max-width:768px){:where(.legacy) .cm-calc-grid{grid-template-columns:1fr}}
+:where(.legacy) .cm-card{background:var(--surface);border:1px solid var(--line);padding:32px;margin-bottom:16px}
+:where(.legacy) .cm-card-title{font-size:1rem;font-weight:700;color:var(--text);margin-bottom:20px;display:flex;align-items:center;gap:10px}
+:where(.legacy) .cm-card-title .icon{font-size:1.2rem}
+:where(.legacy) .cm-field{margin-bottom:22px}
+:where(.legacy) .cm-field label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--text-3);margin-bottom:8px;font-family:var(--font)}
+:where(.legacy) .cm-field select{width:100%;background:var(--surface);color:var(--text);border:1px solid var(--line);padding:10px 14px;font-size:.9rem;appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23F8C15C' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+:where(.legacy) .cm-field input[type=range]{width:100%;accent-color:var(--accent);height:4px}
+:where(.legacy) .cm-field .val-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+:where(.legacy) .cm-field .val-display{font-family:var(--mono);font-size:1rem;color:var(--accent);font-weight:700}
+:where(.legacy) .cm-field .range-labels{display:flex;justify-content:space-between;font-size:11px;color:var(--text-3);margin-top:4px}
+:where(.legacy) .cm-result-hero{background:var(--surface);border:1px solid rgb(var(--c-mark) / .5);padding:32px;margin-bottom:16px}
+:where(.legacy) .cm-result-hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px}
+:where(.legacy) .cm-mini-stat{background:rgb(var(--c-bg) / .3);padding:16px}
+:where(.legacy) .cm-mini-stat .lbl{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--text-3);font-family:var(--font)}
+:where(.legacy) .cm-mini-stat .val{font-size:1.6rem;font-weight:700;color:var(--text);font-family:var(--mono)}
+:where(.legacy) .cm-roi-bar{background:rgb(var(--c-mark) / .08);border:1px solid var(--line);padding:20px 24px;display:flex;justify-content:space-between;align-items:center}
+:where(.legacy) .cm-roi-big{font-size:3.5rem;font-weight:700;color:var(--accent);font-family:var(--font);line-height:1}
+:where(.legacy) .cm-roi-label{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--text-3);margin-bottom:4px}
+:where(.legacy) .cm-payback{font-size:1.8rem;font-weight:700;color:var(--text);font-family:var(--font)}
+:where(.legacy) .cm-result-row{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:rgb(var(--c-bg) / .2);margin-bottom:4px}
+:where(.legacy) .cm-result-row .rl{color:var(--text-3);font-size:.9rem}
+:where(.legacy) .cm-result-row .rv{font-family:var(--font);font-weight:700;font-size:.95rem;color:var(--text)}
+:where(.legacy) .cm-result-row .rv.green{color:var(--live-text)}
+:where(.legacy) .cm-result-row .rv.red{color:var(--accent)}
+:where(.legacy) .cm-result-row .rv.gold{color:var(--accent)}
+:where(.legacy) .cm-3yr{background:rgb(var(--c-mark) / .06);border:1px solid var(--line);padding:20px 24px;text-align:center;margin-top:4px}
+:where(.legacy) .cm-3yr .big{font-size:2.8rem;font-weight:700;color:var(--accent);font-family:var(--font)}
+:where(.legacy) .cm-3yr .sub{font-size:.8rem;color:var(--text-3);margin-top:6px}
+:where(.legacy) .cm-disclaimer{font-size:11px;color:var(--text-3);margin-top:16px;line-height:1.6;text-align:center}
+:where(.legacy) .cm-hw-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;background:rgb(var(--c-mark) / .14)}
+:where(.legacy) .cm-hw-card{background:var(--surface);padding:28px;border:1px solid transparent;transition:border-color .2s}
+:where(.legacy) .cm-hw-card:hover{border-color:rgb(var(--c-mark) / .5)}
+:where(.legacy) .cm-hw-badge{display:inline-block;font-size:11px;padding:3px 8px;background:rgb(var(--c-mark) / .14);color:var(--accent);font-family:var(--font);text-transform:uppercase;letter-spacing:.1em;margin-bottom:12px}
+:where(.legacy) .cm-hw-name{font-size:1.1rem;font-weight:700;color:var(--accent)}
+:where(.legacy) .cm-hw-hash{font-family:var(--mono);font-size:1.4rem;font-weight:700;margin:8px 0}
+:where(.legacy) .cm-hw-specs{font-size:.85rem;color:var(--text-3);line-height:1.8}
+:where(.legacy) .cm-trust{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:24px;text-align:center}
+:where(.legacy) .cm-trust-items{display:flex;flex-wrap:wrap;gap:32px;justify-content:center;align-items:center}
+:where(.legacy) .cm-trust-item{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--text-3);font-family:var(--font)}
+:where(.legacy) .cm-trust-item strong{color:var(--text)}
+:where(.legacy) .cm-final-cta{text-align:center;padding:100px 24px;background:var(--surface)}
+:where(.legacy) .cm-final-cta h2{font-size:clamp(2rem,5vw,3.5rem);font-weight:700;margin-bottom:16px}
+:where(.legacy) .cm-final-cta p{color:var(--text-3);font-size:1.1rem;margin-bottom:44px;max-width:500px;margin-left:auto;margin-right:auto}
+:where(.legacy) .cm-contact-bar{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:24px}
+:where(.legacy) .cm-contact-item{font-size:.9rem;color:var(--text-3);font-family:var(--font)}
+:where(.legacy) .cm-contact-item a{color:var(--accent);text-decoration:none}
+:where(.legacy) .cm-contact-item a:hover{text-decoration:underline}
+@media(max-width:600px){:where(.legacy) .cm-section{padding:60px 20px}:where(.legacy) .cm-tax-box{padding:32px 20px}:where(.legacy) .cm-calc-outer{padding:0 16px 60px}}
+</style>
+{% endblock %}
+{% block content %}
+<div class="cm-wrap">
+<section class="cm-hero">
+  <div class="cm-eyebrow">Consensus Protocol LLC · Naples, FL</div>
+  <h1>MINE BITCOIN.<br>OWN YOUR FUTURE.</h1>
+  <p class="cm-hero-sub">White-glove Bitcoin mining setup. LLC protection, Section 179 tax deduction, passive BTC income. We handle everything — you stack sats.</p>
+  <div class="cm-cta-group">
+    <a href="mailto:john@curatedmining.com?subject=Mining Consultation Request" class="cm-btn-primary">Schedule Consultation</a>
+    <a href="#calculator" class="cm-btn-secondary">Calculate Returns</a>
+  </div>
+</section>
+<div class="cm-stats">
+  <div class="cm-stat">
+    <div class="cm-stat-val">$<span id="cm-btc-val">—</span></div>
+    <div class="cm-stat-label">Bitcoin Price <span class="cm-pulse-dot" style="margin-left:6px"></span></div>
+  </div>
+  <div class="cm-stat"><div class="cm-stat-val">3.125</div><div class="cm-stat-label">BTC / Block Reward</div></div>
+  <div class="cm-stat"><div class="cm-stat-val">$1.16M</div><div class="cm-stat-label">Section 179 Cap</div></div>
+  <div class="cm-stat"><div class="cm-stat-val">~10 min</div><div class="cm-stat-label">Block Time</div></div>
+</div>
+<div style="background:var(--bg);padding:80px 24px">
+<div class="cm-section" style="padding:0">
+  <p class="cm-eyebrow" style="margin-bottom:16px">How It Works</p>
+  <h2 class="cm-section-title">Three steps to <span>stacking sats</span></h2>
+  <p class="cm-section-sub">From consultation to live miner — we handle every detail.</p>
+  <div class="cm-steps">
+    <div class="cm-step"><div class="cm-step-num">01</div><h3>Consult</h3><p>We assess your budget, power situation, and tax position. One call, full clarity.</p></div>
+    <div class="cm-step"><div class="cm-step-num">02</div><h3>Deploy</h3><p>We source, configure, and deploy your ASICs. Facility, power, network — completely handled.</p></div>
+    <div class="cm-step"><div class="cm-step-num">03</div><h3>Mine</h3><p>Your operation goes live. Bitcoin flows to your wallet. 24/7, 365 days a year.</p></div>
+  </div>
+</div>
+</div>
+<div class="adv-section">
+  <div class="adv-bg-grid"></div>
+  <div class="adv-inner">
+    <div class="adv-header">
+      <div class="adv-kicker">
+        <span class="adv-kicker-line"></span>
+        Why Curated Mining
+        <span class="adv-kicker-line"></span>
+      </div>
+      <h2 class="adv-title">Every structural<br><em>advantage.</em></h2>
+      <p class="adv-subtitle">Built for the serious Bitcoin investor who demands more than speculation — and structures their wealth accordingly.</p>
+    </div>
+    <div class="adv-grid">
+      <div class="adv-card adv-card--wide" data-delay="0">
+        <div class="adv-card-num">01</div>
+        <div class="adv-card-accent"></div>
+        <div class="adv-card-body">
+          <div class="adv-card-icon">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><rect x="4" y="8" width="20" height="14" rx="1" stroke="var(--mark)" stroke-width="1.5"/><path d="M9 8V6a5 5 0 0110 0v2" stroke="var(--mark)" stroke-width="1.5"/><circle cx="14" cy="15" r="2" fill="var(--mark)"/></svg>
+          </div>
+          <h3 class="adv-card-title">LLC Structure</h3>
+          <p class="adv-card-body-text">Your mining operation lives inside a properly formed LLC — giving you <strong>full liability protection</strong>, pass-through taxation, and estate planning flexibility that a solo setup simply cannot provide.</p>
+          <div class="adv-card-stat">
+            <span class="adv-stat-val">100%</span>
+            <span class="adv-stat-label">Asset separation from personal liability</span>
+          </div>
+        </div>
+        <div class="adv-card-glow"></div>
+      </div>
+      <div class="adv-card adv-card--tall" data-delay="80">
+        <div class="adv-card-num">02</div>
+        <div class="adv-card-accent adv-card-accent--red"></div>
+        <div class="adv-card-body">
+          <div class="adv-card-icon">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M14 4L5 10v14h18V10L14 4z" stroke="var(--mark)" stroke-width="1.5"/><path d="M10 24V17h8v7" stroke="var(--mark)" stroke-width="1.5"/></svg>
+          </div>
+          <h3 class="adv-card-title">Section 179</h3>
+          <p class="adv-card-body-text">Deduct the <strong>full purchase price</strong> of qualifying equipment in year one. The IRS hands you a weapon — we show you how to use it.</p>
+          <div class="adv-card-bignum">$1.16<span>M</span></div>
+          <div class="adv-card-bignum-label">max year-one deduction</div>
+        </div>
+        <div class="adv-card-glow adv-card-glow--red"></div>
+      </div>
+      <div class="adv-card" data-delay="160">
+        <div class="adv-card-num">03</div>
+        <div class="adv-card-accent"></div>
+        <div class="adv-card-body">
+          <div class="adv-card-icon">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M15 4L6 16h8l-1 8 9-12h-8l1-8z" stroke="var(--mark)" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          </div>
+          <h3 class="adv-card-title">Energy Arbitrage</h3>
+          <p class="adv-card-body-text">We access institutional power rates unavailable to retail miners. Lower electricity cost is the single most powerful lever in mining economics.</p>
+          <div class="adv-card-bar-wrap">
+            <div class="adv-bar-label"><span>Retail rate</span><span>~12¢/kWh</span></div>
+            <div class="adv-bar-track"><div class="adv-bar-fill adv-bar-fill--retail"></div></div>
+            <div class="adv-bar-label"><span>Our rate</span><span>~4.5¢/kWh</span></div>
+            <div class="adv-bar-track"><div class="adv-bar-fill adv-bar-fill--ours"></div></div>
+          </div>
+        </div>
+        <div class="adv-card-glow"></div>
+      </div>
+      <div class="adv-card adv-card--dark" data-delay="240">
+        <div class="adv-card-num">04</div>
+        <div class="adv-card-accent"></div>
+        <div class="adv-card-body">
+          <div class="adv-card-icon adv-card-icon--btc">₿</div>
+          <h3 class="adv-card-title">Non-Custodial BTC</h3>
+          <p class="adv-card-body-text">Mining rewards flow <strong>directly to your wallet</strong>. No exchange, no custodian, no counterparty risk. Pure sovereign accumulation at the protocol level.</p>
+          <div class="adv-sovereign-badge">
+            <span class="adv-sovereign-dot"></span>
+            Your keys · Your coins · Your future
+          </div>
+        </div>
+        <div class="adv-card-glow"></div>
+      </div>
+      <div class="adv-card" data-delay="320">
+        <div class="adv-card-num">05</div>
+        <div class="adv-card-accent"></div>
+        <div class="adv-card-body">
+          <div class="adv-card-icon">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M14 4a6 6 0 016 6c0 3.5-2 6.5-6 10C10 16.5 8 13.5 8 10a6 6 0 016-6z" stroke="var(--mark)" stroke-width="1.5"/><circle cx="14" cy="10" r="2" fill="var(--mark)"/></svg>
+          </div>
+          <h3 class="adv-card-title">White-Glove Service</h3>
+          <p class="adv-card-body-text">Dedicated account management and <strong>24/7 proactive monitoring</strong>. If a miner goes down, we know before you do — and we're already fixing it.</p>
+          <div class="adv-uptime-row">
+            <div class="adv-uptime-dot active"></div><div class="adv-uptime-dot active"></div><div class="adv-uptime-dot active"></div><div class="adv-uptime-dot active"></div><div class="adv-uptime-dot active"></div><div class="adv-uptime-dot active"></div><div class="adv-uptime-dot active"></div><div class="adv-uptime-dot active"></div><div class="adv-uptime-dot active"></div><div class="adv-uptime-dot active"></div><div class="adv-uptime-dot active"></div><div class="adv-uptime-dot active"></div><div class="adv-uptime-dot active"></div><div class="adv-uptime-dot active"></div><div class="adv-uptime-dot active"></div><div class="adv-uptime-dot active"></div><div class="adv-uptime-dot active"></div><div class="adv-uptime-dot active"></div><div class="adv-uptime-dot active"></div><div class="adv-uptime-dot dim"></div>
+            <span class="adv-uptime-label"></span>
+          </div>
+        </div>
+        <div class="adv-card-glow"></div>
+      </div>
+      <div class="adv-card adv-card--wide" data-delay="400">
+        <div class="adv-card-num">06</div>
+        <div class="adv-card-accent"></div>
+        <div class="adv-card-body">
+          <div class="adv-card-icon">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><polyline points="4,20 10,12 15,16 22,7" stroke="var(--mark)" stroke-width="1.5" stroke-linejoin="round"/><circle cx="22" cy="7" r="2" fill="var(--mark)"/></svg>
+          </div>
+          <h3 class="adv-card-title">Monthly Intelligence</h3>
+          <p class="adv-card-body-text">Detailed reports on hashrate performance, earnings, difficulty adjustments, and network forecasts. You always know exactly where you stand.</p>
+          <div class="adv-intel-chips">
+            <span class="adv-chip">Hashrate Reports</span>
+            <span class="adv-chip">Earnings Statements</span>
+            <span class="adv-chip">Difficulty Forecasts</span>
+            <span class="adv-chip">Network Analytics</span>
+          </div>
+        </div>
+        <div class="adv-card-glow"></div>
+      </div>
+    </div>
+  </div>
+</div>
+<style>
+:where(.legacy) .adv-section{position:relative;overflow:hidden;padding:120px 24px;background:var(--bg)}
+:where(.legacy) .adv-bg-grid{position:absolute;inset:0;pointer-events:none;background-size:80px 80px;mask-image:radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%)}
+:where(.legacy) .adv-inner{max-width:1160px;margin:0 auto;position:relative;z-index:1}
+:where(.legacy) .adv-header{text-align:center;margin-bottom:80px}
+:where(.legacy) .adv-kicker{display:inline-flex;align-items:center;gap:16px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-family:var(--font);margin-bottom:28px}
+:where(.legacy) .adv-kicker-line{width:48px;height:1px;background:var(--button);color:var(--on-accent)}
+:where(.legacy) .adv-kicker-line:last-child{background:var(--button);color:var(--on-accent)}
+:where(.legacy) .adv-title{font-size:clamp(3rem, 7vw, 5.5rem);font-weight:700;line-height:1.0;letter-spacing:-0.03em;color:var(--text);margin-bottom:24px}
+:where(.legacy) .adv-title em{font-style:normal;color:var(--text)}
+:where(.legacy) .adv-subtitle{font-size:1.15rem;color:var(--text-3);max-width:520px;margin:0 auto;line-height:1.7}
+:where(.legacy) .adv-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;grid-template-rows:auto auto;gap:2px}
+:where(.legacy) .adv-card--wide{grid-column:span 2}
+:where(.legacy) .adv-card--tall{grid-row:span 1}
+@media(max-width:900px){:where(.legacy) .adv-grid{grid-template-columns:1fr 1fr}:where(.legacy) .adv-card--wide{grid-column:span 2}}
+@media(max-width:600px){:where(.legacy) .adv-grid{grid-template-columns:1fr}:where(.legacy) .adv-card--wide{grid-column:span 1}}
+:where(.legacy) .adv-card{position:relative;overflow:hidden;background:var(--surface);border:1px solid var(--line);padding:40px 36px 36px;transition:border-color 0.35s, transform 0.35s;opacity:0;transform:translateY(24px);transition:opacity 0.6s ease, transform 0.6s ease, border-color 0.3s}
+:where(.legacy) .adv-card.visible{opacity:1;transform:translateY(0)}
+:where(.legacy) .adv-card:hover{border-color:rgb(var(--c-mark) / .5);transform:translateY(-3px)}
+:where(.legacy) .adv-card--dark{background:var(--bg)}
+:where(.legacy) .adv-card-num{position:absolute;top:20px;right:24px;font-size:4.5rem;font-weight:700;font-family:var(--mono);color:var(--accent);line-height:1;user-select:none;transition:color 0.3s}
+:where(.legacy) .adv-card:hover .adv-card-num{color:var(--accent)}
+:where(.legacy) .adv-card-accent{position:absolute;top:0;left:0;width:3px;height:0;background:var(--button);transition:height 0.5s ease;color:var(--on-accent)}
+:where(.legacy) .adv-card-accent--red{background:var(--button);color:var(--on-accent)}
+:where(.legacy) .adv-card:hover .adv-card-accent{height:100%}
+:where(.legacy) .adv-card-glow{position:absolute;bottom:-60px;right:-60px;width:180px;height:180px;border-radius:50%;background:var(--surface);pointer-events:none;transition:opacity 0.4s;opacity:0}
+:where(.legacy) .adv-card-glow--red{background:none}
+:where(.legacy) .adv-card:hover .adv-card-glow{opacity:1}
+:where(.legacy) .adv-card-icon{width:52px;height:52px;background:rgb(var(--c-mark) / .07);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;margin-bottom:20px;transition:background 0.3s}
+:where(.legacy) .adv-card:hover .adv-card-icon{background:rgb(var(--c-mark) / .12)}
+:where(.legacy) .adv-card-icon--btc{font-size:1.6rem;color:var(--accent);font-family:var(--mono);font-weight:700}
+:where(.legacy) .adv-card-title{font-size:1.2rem;font-weight:700;letter-spacing:-0.01em;color:var(--text);margin-bottom:12px}
+:where(.legacy) .adv-card-body-text{font-size:0.92rem;color:var(--text-3);line-height:1.75;margin-bottom:20px}
+:where(.legacy) .adv-card-body-text strong{color:var(--text);font-weight:600}
+:where(.legacy) .adv-card-stat{display:flex;align-items:center;gap:14px;padding:14px 16px;background:rgb(var(--c-mark) / .05);border-left:2px solid var(--mark);margin-top:8px}
+:where(.legacy) .adv-stat-val{font-size:1.6rem;font-weight:700;color:var(--accent);font-family:var(--mono);white-space:nowrap}
+:where(.legacy) .adv-stat-label{font-size:0.8rem;color:var(--text-3);line-height:1.4}
+:where(.legacy) .adv-card-bignum{font-size:3.2rem;font-weight:700;color:var(--accent);font-family:var(--mono);line-height:1;margin-top:16px}
+:where(.legacy) .adv-card-bignum span{font-size:1.8rem}
+:where(.legacy) .adv-card-bignum-label{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--text-3);margin-top:6px;font-family:var(--font)}
+:where(.legacy) .adv-card-bar-wrap{margin-top:16px}
+:where(.legacy) .adv-bar-label{display:flex;justify-content:space-between;font-size:11px;color:var(--text-3);font-family:var(--font);margin-bottom:6px}
+:where(.legacy) .adv-bar-track{height:6px;background:var(--surface);margin-bottom:12px;overflow:hidden}
+:where(.legacy) .adv-bar-fill{height:100%;width:0;transition:width 1.2s ease}
+:where(.legacy) .adv-bar-fill--retail{background:var(--button);width:100%;color:var(--on-accent)}
+:where(.legacy) .adv-bar-fill--ours{background:linear-gradient(90deg, var(--button), var(--caution));width:37.5%;color:var(--on-accent)}
+:where(.legacy) .adv-sovereign-badge{display:inline-flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-family:var(--font);padding:10px 16px;border:1px solid var(--line);background:rgb(var(--c-mark) / .04);margin-top:16px}
+:where(.legacy) .adv-sovereign-dot{width:7px;height:7px;border-radius:50%;background:var(--live);flex-shrink:0;color:var(--on-accent)}
+:where(.legacy) .adv-uptime-row{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:16px}
+:where(.legacy) .adv-uptime-dot{width:10px;height:10px;border-radius:2px;background:var(--button);opacity:0.85;color:var(--on-accent)}
+:where(.legacy) .adv-uptime-dot.dim{opacity:0.2;background:rgb(var(--c-text) / .3)}
+:where(.legacy) .adv-uptime-label{font-size:11px;color:var(--text-3);font-family:var(--font);margin-left:4px}
+:where(.legacy) .adv-intel-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+:where(.legacy) .adv-chip{font-size:11px;padding:6px 12px;border:1px solid var(--line);color:var(--accent);font-family:var(--font);letter-spacing:0.05em;text-transform:uppercase;transition:all 0.2s}
+:where(.legacy) .adv-chip:hover{background:rgb(var(--c-mark) / .08);border-color:rgb(var(--c-mark) / .5)}
+</style>
+<script>
+(function(){
+  const cards = document.querySelectorAll('.adv-card');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting){
+        const delay = e.target.dataset.delay || 0;
+        setTimeout(() => e.target.classList.add('visible'), +delay);
+        obs.unobserve(e.target);
+      }
+    });
+  }, {threshold: 0.15});
+  cards.forEach(c => obs.observe(c));
+})();
+</script>
+<div style="padding:0 24px;max-width:1100px;margin:0 auto 80px">
+  <div class="cm-tax-box">
+    <div class="cm-tax-amount">$1,160,000</div>
+    <div class="cm-tax-label">Maximum Section 179 Deduction — Year One</div>
+    <p class="cm-tax-detail">The IRS allows businesses to deduct the full purchase price of qualifying mining equipment placed in service during the tax year. A $300K mining build could reduce your taxable income by $300K — in the same year you deploy. Consult your CPA. This is not financial advice.</p>
+  </div>
+</div>
+<div id="calculator" class="cm-calc-outer">
+<div class="cm-calc-inner">
+  <p class="cm-eyebrow" style="margin-bottom:16px">ROI Calculator</p>
+  <h2 class="cm-section-title">Model your <span>returns</span></h2>
+  <p class="cm-section-sub">Real hardware specs, tax optimization, 3-year projections.</p>
+  <div class="cm-calc-grid">
+    <div>
+      <div class="cm-card">
+        <div class="cm-card-title"><span class="icon">⚙️</span> Machine Selection</div>
+        <div class="cm-field">
+          <label>Miner Model</label>
+          <select id="calc-model" onchange="calcUpdate()">
+            <option value="S21Pro">Antminer S21 Pro — 234 TH/s</option>
+            <option value="S21XP">Antminer S21 XP — 270 TH/s</option>
+            <option value="S21">Antminer S21 — 200 TH/s</option>
+            <option value="M60S">Whatsminer M60S — 186 TH/s</option>
+            <option value="S19XP">Antminer S19 XP — 140 TH/s</option>
+          </select>
+        </div>
+        <div class="cm-field">
+          <div class="val-row"><label>Unit Count</label><span class="val-display" id="disp-units">100 units</span></div>
+          <input type="range" id="calc-units" min="10" max="1000" step="10" value="100" oninput="calcUpdate()">
+          <div class="range-labels"><span>10</span><span>1,000</span></div>
+        </div>
+        <div class="cm-field">
+          <label>Hosting Model</label>
+          <select id="calc-hosting" onchange="calcUpdate()">
+            <option value="fullService">Full Service Partnership (Curated Mining)</option>
+            <option value="colocated">Co-located Facility</option>
+            <option value="selfHosted">Self-Hosted</option>
+          </select>
+        </div>
+        <div class="cm-field">
+          <div class="val-row"><label>Uptime %</label><span class="val-display" id="disp-uptime">98%</span></div>
+          <input type="range" id="calc-uptime" min="85" max="100" step="0.5" value="98" oninput="calcUpdate()">
+          <div class="range-labels"><span>85%</span><span>100%</span></div>
+        </div>
+      </div>
+      <div class="cm-card">
+        <div class="cm-card-title"><span class="icon">💰</span> Financial Inputs</div>
+        <div class="cm-field">
+          <div class="val-row"><label>Bitcoin Price</label><span class="val-display" id="disp-btcprice">$69,000</span></div>
+          <input type="range" id="calc-btcprice" min="50000" max="250000" step="5000" value="69000" oninput="calcUpdate()">
+          <div class="range-labels"><span>$50K</span><span>$250K</span></div>
+        </div>
+        <div class="cm-field">
+          <div class="val-row"><label>Electricity (¢/kWh)</label><span class="val-display" id="disp-power">4.5¢</span></div>
+          <input type="range" id="calc-power" min="2" max="12" step="0.5" value="4.5" oninput="calcUpdate()">
+          <div class="range-labels"><span>2¢</span><span>12¢</span></div>
+        </div>
+      </div>
+      <div class="cm-card">
+        <div class="cm-card-title"><span class="icon">🏛️</span> Tax Strategy</div>
+        <div class="cm-field">
+          <label>Depreciation Method</label>
+          <select id="calc-depr" onchange="calcUpdate()">
+            <option value="bonus179">Bonus + Section 179 — 100% Year 1</option>
+            <option value="accelerated">Accelerated — 40% Year 1</option>
+            <option value="standard">Standard MACRS 5-Year — 20% Year 1</option>
+          </select>
+        </div>
+        <div class="cm-field">
+          <div class="val-row"><label>Tax Bracket</label><span class="val-display" id="disp-tax">37%</span></div>
+          <input type="range" id="calc-tax" min="10" max="50" step="1" value="37" oninput="calcUpdate()">
+          <div class="range-labels"><span>10%</span><span>50%</span></div>
+        </div>
+        <div class="cm-field">
+          <div class="val-row"><label>Monthly Difficulty Growth</label><span class="val-display" id="disp-diff">3%</span></div>
+          <input type="range" id="calc-diff" min="0" max="10" step="0.5" value="3" oninput="calcUpdate()">
+          <div class="range-labels"><span>0%</span><span>10%</span></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="cm-result-hero">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+          <span style="font-size:1rem;font-weight:700">Investment Summary</span>
+          <span style="font-size:1.5rem">₿</span>
+        </div>
+        <div class="cm-result-hero-grid">
+          <div class="cm-mini-stat"><div class="lbl">Total Investment</div><div class="val" id="res-invest">—</div></div>
+          <div class="cm-mini-stat"><div class="lbl">Total Hashrate</div><div class="val" id="res-hash">—</div></div>
+        </div>
+        <div class="cm-roi-bar">
+          <div><div class="cm-roi-label">First Year ROI</div><div class="cm-roi-big" id="res-roi">—</div></div>
+          <div style="text-align:right"><div class="cm-roi-label">Payback Period</div><div class="cm-payback" id="res-payback">—</div></div>
+        </div>
+      </div>
+      <div class="cm-card" style="margin-bottom:16px">
+        <div class="cm-card-title"><span class="icon">⛏️</span> Mining Output</div>
+        <div class="cm-result-row"><span class="rl">Daily BTC Mined</span><span class="rv gold" id="res-daily-btc">—</span></div>
+        <div class="cm-result-row"><span class="rl">Annual BTC Mined</span><span class="rv gold" id="res-annual-btc">—</span></div>
+        <div class="cm-result-row"><span class="rl">Gross Annual Revenue</span><span class="rv" id="res-gross">—</span></div>
+      </div>
+      <div class="cm-card" style="margin-bottom:16px">
+        <div class="cm-card-title"><span class="icon">⚡</span> Operating Costs</div>
+        <div class="cm-result-row"><span class="rl">Power Consumption</span><span class="rv" id="res-power-kw">—</span></div>
+        <div class="cm-result-row"><span class="rl">Annual Electricity</span><span class="rv red" id="res-elec-cost">—</span></div>
+        <div class="cm-result-highlight"><span class="rl">Net Operating Income</span><span class="rv" id="res-noi">—</span></div>
+      </div>
+      <div class="cm-card" style="margin-bottom:16px">
+        <div class="cm-card-title"><span class="icon">🏛️</span> Tax Benefits</div>
+        <div class="cm-result-row"><span class="rl">Year 1 Depreciation</span><span class="rv" id="res-depr">—</span></div>
+        <div class="cm-result-highlight"><span class="rl">Estimated Tax Savings</span><span class="rv green" id="res-tax-save">—</span></div>
+      </div>
+      <div class="cm-3yr">
+        <div style="font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--text-3);font-family:var(--font);margin-bottom:8px">3-Year Total Profit</div>
+        <div class="big" id="res-3yr">—</div>
+        <div style="font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--text-3);font-family:var(--font);margin-top:8px">3-Year ROI: <span id="res-3yr-roi" style="color:var(--accent)">—</span></div>
+        <div class="sub">* Constant BTC price. Actual results vary. Not financial advice.</div>
+      </div>
+      <a href="mailto:john@curatedmining.com?subject=Mining Consultation — Ready to Start" class="cm-btn-primary" style="display:block;text-align:center;margin-top:16px;padding:18px">
+        Start Your Partnership →
+      </a>
+    </div>
+  </div>
+  <p class="cm-disclaimer">⚠️ Estimates only. Not financial advice. Consult a qualified financial professional before investing.</p>
+</div>
+</div>
+<div style="padding:0 24px 80px;max-width:1100px;margin:0 auto">
+  <p class="cm-eyebrow" style="margin-bottom:16px">Hardware We Deploy</p>
+  <h2 class="cm-section-title">Industrial-grade <span>ASICs</span></h2>
+  <p class="cm-section-sub">Same hardware institutional miners use — at scale pricing.</p>
+  <div class="cm-hw-grid">
+    <div class="cm-hw-card"><div class="cm-hw-badge">Top Pick 2026</div><div class="cm-hw-name">Antminer S21 Pro</div><div class="cm-hw-hash">234 TH/s</div><div class="cm-hw-specs">Power: 3,510W<br>Efficiency: 15 J/TH<br>Manufacturer: Bitmain</div></div>
+    <div class="cm-hw-card"><div class="cm-hw-badge">High Efficiency</div><div class="cm-hw-name">Whatsminer M60S</div><div class="cm-hw-hash">186 TH/s</div><div class="cm-hw-specs">Power: 3,441W<br>Efficiency: 18.5 J/TH<br>Manufacturer: MicroBT</div></div>
+    <div class="cm-hw-card"><div class="cm-hw-badge">Next-Gen</div><div class="cm-hw-name">Antminer S21 XP</div><div class="cm-hw-hash">270 TH/s</div><div class="cm-hw-specs">Power: 3,645W<br>Efficiency: 13.5 J/TH<br>Manufacturer: Bitmain</div></div>
+    <div class="cm-hw-card"><div class="cm-hw-badge">Value Play</div><div class="cm-hw-name">Antminer S19 XP</div><div class="cm-hw-hash">140 TH/s</div><div class="cm-hw-specs">Power: 3,010W<br>Efficiency: 21.5 J/TH<br>Manufacturer: Bitmain</div></div>
+  </div>
+</div>
+<div class="cm-trust">
+  <div class="cm-trust-items">
+    <div class="cm-trust-item"><strong>Consensus Protocol LLC</strong> · Naples, FL</div>
+    <div class="cm-trust-item">·</div>
+    <div class="cm-trust-item">Media: <strong>Protocol Pulse</strong></div>
+    <div class="cm-trust-item">·</div>
+    <div class="cm-trust-item"><strong>john@curatedmining.com</strong></div>
+    <div class="cm-trust-item">·</div>
+    <div class="cm-trust-item"><strong>LLC · Section 179 · White-Glove</strong></div>
+  </div>
+</div>
+<div class="cm-final-cta">
+  <h2>Ready to mine <span style="color:var(--accent)">Bitcoin?</span></h2>
+  <p>One call. We assess, structure, and deploy. Most clients are mining within 30–60 days.</p>
+  <a href="mailto:john@curatedmining.com?subject=Mining Consultation Request&body=Name:%0ABudget range:%0ACurrent power situation:%0ABest time to call:" class="cm-btn-primary" style="font-size:1.1rem;padding:18px 48px">Email John — Schedule a Call</a>
+  <div class="cm-contact-bar">
+    <span class="cm-contact-item">📧 <a href="mailto:john@curatedmining.com">john@curatedmining.com</a></span>
+    <span class="cm-contact-item">📍 Naples, FL</span>
+    <span class="cm-contact-item">🏢 Consensus Protocol LLC</span>
+  </div>
+</div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+const MINERS = {
+  S21Pro: {hash:234, power:3531, price:6500},
+  S21XP:  {hash:270, power:3645, price:8000},
+  S21:    {hash:200, power:3500, price:5000},
+  M60S:   {hash:186, power:3441, price:3500},
+  S19XP:  {hash:140, power:3010, price:2800}
+};
+const HOSTING = {fullService:.85, colocated:.92, selfHosted:1.0};
+const DEPR = {bonus179:1.0, accelerated:.40, standard:.20};
+let liveBtc = 69000;
+function fmt(n){ return '$'+Math.round(n).toLocaleString('en-US'); }
+function fmtBtc(n){ return n.toFixed(5)+' BTC'; }
+function calcUpdate(){
+  const model = document.getElementById('calc-model').value;
+  const units = +document.getElementById('calc-units').value;
+  const hosting = document.getElementById('calc-hosting').value;
+  const uptime = +document.getElementById('calc-uptime').value / 100;
+  const btcPrice = +document.getElementById('calc-btcprice').value;
+  const powerCents = +document.getElementById('calc-power').value;
+  const deprKey = document.getElementById('calc-depr').value;
+  const taxBracket = +document.getElementById('calc-tax').value / 100;
+  const diffGrowth = +document.getElementById('calc-diff').value / 100;
+  // update displays
+  document.getElementById('disp-units').textContent = units + ' units';
+  document.getElementById('disp-uptime').textContent = (+document.getElementById('calc-uptime').value).toFixed(1) + '%';
+  document.getElementById('disp-btcprice').textContent = fmt(btcPrice);
+  document.getElementById('disp-power').textContent = (+document.getElementById('calc-power').value).toFixed(1) + '¢';
+  document.getElementById('disp-tax').textContent = (+document.getElementById('calc-tax').value) + '%';
+  document.getElementById('disp-diff').textContent = (+document.getElementById('calc-diff').value).toFixed(1) + '%';
+  const m = MINERS[model];
+  const totalHW = m.price * units;
+  const totalHash = m.hash * units;
+  const effHash = totalHash * uptime;
+  const totalPowerKW = (m.power * units) / 1000;
+  const annualKWh = totalPowerKW * 8760 * uptime;
+  const annualElec = annualKWh * (powerCents / 100);
+  // Network: 700 EH/s, 3.125 BTC/block, 144 blocks/day
+  const networkHash = 700_000_000; // TH/s
+  const dailyBtc = (effHash / networkHash) * 3.125 * 144;
+  // difficulty adjustment over 12mo avg
+  const avgMult = 1 / (1 + diffGrowth * 6);
+  const adjDailyBtc = dailyBtc * avgMult;
+  const annualBtc = adjDailyBtc * 365;
+  const grossRev = annualBtc * btcPrice;
+  const netRev = grossRev * HOSTING[hosting];
+  const noi = netRev - annualElec;
+  const deprAmt = totalHW * DEPR[deprKey];
+  const taxSave = deprAmt * taxBracket;
+  const yr1ROI = ((noi + taxSave) / totalHW) * 100;
+  const payback = noi > 0 ? totalHW / (noi / 12) : Infinity;
+  const yr3Btc = annualBtc * 2.5;
+  const yr3Rev = yr3Btc * btcPrice * HOSTING[hosting];
+  const yr3Profit = yr3Rev - (annualElec * 3) - totalHW + taxSave;
+  const yr3ROI = (yr3Profit / totalHW) * 100;
+  document.getElementById('res-invest').textContent = fmt(totalHW);
+  document.getElementById('res-hash').textContent = totalHash.toLocaleString() + ' TH/s';
+  document.getElementById('res-roi').textContent = yr1ROI.toFixed(1) + '%';
+  document.getElementById('res-payback').textContent = payback < 120 ? payback.toFixed(1) + ' mo' : 'N/A';
+  document.getElementById('res-daily-btc').textContent = fmtBtc(adjDailyBtc);
+  document.getElementById('res-annual-btc').textContent = fmtBtc(annualBtc);
+  document.getElementById('res-gross').textContent = fmt(grossRev);
+  document.getElementById('res-power-kw').textContent = totalPowerKW.toFixed(0) + ' kW';
+  document.getElementById('res-elec-cost').textContent = '-' + fmt(annualElec);
+  document.getElementById('res-noi').textContent = noi > 0 ? fmt(noi) : 'Unprofitable';
+  document.getElementById('res-depr').textContent = fmt(deprAmt);
+  document.getElementById('res-tax-save').textContent = '+' + fmt(taxSave);
+  document.getElementById('res-3yr').textContent = yr3Profit > 0 ? fmt(yr3Profit) : 'N/A';
+  document.getElementById('res-3yr-roi').textContent = yr3ROI.toFixed(0) + '%';
+}
+async function loadBtcPrice(){
+  try{
+    const r = await fetch('/api/btc-price');
+    const d = await r.json();
+    liveBtc = d.price;
+    document.getElementById('cm-btc-val').textContent = Math.round(liveBtc).toLocaleString();
+    document.getElementById('calc-btcprice').value = Math.round(liveBtc / 5000) * 5000;
+    calcUpdate();
+  }catch(e){}
+}
+loadBtcPrice();
+setInterval(loadBtcPrice, 30000);
+calcUpdate();
+</script>
+{% endblock %}

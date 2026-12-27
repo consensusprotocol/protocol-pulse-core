@@ -1,0 +1,627 @@
+{% extends "_legacy.html" %}
+{% block theme_scope %} data-theme="dark"{% endblock %}
+{% block title %}Commander Onboarding — Protocol Pulse{% endblock %}
+{% block extra_css %}
+<style>
+:where(.legacy) .navbar,:where(.legacy) .site-footer,:where(.legacy) footer,:where(.legacy) nav{display:none !important}
+:where(.legacy) .co-wrap{position:fixed;inset:0;z-index:9999;background:var(--bg);overflow:hidden}
+:where(.legacy) .co-screen{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 24px;opacity:0;pointer-events:none;transition:opacity 0.6s ease, transform 0.6s ease;transform:translateX(40px);box-sizing:border-box;overflow-y:auto}
+:where(.legacy) .co-screen.active{opacity:1;pointer-events:auto;transform:translateX(0)}
+:where(.legacy) .co-screen.exit-left{opacity:0;transform:translateX(-40px)}
+:where(.legacy) .co-huge{font-family:var(--font);font-size:clamp(1.6rem, 4vw, 2.8rem);font-weight:700;color:var(--text);text-align:center;letter-spacing:0.04em;line-height:1.3}
+:where(.legacy) .co-sub{font-family:var(--font);font-size:clamp(0.8rem, 1.8vw, 1rem);color:var(--text-3);text-align:center;max-width:560px;line-height:1.6;margin-top:16px}
+:where(.legacy) .co-label{font-family:var(--font);font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--accent)}
+:where(.legacy) .co-mono{font-family:var(--font)}
+:where(.legacy) .co-dot{width:12px;height:12px;background:var(--button);border-radius:50%;color:var(--on-accent)}
+:where(.legacy) .co-typewriter{overflow:hidden;border-right:2px solid var(--mark);white-space:nowrap;max-width:100%}
+:where(.legacy) .co-stream-line{font-family:var(--font);font-size:clamp(0.85rem, 1.5vw, 1.1rem);color:var(--text);opacity:0;transform:translateY(10px);transition:opacity 0.4s ease, transform 0.4s ease;text-align:center;padding:6px 0}
+:where(.legacy) .co-stream-line.visible{opacity:1;transform:translateY(0)}
+:where(.legacy) .co-radar-wrap{position:relative;width:min(300px, 70vw);height:min(300px, 70vw)}
+:where(.legacy) .co-radar-canvas{width:100%;height:100%;display:block}
+:where(.legacy) .co-avatar-container{position:relative;width:220px;height:220px;display:flex;align-items:center;justify-content:center}
+:where(.legacy) .co-avatar-halo-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+:where(.legacy) .co-avatar-img{position:relative;z-index:1;width:180px;height:180px;border-radius:50%;object-fit:cover;opacity:0;transform:scale(0.6);filter:blur(20px);transition:opacity 0.6s cubic-bezier(0.34,1.56,0.64,1), transform 0.6s cubic-bezier(0.34,1.56,0.64,1), filter 0.6s cubic-bezier(0.34,1.56,0.64,1)}
+:where(.legacy) .co-avatar-img.revealed{opacity:1;transform:scale(1);filter:blur(0px)}
+:where(.legacy) .co-avatar-scanline{position:absolute;z-index:2;left:50%;top:0;width:180px;height:2px;transform:translateX(-50%);background:rgb(var(--c-mark) / .14);border-radius:50%;animation:coScanDown 4s linear infinite;pointer-events:none;opacity:0}
+:where(.legacy) .co-avatar-scanline.active{opacity:1}
+@keyframes coScanDown{0% {top:calc(50% - 90px)} 100% {top:calc(50% + 90px)}}
+:where(.legacy) .co-satomi-word{margin-right:0.35em;display:inline-block;opacity:0;transform:translateY(20px);transition:opacity 0.4s ease, transform 0.4s ease}
+:where(.legacy) .co-satomi-word.visible{opacity:1;transform:translateY(0)}
+:where(.legacy) .co-data-stream{font-family:var(--font);font-size:0.7rem;color:var(--accent);letter-spacing:0.05em;margin-top:16px;min-height:1.2em;text-align:center}
+:where(.legacy) .co-brief-grid{display:grid;grid-template-columns:repeat(3, 1fr);gap:16px;max-width:720px;width:100%;margin-top:24px}
+@media (max-width: 640px){:where(.legacy) .co-brief-grid{grid-template-columns:1fr;gap:12px}}
+:where(.legacy) .co-brief-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:24px 20px;cursor:pointer;transition:all 0.3s ease;text-align:center}
+:where(.legacy) .co-brief-card:hover{border-color:rgb(var(--c-mark) / .5);background:rgb(var(--c-mark) / .05)}
+:where(.legacy) .co-brief-card.selected{border-color:var(--mark);background:rgb(var(--c-mark) / .1)}
+:where(.legacy) .co-brief-card h3{font-family:var(--font);font-size:0.85rem;font-weight:700;color:var(--text);margin-bottom:12px;letter-spacing:0.05em}
+:where(.legacy) .co-brief-card p{font-size:0.75rem;color:var(--text-3);line-height:1.5;margin:0}
+:where(.legacy) .co-arsenal-grid{display:grid;grid-template-columns:repeat(3, 1fr);gap:14px;max-width:680px;width:100%;margin-top:24px}
+@media (max-width: 640px){:where(.legacy) .co-arsenal-grid{grid-template-columns:repeat(2, 1fr);gap:10px}}
+:where(.legacy) .co-arsenal-item{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px 16px;opacity:0.2;transform:scale(0.95);transition:all 0.5s ease;text-align:center}
+:where(.legacy) .co-arsenal-item.unlocked{opacity:1;transform:scale(1);border-color:var(--mark)}
+:where(.legacy) .co-arsenal-item .co-arsenal-icon{font-size:1.4rem;margin-bottom:8px;display:block}
+:where(.legacy) .co-arsenal-item h4{font-family:var(--font);font-size:0.7rem;font-weight:700;color:var(--text);margin-bottom:6px;letter-spacing:0.06em}
+:where(.legacy) .co-arsenal-item p{font-size:11px;color:var(--text-3);line-height:1.4;margin:0}
+:where(.legacy) .co-oath-line{font-family:var(--font);font-size:clamp(1rem, 2.5vw, 1.5rem);color:var(--text);text-align:center;opacity:0;transition:opacity 0.8s ease;margin:12px 0}
+:where(.legacy) .co-oath-line.visible{opacity:1}
+:where(.legacy) .co-cta{display:inline-flex;align-items:center;gap:8px;padding:14px 32px;background:var(--button);color:var(--on-accent);font-family:var(--font);font-size:0.8rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;text-decoration:none;border:none;border-radius:8px;cursor:pointer;transition:all 0.3s ease;margin-top:32px}
+:where(.legacy) .co-cta:hover{background:var(--button);box-shadow:none;transform:translateY(-2px);color:var(--on-accent)}
+:where(.legacy) .co-dots{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:10001;display:flex;gap:10px;padding:8px 14px;background:rgb(var(--c-bg) / .6);border-radius:20px;border:1px solid var(--line)}
+:where(.legacy) .co-dot-nav{width:8px;height:8px;border-radius:50%;background:rgb(var(--c-text) / .2);border:none;padding:0;cursor:pointer;transition:all 0.3s ease}
+:where(.legacy) .co-dot-nav.active{background:var(--button);transform:scale(1.3);color:var(--on-accent)}
+:where(.legacy) .co-matrix-canvas{position:absolute;inset:0;z-index:0;opacity:0.12}
+:where(.legacy) .co-price-badge{position:fixed;bottom:24px;right:24px;z-index:10001;font-family:var(--font);font-size:0.75rem;color:var(--text-3);background:rgb(var(--c-bg) / .5);padding:6px 12px;border-radius:6px;border:1px solid var(--line)}
+@media (max-width: 768px){:where(.legacy) .co-screen{padding:24px 16px}:where(.legacy) .co-huge{font-size:1.4rem}:where(.legacy) .co-avatar-container{width:180px;height:180px}:where(.legacy) .co-avatar-img{width:140px;height:140px}}
+</style>
+{% endblock %}
+{% block content %}
+<h1 class="sr-only">{{ self.title()|replace(" | Protocol Pulse", "")|replace(" - Protocol Pulse", "")|replace(" — Protocol Pulse", "") }}</h1>
+<div class="co-wrap" id="coWrap">
+  <div class="co-screen active" data-screen="0" id="screen0">
+    <div class="co-dot" id="lockDot"></div>
+    <div class="co-huge" style="margin-top:24px;opacity:0" id="lockText">SIGNAL ACQUIRED</div>
+    <div class="co-sub" style="opacity:0" id="lockSub">Commander access confirmed — {{ member_number }}</div>
+  </div>
+  <div class="co-screen" data-screen="1" id="screen1">
+    <canvas class="co-matrix-canvas" id="matrixCanvas"></canvas>
+    <div style="position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;max-width:600px">
+      <div class="co-huge">YOU ARE NOW INSIDE<br>PROTOCOL PULSE</div>
+      <div class="co-sub co-typewriter" id="typewriterEl" style="overflow:hidden;white-space:normal;border:none"></div>
+      <div style="margin-top:32px;width:100%;max-width:400px" id="streamLines">
+        <div class="co-stream-line" data-delay="0">BTC: $<span id="slPrice">---</span></div>
+        <div class="co-stream-line" data-delay="400">HASHRATE: <span id="slHash">---</span> EH/s</div>
+        <div class="co-stream-line" data-delay="800">FEAR &amp; GREED: <span id="slFng">---</span> — <span id="slFngLabel">---</span></div>
+        <div class="co-stream-line" data-delay="1200">MEMPOOL: <span id="slMempool">---</span> unconfirmed</div>
+        <div class="co-stream-line" data-delay="1600" style="color:var(--accent)">Your intelligence layer is now active.</div>
+      </div>
+      <button class="co-cta" id="enterTerminalBtn" style="opacity:0">ENTER YOUR TERMINAL &rarr;</button>
+    </div>
+  </div>
+  <div class="co-screen" data-screen="2" id="screen2">
+    <div class="co-label" style="margin-bottom:4px">SOVEREIGN SIGNAL MATRIX</div>
+    <div style="font-family:var(--font);font-size:11px;color:var(--text-3);margin-bottom:16px;letter-spacing:0.1em">LIVE ON-CHAIN COMPOSITE</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;max-width:480px;margin:0 auto 20px;width:100%">
+      <div style="background:rgb(var(--c-mark) / .06);border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center">
+        <div style="font-family:var(--font);font-size:11px;color:var(--text-3);text-transform:uppercase;margin-bottom:6px">BTC Price</div>
+        <div id="ssm_price" style="font-family:var(--font);font-size:1.1rem;font-weight:700;color:var(--accent)">$--,---</div>
+        <div id="ssm_price_chg" style="font-size:11px;margin-top:2px;color:var(--text-3)">-- 24h</div>
+      </div>
+      <div style="background:rgb(var(--c-mark) / .06);border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center">
+        <div style="font-family:var(--font);font-size:11px;color:var(--text-3);text-transform:uppercase;margin-bottom:6px">Fear & Greed</div>
+        <div id="ssm_fg" style="font-family:var(--font);font-size:1.1rem;font-weight:700;color:var(--accent)">--</div>
+        <div id="ssm_fg_label" style="font-size:11px;margin-top:2px;color:var(--text-3)">---</div>
+      </div>
+      <div style="background:rgb(var(--c-mark) / .06);border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center">
+        <div style="font-family:var(--font);font-size:11px;color:var(--text-3);text-transform:uppercase;margin-bottom:6px">Hashrate</div>
+        <div id="ssm_hash" style="font-family:var(--font);font-size:1.1rem;font-weight:700;color:var(--live-text)">---</div>
+        <div style="font-size:11px;margin-top:2px;color:var(--text-3)">Network Security</div>
+      </div>
+      <div style="background:rgb(var(--c-mark) / .06);border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center">
+        <div style="font-family:var(--font);font-size:11px;color:var(--text-3);text-transform:uppercase;margin-bottom:6px">Mempool</div>
+        <div id="ssm_mempool" style="font-family:var(--font);font-size:1.1rem;font-weight:700;color:var(--text)">--</div>
+        <div id="ssm_fees" style="font-size:11px;margin-top:2px;color:var(--text-3)">-- sat/vB</div>
+      </div>
+      <div style="background:rgb(var(--c-mark) / .06);border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center">
+        <div style="font-family:var(--font);font-size:11px;color:var(--text-3);text-transform:uppercase;margin-bottom:6px">Halving</div>
+        <div id="ssm_halving" style="font-family:var(--font);font-size:1.1rem;font-weight:700;color:var(--text-2)">Day --</div>
+        <div id="ssm_halving_sub" style="font-size:11px;margin-top:2px;color:var(--text-3)">-- to next</div>
+      </div>
+      <div style="background:rgb(var(--c-mark) / .06);border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center">
+        <div style="font-family:var(--font);font-size:11px;color:var(--text-3);text-transform:uppercase;margin-bottom:6px">Lightning</div>
+        <div id="ssm_ln" style="font-family:var(--font);font-size:1.1rem;font-weight:700;color:var(--caution)">-- BTC</div>
+        <div id="ssm_ln_ch" style="font-size:11px;margin-top:2px;color:var(--text-3)">-- channels</div>
+      </div>
+    </div>
+    <div class="co-radar-wrap">
+      <canvas class="co-radar-canvas" id="radarCanvas"></canvas>
+    </div>
+    <div class="co-huge" style="font-size:clamp(1rem,2vw,1.4rem);margin-top:16px">SIX SIGNALS. ONE COMPOSITE TRUTH.</div>
+    <div class="co-sub" style="margin-top:6px">This is what $2,000/month Bloomberg subscribers don't have.</div>
+    <button class="co-cta" onclick="goScreen(3)" style="margin-top:20px">CONTINUE &rarr;</button>
+  </div>
+  <div class="co-screen" data-screen="3" id="screen3">
+    <div class="co-avatar-container" id="satomiContainer">
+      <canvas class="co-avatar-halo-canvas" id="haloCanvas"></canvas>
+      <img class="co-avatar-img" id="satomiAvatar" src="/static/oracle_avatar.png" alt="Satomi" onerror="this.style.display='none'">
+      <div class="co-avatar-scanline" id="satomiScanline"></div>
+    </div>
+    <div class="co-huge" style="margin-top:24px" id="oracleTitle"></div>
+    <div class="co-sub" style="opacity:0" id="oracleLine1">She knows every block. Every whale move. Every narrative shift.</div>
+    <div class="co-sub" style="opacity:0;margin-top:8px" id="oracleLine2">She answers in real time. With lip sync. On any device.</div>
+    <div class="co-data-stream" id="satomiDataStream"></div>
+    <a href="/oracle-live" class="co-cta" style="opacity:0" id="oracleCta">SPEAK TO SATOMI &rarr;</a>
+    <button class="co-cta" style="opacity:0;background:transparent;border:1px solid rgb(var(--c-mark) / .5);margin-top:12px" id="satoSkipCta" onclick="goScreen(4)">CONTINUE ONBOARDING &rarr;</button>
+  </div>
+  <div class="co-screen" data-screen="4" id="screen4">
+    <div class="co-label" style="margin-bottom:6px">DAILY INTELLIGENCE</div>
+    <div class="co-huge" style="font-size:clamp(1.1rem,2.5vw,1.6rem)">CONFIGURE YOUR BRIEF</div>
+    <div class="co-brief-grid" id="briefGrid">
+      <div class="co-brief-card" data-brief="maximalist" onclick="selectBrief(this)">
+        <h3 aria-level="2">BITCOIN MAXIMALIST</h3>
+        <p>Pure on-chain signals, mining intelligence, sovereignty focus. No altcoin noise.</p>
+      </div>
+      <div class="co-brief-card" data-brief="macro" onclick="selectBrief(this)">
+        <h3>MACRO SOVEREIGN</h3>
+        <p>Fed moves, currency wars, BTC vs TradFi correlation. The big picture.</p>
+      </div>
+      <div class="co-brief-card" data-brief="full_spectrum" onclick="selectBrief(this)">
+        <h3>FULL SPECTRUM</h3>
+        <p>Everything — on-chain + macro + geopolitical + KOL sentiment. Maximum signal.</p>
+      </div>
+    </div>
+    <button class="co-cta" id="lockBriefBtn" style="opacity:0.3;pointer-events:none" onclick="lockBrief()">LOCK IN MY BRIEF &rarr;</button>
+  </div>
+  <div class="co-screen" data-screen="5" id="screen5">
+    <div class="co-label" style="margin-bottom:6px">YOUR ARSENAL</div>
+    <div class="co-huge" style="font-size:clamp(1.1rem,2.5vw,1.6rem)">THE INTELLIGENCE ARSENAL</div>
+    <div class="co-arsenal-grid" id="arsenalGrid">
+      <div class="co-arsenal-item" data-idx="0">
+        <span class="co-arsenal-icon">&#x1F534;</span>
+        <h4>THE ORACLE</h4>
+        <p>Live AI intelligence. Voice-activated.</p>
+      </div>
+      <div class="co-arsenal-item" data-idx="1">
+        <span class="co-arsenal-icon">&#x1F441;</span>
+        <h4>PANOPTICON</h4>
+        <p>Congressional trades. Whale wallets. Nation-state signals.</p>
+      </div>
+      <div class="co-arsenal-item" data-idx="2">
+        <span class="co-arsenal-icon">&#x1F4E1;</span>
+        <h4>SIGNAL TERMINAL</h4>
+        <p>Real-time composite intelligence score.</p>
+      </div>
+      <div class="co-arsenal-item" data-idx="3">
+        <span class="co-arsenal-icon">&#x1F399;</span>
+        <h4>MEDIA COMMAND</h4>
+        <p>Every Bitcoin voice. One screen.</p>
+      </div>
+      <div class="co-arsenal-item" data-idx="4">
+        <span class="co-arsenal-icon">&#x1F4C4;</span>
+        <h4>DAILY BRIEF</h4>
+        <p>Your morning intelligence delivered by Satomi.</p>
+      </div>
+      <div class="co-arsenal-item" data-idx="5">
+        <span class="co-arsenal-icon">&#x1F9E0;</span>
+        <h4>SOVEREIGN CONTEXT</h4>
+        <p>Pattern recognition across all data streams.</p>
+      </div>
+    </div>
+    <div class="co-huge" style="font-size:1rem;margin-top:20px;opacity:0" id="arsenalReady">YOUR ARSENAL IS READY.</div>
+    <button class="co-cta" style="opacity:0" id="arsenalCta" onclick="goScreen(6)">CONTINUE &rarr;</button>
+  </div>
+  <div class="co-screen" data-screen="6" id="screen6">
+    <div id="oathLines" style="display:flex;flex-direction:column;align-items:center;gap:8px">
+      <div class="co-oath-line" data-delay="0">Verify. Don't trust.</div>
+      <div class="co-oath-line" data-delay="1500">Stack. Don't speculate.</div>
+      <div class="co-oath-line" data-delay="3000">Signal. Not noise.</div>
+      <div class="co-oath-line" data-delay="5000" style="color:var(--text-3);font-size:clamp(0.85rem,1.5vw,1rem)">— Welcome to Protocol Pulse.</div>
+    </div>
+    <a href="/terminal" class="co-cta" style="opacity:0" id="finalCta" onclick="markComplete()">ENTER THE TERMINAL</a>
+  </div>
+  <div class="co-dots" id="coDots"></div>
+  <div class="co-price-badge" id="priceBadge">BTC $---</div>
+</div>
+<script>
+  // ═══ UNIFIED BTC PRICE — Single source of truth ═══
+  var _unifiedBtcPrice = 0;
+  var _unifiedBtcChange = 0;
+  function updateAllPrices() {
+    fetch('/api/btc-price', {signal: AbortSignal.timeout(4000)})
+      .then(function(r){return r.json()})
+      .then(function(d){
+        _unifiedBtcPrice = d.price || 0;
+        _unifiedBtcChange = d.change_24h || 0;
+        // Update ALL price displays
+        var displays = [
+          {id: 'slPrice', fmt: 'number'},
+          {id: 'priceBadge', fmt: 'badge'},
+          {id: 'ssm_price', fmt: 'dollar'},
+        ];
+        displays.forEach(function(dp){
+          var el = document.getElementById(dp.id);
+          if (!el || !_unifiedBtcPrice) return;
+          if (dp.fmt === 'number') el.textContent = Number(_unifiedBtcPrice).toLocaleString();
+          else if (dp.fmt === 'badge') el.textContent = 'BTC $' + Number(_unifiedBtcPrice).toLocaleString(undefined, {maximumFractionDigits: 0});
+          else if (dp.fmt === 'dollar') el.textContent = '$' + Number(_unifiedBtcPrice).toLocaleString(undefined, {maximumFractionDigits: 0});
+        });
+        var chgEl = document.getElementById('ssm_price_chg');
+        if (chgEl && _unifiedBtcChange) {
+          var sign = _unifiedBtcChange >= 0 ? '+' : '';
+          chgEl.textContent = sign + _unifiedBtcChange.toFixed(2) + '% 24h';
+          chgEl.style.color = _unifiedBtcChange >= 0 ? '#67D8A0' : '#F8665E';
+        }
+      }).catch(function(){});
+  }
+  updateAllPrices();
+  setInterval(updateAllPrices, 30000);
+(function() {
+  var TOTAL = 7;
+  var current = 0;
+  var screens = document.querySelectorAll('.co-screen');
+  var dotsEl = document.getElementById('coDots');
+  var signalData = null;
+  var touchStartX = 0;
+  var touchEndX = 0;
+  // Build dots
+  for (var i = 0; i < TOTAL; i++) {
+    var d = document.createElement('button');
+    d.type = 'button';
+    d.className = 'co-dot-nav' + (i === 0 ? ' active' : '');
+    d.setAttribute('data-idx', i);
+    d.addEventListener('click', (function(idx) { return function() { goScreen(idx); }; })(i));
+    dotsEl.appendChild(d);
+  }
+  function updateDots() {
+    dotsEl.querySelectorAll('.co-dot-nav').forEach(function(d, i) {
+      d.classList.toggle('active', i === current);
+    });
+  }
+  // Navigation
+  window.goScreen = function(idx) {
+    if (idx < 0 || idx >= TOTAL || idx === current) return;
+    var old = screens[current];
+    var next = screens[idx];
+    old.classList.remove('active');
+    old.classList.add('exit-left');
+    setTimeout(function() { old.classList.remove('exit-left'); }, 600);
+    next.classList.add('active');
+    current = idx;
+    updateDots();
+    onEnterScreen(idx);
+  };
+  // Keyboard
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'ArrowRight' || e.key === ' ') {
+      e.preventDefault();
+      goScreen(current + 1);
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      goScreen(current - 1);
+    } else if (e.key === 'Escape') {
+      window.location.href = '/terminal';
+    }
+  });
+  // Touch swipe
+  document.addEventListener('touchstart', function(e) { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+  document.addEventListener('touchend', function(e) {
+    touchEndX = e.changedTouches[0].screenX;
+    var diff = touchStartX - touchEndX;
+    if (Math.abs(diff) > 50) {
+      if (diff > 0) goScreen(current + 1);
+      else goScreen(current - 1);
+    }
+  });
+  // ── Fetch live data ──
+  fetch('/api/signals').then(function(r){return r.json()}).then(function(sig){
+    if(!sig||sig.error)return;
+    var bp=sig.btc_price||{};
+    if(bp.value){window._btcPrice=bp.value;var pe=document.getElementById('slPrice');if(pe)pe.textContent=Number(bp.value).toLocaleString();var pb=document.getElementById('priceBadge');if(pb)pb.textContent='BTC $'+Number(bp.value).toLocaleString();}
+    var fg=sig.fear_greed||{};
+    var fe=document.getElementById('slFng');if(fe&&fg.value!=null)fe.textContent=fg.value;
+    var fl=document.getElementById('slFngLabel');if(fl&&fg.label)fl.textContent=fg.label;
+    var hr=sig.hashrate||{};var he=document.getElementById('slHash');if(he&&hr.raw_eh)he.textContent=Math.round(hr.raw_eh)+'';
+    var mp=sig.mempool_size||{};var me=document.getElementById('slMempool');if(me&&mp.tx_count)me.textContent=mp.tx_count.toLocaleString();
+}).catch(function(){});
+  fetch('/api/intelligence/signal')
+    .then(function(r) { return r.json(); })
+    .then(function(d) {
+      signalData = (d.data || d);
+      var price = signalData.btc_price || signalData.price || 0;
+      if (price) document.getElementById('priceBadge').textContent = 'BTC $' + Number(price).toLocaleString();
+    })
+    .catch(function() {});
+  // ════ Screen entrance dispatcher ════
+  function onEnterScreen(idx) {
+    if (idx === 0) animateScreen0();
+    else if (idx === 1) animateScreen1();
+    else if (idx === 2) animateScreen2();
+    else if (idx === 3) animateScreen3();
+    else if (idx === 4) animateScreen4();
+    else if (idx === 5) animateScreen5();
+    else if (idx === 6) animateScreen6();
+  }
+  // ════ Screen 0: Signal lock-on ════
+  var s0Animated = false;
+  function animateScreen0() {
+    if (s0Animated) return;
+    s0Animated = true;
+    setTimeout(function() {
+      var lockText = document.getElementById('lockText');
+      if (lockText) { lockText.style.transition = 'opacity 0.8s ease'; lockText.style.opacity = '1'; }
+    }, 1200);
+    setTimeout(function() {
+      var lockSub = document.getElementById('lockSub');
+      if (lockSub) { lockSub.style.transition = 'opacity 0.8s ease'; lockSub.style.opacity = '1'; }
+    }, 2000);
+    setTimeout(function() { goScreen(1); }, 4000);
+  }
+  // ════ Screen 1: Intelligence layer ════
+  var s1Animated = false;
+  function animateScreen1() {
+    if (s1Animated) return;
+    s1Animated = true;
+    // Matrix rain canvas
+    var mc = document.getElementById('matrixCanvas');
+    if (mc) {
+      var mctx = mc.getContext('2d');
+      mc.width = mc.parentElement.offsetWidth;
+      mc.height = mc.parentElement.offsetHeight;
+      var cols = Math.floor(mc.width / 14);
+      var drops = new Array(cols).fill(1);
+      var chars = '01BTCABCDEF'.split('');
+      function drawMatrix() {
+        mctx.fillStyle = 'rgba(20,28,24,.05)';
+        mctx.fillRect(0, 0, mc.width, mc.height);
+        mctx.fillStyle = '#F7931A';
+        mctx.font = '12px monospace';
+        for (var i = 0; i < drops.length; i++) {
+          var ch = chars[Math.floor(Math.random() * chars.length)];
+          mctx.fillText(ch, i * 14, drops[i] * 14);
+          if (drops[i] * 14 > mc.height && Math.random() > 0.975) drops[i] = 0;
+          drops[i]++;
+        }
+      }
+      setInterval(drawMatrix, 50);
+    }
+    // Typewriter
+    var twEl = document.getElementById('typewriterEl');
+    if (twEl) {
+      var twText = 'Not a dashboard. An intelligence layer. Built on 80+ sources, distilled by AI, delivered in real time.';
+      var twIdx = 0;
+      function typeChar() {
+        if (twIdx < twText.length) {
+          twEl.textContent += twText[twIdx];
+          twIdx++;
+          setTimeout(typeChar, 25);
+        }
+      }
+      setTimeout(typeChar, 600);
+    }
+    // Stream lines
+    var lines = document.querySelectorAll('#streamLines .co-stream-line');
+    lines.forEach(function(line) {
+      var delay = parseInt(line.getAttribute('data-delay') || 0);
+      setTimeout(function() { line.classList.add('visible'); }, 1200 + delay);
+    });
+    // Show CTA
+    setTimeout(function() {
+      var btn = document.getElementById('enterTerminalBtn');
+      if (btn) { btn.style.transition = 'opacity 0.6s ease'; btn.style.opacity = '1'; }
+    }, 3500);
+    var enterBtn = document.getElementById('enterTerminalBtn');
+    if (enterBtn) enterBtn.addEventListener('click', function() { goScreen(2); });
+  }
+  // ════ Screen 2: Sovereign Signal Matrix (Fibonacci radar) ════
+  var s2Animated = false;
+  function animateScreen2() {
+    if (s2Animated) return;
+    s2Animated = true;
+    var rc = document.getElementById('radarCanvas');
+    if (!rc) return;
+    var rctx = rc.getContext('2d');
+    var sz = Math.min(rc.parentElement.offsetWidth, rc.parentElement.offsetHeight);
+    rc.width = sz; rc.height = sz;
+    var cx = sz / 2, cy = sz / 2, r = sz * 0.4;
+    function drawRadar() {
+      rctx.clearRect(0, 0, sz, sz);
+      // Draw rings
+      for (var ring = 1; ring <= 5; ring++) {
+        rctx.beginPath();
+        rctx.arc(cx, cy, r * ring / 5, 0, Math.PI * 2);
+        rctx.strokeStyle = 'rgba(220,38,38,' + (0.1 + ring * 0.04) + ')';
+        rctx.lineWidth = 1;
+        rctx.stroke();
+      }
+      // Draw spokes
+      var labels = ['PRICE', 'HASH', 'F&G', 'MEMPOOL', 'HALVING', 'LN'];
+      for (var s = 0; s < 6; s++) {
+        var angle = (Math.PI * 2 * s / 6) - Math.PI / 2;
+        rctx.beginPath();
+        rctx.moveTo(cx, cy);
+        rctx.lineTo(cx + Math.cos(angle) * r, cy + Math.sin(angle) * r);
+        rctx.strokeStyle = 'rgba(246,243,235,.1)';
+        rctx.stroke();
+        // Label
+        var lx = cx + Math.cos(angle) * (r + 16);
+        var ly = cy + Math.sin(angle) * (r + 16);
+        rctx.fillStyle = 'rgba(246,243,235,.4)';
+        rctx.font = '9px monospace';
+        rctx.textAlign = 'center';
+        rctx.fillText(labels[s], lx, ly + 3);
+      }
+      // Data polygon (random for visual effect)
+      rctx.beginPath();
+      for (var d = 0; d < 6; d++) {
+        var da = (Math.PI * 2 * d / 6) - Math.PI / 2;
+        var dr = r * (0.4 + Math.random() * 0.5);
+        var dx = cx + Math.cos(da) * dr;
+        var dy = cy + Math.sin(da) * dr;
+        if (d === 0) rctx.moveTo(dx, dy);
+        else rctx.lineTo(dx, dy);
+      }
+      rctx.closePath();
+      rctx.fillStyle = 'rgba(247,147,26,.15)';
+      rctx.fill();
+      rctx.strokeStyle = '#F7931A';
+      rctx.lineWidth = 2;
+      rctx.stroke();
+    }
+    drawRadar();
+    setInterval(drawRadar, 2000);
+  }
+  // ════ Screen 3: Satomi reveal ════
+  var s3Animated = false;
+  function animateScreen3() {
+    if (s3Animated) return;
+    s3Animated = true;
+    // Particle halo canvas
+    var hc = document.getElementById('haloCanvas');
+    if (hc) {
+      var hctx = hc.getContext('2d');
+      hc.width = 220; hc.height = 220;
+      var particles = [];
+      for (var p = 0; p < 40; p++) {
+        particles.push({ angle: Math.random() * Math.PI * 2, radius: 85 + Math.random() * 25, speed: 0.005 + Math.random() * 0.01, size: 1 + Math.random() * 2 });
+      }
+      function drawHalo() {
+        hctx.clearRect(0, 0, 220, 220);
+        particles.forEach(function(pt) {
+          pt.angle += pt.speed;
+          var x = 110 + Math.cos(pt.angle) * pt.radius;
+          var y = 110 + Math.sin(pt.angle) * pt.radius;
+          hctx.beginPath();
+          hctx.arc(x, y, pt.size, 0, Math.PI * 2);
+          hctx.fillStyle = '#F7931A';
+          hctx.fill();
+        });
+      }
+      setInterval(drawHalo, 33);
+    }
+    // Reveal avatar
+    setTimeout(function() {
+      var avatar = document.getElementById('satomiAvatar');
+      if (avatar) avatar.classList.add('revealed');
+      var scanline = document.getElementById('satomiScanline');
+      if (scanline) scanline.classList.add('active');
+    }, 800);
+    // Oracle title words
+    var titleEl = document.getElementById('oracleTitle');
+    if (titleEl) {
+      var words = ['MEET', 'SATOMI.', 'YOUR', 'ORACLE.'];
+      words.forEach(function(word, i) {
+        var span = document.createElement('span');
+        span.className = 'co-satomi-word';
+        span.textContent = word;
+        titleEl.appendChild(span);
+        setTimeout(function() { span.classList.add('visible'); }, 1200 + i * 400);
+        if (i >= 2) setTimeout(function() { span.classList.add('glow'); }, 1600 + i * 400);
+      });
+    }
+    // Lines
+    setTimeout(function() { var el = document.getElementById('oracleLine1'); if (el) { el.style.transition = 'opacity 0.6s ease'; el.style.opacity = '1'; } }, 3000);
+    setTimeout(function() { var el = document.getElementById('oracleLine2'); if (el) { el.style.transition = 'opacity 0.6s ease'; el.style.opacity = '1'; } }, 3800);
+    // Data stream readout
+    var dsEl = document.getElementById('satomiDataStream');
+    if (dsEl) {
+      var dsTexts = ['SCANNING MEMPOOL...', 'ANALYZING WHALE MOVEMENTS...', 'PROCESSING ON-CHAIN FLOWS...', 'ORACLE READY.'];
+      var dsIdx = 0;
+      function nextDS() {
+        if (dsIdx < dsTexts.length) {
+          dsEl.textContent = dsTexts[dsIdx];
+          dsIdx++;
+          setTimeout(nextDS, 1200);
+        }
+      }
+      setTimeout(nextDS, 1500);
+    }
+    // CTAs
+    setTimeout(function() {
+      var cta = document.getElementById('oracleCta');
+      if (cta) { cta.style.transition = 'opacity 0.5s ease'; cta.style.opacity = '1'; }
+      var skip = document.getElementById('satoSkipCta');
+      if (skip) { skip.style.transition = 'opacity 0.5s ease'; skip.style.opacity = '1'; }
+    }, 5500);
+  }
+  // ════ Screen 4: Briefing selection ════
+  var selectedBrief = null;
+  window.selectBrief = function(card) {
+    document.querySelectorAll('.co-brief-card').forEach(function(c) { c.classList.remove('selected'); });
+    card.classList.add('selected');
+    selectedBrief = card.getAttribute('data-brief');
+    var lockBtn = document.getElementById('lockBriefBtn');
+    if (lockBtn) { lockBtn.style.opacity = '1'; lockBtn.style.pointerEvents = 'auto'; }
+  };
+  window.lockBrief = function() {
+    if (!selectedBrief) return;
+    // Save preference
+    fetch('/api/user/briefing-preference', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ preference: selectedBrief })
+    }).catch(function() {});
+    try { localStorage.setItem('pp_briefing_pref', selectedBrief); } catch(e) {}
+    goScreen(5);
+  };
+  function animateScreen4() {
+    // Cards already visible, no extra animation needed
+  }
+  // ════ Screen 5: Arsenal unlock ════
+  var s5Animated = false;
+  function animateScreen5() {
+    if (s5Animated) return;
+    s5Animated = true;
+    var items = document.querySelectorAll('.co-arsenal-item');
+    items.forEach(function(item, i) {
+      setTimeout(function() {
+        item.classList.add('unlocked');
+      }, 300 + i * 350);
+    });
+    setTimeout(function() {
+      var ready = document.getElementById('arsenalReady');
+      ready.style.transition = 'opacity 0.6s ease';
+      ready.style.opacity = '1';
+      var cta = document.getElementById('arsenalCta');
+      cta.style.transition = 'opacity 0.5s ease';
+      cta.style.opacity = '1';
+    }, 300 + items.length * 350 + 400);
+  }
+  // ════ Screen 6: The Oath ════
+  var s6Animated = false;
+  function animateScreen6() {
+    if (s6Animated) return;
+    s6Animated = true;
+    var lines = document.querySelectorAll('.co-oath-line');
+    lines.forEach(function(line) {
+      var delay = parseInt(line.getAttribute('data-delay') || 0);
+      setTimeout(function() { line.classList.add('visible'); }, delay);
+    });
+    setTimeout(function() {
+      var cta = document.getElementById('finalCta');
+      cta.style.transition = 'opacity 0.8s ease';
+      cta.style.opacity = '1';
+    }, 6500);
+  }
+  // ── Mark onboarding complete ──
+  window.markComplete = function() {
+    fetch('/api/user/onboarding-complete', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' }
+    }).catch(function() {});
+  };
+  // ── Kick off screen 0 animation on load ──
+  animateScreen0();
+})();
+// SSM Live Signals
+(function(){
+  fetch('/api/signals').then(function(r){return r.json()}).then(function(d){
+    var bp=d.btc_price||{};
+    if(bp.value){
+      var pe=document.getElementById('ssm_price');
+      if(pe) pe.textContent='$'+Number(bp.value).toLocaleString('en-US',{maximumFractionDigits:0});
+      var chg=bp.change_24h||0;
+      var ce=document.getElementById('ssm_price_chg');
+      if(ce){ce.textContent=(chg>=0?'+':'')+chg.toFixed(2)+'% 24h';ce.style.color=chg>=0?'#67D8A0':'#F8665E';}
+    }
+    var fg=d.fear_greed||{};
+    if(fg.value!=null){
+      var fe=document.getElementById('ssm_fg');if(fe){fe.textContent=fg.value;fe.style.color=fg.value>=60?'#67D8A0':fg.value<=40?'#F8665E':'#F7931A';}
+      var fl=document.getElementById('ssm_fg_label');if(fl)fl.textContent=fg.label||'';
+    }
+    var hr=d.hashrate||{};
+    var he=document.getElementById('ssm_hash');
+    if(he&&hr.raw_eh)he.textContent=Math.round(hr.raw_eh)+' EH/s';
+    else if(he&&hr.value)he.textContent=hr.value;
+    var mp=d.mempool_size||{};
+    var me=document.getElementById('ssm_mempool');if(me&&mp.tx_count)me.textContent=mp.tx_count.toLocaleString()+' TX';
+    var fees=d.recommended_fees||{};
+    var fe2=document.getElementById('ssm_fees');if(fe2&&fees.fastest)fe2.textContent=fees.fastest+' sat/vB priority';
+    var hv=d.halving||{};
+    var hve=document.getElementById('ssm_halving');if(hve&&hv.days_since)hve.textContent='Day '+hv.days_since;
+    var hvs=document.getElementById('ssm_halving_sub');if(hvs&&hv.days_to_next)hvs.textContent=hv.days_to_next+' days to next';
+    var ln=d.lightning||{};
+    var lne=document.getElementById('ssm_ln');if(lne&&ln.capacity_btc)lne.textContent=Math.round(ln.capacity_btc).toLocaleString()+' BTC';
+    var lnc=document.getElementById('ssm_ln_ch');if(lnc&&ln.channel_count)lnc.textContent=ln.channel_count.toLocaleString()+' channels';
+  }).catch(function(){});
+})();
+</script>
+{% endblock %}

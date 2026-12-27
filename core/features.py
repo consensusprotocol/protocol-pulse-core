@@ -20,3 +20,19 @@ def on(name):
         return True
     flag = _PREVIEW.get(name)
     return bool(flag) and os.environ.get('PP_STAGING') == '1' and os.environ.get(flag) == '1'
+
+
+def design(name, *fixed):
+    """Route decorator: with design_f on, design_f.<module>.<function>(*fixed, ...) answers; off, the decorated handler does."""
+    import functools
+    import importlib
+
+    def wrap(old):
+        @functools.wraps(old)
+        def view(*args, **kwargs):
+            if not on('design_f'):
+                return old(*args, **kwargs)
+            module, fn = name.split('.')
+            return getattr(importlib.import_module('design_f.' + module), fn)(*fixed, *args, **kwargs)
+        return view
+    return wrap

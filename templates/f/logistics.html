@@ -1,0 +1,129 @@
+{% extends "_legacy.html" %}
+{% block title %}Infrastructure Index | Protocol Pulse{% endblock %}
+{% block description %}Transparency disclosure of infrastructure partners. This page exists for disclosure compliance, not promotion.{% endblock %}
+{% block content %}
+<style>
+:where(.legacy) .index-page{background:var(--bg);min-height:100vh;padding:120px 0 80px}
+:where(.legacy) .index-header{max-width:680px;margin:0 auto 60px;text-align:center}
+:where(.legacy) .index-classification{display:inline-block;font-family:var(--font);font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--text-3);border:1px solid var(--line);padding:6px 14px;border-radius:2px;margin-bottom:24px}
+:where(.legacy) .index-title{font-family:var(--font);font-size:1.5rem;font-weight:400;color:var(--text);letter-spacing:0.05em;margin-bottom:16px}
+:where(.legacy) .index-subtitle{font-size:0.9rem;color:var(--text-3);line-height:1.7;max-width:500px;margin:0 auto}
+:where(.legacy) .index-notice{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:16px 20px;max-width:680px;margin:0 auto 60px}
+:where(.legacy) .index-notice-text{font-family:var(--font);font-size:0.7rem;color:var(--text-3);line-height:1.6}
+:where(.legacy) .index-table{max-width:900px;margin:0 auto}
+:where(.legacy) .table-section{margin-bottom:40px}
+:where(.legacy) .table-header{font-family:var(--font);font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--text-3);padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:0}
+:where(.legacy) .table-row{display:grid;grid-template-columns:180px 1fr 140px 100px;gap:20px;padding:16px 0;border-bottom:1px solid var(--line);align-items:center;transition:background 0.2s ease}
+:where(.legacy) .table-row:hover{background:rgb(var(--c-text) / .06)}
+:where(.legacy) .row-entity{font-family:var(--font);font-size:0.9rem;color:var(--text-2);font-weight:500}
+:where(.legacy) .row-purpose{font-size:0.8rem;color:var(--text-3);line-height:1.5}
+:where(.legacy) .row-relationship{font-family:var(--font);font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:var(--text-3)}
+:where(.legacy) .row-link{text-align:right}
+:where(.legacy) .row-link a{font-family:var(--font);font-size:11px;color:var(--text-3);text-decoration:none;text-transform:uppercase;letter-spacing:0.05em;transition:color 0.2s ease}
+:where(.legacy) .row-link a:hover{color:var(--text-2)}
+:where(.legacy) .row-link .pending{color:var(--text-3);cursor:default}
+:where(.legacy) .index-footer{max-width:680px;margin:60px auto 0;padding-top:40px;border-top:1px solid var(--line)}
+:where(.legacy) .footer-disclosure{font-size:0.75rem;color:var(--text-3);line-height:1.8;text-align:center}
+:where(.legacy) .footer-disclosure strong{color:var(--text-3);font-weight:500}
+:where(.legacy) .index-timestamp{font-family:var(--font);font-size:11px;color:var(--text-3);text-align:center;margin-top:24px}
+@media (max-width: 768px){:where(.legacy) .index-page{padding:100px 20px 60px}:where(.legacy) .table-row{grid-template-columns:1fr;gap:8px;padding:20px 0}:where(.legacy) .row-entity{font-size:1rem}:where(.legacy) .row-link{text-align:left}:where(.legacy) .table-header{display:none}}
+</style>
+<div class="index-page">
+    <div class="container">
+        <div class="index-header">
+            <span class="index-classification">Disclosure Document</span>
+            <h1 class="index-title">Infrastructure Index</h1>
+            <p class="index-subtitle">This page exists for transparency. Protocol Pulse maintains commercial relationships with the infrastructure providers listed below.</p>
+        </div>
+        <div class="index-notice">
+            <p class="index-notice-text">
+                Infrastructure references appear contextually within Protocol Pulse intelligence materials when operationally relevant. This index serves as a compliance disclosure, not a recommendation engine. Editorial accuracy gates remain unaffected by commercial relationships.
+            </p>
+        </div>
+        <div class="index-table">
+            {% if manifest.insurance %}
+            <div class="table-section">
+                <div class="table-header">Generational Security</div>
+                {% for key, partner in manifest.insurance.items() %}
+                <div class="table-row">
+                    <div class="row-entity">{{ partner.name }}</div>
+                    <div class="row-purpose">{{ partner.description }}</div>
+                    <div class="row-relationship">Referral</div>
+                    <div class="row-link">
+                        {% if partner.url and partner.url != '#' %}
+                        <a href="/go/{{ key }}">Visit &rarr;</a>
+                        {% else %}
+                        <span class="pending">Pending</span>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+            {% if manifest.exchanges %}
+            <div class="table-section">
+                <div class="table-header">Liquidity Infrastructure</div>
+                {% for key, partner in manifest.exchanges.items() %}
+                <div class="table-row">
+                    <div class="row-entity">{{ partner.name }}</div>
+                    <div class="row-purpose">{{ partner.description }}</div>
+                    <div class="row-relationship">Referral</div>
+                    <div class="row-link">
+                        {% if partner.url and partner.url != '#' %}
+                        <a href="/go/{{ key }}">Visit &rarr;</a>
+                        {% else %}
+                        <span class="pending">Pending</span>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+            {% if manifest.onramps %}
+            <div class="table-section">
+                <div class="table-header">Fiat Gateways</div>
+                {% for key, partner in manifest.onramps.items() %}
+                <div class="table-row">
+                    <div class="row-entity">{{ partner.name }}</div>
+                    <div class="row-purpose">{{ partner.description }}</div>
+                    <div class="row-relationship">Referral</div>
+                    <div class="row-link">
+                        {% if partner.url and partner.url != '#' %}
+                        <a href="/go/{{ key }}">Visit &rarr;</a>
+                        {% else %}
+                        <span class="pending">Pending</span>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+            {% if manifest.hardware %}
+            <div class="table-section">
+                <div class="table-header">Mining Infrastructure</div>
+                {% for key, partner in manifest.hardware.items() %}
+                <div class="table-row">
+                    <div class="row-entity">{{ partner.name }}</div>
+                    <div class="row-purpose">{{ partner.description }}</div>
+                    <div class="row-relationship">Referral</div>
+                    <div class="row-link">
+                        {% if partner.url and partner.url != '#' %}
+                        <a href="/go/{{ key }}">Visit &rarr;</a>
+                        {% else %}
+                        <span class="pending">Pending</span>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+        <div class="index-footer">
+            <p class="footer-disclosure">
+                <strong>Disclosure:</strong> Protocol Pulse may receive compensation when readers use infrastructure links. All relationships are disclosed here. Commercial partnerships do not influence editorial content, article selection, or analytical conclusions. Intelligence accuracy is non-negotiable.
+            </p>
+            <p class="index-timestamp">Last updated: {{ now.strftime('%Y-%m-%d') if now else '2026-01-29' }}</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

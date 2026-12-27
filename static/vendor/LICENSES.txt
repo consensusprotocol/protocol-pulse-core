@@ -1,0 +1,12 @@
+Third-party browser libraries served from this folder, unmodified.
+
+chart.umd.min.js            Chart.js 4.4.7                 MIT          (c) 2024 Chart.js Contributors
+d3.min.js                   D3 7.9.0                       ISC          (c) 2010-2023 Mike Bostock
+topojson-client.min.js      TopoJSON Client 3.1.0          ISC          (c) 2019 Mike Bostock
+leaflet.js, leaflet.css     Leaflet 1.9.4                  BSD-2-Clause (c) 2010-2023 Vladimir Agafonkin, (c) 2010-2011 CloudMade
+leaflet.markercluster.js    Leaflet.markercluster 1.5.3    MIT          (c) 2012 David Leaver
+qrcode.min.js               QRCode.js 1.0.0                MIT          (c) 2012 davidshimjs
+qrcode-svg.min.js           qrcode-svg 1.1.0               MIT          (c) 2020 papnkukn
+
+The icons in core/design_f/icons.json come from Lucide 1.96.0 (ISC) and Simple Icons 16.42.0 (CC0);
+see scripts/design/src/.

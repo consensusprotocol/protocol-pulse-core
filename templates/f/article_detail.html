@@ -1,0 +1,51 @@
+{% extends '_shell.html' %}
+{% import '_macros.html' as m with context %}
+{% set desc = article.seo_description or (a.excerpt|plain(158)) or a.title %}
+{% block title %}{{ a.title }} | Protocol Pulse{% endblock %}
+{% block meta_description %}{{ desc }}{% endblock %}
+{% block canonical %}{{ canonical }}{% endblock %}
+{% block og_meta %}
+{% set im = share_image or 'https://protocolpulse.io' ~ asset_url('brand/open-graph-1200x630.png') %}
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Protocol Pulse">
+<meta property="og:title" content="{{ a.title }}">
+<meta property="og:description" content="{{ desc }}">
+<meta property="og:image" content="{{ im }}">
+<meta property="og:url" content="https://protocolpulse.io{{ canonical }}">
+<meta property="article:published_time" content="{{ a.iso }}">
+<meta property="article:section" content="{{ a.category }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@ProtocolPulse">
+<meta name="twitter:title" content="{{ a.title }}">
+<meta name="twitter:description" content="{{ desc }}">
+<meta name="twitter:image" content="{{ im }}">
+{% endblock %}
+{% block schema %}
+<script type="application/ld+json">{{ {'@context': 'https://schema.org', '@graph': [
+  {'@type': 'NewsArticle', 'headline': a.title[:110], 'description': desc, 'image': [share_image or 'https://protocolpulse.io' ~ asset_url('brand/open-graph-1200x630.png')], 'datePublished': a.iso, 'dateModified': a.iso, 'articleSection': a.category, 'wordCount': words,
+   'author': {'@id': 'https://protocolpulse.io/#org'}, 'publisher': {'@id': 'https://protocolpulse.io/#org'}, 'mainEntityOfPage': 'https://protocolpulse.io' ~ canonical, 'isBasedOn': a.source_url or none},
+  {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'News', 'item': 'https://protocolpulse.io/articles'}, {'@type': 'ListItem', 'position': 2, 'name': a.category, 'item': 'https://protocolpulse.io/category/' ~ (a.category|urlencode)}, {'@type': 'ListItem', 'position': 3, 'name': a.title}]}]}|tojson }}</script>
+{% endblock %}
+{% block content %}
+<div class="readbar" data-readbar aria-hidden="true"></div>
+<article class="art">
+  <header class="art__h narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/articles">News</a><span aria-hidden="true">/</span><a href="/category/{{ a.category|urlencode }}">{{ a.category }}</a></nav>
+    <h1>{{ a.title }}</h1>
+    {{ m.ev(a, true) }}
+    <div class="art__m"><span>AI-generated</span><span>{{ minutes }} min read</span><span class="art__a">{{ m.save(a) }}<button class="iconbtn" type="button" data-copy="https://protocolpulse.io{{ canonical }}" aria-label="Copy the link">{{ m.icon('link') }}</button><a class="btn btn--ghost btn--sm" href="https://twitter.com/intent/tweet?url={{ ('https://protocolpulse.io' ~ canonical)|urlencode }}&amp;text={{ a.title|urlencode }}" target="_blank" rel="noopener noreferrer">Post on X</a></span></div>
+  </header>
+  <figure class="art__im"><img src="{{ a.cover.full }}"{% if a.cover.srcset %} srcset="{{ a.cover.srcset }}" sizes="(max-width:1200px) 100vw, 1200px"{% endif %} alt="" width="1200" height="675" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" data-img></figure>
+  {% if points %}<aside class="art__k narrow" aria-labelledby="kp"><h2 id="kp">Key points</h2><ul>{% for p in points %}<li>{{ p }}</li>{% endfor %}</ul></aside>{% endif %}
+  <div class="prose narrow">{{ body_html|safe }}</div>
+  <footer class="narrow art__f">
+    {% if a.source_url %}<p>This report is based on <a class="link" href="{{ a.source_url }}" target="_blank" rel="noopener noreferrer nofollow">reporting by {{ a.source_host }}</a>.</p>{% endif %}
+    <p>{% if a.record %}Its claims were checked against the sources below.{% else %}Its claims have not been checked against primary sources by our newsroom yet.{% endif %} See an error? <a class="link" href="/contact">Tell the newsroom</a>.</p>
+    <p><a class="btn btn--ghost" href="/donate">Support this reporting</a></p>
+  </footer>
+  {% if a.record %}<div class="narrow">{{ m.records([a]) }}</div>{% endif %}
+</article>
+{% if more %}<section class="sec" aria-labelledby="mo">{{ m.head('More on ' ~ a.category, 'mo', '/category/' ~ (a.category|urlencode), 'All ' ~ a.category) }}<div class="agrid">{% for x in more %}{{ m.card(x, 'h3') }}{% endfor %}</div></section>{% endif %}
+<div class="narrow nlwrap">{{ m.newsletter('nl') }}</div>
+{% endblock %}
+{% block scripts %}<script src="{{ asset_url('js/pp-article.js') }}" defer></script>{% endblock %}

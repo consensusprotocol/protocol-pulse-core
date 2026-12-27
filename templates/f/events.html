@@ -1,0 +1,317 @@
+{% extends "_legacy.html" %}
+{% block icons %}{{ icon_css('calendar envelope handshake image') }}{% endblock %}
+{% set show_btc_in_dc = false %}
+{% block title %}{% if show_btc_in_dc %}Events — BitcoinDay Naples & BTC in DC | Protocol Pulse{% else %}Events — BitcoinDay Naples | Protocol Pulse{% endif %}{% endblock %}
+{% block meta_description %}{% if show_btc_in_dc %}Protocol Pulse live events. BitcoinDay Naples and BTC at the Kennedy Center in Washington DC. Bitcoin-first conferences for builders, investors, and operators.{% else %}Protocol Pulse live events. BitcoinDay Naples: a Bitcoin-first conference for builders, investors, and operators.{% endif %}{% endblock %}
+{% block og_meta %}
+<meta property="og:title" content="{% if show_btc_in_dc %}Protocol Pulse Events — BitcoinDay & BTC in DC{% else %}Protocol Pulse Events — BitcoinDay Naples{% endif %}">
+<meta property="og:description" content="{% if show_btc_in_dc %}Live Bitcoin events curated by Protocol Pulse. BitcoinDay Naples and BTC at the Kennedy Center. Sponsor our events.{% else %}Live Bitcoin events curated by Protocol Pulse. BitcoinDay Naples. Sponsor our events.{% endif %}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Protocol Pulse">
+<meta property="og:url" content="{{ request.url }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@ProtocolPulse">
+{% endblock %}
+{% block extra_css %}
+<style>
+:where(.legacy) *{box-sizing:border-box}
+:where(.legacy) .ev-wrap{background:var(--bg);min-height:100vh;color:var(--text);font-family:var(--font)}
+:where(.legacy) .ev-hero{position:relative;padding:110px 24px 70px;text-align:center;overflow:hidden}
+:where(.legacy) .ev-hero::before{content:'';position:absolute;inset:0;background:none;pointer-events:none}
+:where(.legacy) .ev-hero-badge{display:inline-block;font-family:var(--font);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);border:1px solid var(--mark);padding:4px 12px;border-radius:2px;margin-bottom:22px}
+:where(.legacy) .ev-hero h1{font-size:clamp(2.2rem, 5vw, 3.8rem);font-weight:700;letter-spacing:-0.02em;line-height:1.1;margin:0 0 20px;max-width:800px;margin-inline:auto}
+:where(.legacy) .ev-hero h1 em{color:var(--accent);font-style:normal}
+:where(.legacy) .ev-hero-sub{font-size:clamp(0.95rem, 2vw, 1.15rem);color:var(--text-2);max-width:580px;margin:0 auto 40px;line-height:1.65}
+:where(.legacy) .ev-hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+:where(.legacy) .ev-btn-red{display:inline-flex;align-items:center;gap:8px;background:var(--button);color:var(--on-accent);padding:13px 28px;border-radius:4px;font-weight:600;font-size:0.95rem;text-decoration:none;border:none;cursor:pointer;transition:opacity 0.2s, transform 0.2s}
+:where(.legacy) .ev-btn-red:hover{opacity:0.85;color:var(--text);transform:translateY(-1px)}
+:where(.legacy) .ev-btn-ghost{display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--text);padding:13px 28px;border-radius:4px;font-weight:500;font-size:0.95rem;text-decoration:none;border:1px solid var(--line-strong);transition:border-color 0.2s, color 0.2s}
+:where(.legacy) .ev-btn-ghost:hover{border-color:var(--line-strong);color:var(--text)}
+:where(.legacy) .ev-countdown-strip{background:var(--bg);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:28px 24px}
+:where(.legacy) .ev-countdown-inner{max-width:1100px;margin:0 auto;display:flex;gap:40px;align-items:center;flex-wrap:wrap}
+:where(.legacy) .ev-countdown-label{font-family:var(--font);font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--text-3);margin-bottom:4px}
+:where(.legacy) .ev-countdown-val{font-family:var(--mono);font-size:1.8rem;font-weight:700;color:var(--negative)}
+:where(.legacy) .ev-countdown-name{font-size:0.88rem;color:var(--text-2);margin-top:2px}
+:where(.legacy) .ev-cd-divider{width:1px;height:48px;background:var(--surface-2)}
+:where(.legacy) .ev-section{max-width:1100px;margin:0 auto;padding:80px 24px}
+:where(.legacy) .ev-section-label{font-family:var(--font);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+:where(.legacy) .ev-section h2{font-size:clamp(1.6rem, 3vw, 2.4rem);font-weight:700;margin:0 0 16px;letter-spacing:-0.02em}
+:where(.legacy) .ev-section-desc{color:var(--text-2);font-size:0.95rem;line-height:1.7;max-width:580px;margin-bottom:48px}
+:where(.legacy) .ev-cards{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+@media (max-width: 820px){:where(.legacy) .ev-cards{grid-template-columns:1fr}}
+:where(.legacy) .ev-cards.ev-cards-single{grid-template-columns:1fr;max-width:720px;margin-left:auto;margin-right:auto}
+:where(.legacy) .ev-card{background:var(--bg);border:1px solid var(--line);border-radius:10px;overflow:hidden;transition:border-color 0.3s, transform 0.3s;position:relative}
+:where(.legacy) .ev-card:hover{border-color:rgb(var(--c-mark) / .5);transform:translateY(-2px)}
+:where(.legacy) .ev-card-hero{position:relative;height:200px;overflow:hidden;display:flex;align-items:flex-end}
+:where(.legacy) .ev-card-bg{position:absolute;inset:0;background-size:cover;background-position:center;filter:brightness(0.35);transition:transform 0.4s}
+:where(.legacy) .ev-card:hover .ev-card-bg{transform:scale(1.03)}
+:where(.legacy) .ev-naples-bg{background:var(--surface-2)}
+:where(.legacy) .ev-dc-bg{background:var(--surface)}
+:where(.legacy) .ev-card-overlay{position:relative;z-index:1;padding:20px 24px;width:100%;background:var(--bg)}
+:where(.legacy) .ev-card-location{font-family:var(--font);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+:where(.legacy) .ev-card-title{font-size:1.4rem;font-weight:700;line-height:1.2;margin:0}
+:where(.legacy) .ev-card-date{font-family:var(--font);font-size:0.75rem;color:var(--text-3);margin-top:4px}
+:where(.legacy) .ev-card-body{padding:24px}
+:where(.legacy) .ev-card-tagline{font-size:0.9rem;color:var(--text-2);line-height:1.6;margin-bottom:20px}
+:where(.legacy) .ev-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px}
+:where(.legacy) .ev-detail{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:12px}
+:where(.legacy) .ev-detail-icon{font-size:1.1rem;margin-bottom:6px}
+:where(.legacy) .ev-detail-label{font-family:var(--font);font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:var(--text-3);margin-bottom:3px}
+:where(.legacy) .ev-detail-val{font-size:0.85rem;font-weight:600;color:var(--text)}
+:where(.legacy) .ev-perks{list-style:none;padding:0;margin:0 0 24px}
+:where(.legacy) .ev-perks li{font-size:0.85rem;color:var(--text-2);padding:6px 0;border-bottom:1px solid var(--line);display:flex;gap:8px;align-items:flex-start;line-height:1.4}
+:where(.legacy) .ev-perks li:last-child{border-bottom:none}
+:where(.legacy) .ev-perks li::before{content:'→';color:var(--accent);font-family:var(--font);font-size:0.8rem;flex-shrink:0;margin-top:2px}
+:where(.legacy) .ev-card-actions{display:flex;gap:10px;flex-wrap:wrap}
+:where(.legacy) .ev-card-cta-primary{flex:1;display:block;text-align:center;background:var(--button);color:var(--on-accent);border-radius:4px;padding:11px 16px;font-weight:600;font-size:0.88rem;text-decoration:none;transition:background 0.2s;min-width:140px}
+:where(.legacy) .ev-card-cta-primary:hover{background:var(--button);color:var(--on-accent)}
+:where(.legacy) .ev-card-cta-ghost{flex:1;display:block;text-align:center;background:transparent;color:var(--text-2);border:1px solid var(--line);border-radius:4px;padding:11px 16px;font-weight:500;font-size:0.88rem;text-decoration:none;transition:all 0.2s;min-width:120px}
+:where(.legacy) .ev-card-cta-ghost:hover{border-color:var(--line-strong);color:var(--text)}
+:where(.legacy) .ev-divider{height:1px;background:var(--surface-2);max-width:1100px;margin:0 auto}
+:where(.legacy) .ev-why-section{background:var(--bg);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:70px 24px}
+:where(.legacy) .ev-why-inner{max-width:1100px;margin:0 auto}
+:where(.legacy) .ev-why-inner h2{font-size:clamp(1.6rem, 3vw, 2.2rem);font-weight:700;margin:0 0 48px;letter-spacing:-0.02em}
+:where(.legacy) .ev-why-grid{display:grid;grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));gap:20px}
+:where(.legacy) .ev-why-card{padding:24px;background:var(--surface);border:1px solid var(--line);border-radius:6px}
+:where(.legacy) .ev-why-icon{font-size:1.4rem;margin-bottom:12px}
+:where(.legacy) .ev-why-card h4{font-size:0.95rem;font-weight:600;margin:0 0 8px}
+:where(.legacy) .ev-why-card p{font-size:0.82rem;color:var(--text-3);margin:0;line-height:1.6}
+:where(.legacy) .ev-past-section{max-width:1100px;margin:0 auto;padding:70px 24px}
+:where(.legacy) .ev-past-section h2{font-size:clamp(1.4rem, 2.5vw, 2rem);font-weight:700;margin:0 0 36px;letter-spacing:-0.02em}
+:where(.legacy) .ev-gallery-placeholder{display:grid;grid-template-columns:repeat(3, 1fr);gap:16px}
+@media (max-width: 640px){:where(.legacy) .ev-gallery-placeholder{grid-template-columns:1fr 1fr}}
+:where(.legacy) .ev-gallery-item{aspect-ratio:16/9;background:var(--bg);border:1px dashed var(--line);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;color:var(--text-3);font-family:var(--font);font-size:0.7rem;text-align:center;padding:16px}
+:where(.legacy) .ev-gallery-item i{font-size:1.5rem;opacity:0.3}
+:where(.legacy) .ev-sponsor-cta{text-align:center;padding:80px 24px;max-width:700px;margin:0 auto}
+:where(.legacy) .ev-sponsor-cta h2{font-size:clamp(1.8rem, 4vw, 2.8rem);font-weight:700;margin:0 0 16px;letter-spacing:-0.02em}
+:where(.legacy) .ev-sponsor-cta p{color:var(--text-2);font-size:1rem;line-height:1.7;margin:0 0 36px}
+:where(.legacy) .ev-sponsor-cta-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+@media (max-width: 768px){:where(.legacy) .ev-hero{padding:90px 16px 56px}:where(.legacy) .ev-section{padding:56px 16px}:where(.legacy) .ev-why-section{padding:56px 16px}:where(.legacy) .ev-past-section{padding:56px 16px}}
+</style>
+{% endblock %}
+{% block content %}
+<div class="ev-wrap">
+  <section class="ev-hero">
+    <div class="ev-hero-badge">// Live Events</div>
+    <h1>Bitcoin in the <em>Real World</em></h1>
+    <p class="ev-hero-sub">Protocol Pulse brings the Bitcoin-first community together at world-class venues. {% if show_btc_in_dc %}Two flagship events.{% else %}Our flagship event.{% endif %} One mission: make Bitcoin the standard.</p>
+    <div class="ev-hero-actions">
+      <a href="#events" class="ev-btn-red"><i class="ic ic-calendar" aria-hidden="true"></i> View Events</a>
+      <a href="mailto:sponsors@protocolpulse.io?subject=Event Sponsorship Inquiry" class="ev-btn-ghost"><i class="ic ic-handshake" aria-hidden="true"></i> Sponsor an Event</a>
+    </div>
+  </section>
+  <div class="ev-countdown-strip">
+    <div class="ev-countdown-inner">
+      <div>
+        <div class="ev-countdown-label">// Next Event</div>
+        <div class="ev-countdown-val" id="cdVal1">TBD</div>
+        <div class="ev-countdown-name">BitcoinDay Naples</div>
+      </div>
+      {% if show_btc_in_dc %}
+      <div class="ev-cd-divider"></div>
+      <div>
+        <div class="ev-countdown-label">// Coming Next</div>
+        <div class="ev-countdown-val" id="cdVal2">TBD</div>
+        <div class="ev-countdown-name">BTC in DC — Kennedy Center</div>
+      </div>
+      {% endif %}
+      <div class="ev-cd-divider"></div>
+      <div>
+        <div class="ev-countdown-label">// Audience Reach</div>
+        <div class="ev-countdown-val">10K+</div>
+        <div class="ev-countdown-name">Across all event platforms</div>
+      </div>
+    </div>
+  </div>
+  <section class="ev-section" id="events">
+    <div class="ev-section-label">// Flagship Event{% if show_btc_in_dc %}s{% endif %}</div>
+    <h2>Where Bitcoin Leaders Meet</h2>
+    <p class="ev-section-desc">Premium Bitcoin conferences designed for high-signal networking, keynote learning, and real deal-making.</p>
+    <div class="ev-cards{% if not show_btc_in_dc %} ev-cards-single{% endif %}">
+      <div class="ev-card">
+        <div class="ev-card-hero">
+          <div class="ev-card-bg ev-naples-bg" style="background:var(--bg)"></div>
+          <div class="ev-card-overlay">
+            <div class="ev-card-location">📍 Naples, Florida</div>
+            <div class="ev-card-title">BitcoinDay Naples</div>
+            <div class="ev-card-date">Date TBD</div>
+          </div>
+        </div>
+        <div class="ev-card-body">
+          <p class="ev-card-tagline">A full-day immersive Bitcoin event in one of America's most affluent cities. Builders, investors, and operators converge in Naples for the signal — not the noise.</p>
+          <div class="ev-detail-grid">
+            <div class="ev-detail">
+              <div class="ev-detail-icon">📍</div>
+              <div class="ev-detail-label">Location</div>
+              <div class="ev-detail-val">Naples, FL</div>
+            </div>
+            <div class="ev-detail">
+              <div class="ev-detail-icon">📅</div>
+              <div class="ev-detail-label">Date</div>
+              <div class="ev-detail-val">TBD</div>
+            </div>
+            <div class="ev-detail">
+              <div class="ev-detail-icon">👥</div>
+              <div class="ev-detail-label">Capacity</div>
+              <div class="ev-detail-val">300–500 Attendees</div>
+            </div>
+            <div class="ev-detail">
+              <div class="ev-detail-icon">🎯</div>
+              <div class="ev-detail-label">Format</div>
+              <div class="ev-detail-val">Full Day + Evening</div>
+            </div>
+          </div>
+          <ul class="ev-perks">
+            <li>Keynote stage for top Bitcoin operators and investors</li>
+            <li>Breakout panels: mining, Lightning, macro, sovereign tech</li>
+            <li>VIP networking dinner — invitation only</li>
+            <li>Protocol Pulse editorial team on-site for full coverage</li>
+            <li>Sponsor booth and branding throughout venue</li>
+            <li>Post-event content across all Protocol Pulse channels</li>
+          </ul>
+          <div class="ev-card-actions">
+            <a href="mailto:sponsors@protocolpulse.io?subject=BitcoinDay Naples — Sponsorship" class="ev-card-cta-primary">Sponsor This Event</a>
+            <a href="mailto:team@protocolpulse.io?subject=BitcoinDay Naples — Attendee Interest" class="ev-card-cta-ghost">Get Notified →</a>
+          </div>
+        </div>
+      </div>
+      {% if show_btc_in_dc %}
+      <div class="ev-card">
+        <div class="ev-card-hero">
+          <div class="ev-card-bg ev-dc-bg" style="background:var(--bg)"></div>
+          <div class="ev-card-overlay">
+            <div class="ev-card-location">📍 Washington, D.C.</div>
+            <div class="ev-card-title">BTC in DC</div>
+            <div class="ev-card-date">Kennedy Center — Date TBD</div>
+          </div>
+        </div>
+        <div class="ev-card-body">
+          <p class="ev-card-tagline">Bitcoin meets policy. Operators meet legislators. At the Kennedy Center — America's most iconic venue — Protocol Pulse brings the Bitcoin standard to Washington.</p>
+          <div class="ev-detail-grid">
+            <div class="ev-detail">
+              <div class="ev-detail-icon">🏛️</div>
+              <div class="ev-detail-label">Venue</div>
+              <div class="ev-detail-val">Kennedy Center</div>
+            </div>
+            <div class="ev-detail">
+              <div class="ev-detail-icon">📅</div>
+              <div class="ev-detail-label">Date</div>
+              <div class="ev-detail-val">TBD</div>
+            </div>
+            <div class="ev-detail">
+              <div class="ev-detail-icon">👥</div>
+              <div class="ev-detail-label">Audience</div>
+              <div class="ev-detail-val">Policy + Industry</div>
+            </div>
+            <div class="ev-detail">
+              <div class="ev-detail-icon">🎯</div>
+              <div class="ev-detail-label">Focus</div>
+              <div class="ev-detail-val">Policy + Adoption</div>
+            </div>
+          </div>
+          <ul class="ev-perks">
+            <li>Kennedy Center's prestige elevates the Bitcoin brand nationally</li>
+            <li>Policy makers, senators, and regulatory officials in attendance</li>
+            <li>Institutional and sovereign adoption panels</li>
+            <li>White House and Capitol Hill outreach embedded in programming</li>
+            <li>Sponsor positions your brand at the highest level of Bitcoin advocacy</li>
+            <li>Protocol Pulse exclusive interviews and media coverage</li>
+          </ul>
+          <div class="ev-card-actions">
+            <a href="mailto:sponsors@protocolpulse.io?subject=BTC in DC — Sponsorship" class="ev-card-cta-primary">Sponsor This Event</a>
+            <a href="mailto:team@protocolpulse.io?subject=BTC in DC — Attendee Interest" class="ev-card-cta-ghost">Get Notified →</a>
+          </div>
+        </div>
+      </div>
+      {% endif %}
+    </div>
+  </section>
+  <section class="ev-why-section">
+    <div class="ev-why-inner">
+      <div style="font-family:var(--font);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:12px">// Sponsor Benefits</div>
+      <h2>Why Sponsor Our Events</h2>
+      <div class="ev-why-grid">
+        <div class="ev-why-card">
+          <div class="ev-why-icon">💰</div>
+          <h4 aria-level="3">High-Net-Worth Access</h4>
+          <p>Direct access to a Bitcoin-first audience with $100K+ income, real capital allocation authority, and long-term investment horizon.</p>
+        </div>
+        <div class="ev-why-card">
+          <div class="ev-why-icon">🎤</div>
+          <h4>Stage Time</h4>
+          <p>Keynote opportunities and panel moderation. Position your brand as a thought leader in front of the most engaged Bitcoin audience in the country.</p>
+        </div>
+        <div class="ev-why-card">
+          <div class="ev-why-icon">🎬</div>
+          <h4>Content Creation</h4>
+          <p>Protocol Pulse covers every event with podcast interviews, video features, and long-form articles. Your sponsorship lives on across all channels.</p>
+        </div>
+        <div class="ev-why-card">
+          <div class="ev-why-icon">🤝</div>
+          <h4>VIP Networking</h4>
+          <p>Exclusive access to evening dinners and private sessions with Bitcoin industry leaders, policymakers, and institutional investors.</p>
+        </div>
+        <div class="ev-why-card">
+          <div class="ev-why-icon">📡</div>
+          <h4>Multi-Channel Amplification</h4>
+          <p>Your event sponsorship is promoted across Protocol Pulse articles, podcast, newsletter, and video — before, during, and after the event.</p>
+        </div>
+        <div class="ev-why-card">
+          <div class="ev-why-icon">⚡</div>
+          <h4>Bitcoin-Native Community</h4>
+          <p>Not crypto-curious. Bitcoin-first. Operators, miners, devs, and capital allocators who have already made the commitment. Your ideal customer is in the room.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="ev-past-section">
+    <div class="ev-section-label">// Coverage Gallery</div>
+    <h2>Event Coverage Coming Soon</h2>
+    <div class="ev-gallery-placeholder">
+      <div class="ev-gallery-item">
+        <i class="ic ic-image" aria-hidden="true"></i>
+        <span>Event Photo</span>
+      </div>
+      <div class="ev-gallery-item">
+        <i class="ic ic-image" aria-hidden="true"></i>
+        <span>Keynote Stage</span>
+      </div>
+      <div class="ev-gallery-item">
+        <i class="ic ic-image" aria-hidden="true"></i>
+        <span>Networking</span>
+      </div>
+      <div class="ev-gallery-item">
+        <i class="ic ic-image" aria-hidden="true"></i>
+        <span>Panel Session</span>
+      </div>
+      <div class="ev-gallery-item">
+        <i class="ic ic-image" aria-hidden="true"></i>
+        <span>VIP Dinner</span>
+      </div>
+      <div class="ev-gallery-item">
+        <i class="ic ic-image" aria-hidden="true"></i>
+        <span>Sponsor Booth</span>
+      </div>
+    </div>
+    <p style="text-align:center;color:var(--text-3);font-size:0.82rem;margin-top:24px;font-family:var(--font)">Content from our events reaches [X] people across all platforms</p>
+  </section>
+  <section class="ev-sponsor-cta">
+    <div style="font-family:var(--font);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:16px">// Ready?</div>
+    <h2>Be Part of the Story</h2>
+    <p>Event sponsorships are limited. Founding sponsors lock in the best rates and the highest-visibility placements. The Bitcoin economy is moving fast. Be at the table.</p>
+    <div class="ev-sponsor-cta-actions">
+      <a href="mailto:sponsors@protocolpulse.io?subject=Event Sponsorship Inquiry" class="ev-btn-red"><i class="ic ic-envelope" aria-hidden="true"></i> Contact Sponsorship Team</a>
+      <a href="/sponsors" class="ev-btn-ghost">View Full Media Kit →</a>
+    </div>
+  </section>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // Simple "TBD" display — update when dates confirmed
+  document.getElementById('cdVal1').textContent = 'TBD';
+  {% if show_btc_in_dc %}document.getElementById('cdVal2').textContent = 'TBD';{% endif %}
+});
+</script>
+{% endblock %}
