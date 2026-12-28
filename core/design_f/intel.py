@@ -486,7 +486,10 @@ def _issued(height):
 
 
 def _coins():
-    height = net.seed()['blocks']['data'][0]['height']
+    blocks = net.seed().get('blocks')
+    if not blocks:  # the first minute after a start
+        return None
+    height = blocks['data'][0]['height']
     issued, reward = _issued(height), 50 / 2 ** (height // 210_000)
     return {'height': height, 'issued': issued / 1e6, 'share': issued / 21e4, 'halvings': height // 210_000, 'reward': f'{reward:g}', 'growth': 52_560 * reward / issued * 100}
 

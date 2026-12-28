@@ -1,5 +1,6 @@
 """Set-up shared by the design tests: the app as production runs it with PP_FEATURE_DESIGN_F on or off, sample rows, and a
 record of every outbound connection a page tries to open. Runs only in the network-isolated sandbox (run_isolated.sh)."""
+import json
 import os
 import re
 import socket
@@ -113,15 +114,8 @@ def seed(m, now=None):
     return out
 
 
-# Addresses that production answered with 404: where each must lead, with the design off and on.
-MOVED = {
-    '/news': '/articles', '/feed': '/articles', '/feed/rss': '/articles', '/feed/atom': '/articles', '/feed/json': '/articles', '/feed/opml': '/articles',
-    '/rss': '/articles', '/feed/podcast': '/rss/podcasts.xml', '/feed/itunes': '/rss/podcasts.xml', '/market': '/charts', '/pulse-forecast': '/hud',
-    '/signal': '/panopticon', '/alerts': '/intelligence/alerts', '/mining-intel': '/mining', '/node-watch': '/nodes', '/developers': '/intelligence/api',
-    '/media-unified': '/media', '/pulse-check': '/podcasts', '/library': '/books', '/bitcoin-insurance': '/bitcoin-life-insurance',
-    '/nostr-signal/roster': '/nostr', '/onboarding/': '/onboarding/commander', '/onboarding-legacy': '/onboarding/commander',
-    '/intel/design-0': '/articles/design-0', '/newsletter/unsubscribe?token=t%2Bk': '/unsubscribe?token=t%2Bk',
-}
+# Addresses that production answered with 404: where each must lead, with the design off and on. The rehearsal reads them too.
+MOVED = json.loads(Path(__file__).with_name('moved.json').read_text())
 
 
 def moved(m):

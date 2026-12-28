@@ -73,6 +73,7 @@ def main(out):
             shutil.copy2(test, out / 'tests' / test.name)
     shutil.copy2(release / 'box_conftest.py', out / 'tests' / 'conftest.py')
     shutil.copy2(release / 'qa' / 'paths.txt', out / 'tests' / 'paths.txt')
+    shutil.copy2(release / 'design' / 'moved.json', out / 'tests' / 'moved.json')
     shutil.copy2(release / 'rc9' / 'run.sh', out / 'run.sh')
     (out / 'core' / 'RELEASE.json').write_text(json.dumps(release_json(out, 'web-rc10-dev'), indent=1) + '\n')
     links = [p for p in out.rglob('*') if p.is_symlink()]

@@ -3,9 +3,9 @@
 
 For each case: copy the files the site runs from, install with the real release tool (drill mode), start the site the way the
 production service does (waitress, four threads, behind the containment gateway), run the tool's own check-running against it,
-open every public page and every picture, script and style sheet the pages name.
+open every public page, every picture, script and style sheet the pages name, and the 25 old addresses that lead on again.
 
-  rc9  web-rc9 alone            off  web-rc10, every switch off: must look exactly like rc9
+  rc9  web-rc9 alone            off  web-rc10, every switch off: must look exactly like rc9, the old addresses excepted
   on   web-rc10 with PP_FEATURE_DESIGN_F=1      r1  web-rc10 plus its recovery release, every switch off
 
 This finds what the tests cannot: a file that exists in this repository but neither in production nor in the bundle.
@@ -37,6 +37,8 @@ YES = '--approved-by-founder-and-reviewer'
 URL = 'http://127.0.0.1:5000'
 FAILS_TODAY = {'/terminal/playground', '/subscribe/terminal/success', '/clips', '/meetup-map'}  # 500 in production and in web-rc9; whole with the design on
 CASES = {'rc9': (['rc9'], {}), 'off': (['rel_web-rc10'], {}), 'on': (['rel_web-rc10'], {'PP_FEATURE_DESIGN_F': '1'}), 'r1': (['rel_web-rc10', 'rel_web-rc10-r1'], {})}
+MOVED = 'tests/release/design/moved.json'  # old addresses: 404 in production and web-rc9; permanent redirects now, ordered by the operator
+UNUSED = {f'/static/vendor/images/{n}.png' for n in ('layers', 'layers-2x', 'marker-icon')}  # named in Leaflet's own style sheet for parts our maps do not have
 SKIP = shutil.ignore_patterns('__pycache__', '*.bak*', '.env*', '*.db', '*.db-*', '*.ctl', 'nohup.out', 'logs', 'instance', '*.key', '*.pem', 'cookies*', 'credentials*', 'token*')
 
 
@@ -92,6 +94,7 @@ def inside(bundle):
                 assets.setdefault(urljoin(sheet, u), sheet)
         out['assets'] = {a: get(a)[0] for a in assets}
     out['asset_page'] = assets
+    out['moved'] = {p: [(r := get(p))[0], r[3].get('Location', '')] for p in json.loads(Path('/opt/rehearsal/moved.json').read_text())}
     out['pages'] = pages
     Path('/opt/home/result.json').write_text(json.dumps(out))
     os._exit(0)
@@ -137,7 +140,7 @@ def rehearse(name, build, db, scratch):
         for args in (['verify'], ['apply', YES], ['verify']):
             r = subprocess.run([sys.executable, '-I', str(tool), *args], capture_output=True, text=True, env={'HOME': str(home), 'PATH': '/usr/bin:/bin', 'PP_DEPLOY_DRILL': '1'})
             steps.append((f'{b} {args[0]}', r.returncode, (r.stdout + r.stderr).strip().splitlines()[-1][:160]))
-    for f in (REPO / 'tests/release/rc9/pp_sandbox.py', REPO / 'tests/release/qa/paths.txt', GUARD / 'pp_ingress.py', Path(__file__).resolve()):
+    for f in (REPO / 'tests/release/rc9/pp_sandbox.py', REPO / 'tests/release/qa/paths.txt', REPO / MOVED, GUARD / 'pp_ingress.py', Path(__file__).resolve()):
         shutil.copyfile(f, box / f.name)
     (box / 'voice.key').write_text('0' * 64)  # a made-up key; the real one is never read
     at = str(PROD)
@@ -185,6 +188,7 @@ def main():
         nonlocal bad
         bad += not ok
         print(f"[{'PASS' if ok else 'FAIL'}] {what}" + (f'\n       {detail}' if detail and not ok else ''))
+    moved = json.loads((REPO / MOVED).read_text())
     want = {'rc9': facts['startup_rc9'], 'off': facts['startup'], 'on': facts['startup'], 'r1': facts['startup_r1']}
     for n, run in runs.items():
         note(all(c == 0 for _, c, _ in run['steps']), f"{n}: installed ({', '.join(s for s, _, _ in run['steps'])})", str(run['steps']))
@@ -197,10 +201,12 @@ def main():
         note(r['check_running'][0] == 0, f'{n}: check-running of the release tool', str(r['check_running']))
         note(set(r['blocked'].values()) == {403}, f"{n}: the gateway refuses its {len(r['blocked'])} addresses", str(r['blocked']))
         broken = {p: v['status'] for p, v in r['pages'].items() if v['status'] >= 500}
-        dead = {x: (s, r['asset_page'][x]) for x, s in r['assets'].items() if s != 200}
+        dead = {x: (s, r['asset_page'][x]) for x, s in r['assets'].items() if s != 200 and x not in UNUSED}
         slow = sorted(((v['seconds'], p) for p, v in r['pages'].items()), reverse=True)[:3]
         known = set() if n == 'on' else FAILS_TODAY
         note(set(broken) <= known, f"{n}: {len(r['pages'])} addresses, no error of the server" + (f' except on the {len(known)} pages that fail in production too' if known else ''), str(broken))
+        odd = {p: got for p, got in r['moved'].items() if (got[0] != 404 if n == 'rc9' else got != [301, moved[p]])}
+        note(not odd, f"{n}: {len(moved)} old addresses {'answer 404, as in production' if n == 'rc9' else 'lead on'}", str(odd))
         if n == 'on':
             note(not run['missing_templates'], 'on: no missing template', str(run['missing_templates']))
             note(not dead, f"on: all {len(r['assets'])} pictures, scripts and style sheets named by the pages are there", str(dead)[:900])
@@ -209,8 +215,9 @@ def main():
         print(f"       {n}: slowest {slow}; tracebacks in the log {run['tracebacks']}; missing modules {run['missing_modules'][:12]}")
     if runs['rc9']['result'] and runs['off']['result']:
         x, y = runs['rc9']['result']['pages'], runs['off']['result']['pages']
-        other = [p for p in x if (x[p]['status'], x[p]['to']) != (y[p]['status'], y[p]['to']) or plain(x[p]['text']) != plain(y[p]['text'])]
-        note(not other, f'off = rc9: {len(x)} addresses with the same answer and the same page', str(other))
+        note((x['/newsletter']['status'], y['/newsletter']['status'], y['/newsletter']['to']) == (404, 301, '/subscribe/ghl'), 'off: /newsletter leads to the form')
+        other = [p for p in x if p != '/newsletter' and (x[p]['status'], x[p]['to']) != (y[p]['status'], y[p]['to']) or plain(x[p]['text']) != plain(y[p]['text'])]
+        note(not other, f'off = rc9: the other {len(x) - 1} addresses with the same answer and the same page', str(other))
         Path(a.scratch, 'rehearsal_diff.json').write_text(json.dumps({p: [plain(x[p]['text']), plain(y[p]['text'])] for p in other}))
     summary = {n: {**run, 'result': run['result'] and {**run['result'], 'pages': {p: {k: v for k, v in d.items() if k != 'text'} for p, d in run['result']['pages'].items()}}} for n, run in runs.items()}
     Path(a.scratch, 'rehearsal.json').write_text(json.dumps(summary, indent=1))
