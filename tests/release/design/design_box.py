@@ -1,5 +1,6 @@
 """Set-up shared by the design tests: the app as production runs it with PP_FEATURE_DESIGN_F on or off, sample rows, and a
 record of every outbound connection a page tries to open. Runs only in the network-isolated sandbox (run_isolated.sh)."""
+import html
 import json
 import os
 import re
@@ -61,12 +62,25 @@ def client(m, user=None):
     return c
 
 
+LABELLED = re.compile(r'<(?:a|button|summary)\b[^>]*\saria-label="([^"]*)"[^>]*>(.*?)</(?:a|button|summary)>', re.S)
+DRAWN = re.compile(r'<svg.*?</svg>|<(\w+)[^>]*aria-hidden="true".*?</\1>|<[^>]+>', re.S)
+
+
+def _words(s):
+    return re.sub(r'[\W_]+', ' ', html.unescape(s).lower()).strip()
+
+
 def get(m, path, user=None, **headers):
     _page[0] = path
     try:
-        return client(m, user).get(path, base_url=HTTPS, headers={'Accept': 'text/html', **headers})
+        r = client(m, user).get(path, base_url=HTTPS, headers={'Accept': 'text/html', **headers})
     finally:
         _page[0] = None
+    text = r.get_data(as_text=True) if r.mimetype == 'text/html' else ''
+    if 'css/pp-system.css' in text:  # on every page of the design: who speaks to the computer says the words they see, so a control's name must hold them
+        lost = [(name, words[:120]) for name, words in LABELLED.findall(text) if _words(DRAWN.sub(' ', words)) not in _words(name)]
+        assert not lost, f'{path}: {lost}'
+    return r
 
 
 def user(m, tier, admin=False):

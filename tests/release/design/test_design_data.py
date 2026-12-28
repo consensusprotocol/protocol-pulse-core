@@ -298,6 +298,18 @@ def test_desk_is_empty_when_the_record_is_old(tmp_path, monkeypatch):
     assert d['items'] == [] and d['at'] == 0
 
 
+def test_terminal_draws_the_whole_price_history(monkeypatch):
+    now, real = time.time(), net.cached
+    rows = [[t, 5 + i / 10] for i, t in enumerate(range(1325376000, int(now), 86400))]
+    monkeypatch.setattr(net, 'cached', lambda key, *a, **k: {'at': now, 'value': {'rows': rows, 'high': rows[-3]}} if key == 'price_history' else real(key, *a, **k))
+    t = box.get(m, '/terminal').get_data(as_text=True)
+    price, cycles = (json.loads(re.search(rf'<script type="application/json" id="{i}">(.*?)</script>', t, re.S)[1]) for i in ('c-price', 'c-cycles'))
+    p = price['series'][0]['p']
+    assert p[-1] == [rows[-1][0] // 86400, round(rows[-1][1])] and p == sorted(p) and 900 < len(p) < 1200  # a year of days, before that weeks
+    assert [s['end'] for s in cycles['series']] == ['2012', '2016', '2020', '2024'] and all(s['p'][0] == [0, 1] for s in cycles['series'])
+    assert re.findall(r'data-days="\d+"[^>]*>([^<]+)<', t.split('data-ranges="c-price"')[1].split('</div>')[0]) == ['3 months', '1 year', '4 years', 'All']
+
+
 def test_terminal_without_any_data_still_answers():
     t = box.get(m, '/terminal').get_data(as_text=True)
     assert re.search(r'no reading|not available|unavailable|could not', t, re.I)
