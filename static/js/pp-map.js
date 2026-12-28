@@ -62,7 +62,7 @@
     list.innerHTML = seen.map(function (p) {
       return '<li><button type="button" data-id="' + esc(p.id) + '" data-to="' + p.lat + ',' + p.lon + '"><b>' + esc(p.name) + '</b>' + (what === 'places' ? '<span>' + esc(line(p)) + '</span><span>' + day(p.checked) + '</span>' : '') + '</button></li>';
     }).join('');
-    list.scrollTop = 0; list.removeAttribute('data-all'); list.toggleAttribute('data-many', seen.length > 40);
+    list.className = ''; list.scrollTop = 0; list.removeAttribute('data-all'); list.toggleAttribute('data-many', seen.length > 40);
     more.hidden = seen.length <= 8; more.textContent = 'Show all ' + PP.fmt.int(seen.length);
     if (held) box.focus({preventScroll: true});
     stops();
@@ -91,7 +91,7 @@
     if (url === last) return side();
     PP.getJSON(url, 20000).then(function (d) { if (turn !== asked) return; if (!d.at) throw 0; last = url; data = d; draw(); }).catch(function () {
       if (turn !== asked) return;
-      last = ''; layer.clearLayers(); list.innerHTML = ''; more.hidden = true; PP.panel(box.parentNode, 0);
+      last = ''; layer.clearLayers(); list.className = list.innerHTML = ''; more.hidden = true; PP.panel(box.parentNode, 0);
       note.innerHTML = 'The list of ' + many + ' did not load. <button class="link" type="button" data-again>Try again</button>';
     });
   }

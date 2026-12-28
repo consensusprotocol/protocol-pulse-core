@@ -296,7 +296,7 @@ mark{background:rgb(var(--c-mark) / .22);color:inherit;border-radius:3px;padding
 .fcard h1{font:600 28px/1.15 var(--display);letter-spacing:-.015em;font-feature-settings:'ss02','ss03'}
 .fcard__l{color:var(--text-2);margin-top:8px}
 .fcard form{margin-top:22px}
-.fcard .cf-turnstile{margin:18px 0;min-height:65px}
+.fcard .cf-turnstile{margin:18px 0}
 .fcard__f{font:400 14px/1.5 var(--font);color:var(--text-2);margin-top:14px}
 .fcard .btn[type=submit]{margin-top:20px}
 .fcard .cf-turnstile+.btn[type=submit]{margin-top:0}

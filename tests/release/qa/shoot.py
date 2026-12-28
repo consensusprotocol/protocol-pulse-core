@@ -116,6 +116,13 @@ async def one(ctx_factory, a, path, win, theme, out):
         if a.text != 1:
             await page.evaluate(TEXT, a.text)
             await page.wait_for_timeout(250)
+        if a.scroll:
+            for y in range(300, 12000, 300):
+                if not await page.evaluate('y => { scrollTo(0, y); return y < document.documentElement.scrollHeight - innerHeight }', y):
+                    break
+                await page.wait_for_timeout(420)
+            await page.wait_for_timeout(600)
+            await page.evaluate('scrollTo(0, 0)')
         rec['audit'] = await page.evaluate(AUDIT, {'mobile': view < 1000})
         rec['links'] = await page.evaluate("[...new Set([...document.querySelectorAll('a[href]')].map(e=>e.href))].filter(h=>/^https?:/.test(h))")
         if not a.no_shots:
@@ -141,6 +148,7 @@ async def main():
     ap.add_argument('--full', action='store_true'); ap.add_argument('--jobs', type=int, default=6); ap.add_argument('--settle', type=int, default=1200)
     ap.add_argument('--no-shots', action='store_true'); ap.add_argument('--maxh', type=int, default=9000); ap.add_argument('--quiet', action='store_true')
     ap.add_argument('--focus', action='store_true', help='press Tab through every control: each needs a visible ring, on screen')
+    ap.add_argument('--scroll', action='store_true', help='scroll to the end at reading pace first: what loads on the way must not move the page either')
     ap.add_argument('--slow', action='store_true', help='throttled phone; use with --jobs 1')
     ap.add_argument('--text', type=float, default=1, help='make all text this many times as large before the checks')
     ap.add_argument('--storage', help='signed-in browser state from session.py')
@@ -168,14 +176,14 @@ async def main():
     bad = 0
     for r in res:
         au = r.get('audit') or {}
-        hard = bool(r['errors'] or r['console'] or r['http'] or r.get('status') != a.expect or au.get('overflow') or au.get('contrast') or au.get('legacy') or au.get('small') or au.get('tinyDisplay') or au.get('hollow') or au.get('overlap') or au.get('spill') or au.get('cut') or au.get('headings') or (r.get('focus') or {}).get('bad')
+        hard = bool(r['errors'] or r['console'] or r['http'] or r.get('status') != a.expect or au.get('overflow') or au.get('contrast') or au.get('legacy') or au.get('small') or au.get('tinyDisplay') or au.get('hollow') or au.get('overlap') or au.get('spill') or au.get('cut') or au.get('headings') or au.get('monoText') or au.get('noName') or au.get('noAlt') or (r.get('focus') or {}).get('bad')
                     or (a.text == 1 and (au.get('cls') or 0) > .1))  # the page jumped while it filled
         bad += hard
         if a.quiet and not hard:
             continue
         print(f"{'FAIL' if hard else 'ok  '} {r['path']:<30} {r['view']:>8} {r['theme']:<5} {r.get('status')} {r.get('initial_bytes', 0) / 1024:6.0f}KB {r.get('initial_requests', 0):>3}req "
               f"fcp {au.get('fcp')} lcp {au.get('lcp')} cls {au.get('cls')} ovf {au.get('overflow')} contrast {len(au.get('contrast', []))} small {len(au.get('small', []))} legacy {len(au.get('legacy', []))} "
-              f"head {len(au.get('headings', []))} tiny {len(au.get('tinyDisplay', []))} mono {len(au.get('monoText', []))} hollow {len(au.get('hollow', []))} overlap {len(au.get('overlap', []))} spill {len(au.get('spill', []))} cut {len(au.get('cut', []))} err {len(r['errors']) + len(r['console'])} http {len(r['http'])}" + (f" focus {r['focus']['stops'] - len(r['focus']['bad'])}/{r['focus']['controls']}" if r.get('focus') else ''))
+              f"head {len(au.get('headings', []))} tiny {len(au.get('tinyDisplay', []))} mono {len(au.get('monoText', []))} hollow {len(au.get('hollow', []))} overlap {len(au.get('overlap', []))} spill {len(au.get('spill', []))} cut {len(au.get('cut', []))} noname {len(au.get('noName', []))} noalt {au.get('noAlt', 0)} err {len(r['errors']) + len(r['console'])} http {len(r['http'])}" + (f" focus {r['focus']['stops'] - len(r['focus']['bad'])}/{r['focus']['controls']}" if r.get('focus') else ''))
     print(f'{len(res)} loads, {bad} with a hard finding -> {out}/results.json')
     return 1 if bad else 0
 

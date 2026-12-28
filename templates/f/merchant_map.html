@@ -53,6 +53,8 @@
   .board{grid-template-columns:1fr;gap:18px}.map{height:56vh;min-height:340px}.side{height:auto}
   .side li:nth-child(n+9){display:none}.side [data-showall]{display:inline-flex;align-self:flex-start;margin-top:14px}
 }
+@media (max-width:900px) and (scripting:enabled){.side .wait{min-height:{{ 718 if what == 'places' else 482 }}px}} /* the place of eight rows and the button, so that what stands below stays where it is */
+@media (max-width:640px) and (scripting:enabled){.side .wait{min-height:{{ 820 if what == 'places' else 482 }}px}}
 @media (max-width:640px){.find{grid-template-columns:minmax(0,1fr) auto}.find input{grid-column:1/-1}.find .btn{justify-content:center}.find .btn--ghost{grid-row:2;grid-column:1}
   .kinds{flex-wrap:nowrap;overflow-x:auto;margin:10px -16px 14px;padding:2px 16px;scrollbar-width:none}.kinds button{flex:none}}
 </style>
@@ -66,7 +68,7 @@
   <div class="map" data-map="{{ what }}" role="region" aria-label="Map of {{ what }}"></div>
   <section class="side" data-side aria-labelledby="view"><div class="sh"><h2 id="view">In this view</h2><div class="r"><span class="state" data-chip></span><span class="read" data-read></span></div></div>
     <p data-note aria-live="polite">Loading the map&hellip;</p><noscript><p>The map needs JavaScript. <a class="link" href="https://btcmap.org/map" rel="noopener">BTC Map</a> has the same data.</p></noscript>
-    <ul data-list></ul><button class="btn btn--ghost btn--sm" type="button" data-showall hidden>Show all</button></section>
+    <ul data-list class="wait"></ul><button class="btn btn--ghost btn--sm" type="button" data-showall hidden>Show all</button></section>
 </div>
 {% block below %}
 <section class="sec" aria-labelledby="about-map">{{ m.head('About this map', 'about-map') }}

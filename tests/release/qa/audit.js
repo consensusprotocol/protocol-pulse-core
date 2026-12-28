@@ -21,7 +21,7 @@
     const t = w.currentNode.nodeValue.trim(), e = w.currentNode.parentElement; if (!t || !e || /^(SCRIPT|STYLE|NOSCRIPT|TEMPLATE|TITLE)$/.test(e.tagName) || e.closest('svg,[aria-hidden="true"],.sk,.cf-turnstile,[disabled]') || !vis(e)) continue;
     checked++; const s = getComputedStyle(e), b = bg(e);
     if (/^["']?Space Grotesk/.test(s.fontFamily) && parseFloat(s.fontSize) < 17 && out.tinyDisplay.length < 10) out.tinyDisplay.push(name(e) + ' ' + s.fontSize + ' ' + t.slice(0, 30));
-    if (/^["']?JetBrains/.test(s.fontFamily) && t.length > 45 && !e.closest('pre,code') && out.monoText.length < 10) out.monoText.push(name(e) + ' ' + t.slice(0, 40)); if (!b) continue;
+    if (/^["']?JetBrains/.test(s.fontFamily) && t.length > 45 && /\s/.test(t) && !e.closest('pre,code') && out.monoText.length < 10) out.monoText.push(name(e) + ' ' + t.slice(0, 40)); if (!b) continue;
     let op = 1; for (let p = e; p; p = p.parentElement) op *= +getComputedStyle(p).opacity;
     let f = rgba(s.webkitTextFillColor && s.webkitTextFillColor !== s.color ? s.webkitTextFillColor : s.color); f[3] *= op; const r = ratio(over(f, b), b), px = parseFloat(s.fontSize), big = px >= 24 || (px >= 18.66 && +s.fontWeight >= 700);
     if (r < (big ? 3 : 4.5) - .02) { const k = name(e) + Math.round(r * 10); if (!seen.has(k)) { seen.add(k); if (out.contrast.length < 40) out.contrast.push([+r.toFixed(2), name(e), t.slice(0, 40), s.color, 'on ' + b.slice(0, 3).map(Math.round).join(',')]); } }
@@ -63,6 +63,6 @@
   out.overflow = document.documentElement.scrollWidth > innerWidth + 1 ? document.documentElement.scrollWidth - innerWidth : 0;
   if (out.overflow) { out.wide = []; document.querySelectorAll('body *').forEach((e) => { const r = e.getBoundingClientRect(); if (r.right > innerWidth + 1 && vis(e) && out.wide.length < 8 && getComputedStyle(e).position !== 'fixed') out.wide.push(name(e) + ' ' + Math.round(r.right)); }); }
   const paint = performance.getEntriesByName('first-contentful-paint')[0]; out.fcp = paint ? Math.round(paint.startTime) : null; out.lcp = window.__v ? window.__v.lcp : null; out.cls = window.__v ? +window.__v.cls.toFixed(3) : null; out.moved = window.__v ? window.__v.moved || [] : []; /* what a page jump moved, from and to: x, y, width, height */
-  out.textChecked = checked; out.noAlt = [...document.images].filter((i) => !i.hasAttribute('alt')).length; out.noName = [...document.querySelectorAll('button,a[href],input:not([type=hidden])')].filter((e) => vis(e) && !(e.getAttribute('aria-label') || e.textContent.trim() || e.title || e.labels?.length || e.getAttribute('aria-labelledby') || e.placeholder || e.querySelector('img[alt]:not([alt=""])'))).map(name).slice(0, 10);
+  out.textChecked = checked; out.noAlt = [...document.images].filter((i) => !i.hasAttribute('alt')).length; out.noName = [...document.querySelectorAll('button,a[href],input:not([type=hidden])')].filter((e) => vis(e) && !e.closest('[aria-hidden="true"]') && !(e.getAttribute('aria-label') || e.textContent.trim() || e.title || e.labels?.length || e.getAttribute('aria-labelledby') || e.placeholder || e.querySelector('img[alt]:not([alt=""])'))).map(name).slice(0, 10);
   return out;
 }

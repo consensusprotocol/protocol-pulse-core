@@ -200,7 +200,10 @@ dl>.is-unavailable>dt+dd.val::before{font-size:14px}
 .nl input[type=email]{height:46px;border-radius:10px;border:1px solid var(--line-strong);background:var(--bg);color:var(--text);padding:0 14px;font:500 16px var(--font);width:100%}
 .nl__msg{min-height:20px;font:500 13px/1.5 var(--font);color:var(--text-2);margin:0!important}
 .nl__msg[data-kind="error"]{color:var(--negative)}.nl__msg[data-kind="ok"]{color:var(--live-text)}
-.cf-turnstile:not(:empty){min-height:65px}
+/* the spam check keeps its place from the start: nothing moves when Cloudflare's box arrives in it */
+.cf-turnstile{min-height:65px;line-height:0}
+.cf-turnstile:empty{display:flex;align-items:center;border:1px solid var(--line);border-radius:3px;padding:0 14px}
+.cf-turnstile:empty::before{content:"Spam check";font:500 13px/1 var(--font);color:var(--text-3)}
 
 /* Footer */
 .foot{border-top:1px solid var(--line);margin-top:64px;padding:36px 40px calc(28px + var(--tab-h) + var(--safe-b));color:var(--text-3);font-size:13px}

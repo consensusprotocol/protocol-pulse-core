@@ -9,7 +9,7 @@
 .res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:26px}
 .res>div,.real__r{border-top:1px solid var(--line-strong);padding-top:12px;font:400 14.5px/1.5 var(--font);color:var(--text-2)}
 .res b,.real__r b{display:block;font:600 28px/1.15 var(--mono);color:var(--text);font-variant-numeric:tabular-nums;margin-bottom:6px}
-.res>div:last-child{border-top-color:var(--mark)}
+.res>div:last-child{border-top-color:var(--mark)}.res span{display:block}
 .pxl{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font:500 13px/1.4 var(--font);color:var(--text-2);margin-top:20px}
 .pxl .val{font-family:var(--mono);color:var(--text)}
 .real{display:grid;gap:14px;margin-top:14px}
@@ -29,7 +29,7 @@
     <div class="res" aria-live="polite">
       <div><b data-a>&mdash;</b>a year at the first rate</div>
       <div><b data-b>&mdash;</b>a year at the second rate</div>
-      <div><b data-diff>&mdash;</b><span data-diff-text>difference in a year</span></div>
+      <div><b data-diff>&mdash;</b>difference in a year<span data-diff-sats>&nbsp;</span></div>
     </div>
     <p class="pxl" data-state="price"><span class="st-dot"></span>One bitcoin <span class="val" data-px></span><span class="unav">price unavailable</span><span data-age="price">loading&hellip;</span></p>
   </section>

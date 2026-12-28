@@ -9,7 +9,7 @@
     q('[data-a]').textContent = isNaN(a) ? DASH : PP.fmt.usd(a);
     q('[data-b]').textContent = isNaN(b) ? DASH : PP.fmt.usd(b);
     q('[data-diff]').textContent = ok ? PP.fmt.usd(d) : DASH;
-    q('[data-diff-text]').textContent = 'difference in a year' + (ok && price ? ', ' + PP.fmt.int(d / price * 1e8) + ' sats today' : '');
+    q('[data-diff-sats]').textContent = ok && price ? PP.fmt.int(d / price * 1e8) + ' sats today' : '\u00a0'; /* a line of its own: nothing moves when the price arrives */
     var paid = num('#paid'), got = num('#got'), can = paid > 0 && got > 0 && price > 0, value = got / 1e8 * price, cost = 1 - value / paid;
     q('[data-real]').textContent = can && cost >= 0 ? (cost * 100).toFixed(2) + '%' : DASH;
     q('[data-real-text]').textContent = !can ? 'total cost, as a share of what you paid'

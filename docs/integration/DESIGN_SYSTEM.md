@@ -31,6 +31,8 @@ Page-only CSS goes in a `<style>` inside `{% block head %}`.
   addresses and code. `--serif` (Fraunces) only in the Sovereign Library.
 - Sentence case. Small capitals labels only where a panel needs one. No glow, no gradient text, no endless animation.
 - Widths of text are in `em`, never in `ch`: a `ch` changes when the web font arrives, lines break anew and the page jumps.
+- What arrives later keeps its place from the start: the spam check, a list that is still loading, a line that gets its number from the live price. Nothing
+  that a reader looks at moves by itself. `shoot.py --scroll` reads the page to its end and finds such jumps.
 - Two columns side by side end at about the same height. What is much shorter goes below, over the full width.
 - A layout that fills the window (`/wall`) takes its sizes from the smaller of width and height, and is checked in low windows (1366 x 650).
 - One `h1`. Do not skip heading levels. Tap targets are at least 44px on phones. Body text at least 16px on phones, nothing under 11px.
@@ -124,6 +126,7 @@ tests/release/preview.sh PORT PP_FEATURE_DESIGN_F=1        # isolated copy; temp
 python3 tests/release/qa/shoot.py $S/out --base http://127.0.0.1:PORT --paths /about --views 390 1366x650 1440 --themes dark light --full
 ```
 
+`shoot_selftest.py` plants one fault after another and checks that the tool notices each.
 It fails a page for errors, contrast, small targets, sideways scrolling, text over text, text that leaves its frame or is cut in half, an
 empty tile that says LIVE, colours of the old look, and a page that jumps while it fills (`moved` in `results.json` says what moved).
 `--storage` takes a signed-in state made by `tests/release/qa/session.py`; `--expect 404` is for pages that should answer with an error.
