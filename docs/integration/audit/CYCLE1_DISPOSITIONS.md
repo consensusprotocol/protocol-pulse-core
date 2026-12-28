@@ -154,7 +154,7 @@ bookshop's style sheet and the small scripts. Its first cycle ran on `29f821c78`
 | `re.sub` fails when a group took no part | False since Python 3.5: such a group is empty | Rejected |
 | The build stops where `/home` is a link | True, and it would say why. It runs on this one machine, where `/home` is a folder | Kept |
 | The drill fails without `reopen_paths` | True, and it should: web-rc9 always names some | Kept |
-| P0: 404 becomes 500 when the database is down | Not for visitors: the page asks the database nothing. For signed-in members the login itself needs the database, as in web-rc9 | Kept |
+| P0: 404 becomes 500 when the database is down | First kept, because visitors never see it. All three reviewers asked again in cycle 2, so we tried it: **true** for signed-in members, who got a bare server error, as with web-rc9 | **Fixed** after cycle 2: such a page is drawn as for a visitor, so 404 stays 404 and 500 is our own page |
 | P0: unsubscribing by opening a link | True, and web-rc9's own handler. Changing it changes what the emails promise | For the owner |
 | `set_password.html` shows no error | False: the page frame shows the messages; the page needs a login and has no token in its address | Rejected |
 | Token pages kept by caches | The page is asked for anew each time and names no address or person | Rejected |

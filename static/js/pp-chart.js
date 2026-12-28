@@ -82,7 +82,10 @@
       var names = []; /* drawn after the lines, so that a line never crosses a figure */
       ticks(lo, hi, view.log, 4).forEach(function (v) { var y = Y(v); if (y < TOP + 8 && d.hi == null || (d.refs || []).some(function (r) { return r.y === v; })) return; svg.appendChild(el('line', {'class': 'grid', x1: 0, x2: wide, y1: y, y2: y})); if (v || d.y !== 'num') names.push(el('text', {'class': 'tick', x: 0, y: y - 5}, fmt[1](v))); });
       xt = d.x === 'date' ? dateTicks(x0, x1, room) : ticks(x0, x1, false, Math.min(room, 6)).map(function (v) { return [v, v ? num(v) : 'Day 0']; });
-      xt.forEach(function (t) { var x = X(t[0]); svg.appendChild(el('text', {'class': 'tick', x: x, y: h - 6, 'text-anchor': x < 18 ? 'start' : x > wide - 18 ? 'end' : 'middle'}, t[1])); });
+      var set = []; /* inside the plot, and never so close that two labels touch */
+      xt.forEach(function (t) { var half = t[1].length * 3.7, x = Math.max(half, Math.min(wide - half, X(t[0])));
+        if (set.some(function (o) { return Math.abs(o[0] - x) < o[1] + half + 6; })) return; set.push([x, half]);
+        svg.appendChild(el('text', {'class': 'tick', x: x, y: h - 6, 'text-anchor': 'middle'}, t[1])); });
       (d.refs || []).forEach(function (r) { var y = Y(r.y); svg.appendChild(el('line', {'class': 'ref', x1: 0, x2: wide, y1: y, y2: y})); names.push(el('text', {'class': 'tick', x: wide, y: y - 6, 'text-anchor': 'end'}, r.label)); });
       s.forEach(function (r) {
         if (r.p.length < 2) return; var path = r.p.map(function (v, i) { return (i && !(d.gap && v[0] - r.p[i - 1][0] > d.gap) ? 'L' : 'M') + X(v[0]).toFixed(1) + ' ' + Y(v[1]).toFixed(1); }).join(''), z = r.p[r.p.length - 1];

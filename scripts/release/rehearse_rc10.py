@@ -27,6 +27,7 @@ import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from urllib.parse import urljoin
 
 REPO = Path(__file__).resolve().parents[2]
 PROD, GUARD = Path('/home/ultron/protocol_pulse'), Path('/home/ultron/pp_infra_guard_20261217')
@@ -87,8 +88,8 @@ def inside(bundle):
                     u.split()[0] for s in re.findall(r'srcset="([^"]+)"', text) for u in s.split(',') if u.strip().startswith('/')]:
                 assets.setdefault(html.unescape(a).replace('https://protocolpulse.io', ''), p)
         for sheet in [a for a in assets if '.css' in a]:  # the fonts and pictures that a style sheet asks for
-            for u in re.findall(r'url\([\'"]?(/static/[^)\'"#]+)', get(sheet)[2].decode('utf-8', 'replace')):
-                assets.setdefault(u, sheet)
+            for u in re.findall(r'url\([\'"]?(?!data:|https?:|#)([^)\'"#]+)', get(sheet)[2].decode('utf-8', 'replace')):
+                assets.setdefault(urljoin(sheet, u), sheet)
         out['assets'] = {a: get(a)[0] for a in assets}
     out['asset_page'] = assets
     out['pages'] = pages

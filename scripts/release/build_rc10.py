@@ -25,7 +25,7 @@ import tarfile
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-PROD = Path('/home/ultron/protocol_pulse')
+PROD = Path('/home/ultron/protocol_pulse').resolve()
 WEB1 = Path('/home/ultron/pp_phase0_20261217/web1')
 RC9, RC9_R1 = WEB1 / 'rel_web-rc9', WEB1 / 'recovery9/rel_web-rc9-r1'
 PINS = {RC9 / 'MANIFEST.json': '894128f0cf4c53f2289ed156d7aaa8f247a0647158f45071926b977908a8820e',

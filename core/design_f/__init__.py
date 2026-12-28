@@ -43,12 +43,23 @@ def section(path):
 
 def install(app):
     from flask import g, render_template, request, send_from_directory
+    from flask_login import current_user
     from jinja2 import ChoiceLoader, FileSystemLoader
+    from sqlalchemy.exc import SQLAlchemyError
 
     from . import covers, filters
 
     app.jinja_loader = ChoiceLoader([FileSystemLoader(str(TEMPLATES)), app.jinja_loader])
     filters.install(app)
+
+    def visitor_while_database_is_down():
+        """Every template asks who is signed in, also 404 and 500. If the database cannot say, draw the page a visitor gets: never the other way."""
+        try:
+            current_user.is_anonymous
+        except SQLAlchemyError:
+            g._login_user = app.login_manager.anonymous_user()
+        return {}
+    app.template_context_processors[None].insert(0, visitor_while_database_is_down)  # before the login's own, which would fail
 
     @app.context_processor
     def design_context():

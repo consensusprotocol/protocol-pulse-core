@@ -222,6 +222,18 @@ def test_set_password_page_keeps_the_rules_of_its_handler():
     assert (r.status_code, r.headers['Location']) == (302, '/') and holds('a long enough one')
 
 
+def test_a_member_also_sees_our_error_pages_while_the_database_is_down(monkeypatch):
+    from sqlalchemy.exc import OperationalError
+
+    def gone(user_id):
+        raise OperationalError('SELECT', {}, OSError(5, 'disk I/O error'))
+    monkeypatch.setattr(m.login_manager, '_user_callback', gone)
+    r = box.get(m, '/no-such-page', user=1)
+    assert r.status_code == 404 and b'pp-system.css' in r.data and b'href="/login"' in r.data
+    r = box.get(m, '/dashboard', user=1)  # a member's own page is not shown to a visitor, nor sent to the login
+    assert r.status_code == 500 and b'Something went wrong on our side' in r.data
+
+
 def test_a_payment_reaches_the_account(monkeypatch):
     """Of the three Commander checkouts of web-rc9 only /terminal/checkout tells Stripe the plan and the account. The site's signed
     webhook does nothing for a payment that names no plan, so every button leads to that one."""

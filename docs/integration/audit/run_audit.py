@@ -7,7 +7,8 @@ reviewers read the same code. Keys are read by name through video_pipeline_v3/re
 shown.
 
 Grok: the site's xAI gateway allows $1.00 per UTC day. This process has its own copy of the gateway and its own ledger, and
-counts production's spend of the day on top: a call that could take the sum over the limit is not made.
+counts production's spend of the day on top: a call that could take the sum over the limit is not made. --grok-model names a
+smaller model for packages that no longer fit into the day.
 
   run_audit.py MIRROR build [names]                           write the packages, scan them for keys, show sizes
   run_audit.py MIRROR ping                                    one tiny call per reviewer (Grok: a free look at the key)
@@ -47,6 +48,7 @@ KEYS = {'OPENAI_API_KEY': 'OPENAI_API_KEY', 'ANTHROPIC_API_KEY': 'ANTHROPIC_API_
 SECRET = re.compile(r'sk-[A-Za-z0-9_-]{20,}|xai-[A-Za-z0-9]{20,}|AIza[\w-]{30,}|gh[pousr]_[A-Za-z0-9]{30,}|AKIA[0-9A-Z]{16}|whsec_\w{16,}'
                     r'|[rs]k_(live|test)_\w{16,}|-----BEGIN|(?i:(password|secret|token|api_key)\s*[=:]\s*["\'][^"\'{}\s]{10,}["\'])')
 GROK_CAP = 1.00
+GROK_MODEL = ['grok-3-latest']  # the audit tool's own choice
 MODELS = ('gemini', 'gpt4o', 'grok')
 
 
@@ -154,14 +156,15 @@ def spent_today(path):
 
 def grok(t, prompt, results, errors):
     ours, theirs = spent_today(t.BASE / 'data/xai_budget.json'), spent_today(PROD_LEDGER)
-    most = len(prompt) / 3 * 3e-6 + 6000 * 15e-6
+    gw = load('xai_gateway', t.BASE / 'core/services/xai_gateway.py')
+    price = gw.TOKEN_PRICES[GROK_MODEL[0]]  # dollars for a million tokens
+    most = (len(prompt) / 3 * price['input'] + 6000 * price['output']) / 1e6
     if ours + theirs + most > GROK_CAP:
         errors['grok'] = (f'not called: the day stands at ${theirs:.2f} in production and ${ours:.2f} here, this call could cost ${most:.2f}, '
                           f'the limit is ${GROK_CAP:.2f}')
         return
-    gw = load('xai_gateway', t.BASE / 'core/services/xai_gateway.py')
     # The tool's own call, with more time: the gateway's 60 seconds are too short for a package of this size.
-    r = gw.chat([{'role': 'user', 'content': prompt}], model='grok-3-latest', max_tokens=6000, temperature=0.3, for_audit=True, timeout=400)
+    r = gw.chat([{'role': 'user', 'content': prompt}], model=GROK_MODEL[0], max_tokens=6000, temperature=0.3, for_audit=True, timeout=400)
     if isinstance(r, str) and r:
         results['grok'] = r
     else:
@@ -265,7 +268,9 @@ def main():
     p.add_argument('names', nargs='*')
     p.add_argument('--models', nargs='+', default=list(MODELS), choices=MODELS)
     p.add_argument('--commit', default='HEAD')
+    p.add_argument('--grok-model', default=GROK_MODEL[0])
     a = p.parse_args()
+    GROK_MODEL[0] = a.grok_model
     mirror = a.mirror.resolve()
     mirror.mkdir(parents=True, exist_ok=True)
     commit = git('rev-parse', a.commit).strip()

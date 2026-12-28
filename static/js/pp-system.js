@@ -236,7 +236,7 @@ window.PP = (function () {
       qa('[data-sheet-close]').forEach(function (el) { el.addEventListener('click', function () { setSheet(false); }); });
       sheet.addEventListener('keydown', function (e) {
         if (e.key !== 'Tab') return;
-        var f = qa('a,button,summary', sheet).filter(function (x) { return x.offsetParent; }), a = f[0], z = f[f.length - 1];
+        var f = qa('a,button,summary', sheet).filter(function (x) { return x.getClientRects().length; }), a = f[0], z = f[f.length - 1];
         if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
       });
     }
