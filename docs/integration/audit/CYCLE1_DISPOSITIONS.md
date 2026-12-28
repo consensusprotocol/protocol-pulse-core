@@ -173,6 +173,7 @@ matrix (92 pages, five sizes, two themes) and from the link crawl.
 | Finding | Result |
 |---|---|
 | Both maps: choosing an entry lost the keyboard's place; Enter on a group did nothing; Escape did not close the popup; 696 list buttons in the way | **Fixed** |
+| Both maps, seen only in the second Tab walk: a marker at the edge moved the map, the new markers put the keyboard back to the start of the map, and so on. Of 143 controls 84 could be reached | **Fixed**: Tab goes row by row through the markers one can see and never moves the map; the arrow keys do. All 92 pages walked again at two sizes: 9,405 stops, each visible and with a ring |
 | Buttons that wait for an answer were switched off with `disabled`, which takes the focus away (ten scripts, also the words of the drill) | **Fixed**: `PP.off()` |
 | `/hub` replaced a panel every five minutes even while the keyboard was in it | **Fixed** |
 | Links to single transactions 19 px high on tablets | **Fixed**: 44 px for touch, 24 px for a mouse |

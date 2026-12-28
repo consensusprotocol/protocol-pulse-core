@@ -19,7 +19,7 @@
   var layer = L.layerGroup().addTo(map);
 
   function pin(at, cls, text, label, tab) {
-    return L.marker(at, {title: label, alt: label, keyboard: tab, icon: L.divIcon({className: 'mk ' + cls, html: '<span>' + text + '</span>', iconSize: [44, 44], popupAnchor: [0, -10]})});
+    return L.marker(at, {title: label, alt: label, keyboard: tab, autoPanOnFocus: false, icon: L.divIcon({className: 'mk ' + cls, html: '<span>' + text + '</span>', iconSize: [44, 44], popupAnchor: [0, -10]})});
   }
   function press(e) { var k = e.originalEvent.key; if (k === ' ') L.DomEvent.preventDefault(e.originalEvent); return k === ' ' || k === 'Enter'; }
   /* The keyboard's place: a popup opened from a list or by key takes it (`hand`) and gives it back when it closes. A marker
@@ -42,6 +42,16 @@
       (p.lightning ? '<p>Takes Lightning</p>' : '') + '<p>' + day(p.checked) + '</p><p>' +
       (p.website ? '<a href="' + esc(p.website) + '" rel="nofollow noopener">Website</a>' : '') + '<a href="https://btcmap.org/merchant/' + encodeURIComponent(p.id) + '" rel="noopener">BTC Map</a></p>';
   }
+  /* Tab goes through the markers one can see and never moves the map: a map that moves fetches what lies further on, and so on
+     around the world. The arrow keys move it. */
+  function stops() {
+    var b = map.getBounds(), o = box.getBoundingClientRect(), over = PP.qa('.leaflet-control', box).map(function (c) { return c.getBoundingClientRect(); });
+    layer.eachLayer(function (m) {
+      if (!m.options.keyboard) return;
+      var p = map.latLngToContainerPoint(m.getLatLng()), x = o.left + p.x, y = o.top + p.y;
+      m.getElement().tabIndex = b.contains(m.getLatLng()) && !over.some(function (r) { return x > r.left && x < r.right && y > r.top && y < r.bottom; }) ? 0 : -1;
+    });
+  }
   function plural(n) { return PP.fmt.int(n) + ' ' + (n === 1 ? one : many); }
 
   function side() {
@@ -55,16 +65,19 @@
     list.scrollTop = 0; list.removeAttribute('data-all'); list.toggleAttribute('data-many', seen.length > 40);
     more.hidden = seen.length <= 8; more.textContent = 'Show all ' + PP.fmt.int(seen.length);
     if (held) box.focus({preventScroll: true});
+    stops();
   }
   function draw() {
     var keep = open, was = document.activeElement, there = q('.leaflet-marker-pane', box).contains(was);
     hand = hand || q('.leaflet-popup-pane', box).contains(was); drawing = true; layer.clearLayers(); marks = Object.assign({}, fixed); drawing = false;
-    data.groups.forEach(function (g) {
-      function closer() { map.setView([g[0], g[1]], Math.min(map.getZoom() + (map.getZoom() < 5 ? 2 : 3), 19)); }
-      pin([g[0], g[1]], 'mk--g' + (g[2] > 99 ? ' mk--l' : ''), g[2] > 9999 ? Math.round(g[2] / 1000) + 'k' : g[2], plural(g[2]) + ', zoom in', true).addTo(layer)
+    data.groups.concat(data.places).map(function (m) {
+      var at = m.id ? [m.lat, m.lon] : [m[0], m[1]], px = map.project(at); return {at: at, m: m, row: Math.floor(px.y / 72), x: px.x};
+    }).sort(function (a, b) { return a.row - b.row || a.x - b.x; }).forEach(function (o) { /* in reading order, for the keyboard */
+      var g = o.m; if (g.id) return mark(g.id, o.at, 'mk--p', g.name, card(g), layer, !!data.list && what === 'places');
+      function closer() { map.setView(o.at, Math.min(map.getZoom() + (map.getZoom() < 5 ? 2 : 3), 19)); }
+      pin(o.at, 'mk--g' + (g[2] > 99 ? ' mk--l' : ''), g[2] > 9999 ? Math.round(g[2] / 1000) + 'k' : g[2], plural(g[2]) + ', zoom in', true).addTo(layer)
         .on('click', closer).on('keypress', function (e) { if (press(e)) closer(); });
     });
-    data.places.forEach(function (p) { mark(p.id, [p.lat, p.lon], 'mk--p', p.name, card(p), layer, !!data.list && what === 'places'); });
     if (marks[keep] && !marks[keep].isPopupOpen()) marks[keep].openPopup();  // Leaflet writes an open popup's text anew
     if (there && !box.contains(document.activeElement)) box.focus({preventScroll: true});
     side(); PP.panel(box.parentNode, data.at, 36 * 3600e3);

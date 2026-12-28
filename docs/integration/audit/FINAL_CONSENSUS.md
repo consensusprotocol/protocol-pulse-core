@@ -66,7 +66,7 @@ own tests only (606 then, 609 now).
 
 ## What the reviewers missed and we found
 
-A cache name shared by two pages, buttons that lose the keyboard's place, text at double size printed over other text, year labels that
+A cache name shared by two pages, buttons that lose the keyboard's place, maps that the Tab key could not leave, text at double size printed over other text, year labels that
 touch on charts at 320 px, an address published under two names, `/charts/embed` and tablets with small targets. See the last section
 of `CYCLE1_DISPOSITIONS.md`.
 
