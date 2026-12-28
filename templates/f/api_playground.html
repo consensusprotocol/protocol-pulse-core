@@ -27,7 +27,8 @@
       <button class="btn btn--primary" type="submit">Send request</button>
     </form>
     <div class="pg__t" role="group" aria-label="Language of the example"><button class="btn btn--ghost" type="button" data-lang="curl" aria-pressed="true">curl</button><button class="btn btn--ghost" type="button" data-lang="python" aria-pressed="false">Python</button><button class="btn btn--ghost" type="button" data-lang="node" aria-pressed="false">Node.js</button></div>
-    <pre class="code" tabindex="0" aria-label="Example code" data-code></pre>
+    <pre class="code" tabindex="0" aria-label="Example code" data-code>curl https://protocolpulse.io/api/v2/terminal/topics \
+  -H "X-API-Key: {{ demo_key }}"</pre>
   </div>
   <section aria-labelledby="an"><div class="pg__h"><h2 id="an">Answer</h2><p class="note" role="status" data-status></p></div>
     <pre class="code code--out" tabindex="0" aria-labelledby="an" data-out>Nothing sent yet.</pre></section>

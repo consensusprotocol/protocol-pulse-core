@@ -95,8 +95,9 @@ def build(t, mirror, names, commit):
         shutil.rmtree(tree, ignore_errors=True)
         files = []
         for want in PACKAGES[name]:
-            if want.startswith('diff:'):  # what this release changed in a file that is too large to send whole
-                rel, text = f'CHANGES_{len(files)}.diff', git('diff', '-U6', BASE_COMMIT, commit, '--', *want[5:].split())
+            if want.startswith(('diff:', 'since:')):  # what this release changed in a file that is too large to send whole; since:COMMIT, what a commit had not yet
+                base, paths = (BASE_COMMIT, want[5:].split()) if want.startswith('diff:') else (want[6:].split()[0], want.split()[1:])
+                rel, text = f'CHANGES_{len(files)}.diff', git('diff', '-U6', base, commit, '--', *paths)
             else:
                 rel, text = want, git('show', f'{commit}:{want}')
             (tree / rel).parent.mkdir(parents=True, exist_ok=True)

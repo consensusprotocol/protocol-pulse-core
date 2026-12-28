@@ -63,6 +63,12 @@
   out.overflow = document.documentElement.scrollWidth > innerWidth + 1 ? document.documentElement.scrollWidth - innerWidth : 0;
   if (out.overflow) { out.wide = []; document.querySelectorAll('body *').forEach((e) => { const r = e.getBoundingClientRect(); if (r.right > innerWidth + 1 && vis(e) && out.wide.length < 8 && getComputedStyle(e).position !== 'fixed') out.wide.push(name(e) + ' ' + Math.round(r.right)); }); }
   const paint = performance.getEntriesByName('first-contentful-paint')[0]; out.fcp = paint ? Math.round(paint.startTime) : null; out.lcp = window.__v ? window.__v.lcp : null; out.cls = window.__v ? +window.__v.cls.toFixed(3) : null; out.moved = window.__v ? window.__v.moved || [] : []; /* what a page jump moved, from and to: x, y, width, height */
+  /* a grid whose thin lines are its own background showing through the gaps: a last row that is not full becomes a painted block */
+  out.hole = []; document.querySelectorAll('body *').forEach((e) => { const s = getComputedStyle(e); if (!/grid|flex/.test(s.display) || e.children.length < 2 || !vis(e)) return;
+    const own = rgba(s.backgroundColor); if (!own || own[3] < .05 || Math.max(parseFloat(s.rowGap) || 0, parseFloat(s.columnGap) || 0) > 3) return;
+    const kids = [...e.children].filter(vis), solid = (k) => { const c = rgba(getComputedStyle(k).backgroundColor); return c && c[3] > .9 && c.join() !== own.join(); }; if (kids.length < 2 || !kids.every(solid)) return;
+    const box = e.getBoundingClientRect(), left = 1 - kids.reduce((a, k) => { const r = k.getBoundingClientRect(); return a + r.width * r.height; }, 0) / (box.width * box.height);
+    if (left > .06) out.hole.push(`${name(e)}: ${Math.round(left * 100)}% of it is bare line colour`); });
   /* who speaks to the computer says the words they see: the spoken name must hold them */
   const words = (s) => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
   out.label = [...document.querySelectorAll('a[href][aria-label],button[aria-label],summary[aria-label]')].filter((e) => vis(e)).map((e) => { let seen = ''; const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);

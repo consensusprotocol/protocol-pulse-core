@@ -1,10 +1,10 @@
 {# Shared by the intelligence pages. panel(): attributes for a section whose values were read at `at` (ms) and count as current for `hours`;
    js/pp-intel.js turns them into LIVE, STALE or UNAVAILABLE (PP.panel). #}
-{% macro panel(at, hours) %}data-at="{{ at or 0 }}" data-max="{{ (hours * 60)|int }}"{% endmacro %}
+{% macro panel(at, hours) %}data-at="{{ at or 0 }}" data-max="{{ (hours * 60)|int }}"{% if pp_read(at, hours * 3600000)[0] == 'unavailable' %} data-none{% endif %}{% endmacro %}
 
-{% macro chip() %}<span class="in-read"><span class="state" data-chip>checking</span> <span data-read></span></span>{% endmacro %}
+{% macro chip(at=0, hours=0) %}{% set now = pp_read(at, hours * 3600000) if hours else ('live', '') %}<span class="in-read"><span class="state" data-chip>{{ now[0] }}</span> <span data-read>{{ now[1] }}</span></span>{% endmacro %}
 
-{% macro phead(title, id, mark='') %}<div class="sh"><h2 id="{{ id }}">{{ mark }}{{ title }}</h2><div class="r in-r">{{ chip() }}</div></div>{% endmacro %}
+{% macro phead(title, id, at, hours, mark='') %}<div class="sh"><h2 id="{{ id }}">{{ mark }}{{ title }}</h2><div class="r in-r">{{ chip(at, hours) }}</div></div>{% endmacro %}
 
 {% macro out(href, label, cls='') %}<a href="{{ href }}" target="_blank" rel="noopener"{% if cls %} class="{{ cls }}"{% endif %}>{{ label }}<span class="sr-only"> (opens in a new tab)</span>{% if caller %}{{ caller() }}{% endif %}</a>{% endmacro %}
 
@@ -17,7 +17,7 @@
 {% macro readings(list) %}<ul class="odd">{% for r in list %}<li><h3>{{ r.label }}</h3><b>{{ r.text }}{% if r.unit %}<small>{{ r.unit }}</small>{% endif %}</b>{% if r.path %}<svg viewBox="0 0 120 32" preserveAspectRatio="none" aria-hidden="true"><path d="{{ r.path }}"/><path class="now" d="M{{ r.dot[0] }} {{ r.dot[1] }}h0"/></svg>{{ r.side|capitalize }} than on {{ r.days }} of the last {{ r.n }} days. {% endif %}{{ r.source }}.</li>{% endfor %}</ul>{% endmacro %}
 
 {% macro css() %}
-.in-read{font:500 13px/1.4 var(--font);color:var(--text-3)}
+.in-read{font:500 13px/1.4 var(--font);color:var(--text-3)}.in-read [data-read]:empty{display:inline-block;min-width:6.6em} /* the browser reads this one itself */
 .in-r{margin:0!important}
 .in-t{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .in-t .np{min-height:0}

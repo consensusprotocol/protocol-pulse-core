@@ -30,6 +30,7 @@ PLANTS = {
     'cut': '<p style="height:13px;overflow:hidden;line-height:24px">Only the upper half can be read.</p>',
     'noName': '<button type="button" style="width:48px;height:48px"></button>',
     'label': '<button type="button" style="width:98px;height:48px" aria-label="Since 2012">All</button>',
+    'hole': '<div style="display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#46524c">' + '<p style="margin:0;padding:12px;background:#141a17">Cell</p>' * 3 + '</div>',
     'noAlt': '<img src="/static/brand/open-graph-1200x630.png" width="120" height="63">',
     'cls': '<script>var t=setInterval(function(){if(performance.getEntriesByName("first-contentful-paint")[0]){clearInterval(t);document.querySelector("main").style.marginTop="420px"}},100)</script>',
     'late': '<div style="height:1500px"></div><div id="late"></div><p style="height:900px">Words below.</p><script>new IntersectionObserver(function(e){if(e[0].isIntersecting)setTimeout(function(){document.getElementById("late").style.height="420px"},150)},{rootMargin:"0px 0px -40% 0px"}).observe(document.getElementById("late"))</script>',

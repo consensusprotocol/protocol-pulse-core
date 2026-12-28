@@ -14,7 +14,7 @@
   <div class="go"><a class="btn btn--primary" href="/terminal">Open the Terminal</a><a class="btn btn--ghost" href="/commander">Commander, $29/mo</a></div></header>
 
 <section class="sec" {{ i.panel(d.at, (d.max or 3600000) / 3600000) }} aria-labelledby="now-h">
-  {{ i.phead('On the Terminal now', 'now-h', m.marker()) }}
+  {{ i.phead('On the Terminal now', 'now-h', d.at, (d.max or 3600000) / 3600000, m.marker()) }}
   {% if shown %}<div class="val">{{ i.readings(shown) }}</div>{% endif %}
   <p class="unav">Unavailable: our recorder has no current readings.</p>
   {% if sources %}<p class="note">{{ shown|length }} of {{ d['items']|length }} market readings. Sources: {{ sources|join(', ') }}. The line is the last 90 days and the dot is now. Price, blocks and fees come from mempool.space.</p>{% endif %}

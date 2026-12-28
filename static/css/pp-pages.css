@@ -9,6 +9,13 @@
 .si .chg{color:var(--text-2);font:600 12px/1.2 var(--mono)}
 @media (min-width:761px) and (max-width:1340px){.si .unav{font-size:0}.si .unav::before{content:"n/a";font-size:12px}} /* keeps the strip on one line */
 .strip__status{margin-left:auto;display:flex;align-items:center;gap:12px;font:500 11.5px/1.2 var(--font);color:var(--text-3);font-variant-numeric:tabular-nums}
+.strip__say{display:contents}
+/* One row on every desktop, whatever the figures say and also before our fonts are there: fewer readings on narrow windows, and
+   the time of the last check, last in the row, wraps out of sight when it finds no room. */
+@media (min-width:901px){.strip__status{flex:1 1 21em;min-width:0;justify-content:flex-end}
+  .strip__say{display:flex;flex-wrap:wrap;justify-content:flex-end;column-gap:12px;height:1.2em;min-width:0;overflow:hidden;white-space:nowrap}}
+@media (min-width:901px) and (max-width:1200px){.strip [data-state="diff"]{display:none}}
+@media (min-width:901px) and (max-width:980px){.strip [data-state="hash"]{display:none}}
 [data-strip-count]{min-width:16em}[data-strip-checked]{min-width:11.8em}
 .srcs--rail{display:none}
 .srcs summary{cursor:pointer;min-height:44px;min-width:44px;display:inline-flex;align-items:center;gap:6px;color:var(--text-2);font:600 12px/1 var(--font);list-style:none;padding:0 4px}
@@ -88,6 +95,7 @@
 .np__v small{font:500 13px var(--font);color:var(--text-2);margin-left:4px}
 .np__s{font:500 12.5px/1.45 var(--font);color:var(--text-2);margin-top:6px}
 .np [data-age]{margin-top:auto;padding-top:8px}
+@media (max-width:380px){.np [data-age]{min-height:calc(2.7em + 8px)}} /* "checked 21:07:45 ET" takes two lines there */
 .blocks{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
 .blk{border:1px solid var(--line);border-radius:8px;padding:7px 8px;background:var(--bg);font:500 11px/1.4 var(--font);color:var(--text-3);min-width:0}
 .blk b{display:block;color:var(--text);font:600 12.5px/1.2 var(--mono)}
@@ -224,6 +232,7 @@
 .acard--big h2{font-size:clamp(22px,2vw,28px);line-height:1.18;letter-spacing:-.012em}
 .acard h2 a:hover,.acard h3 a:hover{text-decoration:underline;text-decoration-color:var(--mark);text-underline-offset:4px}
 .acard p{font:400 15px/1.55 var(--font);color:var(--text-2);margin-top:8px}
+.acard .ev{align-content:flex-start;min-height:67px} /* three rows: whether the source still fits into the second one depends on the font */
 .acard__f{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin-top:auto}
 .acard__f .save{margin:0 -12px -10px 0}
 .pager{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:44px;padding-top:20px;border-top:1px solid var(--line)}
@@ -360,6 +369,7 @@ mark{background:rgb(var(--c-mark) / .22);color:inherit;border-radius:3px;padding
 .ch__table th,.ch__table td{padding:7px 18px 7px 0;border-top:1px solid var(--line);text-align:left;color:var(--text-2)}
 .ch__table td{font-family:var(--mono);color:var(--text)}
 @media(pointer:fine){.ch__ranges button{min-height:36px}}
+@media(max-width:430px){.ch__ranges button{padding:0 9px;min-width:44px}} /* as many rows as with the fallback font */
 
 /* Media Hub and our shows (pp-player.js) */
 .sec--0{padding-top:0}

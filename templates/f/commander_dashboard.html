@@ -19,7 +19,7 @@
 <nav class="topics" aria-label="Member pages"><a href="/hub">The hub</a><a href="/commander/dashboard" aria-current="page">Commander dashboard</a><a href="/panopticon">Panopticon</a><a href="/terminal">Terminal</a><a href="/dashboard">Your account</a></nav>
 <div class="in-two in-two--wide" style="margin-top:0">
   <section {{ i.panel(brief and brief.at, 26) }} aria-labelledby="mb-h">
-    {{ i.phead('Morning brief', 'mb-h', m.marker()) }}
+    {{ i.phead('Morning brief', 'mb-h', brief and brief.at, 26, m.marker()) }}
     {% if brief %}<div class="val"><p class="cd-t">{{ brief.text }}</p>
     {% if brief.topics %}<h3 class="cd-h">What people talk about</h3><ul class="cd-l">{% for t in brief.topics %}<li>{{ t }}</li>{% endfor %}</ul>{% endif %}
     {% if brief.phrases %}<h3 class="cd-h">Phrases they repeat</h3><ul class="cd-p">{% for t in brief.phrases %}<li>{{ t }}</li>{% endfor %}</ul>{% endif %}
@@ -27,7 +27,7 @@
     <p class="unav">There is no brief from the last days.</p>
   </section>
   <section class="cd-u" {{ i.panel(d.compared and d.at, 0.25) }} aria-labelledby="un-h">
-    {{ i.phead('Unusual today', 'un-h') }}
+    {{ i.phead('Unusual today', 'un-h', d.compared and d.at, 0.25) }}
     <div class="val">{% if d.rare %}{{ i.readings(d.rare[:3]) }}{% elif d.compared %}<p class="lede2">None of the {{ d.compared }} readings we compare is far from its last 90 days.</p>{% endif %}
     <p class="note">Higher or lower than on at least nine of ten of the last 90 days. The line is those 90 days and the dot is now. All readings are in <a href="/hub">the hub</a>.</p></div>
     <p class="unav">Our recorder has no current readings.</p>
@@ -35,7 +35,7 @@
 </div>
 <div class="in-two" style="margin-top:56px">
   <section {{ i.panel(alerts and monitor_at, 0.1) }} aria-labelledby="ne-h">
-    {{ i.phead('On the network', 'ne-h') }}
+    {{ i.phead('On the network', 'ne-h', alerts and monitor_at, 0.1) }}
     {% if alerts %}<div class="val">{{ i.alerts(alerts) }}</div>{% endif %}<p class="unav">No alerts on record.</p>
     <p class="note">Our own monitor reads mempool.space and applies fixed rules. <a href="/intelligence/alerts">The rules and the whole log</a></p>
   </section>

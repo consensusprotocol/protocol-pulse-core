@@ -16,8 +16,8 @@
 .up{color:var(--live-text)}.dn{color:var(--negative)}
 .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 20px;margin:18px 0 0;padding-top:16px;border-top:1px solid var(--line)}
 .facts small{display:block;margin-top:4px;font:500 12px/1.4 var(--font);color:var(--text-3)}
-.rare{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.rare li{background:var(--surface);padding:18px 20px}
+.rare{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1px;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.rare li{padding:18px 20px;box-shadow:1px 1px 0 var(--line)} /* each cell draws its own lines: the last row need not be full */
 .rare b{display:block;font:600 22px/1.2 var(--mono);margin:6px 0 6px;font-variant-numeric:tabular-nums}
 .rare b small{font:500 13px var(--font);color:var(--text-2);margin-left:6px}
 .rare span{font:500 13px/1.45 var(--font);color:var(--text-2)}
@@ -47,7 +47,7 @@
 .evs span{display:block;font:500 12.5px/1.4 var(--font);color:var(--text-3);margin-top:3px}
 .pread{font:500 13px/1.3 var(--font);color:var(--text-3)}
 .pstat{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}
-.is-unavailable .rds,.is-unavailable .rare{display:none}
+:is(.is-unavailable,[data-none]) :is(.rds,.rare){display:none}
 @media(max-width:1200px){.rds{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:1100px){.dk{grid-template-columns:1fr}.dk__net{grid-template-columns:1fr 1fr}.two--dk{grid-template-columns:1fr}}
 @media(max-width:960px){.rds{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -80,19 +80,19 @@
   </section>
 
   <div class="dk__net">
-    <div class="np" data-state="blocks"><h2 class="np__h">Latest block <i class="st-dot"></i></h2><div class="np__v val sk" data-v-block>000,000</div><div class="np__s val" data-block-sub>&nbsp;</div>{{ unav() }}<span data-age="blocks">loading…</span></div>
-    {% call tile('fees', 'Next-block fee', 'fee') %}<div class="ladder val" data-n-ladder><div>30 min<b>&nbsp;</b></div><div>1 h<b>&nbsp;</b></div><div>economy<b>&nbsp;</b></div></div><div class="np__s val" data-pay>&nbsp;</div>{% endcall %}
-    {% call tile('mempool', 'Mempool backlog', 'mem') %}<div class="np__s val" data-n-mem-sub>&nbsp;</div>{% endcall %}
-    {% call tile('hash', 'Hashrate · estimate', 'hash') %}<svg class="spk val" viewBox="0 0 200 34" preserveAspectRatio="none" aria-hidden="true" data-n-spark></svg><div class="np__s val" data-n-hash-sub>&nbsp;</div>{% endcall %}
+    <div class="np" data-state="blocks"><h2 class="np__h">Latest block <i class="st-dot"></i></h2><div class="np__v val sk" data-v-block>000,000</div><div class="np__s val sk" data-block-sub>mined 00 min ago · 0,000 transactions · a mining pool</div>{{ unav() }}<span data-age="blocks">loading…</span></div>
+    {% call tile('fees', 'Next-block fee', 'fee') %}<div class="ladder val" data-n-ladder><div>30 min<b>&nbsp;</b></div><div>1 h<b>&nbsp;</b></div><div>economy<b>&nbsp;</b></div></div><div class="np__s val sk" data-pay>A simple payment (140 vB) costs about $0.00</div>{% endcall %}
+    {% call tile('mempool', 'Mempool backlog', 'mem') %}<div class="np__s val sk" data-n-mem-sub>00.0 vMB waiting ≈ 00 blocks</div>{% endcall %}
+    {% call tile('hash', 'Hashrate · estimate', 'hash') %}<svg class="spk val" viewBox="0 0 200 34" preserveAspectRatio="none" aria-hidden="true" data-n-spark></svg><div class="np__s val sk" data-n-hash-sub>30-day daily series through Jan 00</div>{% endcall %}
   </div>
 </div>
 <div class="dk__row">
-    {% call tile('diff', 'Difficulty epoch', 'diff') %}<div class="bar val"><i data-n-bar></i></div><div class="np__s val" data-n-diff-sub>&nbsp;</div>{% endcall %}
-    <div class="np" data-state="blocks"><h2 class="np__h">Next halving <i class="st-dot"></i></h2><div class="np__v val sk" data-halving>00,000</div><div class="np__s val" data-halving-sub>&nbsp;</div>{{ unav() }}<span data-age="blocks">loading…</span></div>
+    {% call tile('diff', 'Difficulty epoch', 'diff') %}<div class="bar val"><i data-n-bar></i></div><div class="np__s val sk" data-n-diff-sub>estimated change · 00.0% of epoch · 0,000 blocks left · ~Jan 00</div>{% endcall %}
+    <div class="np" data-state="blocks"><h2 class="np__h">Next halving <i class="st-dot"></i></h2><div class="np__v val sk" data-halving>00,000</div><div class="np__s val sk" data-halving-sub>about April 0000 at ten minutes a block</div>{{ unav() }}<span data-age="blocks">loading…</span></div>
     {% if lightning %}<div class="np"><h2 class="np__h">Lightning, public channels</h2><div class="np__v">{{ '{:,}'.format(lightning.btc) }}<small>BTC</small></div><div class="np__s">{{ '{:,}'.format(lightning.channels) }} channels · {{ '{:,}'.format(lightning.nodes) }} nodes · mempool.space, {{ lightning.added|dayname }}</div></div>{% endif %}
 </div>
 
-<div data-panel data-at="{{ d.at }}" data-max="{{ d.max }}">
+<div {{ m.panel(d.at, d.max) }}>
 <section class="sec" aria-labelledby="rare-h">
   {{ m.head('Unusual today', 'rare-h', mark=true) }}
   {% if d.rare %}<p class="lede2">{{ d.rare|length }} of {{ d.compared }} readings {{ 'is' if d.rare|length == 1 else 'are' }} higher or lower than on at least nine out of ten of the last 90 days.</p>
@@ -102,7 +102,7 @@
 </section>
 
 {% if d['items'] %}<section class="sec" aria-labelledby="rds-h">
-  <div class="sh"><h2 id="rds-h">Market readings</h2><div class="r pstat"><span class="state" data-chip></span><span class="pread" data-read></span></div></div>
+  <div class="sh"><h2 id="rds-h">Market readings</h2><div class="r pstat">{{ m.read(d.at, d.max, cls='pread') }}</div></div>
   <div class="rds">
     {% for r in d['items'] %}<article class="rd"><p class="rd__k">{{ r.kind }}</p><h3>{{ r.label }}</h3><div class="rd__v val">{{ r.text }}{% if r.unit %}<small>{{ r.unit }}</small>{% endif %}</div>
       {% if r.path %}<svg viewBox="0 0 120 32" preserveAspectRatio="none" aria-hidden="true"><path d="{{ r.path }}"/><path class="now" d="M{{ r.dot[0] }} {{ r.dot[1] }}h0"/></svg>

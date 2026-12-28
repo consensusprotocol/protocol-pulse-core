@@ -29,7 +29,7 @@
 
 {% set f = fec and fec.value %}
 <section {{ i.panel(fec and fec.at * 1000, 26) }} aria-labelledby="mo-h">
-  {{ i.phead('Political money', 'mo-h', m.marker()) }}
+  {{ i.phead('Political money', 'mo-h', fec and fec.at * 1000, 26, m.marker()) }}
   {% if f %}<div class="val">
   <p class="lede2">Fairshake is a political committee paid for by crypto companies. It hands most of its money to two sister committees, Defend American Jobs and Protect Progress, and the three spend it for and against candidates for Congress.</p>
   <div class="in-t">
@@ -51,7 +51,7 @@
 </section>
 
 <section class="sec" {{ i.panel(sec.at, 13) }} aria-labelledby="se-h">
-  {{ i.phead('Filings at the SEC', 'se-h') }}
+  {{ i.phead('Filings at the SEC', 'se-h', sec.at, 13) }}
   {% if sec.held or sec.funds %}<div class="val"><div class="in-two" style="margin-top:0">
     <div><h3 class="in-h">Holdings reports that name a Bitcoin fund</h3>
       <ul class="in-l">{% for r in sec.held %}<li>{% call i.out('https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&company=' ~ r.name|urlencode ~ '&type=13F-HR', r.name) %}<time datetime="{{ r.filed }}">{{ r.filed|dayname }}</time>{% endcall %}</li>{% endfor %}</ul>
@@ -65,7 +65,7 @@
 </section>
 
 <section class="sec" {{ i.panel(monitor_at, 0.1) }} aria-labelledby="ev-h">
-  {{ i.phead('On the network', 'ev-h') }}
+  {{ i.phead('On the network', 'ev-h', monitor_at, 0.1) }}
   {% if alerts %}{{ i.alerts(alerts) }}{% else %}<p class="note">No alerts on record.</p>{% endif %}
   <p class="note">From our own monitor, which reads mempool.space all day and applies fixed rules. The label above says whether it is running now. <a href="/intelligence/alerts">The rules and more alerts</a></p>
 </section>

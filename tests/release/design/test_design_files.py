@@ -104,6 +104,12 @@ def test_no_width_follows_the_digits_of_a_font():
     assert not wide, wide
 
 
+def test_no_style_rule_opens_a_comment():
+    """In a template "{#" opens a comment, also in front of an id: "@media(max-width:520px){#price{…" swallows the rest of the page."""
+    odd = [f'{p.name}: {m[0]}' for p in HTML for m in re.finditer(r'\{#(?![ \n-]).{0,30}', p.read_text())]
+    assert not odd, odd
+
+
 def test_every_reading_named_on_a_page_exists():
     """data-state="hash price" names readings of pp-system.js, one space apart. A wrong name would leave the figure on "loading" for good."""
     js = (ROOT / 'static' / 'js' / 'pp-system.js').read_text()

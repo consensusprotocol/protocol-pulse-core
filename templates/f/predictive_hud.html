@@ -28,18 +28,18 @@
 <header class="phead"><h1 class="ph1">Network outlook</h1><p class="lede">What the Bitcoin network does next, and when, worked out from live network data. The formula stands under each figure.</p></header>
 <div class="ol">
   <section class="pn" data-state="blocks" aria-labelledby="o-b"><h2 class="pn__h" id="o-b">Next block <i class="st-dot"></i></h2>
-    <div class="big val sk" data-since>00 minutes</div>{{ unav() }}<p class="val">since the last block, <span data-tip>&nbsp;</span>. The chance of a new one within the next</p>
+    <div class="big val sk" data-since>00 minutes</div>{{ unav() }}<p class="val">since the last block, <span class="sk" data-tip>number 000,000</span>. The chance of a new one within the next</p>
     <dl class="odds val"><div><dt>10 minutes</dt><dd data-odds="10">n/a</dd></div><div><dt>30 minutes</dt><dd data-odds="30">n/a</dd></div><div><dt>60 minutes</dt><dd data-odds="60">n/a</dd></div></dl>
-    <p class="how">1 − e<sup>−minutes ÷ average</sup>, with the average time between blocks since the last adjustment: <span data-pace>loading</span>. Blocks are found by chance, so a long wait does not make the next one more likely.</p></section>
+    <p class="how">1 − e<sup>−minutes ÷ average</sup>, with the average time between blocks since the last adjustment: <span class="sk" data-pace>0.0 minutes</span>. Blocks are found by chance, so a long wait does not make the next one more likely.</p></section>
   <section class="pn" data-state="diff" aria-labelledby="o-d"><h2 class="pn__h" id="o-d">Next difficulty adjustment <i class="st-dot"></i></h2>
-    <div class="big val sk" data-v-diff>+0.00%</div>{{ unav() }}<p class="val">expected around <span data-retarget>&nbsp;</span>, in <span data-left>&nbsp;</span> blocks.</p>
-    <div class="bar val"><i data-n-bar></i></div><p class="val" data-progress>&nbsp;</p>
+    <div class="big val sk" data-v-diff>+0.00%</div>{{ unav() }}<p class="val">expected around <span class="sk" data-retarget>Jan 00</span>, in <span class="sk" data-left>0,000</span> blocks.</p>
+    <div class="bar val"><i data-n-bar></i></div><p class="val sk" data-progress>00.0% of this period is done. The last adjustment was −0.00%.</p>
     <p class="how">An estimate by mempool.space: if blocks keep the pace they have had since the last adjustment, this is the change that brings them back to ten minutes. It moves until the last block of the period.</p></section>
   <section class="pn" data-state="fees" aria-labelledby="o-f"><h2 class="pn__h" id="o-f">What a payment costs now <i class="st-dot"></i></h2>
     <dl class="odds val"><div><dt>Next block</dt><dd data-fee="fastestFee">n/a</dd><small data-cost="fastestFee"></small></div><div><dt>Half an hour</dt><dd data-fee="halfHourFee">n/a</dd><small data-cost="halfHourFee"></small></div><div><dt>An hour</dt><dd data-fee="hourFee">n/a</dd><small data-cost="hourFee"></small></div></dl>{{ unav() }}
     <p class="how">Fee rates in sat/vB suggested by mempool.space from the transactions that are waiting. The dollar figure is for a simple payment of 140 vB at the live price.</p></section>
   <section class="pn" data-state="blocks" aria-labelledby="o-h"><h2 class="pn__h" id="o-h">Next halving <i class="st-dot"></i></h2>
-    <div class="big val sk" data-halving>Month 0000</div>{{ unav() }}<p class="val">at block <span data-halving-block>&nbsp;</span>, <span data-halving-left>&nbsp;</span> blocks from now. The reward for a block falls from <span data-reward>&nbsp;</span> BTC to half of that.</p>
+    <div class="big val sk" data-halving>Month 0000</div>{{ unav() }}<p class="val">at block <span class="sk" data-halving-block>0,000,000</span>, <span class="sk" data-halving-left>00,000</span> blocks from now. The reward for a block falls from <span class="sk" data-reward>0.000</span> BTC to half of that.</p>
     <p class="how">Blocks left × 10 minutes. The halving comes every 210,000 blocks; the date moves with the pace of the blocks.</p></section>
   <section class="pn wide" aria-labelledby="o-p"{% if week %} data-state="price" data-low="{{ week.low }}" data-high="{{ week.high }}"{% endif %}><h2 class="pn__h" id="o-p">The price in seven days{% if week %} <i class="st-dot"></i>{% endif %}</h2>
     <p>Nobody knows it, and we do not predict it. What can be measured is how far the price usually moves.{% if week %} Over the last year, eight out of ten seven-day changes ended between <b>{{ '%+.1f'|format(week.low)|replace('-', '−') }}%</b> and <b>{{ '%+.1f'|format(week.high) }}%</b>. From today's price that would be:{% endif %}</p>

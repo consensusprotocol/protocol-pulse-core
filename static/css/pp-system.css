@@ -7,7 +7,8 @@
 @font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400 800;font-display:swap;src:url(/static/fonts/jetbrains-mono-latin-var.woff2) format('woff2');unicode-range:U+0021-0022,U+0026-0027,U+002A,U+003B-0041,U+0043-0044,U+0046,U+0049-004A,U+004C,U+004E-0053,U+0055-0060,U+0063,U+0065-0067,U+0069-006A,U+006C,U+006F-0072,U+0079-007D,U+00A0-00B6,U+00B8-00FF,U+2000-2044,U+2122}
 @font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400 800;font-display:swap;src:url(/static/fonts/jetbrains-mono-data.woff2) format('woff2');unicode-range:U+0020,U+0023-0025,U+0028-0029,U+002B-003A,U+0042,U+0045,U+0047-0048,U+004B,U+004D,U+0054,U+0061-0062,U+0064,U+0068,U+006B,U+006D-006E,U+0073-0078,U+007E,U+00B7,U+2191,U+2193,U+2212}
 @font-face{font-family:'Inter Fallback';font-weight:100 550;src:local('Arial'),local('ArialMT'),local('Liberation Sans'),local('LiberationSans-Regular');size-adjust:107.4%;ascent-override:90.2%;descent-override:22.48%;line-gap-override:0%}
-@font-face{font-family:'Inter Fallback';font-weight:551 900;src:local('Arial Bold'),local('Arial-BoldMT'),local('Liberation Sans Bold'),local('LiberationSans-Bold');size-adjust:107.4%;ascent-override:90.2%;descent-override:22.48%;line-gap-override:0%}
+@font-face{font-family:'Inter Fallback';font-weight:551 650;src:local('Arial Bold'),local('Arial-BoldMT'),local('Liberation Sans Bold'),local('LiberationSans-Bold');size-adjust:104.1%;ascent-override:93.06%;descent-override:23.17%;line-gap-override:0%}
+@font-face{font-family:'Inter Fallback';font-weight:651 900;src:local('Arial Bold'),local('Arial-BoldMT'),local('Liberation Sans Bold'),local('LiberationSans-Bold');size-adjust:112.8%;ascent-override:85.88%;descent-override:21.38%;line-gap-override:0%}
 @font-face{font-family:'JBM Fallback';src:local('Courier New'),local('CourierNewPSMT'),local('Liberation Mono'),local('DejaVu Sans Mono');size-adjust:100%;ascent-override:102%;descent-override:30%;line-gap-override:0%}
 @font-face{font-family:'Space Grotesk Fallback';font-weight:100 900;src:local('Arial Bold'),local('Arial-BoldMT'),local('Liberation Sans Bold'),local('LiberationSans-Bold');size-adjust:101%;ascent-override:97.4%;descent-override:28.9%;line-gap-override:0%}
 @font-face{font-family:'Fraunces Fallback';font-weight:100 900;src:local('Times New Roman Bold'),local('TimesNewRomanPS-BoldMT'),local('Liberation Serif Bold'),local('LiberationSerif-Bold');size-adjust:107.9%;ascent-override:90.6%;descent-override:23.6%;line-gap-override:0%}
@@ -77,7 +78,7 @@ img,video,iframe,canvas,svg{max-width:100%}
 .menu-h:not(:first-child){margin-top:16px}
 .topnav__menu a{display:flex;align-items:center;min-height:36px;padding:0 8px;border-radius:6px;font-size:14px;color:var(--text-2)}
 .topnav__menu a:hover{background:var(--hover);color:var(--text)}
-.topnav__right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.topnav__right{margin-left:auto;display:flex;align-items:center;gap:8px}.topnav__right .btn{white-space:nowrap}
 .iconbtn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:10px;color:var(--text-2);flex:none}
 .iconbtn:hover{color:var(--text);background:var(--hover)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border:1px solid transparent;border-radius:10px;font:600 14px/1.2 var(--font);text-align:center;cursor:pointer;transition:background .2s var(--ease),border-color .2s var(--ease)}
@@ -121,12 +122,12 @@ img,video,iframe,canvas,svg{max-width:100%}
 .st-dot{display:inline-block;width:7px;height:7px;border-radius:50%;flex:none;background:var(--text-3)}
 .is-live .st-dot{background:var(--live)}
 .is-stale .st-dot{background:var(--caution)}
-.is-unavailable .st-dot{background:transparent;border:1.5px solid var(--text-3)}
+:is(.is-unavailable,[data-none]) .st-dot{background:transparent;border:1.5px solid var(--text-3)}
 .is-stale .val{color:var(--text-3)!important}
-.is-unavailable .val{display:none!important}
+:is(.is-unavailable,[data-none]) .val{display:none!important} /* data-none: the server knew already that there is no reading */
 .unav{display:none;font:500 12px/1.3 var(--font);color:var(--text-3)}
-.is-unavailable .unav{display:inline}
-[data-panel].is-unavailable :is(.ch,.ch__ranges,.ch__table,.rb){display:none}
+:is(.is-unavailable,[data-none]) .unav{display:inline}
+[data-panel]:is(.is-unavailable,[data-none]) :is(.ch,.ch__ranges,.ch__table,.rb){display:none}
 :is(.np,.dkp).is-unavailable [data-age]{display:none} /* the tile has said so already */
 dl>.is-unavailable>dt+dd.val::before{content:"n/a";color:var(--text-3)}
 dl>.is-unavailable>dt+dd.val{display:block!important;font-size:0}
@@ -134,6 +135,7 @@ dl>.is-unavailable>dt+dd.val::before{font-size:14px}
 [data-age]{font:500 11.5px/1.35 var(--font);font-variant-numeric:tabular-nums;color:var(--text-3)}
 .is-stale [data-age]{color:var(--caution)}
 .state{display:inline-flex;align-items:center;gap:6px;font:700 10px/1 var(--font);letter-spacing:.1em;text-transform:uppercase;color:var(--text-3)}
+[data-chip]:not([class*="--"]){visibility:hidden} /* not judged yet: it only keeps its place */
 .state--live{color:var(--live-text)}.state--stale{color:var(--caution)}
 .sk{position:relative;overflow:hidden;background:var(--surface-2);border-radius:6px;color:transparent!important}
 .sk::after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,var(--hover),transparent);animation:ppSk 1.4s infinite}
@@ -163,6 +165,7 @@ dl>.is-unavailable>dt+dd.val::before{font-size:14px}
 .sh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-top:2px solid var(--mark);padding-top:12px;margin-bottom:18px;flex-wrap:wrap}
 .sh h2{font:600 20px/1.2 var(--display);letter-spacing:-.005em;font-feature-settings:'ss02','ss03';display:inline-flex;align-items:center}
 .sh .r{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:-12px 0}
+@media(max-width:360px){.sh h2{font-size:18px}.sh .r{gap:10px}}
 .more{font:600 13px/1 var(--font);color:var(--accent);display:inline-flex;align-items:center;gap:6px;min-height:44px;white-space:nowrap}
 .sh .more,p>.more{white-space:normal}
 .more:hover{text-decoration:underline;text-underline-offset:4px}
@@ -217,6 +220,7 @@ dl>.is-unavailable>dt+dd.val::before{font-size:14px}
 .foot__base{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center;margin-top:28px;padding-top:16px;border-top:1px solid var(--line)}
 
 @media (max-width:1100px){ .page{padding:0 24px} .foot{padding-left:24px;padding-right:24px} .topnav__links>a,.topnav__more>button{padding:0 9px} }
+@media (max-width:980px){ .topnav__in{gap:10px} .topnav__links{margin-left:4px} .topnav__links>a,.topnav__more>button{padding:0 8px} .topnav__right .btn{padding:0 14px} }
 @media (max-width:900px){
   .page{padding:0 16px}
   .topnav__links,.topnav__right .desk-only{display:none}

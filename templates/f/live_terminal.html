@@ -14,7 +14,7 @@
 .cb span{overflow-wrap:anywhere}
 .cb span:nth-of-type(1){color:var(--text-2)}
 .cb--wait{background:none;border:1px dashed var(--line-strong)}
-.cb--new{border-color:var(--mark)}
+.cb--new{border-color:var(--mark)}.cb.sk *{color:transparent!important}
 .chain__now{flex:none;display:flex;align-items:center;padding:0 4px;border-left:2px solid var(--mark);font:600 12px/1.2 var(--font);color:var(--accent);writing-mode:vertical-rl}
 .lv-two{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:40px;padding-top:56px;align-items:start}
 .lv-two .sec:first-child{padding-top:0}
@@ -40,33 +40,34 @@
 @media (max-width:1100px){.lv-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:900px){.lv-st span:last-child{flex-basis:100%}.lv-d{grid-template-columns:minmax(0,1fr)}.lv-two{grid-template-columns:minmax(0,1fr);gap:0;padding-top:40px}.lv-two>*+*{padding-top:40px}.lv-g{gap:12px}.lv-g .np__v{font-size:21px}.chain{margin:0 -16px;padding:0 16px 6px}}
 @media (max-width:600px){.lv-t .opt{display:none}}
+[data-lv-next-panel] [data-read]:empty{display:inline-block;min-width:6.6em}
 </style>{% endblock %}
 {% macro tile(key, title, val, sub='') %}<div class="np" data-state="{{ key }}"><h2 class="np__h">{{ title }} <i class="st-dot"></i></h2><div class="np__v val sk" data-{{ val }}>00,000</div>{{ caller() }}<span class="unav">no answer from mempool.space</span><span data-age="{{ key }}">loading…</span></div>{% endmacro %}
 {% block content %}
 <header class="phead"><h1 class="ph1">The network, live</h1>
   <p class="lede">What Bitcoin is doing right now: the blocks just mined, the ones waiting, what they cost, and how much work protects them.</p>
-  <p class="lv-st"><span data-strip-count>loading network data</span><span data-strip-checked></span><span>Read by your browser from mempool.space. Times are Eastern (ET).</span></p></header>
+  <p class="lv-st"><span class="sk" data-strip-count>0 live · 0 stale · 0 unavailable</span><span class="sk" data-strip-checked>checked 00:00:00 ET</span><span>Read by your browser from mempool.space. Times are Eastern (ET).</span></p></header>
 
 <div class="lv-g">
-  {% call tile('blocks', 'Latest block', 'v-block') %}<div class="np__s val" data-lv-last>&nbsp;</div>{% endcall %}
+  {% call tile('blocks', 'Latest block', 'v-block') %}<div class="np__s val sk" data-lv-last>mined 00 min ago by a mining pool</div>{% endcall %}
   {% call tile('fees', 'Next-block fee', 'n-fee') %}<div class="ladder val" data-n-ladder><div>30 min<b>&nbsp;</b></div><div>1 h<b>&nbsp;</b></div><div>economy<b>&nbsp;</b></div></div>{% endcall %}
-  {% call tile('mempool', 'Waiting to be mined', 'n-mem') %}<div class="np__s val" data-n-mem-sub>&nbsp;</div>{% endcall %}
-  {% call tile('hash', 'Hashrate · estimate', 'n-hash') %}<svg class="spk val" viewBox="0 0 200 34" preserveAspectRatio="none" aria-hidden="true" data-n-spark></svg><div class="np__s val" data-n-hash-sub>&nbsp;</div>{% endcall %}
-  {% call tile('diff', 'Next difficulty change', 'n-diff') %}<div class="bar val"><i data-n-bar></i></div><div class="np__s val" data-n-diff-sub>&nbsp;</div>{% endcall %}
+  {% call tile('mempool', 'Waiting to be mined', 'n-mem') %}<div class="np__s val sk" data-n-mem-sub>00.0 vMB waiting ≈ 00 blocks</div>{% endcall %}
+  {% call tile('hash', 'Hashrate · estimate', 'n-hash') %}<svg class="spk val" viewBox="0 0 200 34" preserveAspectRatio="none" aria-hidden="true" data-n-spark></svg><div class="np__s val sk" data-n-hash-sub>30-day daily series through Jan 00</div>{% endcall %}
+  {% call tile('diff', 'Next difficulty change', 'n-diff') %}<div class="bar val"><i data-n-bar></i></div><div class="np__s val sk" data-n-diff-sub>estimated change · 00.0% of epoch · 0,000 blocks left · ~Jan 00</div>{% endcall %}
   {% call tile('price', 'Bitcoin price', 'v-price') %}<div class="np__s val"><span data-v-chg>&nbsp;</span> in 24 hours</div>{% endcall %}
-  {% call tile('blocks', 'Coins issued', 'lv-coins') %}<div class="np__s val" data-lv-coins-sub>&nbsp;</div>{% endcall %}
-  {% call tile('blocks', 'Blocks to the halving', 'lv-half') %}<div class="np__s val" data-lv-half-sub>&nbsp;</div>{% endcall %}
+  {% call tile('blocks', 'Coins issued', 'lv-coins') %}<div class="np__s val sk" data-lv-coins-sub>00.00% of the 21 million there will ever be</div>{% endcall %}
+  {% call tile('blocks', 'Blocks to the halving', 'lv-half') %}<div class="np__s val sk" data-lv-half-sub>at block 0,000,000, about April 0000</div>{% endcall %}
 </div>
 
 <section class="sec" data-state="blocks" aria-labelledby="ch-h">
   {{ m.head('Waiting, and mined', 'ch-h', mark=true) }}
   <span class="unav">Unavailable: no block data from mempool.space.</span>
   <div class="val"><div class="chain" tabindex="0" role="region" aria-label="Blocks waiting to be mined, then the blocks mined last" data-lv-chain>
-    <ol aria-label="Waiting, furthest away first" data-lv-next>{% for _ in range(4) %}<li class="cb cb--wait sk">&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;</li>{% endfor %}</ol>
+    <ol aria-label="Waiting, furthest away first" data-lv-next>{% for _ in range(4) %}<li class="cb cb--wait sk"><b>~0 sat/vB</b><span>Next block</span><span>0,000 tx</span><span>0.000 BTC</span></li>{% endfor %}</ol>
     <span class="chain__now">now</span>
-    <ol style="--n:6" aria-label="Mined, newest first" data-lv-mined>{% for _ in range(6) %}<li class="cb sk">&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;</li>{% endfor %}</ol>
+    <ol style="--n:6" aria-label="Mined, newest first" data-lv-mined>{% for _ in range(6) %}<li class="cb sk"><b>000,000</b><span>00 min ago</span><span>~0 sat/vB</span><span>mining pool</span></li>{% endfor %}</ol>
   </div>
-  <p class="note" data-lv-next-panel>Dashed: the blocks mempool.space would build from the transactions waiting now, with their median fee in sat/vB, number of transactions and total fees. <span class="state" data-chip>loading</span> <span data-read></span></p></div>
+  <p class="note" data-lv-next-panel>Dashed: the blocks mempool.space would build from the transactions waiting now, with their median fee in sat/vB, number of transactions and total fees. <span class="state" data-chip>live</span> <span data-read></span></p></div>
 </section>
 
 <div class="lv-two">
@@ -74,7 +75,7 @@
     <section class="sec ni" data-state="blocks" aria-labelledby="iv-h">
       <div class="sh"><h2 id="iv-h">Time between blocks</h2><div class="r" style="margin:0"><span class="ni__st" data-ni-state>LOADING</span></div></div>
       <svg class="ni__chart ni__chart--lead val" viewBox="0 0 300 96" preserveAspectRatio="none" role="img" aria-label="Minutes between recent blocks, against the 10-minute target" data-ni-chart></svg>
-      <p class="ni__cap val" data-ni-cap>&nbsp;</p><p class="ni__fresh val" data-ni-fresh>&nbsp;</p><span class="unav">Unavailable: no block data from mempool.space.</span>
+      <p class="ni__cap val sk" data-ni-cap>Minutes between the last 00 blocks, oldest on the left · median 0.0 · longest 00.0 · dashed line: the 10-minute target · scale 0–00 min</p><p class="ni__fresh val sk" data-ni-fresh>Newest block 000,000, mined 00 min ago (block time, mempool.space)</p><span class="unav">Unavailable: no block data from mempool.space.</span>
     </section>
     <section class="sec" data-state="blocks" aria-labelledby="bl-h">
       {{ m.head('The last 15 blocks', 'bl-h') }}

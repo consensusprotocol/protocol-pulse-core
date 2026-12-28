@@ -139,7 +139,7 @@ window.PP = (function () {
   var panels = [], panelClock;
   function drawPanel(p) {
     var age = now() - p.at, st = !p.at || age > p.max * 12 ? 'unavailable' : age > p.max ? 'stale' : 'live', chip = q('[data-chip]', p.el), read = q('[data-read]', p.el);
-    p.el.classList.remove('is-live', 'is-stale', 'is-unavailable', 'is-loading'); p.el.classList.add('is-' + st); p.el.setAttribute('data-st', st);
+    p.el.classList.remove('is-live', 'is-stale', 'is-unavailable', 'is-loading'); p.el.classList.add('is-' + st); p.el.setAttribute('data-st', st); p.el.removeAttribute('data-none');
     if (chip) { chip.className = 'state state--' + st; chip.textContent = st; }
     if (read) read.textContent = st === 'unavailable' ? 'no reading' : (st === 'stale' ? 'last read ' : 'read ') + etStamp(p.at);
   }

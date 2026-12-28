@@ -109,6 +109,14 @@ def test_page(path):
             json.loads(body)
 
 
+@pytest.mark.parametrize('path', ['/nodes', '/solo-slayers', '/whale-watcher', '/panopticon'])
+def test_a_panel_without_a_reading_says_so_before_any_script(path):
+    """The sandbox has no network, so these have nothing to show. Said by the script alone, the sentence would push the page down after the first paint."""
+    text = page(path).get_data(as_text=True)
+    assert re.search(r'data-at="0"[^>]* data-none', text), path
+    assert 'no reading</span>' in text and 'class="unav"' in text, path
+
+
 def test_every_internal_link_answers():
     seen, bad = {}, []
     for path in html_pages():

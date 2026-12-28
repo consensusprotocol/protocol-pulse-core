@@ -1,6 +1,7 @@
 """What the reviewers read, in packages of at most 20 files (the audit tool's limit), highest risk first."""
 
 BASE_COMMIT = '32393fd6c'  # web-rc9 on this branch; everything after it is this release's own work
+READ_IN_CYCLE_2 = '29f821c78'
 
 STACK = """## TECHNOLOGY STACK
 - Python 3.10, Flask 3.1, Jinja2 3.1 (autoescape on for .html), Waitress with 4 threads in one process, SQLite through SQLAlchemy
@@ -67,8 +68,24 @@ PACKAGES = {
     'release': ['scripts/release/build_rc10.py', 'scripts/release/drill_rc10.py', 'scripts/release/rehearse_rc10.py', 'scripts/design/build_assets.py', 'static/css/pp-books.css', J + 'pp-curated.js', J + 'pp-sponsors.js',
                 *(F + n for n in ('_bare.html', '404.html', '429.html', '500.html', 'offline.html', 'newsletter.html', 'unsubscribe.html', 'set_password.html', 'terminal_dashboard.html',
                                   'terminal_playground.html', 'boomers/social_card.html', 'macros/intel_subnav.html'))],
+    # What changed after the code of cycle 2 was read: its fixes, and what later checks in the browser found. One look, no second cycle.
+    'late1': [f'since:{READ_IN_CYCLE_2} core static/js', *(D + n for n in ('home.py', 'filters.py', 'markets.py', 'reading.py', 'plans.py')), *(J + n for n in ('pp-chart.js', 'pp-map.js', 'pp-system.js'))],
+    'late2': [f'since:{READ_IN_CYCLE_2} templates static/css', *(F + n for n in ('merchant_map.html', 'bitcoin_wall.html', 'charts.html', 'operator_costs.html'))],
 }
 QUESTIONS = {
+    'late1': """0. CHANGES_0.diff is what changed since the last review; the whole files below it are the code as it is now. Review the changes, and what they touch.
+1. Days: from 19:00 ET it is already tomorrow in UTC. filters.dayname, markets.py, pp-chart.js (night, dateTicks, when): which input still gives a wrong day, an hour that does
+   not exist, or a wrong label at the two clock changes of the year?
+2. markets._price_chart: ranges, 'on' and 'part'. When only one of the two histories is there, or they overlap, what does the page show or ask for again and again?
+3. home.context: can a report appear twice, vanish, or can the list hold an unchecked claim as a normal report? What if fewer than 15 pass?
+4. pp-map.js: keyboard, an open popup, a slow answer that arrives late, a failed answer: which state is left wrong?
+5. pp-system.js and design_f/__init__.py: which of the changed lines can throw, loop, or leave a figure looking live that is not?""",
+    'late2': """0. CHANGES_0.diff is what changed since the last review; the whole files below it are the pages as they are now. Review the changes, and what they touch.
+1. bitcoin_wall.html: every size follows --u, the smaller of the window's width and height. At which window does text leave its tile, overlap or become unreadable? Full screen?
+2. merchant_map.html (also extended by meetup_map.html) keeps the place of a list that is still loading. When does an empty gap stay for good, or the page still jump?
+3. Widths in ch became em. Which rule now gives a line that is too long, too short, or wider than a phone, also with text at 200 %?
+4. Prices, plans and the address of the checkout in the changed templates: any sentence that contradicts another, or promises something the code does not do?
+5. Which changed text goes into a page or an attribute unescaped, and which changed control lost its name, its focus or its size?""",
     'switch': """1. With the switch off, can any request reach code or files of the design? Can an error in core/design_f stop the app from starting while it is off?
 2. features.design is the innermost decorator. Name any route in the diff where a login, plan or rate check of the old function body (not a
    decorator) is now skipped because the design function answers instead, and what a visitor would see.

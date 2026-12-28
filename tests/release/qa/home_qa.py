@@ -167,7 +167,7 @@ async def visit(browser, a, real, case):
     if case.get('visit'):
         prev = json.dumps({'t': now - case['visit'] * 60000, 'height': json.loads(real['blocks'])[0]['height'] - 12, 'price': json.loads(real['price'])['USD'] * .99})
         await ctx.add_init_script(f"try{{localStorage.setItem('pp.visit.1',{json.dumps(prev)})}}catch(e){{}}")
-    await ctx.add_init_script("window.__v={cls:0};try{new PerformanceObserver(l=>{for(const e of l.getEntries())if(!e.hadRecentInput)window.__v.cls+=e.value}).observe({type:'layout-shift',buffered:true})}catch(e){}")
+    await ctx.add_init_script("window.__v={cls:0};try{new PerformanceObserver(l=>{for(const e of l.getEntries())window.__v.cls+=e.value}).observe({type:'layout-shift',buffered:true})}catch(e){}")
     cut = {'down': set(ENDPOINTS), 'stale': set(ENDPOINTS), 'mixed': {'price', 'price24', 'fees'}}.get(net, set())
 
     async def api(route):

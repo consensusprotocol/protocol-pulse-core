@@ -19,6 +19,12 @@
 
 {% macro save(a) %}<button class="save" type="button" aria-pressed="false" aria-label="Save on this device: {{ a.title }}" data-save="{{ a.path }}" data-title="{{ a.title }}" hidden>{{ icon('save') }}</button>{% endmacro %}
 
+{# The time of a panel's reading, beside its heading. The word LIVE or STALE keeps its place but stays hidden until the browser has judged it. #}
+{% macro read(at, max, text='', cls='read') %}{% set now = pp_read(at, max) %}<span class="state" data-chip>{{ now[0] }}</span><span class="{{ cls }}"{% if not text %} data-read{% endif %}>{{ text or now[1] }}</span>{% endmacro %}
+
+{# The attributes of a panel with its own feed (PP.panel in pp-system.js); without a usable reading it says so from the start #}
+{% macro panel(at, max) %}data-panel data-at="{{ at }}" data-max="{{ max }}"{% if pp_read(at, max)[0] == 'unavailable' %} data-none{% endif %}{% endmacro %}
+
 {% macro img(a, sizes, w, h, lazy=true) %}<img src="{{ a.cover.src }}"{% if a.cover.srcset %} srcset="{{ a.cover.srcset }}" sizes="{{ sizes }}"{% endif %} alt="" width="{{ w }}" height="{{ h }}"{% if lazy %} loading="lazy"{% else %} fetchpriority="high"{% endif %} decoding="async" referrerpolicy="no-referrer" data-img>{% endmacro %}
 
 {% macro row(a, h='h3', cited=false) %}

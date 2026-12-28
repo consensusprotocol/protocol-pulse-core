@@ -27,15 +27,15 @@
 .rb i{display:block;height:12px;min-width:2px;border-radius:0 4px 4px 0;background:var(--data-line)}
 .rb b{font:600 14px/1.3 var(--mono);color:var(--text);text-align:right;font-variant-numeric:tabular-nums}
 .rb b small{font:500 12.5px/1.3 var(--font);color:var(--text-3);margin-left:5px}
-.is-unavailable .md,.is-unavailable .duo,.is-unavailable .chp{display:none}
+:is(.is-unavailable,[data-none]) :is(.md,.duo,.chp){display:none}
 .chp{margin-top:20px}
 @media(max-width:960px){.md,.duo{grid-template-columns:minmax(0,1fr);gap:14px}.duo,.chp{margin-top:14px}}
 @media(max-width:700px){.pn{padding:18px 16px}.rb li{grid-template-columns:104px minmax(0,1fr) 78px;gap:10px}}
 </style>{% endblock %}
 {% block content %}
 <header class="phead"><h1 class="ph1">Market sentiment</h1><p class="lede">How the bitcoin market feels, in one number a day: the fear and greed index of Alternative.me. Zero is extreme fear, 100 is extreme greed.</p></header>
-<div id="mood" data-panel data-fresh="1800" data-at="{{ chart.at if chart else 0 }}" data-max="{{ chart.max if chart else 1 }}"{% if not chart %} data-wait{% endif %}>
-  <div class="sh"><h2>Fear and greed</h2><div class="r"><span class="state" data-chip></span><span class="read">{% if now %}published {{ now.at }}{% else %}no reading{% endif %}</span></div></div>
+<div id="mood" data-fresh="1800" {{ m.panel(chart.at if chart else 0, chart.max if chart else 1) }}{% if not chart %} data-wait{% endif %}>
+  <div class="sh"><h2>Fear and greed</h2><div class="r">{{ m.read(chart.at if chart else 0, chart.max if chart else 1, 'published ' ~ now.at if now else 'no reading') }}</div></div>
   {% if now %}
   <div class="md">
     <section class="pn" aria-labelledby="md-h"><h3 class="pn__h" id="md-h">Today</h3>

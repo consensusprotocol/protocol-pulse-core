@@ -47,7 +47,7 @@
 {% if tab == 'alerts' %}
 <div class="in-two in-two--wide" style="margin-top:0">
   <section {{ i.panel(monitor_at, 0.1) }} aria-labelledby="al-h">
-    {{ i.phead('The log' if full else 'The latest five', 'al-h', m.marker()) }}
+    {{ i.phead('The log' if full else 'The latest five', 'al-h', monitor_at, 0.1, m.marker()) }}
     {% if alerts %}{{ i.alerts(alerts) }}
     {% if not full and total > 5 %}<div class="in-more"><p class="note">The log holds {{ total }} events since {{ since|stamp(time=false) }}. Commander members see all of it here.</p><p class="in-more"><a class="btn btn--ghost" href="/commander">What Commander includes</a></p></div>{% endif %}
     {% else %}<div class="empty"><h2>No alerts on record</h2><p>The log is empty, or it could not be read.</p></div>{% endif %}
@@ -61,7 +61,7 @@
 
 {% elif tab == 'stats' %}
 <section {{ i.panel(monitor_at, 0.1) }} aria-labelledby="st-h">
-  {{ i.phead('Events by rule', 'st-h', m.marker()) }}
+  {{ i.phead('Events by rule', 'st-h', monitor_at, 0.1, m.marker()) }}
   {% if total %}<div class="scroll-x" tabindex="0"><table class="in-t2"><thead><tr><th scope="col">Rule</th><th scope="col" class="n">Events</th><th scope="col" class="n opt">Alerts written</th><th scope="col" class="n">Last seen</th></tr></thead><tbody>
   {% for k in kinds %}<tr><td>{{ k.title }}</td><td class="n">{{ k.events }}</td><td class="n opt">{{ k.alerts }}</td><td class="n">{{ k.last|stamp if k.last else 'not in this log' }}</td></tr>{% endfor %}</tbody></table></div>
   <p class="note">While a cause lasts, the monitor repeats its alert. Repeats within an hour count as one event here.</p>
@@ -76,7 +76,7 @@
 
 {% elif tab == 'scenarios' %}
 {% if now %}<section {{ i.panel(at, 12) }} aria-labelledby="sc-h">
-  {{ i.phead('From ' ~ near(now)|trim ~ ', if the past repeats', 'sc-h', m.marker()) }}
+  {{ i.phead('From ' ~ near(now)|trim ~ ', if the past repeats', 'sc-h', at, 12, m.marker()) }}
   <div class="val">
   <p class="key"><span><i></i>nine out of ten cases</span><span><i class="k2"></i>half of all cases</span><span><i class="k3"></i>the middle case</span><span><i class="k4"></i>today's price</span></p>
   <ol class="fan">{% for s in spans[4] %}<li><h3>{{ span(s.days) }}<span>higher in {{ s.up|round|int }}% of cases</span></h3>
@@ -96,7 +96,7 @@
 
 {% elif tab == 'backtest' %}
 {% if any %}<section {{ i.panel(at, 12) }} aria-labelledby="bt-h">
-  {{ i.phead('The price 24 hours later', 'bt-h', m.marker()) }}
+  {{ i.phead('The price 24 hours later', 'bt-h', at, 12, m.marker()) }}
   <div class="val"><p class="lede2">If an alert said something about the price, its line would stand apart from the first one.</p>
   <div class="scroll-x" tabindex="0"><table class="in-t2"><thead><tr><th scope="col">After</th><th scope="col" class="n">Cases</th><th scope="col" class="n">Change</th><th scope="col" class="n">Higher</th></tr></thead><tbody>
   <tr><td><b>Any hour of these {{ days }} days</b></td><td class="n">{{ any.n }}</td><td class="n">{{ pct(any.mean) }}</td><td class="n">{{ any.up|round|int }}%</td></tr>

@@ -37,6 +37,17 @@ def stamp(t, now=None, time=True):
     return clock if t.date() == now.date() else f'{t:%b} {t.day}, {clock}'
 
 
+def read(at, longest):
+    """The state and time of a reading in the words of drawPanel() in pp-system.js (at and longest in ms): the script finds what it would write, and nothing moves."""
+    now = datetime.now(timezone.utc).timestamp() * 1000
+    at = (at or 0) * (1000 if (at or 0) < 1e11 else 1)
+    if not at or now - at > longest * 12:
+        return 'unavailable', 'no reading'
+    t, today = (datetime.fromtimestamp(ms / 1000, ET) for ms in (at, now))
+    clock = ('' if (t.month, t.day) == (today.month, today.day) else f'{t:%b} {t.day}, ') + f'{t:%H:%M} ET'
+    return ('stale', 'last read ' + clock) if now - at > longest else ('live', 'read ' + clock)
+
+
 def plain(html, limit=0):
     """Text without markup or repeated space, cut at a word when limit is given."""
     s = ' '.join(Markup(str(html or '')).striptags().split())
@@ -101,6 +112,6 @@ def said(message):
 
 
 def install(app):
-    app.jinja_env.globals.update(pp_cover=covers.cover, pp_book=covers.book, pp_series=shows.of_book, pp_card=card, pp_article_path=article_path, pp_csrf=csrf, pp_seed=net.seed,
+    app.jinja_env.globals.update(pp_cover=covers.cover, pp_book=covers.book, pp_series=shows.of_book, pp_card=card, pp_article_path=article_path, pp_csrf=csrf, pp_seed=net.seed, pp_read=read,
                                  pp_today=lambda: datetime.now(ET).date())
     app.jinja_env.filters.update(stamp=stamp, plain=plain, host=host, dayname=dayname, said=said)

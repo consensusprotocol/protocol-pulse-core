@@ -176,14 +176,14 @@ async def main():
     bad = 0
     for r in res:
         au = r.get('audit') or {}
-        hard = bool(r['errors'] or r['console'] or r['http'] or r.get('status') != a.expect or au.get('overflow') or au.get('contrast') or au.get('legacy') or au.get('small') or au.get('tinyDisplay') or au.get('hollow') or au.get('overlap') or au.get('spill') or au.get('cut') or au.get('headings') or au.get('monoText') or au.get('noName') or au.get('noAlt') or au.get('label') or (r.get('focus') or {}).get('bad')
+        hard = bool(r['errors'] or r['console'] or r['http'] or r.get('status') != a.expect or au.get('overflow') or au.get('contrast') or au.get('legacy') or au.get('small') or au.get('tinyDisplay') or au.get('hollow') or au.get('overlap') or au.get('spill') or au.get('cut') or au.get('headings') or au.get('monoText') or au.get('noName') or au.get('noAlt') or au.get('label') or au.get('hole') or (r.get('focus') or {}).get('bad')
                     or (a.text == 1 and (au.get('cls') or 0) > .1))  # the page jumped while it filled
         bad += hard
         if a.quiet and not hard:
             continue
         print(f"{'FAIL' if hard else 'ok  '} {r['path']:<30} {r['view']:>8} {r['theme']:<5} {r.get('status')} {r.get('initial_bytes', 0) / 1024:6.0f}KB {r.get('initial_requests', 0):>3}req "
               f"fcp {au.get('fcp')} lcp {au.get('lcp')} cls {au.get('cls')} ovf {au.get('overflow')} contrast {len(au.get('contrast', []))} small {len(au.get('small', []))} legacy {len(au.get('legacy', []))} "
-              f"head {len(au.get('headings', []))} tiny {len(au.get('tinyDisplay', []))} mono {len(au.get('monoText', []))} hollow {len(au.get('hollow', []))} overlap {len(au.get('overlap', []))} spill {len(au.get('spill', []))} cut {len(au.get('cut', []))} noname {len(au.get('noName', []))} noalt {au.get('noAlt', 0)} label {len(au.get('label', []))} err {len(r['errors']) + len(r['console'])} http {len(r['http'])}" + (f" focus {r['focus']['stops'] - len(r['focus']['bad'])}/{r['focus']['controls']}" if r.get('focus') else ''))
+              f"head {len(au.get('headings', []))} tiny {len(au.get('tinyDisplay', []))} mono {len(au.get('monoText', []))} hollow {len(au.get('hollow', []))} overlap {len(au.get('overlap', []))} spill {len(au.get('spill', []))} cut {len(au.get('cut', []))} noname {len(au.get('noName', []))} noalt {au.get('noAlt', 0)} label {len(au.get('label', []))} hole {len(au.get('hole', []))} err {len(r['errors']) + len(r['console'])} http {len(r['http'])}" + (f" focus {r['focus']['stops'] - len(r['focus']['bad'])}/{r['focus']['controls']}" if r.get('focus') else ''))
     print(f'{len(res)} loads, {bad} with a hard finding -> {out}/results.json')
     return 1 if bad else 0
 
@@ -191,7 +191,9 @@ async def main():
 TEXT = """times => { const all = [...document.querySelectorAll('body *')].filter(e => !e.closest('svg')).map(e => [e, parseFloat(getComputedStyle(e).fontSize)]);
   for (const [e, size] of all) if (size) e.style.setProperty('font-size', size * times + 'px', 'important'); }"""
 
-VITALS = """;window.__v={cls:0,lcp:0,moved:[]};try{new PerformanceObserver(l=>{for(const e of l.getEntries())if(!e.hadRecentInput){window.__v.cls+=e.value;
+# Every jump counts, also one that Chrome marks as "after an input": nobody touches the page before it is measured, but the test browser sets the size of the
+# window at the start, and Chrome takes that for an input for half a second. That is when the fonts arrive.
+VITALS = """;window.__v={cls:0,lcp:0,moved:[]};try{new PerformanceObserver(l=>{for(const e of l.getEntries()){window.__v.cls+=e.value;
 if(e.value>.02)window.__v.moved.push(Math.round(e.startTime)+' ms: '+e.sources.slice(0,3).map(s=>{const n=s.node&&(s.node.nodeType===1?s.node:s.node.parentElement),p=s.previousRect,c=s.currentRect;
 return(n?n.tagName.toLowerCase()+'.'+(n.className.baseVal??n.className):'?')+' '+[p.x,p.y,p.width,p.height].map(Math.round)+' to '+[c.x,c.y,c.width,c.height].map(Math.round)}).join('; '))}}).observe({type:'layout-shift',buffered:true});
 new PerformanceObserver(l=>{for(const e of l.getEntries())window.__v.lcp=Math.round(e.startTime)}).observe({type:'largest-contentful-paint',buffered:true})}catch(e){}"""

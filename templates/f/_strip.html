@@ -6,7 +6,7 @@
     <span class="si" data-state="fees"><i class="st-dot"></i><span class="k">Fee</span> <span class="val sk" data-v-fee>0 sat/vB</span><span class="unav">unavailable</span></span>
     <span class="si m-hide" data-state="hash"><i class="st-dot"></i><span class="k">Hashrate</span> <span class="val sk" data-v-hash>0,000 EH/s</span><span class="unav">unavailable</span></span>
     <span class="si m-hide" data-state="diff"><i class="st-dot"></i><span class="k">Adjustment</span> <span class="val sk" data-v-diff>+0.00%</span><span class="unav">unavailable</span></span>
-    <div class="strip__status"><span data-strip-count>loading network data</span><span class="chk" data-strip-checked></span>
+    <div class="strip__status"><span class="strip__say"><span data-strip-count>loading network data</span><span class="chk" data-strip-checked></span></span>
       <details class="srcs srcs--strip"><summary>Sources</summary>
         <div class="srcs__panel"><ul>{% for k, n in (('price','BTC / USD'),('price24','BTC price 24 h ago'),('blocks','Latest blocks'),('fees','Next-block fees'),('hash','Hashrate'),('diff','Difficulty epoch'),('mempool','Mempool backlog')) %}<li data-detail="{{ k }}">{{ n }}</li>{% endfor %}</ul></div>
       </details>

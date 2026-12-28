@@ -28,7 +28,7 @@
 {% else %}
 <header class="phead"><h1 class="ph1">Briefing</h1><p class="lede">Bitcoin today in two minutes: price, market, network and our newest reports.</p></header>
 <section {{ i.panel(at, 0.25) }} data-again="{{ 'missing' if missing }}" aria-labelledby="to-h">
-  {{ i.phead('Today', 'to-h', m.marker()) }}
+  {{ i.phead('Today', 'to-h', at, 0.25, m.marker()) }}
   {% if today %}<ol class="br val">{% for title, lines in today %}<li><h3>{{ title }}</h3><div>{% for line in lines %}<p>{{ line }}</p>{% endfor %}</div></li>{% endfor %}</ol>
   <p class="unav">These lines are too old to show. Load the page again for new ones.</p>
   <p class="note">Fixed rules put these lines together from the readings on the <a href="/terminal">Terminal</a> each time the page opens. No person and no AI wrote them. Sources: mempool.space, Alternative.me and the services named on the Terminal. Not financial advice.</p>

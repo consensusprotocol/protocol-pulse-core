@@ -64,8 +64,8 @@
   var STRIP = ['price', 'blocks', 'fees', 'hash', 'diff'], count = q('[data-strip-count]'), chk = q('[data-strip-checked]');
   P.tick(function () {
     if (!count) return; var c = P.counts(STRIP), t = c.live + ' live \u00b7 ' + c.stale + ' stale \u00b7 ' + c.unavailable + ' unavailable' + (c.loading ? ' \u00b7 ' + c.loading + ' loading' : '');
-    if (count.textContent !== t) count.textContent = t;
-    var k = c.checked ? 'checked ' + P.etTimeS(c.checked) : 'not checked yet'; if (chk && chk.textContent !== k) chk.textContent = k;
+    if (count.textContent !== t) { count.textContent = t; count.classList.remove('sk'); }
+    var k = c.checked ? 'checked ' + P.etTimeS(c.checked) : 'not checked yet'; if (chk && chk.textContent !== k) { chk.textContent = k; chk.classList.remove('sk'); }
   });
   /* start after the page's other scripts have subscribed */
   document.addEventListener('DOMContentLoaded', function () {

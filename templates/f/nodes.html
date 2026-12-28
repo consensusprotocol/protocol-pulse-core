@@ -14,7 +14,7 @@
 .rb i{display:block;height:12px;min-width:2px;border-radius:0 4px 4px 0;background:var(--data-line)}
 .rb b{font:600 14px/1.3 var(--mono);color:var(--text);text-align:right;font-variant-numeric:tabular-nums}
 .rb b small{font:500 12.5px/1.3 var(--font);color:var(--text-3);margin-left:8px}
-.is-unavailable .tl,.is-unavailable .pn{display:none}
+:is(.is-unavailable,[data-none]) :is(.tl,.pn){display:none}
 .how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
 .how h3{font:600 17px/1.3 var(--display)}
 .how p{font:400 15px/1.6 var(--font);color:var(--text-2);margin-top:8px}
@@ -23,8 +23,8 @@
 </style>{% endblock %}
 {% block content %}
 <header class="phead"><h1 class="ph1">Reachable Bitcoin nodes</h1><p class="lede">Computers that check every Bitcoin transaction and block for themselves, and that answer when a stranger calls. BTC Nodes calls all of them and counts the answers.</p></header>
-<section id="nodes" data-panel data-fresh="3600" data-at="{{ d.at if d else 0 }}" data-max="{{ d.max if d else 1 }}"{% if not d %} data-wait{% endif %} aria-labelledby="n-h">
-  <div class="sh"><h2 id="n-h">The latest count</h2><div class="r"><span class="state" data-chip></span><span class="read" data-read></span></div></div>
+<section id="nodes" data-fresh="3600" {{ m.panel(d.at if d else 0, d.max if d else 1) }}{% if not d %} data-wait{% endif %} aria-labelledby="n-h">
+  <div class="sh"><h2 id="n-h">The latest count</h2><div class="r">{{ m.read(d.at if d else 0, d.max if d else 1) }}</div></div>
   {% if d %}
   <div class="tl">
     <div class="np"><h3 class="np__h">Reachable</h3><div class="np__v">{{ '{:,}'.format(d.total) }}</div><div class="np__s">nodes that answered</div></div>

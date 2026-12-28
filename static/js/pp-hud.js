@@ -13,7 +13,7 @@
       put('[data-halving-block]', f.int((era + 1) * 210000)); put('[data-halving-left]', f.int(left)); put('[data-reward]', String(50 / Math.pow(2, era)));
     }
     put('[data-pace]', pace ? pace.toFixed(1) + ' minutes' : 'not available');
-    qa('[data-odds]').forEach(function (el) { var c = pace ? (1 - Math.exp(-el.getAttribute('data-odds') / pace)) * 100 : 0; el.textContent = !pace ? 'n/a' : c > 99 ? 'over 99%' : c.toFixed(0) + '%'; });
+    qa('[data-odds]').forEach(function (el) { var c = pace ? (1 - Math.exp(-el.getAttribute('data-odds') / pace)) * 100 : 0; el.textContent = !pace ? 'n/a' : c > 99 ? '99%+' : c.toFixed(0) + '%'; });
     if (d) { put('[data-retarget]', P.etDate(d.estimatedRetargetDate)); put('[data-left]', f.int(d.remainingBlocks)); put('[data-progress]', d.progressPercent.toFixed(1) + '% of this period is done. The last adjustment was ' + f.pct(d.previousRetarget, 2) + '.'); }
     if (fee) qa('[data-fee]').forEach(function (el) { el.textContent = f.fee(fee[el.getAttribute('data-fee')]); });
     if (fee) qa('[data-cost]').forEach(function (el) { el.textContent = p ? 'about $' + (fee[el.getAttribute('data-cost')] * 140 * p.USD / 1e8).toFixed(2) : ''; });

@@ -16,7 +16,7 @@
 {% set tab = 'overview' %}{% include 'macros/intel_subnav.html' %}
 
 <section {{ i.panel(d and d.at, ((d and d.max) or 3600000) / 3600000) }} aria-labelledby="od-h">
-  {{ i.phead('Unusual today', 'od-h', m.marker()) }}
+  {{ i.phead('Unusual today', 'od-h', d and d.at, ((d and d.max) or 3600000) / 3600000, m.marker()) }}
   {% if d and d.compared %}<div class="val">
   <p class="lede2">{% if d.rare %}{{ d.rare|length }} of {{ d.compared }} market and network readings {{ 'is' if d.rare|length == 1 else 'are' }} higher or lower than on at least nine out of ten of the last 90 days.{% else %}None of the {{ d.compared }} market and network readings we compare is far outside its last 90 days.{% endif %}</p>
   {% if d.rare %}{{ i.readings(d.rare[:4]) }}{% endif %}
@@ -37,7 +37,7 @@
     <div class="rows text">{% for a in latest %}{{ m.row_text(a) }}{% endfor %}</div>
   </section>{% endif %}
   <section class="sec" style="padding-top:56px" {{ i.panel(monitor_at, 0.1) }} aria-labelledby="mn-h">
-    {{ i.phead('Network monitor', 'mn-h') }}
+    {{ i.phead('Network monitor', 'mn-h', monitor_at, 0.1) }}
     {% if alerts %}{{ i.alerts(alerts) }}{% else %}<p class="note">No alerts on record.</p>{% endif %}
     <p class="note">The rules behind these alerts are on the <a href="/intelligence/alerts">alerts page</a>.</p>
   </section>

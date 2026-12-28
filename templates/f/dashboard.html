@@ -19,8 +19,8 @@
 <div class="mb-g" aria-label="The network now" role="group">
   {% call tile('price', 'Bitcoin price', 'v-price') %}<div class="np__s val"><span data-v-chg>&nbsp;</span> in 24 hours</div>{% endcall %}
   {% call tile('fees', 'Next-block fee', 'n-fee') %}<div class="ladder val" data-n-ladder><div>30 min<b>&nbsp;</b></div><div>1 h<b>&nbsp;</b></div><div>economy<b>&nbsp;</b></div></div>{% endcall %}
-  {% call tile('hash', 'Hashrate · estimate', 'n-hash') %}<svg class="spk val" viewBox="0 0 200 34" preserveAspectRatio="none" aria-hidden="true" data-n-spark></svg><div class="np__s val" data-n-hash-sub>&nbsp;</div>{% endcall %}
-  {% call tile('diff', 'Difficulty epoch', 'n-diff') %}<div class="bar val"><i data-n-bar></i></div><div class="np__s val" data-n-diff-sub>&nbsp;</div>{% endcall %}
+  {% call tile('hash', 'Hashrate · estimate', 'n-hash') %}<svg class="spk val" viewBox="0 0 200 34" preserveAspectRatio="none" aria-hidden="true" data-n-spark></svg><div class="np__s val sk" data-n-hash-sub>30-day daily series through Jan 00</div>{% endcall %}
+  {% call tile('diff', 'Difficulty epoch', 'n-diff') %}<div class="bar val"><i data-n-bar></i></div><div class="np__s val sk" data-n-diff-sub>estimated change · 00.0% of epoch · 0,000 blocks left · ~Jan 00</div>{% endcall %}
 </div>
 <div class="cols2 sec">
   <div>

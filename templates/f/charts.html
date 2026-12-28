@@ -7,8 +7,8 @@
 {% macro plot(id, c, tall=false) %}<figure class="ch{{ ' ch--tall' if tall }}" data-chart="{{ id }}"><div class="ch__plot" tabindex="0" role="img" aria-label="{{ c.label }}. The table below lists one value a month."></div></figure>
     <script type="application/json" id="{{ id }}">{{ c.data|tojson }}</script>{% endmacro %}
 {% macro table(c) %}<details class="ch__table"><summary>{{ c.title }} as a table</summary><div class="scroll-x"><table><thead><tr><th scope="col">Day</th><th scope="col">{{ c.title }}</th></tr></thead><tbody>{% for d, v in c.rows %}<tr><th scope="row">{{ d }}</th><td>{{ v }}</td></tr>{% endfor %}</tbody></table></div></details>{% endmacro %}
-{% macro panel(id, c, days, on) %}<section class="pn" id="{{ id }}-s" data-fresh="3600" aria-labelledby="{{ id }}-h" data-panel data-at="{{ c.at }}" data-max="{{ c.max }}">
-    <div class="hd"><h2 class="pn__h" id="{{ id }}-h">{{ c.title }}</h2><div class="hd__r"><span class="state" data-chip></span><span class="read"{% if not c.when %} data-read{% endif %}>{{ c.when }}</span></div></div>
+{% macro panel(id, c, days, on) %}<section class="pn" id="{{ id }}-s" data-fresh="3600" aria-labelledby="{{ id }}-h" {{ m.panel(c.at, c.max) }}>
+    <div class="hd"><h2 class="pn__h" id="{{ id }}-h">{{ c.title }}</h2><div class="hd__r">{{ m.read(c.at, c.max, c.when) }}</div></div>
     {{ ranges(id, days, on) }}{{ plot(id, c) }}{{ table(c) }}
     <p class="note">{{ c.note }} Source: <a href="{{ c.url }}" rel="noopener">{{ c.source }}</a>.</p></section>{% endmacro %}
 {% macro missing(id, title) %}<section class="pn" id="{{ id }}-s" data-fresh="3600" data-wait aria-labelledby="{{ id }}-h"><h2 class="pn__h" id="{{ id }}-h">{{ title }}</h2><p class="gap">This chart is not available right now. It appears here by itself as soon as its source answers.</p></section>{% endmacro %}
@@ -20,8 +20,9 @@
 .pn .unav{margin-top:8px}.hd.is-unavailable [data-age]{display:none}
 .hd .pn__h{margin:0}.hd+.lede2{margin-top:10px}
 .hd__r{display:flex;align-items:center;gap:12px}
+@media(max-width:520px){[data-state="price"] .hd__r{flex:1 0 100%}} /* the live price never fits beside the heading there: it has its own line from the start */
 .hd__v{font:600 clamp(26px,3vw,34px)/1.1 var(--font);letter-spacing:-.02em}
-.read,.gap{font:500 13px/1.4 var(--font);color:var(--text-3)}.gap{font-size:15px;margin-top:10px}
+.read[data-read]{display:inline-block;min-width:6.6em}.read,.gap{font:500 13px/1.4 var(--font);color:var(--text-3)}.gap{font-size:15px;margin-top:10px}
 .facts{display:flex;flex-wrap:wrap;gap:14px 20px;margin:18px 0 0;padding-top:16px;border-top:1px solid var(--line)}
 .facts>div{flex:1 1 28%;min-width:min-content}
 .facts dt{font:500 12.5px/1.3 var(--font);color:var(--text-3)}
@@ -54,12 +55,12 @@
   {% if hashrate %}{{ panel('c-hash', hashrate, years, 365) }}{% else %}{{ missing('c-hash', 'Hashrate') }}{% endif %}
   {% if difficulty %}{{ panel('c-diff', difficulty, years, 365) }}{% else %}{{ missing('c-diff', 'Difficulty') }}{% endif %}
   <section class="pn" aria-labelledby="c-mem-h" data-waiting>
-    <div class="hd"><h2 class="pn__h" id="c-mem-h">Transactions waiting, by fee</h2><div class="hd__r"><span class="state" data-chip></span><span class="read" data-read>loading…</span></div></div>
+    <div class="hd"><h2 class="pn__h" id="c-mem-h">Transactions waiting, by fee</h2><div class="hd__r"><span class="state" data-chip>live</span><span class="read" data-read>loading…</span></div></div>
     <p class="lede2 val" data-waiting-sum>&nbsp;</p><ol class="rb val" data-waiting-rows aria-label="Waiting transactions by fee rate, highest first"></ol><p class="unav">Not available right now.</p>
     <p class="note">Miners take the highest fees first. A block holds one million virtual bytes (1 vMB) and comes about every ten minutes. Source: <a href="https://mempool.space" rel="noopener">mempool.space</a>, read by your browser every minute.</p>
   </section>
-  {% if pools %}<section class="pn" id="c-pool-s" data-fresh="3600" aria-labelledby="c-pool-h" data-panel data-at="{{ pools.at }}" data-max="{{ pools.max }}">
-    <div class="hd"><h2 class="pn__h" id="c-pool-h">Who finds the blocks</h2><div class="hd__r"><span class="state" data-chip></span><span class="read" data-read></span></div></div>
+  {% if pools %}<section class="pn" id="c-pool-s" data-fresh="3600" aria-labelledby="c-pool-h" {{ m.panel(pools.at, pools.max) }}>
+    <div class="hd"><h2 class="pn__h" id="c-pool-h">Who finds the blocks</h2><div class="hd__r">{{ m.read(pools.at, pools.max) }}</div></div>
     <p class="lede2 val">The three largest pools found {{ '%.0f'|format(pools.three) }}% of the {{ '{:,}'.format(pools.blocks) }} blocks of the last seven days.</p>
     <ol class="rb">{% for name, n, share in pools.rows %}<li><span>{{ name }}</span><span><i style="width:{{ '%.1f'|format(100 * share / pools.rows[0][2]) }}%"></i></span><b>{{ '%.1f'|format(share) }}%<small>{{ n }}</small></b></li>{% endfor %}<li><span>All others</span><span><i style="width:{{ '%.1f'|format(100 * pools.rest[1] / pools.rows[0][2]) }}%"></i></span><b>{{ '%.1f'|format(pools.rest[1]) }}%<small>{{ pools.rest[0] }}</small></b></li></ol>
     <p class="note">Share and number of blocks. A pool joins the work of many miners, who can leave it at any time. Source: <a href="{{ pools.url }}" rel="noopener">{{ pools.source }}</a>.</p>

@@ -3,6 +3,7 @@ import hashlib
 import io
 import json
 import re
+import subprocess
 import time
 import urllib.request
 from datetime import datetime, timedelta, timezone
@@ -360,6 +361,25 @@ def test_series():
     ('2026-12-28', 'Dec 28, 2026'), (datetime(2026, 12, 28).date(), 'Dec 28, 2026')])  # a plain day stays
 def test_the_day_of_a_moment_is_the_day_in_new_york(value, day):
     assert filters.dayname(value) == day
+
+
+def test_the_time_beside_a_heading_reads_the_same_before_and_after_the_script():
+    """The server writes it (filters.read), drawPanel() in pp-system.js writes it again: other words would move the heading. This runs the script's own lines."""
+    js = (box.ROOT / 'static/js/pp-system.js').read_text()
+    part = lambda first, last: js[js.index(first):js.index(last, js.index(first))]  # noqa: E731
+    hour, now = 3_600_000, int(time.time() * 1000)
+    asked = [[at, most] for most in (hour // 6, hour, 30 * hour) for at in [0] + [now - int(most * k) for k in (.01, .5, .9, 1.1, 5, 11.9, 12.1, 40)]] + [[now // 1000 - 60, hour]]
+    code = 'var MIN = 60e3, TZ = "America/New_York";' + part('  function dtf(o)', '  function q(s, r)') + 'function now() { return ' + str(now) + '; }' + part('  function etTime(ms)', '  function ago(ms)') + "var got; function q(s) { return s === '[data-chip]' ? got.chip : got.read; }" + part('  var panels = [], panelClock;', '  function spark(') + r"""
+        var setInterval = function () {};
+        console.log(JSON.stringify(ASKED.map(function (a) { var marks = {'data-none': 1};
+          got = {chip: {}, read: {}, isConnected: true, classList: {add: function () {}, remove: function () {}}, setAttribute: function () {}, removeAttribute: function (n) { delete marks[n]; }};
+          panel(got, a[0], a[1]); return [got.chip.textContent, got.read.textContent, 'data-none' in marks]; })));""".replace('ASKED', json.dumps(asked))
+    out = subprocess.run(['node', '-e', code], capture_output=True, text=True, timeout=30)
+    assert out.returncode == 0, out.stderr[-600:]
+    script = json.loads(out.stdout)
+    assert [s[:2] for s in script] == [list(filters.read(at, most)) for at, most in asked]
+    assert not any(s[2] for s in script)  # the server's mark 'no reading' goes as soon as the script has judged the panel
+    assert {s[0] for s in script} == {'live', 'stale', 'unavailable'} and any(', ' in s[1] for s in script)
 
 
 def test_the_mood_index_names_the_hour_it_was_published(monkeypatch):
