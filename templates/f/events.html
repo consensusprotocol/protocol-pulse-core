@@ -1,7 +1,7 @@
 {% extends '_shell.html' %}
 {% import '_macros.html' as m with context %}
 {% block title %}Bitcoin events | Protocol Pulse{% endblock %}
-{% block meta_description %}Upcoming Bitcoin conferences, with dates and places read from the organisers’ own pages.{% endblock %}
+{% block meta_description %}Upcoming Bitcoin conferences, with dates and places read from the organizers’ own pages.{% endblock %}
 {% block content %}
 <header class="phead"><h1 class="ph1">Events</h1><p class="lede">Conferences where you can meet other Bitcoiners in person.</p></header>
 
@@ -18,9 +18,9 @@
 
 <section class="sec{{ ' sec--0' if not naples }}" aria-labelledby="more">
   {{ m.head('After that' if naples else 'Coming up', 'more') }}
-  {% if events %}<ul class="evs">{% for e in events %}<li><time datetime="{{ e.iso }}">{{ e.days }}</time><div><h3><a href="{{ e.url }}" target="_blank" rel="noopener">{{ e.name }}</a></h3><p class="evs__p">{{ e.place }}</p><p>{{ e.about }}</p></div><a class="more" href="{{ e.url }}" target="_blank" rel="noopener" aria-label="{{ e.name }}: the organiser’s page">{{ e.url|host }} {{ m.icon('ext', 'svg-i--s') }}</a></li>{% endfor %}</ul>
-  {% else %}<div class="empty"><h2>Nothing on the list right now</h2><p>All the conferences we listed are over. We add new ones when their organisers publish a date.</p></div>{% endif %}
-  <p class="note">Dates and places come from the organisers’ own pages, read on December 27, 2026. The links are plain links: we earn nothing from them. Is an event missing or wrong? <a href="/contact">Tell us</a>.</p>
+  {% if events %}<ul class="evs">{% for e in events %}<li><time datetime="{{ e.iso }}">{{ e.days }}</time><div><h3><a href="{{ e.url }}" target="_blank" rel="noopener">{{ e.name }}</a></h3><p class="evs__p">{{ e.place }}</p><p>{{ e.about }}</p></div><a class="more" href="{{ e.url }}" target="_blank" rel="noopener" aria-label="{{ e.url|host }}: the organizer’s page of {{ e.name }}">{{ e.url|host }} {{ m.icon('ext', 'svg-i--s') }}</a></li>{% endfor %}</ul>
+  {% else %}<div class="empty"><h2>Nothing on the list right now</h2><p>All the conferences we listed are over. We add new ones when their organizers publish a date.</p></div>{% endif %}
+  <p class="note">Dates and places come from the organizers’ own pages, read on December 27, 2026. The links are plain links: we earn nothing from them. Is an event missing or wrong? <a href="/contact">Tell us</a>.</p>
 </section>
 
 <section class="sec" aria-labelledby="near">

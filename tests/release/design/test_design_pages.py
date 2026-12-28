@@ -1,4 +1,5 @@
 """Design on: every public page has the new look, sound structure and working links, and hides what must stay hidden."""
+import html
 import json
 import re
 import time
@@ -54,6 +55,14 @@ class Doc(HTMLParser):
 _seen = {}
 
 
+LABELLED = re.compile(r'<(?:a|button|summary)\b[^>]*\saria-label="([^"]*)"[^>]*>(.*?)</(?:a|button|summary)>', re.S)
+DRAWN = re.compile(r'<svg.*?</svg>|<(\w+)[^>]*aria-hidden="true".*?</\1>|<[^>]+>', re.S)
+
+
+def _words(s):
+    return re.sub(r'[\W_]+', ' ', html.unescape(s).lower()).strip()
+
+
 def page(path):
     if path not in _seen:
         _seen[path] = box.get(m, path)
@@ -93,6 +102,8 @@ def test_page(path):
         assert not src or 'defer' in a or 'async' in a, f'{src} blocks the first paint'
     for a in d.all('img'):
         assert 'alt' in a, a
+    for name, words in LABELLED.findall(text):  # who speaks to the computer says the words they see: the name of a control must hold them
+        assert _words(DRAWN.sub(' ', words)) in _words(name), (name, words[:120])
     form = {}
     for tag, a in d.tags:  # without its script a form must not put what was typed into the address, where logs keep it
         form = a if tag == 'form' else form

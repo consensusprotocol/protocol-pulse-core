@@ -176,14 +176,14 @@ async def main():
     bad = 0
     for r in res:
         au = r.get('audit') or {}
-        hard = bool(r['errors'] or r['console'] or r['http'] or r.get('status') != a.expect or au.get('overflow') or au.get('contrast') or au.get('legacy') or au.get('small') or au.get('tinyDisplay') or au.get('hollow') or au.get('overlap') or au.get('spill') or au.get('cut') or au.get('headings') or au.get('monoText') or au.get('noName') or au.get('noAlt') or (r.get('focus') or {}).get('bad')
+        hard = bool(r['errors'] or r['console'] or r['http'] or r.get('status') != a.expect or au.get('overflow') or au.get('contrast') or au.get('legacy') or au.get('small') or au.get('tinyDisplay') or au.get('hollow') or au.get('overlap') or au.get('spill') or au.get('cut') or au.get('headings') or au.get('monoText') or au.get('noName') or au.get('noAlt') or au.get('label') or (r.get('focus') or {}).get('bad')
                     or (a.text == 1 and (au.get('cls') or 0) > .1))  # the page jumped while it filled
         bad += hard
         if a.quiet and not hard:
             continue
         print(f"{'FAIL' if hard else 'ok  '} {r['path']:<30} {r['view']:>8} {r['theme']:<5} {r.get('status')} {r.get('initial_bytes', 0) / 1024:6.0f}KB {r.get('initial_requests', 0):>3}req "
               f"fcp {au.get('fcp')} lcp {au.get('lcp')} cls {au.get('cls')} ovf {au.get('overflow')} contrast {len(au.get('contrast', []))} small {len(au.get('small', []))} legacy {len(au.get('legacy', []))} "
-              f"head {len(au.get('headings', []))} tiny {len(au.get('tinyDisplay', []))} mono {len(au.get('monoText', []))} hollow {len(au.get('hollow', []))} overlap {len(au.get('overlap', []))} spill {len(au.get('spill', []))} cut {len(au.get('cut', []))} noname {len(au.get('noName', []))} noalt {au.get('noAlt', 0)} err {len(r['errors']) + len(r['console'])} http {len(r['http'])}" + (f" focus {r['focus']['stops'] - len(r['focus']['bad'])}/{r['focus']['controls']}" if r.get('focus') else ''))
+              f"head {len(au.get('headings', []))} tiny {len(au.get('tinyDisplay', []))} mono {len(au.get('monoText', []))} hollow {len(au.get('hollow', []))} overlap {len(au.get('overlap', []))} spill {len(au.get('spill', []))} cut {len(au.get('cut', []))} noname {len(au.get('noName', []))} noalt {au.get('noAlt', 0)} label {len(au.get('label', []))} err {len(r['errors']) + len(r['console'])} http {len(r['http'])}" + (f" focus {r['focus']['stops'] - len(r['focus']['bad'])}/{r['focus']['controls']}" if r.get('focus') else ''))
     print(f'{len(res)} loads, {bad} with a hard finding -> {out}/results.json')
     return 1 if bad else 0
 

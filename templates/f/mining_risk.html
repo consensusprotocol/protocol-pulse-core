@@ -24,7 +24,7 @@
 </style>{% endblock %}
 {% block content %}
 <header class="phead"><h1 class="ph1">Where to mine: risks by place</h1><p class="lede">{{ places|length }} places compared on politics and law, cost and money, and power and operations. A higher score means more risk.</p></header>
-<div class="card dated"><p><b>These are our own judgements, written down on {{ dated }}.</b> They are not live data and have not been updated since. Laws, power prices and grids have changed in the meantime, so check the current rules of a place before you act on its score.</p></div>
+<div class="card dated"><p><b>These are our own judgments, written down on {{ dated }}.</b> They are not live data and have not been updated since. Laws, power prices and grids have changed in the meantime, so check the current rules of a place before you act on its score.</p></div>
 <section class="sec" aria-labelledby="rk-h">{{ m.head('Highest risk first', 'rk-h') }}
 <table class="rk"><thead><tr><th scope="col">Place</th><th scope="col">Overall risk, 0 to 100</th><th scope="col">Politics and law</th><th scope="col">Cost and money</th><th scope="col">Power and operations</th></tr></thead><tbody>
 {% for p in places %}<tr><th scope="row">{{ p.name }}<span>{{ p.region }}</span></th><td class="all"><span class="n">{{ p.composite_risk }}</span><em>{{ p.risk_label|lower }}</em><div class="bar" aria-hidden="true"><i style="width:{{ p.composite_risk }}%"></i></div></td>{{ cell(p.regulatory_risk, 'Politics, law') }}{{ cell(p.energy_cost_risk, 'Cost, money') }}{{ cell(p.stability_risk, 'Power, work') }}</tr>

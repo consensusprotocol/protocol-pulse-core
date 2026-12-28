@@ -104,6 +104,15 @@ def test_no_width_follows_the_digits_of_a_font():
     assert not wide, wide
 
 
+def test_every_reading_named_on_a_page_exists():
+    """data-state="hash price" names readings of pp-system.js, one space apart. A wrong name would leave the figure on "loading" for good."""
+    js = (ROOT / 'static' / 'js' / 'pp-system.js').read_text()
+    known = set(re.findall(r'^ {4}(\w+): \{label:', js[js.index('var DEFS = {'):], re.M))
+    used = {(p.name, v) for p in HTML + JS for v in re.findall(r'data-(?:state|age|detail)="([^"{\']*)"', p.read_text())}
+    assert len(known) == 7 and len(used) > 9
+    assert not [u for u in used if not set(u[1].split(' ')) <= known], used
+
+
 def test_both_themes_define_the_same_tokens():
     css = (ROOT / 'static' / 'css' / 'pp-system.css').read_text()
     dark = css[css.index(':root,[data-theme="dark"]{'):]

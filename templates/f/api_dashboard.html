@@ -39,7 +39,7 @@
 </section>
 <section class="sec" aria-labelledby="bi">
   {{ m.head('Billing', 'bi') }}
-  {% if subscriber.stripe_customer_id %}<p class="lede2">Card, invoices and cancelling are on Stripe's page.</p><div><button class="btn btn--primary" type="button" data-billing>Open billing at Stripe</button><p class="hint" role="status" data-msg></p></div>
+  {% if subscriber.stripe_customer_id %}<p class="lede2">Card, invoices and canceling are on Stripe's page.</p><div><button class="btn btn--primary" type="button" data-billing>Open billing at Stripe</button><p class="hint" role="status" data-msg></p></div>
   {% else %}<p class="lede2">This key belongs to a membership, so there is no separate bill for it. To change or cancel a membership, <a class="link" href="/contact">write to us</a>.</p>{% endif %}
 </section>
 {% else %}

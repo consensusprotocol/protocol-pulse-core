@@ -63,6 +63,11 @@
   out.overflow = document.documentElement.scrollWidth > innerWidth + 1 ? document.documentElement.scrollWidth - innerWidth : 0;
   if (out.overflow) { out.wide = []; document.querySelectorAll('body *').forEach((e) => { const r = e.getBoundingClientRect(); if (r.right > innerWidth + 1 && vis(e) && out.wide.length < 8 && getComputedStyle(e).position !== 'fixed') out.wide.push(name(e) + ' ' + Math.round(r.right)); }); }
   const paint = performance.getEntriesByName('first-contentful-paint')[0]; out.fcp = paint ? Math.round(paint.startTime) : null; out.lcp = window.__v ? window.__v.lcp : null; out.cls = window.__v ? +window.__v.cls.toFixed(3) : null; out.moved = window.__v ? window.__v.moved || [] : []; /* what a page jump moved, from and to: x, y, width, height */
+  /* who speaks to the computer says the words they see: the spoken name must hold them */
+  const words = (s) => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  out.label = [...document.querySelectorAll('a[href][aria-label],button[aria-label],summary[aria-label]')].filter((e) => vis(e)).map((e) => { let seen = ''; const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
+    while (w.nextNode()) { const p = w.currentNode.parentElement; if (!p.closest('.sr-only,[aria-hidden="true"],svg') && parseFloat(getComputedStyle(p).fontSize) > 1) seen += ' ' + w.currentNode.nodeValue; }
+    return words(e.getAttribute('aria-label')).includes(words(seen)) ? 0 : `${name(e)}: shows "${words(seen).slice(0, 40)}", is called "${e.getAttribute('aria-label').slice(0, 60)}"`; }).filter(Boolean).slice(0, 10);
   out.textChecked = checked; out.noAlt = [...document.images].filter((i) => !i.hasAttribute('alt')).length; out.noName = [...document.querySelectorAll('button,a[href],input:not([type=hidden])')].filter((e) => vis(e) && !e.closest('[aria-hidden="true"]') && !(e.getAttribute('aria-label') || e.textContent.trim() || e.title || e.labels?.length || e.getAttribute('aria-labelledby') || e.placeholder || e.querySelector('img[alt]:not([alt=""])'))).map(name).slice(0, 10);
   return out;
 }
