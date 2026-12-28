@@ -26,7 +26,7 @@ design on and off. 25 addresses:
 
 `/newsletter` is a page of its own with the design on, and leads to `/subscribe/ghl` with it off. The site has no feed of its articles
 today, so the old feed addresses lead to the news page. With the design on, three episodes of The Bitcoin Boomers that were never
-recorded (see `culture.md`) lead to `/bitcoin-boomers`.
+recorded lead to `/bitcoin-boomers`.
 
 **Where the list comes from.** No file of the site crawl named in the request exists on this computer. The list was made from the routes
 in this repository's history and in the application that this one replaced in March 2026, from the page-view log, and from web-rc9's own

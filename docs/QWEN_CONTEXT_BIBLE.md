@@ -465,6 +465,55 @@ Check: a process law: every time saver's DoD entry states the path it replaces, 
 ### L-c AMENDED (orchestrator addendum 2026-11-11 '22:00'): the acoustic proof that overrules a dissenting edge reading is measured on the FINAL file being approved, never on the prepared clip
 Check: run_fresh.stage_gates: a dissenting G3b reading (DEC-12f) or a G3c head / tail failure on an edge stands (HOLD / FAIL) unless G16's neighbour_clear passes and G17c, MEASURED ON THE FINAL FILE OF THAT FORMAT (sentence_law.edges_on_final: the bytes being approved, their constant gain removed, every frame of the edge word compared), passes for that edge; a proof from the prepared clip is never accepted (amended by the orchestrator addendum 2026-11-11 '22:00', GPT-cut F03). Test: test_release_auth / test_word_diff TestSpanMatches; sentence_law.edge_word_fidelity refuses an alignment that leaves a word frame uncompared (GPT-cut F07).
 
+## Website: patterns found while building web-rc10 (27 Dec 2026)
+
+Each line is a fault that really happened, and what now prevents it. Page notes: see `docs/integration/pages/README.md`. Page rules: `docs/integration/DESIGN_SYSTEM.md`.
+
+**Running and releasing the site**
+- **W-01** The site must run behind its gateway (`pp_ingress:make_gateway`, service `ppweb26`). A plain `waitress app:app` answers too, but without the containment.
+- **W-02** `import app` is not harmless: it opens the live database, makes paid probes and starts jobs that send email. Previews and tests run only in the sandbox (`tests/release/preview.sh`, `run_isolated.sh`).
+- **W-03** Production serves files that no commit knows. Before a release, compare the files as served, not HEAD. The release tool does this.
+- **W-04** Four files in `core/services/` are links to absolute production paths. An app started from a worktree outside the sandbox loads production code.
+- **W-05** In the release tool an empty group of files means "everything", and an unknown word such as `--help` runs a real command. Read the source before trying a release tool.
+- **W-06** A monitor that restarts a site after 5 seconds of silence can hit one that needs 28 seconds to start, or one that is only busy. Load tests on the production machine count.
+- **W-07** This account's file-watch slots (128) can be used up by other programs. A second systemd then fails in odd ways.
+- **W-08** Test variables (`PP_...`) set in the shell are inherited by services started from it. Start drills from a clean environment.
+- **W-09** Waitress accepts 100 connections. More than about 14 browser pages at a time look like faults of the site.
+
+**Data**
+- **W-10** "200 OK" without a value is not an answer. Refuse it in the reader, or it replaces the last good value.
+- **W-11** Two readers under one cache name give each other's data to the pages.
+- **W-12** Sample values, typed numbers, `Math.random()` and sine waves were shown as live data. A figure without a source and a time does not go on a page.
+- **W-13** A tile made of several readings must show the worst state, not the first.
+- **W-14** From 19:00 in New York it is tomorrow in UTC. Name days in New York time, or say UTC.
+- **W-15** The clock of a page left open, or restored by "back", is old. Judge age against the visitor's clock now, not against the page's.
+- **W-16** A page cached for 60 seconds hides changes of state from a test. Use a new address or wait.
+- **W-17** The article writer's template labels (`[HOOK]`, `[CLOSE]`) and unfilled gaps were published. Check the finished text, not the prompt.
+
+**Accounts and forms**
+- **W-18** Three checkouts for one plan, and only one named the plan and the account. Every checkout must send both.
+- **W-19** Forms without the cross-site token, or without `method` and `action`, failed silently for visitors who were not signed in. Submit each form once as a visitor.
+- **W-20** A sign-in that forgets where the visitor came from loses the purchase. Say on the page what to do next.
+- **W-21** When an app is replaced, its old addresses die silently. Keep a table of them with a test (`tests/release/design/moved.json`).
+
+**Pages**
+- **W-22** `{#` in a style sheet inside a template opens a Jinja comment: `@media(...){#id` gives a page that answers 500.
+- **W-23** Replacing a base template drops the blocks that other templates filled. List them first.
+- **W-24** Widths in `ch` change when the font arrives. Use `em`.
+- **W-25** A row that just fits breaks differently before and after the font. What arrives late needs a placeholder of its real length.
+- **W-26** Sizes that follow the width while the rows follow the height print text over text in low windows.
+- **W-27** A grid whose lines are its painted background leaves a colored block in a row that is not full.
+- **W-28** A pressed button that disappears, or gets `disabled`, throws the keyboard back to the top of the page. Maps can hold the Tab key.
+
+**Checking**
+- **W-29** Chrome marks layout shifts in the first half second as caused by the visitor. A check that skips them reports 0 and is wrong.
+- **W-30** A fake test clock replaces `performance`, and request routing in the browser switches the cache off. Both change what is measured.
+- **W-31** A checker that records but does not judge, a runner that reports success for a misspelled test name, and a test that cannot fail all look green. Plant a fault and see whether it is found.
+- **W-32** Three reviewers agreed and were wrong several times. Try each claim in code, test or browser before changing anything.
+- **W-33** Notes said "tested" where no test existed. Look before writing it.
+- **W-34** The repository's audit tool writes into production. `docs/integration/audit/run_audit.py` gives it a mirror folder.
+- **W-35** A warning about a readable credential was repeated for hours, though it had been replaced weeks before. Compare it with the current one first (by script, without showing it).
+
 ## Relay
 
 - relay.protocolpulse.io serves ultron_relay.py (gunicorn on :8201, systemd unit ultron-relay.service). Since 2026-12-02 its token lives only in /home/ultron/protocol_pulse/.env as RELAY_TOKEN; no token is in the code. Never write a token into a doc, a prompt or a log.

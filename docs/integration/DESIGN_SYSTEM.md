@@ -32,7 +32,15 @@ Page-only CSS goes in a `<style>` inside `{% block head %}`.
 - Sentence case. Small capitals labels only where a panel needs one. No glow, no gradient text, no endless animation.
 - Widths of text are in `em`, never in `ch`: a `ch` changes when the web font arrives, lines break anew and the page jumps.
 - What arrives later keeps its place from the start: the spam check, a list that is still loading, a line that gets its number from the live price. Nothing
-  that a reader looks at moves by itself. `shoot.py --scroll` reads the page to its end and finds such jumps.
+  that a reader looks at moves by itself. `shoot.py --scroll` reads the page to its end and finds such jumps. An empty place holds a text of
+  the real length with the class `sk` ("000,000", not a blank); `set()` in `pp-net.js` and each page's own script remove the class with the first value.
+- A row that is exactly as wide as its place breaks differently before and after the font arrives. Give it air, or a line of its own.
+- The network strip is one row (45 px) on every window above 900 px. What does not fit is left out in a fixed order: the time of the last
+  check first, below 1200 px the difficulty adjustment, below 980 px the hashrate.
+- The cells of a grid draw their own lines (`box-shadow`). A grid whose painted background shows through as lines leaves a colored block where
+  its last row is not full.
+- A style sheet inside a template must not contain `{#`, as in `@media(...){#id`: for Jinja that opens a comment, and the page fails. Write a
+  space or use another selector. A test looks for it.
 - Two columns side by side end at about the same height. What is much shorter goes below, over the full width.
 - A layout that fills the window (`/wall`) takes its sizes from the smaller of width and height, and is checked in low windows (1366 x 650).
 - One `h1`. Do not skip heading levels. Tap targets are at least 44px on phones. Body text at least 16px on phones, nothing under 11px.
@@ -70,13 +78,17 @@ Page-only CSS goes in a `<style>` inside `{% block head %}`.
     dot that says "Not available right now." `shoot.py` reports the others as `hollow`. This shows on the first visit after a start.
 15. A callback given to `PP.on` or `PP.tick` returns `PP.GONE` when its element has left the page, and is then forgotten.
 16. A control offers only what the data can fill: no button for a year while one month is there.
+17. The server writes the state and time of a reading in the same words as the script: `m.read(at, max)` for the text, `m.panel(at, max)` for the
+    panel (`i.phead`, `i.panel`, `i.chip` on the intelligence pages). The script then finds what it would write, and nothing moves. A panel
+    without a reading gets `data-none` and says "not available" before any script has run.
 
 ## Charts
 
 `<figure data-chart="ID">` with a `.ch__plot`, and `<script type="application/json" id="ID">` with its points and options; the comment
 at the top of `pp-chart.js` lists both. `PP.charts()` draws all of them again after new data. `[data-ranges="ID"]` holds the range
 buttons, `[data-stats="ID"]` the figures for the chosen range. Each chart has a name, a table or
-text with the same facts, a tooltip by mouse, finger and arrow keys, and at most three series, each labelled at its end.
+text with the same facts, a tooltip by mouse, finger and arrow keys, and at most three series, each labelled at its end. Labels on the time axis
+keep their distance: at 320 px some are left out. A chart shows no day that has not begun in New York.
 
 ## The keyboard's place
 
@@ -89,6 +101,9 @@ A control that is pressed must never leave the keyboard on nothing: a screen rea
   network strip: up to 900 px the whole strip is their button.
 - A page that reads itself again leaves the part alone in which the keyboard is.
 - Long lists show 40 entries and a "Show all" button. A map marker that the list beside it also names is no tab stop of its own.
+- The spoken name of a control begins with the words it shows: "All, whole history", not "Show the whole history". People who speak to their
+  device say what they see. A test reads the names on every page.
+- Tab leaves a map after its last button. A map must not hold the key.
 - `keys_qa.py` presses every button on a page by key and finds what breaks these rules, and buttons that do nothing.
 
 ## Large text
@@ -127,11 +142,13 @@ python3 tests/release/qa/shoot.py $S/out --base http://127.0.0.1:PORT --paths /a
 ```
 
 `shoot_selftest.py` plants one fault after another and checks that the tool notices each.
+Jumps are counted from the first moment: Chrome marks those of the first half second as caused by the visitor, and a check that
+believes this misses the early ones.
 It fails a page for errors, contrast, small targets, sideways scrolling, text over text, text that leaves its frame or is cut in half, an
 empty tile that says LIVE, colours of the old look, and a page that jumps while it fills (`moved` in `results.json` says what moved).
 `--storage` takes a signed-in state made by `tests/release/qa/session.py`; `--expect 404` is for pages that should answer with an error.
 The other checkers beside it: `aging_qa.py` (a page left open), `offline_qa.py` (every source down), `state_qa.py` (the state engine),
 `keys_qa.py` (every button by key), `routes_qa.py` (every address the application knows, for three kinds of visitor), `charts_qa.py`,
-`seo_qa.py`, `links_qa.py`, `home_qa.py` (the 46 homepage criteria). `--plant` on `aging_qa.py`, `state_qa.py` and `keys_qa.py` puts faults
+`seo_qa.py`, `links_qa.py`, `home_qa.py` (the 47 homepage criteria). `--plant` on `aging_qa.py`, `state_qa.py` and `keys_qa.py` puts faults
 in, and each must be noticed. Preview servers accept 100 connections, as production does: keep to about 14 browser pages at a time on one.
 A page is done when there are no hard findings in both themes at 390, 768 and 1440 px **and** you have looked at the pictures.

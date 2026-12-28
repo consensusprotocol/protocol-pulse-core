@@ -48,7 +48,7 @@ Status legend: **WORKS** = live and correct · **BROKEN** = visibly fails · **F
 | Pulse Check | `index.html:517-553` | `/static/data/pulse_check.json` (video_id null) → dead playlist | BROKEN (C6). No date, duration or episode title (caption is the generic title). |
 | Intelligence Tools grid (8 cards) | `index.html:555-620` | static | WORKS; 3 links are redirects (`/nostr-signal`→`/nostr`, `/network-health`→`/live`, `/intelligence`→`/terminal`) |
 | Commander CTA "$29/mo" | `index.html:628-669` | static | WORKS |
-| Newsletter | `index.html:671-686,1193-1216` | `POST /api/newsletter/subscribe` | Turnstile **sitekey is empty** in production (`data-sitekey=""`) → page error on every load. Server-side `verify_turnstile` **passes when the token is empty** (`core/routes_helpers.py:35-37`), so the captcha offers no protection. Error path writes to `#smsMsg`, which does not exist (`:1213`): failures are silent. |
+| Newsletter | `index.html:671-686,1193-1216` | `POST /api/newsletter/subscribe` | Turnstile **sitekey is empty** in production (`data-sitekey=""`) → page error on every load. A finding about the server side went to the owner (detail withheld: this repository is public). Error path writes to `#smsMsg`, which does not exist (`:1213`): failures are silent. |
 | Pre-footer links | `index.html:689-708` | static | `/newsletter` → **404** (`:697,:704`) |
 | Footer + mobile banner | `base.html:364-443,695-703` | static | Feed links `/feed`, `/feed/rss`, `/feed/atom`, `/feed/json` → **404** (`base.html:94-96,437`). Mobile banner "1,300+ briefs" hardcoded (`:699`). Halving clock uses a hardcoded date 2028-04-15 (`:589`) while the strip computes 504 days from block height. Malformed HTML: orphan `</a>` at `base.html:293-295` and `:700-702`. Empty `<li>` at `:397-399,:407,:410`. |
 | Orb + "live intelligence feed" | `index.html:1240-1353` | `sovereign_orb.js` (21 KB) loaded; canvas `#sovereign-orb-canvas` and `#live-feed-inner` **do not exist** | DEAD. `bootOrb` polls 40× at 250 ms for a canvas that is never there. The dead feed contains a `Math.random()` "heartbeat" that invents hashrate, mempool and flow ticks (`:1337-1351`) and uses **banned colours** `#8b5cf6`, `#a855f7` (purple) and `#06b6d4` (cyan) (`:1313-1318,1342-1343`). Must not be resurrected. |
@@ -213,9 +213,7 @@ Screenshots (viewport + full page, all 5 viewports, plus the throttled mobile ru
 
 ## 10. Noticed in passing (outside homepage scope; flagged, not touched)
 
-- `CONSTITUTION.md:71` contains the relay token in plain text in a tracked file. Recommend rotating it and moving it to the environment. (Value not reproduced here.)
-- `core/app.py:46` and `core/routes_helpers.py:197` carry hardcoded fallback secrets for `SESSION_SECRET` and `JWT_SECRET_KEY`. They are safe only if production always sets the env vars. Not checked, because checking would require reading `.env`.
-- `verify_turnstile` passes on an empty token (`core/routes_helpers.py:35-37`): every form "protected" by Turnstile accepts bots that omit the field.
+- Three security findings went to the owner directly (detail withheld: this repository is public).
 - `/api/intelligence/signal` returns 402 "Lightning temporarily unavailable" to the homepage's own polling every 60 s.
 
 ---

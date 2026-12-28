@@ -16,7 +16,7 @@ from pathlib import Path
 from playwright.async_api import async_playwright
 
 HOUR = 3600
-HIDE = '.is-unavailable .val{display:none!important}'
+HIDE = ':is(.is-unavailable,[data-none]) .val{display:none!important}'
 STALE = {'price': HOUR / 6, 'price24': 3 * HOUR, 'blocks': HOUR / 12, 'fees': HOUR / 12, 'diff': HOUR / 2, 'hash': 3 * HOUR, 'mempool': HOUR / 12}
 # left out by the watcher: headings, and [data-stats], where every figure has its dates beside it
 # FINE: numbers a script writes that do not come from an outside source: the clock, a date, our own records, what a visitor typed

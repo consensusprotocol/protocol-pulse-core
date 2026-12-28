@@ -137,7 +137,7 @@ Baseline: 2026-11-24 15:03:29 EST · Final: 2026-11-25 11:54:06 EST
 | Step | Result | Commit |
 |---|---|---|
 | **0. tmux cleanup diff** (time-critical) | `OPS_TMUX_CLEANUP_DIFF.md` and `ops/tmux_cleanup_keep_authorized.patch`: a one-line `KEEP_SESSIONS` addition (`^homepage_reforge$`, `^homepage_preview$`, `^book_terminal`).<br>Dry run at 17:25 ET: unpatched, `homepage_reforge` and `homepage_preview` WOULD_KILL; patched, both kept, and no other decision changes.<br>`bash -n` and `git apply --check` OK. **Not applied to production**: the operator applies it after owner sign-off. | `18d3ce1c1` |
-| **Brief amendments** | `08` changelog: A1–A6 applied (no public gate chips; Latest Reporting eligibility; complete claim inventory and a hash over all displayed text; LATEST only ≤ 36 h; composition, budget and zero inference kept); B1–B6 accepted.<br>`SECURITY_FLAG_TURNSTILE.md` remediation amended (double opt-in withholds enrolment and marketing; separate confirmation rate limits; a coordinated fail-closed rollout with rollback).<br>`EVIDENCE_RETENTION.md` proposal written. | `043450001` |
+| **Brief amendments** | `08` changelog: A1–A6 applied (no public gate chips; Latest Reporting eligibility; complete claim inventory and a hash over all displayed text; LATEST only ≤ 36 h; composition, budget and zero inference kept); B1–B6 accepted.<br>`SECURITY_FLAG_TURNSTILE.md` remediation amended.<br>`EVIDENCE_RETENTION.md` proposal written. | `043450001` |
 | **Prototype D build** | `prototypes/D/index.html`, built from `_src/D.html` with forked `core_d.*` and `icons_d.svg`; A/B/C byte-identical. Eligibility screen in `prototypes/_data/eligibility.json`. | `a6edaca3d` (WIP before QA) and the QA commit |
 
 **D QA** (`09_D_QA.md`, generated 2026-11-24 18:10 EST): **21 of 21** acceptance criteria and D-checks pass.
@@ -200,7 +200,7 @@ Baseline: 2026-11-24 15:03:29 EST · Final: 2026-11-24 18:10:13 EST
   - dead links (`/newsletter`, `/feed*`, `/developers`);
   - category filters always empty;
   - the nav logo PNG is untracked in git;
-  - `verify_turnstile` passes on an empty token.
+  - one finding about the form check, reported to the owner.
 
 ## What was built
 
@@ -243,7 +243,7 @@ Baseline: 2026-11-24 15:03:29 EST · Final: 2026-11-24 18:10:13 EST
 - the Pulse Check approval landscape (`07` §2–3);
 - the article verification fields (`08` §6.1);
 - production's dependency bytes (`08` §8);
-- the Turnstile fail-open (`SECURITY_FLAG_TURNSTILE.md`).
+- the Turnstile finding (`SECURITY_FLAG_TURNSTILE.md`).
 
 ## Preview
 
@@ -299,9 +299,7 @@ The commit that adds this report, `08`, `SECURITY_FLAG_TURNSTILE.md` and the res
 
 | Item | Severity | Where | Status |
 |---|---|---|---|
-| **Turnstile CAPTCHA fails open.** The shared check passes an empty token, a missing secret or any exception. It guards `POST /login` and `POST /api/newsletter/subscribe`, which sends a welcome email to any address it is given. | **P0, pending independent verification** | `SECURITY_FLAG_TURNSTILE.md` (evidence by file:line, attack surface, a verification procedure that never touches production, fix direction) | flagged; no security code changed; no production submissions |
-| pp_publisher's Telegram approval gate accepts any member of the chat when `TELEGRAM_OWNER_ID` is unset, and never checks the nonce in the reply | to be rated by the owner | `07_PULSE_CHECK_CONTRACT.md` §2, row 9 | flagged; whether the owner id is configured is unverified (the env file was not opened) |
-| A relay token in plaintext in `CONSTITUTION.md:71` (rotate?), and JWT/SESSION fallback secrets | to be rated by the owner | `01_AUDIT.md` §10 | flagged in the first session; not copied anywhere |
+| Three findings: the form check (`SECURITY_FLAG_TURNSTILE.md`), an approval step, and a credential | with the owner | reported to the owner directly (detail withheld: this repository is public) | flagged; no security code changed |
 
 ## Approvals awaited
 

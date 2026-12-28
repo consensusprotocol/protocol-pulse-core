@@ -517,7 +517,7 @@ Scale: about one session (an estimate).
 | I5 | Network data at integration: a same-origin server cache (no third-party calls from readers' browsers), or the browser calling mempool.space directly? |
 | I6 | Recording the source's publication time at ingest (`published_at` is NULL on every published row today) |
 | I7 | The site-wide component inventory (`05` §2) is not complete; finish it before porting D's CSS |
-| I8 | The Turnstile fail-open (`SECURITY_FLAG_TURNSTILE.md`, P0 pending verification) must be resolved before D's newsletter form posts anywhere |
+| I8 | The Turnstile finding (`SECURITY_FLAG_TURNSTILE.md`) must be resolved before D's newsletter form posts anywhere |
 
 ## 12. What this specification does not judge
 

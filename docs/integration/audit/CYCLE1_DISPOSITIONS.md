@@ -68,7 +68,7 @@ Found while checking, named by no reviewer: `/charts` and `/intelligence/backtes
 | Odd search words break the page | **True for one of 18 tried**: a NUL character gave a server error | **Fixed**, 15 tests |
 | `/logistics` answers 500; `a.title` unescaped in a label | False: 200 in tests; Jinja escapes it | Rejected |
 | A cover fails when the image library is missing | True in principle | **Fixed**: the original picture is sent |
-| `/api/schiff/statements`, `/yield`, `/extension/download` behave differently | True and wanted: an endless empty list, an empty shell and a missing file before; see `pages/tools.md` | Kept |
+| `/api/schiff/statements`, `/yield`, `/extension/download` behave differently | True and wanted: an endless empty list, an empty shell and a missing file before; see the page note `tools.md` | Kept |
 
 ## Package `members` (Gemini 64, GPT-4o 82)
 

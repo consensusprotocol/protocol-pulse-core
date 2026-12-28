@@ -1,6 +1,7 @@
 # 16. Reconciliation: web-rc8, web-rc9, web-rc9-r1 and Sprint 48 with the F500 integration
 
 Website integration owner (Claude), 27 Dec 2026. Answers the owner directive of 12:39 ET. Everything outside this branch was read only.
+Written at 12:57 ET. Section 4, points 5 and 7, and section 5 were brought up to date at the end of the same day.
 
 This repository is public, so this page does not list open exposures. Those are in the rc9 manifest on Ultron.
 
@@ -10,7 +11,7 @@ This repository is public, so this page does not list open exposures. Those are 
 2. **rc9 is held by operational gates, not by website defects.** GPT 2 cleared the application on 22 Dec. The newest operations package (revision 3) was sent to GPT 2 on 26 Dec in record 0067. No reply is on file.
 3. **This branch broke two founder decisions that rc9 enforces:** it shows Amazon sales ranks, and it hard-codes an old referral tag. Production does both today, on all 15 books it lists. rc9's versions replace both.
 4. **The new design goes behind one new switch, off by default.** With it off, the site is rc9. Turning it off is the first recovery step, as rc9's runbook already requires.
-5. **Three things need the owner now:** the relay token, the public repository, and the Hub check. See section 5.
+5. **Two things need the owner:** the public repository and the Hub check. See section 5.
 
 ## 1. What exists
 
@@ -31,7 +32,7 @@ None of these releases is in git. They are file trees and bundles on Ultron, so 
 The two commits give the same numbers because none of rc9's target files differ between them. Production also serves 28 files of uncommitted work (5 changed, 23 new), now in this branch as `238c84ab3`.
 
 **What rc9 contains**
-- **Security.** Request-forgery protection for signed-in users, real visitor addresses for rate limits, CAPTCHA that refuses when it cannot verify, stricter API and payment tokens, admin checks, debug and test routes removed, and no paid AI calls at startup.
+- **Security.** Stricter forms, sign-in, tokens and admin checks, and no paid AI calls at startup. The list is in web-rc9's manifest on Ultron.
 - **Published articles only,** on every public page, search and API.
 - **Flags.** Articles, Media, Home Library and Commander redesigns each have a switch, all off by default.
 - **Route aliases.** `/media-hub` and `/signal-terminal` run the same code as `/media` and `/terminal`. The integration adds permanent redirects for old addresses by the same means (`pages/old-addresses.md`).
@@ -78,7 +79,7 @@ One more Book Terminal change is held: a rewrite of `scripts/refresh_book_metric
 
 **Does the new design settle rc9's documented legacy debt?**
 - **Signal Terminal and Media labels in light mode: not by itself.** They are fixed when those two pages are rebuilt, and only with the design switch on. The old pages keep the fault.
-- **Duplicate `/terminal` route** (`core/routes_pages.py:3321`): unrelated to the design. The second one can never run. It will be removed in the new release and listed as a change.
+- **Duplicate `/terminal` route** (`core/routes_pages.py:3321`): unrelated to the design. The second one can never run. It stays, because the sign-in code builds links from its name.
 
 **A constraint on the new base template.** On the rc9 base, 156 templates extend `base.html`, and 37 of them are admin pages. Replacing the file would restyle the admin area, which must stay untouched.
 
@@ -90,9 +91,11 @@ The combined release is **web-rc10: exact web-rc9 plus the design**.
 2. **Design behind `PP_FEATURE_DESIGN_F`.** New templates live in `templates/f/`. The old templates stay as they are, so "off" gives rc9's pages. Admin keeps the old base in both states.
 3. **One switch, not four.** With the design on, the Articles, Media and Home Library switches have no effect. The new pages reuse their reviewed rules: published articles only, the approved video, and books from the registry. Commander, referral tags and Library Pulse stay off.
 4. **Security files are not edited for the design.** Where a shared file has to change (`app.py`, `features.py`, `routes_pages.py`), the change is small and listed in the release record.
-5. **Recovery.** First, switch the design off. For a fault with everything off, `web-rc10-r1` restores the same six pages as r1. Going back to the original code stays forbidden.
+5. **Recovery.** First, switch the design off. For a fault with everything off, `web-rc10-r1` restores the same six pages as r1. A third bundle turns exact web-rc9 into web-rc10 and back, in case rc9 goes live first.
+   Going back to the original code stays forbidden.
 6. **Tests.** rc9's 359 stay green with the design off. New tests cover the design, the switch in both states, and admin.
-7. **Operations package.** Revision 3 names rc9's digests, its 65 files and its 11 flags in code. The combined release needs a re-pinned copy with the 12th flag, rehearsed and accepted again. Revision 3 itself is not edited.
+7. **Operations package.** Revision 3 names rc9's digests, its 65 files and its 11 flags in code. The combined release needs a re-pinned copy with the 12th flag, rehearsed and accepted again. Revision 3 itself is not edited. The copy exists: `scripts/release/repin_ops.py` makes it from revision 3 by named
+   edits. It still has to be accepted.
 
 **Two places where this differs from the 12:30 brief**
 - **Files.** The brief replaced `base.html` and `index.html` directly. That would remove the flag-off recovery and restyle admin.
@@ -102,28 +105,29 @@ The combined release is **web-rc10: exact web-rc9 plus the design**.
 
 ## 5. Release readiness
 
-| Step | State |
+| Step | State on 27 Dec, evening |
 |---|---|
 | Reconcile with rc9 | Done |
-| rc9 suite on the combined tree | 359 of 359 passed |
-| Build the design on the rc9 base | Next |
-| Visual, accessibility and performance checks | After the build |
-| Cross-LLM audit, two cycles | After the checks |
-| Freeze web-rc10 and its recovery, run the drills | After the audit |
-| Re-pinned operations package and runbook | After the freeze |
-| Independent acceptance, Hub check, authorization | Gates in section 2 |
+| rc9 suite on the combined tree | 359 of 359, design off |
+| Build the design on the rc9 base | Done, last product commit `689054e2b` |
+| Visual, accessibility and performance checks | Done, `15_SITE_QA.md` |
+| Cross-LLM audit, two cycles and a last look | Done, `audit/FINAL_CONSENSUS.md` |
+| Freeze web-rc10 and its recovery, run the drills | Done, `CUTOVER_RUNBOOK.md` sections 1 and 9 |
+| Re-pinned operations package and runbook | Made and drilled, `ops/PACKAGE.md` in the release folder |
+| Independent acceptance, Hub check, authorization | Open: gates in section 2 |
 
 **Genuine blockers**
 
 | Blocker | Who | Stops |
 |---|---|---|
-| The GitHub repository is public. This branch would publish security fixes that are not live yet. | PBX: make it private, or approve the push | The push at the end of Phase 4 |
+| The GitHub repository is public. This branch publishes security fixes that are not live yet. | Decided: the operator ordered the push at 23:05 ET | Nothing any more |
 | Hub check, operator environment and signing key | PBX and GPT 2 | Any production release |
 | Acceptance of the operations package, including alert ownership | GPT 2 and PBX | Any production release |
 
-None of them stops the build, the checks or the audit.
+None of them stopped the build, the checks or the audit.
 
-**Urgent, and separate from this release:** the relay token is readable in the public repository, on 36 of its 111 branches. It should be replaced. It was not used or tested here.
+**Corrected:** the first version of this page asked for a new relay token, because one stands in old public documents. That token was replaced on
+2 Dec. The relay has not accepted it since 3 Dec (its settings and its own log, read on 27 Dec).
 
 ## How this was checked
 

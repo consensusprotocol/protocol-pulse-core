@@ -1,4 +1,4 @@
-# Final consensus of the code review (two cycles)
+# Final consensus of the code review (two cycles, and a last look at the final commit)
 
 Reviewed: the real code of the new design on top of web-rc9, in nine packages. Reviewers: Gemini 2.5 Pro, GPT-4o and Grok.
 Result: **every finding that proved true is fixed or listed here with the reason why it stays.** One group of findings concerns
@@ -24,8 +24,8 @@ one was not "fixed" even if all three made it. `CYCLE1_DISPOSITIONS.md` has the 
 | `pages2` (page templates, second half) | 82 / 82 | 89 / 81 / 87 | conditions / no / conditions |
 | `release` (build, drill, rehearsal, error pages) | 76 / 79 | 84 / 78 / 80 | conditions / no / conditions |
 
-The models read commits `29f821c78` and `0ab6a2d1d`. They have not seen what was changed after their last reply; that is covered by our
-own tests only (606 then, 609 now).
+In the two cycles the models read commits `29f821c78` and `0ab6a2d1d`. What changed after that was read once more by two of them, up to
+the final commit. See "The last look" below.
 
 ## Conditions the reviewers set, and what became of them
 
@@ -33,7 +33,7 @@ own tests only (606 then, 609 now).
 |---|---|---|---|
 | Homepage must survive an article without a date | all three | True in principle, no such row today | **Fixed** |
 | Mood page: division by zero with unknown words | Gemini | True | **Fixed**, test added |
-| Three ways to pay for Commander, only one of which names plan and account | Gemini | True, and more than a detail: see `pages/plans.md` | **Fixed**: one way |
+| Three ways to pay for Commander, only one of which names plan and account | Gemini | True, and more than a detail: see the page note `plans.md` | **Fixed**: one way |
 | Empty amounts in a campaign filing (FEC) | Gemini | True | **Fixed** |
 | Error pages while the database is down | all three | True for signed-in members | **Fixed**, test added |
 | Unsubscribe page and sponsor's page: address must not travel | Gemini, GPT-4o | True | **Fixed**, tests added |
@@ -64,6 +64,35 @@ own tests only (606 then, 609 now).
 | Filter for the HTML of stored articles | all three | All 4,305 public articles hold eleven plain tags | Offered to the owner as extra protection |
 | Size of the blockchain, date of the privacy text, thanks after a donation | one or two each | Source and date are on the page; legal text belongs to the owner; the thanks claim no payment | Kept |
 
+## The last look: everything changed after cycle 2
+
+Gemini and GPT-4o read every later change to the program, the pages, the scripts and the styles, together with the files most affected.
+Grok did not take part, because its day limit was used up.
+
+| Package | Changes read | Gemini | GPT-4o |
+|---|---|---|---|
+| `late1` (Python and scripts) | `29f821c78` to `385a01c32` | 77 | 82 |
+| `late2` (pages and styles) | `29f821c78` to `385a01c32` | 76 | 90 |
+| `late3` (all four) | `385a01c32` to `689054e2b`, the released code | 76 | 89 |
+
+**`late1` and `late2`.** One claim was right: the button "All" on `/charts` had a spoken name that did not begin with the word it shows. We
+found the same fault on `/terminal` and in five links on `/events`, fixed all of them, and a test now reads the spoken names on every page.
+The other claims were checked and did not hold.
+
+**`late3`.** No fault to repair. GPT-4o named none that it called serious. Gemini named these:
+
+| Claim | Checked | Result |
+|---|---|---|
+| `/panopticon` answers 500 when a reading has no time | Code | False: a reading gets its time where it is stored, so none exists without one |
+| A second network strip on `/live` keeps its placeholder numbers | Browser | False: the page has one, and it is filled |
+| Three placeholders on `/terminal` are never replaced | Browser, code | False: `pp-terminal.js`, which was not in the package, fills them. Four seconds after loading, 18 pages hold no placeholder |
+| `/sentiment` can hide a good value because the chart is missing | Code | False: value and chart come from the same reading |
+| The price in the embedded chart can stay hidden for good | Code | False: the script judges that box like every other panel |
+| The time of the last check leaves the strip on narrow desktop windows | Measured | True, and meant so: number and state of each reading come first. Known and deferred, see `15_SITE_QA.md` |
+| Without scripts, the word LIVE is not shown | Code | True, and meant so: without scripts nothing can judge whether a reading is still fresh. The time of the reading is shown |
+| A screen reader can meet placeholder text before the numbers arrive | Code | True, for about a second. Known and deferred |
+| `read()` fails on a text or an empty limit | All call sites | No page passes one |
+
 ## What the reviewers missed and we found
 
 A cache name shared by two pages, buttons that lose the keyboard's place, maps that the Tab key could not leave, text at double size printed over other text, year labels that
@@ -80,7 +109,7 @@ of `CYCLE1_DISPOSITIONS.md`.
 - The audit tool also writes a summary with a fourth model that sees only the replies, not the code. It was used as a cross-check. It
   repeats false findings ("Gemini is correct" about the book categories). Its step that picks a winning design was left out: there is
   one design.
-- Tokens: Gemini 0.92 million in and 0.55 million out, GPT-4o 0.81 million in and 0.02 million out.
+- Tokens, all three rounds: Gemini 1.15 million in and 0.69 million out, GPT-4o 1.01 million in and 0.02 million out.
 
 ## Raw replies
 

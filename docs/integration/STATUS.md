@@ -1,4 +1,4 @@
-PHASE 2 | DESIGN BUILD, three of five page groups reviewed and committed, two in work; audit wrapper tested | 2026-12-27 15:53 ET
+PHASE 4 | CLOSED: release web-rc10 built, tested and packed; not live; cutover is a separate approval | 2026-12-27 23:47 ET
 
 # Website integration status (F500, owner authorization 2026-12-27 12:30 ET)
 
@@ -6,13 +6,13 @@ Scope of this session: Phases 0-4. No cutover (Phase 5) and no close-out (Phase 
 
 ## Facts that differ from the brief (verified 2026-12-27, read-only)
 
-1. **How :5000 runs.** systemd user unit `ppweb26.service`: `waitress --host=127.0.0.1 --port=5000 --threads=4 --channel-timeout=300 --call pp_ingress:make_gateway`, cwd `~/protocol_pulse/core`, `PYTHONPATH=~/pp_infra_guard_20261217`. The guard (`*/5` cron) restarts it with `XDG_RUNTIME_DIR=/run/user/1000 systemctl --user restart ppweb26.service`. The `nohup python3 -m waitress ... app:app` launch in the brief would remove the gateway that blocks 21 exposed endpoints. The cutover must restart the unit.
+1. **How :5000 runs.** systemd user unit `ppweb26.service`: `waitress --host=127.0.0.1 --port=5000 --threads=4 --channel-timeout=300 --call pp_ingress:make_gateway`, cwd `~/protocol_pulse/core`, `PYTHONPATH=~/pp_infra_guard_20261217`. The guard (`*/5` cron) restarts it with `XDG_RUNTIME_DIR=/run/user/1000 systemctl --user restart ppweb26.service`. The `nohup python3 -m waitress ... app:app` launch in the brief would remove the protective gateway in front of the app. The cutover must restart the unit.
 2. **Live code that is in no commit is larger than the four files named.** Besides the diff there are 23 untracked live code files (`core/pp26_news.py`, `core/pp26_schema.json`, `core/pp26.enabled`, `core/routes_books.py`, `core/books_registry.py`, `templates/pp26.html`, `templates/news26.html`, `templates/books/library.html`, `templates/admin/editorial.html`, `static/pp26/**`). The diff does not work without them. Hashes: `live_untracked_20261227/SHA256SUMS`.
 3. **Cutover collision.** Four of those untracked files are tracked on `book-terminal` (`core/books_registry.py` and `data/books/registry.json` identical; `core/routes_books.py` and `templates/books/library.html` differ), so a plain `git merge` in production will refuse until they are moved aside.
 4. **Live homepage is `pp26` (`news26.html`), not `index.html`:** `index()` returns it whenever `core/pp26.enabled` exists.
 5. **`import app` is not inert:** live DB by default with ALTER TABLE, billable Grok/Gemini probes, Sentinel (Telegram, TTS), schedulers that email real users. Every import and preview in this session goes through a wrapper that prevents all of it.
 6. **A second release line exists:** `web-rc9` (`~/pp_phase0_20261217/web1`, HOLD, 65 target files, contains the Phase 0 security fixes). By owner directive (12:39 ET) it is now the base of this work. See `16_RECONCILIATION.md`.
-7. **The GitHub repository is public** (`isPrivate: false`, checked 2026-12-27). Nothing is pushed until the owner decides.
+7. **The GitHub repository is public** (`isPrivate: false`, checked 2026-12-27). The push waited for a decision; the operator ordered it at 23:05 ET.
 8. **Four files in `core/services/` are symlinks to absolute production paths**, so an app started from this worktree would load production code. It runs only inside the sandbox.
 
 ## Phase log
@@ -29,7 +29,14 @@ Scope of this session: Phases 0-4. No cutover (Phase 5) and no close-out (Phase 
 - 2026-12-27 15:05 ET Homepage: the 44 criteria on the real page, 46 of 46 checks, 60 loads; the checker finds 25 of 25 planted faults (`8d6837350`). Checkers for sources that are down, charts, links, keyboard and slow phones (`c4ae520e0` to `08977f718`).
 - 2026-12-27 15:22 ET Market group, 11 pages (`022eb824d`). 15:28 ET a page left open drops each number once its reading has expired (`d85575ad9`). 15:34 ET plans, sponsors, partners, API and member pages, 21 pages (`1320bc636`). 15:49 ET culture group, 14 pages (`d2f800b36`).
 - 2026-12-27 15:53 ET Audit wrapper (`docs/integration/audit/`) runs the repository tool against a mirror folder, so nothing is written into production. Gemini, GPT-4o and Claude answered a one-word test; the Grok key is active. Grok reviews wait for 19:00 ET, when the gateway's day limit of $1.00 starts again: production has used today's.
-- Page notes with every removed claim and its exact old text: `docs/integration/pages/`.
+- 2026-12-27 16:05 ET Intelligence group (`72d1bd222`). 16:36 ET fixes of audit cycle 1 on three packages (`ab37aad73`). 16:44 ET release scripts (`49afb45fd`). 16:59 ET maps, donations and safety tools: every public page rebuilt (`67178880f`).
+- 2026-12-27 17:30 ET Old addresses lead on, after the operator's note of 17:08 ET (`e598b39da`). 18:35 ET rest of cycle 1 fixed (`29f821c78`, the commit that cycle 2 read).
+- 2026-12-27 19:11 ET to 19:50 ET Audit cycle 2 fixed (`0ab6a2d1d` to `a304974dd`). 21:19 ET release commands and their drills (`4bc537828`). Everything changed after cycle 2 was read once more: `audit/FINAL_CONSENSUS.md`.
+- 2026-12-27 23:05 ET Operator: close Phase 4. 23:06 ET last product commit `689054e2b`.
+- 2026-12-27 23:08 ET Full regression on `689054e2b`: design off 990 of 990 (web-rc9's 359 and 631 of the design); design on 974, the other 16 look for the old pages. Drills 103 of 103, rehearsal 28 of 28, 258 of 258 files in production as expected.
+- 2026-12-27 23:15 ET Homepage 47 of 47 criteria; 91 pages, 910 loads, 0 findings (`15_SITE_QA.md`).
+- 2026-12-27 23:37 ET Release commands: 182 of 182 tests, interruption drills 380 of 380 and 32 of 32. Package sealed 23:39 ET (`297dde68…`).
+- Page notes: `docs/integration/pages/README.md` says where they are.
 
 ## Advisory chain (REPORTING_PROTOCOL_V1)
 

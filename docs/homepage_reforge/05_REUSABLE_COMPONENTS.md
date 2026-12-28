@@ -42,7 +42,7 @@ This is a document of interfaces, not a multi-tenant platform.
 | Pulse Check embed | `index.html:517-553` | placeholder JSON + dead playlist | REPLACE | GEN (show-specific) | Replaced by the gated card fed by the `07` contract, with a click-to-load facade. |
 | Intelligence Tools grid | `index.html:555-620` | static | REPLACE | mixed | A sitemap in card form; 3 links redirect. |
 | Commander CTA | `index.html:628-669` | static | FUNCTIONAL-REUSE | GEN | Kept out of the prototypes' scope; the business decision is the owner's. |
-| Newsletter form | `index.html:671-686,1193-1216` | POST `/api/newsletter/subscribe` | REUSE-WITH-FIXES | GEN | Empty Turnstile sitekey (page error); server fails open on an empty token; error target `#smsMsg` is missing. |
+| Newsletter form | `index.html:671-686,1193-1216` | POST `/api/newsletter/subscribe` | REUSE-WITH-FIXES | GEN | Empty Turnstile sitekey (page error); error target `#smsMsg` is missing. |
 | Pre-footer links | `index.html:689-708` | static | REUSE-WITH-FIXES | GEN | `/newsletter` → 404. |
 | `sovereign_orb.js` + `bootOrb` + live feed with `Math.random` heartbeat | `index.html:1240-1353` | canvas and feed elements absent | DEAD | BTC | Never resurrect: the feed invents ticks and uses banned purple/cyan (`check_brand.py` flags `index.html:1313-1343`). |
 | `ppLoadVideo`, `smsSub` | `index.html:1017-1025,1218-1237` | elements absent | DEAD | GEN | Remove. |

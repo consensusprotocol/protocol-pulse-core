@@ -44,7 +44,7 @@
 - **No push without approval.** Commits are local, with explicit paths (no `git add -A`). This overrides, for this workstream only, the repo-wide "add + commit + push" rule in `CLAUDE.md` / `CONSTITUTION.md` §11.14 and the session hook, as the workstream brief instructs explicitly. The commit list is in `REPORT.md`.
 - **No production deployment, no new features, no shared-file edits.**
 - **tmux:** only `homepage_preview` is created; no other session is attached to, sent keys, or killed.
-- **Secrets:** no `.env` reads; `CONSTITUTION.md:71`'s plaintext token is flagged, not copied (`01_AUDIT.md` §10).
+- **Secrets:** no `.env` reads. One finding was flagged to the owner, and nothing was copied.
 
 ## 5. How this lands later (after the owner selects a direction)
 
