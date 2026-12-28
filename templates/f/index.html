@@ -50,7 +50,7 @@
 <div class="two">
   <section aria-labelledby="more-h">
     {{ m.head('More reporting', 'more-h', '/articles', 'All reporting') }}
-    <div class="rows text">
+    <div class="rows text river">
       {% for a in river %}{{ m.row_text(a) }}{% endfor %}
       {% if held %}<details class="hold"><summary>Show {{ held|length }} report{{ 's' if held|length > 1 }} with serious claims we have not yet checked</summary>{% for a in held %}{{ m.row_text(a) }}{% endfor %}</details>{% endif %}
       {% if not river and not held %}<p class="note">Nothing further to show. <a href="/articles">All reporting</a>.</p>{% endif %}

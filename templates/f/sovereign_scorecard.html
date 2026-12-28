@@ -71,7 +71,7 @@
 .todo{margin-top:16px;border-top:1px solid var(--line)}
 .todo li{padding:16px 0;border-bottom:1px solid var(--line)}
 .todo h3{font:600 17px/1.35 var(--font)}
-.todo p{font:400 15.5px/1.6 var(--font);color:var(--text-2);margin-top:6px;max-width:68ch}
+.todo p{font:400 15.5px/1.6 var(--font);color:var(--text-2);margin-top:6px;max-width:43.9em}
 .todo .link{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
 .calc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:640px}
 .calc .field{margin:0}
@@ -113,7 +113,7 @@
     <div class="field"><label for="years">Years</label><input type="number" id="years" value="5" min="1" max="50" step="1" inputmode="numeric"></div></div>
   <div class="res" aria-live="polite"><div><b data-left-usd>&mdash;</b>is what the savings would still buy, in today’s dollars</div><div><b data-lost-usd>&mdash;</b><span data-lost-text>less buying power</span></div><div><b data-sats>&mdash;</b>is what the amount buys today at the live price</div></div>
   <p class="pxl" data-state="price"><span class="st-dot"></span>One bitcoin <span class="val" data-px></span><span class="unav">price unavailable</span><span data-age="price">loading&hellip;</span></p>
-  <p class="hint" style="margin-top:14px;max-width:86ch">Formula: savings &divide; (1 + inflation)<sup>years</sup>. It assumes the same inflation every year and no interest. The 3.4% we start with is the average yearly rise of US consumer prices from November 2016 to November 2026 (<a class="link" href="https://data.bls.gov/timeseries/CUUR0000SA0" rel="noopener">US Bureau of Labor Statistics, CPI-U</a>: 241.353 to 336.040). A sat stays a sat, but its price in dollars rises and falls much faster than consumer prices do, so this is not a forecast and not advice.</p>
+  <p class="hint" style="margin-top:14px;max-width:52.9em">Formula: savings &divide; (1 + inflation)<sup>years</sup>. It assumes the same inflation every year and no interest. The 3.4% we start with is the average yearly rise of US consumer prices from November 2016 to November 2026 (<a class="link" href="https://data.bls.gov/timeseries/CUUR0000SA0" rel="noopener">US Bureau of Labor Statistics, CPI-U</a>: 241.353 to 336.040). A sat stays a sat, but its price in dollars rises and falls much faster than consumer prices do, so this is not a forecast and not advice.</p>
 </section>
 {% endblock %}
 {% block scripts %}<script src="{{ asset_url('js/pp-scorecard.js') }}" defer></script>{% endblock %}

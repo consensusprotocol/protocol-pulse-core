@@ -52,7 +52,7 @@ _BOOMERS = [{'id': i, 'title': t, 'date': d, 'about': [], 'chapters': []} for i,
     ('G1p496fYirM', 'How Broken Money Created the AI Bubble', '2026-12-10'),
     ('AgmLLk57TS8', 'The $1.5 Trillion AI Scare: How to Prepare for What’s Next', '2026-12-08'),
     ('kmLxrqW_g4o', 'Why Bitcoin’s Biggest Fear Is Its Biggest Opportunity', '2026-12-07'))]
-_FEED = {'id': r'<yt:videoId>([\w-]{11})<', 'title': r'<title>([^<]+)<', 'date': r'<published>(\d{4}-\d\d-\d\d)', 'text': r'<media:description>([^<]*)<'}
+_FEED = {'id': r'<yt:videoId>([\w-]{11})<', 'title': r'<title>([^<]+)<', 'date': r'<published>(\d{4}-\d\d-\d\dT[\d:+]+)', 'text': r'<media:description>([^<]*)<'}
 
 
 def _notes(text):

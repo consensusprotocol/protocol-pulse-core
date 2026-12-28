@@ -29,7 +29,7 @@
 .bt-kicker{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
 .bt-h1{font-family:var(--serif);font-weight:600;font-size:28px;line-height:1.04;letter-spacing:-.015em;color:var(--text)}
 .bt-tagline{font-family:var(--serif);font-weight:600;font-size:clamp(20px, 2.6vw, 28px);line-height:1.15;color:var(--accent);margin-top:2px}
-.bt-dek{margin-top:10px;font-size:15px;line-height:1.5;color:var(--text-2);max-width:46ch}
+.bt-dek{margin-top:10px;font-size:15px;line-height:1.5;color:var(--text-2);max-width:27.6em}
 .bt-facts{display:flex;flex-wrap:wrap;gap:2px 8px;margin-top:6px;font-size:13px;color:var(--text-3)}
 .bt-facts li + li::before{content:'·';margin-right:8px;color:var(--text-3)}
 .bt-facts strong{color:var(--text);font-weight:600}
@@ -148,7 +148,7 @@
 .bt.has-js .bt-path-why{display:inline-flex}
 .bt-book{scroll-margin-top:calc(60px + var(--bt-tools-h, 0px) + 12px)}
 .bt-book:target .bt-card{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
-.bt-footnote{margin-top:28px;font-size:12px;color:var(--text-3);max-width:70ch}
+.bt-footnote{margin-top:28px;font-size:12px;color:var(--text-3);max-width:46.7em}
 @media (min-width: 640px){
   .bt-wide-only{display:revert}
   .bt-h1{font-size:clamp(30px, 8.2vw, 64px);line-height:1.02}

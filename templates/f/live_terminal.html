@@ -30,13 +30,15 @@
 .lv-f div:first-child{border-top:0;padding-top:0}
 .lv-f dt{color:var(--text-2)}
 .lv-f dd{margin:0;text-align:right;font:600 14px/1.5 var(--mono);font-variant-numeric:tabular-nums}
+.lv-d{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 40px}
+.lv-d dt{margin-top:0}
 .pools li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:9px 0;font:500 14px/1.4 var(--font)}
 .pools b{font:600 13px/1.5 var(--mono);font-variant-numeric:tabular-nums}
 .pools .bar{grid-column:1/-1;margin:0}
 .pools .bar i{background:var(--data-line)}
 .lv-src li{font:500 13px/1.55 var(--font);color:var(--text-2);padding:9px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
 @media (max-width:1100px){.lv-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:900px){.lv-two{grid-template-columns:minmax(0,1fr);gap:0;padding-top:40px}.lv-two>*+*{padding-top:40px}.lv-g{gap:12px}.lv-g .np__v{font-size:21px}.chain{margin:0 -16px;padding:0 16px 6px}}
+@media (max-width:900px){.lv-st span:last-child{flex-basis:100%}.lv-d{grid-template-columns:minmax(0,1fr)}.lv-two{grid-template-columns:minmax(0,1fr);gap:0;padding-top:40px}.lv-two>*+*{padding-top:40px}.lv-g{gap:12px}.lv-g .np__v{font-size:21px}.chain{margin:0 -16px;padding:0 16px 6px}}
 @media (max-width:600px){.lv-t .opt{display:none}}
 </style>{% endblock %}
 {% macro tile(key, title, val, sub='') %}<div class="np" data-state="{{ key }}"><h2 class="np__h">{{ title }} <i class="st-dot"></i></h2><div class="np__v val sk" data-{{ val }}>00,000</div>{{ caller() }}<span class="unav">no answer from mempool.space</span><span data-age="{{ key }}">loading…</span></div>{% endmacro %}
@@ -78,7 +80,7 @@
       {{ m.head('The last 15 blocks', 'bl-h') }}
       <div class="scroll-x val" tabindex="0"><table class="lv-t"><thead><tr><th scope="col">Block</th><th scope="col">Mined (ET)</th><th scope="col" class="opt">Transactions</th><th scope="col">Median fee</th><th scope="col">Found by</th></tr></thead><tbody data-lv-rows><tr><td colspan="5">Loading blocks…</td></tr></tbody></table></div>
       <span class="unav">Unavailable: no block data from mempool.space.</span>
-      <p class="note">Fees are in satoshis per virtual byte (sat/vB). The pool is the one named in the block itself.</p>
+      <p class="note">Fees are in satoshis per virtual byte (sat/vB). The pool is the one named in the block itself. Times are the miners' own clocks, so a newer block can carry an earlier time.</p>
     </section>
   </div>
   <div>
@@ -97,12 +99,13 @@
       <dl class="lv-f"><div><dt>Bitcoin in public channels</dt><dd>{{ '{:,}'.format(ln.btc) }} BTC</dd></div><div><dt>Channels</dt><dd>{{ '{:,}'.format(ln.channels) }}</dd></div><div><dt>Nodes</dt><dd>{{ '{:,}'.format(ln.nodes) }}</dd></div></dl>
       <p class="note">mempool.space's record of {{ ln.added|dayname }}. Private channels are not counted.</p>
     </section>{% endif %}
-    <section class="sec" aria-labelledby="pw-h">
-      {{ m.head('In plain words', 'pw-h') }}
-      <dl class="defs lv-d"><dt>Block</dt><dd>A batch of payments added to Bitcoin's record, on average every ten minutes.</dd><dt>Fee</dt><dd>What a sender offers for a place in a block, in satoshis per unit of space. When space is short, higher offers go first.</dd><dt>Hashrate</dt><dd>How much computing work miners do each second. Nobody can measure it directly; it is estimated from how fast blocks arrive.</dd></dl>
-    </section>
   </div>
 </div>
+
+<section class="sec" aria-labelledby="pw-h">
+  {{ m.head('In plain words', 'pw-h') }}
+  <dl class="defs lv-d"><div><dt>Block</dt><dd>A batch of payments added to Bitcoin's record, on average every ten minutes.</dd></div><div><dt>Fee</dt><dd>What a sender offers for a place in a block, in satoshis per unit of space. When space is short, higher offers go first.</dd></div><div><dt>Hashrate</dt><dd>How much computing work miners do each second. Nobody can measure it directly; it is estimated from how fast blocks arrive.</dd></div></dl>
+</section>
 
 <section class="sec" aria-labelledby="so-h">
   {{ m.head('Where the numbers come from', 'so-h') }}

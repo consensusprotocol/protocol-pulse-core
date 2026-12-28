@@ -17,7 +17,7 @@
 .scale i{position:absolute;top:-6px;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:var(--mark);border:3px solid var(--surface)}
 .ends{display:flex;justify-content:space-between;font:500 13px/1.3 var(--font);color:var(--text-3);margin-top:12px}
 .then{display:grid;margin:14px 0 0}
-.then div{display:grid;grid-template-columns:1fr 3ch minmax(108px,auto);gap:14px;align-items:baseline;border-top:1px solid var(--line);padding:13px 0;font:500 15px/1.3 var(--font);color:var(--text-2)}
+.then div{display:grid;grid-template-columns:1fr 2em minmax(108px,auto);gap:14px;align-items:baseline;border-top:1px solid var(--line);padding:13px 0;font:500 15px/1.3 var(--font);color:var(--text-2)}
 .then div:first-child{border-top:0}
 .then dt{color:var(--text)}
 .then dd{margin:0}.then .n{font:600 20px/1.1 var(--mono);color:var(--text);text-align:right;font-variant-numeric:tabular-nums}
@@ -35,7 +35,7 @@
 {% block content %}
 <header class="phead"><h1 class="ph1">Market sentiment</h1><p class="lede">How the bitcoin market feels, in one number a day: the fear and greed index of Alternative.me. Zero is extreme fear, 100 is extreme greed.</p></header>
 <div id="mood" data-panel data-fresh="1800" data-at="{{ chart.at if chart else 0 }}" data-max="{{ chart.max if chart else 1 }}"{% if not chart %} data-wait{% endif %}>
-  <div class="sh"><h2>Fear and greed</h2><div class="r"><span class="state" data-chip></span><span class="read">{% if now %}published for {{ now.day }}{% else %}no reading{% endif %}</span></div></div>
+  <div class="sh"><h2>Fear and greed</h2><div class="r"><span class="state" data-chip></span><span class="read">{% if now %}published {{ now.at }}{% else %}no reading{% endif %}</span></div></div>
   {% if now %}
   <div class="md">
     <section class="pn" aria-labelledby="md-h"><h3 class="pn__h" id="md-h">Today</h3>

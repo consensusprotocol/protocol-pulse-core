@@ -12,6 +12,7 @@ from functools import lru_cache
 from flask import jsonify, redirect, render_template, request
 
 from . import ROOT, net
+from .filters import ET
 
 _MORE = {'rns': 'https://rns.id/?ref=protocol-pulse'}  # not in referrals.json
 
@@ -186,5 +187,5 @@ def _events(copy, today):
 def meetups():
     """/meetup-map"""
     copy, groups = net.cached('btcmap_events', _read_events, _DAY / 4, 7 * _DAY), _communities()
-    return render_template('meetup_map.html', what='communities', events=_events(copy, datetime.utcnow().date()) if copy else None, read=datetime.utcfromtimestamp(copy['at']) if copy else None,
+    return render_template('meetup_map.html', what='communities', events=_events(copy, datetime.now(ET).date()) if copy else None, read=datetime.utcfromtimestamp(copy['at']) if copy else None,
                            groups=len(groups['value']) if groups else 0)

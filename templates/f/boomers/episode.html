@@ -25,10 +25,10 @@
 {% if more %}<section class="sec{{ ' sec--0' if not episode }}" aria-labelledby="more">{{ m.head('More episodes' if episode else 'Newest episodes', 'more', '/bitcoin-boomers', 'About the show') }}<div class="mlist">{% for e in more %}{{ card(e) }}{% endfor %}</div></section>{% endif %}
 {% endblock %}
 {% block head %}<style>
-.ep__t{max-width:24ch;text-wrap:balance}
+.ep__t{max-width:15.4em;text-wrap:balance}
 .ep{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:clamp(32px,4vw,56px);align-items:start}
 .ep .prose{margin-top:36px}
-.ep .prose p{max-width:70ch}
+.ep .prose p{max-width:45.3em}
 .ep__v{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--surface-2)}
 .ep__v img{width:100%;height:100%;object-fit:cover}
 .ep__v .play{position:absolute;left:50%;top:50%;margin:-32px 0 0 -32px}

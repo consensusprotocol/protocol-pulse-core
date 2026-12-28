@@ -79,8 +79,9 @@ def csrf():
 
 
 def dayname(value):
-    """'Oct 6, 2025' from seconds since 1970 or from an ISO date (both UTC)."""
-    d = datetime.fromtimestamp(value, timezone.utc) if isinstance(value, (int, float)) else datetime.fromisoformat(str(value)[:10])
+    """'Oct 6, 2025'. Of a moment (seconds since 1970, or a date with a time in UTC) the day in New York; a plain day stays what it is."""
+    s = str(datetime.fromtimestamp(value, timezone.utc) if isinstance(value, (int, float)) else value)
+    d = utc(s).astimezone(ET) if len(s) > 10 else datetime.fromisoformat(s)
     return f'{d:%b} {d.day}, {d.year}'
 
 
@@ -100,5 +101,6 @@ def said(message):
 
 
 def install(app):
-    app.jinja_env.globals.update(pp_cover=covers.cover, pp_book=covers.book, pp_series=shows.of_book, pp_card=card, pp_article_path=article_path, pp_csrf=csrf, pp_seed=net.seed)
+    app.jinja_env.globals.update(pp_cover=covers.cover, pp_book=covers.book, pp_series=shows.of_book, pp_card=card, pp_article_path=article_path, pp_csrf=csrf, pp_seed=net.seed,
+                                 pp_today=lambda: datetime.now(ET).date())
     app.jinja_env.filters.update(stamp=stamp, plain=plain, host=host, dayname=dayname, said=said)

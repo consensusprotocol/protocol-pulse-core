@@ -2,7 +2,7 @@
    <figure class="ch" data-chart="ID"><div class="ch__plot" tabindex="0" role="img" aria-label="what the chart shows"></div></figure>
    <script type="application/json" id="ID">{"x":"date|day","y":"usd|times|num","unit":"","dec":0,"log":false,"area":true,"right":0,
      "series":[{"name":"Price","hue":"mark|data","end":"","p":[[x,y],...]}],"refs":[{"y":1,"label":"..."}]}</script>
-   x is days since 1970 (date; a fraction is an hour) or a plain count (day). Also: "lo" and "hi" fix the scale; "gap" is the number of
+   x is days since 1970 (date; a whole number is a day, a fraction a moment, shown in ET) or a plain count (day). Also: "lo" and "hi" fix the scale; "gap" is the number of
    days without a value after which the line breaks; "live":"price" adds a last point that follows the live price.
    Optional: <div data-ranges="ID"><button data-days="90" aria-pressed="true">, data-log for a log scale, and [data-stats="ID"] with
    [data-s="chg|high|low|since|until|highat|lowat"], the figures of the chosen range. A readout follows the pointer, a finger or the arrow
@@ -10,8 +10,8 @@
 (function () {
   'use strict';
   var P = window.PP, q = P.q, qa = P.qa, NS = 'http://www.w3.org/2000/svg', TOP = 14, BOTTOM = 24, DAY = 864e5;
-  function dtf(o) { o.timeZone = 'UTC'; return new Intl.DateTimeFormat('en-US', o); }
-  var fFull = dtf({month: 'short', day: 'numeric', year: 'numeric'}), fMonth = dtf({month: 'short'}), fDay = dtf({month: 'short', day: 'numeric'});
+  function dtf(zone, o) { o.timeZone = zone; return new Intl.DateTimeFormat('en-US', o); }
+  var DATE = {month: 'short', day: 'numeric', year: 'numeric'}, fDay = dtf('UTC', DATE), fMoment = dtf('America/New_York', DATE), fMonth = dtf('UTC', {month: 'short'});
   function el(n, a, t) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (t != null) e.textContent = t; return e; }
   function num(v, dec) { return v.toLocaleString('en-US', {minimumFractionDigits: dec || 0, maximumFractionDigits: dec || 0}); }
   function money(v) { return v < 100 ? '$' + v.toFixed(2) : P.fmt.usd(v); }
@@ -34,6 +34,7 @@
     return out;
   }
   function step(list, span, room) { return list.filter(function (s) { return span / s <= room; })[0] || list[list.length - 1]; }
+  function night(day) { var t = day * DAY + 5 * 36e5; return t - parseInt(P.etTime(t), 10) * 36e5; } /* midnight in New York: 05:00 UTC, in summer 04:00 */
   function dateTicks(a, b, room) {
     var out = [], span = b - a, s, t, y, m, last;
     if (span <= 3) { /* hours, on the ET clock; midnight carries the date */
@@ -41,7 +42,11 @@
       for (t = Math.ceil(a * 24); t <= b * 24; t++) { var ms = t * 36e5, h = parseInt(P.etTime(ms), 10); if (h % s === 0) out.push([t / 24, h ? P.etTime(ms).slice(0, 5) : P.etDate(ms)]); }
       return out;
     }
-    if (span <= 100) { s = step([1, 2, 3, 5, 7, 14, 21], span, room); for (t = Math.floor(b); t >= a; t -= s) out.push([t, fDay.format(new Date(t * DAY))]); return out; }
+    if (span <= 100) {
+      s = step([1, 2, 3, 5, 7, 14, 21], span, room); y = Math.floor(b); if (night(y) > b * DAY) y--;
+      for (; (t = night(y)) >= a * DAY; y -= s) out.push([t / DAY, P.etDate(t)]);
+      return out;
+    }
     s = step([1, 2, 3, 6, 12, 24, 48, 120, 240], span / 30.44, room); last = new Date(b * DAY); y = last.getUTCFullYear(); m = last.getUTCMonth();
     m = (y * 12 + m) - (y * 12 + m) % s;
     for (t = Date.UTC(0, m, 1) / DAY; ; m -= s) { var d = new Date(Date.UTC(2000, 0, 1)); d.setUTCFullYear(Math.floor(m / 12), m % 12, 1); t = d / DAY; if (t < a) return out; out.push([t, s >= 12 || m % 12 === 0 ? String(Math.floor(m / 12)) : fMonth.format(d)]); }
@@ -53,7 +58,7 @@
     var fmt = units(d), view = {days: d.days || 0, log: !!d.log}, box = q('[data-stats="' + id + '"]'), s, X, Y, at = -1, tip, said, dots, hair;
     tip = document.createElement('div'); tip.className = 'ch__tip'; tip.hidden = true; fig.appendChild(tip);
     said = document.createElement('p'); said.className = 'sr-only'; said.setAttribute('aria-live', 'polite'); fig.appendChild(said);
-    function when(x, close) { return d.x !== 'date' ? 'Day ' + num(x) : close ? P.etDate(x * DAY) + ', ' + P.etTime(x * DAY) : fFull.format(new Date(x * DAY)); }
+    function when(x, close) { return d.x !== 'date' ? 'Day ' + num(x) : close ? P.etDate(x * DAY) + ', ' + P.etTime(x * DAY) : (x % 1 ? fMoment : fDay).format(new Date(x * DAY)); }
     function end() { return Math.max.apply(null, d.series.map(function (r) { return r.p[r.p.length - 1][0]; })); }
     function cut(p) { var from = view.days ? end() - view.days : -Infinity; return p.filter(function (v) { return v[0] >= from; }); }
     function thin(p, w) { /* at most one point for each pixel and a half; the live price, over more than a month, one a day */

@@ -6,6 +6,7 @@ import re
 import time
 import urllib.request
 from datetime import datetime, timedelta, timezone
+from types import SimpleNamespace
 
 import pytest
 
@@ -163,6 +164,25 @@ def test_no_page_claims_a_check_without_a_record(monkeypatch):
     assert badge('/articles/design-0'), 'the test looks for the wrong thing'
 
 
+def test_the_homepage_lists_enough_reports_for_a_wide_screen(monkeypatch):
+    """Beside the tall column of numbers eight reports left 650 px empty. Reports folded away for a serious claim do not count, and none is lost."""
+    import routes_helpers
+    row = lambda n: SimpleNamespace(id=n, slug=f's-{n}', title=f'Bitcoin report {n}', summary='Coins were stolen, police said.' if n in (7, 9, 30) else 'Two miners said output rose.', category='Bitcoin', source_url='https://example.com/a',  # noqa: E731
+                                    cover_image_url='', header_image_url='', published_at=None, created_at=NOW - timedelta(hours=n))
+
+    class Many:
+        filter = order_by = limit = lambda self, *a: self
+
+        def all(self):
+            return [row(n) for n in range(1, 41)]
+    monkeypatch.setattr(routes_helpers, 'public_articles', Many)
+    with m.app.test_request_context('/'):
+        c = home.context(NOW)
+    ids = lambda cards: [x['id'] for x in cards]  # noqa: E731
+    assert (ids([c['lead'], *c['band']]), ids(c['held'])) == ([1, 2, 3, 4], [7, 9])
+    assert ids(c['river']) == [n for n in range(5, 22) if n not in (7, 9)] and len(c['river']) == home.RIVER
+
+
 def test_one_bad_filing_does_not_hide_the_others(monkeypatch):
     good = {'entity': 'Example Capital LLC', 'accession': '1', 'period': '2026-09-30', 'filing_date': '2026-11-14'}
     bad = [{'entity': None, 'accession': '2'}, {**good, 'filing_date': None}, {'accession': '3'}, 'text', None]
@@ -318,6 +338,45 @@ def test_series():
     assert len(shows.SERIES) == 4 and all(len(s['episodes']) >= 5 for s in shows.SERIES if 'episodes' in s)
     assert shows.of_book('the-genesis-book') == '/podcasts#genesis_book' and shows.of_book('nothing') == ''
     assert box.get(m, '/series/the-genesis-book').headers['Location'].endswith('/podcasts#genesis_book')
+
+
+# ---- days: New York's, not Greenwich's ----
+@pytest.mark.parametrize('value, day', [
+    (1798419600, 'Dec 27, 2026'),                                # 01:00 UTC on the 28th is 20:00 ET on the 27th
+    (1782878399, 'Jun 30, 2026'), (1782878400, 'Jul 1, 2026'),   # in summer New York is four hours behind
+    ('2026-12-28T00:00:00.000Z', 'Dec 27, 2026'), (datetime(2026, 12, 28, 1, 0), 'Dec 27, 2026'), ('2026-12-28T05:00:00+00:00', 'Dec 28, 2026'),
+    ('2026-12-28', 'Dec 28, 2026'), (datetime(2026, 12, 28).date(), 'Dec 28, 2026')])  # a plain day stays
+def test_the_day_of_a_moment_is_the_day_in_new_york(value, day):
+    assert filters.dayname(value) == day
+
+
+def test_the_mood_index_names_the_hour_it_was_published(monkeypatch):
+    """It appears at 00:00 UTC, in the evening here: 'published for Dec 28' on the 27th looked like a date in the future."""
+    day = int(time.time() // 86400)
+    rows = [[day - i, 40 + i % 9, 'Fear'] for i in range(400, -1, -1)]
+    monkeypatch.setattr(markets, 'reading', lambda key: {'at': time.time(), 'value': rows} if key == 'mood_year' else None)
+    at = filters.stamp(datetime.fromtimestamp(day * 86400, timezone.utc))
+    assert re.fullmatch(r'(\w{3} \d+, )?(19|20):00 ET', at)
+    for path in ('/sentiment', '/charts'):
+        page = box.get(m, path).get_data(as_text=True)
+        assert f'published {at}<' in page and 'published for' not in page, path
+
+
+@pytest.mark.parametrize('long, hours, names, on', [
+    (False, True, ['1 day', '1 week', '1 month', 'All'], '1 month'),
+    (True, True, ['1 day', '1 week', '1 month', '3 months', '1 year', '4 years', 'All'], '1 year'),
+    (True, False, ['1 day', '1 week', '1 month', '3 months', '1 year', '4 years', 'All'], '1 year')])
+def test_no_range_is_longer_than_the_data(monkeypatch, long, hours, names, on):
+    """Right after a start the hourly prices are there before the long history: a button '1 year' would show one month."""
+    now = time.time()
+    line = [[int(now // 86400) - i, 60000 + i] for i in range(4000, -1, -1)]
+    monkeypatch.setattr(readings, 'prices', lambda: {'line': line, 'high': {'usd': 126073, 'at': 1759777200}} if long else None)
+    monkeypatch.setattr(markets, 'reading', lambda key: {'at': now, 'value': [[now - i * 3600, 90000 + i] for i in range(800, -1, -1)]} if hours and key == 'price_hours' else None)
+    c = markets._price_chart()
+    assert [n for _, n in c['ranges']] == names and dict(c['ranges'])[c['on']] == on and c['part'] == (not (long and hours))
+    page = box.get(m, '/charts').get_data(as_text=True)
+    assert re.findall(r'data-days="\d+"[^>]*aria-pressed="true">([^<]+)<', page.split('data-ranges="c-price"')[1].split('</div>')[0]) == [on]
+    assert ('id="c-price-s" data-fresh="3600" data-wait' in page) == c['part']
 
 
 # ---- covers ----

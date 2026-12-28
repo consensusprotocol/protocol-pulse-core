@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Every line chart on the site, in a real browser: it draws, each range button redraws it, the arrow keys read out
-the value that is in the data, and the figures beside it belong to the chosen range.
+the value that is in the data, and the figures beside it belong to the chosen range. One series of its own ends in the
+evening, when it is already tomorrow in UTC: no label may name that day.
 
   charts_qa.py OUT.json --base http://127.0.0.1:5079 [--paths ...]"""
 import argparse
@@ -44,6 +45,20 @@ LOOK = r"""async (fig) => {
   return [id, out];
 }"""
 
+EVENING = r"""([end, step]) => {  /* a week of hourly prices, or 90 daily values, up to the moment `end` (seconds) */
+  const p = []; for (let t = end - (step < 86400 ? 7 : 90) * 86400; t <= end; t += step) p.push([t / 86400, 100 + p.length % 7]);
+  const box = document.createElement('div'); box.style.width = '700px'; document.querySelector('main').prepend(box);
+  box.innerHTML = '<figure class="ch" data-chart="qa-eve"><div class="ch__plot" tabindex="0" role="img" aria-label="x"></div></figure><script type="application/json" id="qa-eve">' +
+    JSON.stringify({x: 'date', y: 'num', series: [{name: 'x', hue: 'mark', p}]}) + '</' + 'script>';
+  PP.charts(); const plot = box.querySelector('.ch__plot'), out = [...box.querySelectorAll('text.tick')].map(t => t.textContent).filter(t => /[A-Z]/.test(t));
+  plot.dispatchEvent(new KeyboardEvent('keydown', {key: 'End', bubbles: true})); const last = box.querySelector('.ch__tt').textContent; box.remove(); return [out, last]; }"""
+#        ends (UTC)            step   day labels end with   the last point says
+EVES = ((1798419600,           3600,  'Dec 27',             'Dec 27, 2026'),    # Dec 28 01:00 = Dec 27 20:00 ET
+        (1798434000 + 3600,    3600,  'Dec 28',             'Dec 28, 2026'),    # Dec 28 06:00 = Dec 28 01:00 ET
+        (1782878400 - 1800,    3600,  'Jun 30',             'Jun 30, 2026'),    # Jul 1 03:30 = Jun 30 23:30 ET (summer)
+        (1782878400 + 1800,    3600,  'Jul 1',              'Jul 1, 2026'),     # Jul 1 04:30 = Jul 1 00:30 ET
+        (1798416000,           86400, 'Dec 27',             'Dec 28, 2026'))    # daily values keep the source's day (UTC)
+
 
 async def main():
     ap = argparse.ArgumentParser()
@@ -65,6 +80,14 @@ async def main():
             charts = [await f.evaluate(LOOK) for f in figs]
             await page.close()
             res.append({'path': path, 'width': width, 'charts': charts, 'errors': errors})
+        page = await b.new_page(viewport={'width': 1440, 'height': 900})
+        await page.goto(a.base + '/charts', wait_until='load')
+        evening = []
+        for end, step, tick, last in EVES:
+            ticks, said = await page.evaluate(EVENING, [end, step])
+            if (ticks[0], said) != (tick, last):
+                evening.append(f'a series that ends at {end} says {ticks[0]} and {said}, not {tick} and {last}')
+        await page.close()
         gate = asyncio.Semaphore(6)
 
         async def gated(*x):
@@ -80,8 +103,9 @@ async def main():
         views += sum(len(vs) for _, vs in r['charts'])
         bad += bool(faults)
         print('ok  ' if not faults else 'FAIL', f"{r['path']:28} {r['width']:5} {len(r['charts'])} charts", '; '.join(faults)[:400])
+    print('ok  ' if not evening else 'FAIL', f'{len(EVES)} planted series that end in the evening', '; '.join(evening))
     print(f'{views} chart views, {bad} pages with a fault -> {a.out}')
-    return 1 if bad else 0
+    return 1 if bad or evening else 0
 
 
 if __name__ == '__main__':

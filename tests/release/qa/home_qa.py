@@ -41,7 +41,7 @@ MODEL_HOST = re.compile(r'anthropic|openai|x\.ai|generativelanguage|groq|mistral
 _src = (REFORGE / 'tools' / 'eligibility_screen.py').read_text()
 _ns = {'re': re}
 exec(_src[_src.index('RELEVANT = '):_src.index('def status')], _ns)  # noqa: S102  our own, versioned source
-CONSEQ = re.compile(r"\b(theft|stolen|steal\w*|hack\w*|heist\w*|exploit\w*|breach\w*|drain(ed)?|fraud\w*|scam\w*|launder\w*|seiz\w*|arrest\w*|charged|indict\w*|lawsuit\w*|sue[sd]?|bankrupt\w*|insolven\w*|collaps\w*)\b", re.I)
+CONSEQ = re.compile(r"\b(theft|stolen|steal\w*|hack\w*|heist\w*|exploit\w*|breach\w*|drain(ed)?|fraud\w*|scam\w*|launder\w*|seiz\w*|arrest\w*|charged|indict\w*|lawsuit\w*|sue[sd]?|bankrupt\w*|insolven\w*|collaps\w*|vulnerab\w*|backdoor\w*|ransom\w*|sanction\w*|crackdown\w*)\b", re.I)
 
 PROBE = r"""
 () => {
@@ -71,7 +71,7 @@ PROBE = r"""
       .map(e => [...e.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join('').trim()).filter(t => !UNIT.test(t)),
     vocab: pub.match(/editorial approval|telegram|authori[sz]|\bgates?\b|eligibility screen|\bP1\b|pipeline|fixture|\bQA\b/gi) || [],
     sywh: ((q('[data-sywh]') || {}).innerText || '').trim(), rects: {h1: box(q('h1')), tagline: box(q('.tagline')), lead: box(q('.lead h3 a') || q('.lead .alt')), band: box(q('#latest-h')), tab: box(q('.tabbar'))}, innerHeight,
-    order: {devFirst: !!(q('.dev').compareDocumentPosition(q('.two')) & 4), riverFirst: !!(q('.two > section').compareDocumentPosition(q('.rail')) & 4), rail: box(q('.rail')), river: box(q('.two > section'))},
+    order: {devFirst: !!(q('.dev').compareDocumentPosition(q('.two')) & 4), riverFirst: !!(q('.two > section').compareDocumentPosition(q('.rail')) & 4), rail: box(q('.rail')), river: box(q('.two > section')), rows: qa('.river > .it').filter(vis).length, listEnd: box(q('.river')).bottom, railEnd: box(q('.rail').lastElementChild).bottom},
     red: qa('body *').filter(e => vis(e) && !e.closest('.cf-turnstile')).filter(e => { const s = getComputedStyle(e); return [s.color, s.backgroundColor, s.fill, s.stroke, s.borderTopWidth !== '0px' ? s.borderTopColor : ''].includes(rgb.negative); }).map(e => e.className + ''),
     books: qa('.shelf a').map(a => a.getAttribute('href')), nav: qa('header nav a, .tabbar a').map(a => a.textContent.trim() + ' ' + a.getAttribute('href')),
     sections: qa('main h2').map(h => h.textContent.trim()),
@@ -469,6 +469,9 @@ def judge(cases, real, lead, box, a):
     R('G-1', 'Source down: no old number shown as current (brief, G)', all(not x[1] for x in down), f'{down}')
     lay = [(c['view'], c['theme'], c['audit']['overflow'], len(c['audit']['small']), len(c['audit']['legacy']), c['audit']['headings']) for c in d if c['audit']['overflow'] or c['audit']['small'] or c['audit']['legacy'] or c['audit']['headings']]
     R('G-2', 'No sideways scroll, touch targets 44 px, headings in order, nothing of the old look (brief, F)', not lay, f'{len(d)} loads: {lay or "clean"}')
+    col = {(c['view'], c['theme']): (c['order']['rows'], c['order']['railEnd'] - c['order']['listEnd']) for c in d}
+    R('G-3', 'Desktop: the list of reports ends within 260 px of the numbers beside it; phone and tablet: eight reports at most', all(abs(gap) <= 260 if v.startswith('desktop') else 0 < n <= 8 for (v, _), (n, gap) in col.items()),
+      '; '.join(f'{v} {t}: {n} reports' + (f', difference {gap} px' if v.startswith('desktop') else '') for (v, t), (n, gap) in col.items()))
     return rows
 
 

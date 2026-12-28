@@ -12,6 +12,7 @@ from .filters import ET, card, stamp, utc
 LEAD_MAX_AGE = timedelta(hours=36)
 PULSE_HERO = timedelta(days=7)
 PULSE_LATEST = timedelta(hours=36)
+RIVER = 15  # reports in the list; about as tall as the column of numbers beside it (a phone shows eight)
 
 
 def pulse_check(now):
@@ -79,7 +80,7 @@ def context(now=None):
     import models
     now = now or datetime.now(timezone.utc)
     rows = (routes_helpers.public_articles().filter(models.Article.premium_tier.is_(None))
-            .order_by(models.Article.created_at.desc()).limit(40).all())
+            .order_by(models.Article.created_at.desc()).limit(80).all())  # about half pass the screens
     items = [c for c in map(card, rows) if c['eligible']]
     prominent = [c for c in items if c['prominent']]
     pulse = _part('pulse check', lambda: pulse_check(now), None)
@@ -95,13 +96,16 @@ def context(now=None):
     if not briefed:
         band = [c for c in prominent if c['id'] not in used][:3]
     used.update(c['id'] for c in band)
-    rest = [c for c in items if c['id'] not in used][:8]
+    river, held = [], []
+    for c in items:
+        if c['id'] not in used and len(river) < RIVER:
+            (river if c['prominent'] else held).append(c)
     clip_rows, clips_checked = _part('clips', clips, ([], ''))
     return {
         'edition': f'{now.astimezone(ET):%A, %B} {now.astimezone(ET).day}',
         'lead': lead, 'band': band, 'briefed': briefed,
-        'river': [c for c in rest if c['prominent']], 'held': [c for c in rest if not c['prominent']],
-        'records': [c for c in ([lead] if lead else []) + band + rest if c['record']],
+        'river': river, 'held': held,
+        'records': [c for c in ([lead] if lead else []) + band + river + held if c['record']],
         'pulse': pulse, 'clips': clip_rows, 'clips_checked': clips_checked, 'books': _part('books', shelf, []),
         'net_seed': net.seed(), 'fresh_ms': [c['ms'] for c in items],
     }

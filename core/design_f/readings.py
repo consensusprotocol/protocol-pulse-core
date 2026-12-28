@@ -153,7 +153,7 @@ def _lightning():
         if best is None or d['added'] > best['added']:
             best = d
         if datetime.fromisoformat(best['added'].replace('Z', '+00:00')) > datetime.now(timezone.utc) - timedelta(days=3):
-            return {'added': best['added'][:10], 'btc': round(best['total_capacity'] / 1e8), 'channels': best['channel_count'], 'nodes': best['node_count']}
+            return {'added': best['added'], 'btc': round(best['total_capacity'] / 1e8), 'channels': best['channel_count'], 'nodes': best['node_count']}
         time.sleep(1)
     raise ValueError('no fresh record')
 

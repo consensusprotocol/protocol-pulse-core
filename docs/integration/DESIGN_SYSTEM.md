@@ -30,6 +30,9 @@ Page-only CSS goes in a `<style>` inside `{% block head %}`.
 - `--display` (Space Grotesk 600) for titles, never under 17px. `--font` (Inter) for everything else. `--mono` only for figures,
   addresses and code. `--serif` (Fraunces) only in the Sovereign Library.
 - Sentence case. Small capitals labels only where a panel needs one. No glow, no gradient text, no endless animation.
+- Widths of text are in `em`, never in `ch`: a `ch` changes when the web font arrives, lines break anew and the page jumps.
+- Two columns side by side end at about the same height. What is much shorter goes below, over the full width.
+- A layout that fills the window (`/wall`) takes its sizes from the smaller of width and height, and is checked in low windows (1366 x 650).
 - One `h1`. Do not skip heading levels. Tap targets are at least 44px on phones. Body text at least 16px on phones, nothing under 11px.
 - Useful classes: `.phead .ph1 .lede`, `.sec` + `head()`, `.btn --primary --ghost --wide`, `.field .input`, `.fcard`, `.cols2 .aside .links`,
   `.agrid .acard`, `.note`, `.empty`, `.narrow`, `.prose`, `.flash`.
@@ -48,8 +51,8 @@ Page-only CSS goes in a `<style>` inside `{% block head %}`.
 4. Something computed says so ("estimate", "our model"), with the formula in one line.
 5. Claims about us (audience, uptime, counts, quotes from customers) stay only if our own records show them. Otherwise take them off the
    page and list them in the page report.
-6. Times are Eastern Time and say `ET`.
-
+6. Times are Eastern Time and say `ET`. So are days: from 19:00 ET on it is already tomorrow in UTC. `|dayname` gives the day in New York of
+   a moment and leaves a plain day alone; `pp_today()` is today. Where a source counts its days in UTC, the page says so.
 7. A figure worked out from a live reading (a share, a countdown, a price in sats) clears itself when the state of that reading is
    `unavailable`. `PP.on` only calls back after a reading; ask `PP.state(...)` on `PP.tick` as well. `aging_qa.py` finds what you missed.
 8. `data-state` and `data-panel` belong to the engine. Use another name for a page's own states.
@@ -64,6 +67,7 @@ Page-only CSS goes in a `<style>` inside `{% block head %}`.
 14. A tile never says LIVE or STALE while its value is empty or "n/a". If the page cannot work a figure out, it is a plain tile without a
     dot that says "Not available right now." `shoot.py` reports the others as `hollow`. This shows on the first visit after a start.
 15. A callback given to `PP.on` or `PP.tick` returns `PP.GONE` when its element has left the page, and is then forgotten.
+16. A control offers only what the data can fill: no button for a year while one month is there.
 
 ## Charts
 
@@ -117,9 +121,11 @@ address, where browsers and logs keep it. A page that shows a key is sent as `pr
 ```bash
 S=<scratch folder>
 tests/release/preview.sh PORT PP_FEATURE_DESIGN_F=1        # isolated copy; templates and static files are read live
-python3 tests/release/qa/shoot.py $S/out --base http://127.0.0.1:PORT --paths /about --views 390 1440 --themes dark light --full
+python3 tests/release/qa/shoot.py $S/out --base http://127.0.0.1:PORT --paths /about --views 390 1366x650 1440 --themes dark light --full
 ```
 
+It fails a page for errors, contrast, small targets, sideways scrolling, text over text, text that leaves its frame or is cut in half, an
+empty tile that says LIVE, colours of the old look, and a page that jumps while it fills (`moved` in `results.json` says what moved).
 `--storage` takes a signed-in state made by `tests/release/qa/session.py`; `--expect 404` is for pages that should answer with an error.
 The other checkers beside it: `aging_qa.py` (a page left open), `offline_qa.py` (every source down), `state_qa.py` (the state engine),
 `keys_qa.py` (every button by key), `routes_qa.py` (every address the application knows, for three kinds of visitor), `charts_qa.py`,

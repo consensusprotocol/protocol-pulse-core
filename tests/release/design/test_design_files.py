@@ -98,6 +98,12 @@ def test_fonts_are_ours_and_licensed():
     assert sum(p.stat().st_size for p in (ROOT / 'static' / 'fonts').glob('*.woff2')) < 260_000
 
 
+def test_no_width_follows_the_digits_of_a_font():
+    """1ch is the width of a "0". It changes when our font replaces the fallback: lines break anew and the page jumps. em does not."""
+    wide = [f'{p.name}: {m[0]}' for p in CSS + HTML for m in re.finditer(r'[\w-]+:[^;{}"]*\d(?:ch|ex)\b', p.read_text())]
+    assert not wide, wide
+
+
 def test_both_themes_define_the_same_tokens():
     css = (ROOT / 'static' / 'css' / 'pp-system.css').read_text()
     dark = css[css.index(':root,[data-theme="dark"]{'):]

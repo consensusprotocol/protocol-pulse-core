@@ -27,7 +27,7 @@
 {% block content %}
 <header class="phead"><h1 class="ph1">Sponsor deck</h1>
 <p class="lede">Single placements on Protocol Pulse and The Bitcoin Boomers, with the price of each.</p>
-<dl class="dkf"><div><dt>Prepared for</dt><dd>{{ prospect_company or 'Interested sponsors' }}</dd></div><div><dt>Issued</dt><dd>{{ issued_date|dayname }}</dd></div><div><dt>Reference</dt><dd>{{ deck_id or 'PP-SB-2026' }}</dd></div></dl></header>
+<dl class="dkf"><div><dt>Prepared for</dt><dd>{{ prospect_company or 'Interested sponsors' }}</dd></div><div><dt>Issued</dt><dd>{{ pp_today()|dayname }}</dd></div><div><dt>Reference</dt><dd>{{ deck_id or 'PP-SB-2026' }}</dd></div></dl></header>
 
 <section aria-labelledby="pr">
   {{ m.head('Two places to appear', 'pr') }}

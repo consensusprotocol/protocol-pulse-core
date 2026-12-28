@@ -14,11 +14,12 @@ from statistics import StatisticsError, correlation
 from flask import render_template, request
 
 from . import ROOT, net, readings
-from .filters import card
+from .filters import card, dayname, stamp
 
 MP = net.BASE + '/api/v1'
 HOUR, DAY = 3600, 86400
 EPOCH = date(1970, 1, 1)
+RANGES = ((1, '1 day'), (7, '1 week'), (30, '1 month'), (90, '3 months'), (365, '1 year'), (1461, '4 years'), (0, 'All'))
 
 
 def _page(template, **data):
@@ -172,8 +173,10 @@ def _price_chart():
     points = [r for r in line if not tail or r[0] < tail[0][0]] + tail
     if len(points) < 2:
         return None
+    span = points[-1][0] - points[0][0]  # right after a start there may be only one of the two histories: no range longer than what is there
     return {'title': 'Price', 'data': _line('Bitcoin price', points, y='usd', area=True, live='price'), 'rows': _monthly(points, lambda v: f'${v:,.0f}'),
-            'label': 'Bitcoin price in US dollars over the chosen time range', 'days': 365, 'source': 'mempool.space', 'url': 'https://mempool.space',
+            'ranges': [r for r in RANGES if r[0] <= span * 1.1], 'on': 365 if span > 330 else 30, 'part': not (tail and line),
+            'label': 'Bitcoin price in US dollars over the chosen time range', 'source': 'mempool.space', 'url': 'https://mempool.space',
             'note': 'Hourly for the last month, daily for the last year, weekly before that. History before 2023: Blockchain.com daily averages.'}
 
 
@@ -196,8 +199,8 @@ def _mood_chart():
         return None
     points = [[d, v] for d, v, _ in entry['value']]
     return {'title': 'Fear and greed', 'data': _line('Index', points, y='num', lo=0, hi=100, refs=[{'y': 50, 'label': 'neutral, 50'}]), 'rows': _monthly(points, str),
-            'label': 'Fear and greed index, from 0 (extreme fear) to 100 (extreme greed)', 'at': points[-1][0] * DAY * 1000, 'max': 26 * HOUR * 1000, 'days': 90, 'when': 'published for ' + _day(points[-1][0]),
-            'source': 'Alternative.me', 'url': 'https://alternative.me/crypto/fear-and-greed-index/', 'note': 'Published once a day.'}
+            'label': 'Fear and greed index, from 0 (extreme fear) to 100 (extreme greed)', 'at': points[-1][0] * DAY * 1000, 'max': 26 * HOUR * 1000, 'days': 90, 'when': 'published ' + stamp(_utc(points[-1][0] * DAY)),
+            'source': 'Alternative.me', 'url': 'https://alternative.me/crypto/fear-and-greed-index/', 'note': 'Published once a day. The days of the chart are in UTC, as at the source.'}
 
 
 def _pool_shares(top=8):
@@ -247,7 +250,7 @@ def sentiment():
         words = Counter(w for _, _, w in year)
         lower = sum(v < rows[-1][1] for _, v, _ in year[:-1])
         run = max((len(list(days)), word) for word, days in groupby(w for _, _, w in year))
-        now = {'value': rows[-1][1], 'word': rows[-1][2], 'day': _day(last), 'before': [(name, by.get(last - n)) for name, n in (('Yesterday', 1), ('A week ago', 7), ('A month ago', 30), ('A year ago', 365))],
+        now = {'value': rows[-1][1], 'word': rows[-1][2], 'at': stamp(_utc(last * DAY)), 'before': [(name, by.get(last - n)) for name, n in (('Yesterday', 1), ('A week ago', 7), ('A month ago', 30), ('A year ago', 365))],
                'words': [(w, words[w], 100 * words[w] / len(year)) for w in ('Extreme Fear', 'Fear', 'Neutral', 'Greed', 'Extreme Greed')], 'n': len(year),
                'lower': lower, 'higher': sum(v > rows[-1][1] for _, v, _ in year[:-1]), 'run': run, 'follows': _follows(year, -60), 'leads': _follows(year, 30)}
     return _page('sentiment_dashboard.html', now=now, chart=_mood_chart())
@@ -322,7 +325,7 @@ def solo():
     if entry:
         d = dict(entry['value'], at=_ms(entry), max=6 * HOUR * 1000)
         d['total'] = sum(n for _, n in d['services'])
-        d['rows'] = [r + [_day(r[1] // DAY)] for r in d['rows']]
+        d['rows'] = [r + [dayname(r[1])] for r in d['rows']]
     return _page('solo_slayers.html', d=d)
 
 

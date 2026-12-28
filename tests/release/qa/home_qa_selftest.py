@@ -46,6 +46,8 @@ FAULTS = [  # criterion that must fail, the recorded load that is replaced (name
     ('F-Q6', ('default', 'desktop', 'dark'), lambda h: h.replace(q.re.findall(r' d="([^"]+)"', (q.CANON / 'master/lockup-horizontal-dark-surface.svg').read_text())[-1], 'M0 0h1'), {}),
     ('G-1', ('all unavailable', 'mobile', 'dark'), css('.is-unavailable .val{display:inline!important}'), {'net': 'down'}),
     ('G-2', ('default', 'mobile', 'dark'), css('.btn{min-height:20px!important;height:20px!important;padding:0!important}'), {}),
+    ('G-3', ('default', 'desktop', 'dark'), css('.river>.it:nth-of-type(n+9){display:none!important}'), {}),
+    ('G-3', ('default', 'mobile', 'dark'), css('.river>.it{display:grid!important}'), {}),
 ]
 
 
