@@ -1,6 +1,6 @@
 # 15. Site QA of web-rc10
 
-Tested: commit `689054e2b`, the code in the release files. Measured on 27 Dec 2026 between 23:06 and 23:44 ET, on an isolated copy of the site with a copy of the database and live market data. Production was only read.
+Tested: commit `689054e2b`, the code in the release files. Measured on 27 Dec 2026 between 23:06 and 23:55 ET, on an isolated copy of the site with a copy of the database and live market data. Production was only read.
 
 **Result: every check of the brief passes.** About 2,700 page loads ended without an error, a contrast fault, a dead link of ours or a page that jumps. Small cosmetic points that stay open are in section 9. What was not tested is in section 10.
 
@@ -161,3 +161,18 @@ Cosmetic points, left as they are by the operator's order of 23:05 ET. None of t
 - Until about 22:20 ET our checker overlooked page jumps in the first half second, because Chrome marks them as caused by the visitor. The figures here are from after that repair.
 - Checks named "earlier" were made on commits of the same evening. Everything else was repeated on `689054e2b`.
 - The checkers are in `tests/release/qa/`. `DESIGN_SYSTEM.md` says how to run them.
+
+## 12. Where the measurements are
+
+On Ultron, in `/home/ultron/pp_f500_rc10_20261227/evidence/`. `qa/SHA256SUMS` lists the files of the first six rows.
+
+| Check | File |
+|---|---|
+| Pages at five sizes | `qa/pages_375_390_820.json`, `qa/pages_1440_1920.json`, `qa/contact_page.json` |
+| Other windows, double text, slower phone, read to the end | `qa/windows_*.json`, `qa/double_text.json`, `qa/slow_*.json`, `qa/phone_read_to_the_end.json` |
+| Homepage criteria and forced states | `qa/homepage_*.json`, `qa/state_engine.log`, `qa/sources_down.json`, `qa/page_left_open.json` |
+| Keyboard, charts, member pages, Firefox | `qa/tab_walk.json`, `qa/buttons_by_key.json`, `qa/charts.json`, `qa/member_pages.json`, `qa/firefox.log` |
+| Links, addresses, search engines | `qa/links.json`, `qa/routes.json`, `qa/search_engines.json` |
+| The live site today; tests; self-tests of the checkers | `qa/live_site_today.json`, `qa/regression_*.log`, `qa/selftest_*` |
+| Drills, rehearsal, check against production | `drill.log`, `rehearsal.log`, `verify_production.log` |
+| Release commands | `../ops/evidence/` |
