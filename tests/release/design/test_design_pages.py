@@ -2,6 +2,8 @@
 import json
 import re
 import time
+import uuid
+from datetime import datetime, timedelta
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -98,6 +100,8 @@ def test_page(path):
             assert form.get('method', '').lower() == 'post', a
     ids = [a['id'] for _, a in d.tags if a.get('id')]
     assert len(ids) == len(set(ids)), sorted({i for i in ids if ids.count(i) > 1})
+    lost = {(k, x) for _, a in d.tags for k in ('aria-labelledby', 'aria-describedby', 'aria-controls', 'for') for x in (a.get(k) or '').split() if x not in ids}
+    assert not lost, f'a label that points to nothing: {lost}'
     code = [body for kind, body in d.inline if kind not in ('application/json', 'application/ld+json')]
     assert len(code) == 1 and 'pp-theme' in code[0], f'{len(code)} inline scripts'
     for kind, body in d.inline:
@@ -271,6 +275,50 @@ def test_a_payment_reaches_the_account(monkeypatch):
 
 def test_the_drafts_tool_is_for_administrators():
     assert [box.get(m, '/sentry', user=u).status_code for u in (None, box.user(m, 'commander'), box.user(m, 'free', admin=True))] == [404, 404, 200]
+
+
+def test_the_sponsors_private_page():
+    """One campaign that was seen and clicked, one that never was. Its address is the only key to it, so no other site may learn it."""
+    import models
+    now = datetime.utcnow()
+    with m.app.app_context():
+        s = models.Sponsor(name='Test sponsor')
+        m.db.session.add(s)
+        m.db.session.flush()
+        seen, quiet = (models.SponsorCampaign(sponsor_id=s.id, name=f'Campaign {k}', dashboard_token=uuid.uuid4().hex, start_date=now - timedelta(days=9), end_date=now + timedelta(days=n))
+                       for k, n in (('seen', 9), ('quiet', -2)))
+        m.db.session.add_all([seen, quiet])
+        m.db.session.flush()
+        m.db.session.add_all([models.AdImpression(campaign_id=seen.id, page_path=p) for p in ('/', '/', '/articles', 'javascript:alert(1)')] + [models.AdClick(campaign_id=seen.id)])
+        m.db.session.commit()
+        keys = seen.dashboard_token, quiet.dashboard_token
+    pages = [box.get(m, '/sponsor/dashboard/' + k) for k in keys]
+    one, two = (r.get_data(as_text=True) for r in pages)
+    assert [r.status_code for r in pages] == [200, 200] and box.get(m, '/sponsor/dashboard/nobody').status_code == 404
+    assert '25.0%' in one and 'Front page' in one and 'href="javascript' not in one and 'Ended' not in one
+    assert 'none yet' in two and 'Nothing was counted' in two and 'Ended' in two
+    assert all('<meta name="referrer" content="no-referrer">' in t and 'noindex' in t for t in (one, two))
+
+
+def test_a_prepared_post_without_replies():
+    import models
+    with m.app.app_context():
+        rows = [models.LaunchSequence(primary_post_copy='A post', thread_replies=r) for r in (None, 'not json', '["Part two"]')]
+        m.db.session.add_all(rows)
+        m.db.session.commit()
+        ids = [r.id for r in rows]
+    boss = box.user(m, 'free', admin=True)
+    assert ['Part two' in box.get(m, f'/launch-console/{i}', boss).get_data(as_text=True) for i in ids] == [False, False, True]
+    assert all(box.get(m, f'/launch-console/{i}', boss).status_code == 200 for i in ids) and box.get(m, f'/launch-console/{ids[0]}').status_code != 200
+
+
+def test_a_mood_index_with_words_we_do_not_know(monkeypatch):
+    from design_f import markets
+    today = int(time.time() // 86400)
+    rows = [(today - n, 40 + n % 9, 'Calm') for n in range(400, -1, -1)]
+    monkeypatch.setattr(markets, 'reading', lambda key: {'at': time.time(), 'value': rows} if key == 'mood_year' else None)
+    r = box.get(m, '/sentiment')
+    assert r.status_code == 200 and b'Days in each mood' in r.data
 
 
 def test_partner_links_work_without_their_file(monkeypatch, tmp_path):

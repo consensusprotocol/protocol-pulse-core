@@ -2,7 +2,7 @@
 
 Each finding was checked in the code before it was accepted or rejected. "Both" means that both reviewers of the package named it.
 Findings that concern open questions of the running site and not this change are passed to the owner directly and are not listed here:
-this repository is public. Raw replies: the folder of each package.
+this repository is public. The outcome of both cycles is in `FINAL_CONSENSUS.md`.
 
 ## Package `account` (Gemini 67, GPT-4o 88)
 
@@ -74,8 +74,8 @@ Found while checking, named by no reviewer: `/charts` and `/intelligence/backtes
 
 | Finding | Checked | Result |
 |---|---|---|
-| P0: `map(attribute=1)` breaks the sponsor page | False: Jinja takes whole numbers; the page is opened in tests | Rejected |
-| P0: `end_date.date()`, `thread_replies` empty | False: both dates are required columns; `from_json` answers `[]` | Rejected |
+| P0: `map(attribute=1)` breaks the sponsor page | False: Jinja takes whole numbers. We wrote here that a test opens the page, and none did: added after cycle 2, with and without figures | Rejected |
+| P0: `end_date.date()`, `thread_replies` empty | False: both dates are required columns; `from_json` answers `[]`. Also tested since cycle 2 | Rejected |
 | P0: `/clips` waits for YouTube | False: that code runs in the background thread of `net.cached` | Rejected |
 | Saving the hub and buying in the shop fail for want of a form token | False: tried in a browser as a Commander, "Saved to your account"; web-rc9's own script adds the token | Rejected |
 | An answer link in the hub is not checked | True: typed in by an administrator, any scheme | **Fixed**: http(s) only |
@@ -152,7 +152,7 @@ bookshop's style sheet and the small scripts. Its first cycle ran on `29f821c78`
 | The address of the unsubscribe page, with its token, reaches the next site | **True** for links that lead away | **Fixed**: `no-referrer` there and on the sponsor's private page |
 | Text at 200 % on `/books` and the other pages at 320 and 390 px | Tried on all 92 pages: `/books` was fine, 15 others got too wide and four printed text over text | **Fixed**; `shoot.py --text 2` repeats the test |
 | `re.sub` fails when a group took no part | False since Python 3.5: such a group is empty | Rejected |
-| The build stops where `/home` is a link | True, and it would say why. It runs on this one machine, where `/home` is a folder | Kept |
+| The build stops where `/home` is a link | True, and it would say why. It runs on this one machine, where `/home` is a folder | **Changed** after cycle 2: the link is followed |
 | The drill fails without `reopen_paths` | True, and it should: web-rc9 always names some | Kept |
 | P0: 404 becomes 500 when the database is down | First kept, because visitors never see it. All three reviewers asked again in cycle 2, so we tried it: **true** for signed-in members, who got a bare server error, as with web-rc9 | **Fixed** after cycle 2: such a page is drawn as for a visitor, so 404 stays 404 and 500 is our own page |
 | P0: unsubscribing by opening a link | True, and web-rc9's own handler. Changing it changes what the emails promise | For the owner |
@@ -160,7 +160,7 @@ bookshop's style sheet and the small scripts. Its first cycle ran on `29f821c78`
 | Token pages kept by caches | The page is asked for anew each time and names no address or person | Rejected |
 | LIVE, STALE and UNAVAILABLE cannot be written in the figure font | False: they are set in Inter; `test_fonts_cover_what_we_write` | Rejected |
 | Small targets in the reading paths | False: the whole row is the link, 54 px or more | Rejected |
-| `pp-curated.js` without its form | False: only the page with the form loads it | Rejected |
+| `pp-curated.js` without its form | False: only the page with the form loads it | Rejected; a guard was added all the same, it is one line |
 | Templates that extend files that do not exist | False: both exist and are tested | Rejected |
 | P1: names on the sharing picture are not escaped (GPT-4o) | False: templates escape by default | Rejected |
 | The sharing picture is hard to read on a phone | It is the template of a picture of 1200 by 630 for other sites, not a page to read | Kept |
