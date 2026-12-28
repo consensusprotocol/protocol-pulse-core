@@ -216,7 +216,7 @@ def main():
     if runs['rc9']['result'] and runs['off']['result']:
         x, y = runs['rc9']['result']['pages'], runs['off']['result']['pages']
         note((x['/newsletter']['status'], y['/newsletter']['status'], y['/newsletter']['to']) == (404, 301, '/subscribe/ghl'), 'off: /newsletter leads to the form')
-        other = [p for p in x if p != '/newsletter' and (x[p]['status'], x[p]['to']) != (y[p]['status'], y[p]['to']) or plain(x[p]['text']) != plain(y[p]['text'])]
+        other = [p for p in x if p != '/newsletter' and ((x[p]['status'], x[p]['to']) != (y[p]['status'], y[p]['to']) or plain(x[p]['text']) != plain(y[p]['text']))]
         note(not other, f'off = rc9: the other {len(x) - 1} addresses with the same answer and the same page', str(other))
         Path(a.scratch, 'rehearsal_diff.json').write_text(json.dumps({p: [plain(x[p]['text']), plain(y[p]['text'])] for p in other}))
     summary = {n: {**run, 'result': run['result'] and {**run['result'], 'pages': {p: {k: v for k, v in d.items() if k != 'text'} for p, d in run['result']['pages'].items()}}} for n, run in runs.items()}
