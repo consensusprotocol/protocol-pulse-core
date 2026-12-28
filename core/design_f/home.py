@@ -87,7 +87,7 @@ def context(now=None):
 
     lead = None
     if not (pulse and pulse['hero']):
-        lead = next((c for c in prominent if timedelta(minutes=-5) <= now - c['filed'] <= LEAD_MAX_AGE), None)
+        lead = next((c for c in prominent if c['filed'] and timedelta(minutes=-5) <= now - c['filed'] <= LEAD_MAX_AGE), None)
         if lead:
             used.add(lead['id'])
     band = [c for c in prominent if c['id'] not in used and c['record']][:3]

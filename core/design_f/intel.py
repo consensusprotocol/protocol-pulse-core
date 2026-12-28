@@ -101,11 +101,11 @@ def _fec():
            'sent': main['transfers_to_affiliated_committee'], 'cash': main['last_cash_on_hand_end_period'],
            'campaigns': sum(totals[i]['independent_expenditures'] or 0 for i in _PACS),  # all three, or no reading at all
            'races': [{'name': _person(r['candidate_name']), 'state': r['candidate_id'][2:4], 'against': r['support_oppose_indicator'] == 'O',
-                      'by': _PACS[r['committee_id']], 'usd': r['total']} for r in races if r['candidate_name'] and r['total'] > 0][:10],
+                      'by': _PACS[r['committee_id']], 'usd': r['total']} for r in races if r['candidate_name'] and r['candidate_id'] and r['total'] > 0][:10],
            'donors': [[_words(n), usd] for n, usd in sorted(gifts.items(), key=lambda g: -g[1])[:5]],
            'others': [[i, _words(t['committee_name']), t['receipts'], t['disbursements']]
                       for i, t in sorted(totals.items(), key=lambda t: -t[1]['receipts']) if i not in _PACS and t['receipts'] > 0]}
-    if not (out['races'] and out['raised']):
+    if not (out['races'] and out['raised']) or None in (out['sent'], out['cash']):
         raise ValueError('FEC totals incomplete')
     return out
 

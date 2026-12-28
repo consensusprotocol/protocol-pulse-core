@@ -13,7 +13,7 @@
 .dates h3 a{display:inline-flex;align-items:center;min-height:44px}.dates h3 a:hover{color:var(--accent)}
 .dates div p{margin-top:-6px;padding-bottom:6px;font:400 14px/1.5 var(--font);color:var(--text-2)}
 @media (max-width:1100px){.dates{columns:1}}
-@media (max-width:640px){.dates li{grid-template-columns:minmax(0,1fr) auto}.dates time{grid-column:1/-1}}
+@media (max-width:640px){.dates li{display:flex;flex-wrap:wrap}.dates time{flex:1 0 100%}.dates li div{flex:1 1 0;min-width:min-content}}
 </style>
 <header class="phead"><h1 class="ph1">Communities and meetups</h1><p class="lede">People who meet to talk about bitcoin, all over the world. Search for your town, or move the map.</p></header>
 {% endblock %}

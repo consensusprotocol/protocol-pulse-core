@@ -53,7 +53,7 @@
     <p class="note">Data: <a href="https://alternative.me/crypto/fear-and-greed-index/" rel="noopener">Alternative.me</a>, one value a day.</p></section>
   <div class="duo">
     <section class="pn" aria-labelledby="zn-h"><h3 class="pn__h" id="zn-h">Days in each mood</h3>
-      {% set top = now.words|map(attribute=1)|max %}<ol class="rb">{% for w, n, share in now.words %}<li><span>{{ w|capitalize }}</span><span><i style="width:{{ '%.1f'|format(100 * n / top) }}%"></i></span><b>{{ n }}<small>{{ '%.0f'|format(share) if share >= 1 or not n else 'under 1' }}%</small></b></li>{% endfor %}</ol>
+      {% set top = now.words|map(attribute=1)|max or 1 %}<ol class="rb">{% for w, n, share in now.words %}<li><span>{{ w|capitalize }}</span><span><i style="width:{{ '%.1f'|format(100 * n / top) }}%"></i></span><b>{{ n }}<small>{{ '%.0f'|format(share) if share >= 1 or not n else 'under 1' }}%</small></b></li>{% endfor %}</ol>
       <p class="note">The last {{ now.n }} days, in the words Alternative.me gives each value.</p></section>
     <section class="pn" aria-labelledby="mk-h"><h3 class="pn__h" id="mk-h">How the number is made</h3>
       <ol class="rb">{% for name, w in (('Price swings', 25), ('Volume, momentum', 25), ('Social media', 15), ('Surveys', 15), ('Bitcoin’s share', 10), ('Google searches', 10)) %}<li><span>{{ name }}</span><span><i style="width:{{ w * 4 }}%"></i></span><b>{{ w }}%</b></li>{% endfor %}</ol>

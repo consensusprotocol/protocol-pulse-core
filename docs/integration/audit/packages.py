@@ -47,7 +47,7 @@ PACKAGES = {
              *(F + n for n in ('signal_terminal.html', 'charts.html', 'predictive_hud.html', 'whale_watcher.html', 'sentiment_dashboard.html', 'nodes.html'))],
     'account': [*(F + n for n in ('login.html', 'register.html', 'join.html', 'commander.html', 'commander_welcome.html', 'commander_onboarding.html', 'premium.html', 'value_stream.html',
                                   'subscribe_ghl.html', 'subscription_success.html', 'subscribe_terminal_success.html', 'api_access.html', 'api_key_success.html', 'api_dashboard.html', 'contact.html')),
-                *(J + n for n in ('pp-forms.js', 'pp-apikey.js', 'pp-commander.js', 'pp-onboarding.js')), D + 'plans.py'],
+                *(J + n for n in ('pp-forms.js', 'pp-apikey.js', 'pp-onboarding.js')), D + 'plans.py'],
     'members': [*(F + n for n in ('commander_dashboard.html', 'dashboard.html', 'premium_hub.html', 'terminal_account.html', 'api_playground.html', 'sponsor_dashboard.html', 'launch_console.html',
                                   'operative_profile.html', 'merch.html', 'merch_success.html', 'faye.html', 'donate_bitcoin.html')),
                 *(J + n for n in ('pp-hub.js', 'pp-code.js', 'pp-playground.js', 'pp-ask.js', 'pp-merch.js', 'pp-faye.js')), *(D + n for n in ('plans.py', 'culture.py'))],

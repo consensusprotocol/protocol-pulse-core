@@ -12,7 +12,7 @@
   var earn = q('[data-earn]');
   function machine() {
     var h = live('hash'), p = live('price'), paid = +earn.getAttribute('data-reward');
-    if (!h || !p || !paid) { ['in', 'cost', 'left'].forEach(function (k) { put(k, 'n/a'); }); put('ph', 'n/a'); put('in-sub', 'the live price or hashrate is not available'); return; }
+    if (!h || !p || !paid) { ['in', 'cost', 'left'].forEach(function (k) { put(k, 'n/a'); }); put('ph', 'n/a'); put('in-sub', 'a reading this needs is not available right now'); return; }
     var each = paid / h.currentHashrate, th = num('#ca-th'), w = num('#ca-w'), btc = each * th * 1e12 * (1 - Math.min(100, num('#ca-fee')) / 100), kwh = w * 24 / 1000, got = btc * p.USD, cost = kwh * num('#ca-kwh'), left = got - cost;
     put('ph', usd(each * 1e15 * p.USD)); put('ph-sub', 'a day, before electricity: ' + sats(each * 1e12).replace(' sats', '') + ' sats per TH/s');
     put('in', usd(got)); put('in-sub', sats(btc)); put('cost', usd(cost)); put('cost-sub', kwh.toFixed(0) + ' kWh'); put('left', usd(left)); put('left-sub', usd(left * 30.4) + ' a month');

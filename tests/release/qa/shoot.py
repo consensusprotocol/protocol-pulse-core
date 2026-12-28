@@ -5,8 +5,8 @@
 
 Per page, view and theme it records: HTTP status, console and page errors, failed and third-party requests, transfer size
 (Chromium's encodedDataLength), FCP / LCP / CLS, horizontal overflow, text contrast (WCAG AA, computed from painted
-backgrounds), tap targets under 44 px on phones and tablets, headings order, and leftovers of the old identity (colours, Bootstrap,
-Font Awesome). Results: OUT/results.json. Exit code 1 when any page fails a hard check.
+backgrounds), text printed over other text, tap targets under 44 px on phones and tablets, headings order, and leftovers of the old identity
+(colours, Bootstrap, Font Awesome). --text 2 doubles the size of all text first, as a phone's own setting does. Results: OUT/results.json. Exit code 1 when any page fails a hard check.
 """
 import argparse
 import asyncio
@@ -104,6 +104,9 @@ async def one(ctx_factory, a, path, view, theme, out):
         if r.status == a.expect != 200:  # the page's own status is intended; anything else that fails still counts
             rec['http'] = [x for x in rec['http'] if x != f'{r.status} {(a.base + path)[:160]}']
             rec['console'] = [x for x in rec['console'] if f'status of {r.status}' not in x]
+        if a.text != 1:
+            await page.evaluate(TEXT, a.text)
+            await page.wait_for_timeout(250)
         rec['audit'] = await page.evaluate(AUDIT, {'mobile': view < 1000})
         rec['links'] = await page.evaluate("[...new Set([...document.querySelectorAll('a[href]')].map(e=>e.href))].filter(h=>/^https?:/.test(h))")
         if not a.no_shots:
@@ -130,6 +133,7 @@ async def main():
     ap.add_argument('--no-shots', action='store_true'); ap.add_argument('--maxh', type=int, default=9000); ap.add_argument('--quiet', action='store_true')
     ap.add_argument('--focus', action='store_true', help='press Tab through every control: each needs a visible ring, on screen')
     ap.add_argument('--slow', action='store_true', help='throttled phone; use with --jobs 1')
+    ap.add_argument('--text', type=float, default=1, help='make all text this many times as large before the checks')
     ap.add_argument('--storage', help='signed-in browser state from session.py')
     ap.add_argument('--expect', type=int, default=200, help='the status these pages should answer with, e.g. 404')
     a = ap.parse_args()
@@ -155,16 +159,19 @@ async def main():
     bad = 0
     for r in res:
         au = r.get('audit') or {}
-        hard = bool(r['errors'] or r['console'] or r['http'] or r.get('status') != a.expect or au.get('overflow') or au.get('contrast') or au.get('legacy') or au.get('small') or au.get('tinyDisplay') or au.get('headings') or (r.get('focus') or {}).get('bad'))
+        hard = bool(r['errors'] or r['console'] or r['http'] or r.get('status') != a.expect or au.get('overflow') or au.get('contrast') or au.get('legacy') or au.get('small') or au.get('tinyDisplay') or au.get('hollow') or au.get('overlap') or au.get('headings') or (r.get('focus') or {}).get('bad'))
         bad += hard
         if a.quiet and not hard:
             continue
         print(f"{'FAIL' if hard else 'ok  '} {r['path']:<30} {r['view']:>4} {r['theme']:<5} {r.get('status')} {r.get('initial_bytes', 0) / 1024:6.0f}KB {r.get('initial_requests', 0):>3}req "
               f"fcp {au.get('fcp')} lcp {au.get('lcp')} cls {au.get('cls')} ovf {au.get('overflow')} contrast {len(au.get('contrast', []))} small {len(au.get('small', []))} legacy {len(au.get('legacy', []))} "
-              f"head {len(au.get('headings', []))} tiny {len(au.get('tinyDisplay', []))} mono {len(au.get('monoText', []))} err {len(r['errors']) + len(r['console'])} http {len(r['http'])}" + (f" focus {r['focus']['stops'] - len(r['focus']['bad'])}/{r['focus']['controls']}" if r.get('focus') else ''))
+              f"head {len(au.get('headings', []))} tiny {len(au.get('tinyDisplay', []))} mono {len(au.get('monoText', []))} hollow {len(au.get('hollow', []))} overlap {len(au.get('overlap', []))} err {len(r['errors']) + len(r['console'])} http {len(r['http'])}" + (f" focus {r['focus']['stops'] - len(r['focus']['bad'])}/{r['focus']['controls']}" if r.get('focus') else ''))
     print(f'{len(res)} loads, {bad} with a hard finding -> {out}/results.json')
     return 1 if bad else 0
 
+
+TEXT = """times => { const all = [...document.querySelectorAll('body *')].filter(e => !e.closest('svg')).map(e => [e, parseFloat(getComputedStyle(e).fontSize)]);
+  for (const [e, size] of all) if (size) e.style.setProperty('font-size', size * times + 'px', 'important'); }"""
 
 VITALS = """;window.__v={cls:0,lcp:0};try{new PerformanceObserver(l=>{for(const e of l.getEntries())if(!e.hadRecentInput)window.__v.cls+=e.value}).observe({type:'layout-shift',buffered:true});
 new PerformanceObserver(l=>{for(const e of l.getEntries())window.__v.lcp=Math.round(e.startTime)}).observe({type:'largest-contentful-paint',buffered:true})}catch(e){}"""

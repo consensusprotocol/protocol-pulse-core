@@ -79,7 +79,6 @@
 /kill-list
 /clips
 /meetup-map
-/sovereign-custody
 /briefing/archive
 /intelligence/demo
 /intelligence/stats

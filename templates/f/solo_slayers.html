@@ -44,7 +44,7 @@
     <div class="np"><h3 class="np__h">By service</h3><dl class="svc">{% for name, n in d.services %}<div><dt>{{ name }}</dt><dd>{{ n }}</dd></div>{% endfor %}</dl></div>
   </div>
   <table class="lt"><thead><tr><th scope="col">Block</th><th scope="col">Found</th><th scope="col">Service</th><th scope="col">Reward with fees</th><th scope="col">At today's price</th></tr></thead><tbody>
-  {% for r in d.rows[:15] %}<tr><td><a href="https://mempool.space/block/{{ r[0] }}" rel="noopener nofollow" target="_blank">{{ '{:,}'.format(r[0]) }}<span class="sr-only"> (opens mempool.space in a new tab)</span></a></td><td>{{ r[5] }}</td><td>{{ r[2] }}</td><td>{{ '%.3f'|format(r[3]) }} BTC</td><td data-btc="{{ r[3] }}"></td></tr>
+  {% for r in d.rows[:15] %}<tr><td><a href="https://mempool.space/block/{{ r[0] }}" rel="noopener nofollow" target="_blank">{{ '{:,}'.format(r[0]) }}<span class="sr-only"> (opens mempool.space in a new tab)</span></a></td><td>{{ r[5] }}</td><td>{{ r[2] }}</td><td>{{ '%.3f'|format(r[3]) }} BTC</td><td data-btc="{{ r[3] }}">n/a</td></tr>
   {% endfor %}</tbody></table>
   <p class="note">Read from the chain by <a href="https://mempool.space/graphs/mining/pools" rel="noopener">mempool.space</a>, which knows a service by the mark it leaves in a block. The mark says which service was used, not how big the machine was. Blocks found through another solo service, or through none, are not counted.</p>
   {% else %}<p class="empty">The list of blocks is not available right now. It appears here by itself as soon as the source answers.</p>{% endif %}

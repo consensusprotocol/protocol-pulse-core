@@ -38,7 +38,7 @@
 .w--f .btn{margin-left:auto}
 .wall .rows5{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:inherit}
 @media(max-width:1100px){.wall{height:auto;min-height:0;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none}.w--p,.w--b,.w--c{grid-column:1/-1;grid-row:auto}.w .ch{flex:none;height:300px}.w--c .ni__chart{flex:none;height:120px}.wall .rows5{grid-template-columns:repeat(2,minmax(0,1fr))}.wall .rows5>:last-child{grid-column:1/-1}}
-@media(max-width:700px){.wall{gap:10px;padding:14px 16px}.w .ch{height:240px}.w--p .w__v{font-size:clamp(52px,17vw,84px)}.w--b .w__v{font-size:44px}.w__v{font-size:27px}.w__v small{display:block;margin:6px 0 0}.w--f .btn{margin:10px 0 0;width:100%}}
+@media(max-width:700px){.wall{gap:10px;padding:14px 16px}.w .ch{height:240px}.w--p .w__v{font-size:clamp(52px,17vw,84px);overflow-wrap:anywhere}.w--b .w__v{font-size:44px}.w__v{font-size:27px}.w__v small{display:block;margin:6px 0 0}.w--f .btn{margin:10px 0 0;width:100%}}
 </style>{% endblock %}
 {% block content %}
 <div class="w w--top"><h1>Bitcoin now</h1><p><span data-clock>&nbsp;</span></p></div>

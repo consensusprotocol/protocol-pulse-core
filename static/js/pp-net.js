@@ -69,7 +69,8 @@
   });
   /* start after the page's other scripts have subscribed */
   document.addEventListener('DOMContentLoaded', function () {
-    var need = Object.keys(P.DEFS).filter(function (id) { return q('[data-state="' + id + '"]') || (id === 'price24' && q('[data-v-chg],[data-chg="1"]')); });
+    var need = Object.keys(P.DEFS).filter(function (id) { return q('[data-state~="' + id + '"]') || (id === 'price24' && q('[data-v-chg],[data-chg="1"]')); });
+    qa('[data-detail]').forEach(function (el) { el.hidden = need.indexOf(el.getAttribute('data-detail')) < 0; }); /* readings this page does not use */
     if (need.length) P.start(need);
   });
 })();

@@ -1,9 +1,11 @@
 """Design on: every public page has the new look, sound structure and working links, and hides what must stay hidden."""
 import json
 import re
+import time
 from html.parser import HTMLParser
 from pathlib import Path
 
+import flask
 import pytest
 
 import design_box as box
@@ -196,6 +198,7 @@ def test_the_unsubscribe_link_works():
     for path, status in (('/unsubscribe?token=nobody', 404), ('/unsubscribe', 400)):
         r = box.get(m, path)
         assert r.status_code == status and b'This link does not work.' in r.data and b'pp-system.css' in r.data
+        assert b'<meta name="referrer" content="no-referrer">' in r.data  # the address holds the reader's token
 
 
 def test_set_password_page_keeps_the_rules_of_its_handler():
@@ -217,6 +220,41 @@ def test_set_password_page_keeps_the_rules_of_its_handler():
     assert send('wrong', password='a long enough one', confirm='a long enough one').status_code in (400, 403) and holds('correct horse battery staple')
     r = send(password='a long enough one', confirm='a long enough one')
     assert (r.status_code, r.headers['Location']) == (302, '/') and holds('a long enough one')
+
+
+def test_a_payment_reaches_the_account(monkeypatch):
+    """Of the three Commander checkouts of web-rc9 only /terminal/checkout tells Stripe the plan and the account. The site's signed
+    webhook does nothing for a payment that names no plan, so every button leads to that one."""
+    import models
+    import stripe
+    from services.monetization_service import monetization_service
+    sent = []
+    monkeypatch.setenv('STRIPE_SECRET_KEY', 'none')
+    monkeypatch.setenv('STRIPE_WEBHOOK_SECRET', 'none')
+    monkeypatch.setattr(monetization_service, 'initialized', True)
+    monkeypatch.setattr(stripe.checkout.Session, 'create', lambda **k: sent.append(k) or type('Session', (), {'url': 'https://stripe.test/pay', 'id': 'cs_1'}))
+    monkeypatch.setattr(stripe.Webhook, 'construct_event', lambda *a: {'type': 'checkout.session.completed', 'data': {'object': {
+        'metadata': sent[-1].get('metadata', {}), 'customer_email': sent[-1].get('customer_email'), 'customer_details': {'email': mail}}}})
+
+    def plan_after(path):
+        assert box.get(m, path, user=one).headers['Location'] == 'https://stripe.test/pay'
+        assert box.client(m).post('/webhook/stripe', base_url=box.HTTPS, data=b'{}').status_code in (200, 400)
+        with m.app.app_context():
+            return m.db.session.get(models.User, one).subscription_tier
+    one = box.user(m, 'free')
+    with m.app.app_context():
+        mail = m.db.session.get(models.User, one).email
+    assert (plan_after('/checkout/commander'), plan_after('/terminal/checkout')) == ('free', 'commander')
+
+    free, member = box.user(m, 'free'), box.user(m, 'commander')
+    for path in ('/join', '/commander', '/value-stream'):
+        for who, says in ((None, 'Log in and activate'), (free, 'Activate Commander'), (member, None)):
+            t = box.get(m, path, user=who).get_data(as_text=True)
+            assert '/checkout/commander' not in t and ('href="/terminal/checkout"' in t) == bool(says) and (says or '') in t, (path, says)
+    here = box.get(m, '/terminal/checkout').headers['Location']
+    assert here.startswith('/login?next=') and b'choose Commander again to pay' in box.get(m, here).data and b'to pay' not in box.get(m, '/login').data
+    assert box.get(m, '/intelligence?activated=1?session_id=cs_1').headers['Location'] == '/commander/welcome'  # Stripe's way back
+    assert box.get(m, '/intelligence').headers['Location'] == '/terminal'
 
 
 def test_the_drafts_tool_is_for_administrators():
@@ -258,11 +296,30 @@ def test_error_pages():
     assert 429 in codes, codes
     r = c.get('/contact', base_url=box.HTTPS, headers={'Accept': 'text/html'})
     assert r.status_code == 429 and b'<h1' in r.data
+    for page in ('429.html', '500.html'):  # after a form was sent, "Try again" would ask for an address that only takes forms
+        for method, again in (('GET', True), ('POST', False)):
+            with m.app.test_request_context('/donate', method=method):
+                assert ('Try again</a>' in flask.render_template(page)) == again
 
 
 @pytest.mark.parametrize('q', ODD, ids=range(len(ODD)))
 def test_odd_searches_are_answered(q):
     assert box.get(m, '/search?q=' + q).status_code == 200
+
+
+def test_a_broken_search_does_not_say_nothing_matches(monkeypatch):
+    import sqlalchemy
+    from design_f import reading
+    monkeypatch.setattr(reading, 'text', lambda s: sqlalchemy.text(s.replace('articles_fts', 'articles_gone')))
+    r = box.get(m, '/search?q=bitcoin')
+    assert r.status_code == 503 and b'The search does not answer right now' in r.data and b'Nothing matches' not in r.data
+
+
+def test_a_figure_from_several_readings_names_them_all(monkeypatch):
+    from design_f import markets
+    assert 'Income per petahash</h2><div class="np__s">Not available right now.' in box.get(m, '/mining').get_data(as_text=True)
+    monkeypatch.setattr(markets, 'reading', lambda key: {'at': time.time(), 'value': {'reward': 451.0, 'fees': 1.5, 'last': 930000}} if key == 'rewards_day' else None)
+    assert '<div class="np" data-state="hash price"><h2 class="np__h">Income per petahash <i class="st-dot">' in box.get(m, '/mining').get_data(as_text=True)
 
 
 def test_alert_statistics_keep_the_rule_of_their_handler():

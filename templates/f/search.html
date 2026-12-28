@@ -12,6 +12,7 @@
   <h2 class="sr-only">Results for {{ q }}</h2>
   <div class="rows srch">{% for a in items %}<article class="it"><div class="im">{{ m.img(a, '(max-width:900px) 92px, 200px', 200, 125, loop.index > 3) }}</div><div class="tx"><h3><a href="{{ a.path }}">{{ a.title }}</a></h3><p>{{ a.marked }}</p>{{ m.ev(a, true) }}</div>{{ m.save(a) }}</article>{% endfor %}</div>
   {{ m.pages(pager, 'matching reports') }}
+  {% elif down %}<div class="empty" role="alert"><h2>The search does not answer right now</h2><p>That is our fault, not yours. Please try again in a few minutes, or browse <a class="link" href="/articles">all reporting</a>.</p></div>
   {% else %}<div class="empty"><h2>Nothing matches “{{ q }}”</h2><p>Every word has to appear in a report's headline, summary or topic. Try fewer words, or browse <a class="link" href="/articles">all reporting</a>.</p></div>{% endif %}
 {% else %}<p class="note">Searches the headline, summary and topic of every report we have filed.</p>{% endif %}
 {% endblock %}

@@ -8,6 +8,7 @@ Two more things that only a browser shows: where the keyboard is, and how the pa
   stalled  a source whose answer stops half-way is asked again
   copy     a page that the browser takes from its own copy five hours later does not call its old figures live
   fast, slow   a visitor's clock that is an hour wrong changes nothing
+  together a figure made of two readings is only as good as the worse one
   replaced a chart that is no longer in the page stops listening
   focus    a pressed button that disappears leaves the keyboard at the next one, or at the start of the page's content
   modes    high contrast keeps the coloured dots; paper gets no bars that belong to the screen
@@ -26,7 +27,7 @@ PLANTS = {
     'stalled': (".then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).finally(function () { clearTimeout(to); });",
                 ".then(function (r) { clearTimeout(to); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });"),
     'fast': ('skew = ahead;', 'skew = 0;'), 'slow': ('skew = ahead;', 'skew = 0;'),
-    'replaced': ('=== GONE)', '=== null)'), 'focus': ('if (!b.offsetParent) {', 'if (false) {'), 'modes': (',.readbar,.pbar{display:none!important}', '{display:none!important}'),
+    'together': ('return RANK[b] - RANK[a];', 'return 0;'), 'replaced': ('=== GONE)', '=== null)'), 'focus': ('if (!b.offsetParent) {', 'if (false) {'), 'modes': (',.readbar,.pbar{display:none!important}', '{display:none!important}'),
 }
 STALL = """window.__stall = false; const real = window.fetch;
 window.fetch = (u, o) => !(window.__stall && String(u).includes('/api/v1/prices')) ? real(u, o) : (window.__stalled = (window.__stalled || 0) + 1,
@@ -41,7 +42,7 @@ def shift(hours):
 class Source:
     """mempool.space as this test wants it; its clock runs with the browser's."""
     def __init__(self):
-        self.ahead, self.usd, self.bad, self.asked = 0, 90000, None, 0
+        self.ahead, self.usd, self.bad, self.asked, self.no = 0, 90000, None, 0, None
 
     async def answer(self, route):
         path, t = route.request.url.split('mempool.space')[1].split('?')[0], int(time.time() + self.ahead)
@@ -53,7 +54,7 @@ class Source:
             '/api/v1/mining/hashrate/1m': {'currentHashrate': 1.1e21, 'hashrates': [{'timestamp': t - 86400 * i, 'avgHashrate': 1e21} for i in range(30, 0, -1)]},
             '/api/mempool': {'count': 50000, 'vsize': 4e7, 'fee_histogram': [[2, 3e7], [1, 1e7]]}}
         self.asked += path == '/api/v1/prices'
-        await route.fulfill(status=200, headers={'Access-Control-Allow-Origin': '*'}, content_type='application/json', body=json.dumps(self.bad if self.bad is not None else good.get(path, {})))
+        await route.fulfill(status=200, headers={'Access-Control-Allow-Origin': '*'}, content_type='application/json', body=json.dumps({} if path == self.no else self.bad if self.bad is not None else good.get(path, {})))
 
 
 async def open_page(browser, name, a, path, hours=None):
@@ -118,6 +119,17 @@ async def stalled(browser, a):
     now = await page.evaluate(GET, 'price')
     await page.context.close()
     return ([] if hung else ['not tested: no read was held up']) + ([] if now['usd'] == 91000 and now['state'] == 'live' else [f'after the source recovered: {now["usd"]}, {now["state"]}'])
+
+
+async def together(browser, a):
+    page, src = await open_page(browser, 'together', a, '/mining')
+    states = "() => { const e = document.querySelector('[data-out=ph]'); return [e ? e.closest('.np').dataset.st : 'no such tile', PP.state('hash'), PP.state('price')]; }"
+    before = await page.evaluate(states)
+    src.no = '/api/v1/prices'
+    await ahead(page, src, 12)
+    after = await page.evaluate(states)
+    await page.context.close()
+    return [] if (before, after) == (['live'] * 3, ['stale', 'live', 'stale']) else [f'tile, hashrate, price: {before} became {after}']
 
 
 async def copy(browser, a):
@@ -201,7 +213,7 @@ async def main():
     a = ap.parse_args()
     async with async_playwright() as pw:
         b, alone = await pw.chromium.launch(), await pw.chromium.launch(args=['--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1'])
-        jobs = {'answer': answer(b, a), 'stalled': stalled(b, a), 'copy': copy(alone, a), 'fast': wrong_clock(b, a, 'fast', 1), 'slow': wrong_clock(b, a, 'slow', -1), 'replaced': replaced(b, a),
+        jobs = {'answer': answer(b, a), 'stalled': stalled(b, a), 'copy': copy(alone, a), 'fast': wrong_clock(b, a, 'fast', 1), 'slow': wrong_clock(b, a, 'slow', -1), 'replaced': replaced(b, a), 'together': together(b, a),
                 'focus': focus(b, a), 'modes': modes(b, a)}
         found = dict(zip(jobs, await asyncio.gather(*jobs.values())))
         await b.close()

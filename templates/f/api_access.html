@@ -16,7 +16,7 @@
 .steps p{margin-top:6px;color:var(--text-2);font-size:16px;line-height:1.6;max-width:70ch}
 .steps code{font:500 14px/1.6 var(--mono);color:var(--text);overflow-wrap:anywhere}
 .code{margin-top:12px;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface);overflow-x:auto;font:400 13.5px/1.65 var(--mono);white-space:pre}
-@media(max-width:640px){.pr thead{display:none}.pr tr{display:block;padding:14px 0;border-top:1px solid var(--line)}.pr tbody tr:first-child{border-top:0;padding-top:0}.pr th,.pr td{display:block;border:0;padding:0 0 4px}.pr td{font-size:16px}.pr b{display:inline}.pr td[data-l]::before{content:attr(data-l) ': '}}
+@media(max-width:640px){.pr thead{display:none}.pr tr{display:block;padding:14px 0;border-top:1px solid var(--line)}.pr tbody tr:first-child{border-top:0;padding-top:0}.pr th,.pr td{display:block;border:0;padding:0 0 4px;overflow-wrap:anywhere}.pr td{font-size:16px}.pr b{display:inline}.pr tbody th,.pr b,.pr small{white-space:normal}.pr td[data-l]::before{content:attr(data-l) ': '}}
 </style>{% endblock %}
 {# What each address returns, and whether it asks for payment today. The price and the time come from ENDPOINT_PRICING in core/services/lsat_service.py. #}
 {% set about = {

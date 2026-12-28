@@ -115,7 +115,7 @@ Found while checking, named by no reviewer: `/charts` and `/intelligence/backtes
 | A test share may run nothing | False: pytest itself ends with an error then | Rejected |
 | Book filter without JavaScript | False: the last value wins, as the code says; tried | Rejected |
 | Navigation wraps at 1024 px; text cut at 320 px; menu cut | False: looked at in pictures | Rejected |
-| Sources missing on phones | False: the homepage has them under the readings | Rejected |
+| Sources missing on phones | First judged false, because the homepage has them under the readings. **True** for the ten other pages with the strip: cycle 2 said it again, and we looked | **Fixed** after cycle 2: up to 900 px the whole strip opens them |
 | Text at 200 %, wider text spacing | 93 pages at two widths with the spacing of WCAG 1.4.12 | **Fixed**: block tiles wrap. Long video titles end in "…" and are complete at the link |
 | Copying without the browser's permission | True | **Fixed** |
 | Menu and page start at different left edges | True, 76 px at every size | Kept: the approved prototype F has the same wider menu |
@@ -137,6 +137,33 @@ Terminal were too small. **Fixed**; the checker now measures tablets too.
 | Tracker table without headings (GPT-4o) | False: it has three | Rejected |
 | "Tax is your own question" (GPT-4o) | The next sentence says to ask someone who knows the rules | Kept |
 | Date of the privacy policy | The policy is the owner's text and was not changed | Kept, listed in the report |
+
+## Package `release` (Gemini 76, GPT-4o 79)
+
+This package was made after cycle 1 of the others: the build, the drill, the rehearsal, the pages of last resort, the token pages, the
+bookshop's style sheet and the small scripts. Its first cycle ran on `29f821c78`.
+
+| Finding | Checked | Result |
+|---|---|---|
+| The rehearsal counts a page that breaks only in the case "design on" | **True** | **Fixed**: every case counts. Four pages that fail today without the design are named in the script, any other error fails the rehearsal |
+| Files that a style sheet asks for are never checked | **True** | **Fixed**: the rehearsal follows `url(…)` in every style sheet, and a new test looks for every file the pages, scripts and style sheets name (48) |
+| "Try again" after a form was sent asks for an address that only takes forms | **True** for the pages 429 and 500 | **Fixed**: the button is left out after a form |
+| Pressed buttons on `/books` cannot be told from the others in high contrast | **True**, seen in a picture | **Fixed** for every pressed button of the site |
+| The address of the unsubscribe page, with its token, reaches the next site | **True** for links that lead away | **Fixed**: `no-referrer` there and on the sponsor's private page |
+| Text at 200 % on `/books` and the other pages at 320 and 390 px | Tried on all 92 pages: `/books` was fine, 15 others got too wide and four printed text over text | **Fixed**; `shoot.py --text 2` repeats the test |
+| `re.sub` fails when a group took no part | False since Python 3.5: such a group is empty | Rejected |
+| The build stops where `/home` is a link | True, and it would say why. It runs on this one machine, where `/home` is a folder | Kept |
+| The drill fails without `reopen_paths` | True, and it should: web-rc9 always names some | Kept |
+| P0: 404 becomes 500 when the database is down | Not for visitors: the page asks the database nothing. For signed-in members the login itself needs the database, as in web-rc9 | Kept |
+| P0: unsubscribing by opening a link | True, and web-rc9's own handler. Changing it changes what the emails promise | For the owner |
+| `set_password.html` shows no error | False: the page frame shows the messages; the page needs a login and has no token in its address | Rejected |
+| Token pages kept by caches | The page is asked for anew each time and names no address or person | Rejected |
+| LIVE, STALE and UNAVAILABLE cannot be written in the figure font | False: they are set in Inter; `test_fonts_cover_what_we_write` | Rejected |
+| Small targets in the reading paths | False: the whole row is the link, 54 px or more | Rejected |
+| `pp-curated.js` without its form | False: only the page with the form loads it | Rejected |
+| Templates that extend files that do not exist | False: both exist and are tested | Rejected |
+| P1: names on the sharing picture are not escaped (GPT-4o) | False: templates escape by default | Rejected |
+| The sharing picture is hard to read on a phone | It is the template of a picture of 1200 by 630 for other sites, not a page to read | Kept |
 
 ## Found by our own checks after cycle 1
 

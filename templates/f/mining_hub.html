@@ -37,7 +37,8 @@
 <div class="tl">
   <div class="np" data-state="hash"><h2 class="np__h">Hashrate <i class="st-dot"></i></h2><div class="np__v val sk" data-n-hash>0,000</div><svg class="spk val" viewBox="0 0 200 34" preserveAspectRatio="none" aria-hidden="true" data-n-spark></svg><div class="np__s val">an estimate, last 30 days</div>{{ unav() }}<span data-age="hash">loading…</span></div>
   <div class="np" data-state="diff"><h2 class="np__h">Next adjustment <i class="st-dot"></i></h2><div class="np__v val sk" data-n-diff>+0.00%</div><div class="bar val"><i data-n-bar></i></div><div class="np__s val" data-n-diff-sub>&nbsp;</div>{{ unav() }}<span data-age="diff">loading…</span></div>
-  <div class="np" data-state="hash"><h2 class="np__h">Income per petahash <i class="st-dot"></i></h2><div class="np__v val sk" data-out="ph">$00.00</div><div class="np__s val" data-out="ph-sub">a day, before electricity</div>{{ unav() }}<span data-age="hash">loading…</span></div>
+  {% if rewards %}<div class="np" data-state="hash price"><h2 class="np__h">Income per petahash <i class="st-dot"></i></h2><div class="np__v val sk" data-out="ph">$00.00</div><div class="np__s val" data-out="ph-sub">a day, before electricity</div>{{ unav() }}<span data-age="hash">loading…</span></div>
+  {% else %}<div class="np"><h2 class="np__h">Income per petahash</h2><div class="np__s">Not available right now.</div></div>{% endif %}
   <div class="np"><h2 class="np__h">Fees in the reward</h2>{% if rewards %}<div class="np__v">{{ '%.1f'|format(100 * rewards.fees / rewards.reward) }}%</div><div class="np__s">Miners earned {{ '{:,.1f}'.format(rewards.reward) }} BTC with the 144 blocks to {{ '{:,}'.format(rewards['last']) }}; {{ '%.2f'|format(rewards.fees) }} BTC of it were fees.</div>{% else %}<div class="np__s">Not available right now.</div>{% endif %}</div>
 </div>
 

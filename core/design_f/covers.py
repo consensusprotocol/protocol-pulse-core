@@ -70,9 +70,13 @@ def serve(kind, width, name):
                 im = im.convert('RGB')
                 im.thumbnail((width, width))
                 fd, tmp = tempfile.mkstemp(dir=out.parent, suffix='.tmp')
-                with os.fdopen(fd, 'wb') as f:
-                    im.save(f, 'WEBP', quality=78, method=4)
-                os.replace(tmp, out)
+                try:
+                    with os.fdopen(fd, 'wb') as f:
+                        im.save(f, 'WEBP', quality=78, method=4)
+                    os.replace(tmp, out)
+                except BaseException:  # no half-written copies left behind on a full disk
+                    os.unlink(tmp)
+                    raise
         return send_file(out, mimetype='image/webp', max_age=31536000)
     except (ImportError, OSError, SyntaxError, ValueError):  # no Pillow, a damaged image, no space for the copy: the original still works
         return send_file(src, max_age=86400)

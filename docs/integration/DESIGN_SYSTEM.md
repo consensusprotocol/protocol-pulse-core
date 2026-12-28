@@ -60,7 +60,10 @@ Page-only CSS goes in a `<style>` inside `{% block head %}`.
     so the last good reading stays; the readings of the first paint are checked in `net._USABLE`, those of the browser by `ok` in `DEFS`
     (`pp-system.js`).
 12. One name in `net.cached` belongs to one reader. Two readers under one name give each other's data to the pages.
-13. A callback given to `PP.on` or `PP.tick` returns `PP.GONE` when its element has left the page, and is then forgotten.
+13. A figure made of several readings names them all, `data-state="hash price"`: the worst one decides its state.
+14. A tile never says LIVE or STALE while its value is empty or "n/a". If the page cannot work a figure out, it is a plain tile without a
+    dot that says "Not available right now." `shoot.py` reports the others as `hollow`. This shows on the first visit after a start.
+15. A callback given to `PP.on` or `PP.tick` returns `PP.GONE` when its element has left the page, and is then forgotten.
 
 ## Charts
 
@@ -76,10 +79,16 @@ A control that is pressed must never leave the keyboard on nothing: a screen rea
 - A button that waits for an answer is switched off with `PP.off(button, true)`, not with `disabled`, which takes the focus away.
 - When a pressed control disappears or its list is drawn anew, the script says where the focus goes: the next one of its kind, what was
   opened, or the start of the content.
-- What opens over the page closes with Escape and gives the focus back to the button that opened it.
+- What opens over the page closes with Escape and gives the focus back to the button that opened it. That includes the sources of the
+  network strip: up to 900 px the whole strip is their button.
 - A page that reads itself again leaves the part alone in which the keyboard is.
 - Long lists show 40 entries and a "Show all" button. A map marker that the list beside it also names is no tab stop of its own.
 - `keys_qa.py` presses every button on a page by key and finds what breaks these rules, and buttons that do nothing.
+
+## Large text
+
+Phones let people double the size of all text. `shoot.py --text 2` does that and reports a page that gets wider than the screen and text
+printed over other text. Whole items wrap to the next line (`flex-wrap`, `min-width:min-content`); numbers do not break.
 
 ## High contrast and paper
 

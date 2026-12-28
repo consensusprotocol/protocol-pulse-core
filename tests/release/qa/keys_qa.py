@@ -33,9 +33,10 @@ TAKE = """(i) => { const e = document.querySelector('[data-kq="' + i + '"]'); if
   return {name: (e.getAttribute('aria-label') || e.textContent || e.title || '').trim().replace(/\\s+/g, ' ').slice(0, 50) || e.className, chosen: ['aria-pressed', 'aria-selected', 'aria-checked'].some((a) => e.getAttribute(a) === 'true') || e.hasAttribute('aria-current')}; }"""
 SEE = """(i) => { const a = document.activeElement, e = document.querySelector('[data-kq="' + i + '"]');
   const c = e && document.getElementById(e.getAttribute('aria-controls')), over = !c || /absolute|fixed/.test(getComputedStyle(c).position);  /* a text that folds out in its place is no menu */
-  return {n: window.__kq.n, fresh: window.__kq.idle === null, lost: !a || a === document.body, same: a === e, open: !!e && over && e.getAttribute('aria-expanded') === 'true' || !!document.querySelector('dialog[open]')}; }"""
+  return {n: window.__kq.n, fresh: window.__kq.idle === null, lost: !a || a === document.body, same: a === e, open: !!e && over && (e.getAttribute('aria-expanded') === 'true' ||
+    e.tagName === 'SUMMARY' && e.parentElement.open && [...e.parentElement.children].some((x) => x !== e && /absolute|fixed/.test(getComputedStyle(x).position))) || !!document.querySelector('dialog[open]')}; }"""
 PLANT = """(() => { const add = () => { const d = document.createElement('div'); d.style.cssText = 'position:relative;z-index:99999';
-  d.innerHTML = '<button type="button" class="pl-lost">Planted: goes away</button><button type="button" class="pl-dead">Planted: does nothing</button><button type="button" class="pl-shut" aria-expanded="false">Planted: stays open</button>';
+  d.innerHTML = '<button type="button" class="pl-lost">Planted: goes away</button><button type="button" class="pl-dead">Planted: does nothing</button><button type="button" class="pl-shut" aria-expanded="false">Planted: stays open</button><details><summary>Planted: panel stays</summary><p style="position:absolute;z-index:9">Over the page</p></details>';
   document.body.prepend(d); d.children[0].onclick = function () { this.remove(); }; d.children[2].onclick = function () { this.setAttribute('aria-expanded', 'true'); }; };
   addEventListener('DOMContentLoaded', add); })()"""
 
@@ -138,11 +139,11 @@ async def main():
         await browser.close()
     json.dump(rows, open(a.out, 'w'), indent=1)
     if a.plant:
-        want = {'lost', 'dead', 'shut'}
-        bad = [r for r in rows if {f[0] for f in r['found'] if 'Planted' in f[1]} != want]
+        want = {'lost Planted: goes away', 'dead Planted: does nothing', 'shut Planted: stays open', 'shut Planted: panel stays'}
+        bad = [r for r in rows if {f'{kind} {what}'.split(' (')[0] for kind, what in r['found'] if 'Planted' in what} != want]
         for r in bad:
             print('MISSED', r['path'], r['view'], r['found'])
-        print(f'{len(rows) - len(bad)} of {len(rows)} pages: all three planted faults were noticed')
+        print(f'{len(rows) - len(bad)} of {len(rows)} pages: all four planted faults were noticed')
         return 1 if bad else 0
     for r in rows:
         for kind, what in r['found']:

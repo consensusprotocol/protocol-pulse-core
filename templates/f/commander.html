@@ -26,9 +26,10 @@
 <div class="cm">
   <section class="cm__buy" aria-labelledby="buy"><h2 id="buy">Commander membership</h2><p class="cm__p">$29<small>/mo</small></p>
     {% if member %}<a class="btn btn--primary btn--wide" href="/hub">Open your hub</a><p>This account has {{ 'Sovereign' if current_user.subscription_tier == 'sovereign' else 'Commander' }}. You do not need to pay again.</p>
-    {% else %}<button class="btn btn--primary btn--wide" type="button" id="cmd-activate">Activate Commander — $29/mo</button>
-    <p class="ferr" role="alert" id="cmd-error" hidden></p>
-    <p>{% if current_user.is_authenticated %}Pay with the address of this account, {{ current_user.email }}. That is how we match the payment to it.{% else %}<a class="link" href="/register">Create your account</a> first and pay with the same email address. That is how we match the payment to you.{% endif %}</p>
+    {% elif current_user.is_authenticated %}<a class="btn btn--primary btn--wide" href="/terminal/checkout">Activate Commander — $29/mo</a>
+    <p>You pay as {{ current_user.email }}. Stripe shows the amount before you confirm it.</p>
+    {% else %}<a class="btn btn--primary btn--wide" href="/terminal/checkout">Log in and activate</a>
+    <p>New here? <a class="link" href="/register">Create a free account</a> first, so that the payment finds you.</p>{% endif %}{% if not member %}
     <p>Card payment through Stripe, billed monthly. Paying in bitcoin is not possible yet. To cancel, <a class="link" href="/contact">write to us</a>.</p>
     <p><a class="link" href="/commander/dashboard">Already a Commander? Open the dashboard</a></p>{% endif %}
   </section>
@@ -46,4 +47,3 @@
   </section>
 </div>
 {% endblock %}
-{% block scripts %}{% if not member %}<script src="{{ asset_url('js/pp-commander.js') }}" defer></script>{% endif %}{% endblock %}

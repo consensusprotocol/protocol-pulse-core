@@ -5,6 +5,7 @@
 {% block content %}
 <div class="fpage"><div class="fcard">
   <h1>Log in</h1>
+  {% if '/terminal/checkout' in request.args.get('next', '') %}<p class="hint">Commander belongs to an account. After you log in, choose Commander again to pay.</p>{% endif %}
   <form method="post" id="loginForm">
     <input type="hidden" name="csrf_token" value="{{ pp_csrf() }}">
     <div class="field"><label for="username">Email</label><input type="email" id="username" name="username" autocomplete="email" required autofocus></div>

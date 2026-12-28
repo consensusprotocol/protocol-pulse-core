@@ -1,11 +1,13 @@
 """News list, topics, article and search pages. Laws followed: ARTICLE_PAGE_LAWS (cover_image_url only, slug addresses,
 twenty per page, working topic filters, 720px body, no sidebar). No provider is called and nothing is written."""
+import logging
 import re
 from urllib.parse import quote_plus
 
 from flask import Response, abort, redirect, render_template, request, url_for
 from markupsafe import Markup, escape
 from sqlalchemy import func, text
+from sqlalchemy.exc import DBAPIError
 
 from . import covers
 from .filters import article_path, card, plain
@@ -100,29 +102,38 @@ def article(article):
                            share_image=covers.share(article.cover_image_url), canonical=url_for('pages.article_detail_by_slug', slug=article.slug) if article.slug else request.path)
 
 
-def search():
+def _find(words, q, topic):
     import models
+    run = models.db.session.execute
+    where = 'FROM articles JOIN articles_fts ON articles.id = articles_fts.rowid WHERE articles_fts MATCH :w AND articles.published = 1'
+    by_topic = run(text(f'SELECT articles.category, count(*) {where} GROUP BY 1 ORDER BY 2 DESC'), {'w': words}).fetchall()
+    pager = _pager(_page(), sum(n for c, n in by_topic if not topic or c == topic), q=q, category=topic)
+    hits = run(text(f"SELECT articles.id, highlight(articles_fts, 1, char(1), char(2)) {where} AND (:c = '' OR articles.category = :c) "
+                    'ORDER BY rank LIMIT :n OFFSET :o'), {'w': words, 'c': topic, 'n': PER_PAGE, 'o': pager['offset']}).fetchall()
+    rows = {a.id: a for a in models.Article.query.filter(models.Article.id.in_([h[0] for h in hits])).all()}
+    items = []
+    for i, marked in hits:
+        if i in rows:
+            c = card(rows[i])
+            c['marked'] = Markup(str(escape(plain(marked, 260))).replace('\x01', '<mark>').replace('\x02', '</mark>'))
+            if c['marked'].count('<mark>') != c['marked'].count('</mark>'):  # the cut fell inside a match
+                c['marked'] += Markup('</mark>')
+            items.append(c)
+    return items, by_topic, pager
+
+
+def search():
     q = ' '.join((request.args.get('q') or '').replace('\0', ' ').split())[:120]  # SQLite ends its text at a NUL
     topic = (request.args.get('category') or '').strip()[:60]
     words = ' '.join('"%s"' % w.replace('"', '""') for w in q.split() if re.search(r'\w', w))
-    items, by_topic, pager = [], [], _pager(1, 0)
+    (items, by_topic, pager), down = ([], [], _pager(1, 0)), False
     if words:
-        run = models.db.session.execute
-        where = 'FROM articles JOIN articles_fts ON articles.id = articles_fts.rowid WHERE articles_fts MATCH :w AND articles.published = 1'
-        by_topic = run(text(f'SELECT articles.category, count(*) {where} GROUP BY 1 ORDER BY 2 DESC'), {'w': words}).fetchall()
-        total = sum(n for c, n in by_topic if not topic or c == topic)
-        pager = _pager(_page(), total, q=q, category=topic)
-        hits = run(text(f"SELECT articles.id, highlight(articles_fts, 1, char(1), char(2)) {where} AND (:c = '' OR articles.category = :c) "
-                        'ORDER BY rank LIMIT :n OFFSET :o'), {'w': words, 'c': topic, 'n': PER_PAGE, 'o': pager['offset']}).fetchall()
-        rows = {a.id: a for a in models.Article.query.filter(models.Article.id.in_([h[0] for h in hits])).all()}
-        for i, marked in hits:
-            if i in rows:
-                c = card(rows[i])
-                c['marked'] = Markup(str(escape(plain(marked, 260))).replace('\x01', '<mark>').replace('\x02', '</mark>'))
-                if c['marked'].count('<mark>') != c['marked'].count('</mark>'):  # the cut fell inside a match
-                    c['marked'] += Markup('</mark>')
-                items.append(c)
-    return render_template('search.html', q=q, topic=topic, items=items, topics=by_topic, pager=pager)
+        try:
+            items, by_topic, pager = _find(words, q, topic)
+        except DBAPIError as e:  # the index is missing or damaged: "nothing matches" would not be true
+            logging.warning('search: %s', e.orig)
+            down = True
+    return render_template('search.html', q=q, topic=topic, items=items, topics=by_topic, pager=pager, down=down), 503 if down else 200
 
 
 # The pages a search engine should know, each under the one address it calls itself by. /books is closed to search engines by

@@ -36,7 +36,7 @@
 .pools .bar i{background:var(--data-line)}
 .lv-src li{font:500 13px/1.55 var(--font);color:var(--text-2);padding:9px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
 @media (max-width:1100px){.lv-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:900px){.lv-two{grid-template-columns:minmax(0,1fr);gap:0;padding-top:40px}.lv-two>*+*{padding-top:40px}.lv-g{gap:12px}.lv-g .np__v{font-size:21px}.lv-g .ladder{display:block}.lv-g .ladder div{display:flex;justify-content:space-between;padding:3px 0;border:0;background:none;font-size:12px}.chain{margin:0 -16px;padding:0 16px 6px}}
+@media (max-width:900px){.lv-two{grid-template-columns:minmax(0,1fr);gap:0;padding-top:40px}.lv-two>*+*{padding-top:40px}.lv-g{gap:12px}.lv-g .np__v{font-size:21px}.chain{margin:0 -16px;padding:0 16px 6px}}
 @media (max-width:600px){.lv-t .opt{display:none}}
 </style>{% endblock %}
 {% macro tile(key, title, val, sub='') %}<div class="np" data-state="{{ key }}"><h2 class="np__h">{{ title }} <i class="st-dot"></i></h2><div class="np__v val sk" data-{{ val }}>00,000</div>{{ caller() }}<span class="unav">no answer from mempool.space</span><span data-age="{{ key }}">loading…</span></div>{% endmacro %}

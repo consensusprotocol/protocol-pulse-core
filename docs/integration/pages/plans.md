@@ -2,7 +2,7 @@
 
 21 templates in `templates/f/`, rebuilt on the shared page frame. Handlers in `core/design_f/plans.py`, switched on by one
 `@features.design(...)` line each in `core/routes_pages.py` and `core/routes_auth.py`. Scripts: `static/js/pp-sponsors.js`,
-`pp-commander.js`, `pp-onboarding.js`, `pp-playground.js`, `pp-apikey.js`, `pp-ask.js`, `pp-curated.js`, `pp-hub.js`.
+`pp-onboarding.js`, `pp-playground.js`, `pp-apikey.js`, `pp-ask.js`, `pp-curated.js`, `pp-hub.js`.
 Prices, forms, field names, checkout addresses and page gates are as they were.
 
 ## The pages
@@ -43,8 +43,8 @@ Prices, forms, field names, checkout addresses and page gates are as they were.
 
 | Button | Page says | Checkout charges |
 |---|---|---|
-| `/join`, `/commander` | $29 | $29 |
-| `/value-stream`, Commander | $29 (the old page: $49 in the card, $29 on its button) | $29 (`/checkout/commander`, `routes_auth.py`) |
+| `/join`, `/commander` | $29 | $29 (`/terminal/checkout`, `routes_auth.py`) |
+| `/value-stream`, Commander | $29 (the old page: $49 in the card, $29 on its button) | $29 (the same) |
 | `/value-stream`, Sovereign | $199 | nothing: the button opens an email |
 | `/premium`, Operator | $21 | $21 (`monetization_service.py`) |
 | `/premium`, Sovereign | $210 | $210 (`monetization_service.py`) |
@@ -53,6 +53,17 @@ So Commander costs $29 wherever it can be bought, and Sovereign has two prices. 
 repository root says $49; the site does not load that copy. The amount behind `STRIPE_COMMANDER_PRICE_ID` cannot be seen
 from here. `/api/v2/terminal/subscribe` and `/api/subscribe/commander` use it. No page of the new design calls them; the old
 Terminal page does.
+
+## One way to pay for Commander
+
+web-rc9 has three checkouts for it. Only `/terminal/checkout` tells Stripe which plan is bought and by which account. The other two
+(`/checkout/commander`, `/api/v1/checkout/create-session`) name neither, and the site's signed webhook (`/webhook/stripe`) does nothing
+for a payment without a plan. So every Commander button of the new design leads to `/terminal/checkout`, and
+`test_a_payment_reaches_the_account` follows one payment to the changed account. It needs a login, so visitors see "Log in and activate";
+the login page then tells them to choose Commander again, because web-rc9's login always goes on to the homepage.
+
+Stripe sends people back to `/intelligence?activated=1`. That address led on to the Terminal without a word; it now shows
+`/commander/welcome`.
 
 ## Places we sell that the site does not have yet
 

@@ -50,6 +50,13 @@ def test_template(path):
     assert not re.search(r'fa[srb]? fa-|class="[^"]*\b(col-(md|lg|sm)-|btn-danger|text-danger)', s), 'old library class'
 
 
+def test_every_file_a_page_asks_for_exists():
+    asked = {u for p in CSS for u in re.findall(r'url\([\'"]?/static/([^)\'"?#]+)', p.read_text())}
+    asked |= {u for p in HTML for u in re.findall(r'asset_url\([\'"]([^\'"{]+)[\'"]\)', p.read_text())}
+    asked |= {u for p in HTML + JS for u in re.findall(r'[\'"(]/static/([\w./-]+\.\w{2,5})', p.read_text())}
+    assert len(asked) > 40 and not [u for u in sorted(asked) if not (ROOT / 'static' / u).is_file()]
+
+
 def _tokens(theme):
     css = (ROOT / 'static' / 'css' / 'pp-system.css').read_text()
     block = re.search(r'\[data-theme="%s"\]\{(.*?)\n\}' % theme, css, re.S)[1]

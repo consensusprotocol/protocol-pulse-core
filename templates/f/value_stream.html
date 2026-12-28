@@ -19,7 +19,7 @@
 {% block content %}
 <header class="phead"><h1 class="ph1">Membership</h1>
 <p class="lede">Reading Protocol Pulse is free, and most of the site needs no account. Commander adds the member tools and helps pay for the work.</p>
-{% if member %}<a class="btn btn--primary" href="/hub">Open your hub</a>{% else %}<a class="btn btn--primary" href="/checkout/commander">Activate Commander — $29/mo</a>{% endif %}</header>
+{% if member %}<a class="btn btn--primary" href="/hub">Open your hub</a>{% else %}<a class="btn btn--primary" href="/terminal/checkout">{{ 'Activate Commander' if tier else 'Log in and activate' }} — $29/mo</a>{% endif %}</header>
 
 <section aria-labelledby="pl">
   {{ m.head('Plans', 'pl') }}
@@ -29,7 +29,7 @@
       {% if not tier %}<a class="btn btn--ghost" href="/register">Create Free Account</a>{% elif tier == 'free' %}<p class="tag">Your plan</p>{% endif %}</article>
     <article class="plan plan--on"><h3>Commander</h3><p class="plan__p">$29<small>/mo</small></p><p class="plan__t">Billed monthly · Cancel anytime</p>
       <ul><li>Everything that is free</li><li>The hub: market, on-chain and macro panels that you arrange yourself</li><li>The Commander dashboard with the morning brief</li><li>Panopticon: prediction markets and the Bitcoin case writer</li><li>An API key for the Terminal data</li></ul>
-      {% if tier == 'commander' %}<p class="tag">Your plan</p>{% elif not member %}<a class="btn btn--primary" href="/checkout/commander">Activate Commander</a>{% endif %}</article>
+      {% if tier == 'commander' %}<p class="tag">Your plan</p>{% elif not member %}<a class="btn btn--primary" href="/terminal/checkout">{{ 'Activate Commander' if tier else 'Log in and activate' }}</a>{% endif %}</article>
     <article class="plan"><h3>Sovereign</h3><p class="plan__p">$199<small>/mo</small></p><p class="plan__t">Billed monthly · Arranged by email</p>
       <ul><li>Everything in Commander</li><li>One research question a month, answered by our team</li></ul>
       {% if tier == 'sovereign' %}<p class="tag">Your plan</p>{% else %}<a class="btn btn--ghost" href="mailto:paul@consensusprotocol.org?subject=Sovereign%20Inquiry">Contact for Access</a>{% endif %}</article>
@@ -58,7 +58,7 @@
 <section class="sec" aria-labelledby="qa">
   {{ m.head('Before you pay', 'qa') }}
   <dl class="qa">
-    <div><dt>How does my payment reach my account?</dt><dd>By email address. <a class="link" href="/register">Create your account</a> first, then use the same address at the checkout.</dd></div>
+    <div><dt>How does my payment reach my account?</dt><dd>You pay from your account, and the checkout uses its email address. Log in, or <a class="link" href="/register">create a free account</a> first.</dd></div>
     <div><dt>How do I cancel?</dt><dd>Write to us through the <a class="link" href="/contact">contact page</a> and give the email address of your account. There is no button for it on the site yet.</dd></div>
     <div><dt>Can I pay with bitcoin?</dt><dd>Commander is paid by card through Stripe. For Sovereign, payment in bitcoin is available on request.</dd></div>
     <div><dt>Can I try it first?</dt><dd>The <a class="link" href="/terminal">Terminal</a> and the public records on <a class="link" href="/panopticon">Panopticon</a> are open to everyone, and the <a class="link" href="/api/playground">API playground</a> answers with a demo key.</dd></div>

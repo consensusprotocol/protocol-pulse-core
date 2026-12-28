@@ -1,7 +1,7 @@
 """Sponsor and membership pages. Figures about us are counted in our own database, and no page waits for a network call."""
 from datetime import datetime, timedelta
 
-from flask import flash, redirect, render_template
+from flask import flash, redirect, render_template, request
 from flask_login import current_user
 
 
@@ -66,6 +66,11 @@ def hub():
     month = datetime.utcnow().replace(day=1, hour=0, minute=0, second=0, microsecond=0)  # one question a month, as /hub/ask counts it
     return render_template('premium_hub.html', panels=panels, d=d, brief=_brief(), asks=asks, asked=bool(asks) and asks[0].created_at >= month,
                            pp_net=net.seed(), **_alerts(5))
+
+
+def after_checkout():
+    """/intelligence is the address the checkout sends a new Commander back to. Everybody else there wanted the Terminal."""
+    return redirect('/commander/welcome' if 'activated' in request.args else '/terminal')
 
 
 def commander_dashboard():

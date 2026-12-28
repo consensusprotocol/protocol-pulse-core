@@ -2,6 +2,7 @@
 {% block title %}{{ 'You are unsubscribed' if done else 'This link does not work' }} | Protocol Pulse{% endblock %}
 {% block meta_description %}The unsubscribe page of the Protocol Pulse newsletter.{% endblock %}
 {% block robots %}noindex, nofollow{% endblock %}
+{% block head %}<meta name="referrer" content="no-referrer">{% endblock %}
 {% block content %}
 <div class="fpage"><div class="fpage__in">
   {% if done %}

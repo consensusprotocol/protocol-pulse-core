@@ -2020,6 +2020,7 @@ def sentiment_dashboard():
     )
 
 @pages_bp.route('/intelligence')
+@features.design('plans.after_checkout')
 def intelligence_main():
     """Intelligence → Signal Terminal (merged)."""
     return redirect('/terminal', code=302)

@@ -37,6 +37,17 @@
     const headline = e.closest('h1,h2,h3,h4,p,li,td,dd') && h >= 20 && wd >= 44;
     if ((h < 43.5 || wd < 43.5) && !headline && out.small.length < 40) out.small.push([Math.round(wd), Math.round(h), name(e), (e.getAttribute('aria-label') || e.textContent || e.placeholder || '').trim().slice(0, 30)]); });
   let last = 0; document.querySelectorAll('h1,h2,h3,h4,h5,h6').forEach((h) => { if (!vis(h) && !h.closest('.sr-only')) return; const l = +(h.getAttribute('aria-level') || h.tagName[1]); if (last && l > last + 1) out.headings.push(`h${last}->h${l} ${h.textContent.trim().slice(0, 40)}`); last = l; });
+  /* a tile that says LIVE or STALE while its value is empty or "n/a" */
+  out.hollow = [...document.querySelectorAll('.is-live,.is-stale')].filter((e) => e.querySelector('.st-dot,[data-chip],.state')).flatMap((e) =>
+    [...e.querySelectorAll('.val,.np__v,.w__v,.hd__v')].filter((v) => vis(v) && !v.querySelector('svg,img,i[style],.val') && v.tagName !== 'svg' && /^(n\/a|not available|unavailable|[\u2013\u2014-]|)$/i.test(v.textContent.trim())).map((v) => name(e) + ' ' + name(v) + ' "' + v.textContent.trim() + '"')).slice(0, 10);
+  /* text printed over other text: the middle of two lines may never meet (fixed bars lie over the page on purpose) */
+  const rows = [], tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (tw.nextNode() && rows.length < 2500) { const n = tw.currentNode, e = n.parentElement; if (!n.nodeValue.trim() || !e || /^(SCRIPT|STYLE|NOSCRIPT|TEMPLATE|TITLE|OPTION)$/.test(e.tagName) || e.closest('.sr-only,.skip,.cf-turnstile,.leaflet-pane') || !vis(e)) continue;
+    let clip = [-1e9, -1e9, 1e9, 1e9], free = false; for (let p = e; p && p !== document.body; p = p.parentElement) { const s = getComputedStyle(p); if (/fixed|sticky/.test(s.position)) { free = true; break; }
+      if (s.overflowX !== 'visible' || s.overflowY !== 'visible') { const c = p.getBoundingClientRect(); clip = [Math.max(clip[0], c.left), Math.max(clip[1], c.top), Math.min(clip[2], c.right), Math.min(clip[3], c.bottom)]; } } if (free) continue;
+    const g = document.createRange(); g.selectNodeContents(n); for (const r of g.getClientRects()) { const q = r.height / 4, x = [Math.max(r.left, clip[0]), Math.max(r.top + q, clip[1]), Math.min(r.right, clip[2]), Math.min(r.bottom - q, clip[3])]; if (x[2] - x[0] > 2 && x[3] - x[1] > 2) rows.push([x, n, e]); } }
+  rows.sort((a, b) => a[0][1] - b[0][1]); out.overlap = [];
+  for (let i = 0; i < rows.length && out.overlap.length < 10; i++) for (let j = i + 1; j < rows.length && rows[j][0][1] < rows[i][0][3] - 2; j++) { const a = rows[i][0], b = rows[j][0]; if (rows[i][1] !== rows[j][1] && Math.min(a[2], b[2]) - Math.max(a[0], b[0]) > 3 && Math.min(a[3], b[3]) - b[1] > 2) { out.overlap.push(name(rows[i][2]) + ' "' + rows[i][1].nodeValue.trim().slice(0, 24) + '" over ' + name(rows[j][2]) + ' "' + rows[j][1].nodeValue.trim().slice(0, 24) + '"'); break; } }
   const h1 = document.querySelectorAll('h1:not([aria-level])').length; if (h1 !== 1) out.headings.push(`${h1} h1`);
   /* old identity: painted colours, not just source text */
   // the brand's own Signal Red on light surfaces (#C03130) is allowed; every other strong red is the old identity

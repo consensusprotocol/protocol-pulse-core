@@ -171,6 +171,24 @@ def test_one_bad_filing_does_not_hide_the_others(monkeypatch):
     assert [r['name'] for r in out['held']] == [r['name'] for r in out['funds']] == ['Example Capital LLC'] and out['at'] == 5
 
 
+def test_election_money_with_a_gap_is_no_reading(monkeypatch):
+    """A total the commission has not filled in must not become "$0.0 million", nor break the page."""
+    total = {'committee_name': 'A', 'receipts': 9e6, 'disbursements': 8e6, 'transfers_to_affiliated_committee': 5e6, 'last_cash_on_hand_end_period': 4e6, 'independent_expenditures': 1e6,
+             'coverage_start_date': '2025-01-01T00:00:00', 'coverage_end_date': '2026-09-30T00:00:00'}
+    race = {'candidate_name': 'DOE, ANN', 'candidate_id': 'H6TX01234', 'support_oppose_indicator': 'S', 'committee_id': 'C00835959', 'total': 2e6}
+
+    def answers(url, **k):
+        return {'results': [{**total, **gap, 'committee_id': i} for i in intel._PACS] if '/totals/' in url else [race, {**race, 'candidate_id': None}] if '/by_candidate/' in url else []}
+    monkeypatch.setattr(net, 'fetch', answers)
+    gap = {}
+    out = intel._fec()
+    assert (out['sent'], out['cash'], [r['state'] for r in out['races']]) == (5e6, 4e6, ['TX'])
+    for field in ('transfers_to_affiliated_committee', 'last_cash_on_hand_end_period', 'receipts'):
+        gap = {field: None}
+        with pytest.raises((ValueError, TypeError)):
+            intel._fec()
+
+
 def test_a_block_of_an_unknown_pool(monkeypatch):
     blocks = [{'height': 930000 - i, 'timestamp': time.time() - 600 * i, 'tx_count': 1, 'extras': {'medianFee': 1, 'pool': {'name': None}}} for i in range(3)]
     monkeypatch.setattr(net, 'seed', lambda: {'blocks': {'data': blocks, 'polled_at': 1}})
@@ -312,6 +330,18 @@ def test_covers_serve_only_covers(path):
 def test_cover_is_small_and_cached():
     r = box.get(m, '/media/cover/books/400/big_print.jpg')
     assert r.status_code == 200 and r.mimetype == 'image/webp' and len(r.data) < 60_000 and 'max-age=31536000' in r.headers['Cache-Control']
+
+
+def test_a_cover_that_cannot_be_saved(monkeypatch, tmp_path):
+    """A full disk: the reader gets the original picture, and no half-written copy stays behind."""
+    from PIL import Image
+
+    def full(*a, **k):
+        raise OSError(28, 'No space left on device')
+    monkeypatch.setattr(covers, '_CACHE', tmp_path)
+    monkeypatch.setattr(Image.Image, 'save', full)
+    r = box.get(m, '/media/cover/books/400/big_print.jpg')
+    assert (r.status_code, r.mimetype) == (200, 'image/jpeg') and not [p for p in tmp_path.rglob('*') if p.is_file()]
 
 
 def test_cover_addresses():

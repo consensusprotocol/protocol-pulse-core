@@ -34,6 +34,7 @@ WEB1 = Path('/home/ultron/pp_phase0_20261217/web1')
 PKGS = '/home/ultron/.local/lib/python3.10/site-packages'
 YES = '--approved-by-founder-and-reviewer'
 URL = 'http://127.0.0.1:5000'
+FAILS_TODAY = {'/terminal/playground', '/subscribe/terminal/success', '/clips', '/meetup-map'}  # 500 in production and in web-rc9; whole with the design on
 CASES = {'rc9': (['rc9'], {}), 'off': (['rel_web-rc10'], {}), 'on': (['rel_web-rc10'], {'PP_FEATURE_DESIGN_F': '1'}), 'r1': (['rel_web-rc10', 'rel_web-rc10-r1'], {})}
 SKIP = shutil.ignore_patterns('__pycache__', '*.bak*', '.env*', '*.db', '*.db-*', '*.ctl', 'nohup.out', 'logs', 'instance', '*.key', '*.pem', 'cookies*', 'credentials*', 'token*')
 
@@ -85,6 +86,9 @@ def inside(bundle):
             for a in re.findall(r'(?:src|href|content|data-src|poster)="((?:https://protocolpulse\.io)?/(?:static|media/cover)/[^"]+)"', text) + [
                     u.split()[0] for s in re.findall(r'srcset="([^"]+)"', text) for u in s.split(',') if u.strip().startswith('/')]:
                 assets.setdefault(html.unescape(a).replace('https://protocolpulse.io', ''), p)
+        for sheet in [a for a in assets if '.css' in a]:  # the fonts and pictures that a style sheet asks for
+            for u in re.findall(r'url\([\'"]?(/static/[^)\'"#]+)', get(sheet)[2].decode('utf-8', 'replace')):
+                assets.setdefault(u, sheet)
         out['assets'] = {a: get(a)[0] for a in assets}
     out['asset_page'] = assets
     out['pages'] = pages
@@ -194,12 +198,13 @@ def main():
         broken = {p: v['status'] for p, v in r['pages'].items() if v['status'] >= 500}
         dead = {x: (s, r['asset_page'][x]) for x, s in r['assets'].items() if s != 200}
         slow = sorted(((v['seconds'], p) for p, v in r['pages'].items()), reverse=True)[:3]
+        known = set() if n == 'on' else FAILS_TODAY
+        note(set(broken) <= known, f"{n}: {len(r['pages'])} addresses, no error of the server" + (f' except on the {len(known)} pages that fail in production too' if known else ''), str(broken))
         if n == 'on':
             note(not run['missing_templates'], 'on: no missing template', str(run['missing_templates']))
-            note(not broken, f"on: {len(r['pages'])} addresses, none answers with an error of the server", str(broken))
             note(not dead, f"on: all {len(r['assets'])} pictures, scripts and style sheets named by the pages are there", str(dead)[:900])
         else:
-            print(f"       {n}: {len(r['pages'])} addresses; as in production: server errors {broken}, missing templates {run['missing_templates']}, missing files {len(dead)} of {len(r['assets'])}")
+            print(f"       {n}: {len(r['pages'])} addresses; as in production: missing templates {run['missing_templates']}, missing files {len(dead)} of {len(r['assets'])}")
         print(f"       {n}: slowest {slow}; tracebacks in the log {run['tracebacks']}; missing modules {run['missing_modules'][:12]}")
     if runs['rc9']['result'] and runs['off']['result']:
         x, y = runs['rc9']['result']['pages'], runs['off']['result']['pages']
