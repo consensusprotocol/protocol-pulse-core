@@ -2,6 +2,7 @@
 
 BASE_COMMIT = '32393fd6c'  # web-rc9 on this branch; everything after it is this release's own work
 READ_IN_CYCLE_2 = '29f821c78'
+READ_LATE = '385a01c32'
 
 STACK = """## TECHNOLOGY STACK
 - Python 3.10, Flask 3.1, Jinja2 3.1 (autoescape on for .html), Waitress with 4 threads in one process, SQLite through SQLAlchemy
@@ -71,6 +72,7 @@ PACKAGES = {
     # What changed after the code of cycle 2 was read: its fixes, and what later checks in the browser found. One look, no second cycle.
     'late1': [f'since:{READ_IN_CYCLE_2} core static/js', *(D + n for n in ('home.py', 'filters.py', 'markets.py', 'reading.py', 'plans.py')), *(J + n for n in ('pp-chart.js', 'pp-map.js', 'pp-system.js'))],
     'late2': [f'since:{READ_IN_CYCLE_2} templates static/css', *(F + n for n in ('merchant_map.html', 'bitcoin_wall.html', 'charts.html', 'operator_costs.html'))],
+    'late3': [f'since:{READ_LATE} core templates static', D + 'filters.py', F + '_macros.html', F + 'macros/intel.html', F + '_strip.html', F + 'predictive_hud.html', *(J + n for n in ('pp-system.js', 'pp-net.js', 'pp-hud.js'))],
 }
 QUESTIONS = {
     'late1': """0. CHANGES_0.diff is what changed since the last review; the whole files below it are the code as it is now. Review the changes, and what they touch.
@@ -86,6 +88,12 @@ QUESTIONS = {
 3. Widths in ch became em. Which rule now gives a line that is too long, too short, or wider than a phone, also with text at 200 %?
 4. Prices, plans and the address of the checkout in the changed templates: any sentence that contradicts another, or promises something the code does not do?
 5. Which changed text goes into a page or an attribute unescaped, and which changed control lost its name, its focus or its size?""",
+    'late3': """0. CHANGES_0.diff is what changed since the last review; the whole files below it are the code as it is now. Review the changes, and what they touch.
+1. filters.read() writes the state and time of a reading in the words of drawPanel() in pp-system.js. For which input do the two differ, or does one of them raise?
+2. data-none marks a panel that has no usable reading. Can it stay on a panel that has one, hide a good value, or show "not available" beside a number?
+3. Placeholders (class sk) stand where a script writes a value. Which one can stay for good, be read as a real value, or be copied into a page without scripts?
+4. The live strip above 900 px shows fewer readings on narrow windows and lets the check time wrap out of sight. At which width or text size is a reading lost or cut?
+5. Which changed text or attribute goes into a page unescaped, and which changed control lost its name, its focus or its size?""",
     'switch': """1. With the switch off, can any request reach code or files of the design? Can an error in core/design_f stop the app from starting while it is off?
 2. features.design is the innermost decorator. Name any route in the diff where a login, plan or rate check of the old function body (not a
    decorator) is now skipped because the design function answers instead, and what a visitor would see.
