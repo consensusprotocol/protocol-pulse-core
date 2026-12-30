@@ -6,9 +6,10 @@
 
 1 works on a copy of ops/. It writes candidate/pbx_allowed_signers (the line, mode 600), sets SIGNER_PIN in hub_receipt.py to the
 sha256 of that file, and renews what follows from it: the pin in verify_containment.py and in its diff, the signer line of the
-runbook and of PACKAGE.md, the runbook's pin in runtime_contract.py, both change lists. On the result it runs the eight test files
-and the 32-check drill, about 4 minutes. Only if everything passes does the copy take the place of ops/, with a new seal and a new
-list above it. The earlier folder stays as ops_before_signer/. The runbook in the repository gets the same line; commit it.
+runbook and of PACKAGE.md, the runbook's pin in runtime_contract.py, both change lists. In the same step it puts in the prepared
+corrections of text (PREPARED below), so that the package is sealed only once. On the result it runs the eight test files and the
+32-check drill, about 4 minutes. Only if everything passes does the copy take the place of ops/, with a new seal and a new list
+above it. The earlier folder stays as ops_before_signer/. The runbook in the repository gets the same text; commit it.
 Nothing that is installed is touched.
 
 2 leaves the package as it is and puts the four files that pin each other into the guard folder, the same bytes as in the package.
@@ -46,6 +47,15 @@ LINE = re.compile(r'PBX namespaces="pp-hub-receipt,pp-web-release" (ssh-ed25519 
 GUARD_FILES = {'pbx_allowed_signers': None, 'hub_receipt.py': None,
                'site_health_guarded.sh': '9c31742eb325c625e1159486277198b0614be1ca5d26d4c3701d58350d7da27e',
                'verify_containment.py': '9a93181b0060705a8f251b5c0eca711986bf873c2eb9b2ebac7b3d0913ea0160'}
+# Corrections of text that wait for the key, so that the package is sealed only once: (file, old text, new text). The first is section 6 of the
+# runbook, from record 0080. The other two keep the description of this script true.
+PREPARED = (
+    (BOOK, 'So during the release somebody has to follow the log. A test message was accepted by Telegram on 29 Dec at 18:15 ET; PBX had not yet confirmed that it arrived.',
+     'The test message of 29 Dec, 18:15 ET, arrived: PBX confirmed it at 20:54 ET (2026-12-30T01:54:08Z, record 0080). But an alert is easy to miss in that chat, because the '
+     'same scan also sends LOW DISK on nearly every run while less than 200 GB are free. **So during the release the operator follows the log live and does not rely on Telegram.**'),
+    (BOOK, 'This changes only the package, and the signer line of this page (commit that).',
+     'This changes only the package, and two places of this page: the signer line, and the correction of section 6 from record 0080 (commit that).'),
+    ('PACKAGE.md', 'the runbook (its signer line)', 'the runbook (its signer line, and the correction of section 6 from record 0080)'))
 OPEN_STEP = ('.pp_transition/record.json', '.pp_transition/HOLD.json', '.pp_release_state/journal.json', '.pp_release_state/.journal.tmp')
 
 
@@ -98,6 +108,8 @@ def set_key(package, data, mark, runbook):
         f = new / name
         f.write_text(ro.edit(f.read_text(), name, [(old, text)]))
     hub, book = sha(new / 'candidate/hub_receipt.py'), sha(new / BOOK)
+    for correction in PREPARED:
+        change(*correction)
     put(new / 'candidate/pbx_allowed_signers', data)
     change('candidate/hub_receipt.py', ro.PLACEHOLDER, f'\nSIGNER_PIN = "{pin}"\n')
     for f in ro.PINS_RECEIPT:
@@ -127,14 +139,15 @@ def set_key(package, data, mark, runbook):
     with open(new / 'PACKAGE.md', 'a') as f:
         f.write(f'\n## Signer set, {now}\n\nBy `scripts/release/set_signer_pin.py`. Key fingerprint `{mark}`. With this key: {sum(t["ran"] for t in tests)} of {sum(t["ran"] for t in tests)} offline tests in '
                 f'{len(tests)} files, and {result["pass"]} of {result["pass"]} checks of the drill with the real app. Logs in `evidence/tests/` and `evidence/drill_real_app/`, which replace the '
-                'ones made with the placeholder. The tests compared this package with a staged copy of the guard folder.\n')
+                'ones made with the placeholder. The tests compared this package with a staged copy of the guard folder. In the same step section 6 of the runbook got the correction '
+                'of record 0080.\n')
     ro.seal(new)
     package.rename(earlier)
     new.rename(package)
     ro.freeze(release)
     runbook.write_bytes((package / BOOK).read_bytes())
     shutil.rmtree(work)
-    print(f'The package now carries the key. The earlier one is in {earlier}.\nThe runbook in the repository has the new signer line: {runbook}. Commit it.')
+    print(f'The package now carries the key. The earlier one is in {earlier}.\nThe runbook in the repository has the new signer line and the correction of section 6: {runbook}. Commit it.')
 
 
 def put(f, data):

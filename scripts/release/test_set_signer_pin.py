@@ -143,6 +143,13 @@ def trial(d, release):
     tool.intact(t.ops)
     check('seal and list are renewed and fit', all(sha(t.release / n) == h for h, n in (l.split('  ') for l in (t.release / ro.FREEZE).read_text().splitlines())))
     check('the runbook outside the package has the same bytes', t.book.read_bytes() == (t.ops / tool.BOOK).read_bytes() and pin in t.book.read_text())
+    old, new = ((x / tool.BOOK).read_text() for x in (t.release / 'ops_before_signer', t.ops))
+    for name, before, after in tool.PREPARED:
+        old = old.replace(before, after) if name == tool.BOOK else old
+    left = [(x, y) for x, y in zip(old.split('\n'), new.split('\n')) if x != y]
+    check('the runbook got the signer line and the prepared corrections, nothing else', old.count('\n') == new.count('\n') and len(left) == 1 and ro.SIGNER_ROW in left[0][0] and pin in left[0][1], str(left))
+    check('every prepared correction is there once, the one of record 0080 in section 6', all((t.ops / n).read_text().count(x) == 1 for n, _, x in tool.PREPARED)
+          and tool.PREPARED[0][2] in new.split('\n## 6. ')[1].split('\n## 7. ')[0])
     logs = [f.read_text() for f in sorted((t.ops / 'evidence/tests').glob('*.log'))]
     ran = sum(int(re.search(r'Ran (\d+)', x)[1]) for x in logs)
     check(f'all {ran} tests of the eight files pass with the key', len(logs) == 8 and all(x.endswith('exit 0\n') and '\nOK\n' in x for x in logs))

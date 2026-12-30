@@ -43,11 +43,13 @@ Scope of this session: Phases 0-4. No cutover (Phase 5) and no close-out (Phase 
 - Tests of revision 4: with the placeholder 187 of 188, the last one refuses as it must; drill with the real app 32 of 32. On copies, with a throwaway key that is deleted: 188 tests and 32 of 32; trial of the signer script 44 of 44. The interruption drill with 380 checks was not repeated; GPT 2 decides whether it has to be.
 - 2026-12-29 20:46 ET Release commands, revision 4.1, in the same folder: the three corrections of text that record 0077 asked for (signing PC, how files travel, a stopped site in RB-5) and a note on `--reviewed`. Sealed list `24855e1bbf5765ca838d50b5c8b72f7a8cebd235cc2c5d513d8b98c54cb7c492`, both lists in one `43ba847af3dfd4d8e5b63b5ed2424f4e8f7807e09520d605853d4abcf2790e12`. Revision 4 is kept there in `superseded_r4/`. Application, release command and guard files unchanged; the signer is still the placeholder.
 - Tests of revision 4.1: 188 of 189, the last one refuses as it must; drill with the real app 32 of 32; trial of the signer script with a throwaway key 44 of 44.
+- 2026-12-29 20:53 ET PBX decided (record 0079): the podcast refresh repair goes into the first small release after web-rc10, with the two fixes of record 0070. Owner: website integration. No work on it before web-rc10 is live.
+- 2026-12-29 21:49 ET The review accepted revision 4.1 (record 0080). Prepared, not landed: the correction of runbook section 6. `scripts/release/set_signer_pin.py` puts it in together with the key, so that the package is sealed once. Trial with a throwaway key 46 of 46. Package and runbook are unchanged.
 - Page notes: `docs/integration/pages/README.md` says where they are.
 
 ## Advisory chain (REPORTING_PROTOCOL_V1)
 
-SHA-256 computed from the files on 2026-12-27 12:57 ET, for records 0068 to 0077 on 2026-12-29. Inbox, website and protocol paths are under `/home/ultron/pp_operations/coordination/`; the others are under `/home/ultron/`.
+SHA-256 computed from the files on 2026-12-27 12:57 ET, for records 0068 to 0080 on 2026-12-29. Inbox, website and protocol paths are under `/home/ultron/pp_operations/coordination/`; the others are under `/home/ultron/`.
 
 | Record | SHA-256 | Use |
 |---|---|---|
@@ -86,6 +88,9 @@ SHA-256 computed from the files on 2026-12-27 12:57 ET, for records 0068 to 0077
 | `inbox/0075_CLAUDE_GATES_AFTER_0074_AND_CORRECTED_WATCH_20261229.md` | `76e77accb6236c8cf3fe89c52a8394b0bce5686f01cc5c8e07479d1fb53d9a51` | read |
 | `inbox/0076_WEBSITE_RC10_OPS_REVISION_4_AND_CORRECTIONS_20261229.md` | `e1316e3317a69c4ec64e4ee7b3a3d6052e7456391b33f5db652ae4d27a1c232e` | mine |
 | `inbox/0077_CLAUDE_REVIEW_OF_WEB_RC10_OPS_REVISION_4_20261230.md` | `08731f1496e2b81ecdfff9ddc405120792ad1363d741371e5f207df6498773a7` | read |
+| `inbox/0078_WEBSITE_RC10_OPS_REVISION_4_1_20261229.md` | `b4cc76b86a7f28748a2d87eebda3bede0131957bbf4aa63e2b4235d0bbf02cd1` | mine |
+| `inbox/0079_PBX_DECISION_ON_0074_PODCAST_REPAIR_20261230.md` | `4f1f5d53eaa601e0a334d96bfc07670c7b4e91cc368a013c0f9ba93e3dbcc7b0` | read |
+| `inbox/0080_CLAUDE_REVIEW_OF_OPS_REVISION_4_1_AND_ALERT_CONFIRMED_20261230.md` | `ee1dbcbeab5888e9b00301e386a8d00e6e989e020d6eb2525ed34c4b14a939b0` | read |
 | `WEBSITE_RC6_REVIEW_REQUEST_AND_ROLLOUT_20261218.md` | `f1d72f0143f3b3c645ae95bcdc4c7bc9c4a43ea326ab93ea05de703da80d4619` | read |
 | `WEBSITE_STRIPE_WEBHOOK_DECISION_20261217.md` | `7ac47e5cd38ae8fb47ff124eb8175fd2c136c38dbcbc30b03648a9e4173b53fa` | read |
 | `REPORTING_PROTOCOL_V1.md` | `54a00edeed246e32422709059df11935d47a4c56adae848e7e8f37a86ece5814` | read |
