@@ -1,6 +1,6 @@
 # Cutover runbook: web-rc10
 
-*Website integration (F500). The release was frozen on 27 Dec 2026. The release commands and this runbook are revision 4, of 29 Dec 2026. This document authorizes nothing. Production has not been touched.*
+*Website integration (F500). The release was frozen on 27 Dec 2026. The release commands and this runbook are revision 4.1, of 29 Dec 2026. This document authorizes nothing. Production has not been touched.*
 
 web-rc10 is one release: all of web-rc9, the reviewed security release, plus the new design. The design sits behind one switch, `PP_FEATURE_DESIGN_F`, and is installed switched off. So the release goes live in two steps, each with its own check and its own way back:
 
@@ -23,7 +23,7 @@ If anything looks wrong after step 2: `$T run back`. That turns the design off, 
 | Recovery `build/rel_web-rc10-r1`, 7 files | manifest `fe68a6ebb6dfaae83ce7f3831f3bc92d8039025059bab7472b4fb573e45798c7` |
 | It reports at `/health` | `web-rc10-r1 17fb0770dbeb5ab7 ok` |
 | Release tool, unchanged from web-rc9 | `ccca19a1bea1170f8f11790efd5b475d84f7522398588307f7597c1f3113e63e` |
-| Release commands and guard files `ops/` | revision 4, `ops/SHA256SUMS`; made from revision 3 (`WEB_OPS_R3_20261226`) by `scripts/release/repin_ops.py` |
+| Release commands and guard files `ops/` | revision 4.1, `ops/SHA256SUMS`; made from revision 3 (`WEB_OPS_R3_20261226`) by `scripts/release/repin_ops.py` |
 | Signer of approvals and Hub receipts | **PLACEHOLDER: no key yet.** `SIGNER_PIN` is not set, so every production step is refused. `scripts/release/set_signer_pin.py` sets it and fills in this line |
 | All of it | `FREEZE_web-rc10-ops-r4.sha256` in the folder. Its digest is in the coordination record of this revision |
 
@@ -40,7 +40,7 @@ These are the eight gates of web-rc9, in the same order. Putting both releases t
 
 | # | Gate | Who |
 |---|---|---|
-| 1 | Accept these exact files, pins and this runbook: `build/`, `ops/`, and the code since web-rc9 (`git diff 32393fd6c 689054e2b`). Two review cycles are in `audit/FINAL_CONSENSUS.md`; what changed after them had one more look, listed there and in `REPORT.md`. The non-author review (records 0069 and 0071) accepted `build/` and asked for changes in `ops/` and here; this is that revision | GPT 2 |
+| 1 | Accept these exact files, pins and this runbook: `build/`, `ops/`, and the code since web-rc9 (`git diff 32393fd6c 689054e2b`). Two review cycles are in `audit/FINAL_CONSENSUS.md`; what changed after them had one more look, listed there and in `REPORT.md`. The non-author review accepted `build/` (records 0069 and 0071), then `ops/` and this page with three corrections of text (0077). Revision 4.1 makes them | GPT 2 |
 | 2 | Accept section 6 (who handles an outage) and decide about the every-minute start job. The review recommends keeping it for this release | GPT 2 and PBX |
 | 3 | Decide the environment and signer for the Hub check. **Not confirmed; see the note below** | GPT 2 and PBX |
 | 4 | Create the key there and post its public line. Set the signer with `scripts/release/set_signer_pin.py` (RB-0b) and review the new digests | PBX, operator, reviewer |
@@ -49,7 +49,12 @@ These are the eight gates of web-rc9, in the same order. Putting both releases t
 | 7 | Pass the live Hub check with a green gate on the site as it is today | PBX and operator |
 | 8 | Authorize the deployment | PBX |
 
-**Note on gate 3 (records 0072 and 0073).** The PC and the Windows account that will hold the key are NOT CONFIRMED. Until GPT 2 accepts them: no `-Setup`, no key. No AI or remote-control tool may be able to reach the key, for example Desktop Commander or Claude in Chrome. Nor may SSH trust between Ultron and that PC lead to it, in either direction. Recommended: a separate local Windows account used only for signing, or removing Ultron's key from the account that signs. GPT 2 and PBX decide this, and the points of record 0073, section 4.
+**Note on gate 3 (records 0072, 0073 and 0077).** The PC and the Windows account that will hold the key are NOT CONFIRMED. Until GPT 2 accepts them: no `-Setup`, no key. No AI or remote-control tool may be able to reach the key, for example Desktop Commander or Claude in Chrome. Nor may SSH trust between Ultron and that PC lead to it, in either direction. Record 0073, section 4, proposes:
+
+- **First choice: a different Windows PC** with no AI tool, no remote-control tool and no key from Ultron.
+- **Otherwise all of these together; one alone is not enough:** a new local Windows account; Ultron's key removed from the PC; the PC's SSH server stopped; that account used only for signing. PBX then restarts the PC, signs in only to that account, runs the PC check of record 0072 there, and creates the key with a passphrase. The passphrase is never typed while the everyday account is signed in. After the release the key is retired. One risk stays: a tool with administrator rights in the everyday account could copy the encrypted key file later, or have prepared something before.
+
+The review recommends the first if PBX has such a PC, otherwise the second with its remaining risk named in the ruling. GPT 2 and PBX decide this, and the other points of that section.
 
 The monitor and the Hub check are byte for byte those of revision 3. `hub_receipt.py` differs from it in one line, the signer, and `verify_containment.py` in the digest of that file. So work done on gates 2 to 7 for web-rc9 counts for web-rc10 as well.
 
@@ -85,7 +90,7 @@ python3 -I $R/ops/rb0_check.py      # timing and disk; must end with: GO
 
 If `verify` says NOT CONSISTENT, somebody has changed one of the 258 files in production since the build. Do not force it. Bring the change into the branch, build again, and have the new pins accepted.
 
-**Timing (record 0074).** Read the site's start time: `systemctl --user show ppweb26 -p ActiveEnterTimestamp`. Do not take a Hub receipt, start or recover a step, or judge a live check from 30 to 40 minutes after it, nor in the same ten minutes of each later half hour. That is when the podcast refresh slows the site. Read the start time again after every restart. `rb0_check.py` does this calculation; run it again each time. Never copy minutes from a record or from an earlier check.
+**Timing (record 0074).** Read the site's start time: `systemctl --user show ppweb26 -p ActiveEnterTimestamp`. Do not take a Hub receipt, start or recover a step, or judge a live check from 30 to 40 minutes after it, nor in the same ten minutes of each later half hour. That is when the podcast refresh slows the site. Read the start time again after every restart. `rb0_check.py` does this calculation; run it again each time. Never copy minutes from a record or from an earlier check. A stopped site has no refresh, so there this rule does not apply (RB-5).
 
 **Disk (record 0073).** Stop if less than 50 GB is free, or if more than 10 GB was lost in the last 6 hours. `rb0_check.py` checks both. Start no large job on Ultron during the cutover.
 
@@ -109,7 +114,9 @@ If `verify` says NOT CONSISTENT, somebody has changed one of the 258 files in pr
    sha256sum $G/hub_receipt.py $R/ops/candidate/hub_receipt.py $G/verify_containment.py $R/ops/candidate/verify_containment.py
    ```
 
-   `RECORD` is the file of the record that accepted the digests; the script looks for them in it. Four files go in together, because they pin each other: `hub_receipt.py` (the same bytes in the guard folder and in this package), `pbx_allowed_signers`, `verify_containment.py` and `site_health_guarded.sh`. The replaced files are kept in `$R/guard_before/`.
+   `--reviewed` must name the reviewer's record that accepts the signer revision. Never 0076 or 0077: they are about the package without a key. Never a record by the author either: the script only looks for a digest in the file, and cannot tell who wrote it or what it decides.
+
+   Four files go in together, because they pin each other: `hub_receipt.py` (the same bytes in the guard folder and in this package), `pbx_allowed_signers`, `verify_containment.py` and `site_health_guarded.sh`. The replaced files are kept in `$R/guard_before/`.
 
    Install the same bytes of `hub_receipt.py` and `verify_containment.py` in the guard folder and in this package's `candidate/` folder. Compare the sha256 of both copies before going on. A package copy with `SIGNER_PIN = None` refuses every production step.
 
@@ -127,7 +134,7 @@ Only `recover` of a stopped site needs no receipt beforehand.
 
 After the restart they need a second Hub receipt, for the new process, within 15 minutes. A receipt is valid for 10 minutes from the start of its check, so it has to arrive within that time. **If the 15 minutes run out, the step stays open and RB-5 applies.** So practise the way through the chat once, with the receipt of gate 7.
 
-**How files travel.** PBX's PC has no SSH connection to Ultron, so do not use `-Upload`. A draft goes from Ultron through the relay into the chat, and PBX saves it on the PC. Signed files go back from the PC into the chat and through the relay into `/home/ultron/pp_hub_receipts`. A signature covers every byte, so a signed file travels as an attachment or as base64 text, never as copied plain text. The script for the PC comes the same way: `$R/ops/candidate/pp_hub_check.ps1`. `Get-FileHash pp_hub_check.ps1` on the PC must show `975bd1436a592f5fec06ced229b90d7546df4f22a97628fba87c521dec4c76c0`.
+**How files travel.** The signing account must have no SSH connection to Ultron; files travel through a chat page in a browser without any AI extension. So do not use `-Upload`. A draft goes from Ultron through the relay into the chat, and PBX saves it on the PC. Signed files go back from the PC into the chat and through the relay into `/home/ultron/pp_hub_receipts`. A signature covers every byte, so a signed file travels as an attachment or as base64 text, never as copied plain text. The script for the PC comes the same way: `$R/ops/candidate/pp_hub_check.ps1`. `Get-FileHash pp_hub_check.ps1` on the PC must show `975bd1436a592f5fec06ced229b90d7546df4f22a97628fba87c521dec4c76c0`.
 
 | | Hub receipt | Approval |
 |---|---|---|
@@ -222,7 +229,9 @@ python3 -I $R/ops/rb0_check.py 12                 # GO, then PBX takes the Hub r
 $T recover --direction DIRECTION --approval-ref "$(ref $A/recover.json)" --approval $A/recover.json
 ```
 
-The timing rule of RB-0 matters most here: if the site stalls after the approval is spent, recovery stops, the record stays, and PBX has to sign a new approval.
+**If the site is stopped, the timing line does not apply. Only the disk line counts,** because there is no refresh to wait for. `rb0_check.py` then shows `n/a` for the timing, and GO if the disk is fine.
+
+If the site is running, the timing rule of RB-0 matters most here. If the site stalls after the approval is spent, recovery stops, the record stays, and PBX has to sign a new approval.
 
 Each interrupted step has exactly one permitted direction. None adds a switch, none returns to the original code.
 
@@ -324,7 +333,7 @@ The logs named here are in `/home/ultron/pp_f500_rc10_20261227/`, the folder of 
 | With the design off, 96 addresses give the same answer and the same page as web-rc9; `/newsletter` leads to the form instead of 404 | yes, same log |
 | Tests: web-rc9's own 359, and 631 for the design | 990 of 990 with the design off |
 | The same with the design on | 974; the other 16 are web-rc9 tests that look for the old pages' markup, listed one by one in `docs/integration/15_SITE_QA.md` |
-| Release commands, revision 4: tests, drill, and the trial of the signer script with a throwaway key | `ops/PACKAGE.md` in the new folder |
+| Release commands, revision 4.1: tests, drill, and the trial of the signer script with a throwaway key | `ops/PACKAGE.md` in the new folder |
 | Pages, browsers, keyboard, links, search | `docs/integration/15_SITE_QA.md` |
 
 **Not proven yet.** The Hub check has never run against the live Hub. A real payment has not been tried. The commands in `ops/` were drilled in a sandbox: with the same systemd program as here, started as a second, private manager, with a stand-in for the live service and without file watching. They have never run against the manager that production uses. Results and limits: `ops/PACKAGE.md`.

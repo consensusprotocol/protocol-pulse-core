@@ -13,8 +13,8 @@
 | Commit of the released code | `689054e2b` on `website-integration` |
 | Release folder on Ultron | `/home/ultron/pp_f500_rc10_r4_20261229`; tests and pictures of 27 Dec in `/home/ultron/pp_f500_rc10_20261227` |
 | Freeze list | `1cc218df8942930451595549098cff5edc15b1132e054ec34dab7684e4983a9b` |
-| Release commands, revision 4, sealed list | `9be86cb90aa5572040e17c97d8d4d00b748bef805d5e46969c58722497c94af9` |
-| Both lists in one | `d741390b9e3fb568434d8504414add1a458834b9c624099db4891303a559182f` |
+| Release commands, revision 4.1, sealed list | `24855e1bbf5765ca838d50b5c8b72f7a8cebd235cc2c5d513d8b98c54cb7c492` |
+| Both lists in one | `43ba847af3dfd4d8e5b63b5ed2424f4e8f7807e09520d605853d4abcf2790e12` |
 | How to go live and back | `CUTOVER_RUNBOOK.md` |
 | All measurements | `15_SITE_QA.md` |
 
@@ -65,8 +65,8 @@ The homepage is not lighter than today's. The 3.5 MB of the brief were measured 
 | Drills with the release tool | 103 of 103 |
 | Rehearsal on copies of production's files | 28 of 28 |
 | Release commands of 27 Dec: tests, interruption drill, drill with the real app | 182 of 182, 380 of 380, 32 of 32 |
-| Release commands, revision 4, without a signing key: tests, drill with the real app | 187 of 188, and the last one refuses as it must; 32 of 32 |
-| The same with a throwaway key, on copies | 188 tests and 32 of 32; trial of the signer script 44 of 44 |
+| Release commands, revision 4.1, without a signing key: tests, drill with the real app | 188 of 189, and the last one refuses as it must; 32 of 32 |
+| The same with a throwaway key, on copies | 189 tests and 32 of 32; trial of the signer script 44 of 44 |
 | Homepage criteria | 47 of 47 |
 | 91 pages, five sizes, two themes | 910 loads, 0 findings |
 
@@ -83,7 +83,7 @@ Gemini, GPT-4o and Grok read the real code in nine packages, in two cycles. Gemi
 
 ## 6. Open gates
 
-The same eight as for web-rc9. A review by somebody other than the author (29 Dec) accepted the application files and asked for changes in the release commands and the runbook. Revision 4 makes them. GPT 2 has not ruled yet.
+The same eight as for web-rc9. A review by somebody other than the author (29 Dec) accepted the application files and asked for changes in the release commands and the runbook. Revision 4 made them. The same review accepted it and asked for three corrections of text, which are in revision 4.1. GPT 2 has not ruled yet.
 
 | # | Gate | Who |
 |---|---|---|

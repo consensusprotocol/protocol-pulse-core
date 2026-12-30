@@ -6,6 +6,7 @@
 Timing (coordination record 0074): every 30 minutes after its start the site refreshes its podcast feeds inside its own process and
 answers slowly for about five minutes. So leave it alone from 30 to 40 minutes after its start, and in the same ten minutes of each
 later half hour. The windows move with every restart; they are computed here from the start time that systemd reports now.
+A stopped site has no refresh to wait for (runbook RB-5, record 0077): the timing line does not apply, only the disk line counts.
 Disk (record 0073): stop below 50 GB free, or when more than 10 GB went in the last 6 hours. The earlier value comes from the health
 scan, which writes one every 15 minutes. Only that number is read from its log; nothing else of the log is printed.
 What cannot be read counts as STOP.
@@ -68,12 +69,16 @@ def scan(path=SCAN_LOG, tail=5_000_000):  # about ten days of readings
 
 
 def started():
+    """When the running site started. None if it is stopped: the service is known, inactive or failed, and has no process."""
     env = dict(os.environ, XDG_RUNTIME_DIR="/run/user/%d" % os.getuid())
-    out = subprocess.run(["/usr/bin/systemctl", "--user", "show", UNIT, "--timestamp=us+utc", "--property=ActiveState,ActiveEnterTimestamp"],
+    out = subprocess.run(["/usr/bin/systemctl", "--user", "show", UNIT, "--timestamp=us+utc", "--property=LoadState,ActiveState,MainPID,ActiveEnterTimestamp"],
                          env=env, capture_output=True, text=True, timeout=20).stdout
     u = dict(x.split("=", 1) for x in out.splitlines() if "=" in x)
-    if u.get("ActiveState") != "active":
-        raise ValueError("the service is %s" % (u.get("ActiveState") or "unknown"))
+    load, state = u.get("LoadState") or "unknown", u.get("ActiveState") or "unknown"
+    if load == "loaded" and state in ("inactive", "failed") and u.get("MainPID") == "0":
+        return None
+    if state != "active":
+        raise ValueError("the service is %s, %s" % (state, load))
     return datetime.strptime(u["ActiveEnterTimestamp"].split(" ", 1)[1], "%Y-%m-%d %H:%M:%S.%f UTC").replace(tzinfo=timezone.utc)
 
 
@@ -82,9 +87,12 @@ def main(minutes=5):
     print("Now %s ET" % now.astimezone(ET).strftime("%Y-%m-%d %H:%M:%S"))
     try:
         start = started()
-        print("Site started %s ET. Leave it alone: %s" % (start.astimezone(ET).strftime("%Y-%m-%d %H:%M:%S"),
-              ", ".join("%s to %s" % tuple(t.astimezone(ET).strftime("%H:%M:%S") for t in w) for w in windows(start, now))))
-        good.append(timing(start, now, minutes))
+        if start is None:
+            good.append((None, "the site is stopped, so only the disk line counts. That is for RB-5; every other step needs a running site"))
+        else:
+            print("Site started %s ET. Leave it alone: %s" % (start.astimezone(ET).strftime("%Y-%m-%d %H:%M:%S"),
+                  ", ".join("%s to %s" % tuple(t.astimezone(ET).strftime("%H:%M:%S") for t in w) for w in windows(start, now))))
+            good.append(timing(start, now, minutes))
     except Exception as e:
         good.append((False, "start time not readable: %s" % e))
     try:
@@ -92,9 +100,10 @@ def main(minutes=5):
     except Exception as e:
         good.append((False, "disk not readable: %s" % type(e).__name__))
     for name, (ok, why) in zip(("Timing", "Disk"), good):
-        print("%-7s%s  %s" % (name, "ok  " if ok else "STOP", why))
-    print("GO" if all(ok for ok, _ in good) else "STOP")
-    return 0 if all(ok for ok, _ in good) else 1
+        print("%-7s%s  %s" % (name, {True: "ok  ", False: "STOP", None: "n/a "}[ok], why))
+    go = all(ok is not False for ok, _ in good)
+    print("GO" if go else "STOP")
+    return 0 if go else 1
 
 
 if __name__ == "__main__":

@@ -153,9 +153,27 @@ class BeforeAStep(unittest.TestCase):
             self.assertEqual(rb0.scan(f.name), [(datetime(2026, 12, 29, 4, 0, 3, tzinfo=rb0.ET), 99)])
 
     def test_what_cannot_be_read_is_a_stop(self):
-        with mock.patch.object(rb0, "started", side_effect=ValueError("the service is inactive")), mock.patch.object(rb0, "scan", side_effect=OSError()), mock.patch("builtins.print") as out:
+        with mock.patch.object(rb0, "started", side_effect=ValueError("the service is activating, loaded")), mock.patch.object(rb0, "scan", side_effect=OSError()), mock.patch("builtins.print") as out:
             self.assertEqual(rb0.main(), 1)
         self.assertEqual(out.call_args[0][0], "STOP")
+
+    def test_stopped_site_only_the_disk_counts(self):
+        """Record 0077, correction 3: RB-5 with a stopped site. Every state that is neither running nor clearly stopped stays a STOP."""
+        now = datetime.now(rb0.ET)
+        def run(load, state, pid, gib_before, since=""):
+            answer = SimpleNamespace(stdout="LoadState=%s\nActiveState=%s\nMainPID=%s\nActiveEnterTimestamp=%s\n" % (load, state, pid, since))
+            with mock.patch.object(rb0.subprocess, "run", return_value=answer), mock.patch.object(rb0, "scan", return_value=[(now - rb0.SPAN, gib_before)]), \
+                 mock.patch.object(rb0.shutil, "disk_usage", return_value=SimpleNamespace(free=100e9)), mock.patch("builtins.print") as out:
+                code = rb0.main(12)
+            text = [c[0][0] for c in out.call_args_list]; self.assertEqual(text[-1], "STOP" if code else "GO")
+            return code, next(x for x in text if x.startswith("Timing"))[7:11]
+        for state in ("inactive", "failed"):
+            self.assertEqual(run("loaded", state, 0, 100), (0, "n/a "))                                # 107 GB six hours ago
+            self.assertEqual(run("loaded", state, 0, 110), (1, "n/a "))                                # 118 GB: too much gone
+        for unit in (("loaded", "activating", 0), ("loaded", "deactivating", 77), ("loaded", "inactive", 77), ("not-found", "inactive", 0), ("", "", "")):
+            self.assertEqual(run(*unit, 100), (1, "STOP"), unit)
+        start = lambda minutes: (now - timedelta(minutes=minutes)).astimezone(rb0.timezone.utc).strftime("%a %Y-%m-%d %H:%M:%S.%f UTC")
+        self.assertEqual([run("loaded", "active", 77, 100, start(m)) for m in (5, 35)], [(0, "ok  "), (1, "STOP")])     # a running site keeps the timing rule
 
 
 if __name__ == "__main__":

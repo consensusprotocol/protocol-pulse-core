@@ -1,4 +1,4 @@
-PHASE 4 | CLOSED; release commands and runbook now revision 4, waiting for review and for the signing key; web-rc10 itself unchanged and not live | 2026-12-29 19:03 ET
+PHASE 4 | CLOSED; release commands and runbook now revision 4.1, waiting for GPT 2 and for the signing key; web-rc10 itself unchanged and not live | 2026-12-29 20:46 ET
 
 # Website integration status (F500, owner authorization 2026-12-27 12:30 ET)
 
@@ -41,11 +41,13 @@ Scope of this session: Phases 0-4. No cutover (Phase 5) and no close-out (Phase 
 - 2026-12-29 18:35 ET Owner: one revision of the release commands and the runbook, then stop. No change to the application.
 - 2026-12-29 19:03 ET Release commands, revision 4, in `/home/ultron/pp_f500_rc10_r4_20261229`: sealed list `9be86cb90aa5572040e17c97d8d4d00b748bef805d5e46969c58722497c94af9`, both lists in one `d741390b9e3fb568434d8504414add1a458834b9c624099db4891303a559182f`. The application was built again from `689054e2b`: the same manifest `777da106…`, all 529 files identical. The signer is a marked placeholder, so every production step is refused until `scripts/release/set_signer_pin.py` has PBX's key.
 - Tests of revision 4: with the placeholder 187 of 188, the last one refuses as it must; drill with the real app 32 of 32. On copies, with a throwaway key that is deleted: 188 tests and 32 of 32; trial of the signer script 44 of 44. The interruption drill with 380 checks was not repeated; GPT 2 decides whether it has to be.
+- 2026-12-29 20:46 ET Release commands, revision 4.1, in the same folder: the three corrections of text that record 0077 asked for (signing PC, how files travel, a stopped site in RB-5) and a note on `--reviewed`. Sealed list `24855e1bbf5765ca838d50b5c8b72f7a8cebd235cc2c5d513d8b98c54cb7c492`, both lists in one `43ba847af3dfd4d8e5b63b5ed2424f4e8f7807e09520d605853d4abcf2790e12`. Revision 4 is kept there in `superseded_r4/`. Application, release command and guard files unchanged; the signer is still the placeholder.
+- Tests of revision 4.1: 188 of 189, the last one refuses as it must; drill with the real app 32 of 32; trial of the signer script with a throwaway key 44 of 44.
 - Page notes: `docs/integration/pages/README.md` says where they are.
 
 ## Advisory chain (REPORTING_PROTOCOL_V1)
 
-SHA-256 computed from the files on 2026-12-27 12:57 ET, for records 0068 to 0075 on 2026-12-29. Inbox, website and protocol paths are under `/home/ultron/pp_operations/coordination/`; the others are under `/home/ultron/`.
+SHA-256 computed from the files on 2026-12-27 12:57 ET, for records 0068 to 0077 on 2026-12-29. Inbox, website and protocol paths are under `/home/ultron/pp_operations/coordination/`; the others are under `/home/ultron/`.
 
 | Record | SHA-256 | Use |
 |---|---|---|
@@ -82,6 +84,8 @@ SHA-256 computed from the files on 2026-12-27 12:57 ET, for records 0068 to 0075
 | `inbox/0073_CLAUDE_ALERT_TEST_CAPACITY_MONITORING_SIGNING_20261229.md` | `ef38bd2b7bd419f8bb38dc7f234c110a1f8ec59906f290ca7352d697c4a301e6` | read |
 | `inbox/0074_CLAUDE_LIVE_SITE_RESTART_CAUSE_AND_RC10_EFFECT_20261229.md` | `09cac8a95825686830ab0ef956a96a826d77d9f40f3c7db2f8134a431c00c681` | read |
 | `inbox/0075_CLAUDE_GATES_AFTER_0074_AND_CORRECTED_WATCH_20261229.md` | `76e77accb6236c8cf3fe89c52a8394b0bce5686f01cc5c8e07479d1fb53d9a51` | read |
+| `inbox/0076_WEBSITE_RC10_OPS_REVISION_4_AND_CORRECTIONS_20261229.md` | `e1316e3317a69c4ec64e4ee7b3a3d6052e7456391b33f5db652ae4d27a1c232e` | mine |
+| `inbox/0077_CLAUDE_REVIEW_OF_WEB_RC10_OPS_REVISION_4_20261230.md` | `08731f1496e2b81ecdfff9ddc405120792ad1363d741371e5f207df6498773a7` | read |
 | `WEBSITE_RC6_REVIEW_REQUEST_AND_ROLLOUT_20261218.md` | `f1d72f0143f3b3c645ae95bcdc4c7bc9c4a43ea326ab93ea05de703da80d4619` | read |
 | `WEBSITE_STRIPE_WEBHOOK_DECISION_20261217.md` | `7ac47e5cd38ae8fb47ff124eb8175fd2c136c38dbcbc30b03648a9e4173b53fa` | read |
 | `REPORTING_PROTOCOL_V1.md` | `54a00edeed246e32422709059df11935d47a4c56adae848e7e8f37a86ece5814` | read |
