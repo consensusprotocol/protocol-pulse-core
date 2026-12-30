@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""Makes web-rc10's release commands from web-rc9's reviewed ones (WEB_OPS_R3_20261226), by named changes only.
+"""Makes web-rc10's release commands, revision 4, from web-rc9's reviewed ones (WEB_OPS_R3_20261226), by named changes only.
 
   repin_ops.py BUILD OUT     BUILD: folder written by build_rc10.py. OUT: a new folder.
-  repin_ops.py --seal OUT    after the tests: writes OUT/SHA256SUMS over everything in it.
+  repin_ops.py --seal OUT    after the tests: writes OUT/SHA256SUMS over everything in it, and the one list above both folders.
 
 Every change is written down here and must fit exactly as often as it says, otherwise the script stops. Whatever it does not name
-stays byte for byte: above all the three guard files and the Hub check, so one installation of them serves both releases.
-OUT/CHANGES.diff shows the result against revision 3. Revision 3 itself is only read.
+stays byte for byte: above all the monitor and the Hub check. hub_receipt.py differs in one line, the signer, which is a marked
+placeholder until set_signer_pin.py puts PBX's key there; verify_containment.py differs in the pin of that file.
+OUT/CHANGES.diff shows the result against revision 3, OUT/CHANGES_SINCE_27DEC.diff against the package reviewed in record 0069.
+Both older packages are only read.
 """
 import hashlib
 import json
@@ -23,8 +25,14 @@ R3_SUMS = 'b554251f9fa5b15c08eba01c8a7f7d7835df116ec7416ac9a388643d2a5d5cc9'
 CHECK = Path('/home/ultron/pp_operations/GPT2_RC9_QUAL_20261222_231305Z/unit_source_check.py')
 CHECK_SHA = '26761648d23a51468a720bf73c68a3c25bc4bd803d1f0c5fca05721f7b1450d9'
 RELEASE_TOOL = 'ccca19a1bea1170f8f11790efd5b475d84f7522398588307f7597c1f3113e63e'
-UNCHANGED = ('hub_receipt.py', 'pp_hub_check.ps1', 'verify_containment.py', 'site_health_guarded.sh', 'site_health_guarded.diff',
-             'verify_containment_hub_receipt.diff', 'test_hub_gate.py', 'test_hub_receipt.py')
+FIRST = Path('/home/ultron/pp_f500_rc10_20261227/ops')  # the package of 27 Dec that record 0069 reviewed
+FIRST_SUMS = '297dde68c8fab81147e9839702f8835b4a2ea751fdea434628d0d8649b261f61'
+FREEZE = 'FREEZE_web-rc10-ops-r4.sha256'  # one list, one digest for all of revision 4: the application's freeze list and the package's
+UNCHANGED = ('pp_hub_check.ps1', 'site_health_guarded.sh', 'site_health_guarded.diff')
+NO_KEY = '\nSIGNER_PIN = None\n'
+PLACEHOLDER = "\nSIGNER_PIN = None  # PLACEHOLDER: PBX's public key line is not posted yet; scripts/release/set_signer_pin.py sets this\n"
+PINS_RECEIPT = ('verify_containment.py', 'verify_containment_hub_receipt.diff')  # both name the digest of hub_receipt.py
+SIGNER_ROW = "**PLACEHOLDER: no key yet.** `SIGNER_PIN` is not set, so every production step is refused. `scripts/release/set_signer_pin.py` sets it and fills in this line"
 KEEP = ('0057_GPT2_RC9_RUNTIME_CORRECTIONS_20261223.md',)  # the name of a record that exists; every other mention of rc9 moves on
 FLAG = 'PP_FEATURE_DESIGN_F'
 
@@ -89,7 +97,8 @@ def contract(text, p, prof, check_sha):
         ('and impossible disk-and-process combinations are refused, six real pins filled from recorded evidence.\n',
          'and impossible disk-and-process combinations are refused, six real pins filled from recorded evidence.\n'
          'Revision 3 (26 Dec 2026) re-pinned for web-rc9, the release that carries the new design as well: a twelfth flag, two\n'
-         'profiles instead of four, new file pins and counts. The rules are unchanged; scripts/release/repin_ops.py lists every edit.\n'),
+         'profiles instead of four, new file pins and counts. The rules are unchanged; scripts/release/repin_ops.py lists every edit.\n'
+         'Revision 4 (29 Dec 2026): new runbook, and with it its pin below.\n'),
         ('FLAGS = (\n', f'FLAGS = (\n    "{FLAG}",\n'),
         ('''STAGES = ("off", "articles", "media", "home")
 _ENABLED = {
@@ -136,7 +145,7 @@ _ENABLED = {{
 
 def command(text, p, build, out, check_sha):
     return edit(text, 'web_transition.py', [
-        ('No approval and no signer key exist today.', "No approval and no signer key exist today. Made from the reviewed WEB_OPS_R3_20261226 by scripts/release/repin_ops.py."),
+        ('No approval and no signer key exist today.', "Without PBX's key in hub_receipt.py (scripts/release/set_signer_pin.py) it refuses every step. Made from the reviewed WEB_OPS_R3_20261226 by scripts/release/repin_ops.py."),
         ('W = "/home/ultron/pp_phase0_20261217/web1"', f'W = "{build}"'),
         ('"rc9": W + "/rel_web-rc9", "r1": W + "/recovery9/rel_web-rc9-r1"', '"rc9": W + "/rel_web-rc9", "r1": W + "/rel_web-rc9-r1"'),
         ('"/home/ultron/pp_operations/GPT2_RC8_GATE_20261222_211139Z/profiles"', f'"{out}/profiles"'),
@@ -199,6 +208,33 @@ def tests(name, text, p):
     return text
 
 
+def signer(name, text, old, new):
+    """The files that change because of the signer. old, new: digest of hub_receipt.py in revision 3 and here."""
+    if name == 'hub_receipt.py':
+        return edit(text, name, [(NO_KEY, PLACEHOLDER)])
+    if name in PINS_RECEIPT:
+        return edit(text, name, [(old, new)])
+    if name == 'test_hub_gate.py':  # must work with the placeholder and with a key
+        return edit(text, name, [('self.shipped.replace("\\nSIGNER_PIN = None\\n", "\\nSIGNER_PIN = %r\\n" % sha(a))', 're.sub(r"\\nSIGNER_PIN = .*\\n", "\\nSIGNER_PIN = %r\\n" % sha(a), self.shipped, count=1)')])
+    return edit(text, name, [
+        ('import copy, hashlib, json, subprocess, sys, tempfile, unittest\n', 'import copy, hashlib, json, os, subprocess, sys, tempfile, types, unittest\n'),
+        ('''    def test_shipped_file_has_no_key(self):
+        self.assertIn("\\nSIGNER_PIN = None\\n", (HERE / "hub_receipt.py").read_text())
+''', '''    def test_shipped_pin_is_set_and_equal_in_both_copies(self):
+        """0069, item 1: web_transition.py loads the copy in this package, the containment check the one in the guard folder.
+        While the pin is the placeholder this test ends with the refusal itself: no signer key has been approved."""
+        guard = Path(os.environ.get("PP_GUARD_DIR") or "/home/ultron/pp_infra_guard_20261217")
+        f = self.d / "foreign.json"; f.write_text("{}"); digest = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
+        subprocess.run(["ssh-keygen", "-q", "-Y", "sign", "-f", str(self.d / "other"), "-n", "pp-web-release", str(f)], check=True, capture_output=True)
+        seen = []
+        for folder in (HERE, guard):
+            shipped = types.ModuleType("shipped"); exec(compile((folder / "hub_receipt.py").read_bytes(), str(folder / "hub_receipt.py"), "exec"), shipped.__dict__)
+            self.assertFalse(shipped.signature_ok(b"{}", str(f) + ".sig", folder / "pbx_allowed_signers", "pp-web-release"))       # signed with another key
+            seen.append((shipped.SIGNER_PIN, digest(folder / "pbx_allowed_signers"), digest(folder / "hub_receipt.py"), digest(folder / "verify_containment.py")))
+        self.assertEqual(seen[0], seen[1]); self.assertEqual(seen[0][0], seen[0][1])
+''')])
+
+
 def drills(name, text):
     if name == 'drill_transition.py':
         real = '"/home/ultron/pp_operations/GPT2_RC8_GATE_20261222_211139Z/profiles"'
@@ -239,15 +275,43 @@ def drills(name, text):
     return text
 
 
+def seal(out):
+    files = sorted(f for f in out.rglob('*') if f.is_file() and f.name != 'SHA256SUMS' and '__pycache__' not in f.parts)
+    (out / 'SHA256SUMS').write_text(''.join(f'{sha(f)}  {f.relative_to(out)}\n' for f in files))
+    return len(files)
+
+
+def freeze(folder):
+    """The list above build/ and ops/. Its digest names all of revision 4."""
+    f = folder / FREEZE
+    f.write_text(''.join(f'{sha(folder / n)}  {n}\n' for n in ('build/FREEZE_web-rc10.sha256', 'build/FACTS.json', 'ops/SHA256SUMS')))
+    return f
+
+
+def changes(out):
+    """Writes both diffs. Returns the number of added and removed lines of each."""
+    counts = {}
+    for name, old, label, skip in (('CHANGES.diff', R3, 'revision3', '*.md'), ('CHANGES_SINCE_27DEC.diff', FIRST, 'package-of-27-dec', 'PACKAGE.md')):
+        options = [f'--exclude={x}' for x in ('evidence', 'SHA256SUMS', 'CHANGES*.diff', '__pycache__', skip)]
+        lines = subprocess.run(['diff', '-ruN', *options, str(old), str(out)], capture_output=True, text=True).stdout.splitlines()
+        for n, l in enumerate(lines):  # file headers: no times, no options, no folders of this machine
+            if l.startswith(('diff -', f'--- {old}/', f'+++ {out}/')):
+                lines[n] = re.sub(r'\t.*', '', re.sub(r'^diff .*? (?=/)', 'diff ', l)).replace(f'{old}/', f'{label}/').replace(f'{out}/', 'revision4/')
+        (out / name).write_text(''.join(l + '\n' for l in lines))
+        counts[name] = [sum(l.startswith(c) and not l.startswith(c * 3) for l in lines) for c in '+-']
+    return counts
+
+
 def main():
     if sys.argv[1:2] == ['--seal']:
         out = Path(sys.argv[2]).resolve()
-        files = sorted(f for f in out.rglob('*') if f.is_file() and f.name != 'SHA256SUMS' and '__pycache__' not in f.parts)
-        (out / 'SHA256SUMS').write_text(''.join(f'{sha(f)}  {f.relative_to(out)}\n' for f in files))
-        return print(f'{len(files)} files sealed: {sha(out / "SHA256SUMS")}')
+        n = seal(out)
+        return print(f'{n} files sealed: {sha(out / "SHA256SUMS")}\n{FREEZE}: {sha(freeze(out.parent))}')
     build, out = (Path(a).resolve() for a in sys.argv[1:3])
     need(not out.exists() or not any(out.iterdir()), f'{out} is not empty')
     sums(R3, R3_SUMS)
+    sums(FIRST, FIRST_SUMS)
+    need(RUNBOOK.read_text().count(SIGNER_ROW) == 1, 'the runbook must carry the signer placeholder exactly once')
     need(sha(CHECK) == CHECK_SHA, 'unit_source_check.py is not the reviewed one')
     p = pins(build)
 
@@ -270,26 +334,30 @@ def main():
             put(rel, f.read_bytes())
     put('inputs/website_inputs/unit_source_check.py', check)
     put('inputs/website_inputs/RUNBOOK_WEB_RC10.md', RUNBOOK.read_bytes())
+    shipped = R3 / 'candidate/hub_receipt.py'
+    marked = signer(shipped.name, shipped.read_text(), None, None)
     for f in sorted((R3 / 'candidate').iterdir()):
         if f.name in UNCHANGED:
             put(f'candidate/{f.name}', f.read_bytes())
+        elif f.name in (shipped.name, *PINS_RECEIPT, 'test_hub_gate.py', 'test_hub_receipt.py'):
+            put(f'candidate/{f.name}', signer(f.name, f.read_text(), sha(shipped), sha(marked.encode())))
         elif f.suffix == '.py':
             text = f.read_text()
             text = contract(text, p, prof, sha(check.encode())) if f.name == 'runtime_contract.py' else command(text, p, build, out, sha(check.encode())) if f.name == 'web_transition.py' \
                 else fixtures(text) if f.name == 'synthetic_fixtures.py' else tests(f.name, text, p)
             put(f'candidate/{f.name}', rename(text))
     put('candidate/test_rc10.py', (HERE / 'ops/test_rc10.py').read_bytes())
+    put('rb0_check.py', (HERE / 'ops/rb0_check.py').read_bytes())
     for f in sorted((R3 / 'drill').glob('*.py')):
         put(f'drill/{f.name}', rename(drills(f.name, f.read_text())))
     for folder in ('candidate', 'drill', 'inputs'):
         for f in (out / folder).rglob('*'):
             shutil.copymode(R3 / f.relative_to(out), f) if (R3 / f.relative_to(out)).exists() else None
-    diff = subprocess.run(['diff', '-ruN', '--exclude=evidence', '--exclude=*.md', str(R3), str(out)], capture_output=True, text=True).stdout
-    head = lambda l: re.sub(r'\t.*', '', l).replace(f'{R3}/', 'revision3/').replace(f'{out}/', 'rc10/') if l.startswith(('diff -', f'--- {R3}/', f'+++ {out}/')) else l
-    put('CHANGES.diff', ''.join(head(l) + '\n' for l in diff.splitlines()))
+    counts = changes(out)
     print(json.dumps({'out': str(out), 'files': p['count'], 'baseline_inventory': p['baseline'], 'releases': p['releases'], 'profiles': {k: sha(v) for k, v in prof.items()},
                       'unit_source_check': sha(check.encode()), 'runbook': sha(RUNBOOK), 'web_transition': sha(out / 'candidate/web_transition.py'),
-                      'runtime_contract': sha(out / 'candidate/runtime_contract.py'), 'changed_lines': [sum(l.startswith(c) and not l.startswith(c * 3) for l in diff.splitlines()) for c in '+-']}, indent=1))
+                      'runtime_contract': sha(out / 'candidate/runtime_contract.py'), 'hub_receipt': sha(marked.encode()),
+                      'verify_containment': sha(out / 'candidate/verify_containment.py'), 'lines_added_and_removed': counts}, indent=1))
 
 
 if __name__ == '__main__':

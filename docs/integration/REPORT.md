@@ -1,19 +1,20 @@
 # F500 website: report (draft)
 
-*27 Dec 2026, end of Phase 4. Nothing is live. Production was only read. Phase 6 of the brief completes this page after the cutover.*
+*27 Dec 2026, end of Phase 4; release commands and gates updated on 29 Dec. Nothing is live. Production was only read. Phase 6 of the brief completes this page after the cutover.*
 
 ## In short
 
 **web-rc10 is built, tested and packed.** It is one release with two parts: web-rc9, the reviewed security release that never went live, and the new design for every public page. The design has one switch, `PP_FEATURE_DESIGN_F`, and is installed switched off.
 
-**It cannot go live yet.** Eight gates are open (section 6). The next step is GPT 2's acceptance of the exact files.
+**It cannot go live yet.** Eight gates are open (section 6). On 29 Dec PBX chose the full procedure with all eight. The next steps are GPT 2's acceptance of the exact files and PBX's signing key.
 
 | Item | Value |
 |---|---|
 | Commit of the released code | `689054e2b` on `website-integration` |
-| Release folder on Ultron | `/home/ultron/pp_f500_rc10_20261227` |
+| Release folder on Ultron | `/home/ultron/pp_f500_rc10_r4_20261229`; tests and pictures of 27 Dec in `/home/ultron/pp_f500_rc10_20261227` |
 | Freeze list | `1cc218df8942930451595549098cff5edc15b1132e054ec34dab7684e4983a9b` |
-| Release commands, sealed list | `297dde68c8fab81147e9839702f8835b4a2ea751fdea434628d0d8649b261f61` |
+| Release commands, revision 4, sealed list | `9be86cb90aa5572040e17c97d8d4d00b748bef805d5e46969c58722497c94af9` |
+| Both lists in one | `d741390b9e3fb568434d8504414add1a458834b9c624099db4891303a559182f` |
 | How to go live and back | `CUTOVER_RUNBOOK.md` |
 | All measurements | `15_SITE_QA.md` |
 
@@ -63,7 +64,9 @@ The homepage is not lighter than today's. The 3.5 MB of the brief were measured 
 | The same, design on | 974. The other 16 look for the old pages (list in `15_SITE_QA.md`, section 7) |
 | Drills with the release tool | 103 of 103 |
 | Rehearsal on copies of production's files | 28 of 28 |
-| Release commands: tests, interruption drill, drill with the real app | 182 of 182, 380 of 380, 32 of 32 |
+| Release commands of 27 Dec: tests, interruption drill, drill with the real app | 182 of 182, 380 of 380, 32 of 32 |
+| Release commands, revision 4, without a signing key: tests, drill with the real app | 187 of 188, and the last one refuses as it must; 32 of 32 |
+| The same with a throwaway key, on copies | 188 tests and 32 of 32; trial of the signer script 44 of 44 |
 | Homepage criteria | 47 of 47 |
 | 91 pages, five sizes, two themes | 910 loads, 0 findings |
 
@@ -80,16 +83,16 @@ Gemini, GPT-4o and Grok read the real code in nine packages, in two cycles. Gemi
 
 ## 6. Open gates
 
-The same eight as for web-rc9. Only the first covers new files.
+The same eight as for web-rc9. A review by somebody other than the author (29 Dec) accepted the application files and asked for changes in the release commands and the runbook. Revision 4 makes them. GPT 2 has not ruled yet.
 
 | # | Gate | Who |
 |---|---|---|
 | 1 | Accept the exact files, pins and runbook | GPT 2 |
-| 2 | Decide who handles an outage, who reads the alerts, and what happens to the every-minute start job | GPT 2 and PBX |
-| 3 | Decide where the Hub check runs and who signs it | GPT 2 and PBX |
-| 4 | Create the signing key, enter it, review it | PBX, operator, reviewer |
+| 2 | Accept who handles an outage and who reads the alerts (runbook, section 6); decide about the every-minute start job | GPT 2 and PBX |
+| 3 | Decide where the Hub check runs and who signs it. The PC is not confirmed | GPT 2 and PBX |
+| 4 | Create the signing key, enter it with `set_signer_pin.py`, review the new digests | PBX, operator, reviewer |
 | 5 | Test the Hub check on the Windows PC | PBX and operator |
-| 6 | Install the three guard files | operator |
+| 6 | Install the guard files | operator |
 | 7 | Pass the live Hub check on the site as it is today | PBX and operator |
 | 8 | Authorize the release | PBX |
 
@@ -97,13 +100,13 @@ The same eight as for web-rc9. Only the first covers new files.
 
 The runbook has the exact commands. In words:
 
-1. **Preflight.** Three checks that only read.
+1. **Preflight.** Checks that only read: files, production, the right moment, disk space.
 2. **Install** with everything off: `$T run install_off`. Then check the site from outside.
 3. **Design on:** `$T run forward`. Open the pages with slow sources once, then check again.
 4. **Something is wrong:** `$T run back` turns the design off and keeps the security fixes.
 5. **Still wrong with the design off:** `$T run enter_recovery` brings six old pages back in their earlier form.
 
-Every step needs PBX's signed approval. Going back to the original code is forbidden, because it would remove the security fixes.
+Every step needs PBX's signed approval and two Hub checks signed by PBX, one before and one after. Going back to the original code is forbidden, because it would remove the security fixes.
 
 ## 8. Exceptions and differences
 
@@ -124,6 +127,8 @@ Every step needs PBX's signed approval. Going back to the original code is forbi
 ## 9. Known gaps
 
 - **Small cosmetic points:** twelve, listed in `15_SITE_QA.md`, section 9.
+- **Two findings of the review** (coordination record 0070) are the same in production today and ship unchanged. PBX decided to fix them in the next small release.
+- **The podcast refresh** slows the site for about 5 minutes every half hour, as it does today. The runbook works around it; the repair is proposed for the next small release.
 - **Never tried:** Safari and real phones, a real payment, real email, a screen reader, load.
 - **The homepage has no lead story at the moment.** The newest article is from 16 December. Until a new one passes the checks, the homepage shows "The network, right now".
 - **Typed-in tables need care:** consumer prices and house prices once a year, event dates when they change.

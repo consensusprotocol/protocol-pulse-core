@@ -1,4 +1,4 @@
-PHASE 4 | CLOSED: release web-rc10 built, tested and packed; not live; cutover is a separate approval | 2026-12-27 23:47 ET
+PHASE 4 | CLOSED; release commands and runbook now revision 4, waiting for review and for the signing key; web-rc10 itself unchanged and not live | 2026-12-29 19:03 ET
 
 # Website integration status (F500, owner authorization 2026-12-27 12:30 ET)
 
@@ -36,11 +36,16 @@ Scope of this session: Phases 0-4. No cutover (Phase 5) and no close-out (Phase 
 - 2026-12-27 23:08 ET Full regression on `689054e2b`: design off 990 of 990 (web-rc9's 359 and 631 of the design); design on 974, the other 16 look for the old pages. Drills 103 of 103, rehearsal 28 of 28, 258 of 258 files in production as expected.
 - 2026-12-27 23:15 ET Homepage 47 of 47 criteria; 91 pages, 910 loads, 0 findings (`15_SITE_QA.md`).
 - 2026-12-27 23:37 ET Release commands: 182 of 182 tests, interruption drills 380 of 380 and 32 of 32. Package sealed 23:39 ET (`297dde68…`).
+- 2026-12-27 23:52 ET Branch pushed, documents once more at 23:55 ET.
+- 2026-12-29 17:25 ET PBX chose the full procedure with all eight gates (option A). A review by somebody other than the author (records 0069, 0071) accepted the application files and asked for changes in the release commands and the runbook. GPT 2 has not ruled yet.
+- 2026-12-29 18:35 ET Owner: one revision of the release commands and the runbook, then stop. No change to the application.
+- 2026-12-29 19:03 ET Release commands, revision 4, in `/home/ultron/pp_f500_rc10_r4_20261229`: sealed list `9be86cb90aa5572040e17c97d8d4d00b748bef805d5e46969c58722497c94af9`, both lists in one `d741390b9e3fb568434d8504414add1a458834b9c624099db4891303a559182f`. The application was built again from `689054e2b`: the same manifest `777da106…`, all 529 files identical. The signer is a marked placeholder, so every production step is refused until `scripts/release/set_signer_pin.py` has PBX's key.
+- Tests of revision 4: with the placeholder 187 of 188, the last one refuses as it must; drill with the real app 32 of 32. On copies, with a throwaway key that is deleted: 188 tests and 32 of 32; trial of the signer script 44 of 44. The interruption drill with 380 checks was not repeated; GPT 2 decides whether it has to be.
 - Page notes: `docs/integration/pages/README.md` says where they are.
 
 ## Advisory chain (REPORTING_PROTOCOL_V1)
 
-SHA-256 computed from the files on 2026-12-27 12:57 ET. Inbox, website and protocol paths are under `/home/ultron/pp_operations/coordination/`; the others are under `/home/ultron/`.
+SHA-256 computed from the files on 2026-12-27 12:57 ET, for records 0068 to 0075 on 2026-12-29. Inbox, website and protocol paths are under `/home/ultron/pp_operations/coordination/`; the others are under `/home/ultron/`.
 
 | Record | SHA-256 | Use |
 |---|---|---|
@@ -69,6 +74,14 @@ SHA-256 computed from the files on 2026-12-27 12:57 ET. Inbox, website and proto
 | `inbox/0065_WEBSITE_0064_ADDENDUM_INDEPENDENT_REVIEW_RESULT_20261224.md` | `62a05ba8503f83539a6fec342c3e64b7f446dd23a23f79d839b7c664d51d49cd` | read |
 | `inbox/0066_GPT2_WEB_DISPOSITION_AND_PULSE_RECOVERY_20261225.md` | `0eb884f8298fb1741ae5f4e2ec64d05594a18ef256f02bd341ea176b6d53ca30` | read |
 | `inbox/0067_WEBSITE_OPS_R3_FOR_INDEPENDENT_ACCEPTANCE_20261226.md` | `84a5c035bfcbb106f262a9fc350f469d395b4eacc334d2a10008aa0f13149e7d` | read |
+| `inbox/0068_WEBSITE_RC10_FROZEN_CANDIDATE_FOR_INDEPENDENT_ACCEPTANCE_20261229.md` | `6910b7b5ca64cc2a4febfac29119b26b40546790e1f15ba1cc97aef36276cc1f` | read (written in my name by the orchestrator) |
+| `inbox/0069_CLAUDE_NON_AUTHOR_REVIEW_OF_WEB_RC10_20261229.md` | `31563dbe20de46a7072f895938e1ffed070b5b3dad06f86e3e58ef6bd70ef638` | read |
+| `inbox/0070_PBX_DECISION_ON_0069_ITEM_4_20261229.md` | `659465a777abbd599ffec80dff2630c483e37c46c5a0b0cc19bab1f87c4206b2` | read |
+| `inbox/0071_CLAUDE_RECONCILIATION_AND_GATE_DECISIONS_WEB_RC10_20261229.md` | `c47153f8deb50bca0dbe3955b022d0cbc34b5479ba391f6d0e20710e15c16f03` | read |
+| `inbox/0072_CLAUDE_SIGNING_PC_NOTIFICATION_AND_MONITORING_20261229.md` | `8e3da8b81c40c197118a6ddc9069a0481a0dadbe05fa87d65690fed1b4f4178d` | read |
+| `inbox/0073_CLAUDE_ALERT_TEST_CAPACITY_MONITORING_SIGNING_20261229.md` | `ef38bd2b7bd419f8bb38dc7f234c110a1f8ec59906f290ca7352d697c4a301e6` | read |
+| `inbox/0074_CLAUDE_LIVE_SITE_RESTART_CAUSE_AND_RC10_EFFECT_20261229.md` | `09cac8a95825686830ab0ef956a96a826d77d9f40f3c7db2f8134a431c00c681` | read |
+| `inbox/0075_CLAUDE_GATES_AFTER_0074_AND_CORRECTED_WATCH_20261229.md` | `76e77accb6236c8cf3fe89c52a8394b0bce5686f01cc5c8e07479d1fb53d9a51` | read |
 | `WEBSITE_RC6_REVIEW_REQUEST_AND_ROLLOUT_20261218.md` | `f1d72f0143f3b3c645ae95bcdc4c7bc9c4a43ea326ab93ea05de703da80d4619` | read |
 | `WEBSITE_STRIPE_WEBHOOK_DECISION_20261217.md` | `7ac47e5cd38ae8fb47ff124eb8175fd2c136c38dbcbc30b03648a9e4173b53fa` | read |
 | `REPORTING_PROTOCOL_V1.md` | `54a00edeed246e32422709059df11935d47a4c56adae848e7e8f37a86ece5814` | read |

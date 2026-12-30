@@ -11,7 +11,7 @@ Every file comes from the commit, not from the working copy. The one private fil
 repository) comes from web-rc9's bundle by digest. Production and web-rc9's folders are only read. Everything is written below
 OUT, which must not exist yet.
 
-Usage: build_rc10.py OUT [--commit HEAD]
+Usage: build_rc10.py OUT [--commit HEAD] [--created UTC]     --created with the time in an earlier FACTS.json repeats that build byte for byte
 """
 import argparse
 import datetime
@@ -86,6 +86,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('out', type=Path)
     ap.add_argument('--commit', default='HEAD')
+    ap.add_argument('--created', help='creation time to write into the bundles; default: now')
     a = ap.parse_args()
     for p, want in PINS.items():
         assert sha(p) == want, f'not the reviewed file: {p}'
@@ -116,7 +117,7 @@ def main():
     assert not drift, f'production has changed under web-rc9: {drift}'
     links = [f for f in paths if (PROD / f).is_symlink() or (PROD / f).parent.resolve() != (PROD / f).parent]
     assert not links, f'the tool refuses links in production: {links}'
-    now = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds')
+    now = a.created or datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds')
     base = {'release': NAME, 'created_utc': now, 'commit': commit, 'expected_startup': {'release': NAME, 'digest': digest, 'integrity': 'ok'}}
     rc9_start = {'release': 'web-rc9', 'digest': startup(rc9_list), 'integrity': 'ok'}
 
